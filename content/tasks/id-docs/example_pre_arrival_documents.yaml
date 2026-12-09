@@ -23,7 +23,7 @@ where:
   online_url: "TODO: official URL"
   appointment_required: "TODO: true/false"
 cost: { en: "TODO: cost" }
-verified: false
+verification: unverified
 verified_by: null
 last_verified: null
 sources: []

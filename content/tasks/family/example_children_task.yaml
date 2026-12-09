@@ -21,7 +21,7 @@ timing:
   hard_deadline: "TODO: true/false"
 requires: [example_register_after_arrival]
 documents: []
-verified: false
+verification: unverified
 verified_by: null
 last_verified: null
 sources: []

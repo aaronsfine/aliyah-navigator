@@ -3,26 +3,98 @@
   "$id": "document.schema.json",
   "title": "Document",
   "type": "object",
-  "required": ["id", "title", "how_to_obtain", "apostille_needed", "translation_needed", "verified", "verified_by", "last_verified", "sources"],
+  "required": [
+    "id",
+    "title",
+    "how_to_obtain",
+    "apostille_needed",
+    "translation_needed",
+    "verification",
+    "verified_by",
+    "last_verified",
+    "sources"
+  ],
   "additionalProperties": false,
   "properties": {
-    "id": { "$ref": "common.schema.json#/definitions/id" },
-    "title": { "$ref": "common.schema.json#/definitions/localized" },
-    "how_to_obtain": { "$ref": "common.schema.json#/definitions/localized" },
+    "id": {
+      "$ref": "common.schema.json#/definitions/id"
+    },
+    "title": {
+      "$ref": "common.schema.json#/definitions/localized"
+    },
+    "how_to_obtain": {
+      "$ref": "common.schema.json#/definitions/localized"
+    },
     "apostille_needed": {
-      "anyOf": [{ "type": "boolean" }, { "$ref": "common.schema.json#/definitions/todo" }]
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "$ref": "common.schema.json#/definitions/todo"
+        }
+      ]
     },
     "translation_needed": {
-      "anyOf": [{ "type": "boolean" }, { "$ref": "common.schema.json#/definitions/todo" }]
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "$ref": "common.schema.json#/definitions/todo"
+        }
+      ]
     },
-    "verified": { "type": "boolean" },
-    "verified_by": { "type": ["string", "null"] },
+    "verification": {
+      "$ref": "common.schema.json#/definitions/verificationLevel"
+    },
+    "verified_by": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "human_verified only: who verified it (the content owner)."
+    },
     "last_verified": {
-      "anyOf": [{ "type": "null" }, { "type": "string", "format": "date" }]
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "format": "date"
+        }
+      ],
+      "description": "human_verified only."
     },
     "sources": {
       "type": "array",
-      "items": { "$ref": "common.schema.json#/definitions/source" }
+      "items": {
+        "$ref": "common.schema.json#/definitions/source"
+      }
+    },
+    "notes_for_review": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/definitions/noteForReview"
+      },
+      "description": "Facts with one source, or sources that disagree."
+    },
+    "fact_sources": {
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/definitions/factSources"
+        }
+      ],
+      "propertyNames": {
+        "enum": [
+          "how_to_obtain",
+          "apostille_needed",
+          "translation_needed"
+        ]
+      },
+      "type": "object",
+      "description": "Fact name -> ids of sources confirming it. Needed for every fact the item has before it can be source_checked."
     }
   }
 }

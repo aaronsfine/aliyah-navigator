@@ -4,7 +4,7 @@ title: { en: "TODO: document name" }
 how_to_obtain: { en: "TODO: how and where to obtain this document" }
 apostille_needed: "TODO: true/false"
 translation_needed: "TODO: true/false"
-verified: false
+verification: unverified
 verified_by: null
 last_verified: null
 sources: []

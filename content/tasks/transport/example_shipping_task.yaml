@@ -22,7 +22,7 @@ documents: []
 notes_if:
   - when: { "in": ["vehicle", { "var": "shipping" }] }
     text: { en: "TODO: extra note shown when also bringing a vehicle" }
-verified: false
+verification: unverified
 verified_by: null
 last_verified: null
 sources: []

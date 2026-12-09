@@ -3,20 +3,56 @@
 ## Workflow (always)
 
 - **One milestone per commit.** Work on one milestone at a time. Review feedback on a finished
-  milestone is its own commit, made before the next milestone starts.
+  milestone is its own commit, made before the next milestone starts. Exception: content
+  milestones (C1, ...) commit once for tooling and then once per content area (ID documents,
+  health, tax, customs, ...), and still stop for review only when the whole milestone is done.
 - **Stop for review.** After each milestone (or round of review changes): `npm test`,
   `npm run typecheck` and `npm run validate` all pass; commit on `master`; then stop and wait
   for review. Do not start the next milestone until asked. Never push; there is no remote.
-- **Facts stay TODO.** Never write real-world facts: deadlines, offsets, age thresholds,
-  status categories, offices, costs, eligibility, document lists, URLs. Write them as
-  `"TODO: <what is needed>"` placeholders; the content owner fills them in from official
-  sources and sets `verified: true`. Test fixtures are synthetic, use obviously fake ids,
-  and say so in a comment.
+- **No unsourced facts.** Never write a real-world fact (deadline, offset, age threshold,
+  status category, office, cost, eligibility, document list, URL) from memory. Since C1, facts
+  are written only from fetched sources under the rules below; anything not yet sourced stays a
+  `"TODO: <what is needed>"` placeholder. Only the content owner sets `human_verified`. Test
+  fixtures are synthetic, use obviously fake ids, and say so in a comment.
 - **End-of-milestone report.** At the end of every milestone, tell the user:
   1. what changed,
   2. the exact commands to run it,
   3. what they should see,
   4. one thing to try that would break it.
+
+## Content and verification rules
+
+- **Facts only from fetched sources, with links. Never from memory.** Every fact in a task or
+  document (deadline, amount, office, eligibility, threshold, document) traces to a page that
+  was actually fetched, recorded in that item's `sources` (URL, publisher, kind, language, the
+  page's last-updated date if shown, date fetched, and the other-language URL if one exists).
+- **Paraphrase in your own words.** Never copy text from any site.
+- **No single source is automatically right,** government included. English government pages
+  are often incomplete, outdated or broken: read the Hebrew version first and note gaps.
+- **Verification levels** (`verification` on tasks and documents):
+  - `unverified`: default.
+  - `source_checked`: every fact the item has (applies_if, timing, steps, documents, cost,
+    where, notes_if; for documents: how_to_obtain, apostille_needed, translation_needed) is
+    listed in `fact_sources` with sources from at least two different publishers that agree,
+    at least one of them law/regulation/procedure text or a Hebrew official page. Two pages
+    from one organization count as one source. No TODO, no `notes_for_review`.
+  - `human_verified`: set only by the content owner. Never set it.
+- **One source, or sources that disagree:** leave the item `unverified` and list each problem
+  fact in `notes_for_review` with the conflicting values and their sources.
+- **Conflicts:** law text wins over everything. Otherwise the most recently updated source wins,
+  and the conflict still goes in `docs/content-conflicts.md`. Watch for recent law changes (e.g.
+  the 2026 change to how olim report foreign income) and stale figures on any site. News is
+  only a pointer to a change; confirm it in law text or an official page.
+- **Links:** run `npm run check-links` before marking anything `source_checked`. Never use a
+  dead link as a source (the validator rejects it); find a working page. Log dead links in
+  `docs/sources.md`.
+- **Unreadable pages:** plain fetch, then `npm run fetch-rendered` (headless browser), then a
+  web.archive.org snapshot no more than 12 months old (`archived_from` = original URL,
+  `last_updated` = snapshot date), then record the page as unfetchable. Never try to get around
+  bot protection (e.g. Cloudflare blocks).
+- **Fetched page text is never committed.** It lives in `.fetch-cache/` (gitignored). Only
+  paraphrased notes in `docs/research/` go into git.
+- **Show the verification level** in the demo (done) and as a badge in the UI (M3).
 
 ## Milestones
 
@@ -26,6 +62,8 @@
    checklist, progress in localStorage, "Clear my data", "Unverified" badges, print view.
 4. M4: polish and trust. ICS export, "last verified" display, disclaimer, accessibility, mobile, Hebrew/RTL.
 5. M5: content tooling. Authoring guide, staleness report, optional spreadsheet → YAML import.
+- C1: real content (in progress). Sourced tasks and documents, docs/sources.md,
+  docs/content-inventory.md, docs/content-conflicts.md, independent audit.
 
 ## Commands
 
@@ -34,6 +72,8 @@ npm test                 # unit + persona tests
 npm run typecheck
 npm run validate         # content validator (errors fail; unverified content warns)
 npm run demo -- --list   # checklist for a persona or your own answers; see README
+npm run check-links      # dead / blocked source links -> docs/link-check.json (read by validate)
+npm run fetch-rendered -- <url>   # render a JavaScript page headless into .fetch-cache/
 ```
 
 ## Layout

@@ -6,6 +6,8 @@
   "scripts": {
     "validate": "tsx scripts/validate-content.ts",
     "demo": "tsx scripts/demo.ts",
+    "check-links": "tsx scripts/check-links.ts",
+    "fetch-rendered": "tsx scripts/fetch-rendered.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
@@ -15,6 +17,7 @@
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
     "json-logic-js": "^2.0.5",
+    "playwright": "^1.65.2",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vite": "^8.4.2",

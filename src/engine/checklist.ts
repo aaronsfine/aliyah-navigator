@@ -49,6 +49,8 @@ export interface AgeReference {
 
 export interface ChecklistItem extends AgeReference {
   task: Task;
+  /** How well the task's facts are confirmed; the UI shows this as a badge. */
+  verification: Task["verification"];
   /** "maybe" = might apply: it depends on answers that were skipped or uncertain, or on unfinished content. */
   status: "applies" | "maybe";
   maybeReason?: MaybeReason;
@@ -168,6 +170,7 @@ export function buildChecklist(content: EngineContent, input: ChecklistInput): C
     return {
       task,
       ...ageRefs.get(id)!,
+      verification: task.verification,
       status: toStatus(r),
       ...(r.reason ? { maybeReason: r.reason } : {}),
       uncertainQuestions: r.uncertain,

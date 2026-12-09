@@ -5,17 +5,42 @@ export type Localized = { en: string } & Record<string, string>;
 export type Todo = `TODO${string}`;
 export type JsonLogicRule = boolean | Record<string, unknown>;
 
+export type SourceKind = "official" | "law" | "kol_zchut" | "organization";
+
 export interface Source {
+  id: string;
   url: string;
   title: string;
-  accessed?: string;
+  /** Organization that published the page. Pages from one publisher count as one source. */
+  publisher: string;
+  kind: SourceKind;
+  language: string;
+  /** Last-updated date shown on the page; for an archive copy, the snapshot date. */
+  last_updated: string | null;
+  fetched: string;
+  /** The same page in the other language (Hebrew/English). */
+  translation_url?: string;
+  /** Original URL when `url` is a web.archive.org snapshot. */
+  archived_from?: string;
+}
+
+export type VerificationLevel = "unverified" | "source_checked" | "human_verified";
+
+export interface NoteForReview {
+  fact: string;
+  issue: string;
+  values?: { value: string; source: string }[];
 }
 
 export interface Verification {
-  verified: boolean;
+  /** human_verified is set only by the content owner. */
+  verification: VerificationLevel;
   verified_by: string | null;
   last_verified: string | null;
   sources: Source[];
+  /** Fact name -> ids of sources confirming it. */
+  fact_sources?: Record<string, string[]>;
+  notes_for_review?: NoteForReview[];
 }
 
 export interface QuestionOption {

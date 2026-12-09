@@ -10,7 +10,8 @@ import taskSchema from "../../schema/task.schema.json";
 import documentSchema from "../../schema/document.schema.json";
 import { ARRIVAL_QUESTION_ID } from "./constants";
 import { checkRule, referencedQuestionIds, ruleVars, usesAge } from "./jsonlogic-check";
-import type { ContentBundle, ContentDocument, ContentFile, Question, Task } from "./types";
+import type { ContentBundle, ContentDocument, ContentFile, Question, Task, VerificationLevel } from "./types";
+import { checkItemVerification, type VerificationOptions } from "./verification";
 
 export { ARRIVAL_QUESTION_ID };
 
@@ -33,6 +34,9 @@ export interface ValidationResult {
     documents: number;
     unverifiedTasks: number;
     unverifiedDocuments: number;
+    /** Count per verification level. */
+    taskLevels: Record<VerificationLevel, number>;
+    documentLevels: Record<VerificationLevel, number>;
   };
 }
 
@@ -109,7 +113,7 @@ export function findCycles(edges: Map<string, string[]>): string[][] {
   return cycles;
 }
 
-export function validateContent(bundle: ContentBundle): ValidationResult {
+export function validateContent(bundle: ContentBundle, opts: VerificationOptions = {}): ValidationResult {
   const issues: Issue[] = [];
   const v = validators();
 
@@ -232,20 +236,14 @@ export function validateContent(bundle: ContentBundle): ValidationResult {
     err("task", file, cycle[0], `dependency cycle via requires/anchor: ${cycle.join(" -> ")}`);
   }
 
-  // 4. Verification.
-  let unverifiedTasks = 0;
-  let unverifiedDocuments = 0;
+  // 4. Verification (src/content/verification.ts).
+  const levels = () => ({ unverified: 0, source_checked: 0, human_verified: 0 });
+  const taskLevels = levels();
+  const documentLevels = levels();
   const checkVerification = (kind: "task" | "document", file: string, item: Task | ContentDocument) => {
-    const todos = countTodos(item);
-    if (item.verified) {
-      if (item.sources.length === 0) err(kind, file, item.id, `verified: true requires at least one source`);
-      if (!item.last_verified) err(kind, file, item.id, `verified: true requires last_verified`);
-      if (!item.verified_by) err(kind, file, item.id, `verified: true requires verified_by`);
-      if (todos > 0) err(kind, file, item.id, `verified: true but ${todos} TODO placeholder(s) remain`);
-    } else {
-      if (kind === "task") unverifiedTasks++;
-      else unverifiedDocuments++;
-      warn(kind, file, item.id, `unverified` + (todos ? ` (${todos} TODO placeholder${todos === 1 ? "" : "s"})` : ""));
+    (kind === "task" ? taskLevels : documentLevels)[item.verification]++;
+    for (const p of checkItemVerification(kind, item, countTodos(item), opts)) {
+      (p.level === "error" ? err : warn)(kind, file, item.id, p.message);
     }
   };
   tasks.forEach(({ file, data }) => checkVerification("task", file, data));
@@ -264,8 +262,10 @@ export function validateContent(bundle: ContentBundle): ValidationResult {
       questions: bundle.questions.length,
       tasks: bundle.tasks.length,
       documents: bundle.documents.length,
-      unverifiedTasks,
-      unverifiedDocuments,
+      unverifiedTasks: taskLevels.unverified,
+      unverifiedDocuments: documentLevels.unverified,
+      taskLevels,
+      documentLevels,
     },
   };
 }

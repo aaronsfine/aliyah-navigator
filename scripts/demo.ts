@@ -90,6 +90,8 @@ export function renderChecklist(
   const maybe = c.items.filter((i) => i.status === "maybe").length;
   out.push("");
   out.push(`${total} tasks (${total - maybe} apply, ${maybe} might apply), ${c.notApplicable.length} don't apply.`);
+  const levels = ["human_verified", "source_checked", "unverified"].map((l) => `${c.items.filter((i) => i.verification === l).length} ${l}`);
+  out.push(`Verification: ${levels.join(", ")}. Only human_verified has been confirmed by a person; check unverified tasks yourself.`);
 
   let n = 0;
   for (const g of c.groups) {
@@ -97,7 +99,7 @@ export function renderChecklist(
     out.push(PHASE_TITLES[g.phase] ?? g.phase);
     for (const i of g.items) {
       n++;
-      const tag = i.status === "applies" ? "APPLIES" : "MIGHT APPLY";
+      const tag = `${i.status === "applies" ? "APPLIES" : "MIGHT APPLY"} · ${i.verification}`;
       out.push(`  ${n}. [${tag}] ${i.task.id}${i.task.title.en === i.task.id ? "" : ` — ${i.task.title.en}`}`);
       out.push(`     priority: ${i.task.priority} · ${windowText(i)}`);
       if (i.after.length) out.push(`     after: ${i.after.join(", ")}`);

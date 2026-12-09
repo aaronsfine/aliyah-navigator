@@ -14,34 +14,154 @@
     "localized": {
       "description": "Text keyed by language code. English is the source language.",
       "type": "object",
-      "required": ["en"],
-      "propertyNames": { "pattern": "^[a-z]{2}(-[A-Z]{2})?$" },
-      "additionalProperties": { "type": "string", "minLength": 1 }
+      "required": [
+        "en"
+      ],
+      "propertyNames": {
+        "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
     },
     "jsonLogic": {
       "description": "A JSON Logic rule (https://jsonlogic.com). Literal true/false allowed.",
-      "anyOf": [{ "type": "boolean" }, { "type": "object" }]
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "object"
+        }
+      ]
     },
     "source": {
       "type": "object",
-      "required": ["url", "title"],
+      "required": [
+        "id",
+        "url",
+        "title",
+        "publisher",
+        "kind",
+        "language",
+        "last_updated",
+        "fetched"
+      ],
       "additionalProperties": false,
       "properties": {
-        "url": { "type": "string", "format": "uri" },
-        "title": { "type": "string", "minLength": 1 },
-        "accessed": { "type": "string", "format": "date" }
+        "id": {
+          "$ref": "#/definitions/id",
+          "description": "Referenced from fact_sources."
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "publisher": {
+          "$ref": "#/definitions/id",
+          "description": "Organization that published the page (e.g. kol_zchut, btl, nbn). Pages from the same publisher count as one source."
+        },
+        "kind": {
+          "enum": [
+            "official",
+            "law",
+            "kol_zchut",
+            "organization"
+          ],
+          "description": "official = a government body; law = law, regulation or ministry procedure text; kol_zchut = Kol Zchut; organization = NBN, Yad L'Olim, Jewish Agency, etc."
+        },
+        "language": {
+          "type": "string",
+          "pattern": "^[a-z]{2}$"
+        },
+        "last_updated": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "format": "date"
+            }
+          ],
+          "description": "Last-updated date shown on the page, or the snapshot date for an archive copy."
+        },
+        "fetched": {
+          "type": "string",
+          "format": "date"
+        },
+        "translation_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "The same page in the other language (Hebrew/English), if it exists."
+        },
+        "archived_from": {
+          "type": "string",
+          "format": "uri",
+          "description": "Original URL when url is a web.archive.org snapshot."
+        }
       }
     },
-    "verification": {
+    "verificationLevel": {
+      "enum": [
+        "unverified",
+        "source_checked",
+        "human_verified"
+      ],
+      "description": "unverified: not yet confirmed. source_checked: every fact confirmed by 2+ independent sources (one Hebrew official or law). human_verified: set only by the content owner."
+    },
+    "factSources": {
       "type": "object",
-      "required": ["verified", "verified_by", "last_verified", "sources"],
+      "description": "Fact name -> ids of the sources that confirm it.",
+      "additionalProperties": {
+        "type": "array",
+        "uniqueItems": true,
+        "items": {
+          "$ref": "#/definitions/id"
+        }
+      }
+    },
+    "noteForReview": {
+      "type": "object",
+      "required": [
+        "fact",
+        "issue"
+      ],
+      "additionalProperties": false,
       "properties": {
-        "verified": { "type": "boolean" },
-        "verified_by": { "type": ["string", "null"] },
-        "last_verified": {
-          "anyOf": [{ "type": "null" }, { "type": "string", "format": "date" }]
+        "fact": {
+          "type": "string",
+          "minLength": 1
         },
-        "sources": { "type": "array", "items": { "$ref": "#/definitions/source" } }
+        "issue": {
+          "type": "string",
+          "minLength": 1
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "value",
+              "source"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "value": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source": {
+                "$ref": "#/definitions/id"
+              }
+            }
+          }
+        }
       }
     }
   }

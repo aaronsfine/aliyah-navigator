@@ -16,22 +16,23 @@ describe("npm run demo", () => {
     const { code, out } = runDemo(["--fixture", "family"], TODAY);
     expect(code).toBe(0);
     expect(out).toContain("11 tasks (11 apply, 0 might apply), 6 don't apply.");
-    const order = [...out.matchAll(/^\s+\d+\. \[[A-Z ]+\] (\w+)/gm)].map((m) => m[1]);
+    const order = [...out.matchAll(/^\s+\d+\. \[[A-Z ]+ · \w+\] (\w+)/gm)].map((m) => m[1]);
     expect(order).toEqual([
       "prep_docs", "shipping_goods", "partner_docs", "register", "bank", "employee", "health_fund",
       "status_a_only", "young_children", "any_children", "later_review",
     ]);
-    expect(out).toMatch(/BEFORE YOU ARRIVE\n\s+1\. \[APPLIES\] prep_docs\n\s+priority: critical · day -60 to -14, 2026-12-31 → 2027-02-15/);
+    expect(out).toMatch(/BEFORE YOU ARRIVE\n\s+1\. \[APPLIES · unverified\] prep_docs\n\s+priority: critical · day -60 to -14, 2026-12-31 → 2027-02-15/);
     expect(out).toContain("why: rule: has_partner is yes");
     expect(out).toContain("why: rule: any of children_ages has it < 6");
     expect(out).toContain("why: ages on the arrival date, 2027-03-01");
     expect(out).toContain("note: vehicle note");
+    expect(out).toContain("Verification: 0 human_verified, 0 source_checked, 11 unverified.");
   });
 
   it("explains might-apply and, with --verbose, doesn't-apply", () => {
     const minimal = runDemo(["--fixture", "minimal"], TODAY).out;
-    expect(minimal).toMatch(/\[MIGHT APPLY\] partner_docs[\s\S]*?depends on: has_partner: skipped/);
-    expect(minimal).toMatch(/\[MIGHT APPLY\] status_a_only[\s\S]*?depends on: status: Not sure/);
+    expect(minimal).toMatch(/\[MIGHT APPLY · unverified\] partner_docs[\s\S]*?depends on: has_partner: skipped/);
+    expect(minimal).toMatch(/\[MIGHT APPLY · unverified\] status_a_only[\s\S]*?depends on: status: Not sure/);
     const retiree = runDemo(["--fixture", "retiree", "--verbose"], TODAY).out;
     expect(retiree).toMatch(/- status_a_only\n\s+why not: rule: status is "status_a"\n\s+why not: your answers: status: B/);
   });

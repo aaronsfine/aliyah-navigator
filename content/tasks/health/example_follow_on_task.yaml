@@ -17,7 +17,7 @@ timing:
   hard_deadline: "TODO: true/false"
 requires: []
 documents: []
-verified: false
+verification: unverified
 verified_by: null
 last_verified: null
 sources: []

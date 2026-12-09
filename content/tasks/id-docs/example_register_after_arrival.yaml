@@ -17,7 +17,7 @@ timing:
   hard_deadline: "TODO: true/false"
 requires: [example_pre_arrival_documents]
 documents: []
-verified: false
+verification: unverified
 verified_by: null
 last_verified: null
 sources: []

@@ -19,7 +19,8 @@ Key task fields:
 | `timing.anchor` | `arrival`, `fixed_date` (+ `timing.fixed_date`), or `task:<id>` (timed from another task). |
 | `timing.offset_days` | `{from, to}` signed day window relative to the anchor. **Negative = before** (e.g. pre-arrival tasks). |
 | `requires` | Ordering-only prerequisites (no timing implied). |
-| `verified`, `verified_by`, `last_verified`, `sources` | Content sign-off. `verified: true` needs all four filled and no `TODO` left. |
+| `verification` | `unverified`, `source_checked` (every fact confirmed by 2+ publishers, one of them law text or a Hebrew official page) or `human_verified` (content owner only, with `verified_by` + `last_verified`). Rules in CLAUDE.md. |
+| `sources`, `fact_sources`, `notes_for_review` | Sources with publisher, kind, language, dates; which sources back each fact; open problems (single source, conflicts). |
 
 Question types: `single`, `multi` (options may be `exclusive`, e.g. "Neither": answers can't combine
 it with anything else), `boolean`, `date`, `year` (a birth year) and `year_list` (one optional birth
@@ -72,6 +73,8 @@ npm run demo -- family                      # checklist for personas/family.json
 npm run demo -- --answers my-answers.json   # your own answers (format: personas/README.md)
 npm run demo -- --fixture minimal           # synthetic test content, where rules are real shapes
 npm run demo -- --list                      # personas; options: --today YYYY-MM-DD, --verbose
+npm run check-links                         # check source links; dead ones fail npm run validate
+npm run fetch-rendered -- <url>             # render a JavaScript page into .fetch-cache/ (gitignored)
 ```
 
 `npm run demo` prints the phases, tasks in order with their windows, why each task is on the

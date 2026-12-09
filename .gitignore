@@ -2,3 +2,7 @@ node_modules/
 dist/
 coverage/
 *.log
+
+# Fetched page text (raw HTML, rendered text, PDFs) is never committed.
+# Only paraphrased notes in docs/research/ go into git.
+.fetch-cache/

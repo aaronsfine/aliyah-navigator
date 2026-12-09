@@ -51,7 +51,7 @@ const task = (id: string, over: Record<string, unknown> = {}) => ({
   timing: { anchor: "arrival", offset_days: { from: 0, to: 30 }, hard_deadline: false },
   requires: [],
   documents: [],
-  verified: false,
+  verification: "unverified",
   verified_by: null,
   last_verified: null,
   sources: [],
@@ -64,7 +64,7 @@ const doc = (id: string, over: Record<string, unknown> = {}) => ({
   how_to_obtain: { en: "H" },
   apostille_needed: false,
   translation_needed: false,
-  verified: false,
+  verification: "unverified",
   verified_by: null,
   last_verified: null,
   sources: [],
@@ -297,43 +297,137 @@ describe("questions", () => {
 });
 
 describe("verification", () => {
-  const filled = {
-    verified: true,
-    verified_by: "Content Owner",
-    last_verified: "2026-12-01",
-    sources: [{ url: "https://example.org/source", title: "Source" }],
-  };
+  // Synthetic sources: publishers and URLs are test data.
+  const src = (id: string, over: Record<string, unknown> = {}) => ({
+    id,
+    url: `https://example.org/${id}`,
+    title: id,
+    publisher: id,
+    kind: "organization",
+    language: "en",
+    last_updated: null,
+    fetched: "2026-12-09",
+    ...over,
+  });
+  const heOfficial = src("gov_he", { kind: "official", language: "he", publisher: "gov" });
+  const enOfficial = src("gov_en", { kind: "official", language: "en", publisher: "gov" });
+  const law = src("law", { kind: "law", language: "he", publisher: "knesset" });
+  const org = src("org", { publisher: "nbn" });
+  const kz = src("kz", { kind: "kol_zchut", language: "he", publisher: "kol_zchut" });
+  const FACTS = ["applies_if", "timing", "steps"];
+  const allFacts = (ids: string[]) => Object.fromEntries(FACTS.map((f) => [f, ids]));
+  const checked = (over: Record<string, unknown> = {}) =>
+    task("t1", { verification: "source_checked", sources: [heOfficial, org], fact_sources: allFacts(["gov_he", "org"]), ...over });
+  const errs = (t: object, opts = {}) => validateContent(bundle([t]), opts).errors.filter((e) => e.id === "t1").map((e) => e.message);
 
-  it("warns on every unverified task and document, with TODO counts", () => {
-    const r = validateContent(bundle([task("t1", { title: { en: "TODO: title" } }), task("t2")]));
+  it("warns on every unverified task and document, with TODO and review-note counts", () => {
+    const r = validateContent(
+      bundle([
+        task("t1", { title: { en: "TODO: title" } }),
+        task("t2", { sources: [org], notes_for_review: [{ fact: "timing", issue: "one source", values: [{ value: "30 days", source: "org" }] }] }),
+      ]),
+    );
     expect(r.errors).toEqual([]);
     expect(r.warnings.map((w) => `${w.kind}:${w.id}:${w.message}`)).toEqual([
       "task:t1:unverified (1 TODO placeholder)",
-      "task:t2:unverified",
+      "task:t2:unverified (1 note for review)",
       "document:d1:unverified",
     ]);
-    expect(r.stats.unverifiedTasks).toBe(2);
-    expect(r.stats.unverifiedDocuments).toBe(1);
+    expect(r.stats.taskLevels).toEqual({ unverified: 2, source_checked: 0, human_verified: 0 });
+    expect(r.stats.documentLevels).toEqual({ unverified: 1, source_checked: 0, human_verified: 0 });
   });
 
-  it("accepts a fully verified task without warnings for it", () => {
-    const r = validateContent(bundle([task("t1", filled)]));
-    expect(r.errors).toEqual([]);
-    expect(r.warnings.filter((w) => w.id === "t1")).toEqual([]);
+  it("source_checked: accepted with 2 publishers per fact, one of them Hebrew official or law", () => {
+    expect(errs(checked())).toEqual([]);
+    expect(errs(checked({ sources: [law, org], fact_sources: allFacts(["law", "org"]) }))).toEqual([]);
+    expect(errs(checked({ sources: [heOfficial, kz], fact_sources: allFacts(["gov_he", "kz"]) }))).toEqual([]);
   });
 
-  it("rejects verified: true without sources, date, verifier, or with TODOs left", () => {
-    const r = validateContent(
-      bundle([task("t1", { verified: true, verified_by: null, last_verified: null, sources: [], cost: { en: "TODO: cost" } })]),
-    );
-    expect(messages(r)).toEqual(
+  it("source_checked: two pages from one publisher count as one", () => {
+    const e = errs(checked({ sources: [heOfficial, enOfficial], fact_sources: allFacts(["gov_he", "gov_en"]) }));
+    expect(e).toContain('source_checked: "timing" needs sources from 2+ different publishers (has 1: gov)');
+  });
+
+  it("source_checked: needs a law text or Hebrew official source", () => {
+    const e = errs(checked({ sources: [enOfficial, org, kz], fact_sources: allFacts(["gov_en", "org", "kz"]) }));
+    expect(e).toContain('source_checked: "applies_if" needs at least one law text or Hebrew official source');
+  });
+
+  it("source_checked: every fact the task has needs sources", () => {
+    const e = errs(checked({ cost: { en: "Free" }, documents: ["d1"] }));
+    expect(e).toEqual(
       expect.arrayContaining([
-        "verified: true requires at least one source",
-        "verified: true requires last_verified",
-        "verified: true requires verified_by",
-        "verified: true but 1 TODO placeholder(s) remain",
+        'source_checked: "cost" needs sources from 2+ different publishers (has 0)',
+        'source_checked: "documents" needs at least one law text or Hebrew official source',
       ]),
     );
+  });
+
+  it("source_checked: no TODOs and no open review notes", () => {
+    expect(errs(checked({ cost: { en: "TODO: cost" }, fact_sources: { ...allFacts(["gov_he", "org"]), cost: ["gov_he", "org"] } }))).toContain(
+      "source_checked but 1 TODO placeholder(s) remain",
+    );
+    expect(errs(checked({ notes_for_review: [{ fact: "timing", issue: "sources disagree" }] }))).toContain(
+      "source_checked but 1 note(s) for review remain; it must stay unverified",
+    );
+  });
+
+  it("archive copies count only if the snapshot is recent; they need archived_from and the snapshot date", () => {
+    const arch = (snapshot: string | null) =>
+      src("arch", { url: "https://web.archive.org/web/2026/https://www.gov.il/he/x", archived_from: "https://www.gov.il/he/x", kind: "official", language: "he", publisher: "gov", last_updated: snapshot });
+    expect(errs(checked({ sources: [arch("2026-06-01"), org], fact_sources: allFacts(["arch", "org"]) }))).toEqual([]);
+    const old = errs(checked({ sources: [arch("2025-06-01"), org], fact_sources: allFacts(["arch", "org"]) }));
+    expect(old).toContain('source_checked: "timing" needs sources from 2+ different publishers (has 1: nbn)');
+    const undated = errs(task("t1", { sources: [arch(null)] }));
+    expect(undated).toContain('source "arch" is an archive copy: last_updated must hold the snapshot date');
+    const noOrigin = errs(task("t1", { sources: [{ ...arch("2026-06-01"), archived_from: undefined }] }));
+    expect(noOrigin).toContain('source "arch" is an archive copy: archived_from (the original URL) is required');
+    expect(errs(task("t1", { sources: [src("x", { archived_from: "https://a.example/" })] }))).toContain(
+      'source "x" has archived_from but its url is not a web.archive.org snapshot',
+    );
+  });
+
+  it("dead links are errors at every level", () => {
+    const deadUrls = new Set(["https://example.org/org"]);
+    expect(errs(task("t1", { sources: [org] }), { deadUrls })).toContain(
+      'source "org" links to a dead page (https://example.org/org); find a working source',
+    );
+  });
+
+  it("fact_sources and review notes must point at real sources and facts", () => {
+    const e = errs(
+      task("t1", {
+        sources: [org],
+        fact_sources: { timing: ["ghost"], cost: ["org"] },
+        notes_for_review: [{ fact: "timing", issue: "x", values: [{ value: "1", source: "nope" }] }],
+      }),
+    );
+    expect(e).toEqual(
+      expect.arrayContaining([
+        'fact_sources.timing refers to unknown source "ghost"',
+        'fact_sources lists "cost", which this task does not have',
+        'notes_for_review (timing) refers to unknown source "nope"',
+      ]),
+    );
+    expect(errs(task("t1", { sources: [org, org] }))).toContain('duplicate source id "org"');
+  });
+
+  it("human_verified needs verified_by, last_verified, a source and no TODO; those fields are only for it", () => {
+    expect(errs(task("t1", { verification: "human_verified", verified_by: "Owner", last_verified: "2026-12-01", sources: [org] }))).toEqual([]);
+    expect(errs(task("t1", { verification: "human_verified", cost: { en: "TODO" } }))).toEqual(
+      expect.arrayContaining([
+        "human_verified requires verified_by",
+        "human_verified requires last_verified",
+        "human_verified requires at least one source",
+        "human_verified but 1 TODO placeholder(s) remain",
+      ]),
+    );
+    expect(errs(task("t1", { verified_by: "Me" }))).toContain("verified_by / last_verified are only for human_verified (set by the content owner)");
+  });
+
+  it("rejects an unknown level and unknown fact names", () => {
+    expect(errs(task("t1", { verification: "verified" })).join("\n")).toMatch(/verification must be equal to one of the allowed values/);
+    expect(errs(task("t1", { fact_sources: { deadline: [] } })).join("\n")).toMatch(/fact_sources must match pattern|property name must be valid|must be equal to one of the allowed values/);
   });
 
   it("countTodos walks nested values", () => {

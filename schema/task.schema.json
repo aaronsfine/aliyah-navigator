@@ -4,36 +4,86 @@
   "title": "Task",
   "type": "object",
   "required": [
-    "id", "title", "category", "summary", "steps", "applies_if", "priority",
-    "timing", "requires", "documents", "verified", "verified_by", "last_verified", "sources"
+    "id",
+    "title",
+    "category",
+    "summary",
+    "steps",
+    "applies_if",
+    "priority",
+    "timing",
+    "requires",
+    "documents",
+    "verification",
+    "verified_by",
+    "last_verified",
+    "sources"
   ],
   "additionalProperties": false,
   "properties": {
-    "id": { "$ref": "common.schema.json#/definitions/id" },
-    "title": { "$ref": "common.schema.json#/definitions/localized" },
-    "category": {
-      "enum": ["id-docs", "health", "tax", "housing", "banking", "benefits", "army", "work", "family", "transport", "education"]
+    "id": {
+      "$ref": "common.schema.json#/definitions/id"
     },
-    "summary": { "$ref": "common.schema.json#/definitions/localized" },
+    "title": {
+      "$ref": "common.schema.json#/definitions/localized"
+    },
+    "category": {
+      "enum": [
+        "id-docs",
+        "health",
+        "tax",
+        "housing",
+        "banking",
+        "benefits",
+        "army",
+        "work",
+        "family",
+        "transport",
+        "education"
+      ]
+    },
+    "summary": {
+      "$ref": "common.schema.json#/definitions/localized"
+    },
     "steps": {
       "type": "array",
       "minItems": 1,
-      "items": { "$ref": "common.schema.json#/definitions/localized" }
+      "items": {
+        "$ref": "common.schema.json#/definitions/localized"
+      }
     },
-    "applies_if": { "$ref": "common.schema.json#/definitions/jsonLogic" },
+    "applies_if": {
+      "$ref": "common.schema.json#/definitions/jsonLogic"
+    },
     "age_on": {
-      "enum": ["arrival", "today", "window_start"],
+      "enum": [
+        "arrival",
+        "today",
+        "window_start"
+      ],
       "description": "Which date ages in applies_if / notes_if are computed on. arrival (default) = the arrival date; today = the day the checklist is built; window_start = the day this task's window opens. Only allowed when a rule uses an age variable."
     },
     "priority": {
       "anyOf": [
-        { "enum": ["critical", "important", "optional"] },
-        { "$ref": "common.schema.json#/definitions/todo" }
+        {
+          "enum": [
+            "critical",
+            "important",
+            "optional"
+          ]
+        },
+        {
+          "$ref": "common.schema.json#/definitions/todo"
+        }
       ]
     },
     "timing": {
       "type": "object",
-      "required": ["anchor", "offset_days", "hard_deadline"],
+      "required": [
+        "anchor",
+        "offset_days",
+        "hard_deadline"
+      ],
       "additionalProperties": false,
       "properties": {
         "anchor": {
@@ -43,81 +93,199 @@
         },
         "fixed_date": {
           "anyOf": [
-            { "type": "string", "format": "date" },
-            { "$ref": "common.schema.json#/definitions/todo" }
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "$ref": "common.schema.json#/definitions/todo"
+            }
           ]
         },
         "offset_days": {
           "type": "object",
-          "required": ["from", "to"],
+          "required": [
+            "from",
+            "to"
+          ],
           "additionalProperties": false,
           "description": "Window relative to the anchor, in days. Signed: negative = before the anchor (e.g. pre-arrival tasks). from <= to.",
           "properties": {
             "from": {
-              "anyOf": [{ "type": "integer" }, { "$ref": "common.schema.json#/definitions/todo" }]
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "$ref": "common.schema.json#/definitions/todo"
+                }
+              ]
             },
             "to": {
-              "anyOf": [{ "type": "integer" }, { "$ref": "common.schema.json#/definitions/todo" }]
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "$ref": "common.schema.json#/definitions/todo"
+                }
+              ]
             }
           }
         },
         "hard_deadline": {
-          "anyOf": [{ "type": "boolean" }, { "$ref": "common.schema.json#/definitions/todo" }],
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "$ref": "common.schema.json#/definitions/todo"
+            }
+          ],
           "description": "true = legal deadline; false = recommended timing."
         }
       },
-      "if": { "properties": { "anchor": { "const": "fixed_date" } } },
-      "then": { "required": ["fixed_date"] },
-      "else": { "not": { "required": ["fixed_date"] } }
+      "if": {
+        "properties": {
+          "anchor": {
+            "const": "fixed_date"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "fixed_date"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "fixed_date"
+          ]
+        }
+      }
     },
     "requires": {
       "type": "array",
       "uniqueItems": true,
       "description": "Ordering-only prerequisites (no timing implied). Timing links use timing.anchor = task:<id>.",
-      "items": { "$ref": "common.schema.json#/definitions/id" }
+      "items": {
+        "$ref": "common.schema.json#/definitions/id"
+      }
     },
     "documents": {
       "type": "array",
       "uniqueItems": true,
-      "items": { "$ref": "common.schema.json#/definitions/id" }
+      "items": {
+        "$ref": "common.schema.json#/definitions/id"
+      }
     },
     "where": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "office": { "$ref": "common.schema.json#/definitions/localized" },
+        "office": {
+          "$ref": "common.schema.json#/definitions/localized"
+        },
         "online_url": {
           "anyOf": [
-            { "type": "string", "format": "uri" },
-            { "$ref": "common.schema.json#/definitions/todo" }
+            {
+              "type": "string",
+              "format": "uri"
+            },
+            {
+              "$ref": "common.schema.json#/definitions/todo"
+            }
           ]
         },
         "appointment_required": {
-          "anyOf": [{ "type": "boolean" }, { "$ref": "common.schema.json#/definitions/todo" }]
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "$ref": "common.schema.json#/definitions/todo"
+            }
+          ]
         }
       }
     },
-    "cost": { "$ref": "common.schema.json#/definitions/localized" },
+    "cost": {
+      "$ref": "common.schema.json#/definitions/localized"
+    },
     "notes_if": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["when", "text"],
+        "required": [
+          "when",
+          "text"
+        ],
         "additionalProperties": false,
         "properties": {
-          "when": { "$ref": "common.schema.json#/definitions/jsonLogic" },
-          "text": { "$ref": "common.schema.json#/definitions/localized" }
+          "when": {
+            "$ref": "common.schema.json#/definitions/jsonLogic"
+          },
+          "text": {
+            "$ref": "common.schema.json#/definitions/localized"
+          }
         }
       }
     },
-    "verified": { "type": "boolean" },
-    "verified_by": { "type": ["string", "null"] },
+    "verification": {
+      "$ref": "common.schema.json#/definitions/verificationLevel"
+    },
+    "verified_by": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "human_verified only: who verified it (the content owner)."
+    },
     "last_verified": {
-      "anyOf": [{ "type": "null" }, { "type": "string", "format": "date" }]
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "format": "date"
+        }
+      ],
+      "description": "human_verified only."
     },
     "sources": {
       "type": "array",
-      "items": { "$ref": "common.schema.json#/definitions/source" }
+      "items": {
+        "$ref": "common.schema.json#/definitions/source"
+      }
+    },
+    "notes_for_review": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/definitions/noteForReview"
+      },
+      "description": "Facts with one source, or sources that disagree."
+    },
+    "fact_sources": {
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/definitions/factSources"
+        }
+      ],
+      "propertyNames": {
+        "enum": [
+          "applies_if",
+          "timing",
+          "cost",
+          "where",
+          "documents",
+          "steps",
+          "notes_if"
+        ]
+      },
+      "type": "object",
+      "description": "Fact name -> ids of sources confirming it. Needed for every fact the item has before it can be source_checked."
     }
   }
 }

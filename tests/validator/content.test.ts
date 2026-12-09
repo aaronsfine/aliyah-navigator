@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { loadContent } from "../../scripts/lib/load-content";
 import { validateContent } from "../../src/content/validate";
+import { deadUrlsFrom, REPORT_PATH } from "../../scripts/check-links";
 import { validateAnswers } from "../../src/content/answers";
 import type { Question } from "../../src/content/types";
 
@@ -10,25 +11,26 @@ const contentDir = join(dirname(fileURLToPath(import.meta.url)), "../../content"
 
 describe("repository content", () => {
   const { bundle, problems } = loadContent(contentDir);
-  const result = validateContent(bundle);
+  const result = validateContent(bundle, { deadUrls: deadUrlsFrom(REPORT_PATH) });
 
   it("parses and validates with no errors", () => {
     expect(problems).toEqual([]);
     expect(result.errors).toEqual([]);
   });
 
-  it("has the MVP questionnaire (6–8 questions), sensitive ones skippable", () => {
+  it("has a questionnaire of reasonable length, sensitive questions skippable", () => {
+    // Cap raised from 8 in C1: real rules need more information. Keep it short; every
+    // question beyond the MVP must be optional.
     const qs = bundle.questions.map((f) => f.data as { id: string; sensitive: boolean; required: boolean });
     expect(qs.length).toBeGreaterThanOrEqual(6);
-    expect(qs.length).toBeLessThanOrEqual(8);
+    expect(qs.length).toBeLessThanOrEqual(25);
     for (const q of qs.filter((x) => x.sensitive)) expect(q.required, q.id).toBe(false);
   });
 
-  it("no task or document is marked verified without the owner's sign-off", () => {
-    // Guard for placeholder content: anything verified must have passed the verification checks above.
+  it("human_verified always carries the owner's sign-off", () => {
     for (const f of [...bundle.tasks, ...bundle.documents]) {
-      const d = f.data as { verified: boolean; verified_by: string | null };
-      if (d.verified) expect(d.verified_by, f.file).toBeTruthy();
+      const d = f.data as { verification: string; verified_by: string | null };
+      if (d.verification === "human_verified") expect(d.verified_by, f.file).toBeTruthy();
     }
   });
 
