@@ -53,7 +53,6 @@ sources:
     language: he
     last_updated: null
     fetched: 2026-12-09
-    translation_url: "https://www.btl.gov.il/English%20Homepage/Benefits/Unemployment%20Insurance/Pages/Conditionsofeligibility.aspx"
 fact_sources:
   applies_if: [kz_btl_self_employed_file]
   timing: [kz_btl_self_employed_file]
