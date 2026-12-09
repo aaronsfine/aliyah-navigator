@@ -27,7 +27,7 @@ committed (it lives in the gitignored `.fetch-cache/`).
 3. **No single source is automatically right**, government included. For each fact, try to get
    at least two independent publishers (two pages of one organization count as one), and at
    least one of them law/regulation/procedure text or a Hebrew official page.
-4. **Source priority:** law and regulation text (Knesset, Nevo, procedure documents) is the
+4. **Source priority:** law and regulation text (Knesset, Wikisource, procedure documents; not Nevo, see rule 7) is the
    highest authority. Then official sites (gov.il, btl.gov.il, municipalities), Kol Zchut
    (Hebrew first; follow its citations to the law), and organizations (nbn.org.il incl.
    Aliyahpedia and per-status guides, Yad L'Olim, Blue & White Finance, Easy Aliyah help center,
