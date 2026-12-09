@@ -38,6 +38,9 @@ notes_if:
   - when: { "==": [{ "var": "status_in_israel" }, true] }
     text:
       en: "If you became an oleh while already in Israel (for example after arriving as a tourist), you can register once the Ministry of Aliyah issues your Teudat Oleh. The 90 days then count from the day you received oleh status."
+  - when: { "in": [{ "var": "aliyah_basis" }, ["ezrach_oleh", "katin_chozer"]] }
+    text:
+      en: "As an ezrach oleh or katin chozer you are insured as a new oleh, but you must first register with a Ministry of Aliyah representative so that Bituach Leumi recognizes your residency."
   - when: { "some": [{ "var": "children_ages" }, { "<": [{ "var": "" }, 18] }] }
     text:
       en: "Children under 18 are not registered on their own: they are registered together with a parent. Bituach Leumi assigns a child to the fund of the parent who receives the child allowance."
@@ -46,12 +49,23 @@ verified_by: null
 last_verified: null
 notes_for_review:
   - fact: notes_if
+    issue: "single source: the MoIA registration step for ezrach oleh and katin chozer (so Bituach Leumi recognizes residency) is from the MoIA definitions page only (gov-il pass 1)"
+  - fact: notes_if
     issue: "sources disagree (law wins): for people who received oleh status in Israel, the 90 days count from the status date (law, BTL) or from arrival (Kol Zchut). The note follows the law."
     values:
       - { value: "90 days from the day oleh status was received", source: nhi_law }
       - { value: "90 days from the day oleh status was received", source: btl_registration_olim }
       - { value: "90 days from arrival in Israel", source: kz_health_fund_registration }
 sources:
+  # Read in a browser by a separate session at the owner's request (docs/research/gov-il-pass-1.md).
+  - id: gov_aliyah_eligibility_definitions
+    url: "https://www.gov.il/he/pages/eligibility_for_assistance_definitions"
+    title: "Eligibility for assistance: definitions (Ministry of Aliyah and Integration, Hebrew)"
+    publisher: gov_aliyah
+    kind: official
+    language: he
+    last_updated: 2026-11-01
+    fetched: 2026-12-09
   - id: btl_olim_health_registration
     url: "https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/rishum.aspx"
     title: "רישום לקופת חולים ותשלום דמי ביטוח - עולים חדשים"
@@ -165,4 +179,4 @@ fact_sources:
   # Status changers (health F7; btl F3; law s.3A(b)(5) counts from the oleh certificate) and
   # children with a parent (health F1; BTL children page). Kol Zchut counts the status changers'
   # 90 days from arrival in Israel; the law and BTL count from the status, and the law wins.
-  notes_if: [btl_olim_health_registration, btl_registration_children, nhi_law, kz_health_fund_registration]
+  notes_if: [btl_olim_health_registration, btl_registration_children, nhi_law, kz_health_fund_registration, gov_aliyah_eligibility_definitions]

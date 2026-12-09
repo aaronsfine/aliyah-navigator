@@ -54,6 +54,15 @@ verification: unverified
 verified_by: null
 last_verified: null
 sources:
+  # Read in a browser by a separate session at the owner's request (docs/research/gov-il-pass-1.md).
+  - id: gov_aliyah_eligibility_definitions
+    url: "https://www.gov.il/he/pages/eligibility_for_assistance_definitions"
+    title: "Eligibility for assistance: definitions (Ministry of Aliyah and Integration, Hebrew)"
+    publisher: gov_aliyah
+    kind: official
+    language: he
+    last_updated: 2026-11-01
+    fetched: 2026-12-09
   - id: kz_sal_klita
     url: "https://www.kolzchut.org.il/he/%D7%A1%D7%9C_%D7%A7%D7%9C%D7%99%D7%98%D7%94"
     title: "סל קליטה"
@@ -143,6 +152,7 @@ notes_for_review:
     issue: "sources disagree on the katin chozer prior-stay rule (the booklet is older but official; procedure 1.001 also mentions a 4-month yearly allowance, but its snapshot is more than 12 months old)"
     values:
       - { value: "up to 4 months in Israel per calendar year before status", source: moia_absorption_basket_booklet }
+      - { value: "for the katin chozer definition, visits of under 122 days per calendar year don't count as returning (2026-11-01)", source: gov_aliyah_eligibility_definitions }
       - { value: "less than one year in Israel in total before aliyah", source: nbn_rights_benefits }
   - fact: notes_if
     issue: "the 3-7 / 7+ year rule comes from procedure 1.001, whose snapshot (2025-10-30) is more than 12 months old; NBN states it as 'no more than 3 years in Israel in the 7 years before aliyah'"

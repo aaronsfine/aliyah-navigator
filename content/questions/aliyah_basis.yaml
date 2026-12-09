@@ -8,11 +8,16 @@ sensitive: false
 # Categories from docs/research/status-ids.md (status_categories) and docs/research/questions.md:
 # oleh: Law of Return ss.1-4A (incl. family members under 4A; adult children making aliyah with
 #   their parents; former A/1 holders now making aliyah). ezrach_oleh: Citizenship Law s.4(a)(2), NBN.
-# katin_chozer: NBN (the ministry's definition page could not be fetched).
+# katin_chozer: NBN. Ministry of Aliyah definitions (gov.il eligibility_for_assistance_definitions,
+#   read in a browser, docs/research/gov-il-pass-1.md): oleh = status under the Law of Return
+#   (for MoIA help: 17+ on the status date, not 5+ years in Israel in the 12 years before);
+#   ezrach oleh = born abroad to an Israeli-citizen parent, would have been an oleh if not a
+#   citizen; katin chozer = left before 14 with a parent (or joined one abroad), back at 17+
+#   after at least 4 years abroad.
 # not_covered: returning residents and others are out of scope for v1 (owner decision).
 options:
   - { value: oleh, label: { en: "New immigrant (oleh) under the Law of Return, including a family member of a Jew" } }
-  - { value: ezrach_oleh, label: { en: "Israeli citizen born abroad, coming to live in Israel for the first time (ezrach oleh)" } }
-  - { value: katin_chozer, label: { en: "Israeli citizen who left Israel as a child with a parent and is coming back (katin chozer)" } }
+  - { value: ezrach_oleh, label: { en: "Israeli citizen born abroad to an Israeli parent, coming to live in Israel for the first time (ezrach oleh)" } }
+  - { value: katin_chozer, label: { en: "Israeli citizen who left Israel with a parent at 14 or younger and is coming back at 17 or older, after at least 4 years abroad (katin chozer)" } }
   - { value: not_covered, label: { en: "Something else (returning resident, temporary resident, other): not covered yet" } }
   - { value: unsure, label: { en: "Not sure" }, unknown: true }

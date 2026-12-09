@@ -12,7 +12,8 @@ steps:
   - { en: "At the meeting you get the dates of your absorption basket payments, information about ulpan and a referral, and information about local services." }
   - { en: "If your bank details change later, tell the Ministry of Aliyah straight away. Kol Zchut advises not changing your account in the first years." }
 # All three v1 statuses get a Teudat Oleh or Teudat Zakaut and open a file (NBN post-aliyah guide;
-# Kol Zchut "sal klita"; MoIA absorption basket booklet). not_covered selects nothing.
+# Kol Zchut "sal klita"; MoIA absorption basket booklet). The MoIA definitions page (Hebrew,
+# gov-il pass 1) defines all three as eligible for its assistance. not_covered selects nothing.
 applies_if: { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
 priority: important
 # No official deadline. Sources say to open the account and give MoIA the details in the first
@@ -29,16 +30,29 @@ where:
 notes_if:
   - when: { "==": [{ "var": "status_in_israel" }, true] }
     text: { en: "If you received your status in Israel (for example as a former A-1 holder), you collect your Teudat Oleh or Teudat Zakaut itself at this meeting. You did not get the Note of Future Bank Account at the airport." }
-  - when: { "in": [{ "var": "aliyah_basis" }, ["ezrach_oleh", "katin_chozer"]] }
-    text: { en: "Ezrach oleh and katin chozer: also bring your Israeli passport." }
-  - when: { "or": [{ "==": [{ "var": "aliyah_basis" }, "katin_chozer"] }, { "==": [{ "var": "status_in_israel" }, true] }] }
-    text: { en: "Katin chozer and former A-1 holders: also bring passport photos. If your status was not approved abroad by the Jewish Agency, bring a Population Authority printout of your entries to and exits from Israel." }
+  - when: { "==": [{ "var": "aliyah_basis" }, "ezrach_oleh"] }
+    text: { en: "Ezrach oleh: the Ministry of Aliyah asks for an updated Teudat Zehut and your passports, or other proof of how long your past visits to Israel were. NBN also says to bring your Israeli passport." }
+  - when: { "==": [{ "var": "aliyah_basis" }, "katin_chozer"] }
+    text: { en: "Katin chozer: the Ministry of Aliyah asks for an updated Teudat Zehut, a passport showing that you left Israel before age 14, proof that you lived abroad continuously, and your parents' departure dates. NBN also says to bring your Israeli passport and passport photos." }
+  - when: { "==": [{ "var": "status_in_israel" }, true] }
+    text: { en: "Former A-1 holders and others who received status in Israel: NBN says to bring passport photos, and, if your status was not approved abroad by the Jewish Agency, a Population Authority printout of your entries to and exits from Israel." }
+  - when: { "==": [{ "var": "aliyah_basis" }, "oleh"] }
+    text: { en: "For Ministry of Aliyah assistance, an oleh must be 17 or older on the day they receive status, and must not have lived in Israel for 5 years or more in the 12 years before. The Ministry checks this when it opens your file." }
   - when: { "==": [{ "var": "marital_status" }, "married"] }
     text: { en: "If your spouse is an Israeli, a veteran oleh or a returning resident, they can be added to a joint Teudat Oleh at this meeting." }
 verification: unverified
 verified_by: null
 last_verified: null
 sources:
+  # Read in a browser by a separate session at the owner's request (docs/research/gov-il-pass-1.md).
+  - id: gov_aliyah_eligibility_definitions
+    url: "https://www.gov.il/he/pages/eligibility_for_assistance_definitions"
+    title: "Eligibility for assistance: definitions (Ministry of Aliyah and Integration, Hebrew)"
+    publisher: gov_aliyah
+    kind: official
+    language: he
+    last_updated: 2026-11-01
+    fetched: 2026-12-09
   - id: nbn_post_aliyah_guides
     url: "https://www.nbn.org.il/making-aliyah/the-aliyah-process/post-aliyah-guides/"
     title: "Your First Steps After Making Aliyah"
@@ -73,12 +87,12 @@ sources:
     fetched: 2026-12-09
     archived_from: "https://www.gov.il/BlobFolder/generalpage/firststeps_guides_tuota/he/SAL_KLITA_eng_WEB.pdf"
 fact_sources:
-  applies_if: [kz_sal_klita, moia_absorption_basket_booklet, nbn_post_aliyah_guides]
+  applies_if: [gov_aliyah_eligibility_definitions, kz_sal_klita, moia_absorption_basket_booklet, nbn_post_aliyah_guides]
   timing: [kz_sal_klita, moia_absorption_basket_booklet, nbn_post_aliyah_guides]
   steps: [nbn_post_aliyah_guides, kz_sal_klita, moia_absorption_basket_booklet, kz_moia]
   documents: [nbn_post_aliyah_guides, moia_absorption_basket_booklet]
   where: [kz_moia, moia_absorption_basket_booklet, nbn_post_aliyah_guides]
-  notes_if: [nbn_post_aliyah_guides]
+  notes_if: [gov_aliyah_eligibility_definitions, nbn_post_aliyah_guides]
 notes_for_review:
   - fact: timing
     issue: "no source gives a deadline for the first MoIA meeting; sources say only 'in the first days after arrival'. The 0-14 day window after opening the bank account is our reading"
@@ -91,6 +105,4 @@ notes_for_review:
   - fact: where
     issue: "appointment_required rests on NBN only; the opening hours and languages are Kol Zchut only (the booklet confirms the phone number); the branch list on gov.il is unfetchable"
   - fact: notes_if
-    issue: "the extra documents for EO/KC/former A-1 and the joint Teudat Oleh for a spouse are NBN only"
-  - fact: applies_if
-    issue: "the English booklet is not a Hebrew official page; no law or Hebrew official source confirms which statuses open a file (gov.il eligibility definitions unfetchable)"
+    issue: "single source per detail: the EO and KC document lists and the oleh age / prior-stay test are the MoIA definitions page only (gov-il pass 1); the extra items NBN adds (Israeli passport, photos, entries-and-exits printout for former A-1) and the joint Teudat Oleh for a spouse are NBN only"
