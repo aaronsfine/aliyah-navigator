@@ -102,7 +102,7 @@ notes_for_review:
       - { value: "the Hebrew University's foreign-degree unit", source: bar_olim_file_procedure }
       - { value: "recognised by the Hebrew University law faculty", source: nbn_lawyer }
   - fact: steps
-    issue: "sources disagree (WORK-8): how much practice abroad lets the Bar shorten the internship. The law text is shown first; both are given, with advice to ask"
+    issue: "sources disagree (WORK-10): how much practice abroad lets the Bar shorten the internship. The law text is shown first; both are given, with advice to ask"
     values:
       - { value: "2+ years of practice abroad; not under 6 months (s.35, revision 2026-08-25)", source: bar_association_law }
       - { value: "4+ years of practice abroad (2024 amendment 44); not under 6 months", source: gov_aliyah_regulated_professions }

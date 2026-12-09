@@ -31,9 +31,28 @@ request; notes in `docs/research/gov-il-pass-1.md`, sources in `docs/sources.md`
 | Ministry of Aliyah eligibility definitions, chapters 2, 4, 6 (ranked row 9) | Read. Official tests for oleh, ezrach oleh and katin chozer, applied to `aliyah_basis`, `moia_open_file`, `health_register_fund`. Chapters 3, 5, 7-9 not read. |
 | Hebrew "Guide for the New Immigrant" PDF (ranked row 1) | Not read: the browser's PDF viewer exposes no text; needs a download. |
 
+**Pass 2 (2026-12-09)**, read the same way at the owner's request; notes in
+`docs/research/gov-il-pass-2.md`:
+
+| Page | Result |
+|---|---|
+| Population Authority fee table `fees_and_payments` (ranked row 7) | Read. ID card, passport and teudat maavar fees; the teudat maavar fee disagrees with its service page (ID-9). |
+| Population Authority biometric ID service (first card for olim, and at 16) | Read. Official timing, documents, office, delivery and cost for the ID-card tasks. |
+| Population Authority teudat maavar service | Read. Steps, HFD delivery, 5-year validity; fee conflict ID-9. |
+| Population Authority status change from tourist to oleh | Read. Office, documents (apostille, translation), free application. |
+| Ministry of Aliyah, after a status change: eligibility check | Read. New step in `change_status_in_israel`. |
+| Ministry of Transport licence conversion (new olim) | Read. TRANSPORT-3 settled by its exclusion list; disagrees with the regulation on TRANSPORT-1 and TRANSPORT-2 (law shown). |
+| Ministry of Aliyah absorption basket (2026 tables) | Read. MOIA-3/4 answered with the official 2026 table. |
+| Ministry of Aliyah ulpan | Read. Deadline conflict MOIA-10 (18 months vs 10 years). |
+| Ministry of Aliyah 'nitmachim' income support | Read. The general dmei kiyum tables page was not read. |
+| Housing Ministry rent assistance (intro, chapter 3) | Read. MOIA-5 resolved; 2026 amounts. Chapters for earlier arrivals and seniors not read. |
+| Ministry of Aliyah regulated professions (ranked row 3) | Read for lawyers, CPAs, engineers/architects, psychologists and teachers; nurses, physicians and other health professions not extracted. |
+
 Still open after pass 1: customs procedure 10 and the customs eligibility-extension service
 (priority 2), whether ezrach oleh and katin chozer qualify for the 2026-2030 exemption (priority 3),
-and the electric-car comparison (CUSTOMS-2). The ranked list below is from the end of C1 and has
+and the electric-car comparison (CUSTOMS-2). After pass 2 also: gov.il PDFs (unreadable in the
+browser's viewer), the dmei kiyum tables, the Ministry of Aliyah personal area, and the
+rent-aid chapters for earlier arrivals and seniors. The ranked list below is from the end of C1 and has
 not been re-ranked.
 
 ## Ranked list

@@ -80,7 +80,7 @@ fact_sources:
   how_to_obtain: [gov_population_teudat_maavar, gov_population_fees, piba_procedure_3_3_0001, kz_passport_olim, kz_biometric_passport, nbn_passport, nbn_first_steps, nbn_glossary]
 notes_for_review:
   - fact: how_to_obtain
-    issue: "sources disagree (ID-1): the teudat maavar fee in the dated fee table vs the service page"
+    issue: "sources disagree (ID-9): the teudat maavar fee in the dated fee table vs the service page"
     values:
       - { value: "NIS 110 online (November-February), 145 online (March-October), 165 at the bureau; the same under 18 (fee table as of 1 January 2026)", source: gov_population_fees }
       - { value: "NIS 105 online (November-February), 135 online (March-October), 155 at the bureau; the same under 18 (no date shown)", source: gov_population_teudat_maavar }

@@ -27,22 +27,23 @@ under several section titles in the YAML; the first title is shown here.
 | Tel Aviv-Yafo municipality | `tel_aviv_muni` | 7 |
 | Bank of Israel | `boi` | 5 |
 | Shivat Zion | `shivat_zion` | 5 |
-| Ministry of Aliyah and Integration | `gov_aliyah` | 6 |
+| Ministry of Aliyah and Integration | `gov_aliyah` | 11 |
 | Ministry of Labor (incl. Registrar of Engineers and Architects) | `gov_labor` | 4 |
 | IDF | `idf` | 4 |
 | Jewish Agency | `jewish_agency` | 3 |
 | Leumit health fund | `leumit` | 3 |
 | Easy Aliyah | `easy_aliyah` | 2 |
 | Ministry of Health | `gov_health` | 2 |
-| Population and Immigration Authority | `gov_population` | 4 |
+| Population and Immigration Authority | `gov_population` | 8 |
 | Israel Bar Association | `israel_bar` | 2 |
 | Meuhedet health fund | `meuhedet` | 2 |
 | NITE (National Institute for Testing and Evaluation) | `nite` | 2 |
 | Clalit health fund | `clalit` | 1 |
-| Ministry of Transport | `gov_transport` | 1 |
+| Ministry of Transport | `gov_transport` | 2 |
+| Ministry of Construction and Housing | `gov_housing` | 1 |
 | Bank Leumi | `leumi` | 1 |
 | Maccabi health fund | `maccabi` | 1 |
-| **Total** | | **257** |
+| **Total** | | **268** |
 
 ### Kol Zchut (`kol_zchut`, 72)
 
@@ -965,8 +966,33 @@ under several section titles in the YAML; the first title is shown here.
   organization, en; last updated: not shown; fetched: 2026-12-09  
   Used by: `army_check_service_obligation`, `army_notify_marriage_or_parenthood`, `army_tzav_rishon_after_aliyah`
 
-### Ministry of Aliyah and Integration (`gov_aliyah`, 6)
+### Ministry of Aliyah and Integration (`gov_aliyah`, 11)
 
+- **Absorption basket, with the 2026 amount tables**  
+  <https://www.gov.il/he/pages/absorption_basket>  
+  official, he; last updated: 2026-11-05; fetched: 2026-12-09  
+  Read in a browser, one page at a time, by a separate session at the owner's request (C1.3; `docs/research/gov-il-pass-2.md`). Not checkable by `npm run check-links`.  
+  Used by: `moia_sal_klita`
+- **Hebrew study in ulpan**  
+  <https://www.gov.il/he/pages/ulpan_main>  
+  official, he; last updated: 2026-10-20; fetched: 2026-12-09  
+  Read in a browser, one page at a time, by a separate session at the owner's request (C1.3; `docs/research/gov-il-pass-2.md`). Not checkable by `npm run check-links`.  
+  Used by: `moia_ulpan`
+- **Income support for olim unable to work ('nitmachim')**  
+  <https://www.gov.il/he/pages/income_insurance_needy>  
+  official, he; last updated: 2026-06-11; fetched: 2026-12-09  
+  Read in a browser, one page at a time, by a separate session at the owner's request (C1.3; `docs/research/gov-il-pass-2.md`). Not checkable by `npm run check-links`. The general dmei kiyum tables page was not read.  
+  Used by: `moia_dmei_kiyum`
+- **After a change of status to oleh: eligibility check**  
+  <https://www.gov.il/he/pages/change-of-status-to-oleh>  
+  official, he; last updated: 2026-10-13; fetched: 2026-12-09  
+  Read in a browser, one page at a time, by a separate session at the owner's request (C1.3; `docs/research/gov-il-pass-2.md`). Not checkable by `npm run check-links`.  
+  Used by: `change_status_in_israel`
+- **Regulated professions for olim**  
+  <https://www.gov.il/he/pages/regulated_professions>  
+  official, he; last updated: 2026-10-19; fetched: 2026-12-09  
+  Read in a browser, one page at a time, by a separate session at the owner's request (C1.3; `docs/research/gov-il-pass-2.md`). Not checkable by `npm run check-links`. Nurses, physicians, investment and tax advisers and other health professions were not extracted.  
+  Used by: `work_license_lawyer`, `work_license_cpa`, `work_license_engineer_architect`, `work_license_psychologist`, `work_teaching_license`
 - **רפורמת המס לעולים חדשים: שאלות ותשובות**  
   <https://www.gov.il/he/pages/tax-reform-for-new-olim>  
   official, he; last updated: 2026-10-20 (published 2026-04-27); fetched: 2026-12-09  
@@ -1091,8 +1117,28 @@ under several section titles in the YAML; the first title is shown here.
   law, he; last updated: 2025-05-13; fetched: 2026-12-09  
   Used by: `work_license_physician`
 
-### Population and Immigration Authority (`gov_population`, 4)
+### Population and Immigration Authority (`gov_population`, 8)
 
+- **Fee table for registry, travel, visa and citizenship documents (amounts as of 1 January 2026)**  
+  <https://www.gov.il/he/pages/fees_and_payments>  
+  official, he; last updated: 2026-01-06; fetched: 2026-12-09  
+  Read in a browser, one page at a time, by a separate session at the owner's request (C1.3; `docs/research/gov-il-pass-2.md`). Not checkable by `npm run check-links`.  
+  Used by: `biometric_teudat_zehut`, `doc_teudat_zehut_sefach`, `child_teudat_zehut_at_16`, `child_teudat_zehut_turns_16`, `teudat_maavar_first`, `doc_teudat_maavar`, `israeli_passport_after_first_year`
+- **Biometric ID card: first card for olim, and first card at 16**  
+  <https://www.gov.il/he/service/biometric_smart_id_request>  
+  official, he; last updated: 2025-04-10; fetched: 2026-12-09  
+  Read in a browser, one page at a time, by a separate session at the owner's request (C1.3; `docs/research/gov-il-pass-2.md`). Not checkable by `npm run check-links`.  
+  Used by: `biometric_teudat_zehut`, `doc_teudat_zehut_sefach`, `doc_temporary_teudat_zehut`, `child_teudat_zehut_at_16`, `child_teudat_zehut_turns_16`, `doc_foreign_birth_certificate`, `doc_law_of_return_proof`
+- **Biometric teudat maavar**  
+  <https://www.gov.il/he/service/request_for_israeli_biometric_travel_document>  
+  official, he; last updated: not shown; fetched: 2026-12-09  
+  Read in a browser, one page at a time, by a separate session at the owner's request (C1.3; `docs/research/gov-il-pass-2.md`). Not checkable by `npm run check-links`. Its fee block disagrees with the fee table (ID-9).  
+  Used by: `teudat_maavar_first`, `doc_teudat_maavar`
+- **Status change from tourist to oleh**  
+  <https://www.gov.il/he/service/status_change_from_tourist_to_newcomer>  
+  official, he; last updated: 2026-05-19; fetched: 2026-12-09  
+  Read in a browser, one page at a time, by a separate session at the owner's request (C1.3; `docs/research/gov-il-pass-2.md`). Not checkable by `npm run check-links`.  
+  Used by: `change_status_in_israel`, `doc_foreign_birth_certificate`, `doc_law_of_return_proof`
 - **נוהל 2.18.0001 – נוהל הנפקת תעודת זהות ראשונה (לגילאי 16) (added in C1.1)**  
   <https://www.odata.org.il/dataset/af5291a3-98aa-4649-ace2-2e4109485d8f/resource/8e10e53e-1c11-4e0e-8349-eb76c3c0e6a2/download/2.18.0001.pdf>  
   law, he; last updated: 2021-04-18; fetched: 2026-12-09  
@@ -1157,12 +1203,25 @@ under several section titles in the YAML; the first title is shown here.
   organization, he; last updated: not shown; fetched: 2026-12-09  
   Used by: `health_activate_membership`, `health_supplementary_insurance`
 
-### Ministry of Transport (`gov_transport`, 1)
+### Ministry of Transport (`gov_transport`, 2)
 
+- **Converting a foreign driving licence (new olim branch)**  
+  <https://www.gov.il/he/service/convert_driving_license>  
+  official, he; last updated: 2026-10-26; fetched: 2026-12-09  
+  Read in a browser, one page at a time, by a separate session at the owner's request (C1.3; `docs/research/gov-il-pass-2.md`). Not checkable by `npm run check-links`. Disagrees with reg. 567א on what restarts the year (TRANSPORT-1) and describes a paid eye test for everyone (TRANSPORT-2).  
+  Used by: `transport_convert_license`, `doc_foreign_driving_license_history`
 - **תקנות התעבורה, התשכ"א–1961**  
   <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%AA%D7%A2%D7%91%D7%95%D7%A8%D7%94>  
   law, he; last updated: 2026-11-15; fetched: 2026-12-09  
   Used by: `transport_convert_license`
+
+### Ministry of Construction and Housing (`gov_housing`, 1)
+
+- **Rent assistance for olim (introduction and chapter 3, status from 1 March 2024)**  
+  <https://www.gov.il/he/pages/olim-rental-assistance>  
+  official, he; last updated: 2026-10-12; fetched: 2026-12-09  
+  Read in a browser, one page at a time, by a separate session at the owner's request (C1.3; `docs/research/gov-il-pass-2.md`). Not checkable by `npm run check-links`. The chapters for earlier arrivals and seniors were not read.  
+  Used by: `housing_rent_assistance_olim`
 
 ### Bank Leumi (`leumi`, 1)
 
@@ -1197,6 +1256,9 @@ From the "Hebrew vs English" sections of the notes files, plus the site-wide not
   C1.2: five gov.il HTML pages were read by hand in a browser, one at a time, by a separate
   session at the owner's request (`docs/research/gov-il-pass-1.md`); the owner treats them like
   any fetched source. They are listed under their publishers above.
+  C1.3: eleven more gov.il pages were read the same way (pass 2, `docs/research/gov-il-pass-2.md`).
+  The browser's PDF viewer exposes no text, so gov.il PDFs (such as the Hebrew Guide for the New
+  Immigrant) are still unread.
 - **Kol Zchut** removed all English content on 2 February 2023 (about 700 pages translated in
   2012-13); old `/en/` URLs redirect to a notice page or a general Hebrew page. No Kol Zchut source
   has an English counterpart. Its search and API are disallowed by robots.txt (`/w/*/index.php`);

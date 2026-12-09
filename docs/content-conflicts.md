@@ -1,4 +1,4 @@
-# Content conflicts (C1; updated in C1.1 and C1.2)
+# Content conflicts (C1; updated in C1.1, C1.2 and C1.3)
 
 One entry per conflict: two or more sources disagreeing about the **same** rule. Compiled from the
 "Conflicts" sections of the notes in `docs/research/`, `docs/research/pending-for-sources.md` and
@@ -33,15 +33,19 @@ Those that change a deadline, who is eligible, or money.
    reusable to day 110 (PIBA procedure, Kol Zchut, Jewish Agency) vs 120 days (NBN). Deadline.
    3 months shown.
 5. **TRANSPORT-1. What restarts the one year of driving on a foreign licence**: a stay abroad of 14
-   consecutive days before entry, under conditions (regulation) vs 6 full months abroad (NBN).
-   Deadline. No reset promised.
+   consecutive days before entry, under conditions (regulation, re-read in C1.3) vs 6 months abroad
+   (Ministry of Transport and Tax Authority pages, NBN). Deadline. Law shown; no reset promised.
 6. **BTL-2. Qualifying period for unemployment benefit**: 12 calendar months in the last 18, partial
    months count (law, BTL) vs 12 consecutive months or 300 days (NBN). Eligibility. Law shown.
-7. **MOIA-5. Rent assistance for arrivals from 1 March 2024**: until month 30 (Kol Zchut, NBN rights
-   page) vs up to four years (NBN rent page). Money. Month 30 shown, with a note.
+7. **MOIA-5. Rent assistance for arrivals from 1 March 2024**: resolved in C1.3. The Housing
+   Ministry page gives the 7th month for 24 months (month 30), as Kol Zchut and NBN's rights page
+   do; NBN's "four years" is outdated.
 8. **TAX-2. How to claim the 2026 exemption**: during the year on form 116ע or in the annual return
    (Tax Authority circular) vs only as a refund after the year (Kol Zchut). Money and timing.
    Circular shown.
+9. **MOIA-10. How long olim can start a free ulpan**: 18 months from aliyah (Kol Zchut, NBN) vs
+   tuition covered up to 10 years, tuition only after the first year (Ministry of Aliyah page).
+   Deadline. 18 months shown as the deadline, with a visible note.
 
 ## Status and ID documents (status-ids.md)
 
@@ -89,8 +93,14 @@ Those that change a deadline, who is eligible, or money.
 - Values: courier to the registered address, handed over with a code (Kol Zchut, 2026-08-24) vs
   courier in 7-10 business days and, further down the same page, pickup at a bureau within 10
   business days (NBN, 2026-07-27).
-- Shown: Kol Zchut (more recent and consistent; NBN's pickup text looks left over from the pilot).
-- Affects: `biometric_teudat_zehut`, `doc_teudat_zehut_sefach`.
+- C1.3: the Population Authority's service page (2025-04-10) (gov.il pass 2, read in a browser at the owner's request; `docs/research/gov-il-pass-2.md`): Israel Post registered mail to
+  the registered address, handed over with the delivery code; the nearest post office if no one is
+  home; the card arrives activated.
+- Shown: delivery to the registered address with a code (the official page and Kol Zchut agree;
+  "courier" and "Israel Post registered mail" are taken as the same delivery). NBN's pickup text is
+  not followed; the items stay unverified while it is listed.
+- Affects: `biometric_teudat_zehut`, `doc_teudat_zehut_sefach`, `child_teudat_zehut_at_16`,
+  `child_teudat_zehut_turns_16`.
 
 ### ID-7. Which parent attends a minor's first Teudat Zehut [status-ids C7]
 - Values: a parent attends only if the minor agrees to fingerprint storage (Kol Zchut, 2026-08-24)
@@ -112,6 +122,15 @@ Those that change a deadline, who is eligible, or money.
   shows the procedure copy is partly out of date.
 - Affects: `biometric_teudat_zehut` (already shows 10 years).
 
+### ID-9. Teudat maavar fee [C1.3]
+- Values: NIS 110 online (November-February), 145 online (March-October), 165 at the bureau, the
+  same under 18 (Population Authority fee table, updated 2026-01-06, amounts as of 2026-01-01) vs
+  NIS 105 / 135 / 155 (the Population Authority's teudat maavar service page, fee block undated).
+  Both (gov.il pass 2, read in a browser at the owner's request; `docs/research/gov-il-pass-2.md`). One publisher, so a single source either way.
+- Shown: the dated fee table, with a note giving the service page's figures. Soldiers and
+  national-service volunteers pay half (service page).
+- Affects: `teudat_maavar_first`, `doc_teudat_maavar`.
+
 ## Ministry of Aliyah (aliyah-ministry.md)
 
 ### MOIA-1. Restarting the absorption basket after a trip abroad
@@ -131,20 +150,26 @@ Those that change a deadline, who is eligible, or money.
 
 ### MOIA-3. Child age band in the basket tables
 - Values: 4-18 (Ministry of Aliyah booklet, 2024 figures) vs 4-17 (NBN calculator, 2026-03-18).
-- Shown: no amounts or bands; unresolved until the current gov.il basket table is read.
+- C1.3: the Ministry of Aliyah's basket page (2026-11-05) (gov.il pass 2, read in a browser at the owner's request; `docs/research/gov-il-pass-2.md`) gives 4-18.
+- Shown: 4-18 (official and newest).
 - Affects: `moia_sal_klita`.
 
 ### MOIA-4. Basket amounts
 - Values: 2024 official figures (booklet) vs 2026 NBN figures, which are internally inconsistent
   (single person 21,194 vs 21,694; 2025 vs 2026 header). Different years, so not a true conflict.
-- Shown: amounts left out.
+- C1.3: the Ministry of Aliyah's 2026 table (2026-11-05) (gov.il pass 2, read in a browser at the owner's request; `docs/research/gov-il-pass-2.md`): single 21,694, single parent
+  35,071, couple 41,359; children 0-4 12,831, 4-18 8,521, son or daughter 18-21 11,039; family of 6+
+  5,918; pre-retirement and retirement-age totals. It matches NBN's 2026 table except the 18-21
+  amount (NBN 11,300) and the band (MOIA-3).
+- Shown: the official 2026 table, in a note; the 18-21 difference stays in `notes_for_review`.
 - Affects: `moia_sal_klita`.
 
 ### MOIA-5. Rent assistance: how long, for arrivals from 1 March 2024
 - Values: until month 30 after aliyah (Kol Zchut 2025-03-02; NBN rights page 2026-03-25) vs up to four
   years (NBN rent-assistance page, 2025-09-03).
-- Shown: month 30 (earliest, two pages agree, and the most recently updated page says it), with the
-  later value in a note.
+- C1.3: the Housing Ministry page (2026-10-12) (gov.il pass 2, read in a browser at the owner's request; `docs/research/gov-il-pass-2.md`): from the 7th month after status, for 24
+  months.
+- Shown: **resolved**: month 7 to month 30. The "four years" value is no longer shown.
 - Affects: `housing_rent_assistance_olim`.
 
 ### MOIA-6. Dmei kiyum: late applications
@@ -173,6 +198,34 @@ Those that change a deadline, who is eligible, or money.
   up to 10 years (NBN, 2026-06).
 - Shown: not built (the notes say not to publish without an official source).
 - Affects: none (candidate `moia_business_support` dropped).
+
+### MOIA-10. How long olim can start a free ulpan [C1.3]
+- Values: 18 months from aliyah (Kol Zchut; NBN rights page) vs tuition covered up to 10 years from
+  aliyah, with only the tuition exemption (no living-cost help) for those who start after the first
+  year (Ministry of Aliyah ulpan page, 2026-10-20) (gov.il pass 2, read in a browser at the owner's request; `docs/research/gov-il-pass-2.md`). Possibly two different rights (living-cost
+  support vs tuition), but no source says so.
+- Shown: 18 months as the deadline (the earliest date), with a visible note giving the 10 years and
+  both sources (deadline rule).
+- Affects: `moia_ulpan`.
+
+### MOIA-11. Income support ('nitmachim'): single parents' ages [C1.3]
+- Values: aged 18-60, youngest child under 7 (Ministry of Aliyah nitmachim page, 2026-06-11)
+  (gov.il pass 2, read in a browser at the owner's request; `docs/research/gov-il-pass-2.md`) vs 18 to retirement age, youngest child up to 7 (Kol Zchut).
+- Shown: both, named, in the note.
+- Affects: `moia_dmei_kiyum`.
+
+### MOIA-12. The airport basket payment [C1.3]
+- Values: loaded onto a card at the airport (Ministry of Aliyah basket page, 2026-11-05) (gov.il pass 2, read in a browser at the owner's request; `docs/research/gov-il-pass-2.md`) vs
+  part in cash at the airport and the rest by bank transfer (the Ministry's own booklet, archived
+  2026-10-08, 2024 figures).
+- Shown: the newer page, with the booklet's description in brackets.
+- Affects: `moia_sal_klita`.
+
+### MOIA-13. Rent-assistance service line [C1.3]
+- Values: *8583 extension 3 (Housing Ministry page, 2026-10-12) (gov.il pass 2, read in a browser at the owner's request; `docs/research/gov-il-pass-2.md`) vs *2310 (Kol Zchut) vs *5442
+  (NBN).
+- Shown: all three, the official line first.
+- Affects: `housing_rent_assistance_olim`.
 
 ## Bituach Leumi (bituach-leumi.md)
 
@@ -358,14 +411,23 @@ Zchut 2026-08-17, shown with its year). Affects `tax_open_business_file`.
   6 full consecutive months abroad restart it (NBN, 2026-10-13). C1.2 data point: the Tax Authority
   customs guide (2026-10-21) also says one year from a "determining entry" after 6+ consecutive
   months abroad, matching NBN.
-- Shown: "one year from your entry"; the regulation is in a note and no reset is promised. Law wins.
+  C1.3: the Ministry of Transport's conversion page (2026-10-26) (gov.il pass 2, read in a browser at the owner's request; `docs/research/gov-il-pass-2.md`) also says one year from the
+  last entry after at least 6 consecutive months abroad. So two official pages now disagree with the
+  regulation. Reg. 567א was **re-read on 2026-12-09** (Wikisource transcription; the regulation was
+  last amended in 2018): a resident who was abroad for at least one continuous year in the 2 years
+  before the last entry may drive on a valid foreign licence for one year from that entry, and the
+  last entry is one preceded by 14 consecutive days abroad. That is what C1 recorded.
+- Shown: "one year from your entry"; the regulation is in a note naming the 6-month view of the
+  Ministry of Transport, the Tax Authority and NBN, and no reset is promised. Law wins.
 - Affects: `transport_convert_license`.
 
 ### TRANSPORT-2. Eye test for holders of a full licence for 5+ years [transport C2]
 - Values: exempt for classes 1, A, A1, A2, B (reg. 216(ג1)(1), revised 2026-11-15) vs an eye test is
   needed (NBN, 2026-10-13) vs may be needed (Kol Zchut, 2025-08-06).
-- Shown: the regulation's exemption, while keeping the optician visit (photo), which every applicant
-  makes in the online process.
+- C1.3: the Ministry of Transport's page (gov.il pass 2, read in a browser at the owner's request; `docs/research/gov-il-pass-2.md`) describes a paid eye test (and a free photo) at the
+  photo station for everyone, with no exemption mentioned.
+- Shown: the regulation's exemption (law wins), with a note that the photo station may still charge
+  for the test; the station visit (photo) stays.
 - Affects: `transport_convert_license`.
 
 ### TRANSPORT-3. Which licensing offices do conversions [transport C3]
@@ -373,7 +435,10 @@ Zchut 2026-08-17, shown with its year). Affects `tax_open_business_file`.
   2025-08-06) vs 15 offices including Be'er Sheva, Beit Shemesh, Dimona and Eilat (NBN article,
   2026-10-13) vs a list adding Carmiel, Kiryat Shmona, Ramla, Hadera and Rehovot and omitting Dimona
   (NBN branches page, 2026-05-19). No law source.
-- Shown: no office list; the official gov.il branch list is unfetchable.
+- C1.3: the Ministry of Transport's page (2026-10-26) (gov.il pass 2, read in a browser at the owner's request; `docs/research/gov-il-pass-2.md`): any licensing office except Beit
+  She'an, Safed, Yokneam, Daliyat al-Karmel, Kiryat Arba, Ariel, Ofakim and Rahat.
+- Shown: **settled** by that exclusion list (owner decision). It is single-publisher, so the task
+  stays unverified.
 - Affects: `transport_convert_license`.
 
 ### TRANSPORT-4. Driving test fee [transport C4]
@@ -381,6 +446,13 @@ Zchut 2026-08-17, shown with its year). Affects `tax_open_business_file`.
   Zchut agrees on 165, 2026-04-14) vs NIS 152 (NBN, 2026-10-13).
 - Shown: the regulation's figures. NBN's looks like an older fee.
 - Affects: `transport_convert_license`.
+
+### TRANSPORT-5. Proof of how long you held a licence [C1.3]
+- Values: a copy of the issuing authority's confirmation of the first issue date is enough, and none
+  is needed if the licence shows 5+ years (Ministry of Transport page, 2026-10-26, gov.il pass 2) vs
+  an original driving-history record (NBN, 2026-10-13).
+- Shown: both, the official page first.
+- Affects: `doc_foreign_driving_license_history`.
 
 Stale (transport C5): older guides gave a 3-year conversion window; the regulation and NBN give 5
 years. The old Jewish Agency page is dead, so it is not a source.
@@ -519,20 +591,26 @@ the same day. Affects `housing_arnona_oleh_discount`, `housing_mortgage_eligibil
 - Values: an official appointed by the Minister of Justice, with an appeals committee (Bar Association
   Law s.25(2), 25F, 2024 amendment, edited 2026-08-25) vs the Hebrew University's foreign-degree unit
   (Israel Bar, 2023-09-27; NBN, 2026-05-17).
-- Shown: the law. The Bar's page is probably out of date.
+- C1.3: the Ministry of Aliyah's regulated-professions page (2026-10-19) (gov.il pass 2, read in a browser at the owner's request; `docs/research/gov-il-pass-2.md`) says recognition of
+  foreign law degrees moved to the Ministry of Justice, agreeing with the law.
+- Shown: the law. The Bar's page and NBN are out of date.
 - Affects: `work_license_lawyer`.
 
 ### WORK-5. Exemption from the bar exam [work C5]
 - Values: 5+ years as a lawyer or judge, or 7+ years' recognised practice, and the internship within
   10 years of aliyah (at least for the last group) (law s.38(a)) vs 5 years' practice abroad exempts,
   no 10-year condition (NBN, 2026-05-17).
-- Shown: the law. Whether the 10-year condition covers the 5-year group needs a legal reading.
+- C1.3: the Ministry of Aliyah page (gov.il pass 2, read in a browser at the owner's request; `docs/research/gov-il-pass-2.md`) applies the 10-year condition to both groups (5+ years
+  licensed practice, or 7+ years practice).
+- Shown: the law, with the 10-year condition stated for both groups (law and the Ministry).
 - Affects: `work_license_lawyer`.
 
 ### WORK-6. Engineers: foreign experience [work C6]
 - Values: up to 2 years abroad count if 1 year is done in Israel, no aliyah-date window (Registrar's
   procedure, `gov_labor`, 2023-10-22) vs counts only if the licence application is made within one
   year of aliyah (NBN, 2023-05-30).
+- C1.3: the Ministry of Aliyah page (gov.il pass 2, read in a browser at the owner's request; `docs/research/gov-il-pass-2.md`): 36 months of internship, up to 2 years abroad can be
+  recognised (agrees with the procedure).
 - Shown: the procedure (newer, official).
 - Affects: `work_license_engineer_architect`.
 
@@ -540,7 +618,9 @@ the same day. Affects `housing_arnona_oleh_discount`, `housing_mortgage_eligibil
 - Values: at least 2 years' internship, in Israel or abroad (CPA Law s.4, edited 2026-01-27) vs a
   6-month internship for every accountant, normally 24 reducible to 6 (NBN, 2025-11-23, quoting an
   interviewee).
-- Shown: the law. The 6-month figure has no official source.
+- C1.3: the Ministry of Aliyah page (gov.il pass 2, read in a browser at the owner's request; `docs/research/gov-il-pass-2.md`): an internship of 6 months to 2 years, as the Council
+  decides.
+- Shown: the law first, with the Ministry's range.
 - Affects: `work_license_cpa`.
 
 ### WORK-8. Extra teaching hours for oleh teachers
@@ -555,6 +635,13 @@ the same day. Affects `housing_arnona_oleh_discount`, `housing_mortgage_eligibil
   2026-03-11).
 - Shown: the procedure.
 - Affects: `moia_vocational_voucher`.
+
+### WORK-10. How much practice abroad shortens a lawyer's internship [C1.3]
+- Values: 2+ years of practice abroad lets the Bar shorten the 12-month internship to no less than
+  6 months (Bar Association Law s.35, Wikisource revision 2026-08-25, after the 2024 amendment) vs
+  4+ years (Ministry of Aliyah regulated-professions page, 2026-10-19, citing amendment 44) (gov.il pass 2, read in a browser at the owner's request; `docs/research/gov-il-pass-2.md`).
+- Shown: both, the law first, with advice to ask the Bar.
+- Affects: `work_license_lawyer`.
 
 ## Per-organization differences (not conflicts)
 

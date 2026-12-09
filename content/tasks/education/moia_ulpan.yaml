@@ -1,5 +1,5 @@
 # Written from docs/research/aliyah-ministry.md (moia_ulpan F1-F7). See docs/content-inventory.md.
-# C1.3: docs/research/gov-il-pass-2.md (S8: moia_ulpan F1-F4). Deadline conflict (MOIA-9): the
+# C1.3: docs/research/gov-il-pass-2.md (S8: moia_ulpan F1-F4). Deadline conflict (MOIA-10): the
 # Ministry of Aliyah page covers tuition up to 10 years from aliyah; Kol Zchut and NBN give 18
 # months. The earliest (18 months) is shown as the deadline, with a note giving the later date.
 id: moia_ulpan
@@ -23,7 +23,7 @@ age_on: arrival
 priority: critical
 # Kol Zchut S3, NBN S24: the right lasts 18 months from aliyah (24 for NII income-support
 # recipients; see notes_if). The Ministry of Aliyah page says tuition is covered up to 10 years from
-# aliyah (MOIA-9): the earliest date is the deadline, with a note. 547 days = 18 months.
+# aliyah (MOIA-10): the earliest date is the deadline, with a note. 547 days = 18 months.
 timing:
   anchor: arrival
   offset_days: { from: 0, to: 547 }
@@ -114,7 +114,7 @@ fact_sources:
   notes_if: [gov_aliyah_ulpan, kz_ulpan, nbn_rights_benefits, kz_nii_ulpan_exemption]
 notes_for_review:
   - fact: timing
-    issue: "deadline conflict (MOIA-9): 18 months from aliyah (Kol Zchut, NBN) vs tuition covered up to 10 years from aliyah, tuition only after the first year (Ministry of Aliyah page, 2026-10-20). The earliest is shown as the deadline, with a visible note giving the later date"
+    issue: "deadline conflict (MOIA-10): 18 months from aliyah (Kol Zchut, NBN) vs tuition covered up to 10 years from aliyah, tuition only after the first year (Ministry of Aliyah page, 2026-10-20). The earliest is shown as the deadline, with a visible note giving the later date"
     values:
       - { value: "18 months from aliyah", source: kz_ulpan }
       - { value: "18 months from aliyah", source: nbn_rights_benefits }
