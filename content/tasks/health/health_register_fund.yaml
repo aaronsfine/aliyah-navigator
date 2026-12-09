@@ -37,7 +37,7 @@ cost:
 notes_if:
   - when: { "==": [{ "var": "status_in_israel" }, true] }
     text:
-      en: "If you became an oleh while already in Israel (for example after arriving as a tourist), you can register once the Ministry of Aliyah issues your Teudat Oleh. The 90 days then count from the day you received oleh status."
+      en: "If you became an oleh while already in Israel (for example after arriving as a tourist), you can register once the Ministry of Aliyah issues your Teudat Oleh. The 90 days then count from the day you received oleh status (the law and Bituach Leumi; Kol Zchut counts them from arrival)."
   - when: { "in": [{ "var": "aliyah_basis" }, ["ezrach_oleh", "katin_chozer"]] }
     text:
       en: "As an ezrach oleh or katin chozer you are insured as a new oleh, but you must first register with a Ministry of Aliyah representative so that Bituach Leumi recognizes your residency."
@@ -51,12 +51,26 @@ notes_for_review:
   - fact: notes_if
     issue: "single source: the MoIA registration step for ezrach oleh and katin chozer (so Bituach Leumi recognizes residency) is from the MoIA definitions page only (gov-il pass 1)"
   - fact: notes_if
+    resolved: true
+    rule: law_wins
+    shown_in: notes_if
     issue: "sources disagree (law wins): for people who received oleh status in Israel, the 90 days count from the status date (law, BTL) or from arrival (Kol Zchut). The note follows the law."
     values:
       - { value: "90 days from the day oleh status was received", source: nhi_law }
       - { value: "90 days from the day oleh status was received", source: btl_registration_olim }
       - { value: "90 days from arrival in Israel", source: kz_health_fund_registration }
 sources:
+  - id: moia_guide_new_immigrant_2023
+    # 9th edition (2023). The content owner downloaded the PDF from gov.il in his own browser and a
+    # separate session read it at his request (docs/research/gov-il-pass-3.md). Older than most
+    # sources: used only where newer sources agree; where it disagrees, the newer source wins.
+    url: "https://www.gov.il/BlobFolder/generalpage/information_olim_tuota/he/guide-for-the-new-immigrant-HE.PDF"
+    title: "Guide for the New Immigrant, 9th edition, 2023 (Ministry of Aliyah and Integration, Hebrew)"
+    publisher: gov_aliyah
+    kind: official
+    language: he
+    last_updated: 2023-11-08
+    fetched: 2026-12-09
   # Read in a browser by a separate session at the owner's request (docs/research/gov-il-pass-1.md).
   - id: gov_aliyah_eligibility_definitions
     url: "https://www.gov.il/he/pages/eligibility_for_assistance_definitions"
@@ -168,14 +182,14 @@ fact_sources:
   # Every resident must belong to a fund; olim register through BTL (health F1; btl F1).
   applies_if: [nhi_law, btl_registration_index, btl_olim_health_registration, kz_health_fund_registration]
   # 90 days from aliyah for the airport / post office / online channels (health F2; btl F2).
-  timing: [btl_olim_health_registration, btl_registration_olim, nhi_law, kz_health_fund_registration, kz_health_insurance]
+  timing: [btl_olim_health_registration, btl_registration_olim, nhi_law, kz_health_fund_registration, kz_health_insurance, moia_guide_new_immigrant_2023]
   # Choice of fund (health F1, health_choose_fund F1), channels (F4-F6, F8), immediate effect (F10).
-  steps: [nhi_law, btl_registration_index, btl_olim_health_registration, btl_registration_channels, btl_registration_olim, btl_switching_funds, kz_health_fund_registration, kz_health_insurance, kz_switching_funds, meuhedet_rights, nbn_first_steps]
+  steps: [nhi_law, btl_registration_index, btl_olim_health_registration, btl_registration_channels, btl_registration_olim, btl_switching_funds, kz_health_fund_registration, kz_health_insurance, kz_switching_funds, meuhedet_rights, nbn_first_steps, moia_guide_new_immigrant_2023]
   # Teudat Zehut at the post office; the form copy / printed confirmation (health F5, F9).
   documents: [btl_registration_channels, kz_health_fund_registration]
-  where: [btl_olim_health_registration, btl_registration_channels, btl_registration_olim, kz_health_fund_registration, kz_health_insurance, nbn_first_steps]
+  where: [btl_olim_health_registration, btl_registration_channels, btl_registration_olim, kz_health_fund_registration, kz_health_insurance, nbn_first_steps, moia_guide_new_immigrant_2023]
   # Online free; the post office charges a fee (amount left out: Kol Zchut only, 2025).
-  cost: [btl_registration_channels, kz_health_fund_registration]
+  cost: [btl_registration_channels, kz_health_fund_registration, moia_guide_new_immigrant_2023]
   # Status changers (health F7; btl F3; law s.3A(b)(5) counts from the oleh certificate) and
   # children with a parent (health F1; BTL children page). Kol Zchut counts the status changers'
   # 90 days from arrival in Israel; the law and BTL count from the status, and the law wins.

@@ -124,6 +124,9 @@ notes_for_review:
       - { value: "6 months from the aliyah date", source: btl_olim_registration }
       - { value: "6 months from the day oleh status was received", source: kz_health_insurance }
   - fact: notes_if
+    resolved: true
+    rule: law_wins
+    shown_in: notes_if
     issue: "sources disagree on the length of the national insurance exemption. The law wins (12 months) but the conflict is kept and shown"
     values:
       - { value: "12 months from aliyah", source: national_insurance_law }

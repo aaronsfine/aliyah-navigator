@@ -132,6 +132,9 @@ notes_for_review:
     values:
       - { value: "send the BTL form at month 6 (12 with dmei kiyum)", source: nbn_benefits_timetable }
   - fact: notes_if
+    resolved: true
+    rule: law_wins
+    shown_in: notes_if
     issue: "sources disagree on the length of the national insurance exemption for non-working olim. The law wins (12 months) but the conflict is kept and shown"
     values:
       - { value: "12 months from aliyah", source: national_insurance_law }

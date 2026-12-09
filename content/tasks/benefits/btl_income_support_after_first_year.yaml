@@ -32,7 +32,7 @@ notes_if:
   - when: true
     text: { en: "The 12 months in Israel do not have to be in a row. After 5 years from aliyah, olim with 12 months in Israel qualify only if they are single parents, separated from their partner, ill, pregnant, living in an institution or in drug rehabilitation; otherwise the general rule of 24 months in a row applies. NBN says the support is granted case by case." }
   - when: true
-    text: { en: "Unemployment benefit (dmei avtala) has no special rule for olim. It needs 12 calendar months of insured work within the 18 months before you stop working (even one day worked counts for that month), so in practice you need about a year of work in Israel first. Self-employed people are not insured for unemployment." }
+    text: { en: "Unemployment benefit (dmei avtala) has no special rule for olim. It needs 12 calendar months of insured work within the 18 months before you stop working (even one day worked counts for that month), so in practice you need about a year of work in Israel first. NBN describes it as 12 consecutive months or 300 days; the law and Bituach Leumi say 12 calendar months. Self-employed people are not insured for unemployment." }
 verification: unverified
 verified_by: null
 last_verified: null
@@ -131,6 +131,9 @@ notes_for_review:
     values:
       - { value: "age 20+", source: kz_income_support_eligibility }
   - fact: notes_if
+    resolved: true
+    rule: law_wins
+    shown_in: notes_if
     issue: "sources disagree on the unemployment qualifying period. The law wins (12 calendar months in the last 18); NBN's wording looks like an older rule"
     values:
       - { value: "12 calendar months with contributions in the 18 months before; a partial month counts", source: national_insurance_law }
