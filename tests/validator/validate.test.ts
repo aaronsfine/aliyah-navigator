@@ -557,6 +557,16 @@ describe("verification", () => {
       expect(errs(withNote(note({}), hard))).toEqual([]);
     });
 
+    it("accepts an owner decision whatever the sources, even on a hard deadline", () => {
+      const hard = { timing: { anchor: "arrival", offset_days: { from: 0, to: 30 }, hard_deadline: true } };
+      const n = note({ rule: "owner_decision", values: [{ value: "60", source: "org" }, { value: "30", source: "law" }] });
+      expect(errs(withNote(n, hard))).toEqual([]);
+      expect(errs(withNote(note({ rule: "owner_decision", shown_in: "cost" })))).toContain(
+        'notes_for_review (timing, resolved): shown_in names "cost", which this item does not have',
+      );
+      expect(errs(withNote(note({ rule: "decided" }))).join("\n")).toMatch(/rule must be equal to one of the allowed values/);
+    });
+
     it("needs the disclosure to exist, and the rule fields only on resolved notes", () => {
       expect(errs(withNote(note({ shown_in: "cost" })))).toContain('notes_for_review (timing, resolved): shown_in names "cost", which this item does not have');
       expect(errs(withNote(note({ rule: undefined }))).join("\n")).toMatch(/must have required property 'rule'/);

@@ -155,6 +155,7 @@ interface Ctx {
 const RULE_TEXT: Record<NonNullable<NoteForReview["rule"]>, string> = {
   law_wins: "Settled: the law is followed.",
   newer_wins: "Settled: the most recently updated source is followed.",
+  owner_decision: "Owner decision.",
 };
 
 function verificationDetails(v: Verification, ctx: Ctx): Html {

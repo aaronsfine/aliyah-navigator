@@ -9,8 +9,9 @@
 //                   Soft facts (steps, documents to bring) may instead rest on one source that
 //                   is law text, a Hebrew official page or a Hebrew Kol Zchut page.
 //                   No TODO, no open review notes. A conflict settled under the content rules
-//                   (law text wins, or the most recently updated source wins) and disclosed in a
-//                   visible field is a resolved note: it stays listed but does not block.
+//                   (law text wins, the most recently updated source wins, or an owner decision)
+//                   and shown in a visible field is a resolved note: it stays listed but does not
+//                   block.
 //   human_verified  set only by the content owner (verified_by + last_verified).
 //
 // A web.archive.org copy counts only if its snapshot (last_updated) is within

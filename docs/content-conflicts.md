@@ -1,4 +1,4 @@
-# Content conflicts (C1; updated in C1.1, C1.2, C1.3 and C1.4)
+# Content conflicts (C1; updated in C1.1 to C1.5)
 
 One entry per conflict: two or more sources disagreeing about the **same** rule. Compiled from the
 "Conflicts" sections of the notes in `docs/research/`, `docs/research/pending-for-sources.md` and
@@ -15,8 +15,11 @@ How the shown value is chosen (CLAUDE.md, `docs/research/WRITING.md`):
 - Every item with an open conflict stays `unverified`, with the conflict in `notes_for_review`.
 - C1.4: a conflict settled by one of the first two rules and disclosed to the reader in a visible
   field is kept in `notes_for_review` with `resolved: true`, `rule` and `shown_in`; it no longer
-  blocks `source_checked`. "Newer wins" never settles a deadline; owner decisions, undated sources
-  and "both are shown" are not rules, so those conflicts stay open.
+  blocks `source_checked`. "Newer wins" never settles a deadline; undated sources and "both are
+  shown" are not rules, so those conflicts stay open.
+- C1.5: an owner decision also settles a conflict (`rule: owner_decision`, shown in the app as
+  "Owner decision"). It settles the conflict only: a fact the owner chose that rests on one
+  publisher still fails the two-source rule.
 
 ## Resolved in content (C1.4)
 
@@ -34,7 +37,12 @@ the reader, a short sentence was added naming it.
   (`receive_arrival_documents`, `doc_temporary_teudat_zehut`), MOIA-1, MOIA-3/4, MOIA-5, MOIA-11,
   MOIA-12, MOIA-13, TRANSPORT-5, ARMY-8 (`army_religious_exemption_women`,
   `doc_religious_exemption_declaration`).
-- Still open: ID-2, ID-5 (a legal reading, not a rule), ID-9 (undated page), MOIA-2, MOIA-6 to
+- Owner decision (C1.5): MOIA-10 (`moia_ulpan`), ARMY-3 (`army_older_olim_info`), ARMY-9
+  (`army_check_service_obligation`), TRANSPORT-3, and the per-fund supplementary-insurance rules
+  (`health_supplementary_insurance`). For ARMY-3 and ARMY-9 the C1.2 decision was to show the IDF's
+  line only, so the other value is not on screen; the note says so.
+- Still open (C1.4 list; MOIA-10, ARMY-3, ARMY-9 and TRANSPORT-3 have since been settled by owner
+  decision): ID-2, ID-5 (a legal reading, not a rule), ID-9 (undated page), MOIA-2, MOIA-6 to
   MOIA-10, BTL-3, BTL-4, HEALTH-2 to HEALTH-6, TAX-3, TAX-4, CUSTOMS-1 to CUSTOMS-6, TRANSPORT-3
   (single publisher), EDU-3, ARMY-1 to ARMY-7, ARMY-9 (owner decision, not a rule), HOUSING-1,
   WORK-1, WORK-2, WORK-8, WORK-9.
@@ -71,7 +79,8 @@ Those that change a deadline, who is eligible, or money.
    Circular shown.
 9. **MOIA-10. How long olim can start a free ulpan**: 18 months from aliyah (Kol Zchut, NBN) vs
    tuition covered up to 10 years, tuition only after the first year (Ministry of Aliyah page).
-   Deadline. 18 months shown as the deadline, with a visible note.
+   Deadline. C1.5 owner decision: 10 years shown as the current rule, with a note on the temporary
+   order and the 18-month base rule.
 
 ## Status and ID documents (status-ids.md)
 
@@ -243,7 +252,11 @@ Those that change a deadline, who is eligible, or money.
 - Shown: 18 months as the deadline (the earliest date), with a visible note giving the 10 years and
   both sources (deadline rule).
 - C1.4: the 2023 guide (the Ministry of Aliyah's Hebrew Guide for the New Immigrant, 9th edition, 2023; gov.il pass 3, `docs/research/gov-il-pass-3.md`) explains the two figures: 18 months is the base rule and a temporary
-  order extends it to 10 years. Same publisher as the 2026 page, and no law text was fetched, so the
+  order extends it to 10 years.
+- **C1.5, owner decision:** show 10 years as the current rule (the deadline), with a visible note
+  that it comes from a temporary order, that the base rule is 18 months, and to start as early as
+  possible. Settled (`owner_decision`). The 10 years rests on Ministry of Aliyah pages only, so the
+  timing fact is single-publisher and the task stays unverified. Same publisher as the 2026 page, and no law text was fetched, so the
   deadline rule still applies and the conflict stays open; the visible note now gives the explanation.
   Owner decision needed if the 10 years should be shown as the deadline.
 - Affects: `moia_ulpan`.
@@ -479,8 +492,8 @@ Zchut 2026-08-17, shown with its year). Affects `tax_open_business_file`.
   (NBN branches page, 2026-05-19). No law source.
 - C1.3: the Ministry of Transport's page (2026-10-26) (gov.il pass 2, read in a browser at the owner's request; `docs/research/gov-il-pass-2.md`): any licensing office except Beit
   She'an, Safed, Yokneam, Daliyat al-Karmel, Kiryat Arba, Ariel, Ofakim and Rahat.
-- Shown: **settled** by that exclusion list (owner decision). It is single-publisher, so the task
-  stays unverified.
+- Shown: **settled** by that exclusion list (owner decision; C1.5: `owner_decision`). It is
+  single-publisher, so the `where` fact needs a second publisher before the task can be checked.
 - Affects: `transport_convert_license`.
 
 ### TRANSPORT-4. Driving test fee [transport C4]
@@ -542,7 +555,7 @@ years. The old Jewish Agency page is dead, so it is not a source.
 - Values: a request to volunteer is decided case by case (IDF Hebrew, 2023-11-14 and 2025-07-01) vs
   exempt and not eligible to volunteer (NBN, 2026-07-13; Shivat Zion, no date).
 - Shown (owner decision, C1.2): the IDF's line only ("decided case by case"), as one
-  informational item. No law decides it.
+  informational item. No law decides it. C1.5: settled (`owner_decision`).
 - Affects: `army_older_olim_info` (C1.2; before, `army_check_service_obligation`).
 
 ### ARMY-4. How the age of arrival is set [army C4]
@@ -586,6 +599,7 @@ years. The old Jewish Agency page is dead, so it is not a source.
 - Shown (owner decision, C1.2): the IDF policy only. The obligation task applies to arrivals aged
   18-21; 22-27 get volunteering information; 28+ one informational line. Nobody over 27 is
   presented as drafted, and the law's wider limits are not shown (kept in `notes_for_review`).
+  C1.5: settled (`owner_decision`).
 - Affects: `army_check_service_obligation`, `army_volunteer_22_27`, `army_older_olim_info`.
 
 ## Housing (housing-municipal.md)

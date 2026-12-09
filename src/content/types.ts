@@ -37,8 +37,11 @@ export interface NoteForReview {
   shown_in?: "summary" | "steps" | "cost" | "where" | "notes_if" | "how_to_obtain";
 }
 
-/** law_wins: law text beats every other source. newer_wins: the most recently updated source. */
-export type ResolutionRule = "law_wins" | "newer_wins";
+/**
+ * law_wins: law text beats every other source. newer_wins: the most recently updated source.
+ * owner_decision: the content owner chose the shown value.
+ */
+export type ResolutionRule = "law_wins" | "newer_wins" | "owner_decision";
 
 export interface Verification {
   /** human_verified is set only by the content owner. */

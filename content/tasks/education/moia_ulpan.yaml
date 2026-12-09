@@ -1,12 +1,13 @@
 # Written from docs/research/aliyah-ministry.md (moia_ulpan F1-F7). See docs/content-inventory.md.
-# C1.3: docs/research/gov-il-pass-2.md (S8: moia_ulpan F1-F4). Deadline conflict (MOIA-10): the
-# Ministry of Aliyah page covers tuition up to 10 years from aliyah; Kol Zchut and NBN give 18
-# months. The earliest (18 months) is shown as the deadline, with a note giving the later date.
+# C1.3: docs/research/gov-il-pass-2.md (S8: moia_ulpan F1-F4). MOIA-10: the Ministry of Aliyah
+# (ulpan page 2026, guide 2023) covers tuition up to 10 years from aliyah under a temporary order;
+# the base rule is 18 months (Kol Zchut, NBN). Owner decision (C1.5): show the 10 years as the
+# current rule, with a note on the temporary order and "start as early as you can".
 id: moia_ulpan
-title: { en: "Register for a free ulpan within 18 months" }
+title: { en: "Register for a free ulpan, as early as you can" }
 category: education
 summary:
-  en: "New olim aged 17 and over can study Hebrew for free in an ulpan run by the Ministry of Aliyah and Integration with the Ministry of Education and the Jewish Agency. You must use this right within 18 months of aliyah, so register early, ideally at your first meeting with your absorption counsellor."
+  en: "New olim aged 17 and over can study Hebrew for free in an ulpan run by the Ministry of Aliyah and Integration with the Ministry of Education and the Jewish Agency. Under a temporary order you can start up to 10 years after aliyah (the base rule is 18 months), but help with living costs is only for those who start in their first year, so start as early as you can, ideally right after your first meeting with your absorption counsellor."
 steps:
   - { en: "Get a referral to an ulpan from the Ministry of Aliyah coordinator at your local branch, or request it in the ministry's online personal area. Ulpans are run by the Ministry of Education's adult-education department, funded with the Ministry of Aliyah and the Jewish Agency." }
   - { en: "Choose a course: a morning ulpan usually runs 5 days a week for about 5 months, 420 to 450 hours; evening courses also exist (Kol Zchut and NBN: up to 10 months, 3 days a week)." }
@@ -21,12 +22,12 @@ applies_if:
     - { ">=": [{ "var": "age" }, 17] }
 age_on: arrival
 priority: critical
-# Kol Zchut S3, NBN S24: the right lasts 18 months from aliyah (24 for NII income-support
-# recipients; see notes_if). The Ministry of Aliyah page says tuition is covered up to 10 years from
-# aliyah (MOIA-10): the earliest date is the deadline, with a note. 547 days = 18 months.
+# Ministry of Aliyah ulpan page (2026) and guide (2023): tuition covered up to 10 years from aliyah
+# under a temporary order (owner decision C1.5, MOIA-10). 3652 days = 10 years. The base rule
+# (18 months; 24 for NII income-support recipients) is in notes_if.
 timing:
   anchor: arrival
-  offset_days: { from: 0, to: 547 }
+  offset_days: { from: 0, to: 3652 }
   hard_deadline: true
 requires: [moia_open_file]
 documents: []
@@ -36,11 +37,11 @@ cost:
   en: "Tuition is free (this help is given once). Travel costs are part of the absorption basket; others may get travel costs if the ulpan is outside their town (Kol Zchut)."
 notes_if:
   - when: true
-    text: { en: "Deadline: Kol Zchut and NBN say the right lasts 18 months from aliyah, so that is shown here. The Ministry of Aliyah's 2023 guide explains that 18 months is the base rule and a temporary order extends it to 10 years. The Ministry of Aliyah's ulpan page (updated October 2026) says tuition is covered for up to 10 years from aliyah, but if you start after your first year you get the tuition exemption only, with no help with living costs. Start within your first year if you can." }
+    text: { en: "Deadline: the Ministry of Aliyah covers ulpan tuition for up to 10 years from aliyah (its ulpan page, updated October 2026). This comes from a temporary order: the base rule is 18 months, which Kol Zchut and NBN still give, and a temporary order can end. If you start after your first year you get the tuition exemption only, with no help with living costs. Start as early as you can." }
   - when: true
     text: { en: "Living costs while you study: in your first half-year the absorption basket; in your second half-year, income support while you study. If your ulpan is extended for reasons outside your control, you can get up to 2 more months of income support, provided you started within 2 months of getting status and within your first year." }
   - when: true
-    text: { en: "If you receive income support (havtachat hachnasa) from Bituach Leumi, you have 24 months instead of 18. You can also ask the branch for an extension because of pregnancy and birth, childcare, a move, family distress or illness." }
+    text: { en: "Under the 18-month base rule, people receiving income support (havtachat hachnasa) from Bituach Leumi have 24 months instead of 18 (Kol Zchut). You can also ask the branch for an extension because of pregnancy and birth, childcare, a move, family distress or illness." }
   - when: true
     text: { en: "While you study in a morning ulpan 5 days a week, you can get Bituach Leumi income support without reporting to the employment bureau. Keep proof that you attend the ulpan." }
 verification: unverified
@@ -118,18 +119,23 @@ sources:
     archived_from: "https://www.gov.il/BlobFolder/generalpage/firststeps_guides_tuota/he/SAL_KLITA_eng_WEB.pdf"
 fact_sources:
   applies_if: [gov_aliyah_ulpan, kz_ulpan, nbn_rights_benefits]
-  timing: [kz_ulpan, nbn_rights_benefits, gov_aliyah_ulpan, moia_guide_new_immigrant_2023]
+  timing: [gov_aliyah_ulpan, moia_guide_new_immigrant_2023]
   steps: [gov_aliyah_ulpan, kz_ulpan, nbn_ulpan, nbn_rights_benefits, nbn_first_steps]
   where: [gov_aliyah_ulpan, kz_ulpan, nbn_rights_benefits]
   cost: [gov_aliyah_ulpan, kz_ulpan, nbn_rights_benefits, moia_basket_booklet]
   notes_if: [gov_aliyah_ulpan, kz_ulpan, nbn_rights_benefits, kz_nii_ulpan_exemption]
 notes_for_review:
   - fact: timing
-    issue: "deadline conflict (MOIA-10): 18 months from aliyah (Kol Zchut, NBN) vs tuition covered up to 10 years from aliyah, tuition only after the first year (Ministry of Aliyah page, 2026-10-20). The Ministry's 2023 guide calls 18 months the base rule, extended to 10 years by a temporary order (same publisher). No law text fetched; the earliest is shown as the deadline, with a visible note giving the later date"
+    issue: "single publisher: the 10-year window under the temporary order is on Ministry of Aliyah pages only (ulpan page 2026, guide 2023); Kol Zchut and NBN give the 18-month base rule; no law or order text fetched"
+  - fact: timing
+    resolved: true
+    rule: owner_decision
+    shown_in: notes_if
+    issue: "MOIA-10, how long olim can start a free ulpan: tuition covered up to 10 years from aliyah under a temporary order, tuition only after the first year (Ministry of Aliyah page, 2026-10-20; its 2023 guide calls 18 months the base rule) vs 18 months (Kol Zchut, NBN). Owner decision (C1.5): show 10 years as the current rule, with a note on the temporary order and the base rule, and advise starting as early as possible"
     values:
+      - { value: "tuition covered up to 10 years from aliyah; after the first year, tuition only", source: gov_aliyah_ulpan }
       - { value: "18 months from aliyah", source: kz_ulpan }
       - { value: "18 months from aliyah", source: nbn_rights_benefits }
-      - { value: "tuition covered up to 10 years from aliyah; after the first year, tuition only", source: gov_aliyah_ulpan }
       - { value: "18 months in the base rule, extended to 10 years by a temporary order", source: moia_guide_new_immigrant_2023 }
   - fact: applies_if
     issue: "our reading: the date the age of 17 is measured on is not stated (age at aliyah is used). Whether ezrach oleh and katin chozer are covered is not stated by the sources: included"

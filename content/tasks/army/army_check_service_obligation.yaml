@@ -151,10 +151,13 @@ fact_sources:
   notes_if: [idf_olim_service_length, idf_olim_service_length_en, idf_bnei_mehagrim, law_defence_service, nbn_length_of_service, nbn_bnei_mehagrim]
 notes_for_review:
   - fact: applies_if
+    resolved: true
+    rule: owner_decision
+    shown_in: summary
     issue: "law vs IDF policy (C7): the law allows call-up of men to 29 and women to 26 (20 / 18 months for olim who arrive after 27); the IDF policy drafts only arrivals aged 18-21. No fetched page names the order (law s.36) behind the policy. Owner decision (C1.2): follow the IDF policy; nobody over 27 is presented as drafted, and the law's limits are not shown"
     values:
-      - { value: "call-up of men 18-29, women 18-26; olim after 27: men 20 months, women 18", source: law_defence_service }
       - { value: "drafted only if age of arrival 18-21; 22-27 may volunteer; 28+ case by case", source: idf_olim_service_length }
+      - { value: "call-up of men 18-29, women 18-26; olim after 27: men 20 months, women 18", source: law_defence_service }
   - fact: applies_if
     issue: "sources disagree (C1): which arrivals the current table covers"
     values:

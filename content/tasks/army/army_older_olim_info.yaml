@@ -66,6 +66,9 @@ fact_sources:
   steps: [idf_olim_service_length, nbn_length_of_service]
 notes_for_review:
   - fact: applies_if
+    resolved: true
+    rule: owner_decision
+    shown_in: summary
     issue: "sources disagree (C3): arrival aged 28+. Owner decision (C1.2): show the IDF's line only"
     values:
       - { value: "a request to volunteer is decided case by case", source: idf_olim_service_length }

@@ -125,6 +125,9 @@ fact_sources:
   notes_if: [nbn_kupot_cholim, nbn_first_steps, clalit_mushlam_faq, maccabi_olim, meuhedet_si_rules, leumit_gold_silver_rules, leumit_ramat_beit_shemesh]
 notes_for_review:
   - fact: notes_if
+    resolved: true
+    rule: owner_decision
+    shown_in: notes_if
     issue: "per-fund oleh waiver rules (not a conflict, owner decision): each rests on that fund's own page only"
     values:
       - { value: "Clalit Mushlam: no waiting periods if joined within 1 year of aliyah; email the Teudat Oleh", source: clalit_mushlam_faq }

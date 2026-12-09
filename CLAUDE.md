@@ -45,8 +45,9 @@
       timing or where, or keep the item unverified with a note.
     - No TODO, and no open `notes_for_review`. A conflict settled under the rules below (law
       text wins, or the most recently updated source wins) and disclosed to the reader in a
-      visible field is kept as a note with `resolved: true`, `rule` (`law_wins` | `newer_wins`)
-      and `shown_in`; its first value is the one shown. Resolved notes don't block. The
+      visible field is kept as a note with `resolved: true`, `rule` (`law_wins` | `newer_wins`,
+      or `owner_decision` when the content owner chose) and `shown_in`; its first value is the
+      one shown. Resolved notes don't block. The
       validator checks the rule against the sources (law text first; or the first value's source
       has the latest `last_updated`).
   - `human_verified`: set only by the content owner. Never set it.

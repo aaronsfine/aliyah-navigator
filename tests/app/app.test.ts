@@ -185,6 +185,8 @@ describe("settled conflicts and translation conditions", () => {
     const out = renderChecklist(repo, { ...emptyState(), answers, finished: true }, TODAY).value;
     expect(out).toContain("Settled: the law is followed.");
     expect(out).toContain("Settled: the most recently updated source is followed.");
+    // TRANSPORT-3: the office list was chosen by the content owner.
+    expect(out).toContain("Owner decision.");
     expect(out).toContain("Translation: depends");
     expect(out).toContain("<strong>Translation:</strong> Only if the licence is not in English");
   });

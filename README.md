@@ -21,7 +21,7 @@ Key task fields:
 | `timing.estimate` | Optional text, set when the dates are an estimate (e.g. last year's season repeated). The window is then shown as estimated, with this text. |
 | `requires` | Ordering-only prerequisites (no timing implied). |
 | `verification` | `unverified`, `source_checked` (hard facts confirmed by 2+ publishers, one of them law text or a Hebrew official page; steps and documents to bring may rest on one law, Hebrew official or Hebrew Kol Zchut source) or `human_verified` (content owner only, with `verified_by` + `last_verified`). Rules in CLAUDE.md. |
-| `sources`, `fact_sources`, `notes_for_review` | Sources with publisher, kind, language, dates; which sources back each fact; problems (single source, conflicts). A conflict settled by law text or by the most recently updated source, and disclosed in a visible field, is a note with `resolved: true`, `rule` (`law_wins` / `newer_wins`) and `shown_in`: it stays listed but does not block `source_checked`. |
+| `sources`, `fact_sources`, `notes_for_review` | Sources with publisher, kind, language, dates; which sources back each fact; problems (single source, conflicts). A conflict settled by law text or by the most recently updated source, and disclosed in a visible field, is a note with `resolved: true`, `rule` (`law_wins` / `newer_wins` / `owner_decision`) and `shown_in`: it stays listed but does not block `source_checked`. |
 
 Documents have `how_to_obtain`, `apostille_needed` (true / false) and `translation_needed` (`yes` /
 `no`, or `depends` with a short `translation_condition`). Either can be `not_applicable`, e.g. for a

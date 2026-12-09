@@ -74,7 +74,8 @@ notes_for_review:
 - A conflict settled by law text (`law_wins`) or by the most recently updated source
   (`newer_wins`), whose other value is named in a visible field, is kept with `resolved: true`,
   `rule` and `shown_in`, the shown value first. It does not block `source_checked`. Newer-wins never
-  settles a deadline; owner decisions, undated sources and "both are shown" stay open (C1.4).
+  settles a deadline; undated sources and "both are shown" stay open (C1.4). A conflict the
+  content owner decided is `owner_decision` (C1.5).
 
 ## Scope and owner decisions
 
