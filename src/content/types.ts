@@ -83,7 +83,12 @@ export type Answers = Record<string, AnswerValue | undefined>;
 export interface Timing {
   /** "arrival" | "fixed_date" | `task:${id}` */
   anchor: string;
-  fixed_date?: string | Todo;
+  /**
+   * A date, or a calendar date relative to the arrival date: the first `month_day` on or after
+   * the start of the yearly period (from `year_starts`) containing arrival, plus `years_ahead`
+   * years. E.g. { month_day: "04-30", years_ahead: 1 } = 30 April of the year after arrival.
+   */
+  fixed_date?: string | ArrivalRelativeDate | Todo;
   /** Signed day offsets from the anchor; negative = before it. */
   offset_days: { from: number | Todo; to: number | Todo };
   hard_deadline: boolean | Todo;
@@ -105,6 +110,12 @@ export interface AgeOnDate {
 }
 
 export type AgeOn = AgeBase | AgeOnDate;
+
+export interface ArrivalRelativeDate {
+  month_day: string;
+  year_starts?: string;
+  years_ahead?: number;
+}
 
 export interface Task extends Verification {
   id: string;

@@ -2,7 +2,7 @@
 // prerequisites come first, and groups them into phases relative to arrival.
 
 import type { Task } from "../content/types";
-import { addDays, daysBetween } from "./dates";
+import { addDays, dateInPeriod, daysBetween } from "./dates";
 
 /**
  * Checklist phases, by the day the task's window opens (relative to arrival).
@@ -100,8 +100,14 @@ export function placeTasks(ctx: ScheduleContext): Map<string, Placement> {
     }
 
     if (anchor === "fixed_date") {
-      if (typeof fixed_date !== "string" || fixed_date.startsWith("TODO")) return { window: null, unplaced: "timing_todo" };
-      const window = fromDates(addDays(fixed_date, from), addDays(fixed_date, to), ctx.arrivalDate);
+      if (fixed_date === undefined || (typeof fixed_date === "string" && fixed_date.startsWith("TODO"))) {
+        return { window: null, unplaced: "timing_todo" };
+      }
+      let date: string;
+      if (typeof fixed_date === "string") date = fixed_date;
+      else if (!ctx.arrivalDate) return { window: null, unplaced: "no_arrival_date" };
+      else date = dateInPeriod(ctx.arrivalDate, fixed_date.month_day, fixed_date.year_starts, fixed_date.years_ahead);
+      const window = fromDates(addDays(date, from), addDays(date, to), ctx.arrivalDate);
       return ctx.arrivalDate ? { window } : { window, unplaced: "no_arrival_date" };
     }
 

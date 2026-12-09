@@ -207,6 +207,14 @@ export function validateContent(bundle: ContentBundle, opts: VerificationOptions
     if (t.age_on !== undefined && !usesAge(t.applies_if, vars) && !(t.notes_if ?? []).some((n) => usesAge(n.when, vars))) {
       err("task", file, t.id, `age_on has no effect: neither applies_if nor notes_if uses an age variable`);
     }
+    const fd = t.timing?.fixed_date;
+    if (fd !== undefined && typeof fd === "object") {
+      try {
+        dateInPeriod("2027-01-01", fd.month_day, fd.year_starts, fd.years_ahead);
+      } catch (e) {
+        err("task", file, t.id, `timing.fixed_date: ${(e as Error).message}`);
+      }
+    }
     if (t.age_on !== undefined && typeof t.age_on === "object") {
       try {
         dateInPeriod("2027-01-01", t.age_on.month_day, t.age_on.year_starts, t.age_on.years_ahead);

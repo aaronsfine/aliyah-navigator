@@ -16,7 +16,7 @@ Key task fields:
 | Field | Meaning |
 |---|---|
 | `applies_if` | [JSON Logic](https://jsonlogic.com) rule over answers (`{"var": "<question_id>"}`). Skipped answers are `null`. |
-| `timing.anchor` | `arrival`, `fixed_date` (+ `timing.fixed_date`), or `task:<id>` (timed from another task). |
+| `timing.anchor` | `arrival`, `fixed_date` (+ `timing.fixed_date`: a date, or a date relative to arrival such as `{ month_day: "04-30", years_ahead: 1 }` = 30 April of the year after arrival), or `task:<id>` (timed from another task). |
 | `timing.offset_days` | `{from, to}` signed day window relative to the anchor. **Negative = before** (e.g. pre-arrival tasks). |
 | `requires` | Ordering-only prerequisites (no timing implied). |
 | `verification` | `unverified`, `source_checked` (every fact confirmed by 2+ publishers, one of them law text or a Hebrew official page) or `human_verified` (content owner only, with `verified_by` + `last_verified`). Rules in CLAUDE.md. |

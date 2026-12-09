@@ -53,6 +53,18 @@ describe("windows", () => {
     expect(item(build([fixed], { status: "status_a" }), "f")).toMatchObject({ phase: "unplaced", unplaced: "no_arrival_date" });
   });
 
+  it("fixed dates relative to arrival: e.g. 30 April of the year after arrival (synthetic)", () => {
+    const yearly = task("y", { timing: { anchor: "fixed_date", fixed_date: { month_day: "04-30", years_ahead: 1 }, ...at(-60, 0) } });
+    expect(item(build([yearly]), "y")).toMatchObject({
+      window: { fromDate: "2028-03-01", toDate: "2028-04-30", fromDay: 366, toDay: 426 },
+    });
+    // A September-to-August year: arrival 2027-03-01 is in the 2026/27 year, so 31 December is 2026-12-31.
+    const schoolYear = task("s", { timing: { anchor: "fixed_date", fixed_date: { month_day: "12-31", year_starts: "09-01" }, ...at(0, 0) } });
+    expect(item(build([schoolYear]), "s").window).toMatchObject({ fromDate: "2026-12-31", toDate: "2026-12-31" });
+    // Without an arrival date the date can't be worked out.
+    expect(item(build([yearly], { status: "status_a" }), "y")).toMatchObject({ phase: "unplaced", unplaced: "no_arrival_date", window: null });
+  });
+
   it("TODO timing is listed, unplaced", () => {
     const c = build([
       task("a", { timing: { offset_days: { from: "TODO: x", to: "TODO: y" } } }),

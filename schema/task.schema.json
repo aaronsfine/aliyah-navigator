@@ -131,9 +131,32 @@
               "format": "date"
             },
             {
+              "type": "object",
+              "required": [
+                "month_day"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "month_day": {
+                  "type": "string",
+                  "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+                },
+                "year_starts": {
+                  "type": "string",
+                  "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+                },
+                "years_ahead": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10
+                }
+              }
+            },
+            {
               "$ref": "common.schema.json#/definitions/todo"
             }
-          ]
+          ],
+          "description": "A date (YYYY-MM-DD), or a calendar date relative to the arrival date: {month_day: \"MM-DD\", year_starts: \"MM-DD\" (default 01-01), years_ahead} = the first month_day on or after the start of the yearly period containing arrival, plus years_ahead years (e.g. 30 April of the year after arrival)."
         },
         "offset_days": {
           "type": "object",
