@@ -45,7 +45,7 @@ where:
   office: { en: "Any Ministry of Transport licensing office (Misrad HaRishui) except Beit She'an, Safed, Yokneam, Daliyat al-Karmel, Kiryat Arba, Ariel, Ofakim and Rahat. Book through GoVisit (Ministry of Transport, conversion of a foreign licence for new immigrants)." }
   appointment_required: true
 cost:
-  en: "Transport Regulations fee table, amounts from 1 April 2026: the licence fee depends on how long it is valid, for example NIS 269 for 5 years, NIS 517 for 10 years and NIS 602 for more than 10 years (NBN: the cost depends on your age). Control test NIS 80 each time; full driving test NIS 165; theory test NIS 57. A driving instructor's car for a test costs at most NIS 229 (Kol Zchut, 2026). The photo is free; the optician sets the eye-test price (NBN: about NIS 50-80). Pay online, at self-service machines, at the post office or by phone on *5678."
+  en: "Transport Regulations fee table, amounts from 1 April 2026: the licence fee depends on how long it is valid, for example NIS 269 for 5 years, NIS 517 for 10 years and NIS 602 for more than 10 years (NBN: the cost depends on your age). Control test NIS 80 each time; full driving test NIS 165 (NBN gives NIS 152, an older figure); theory test NIS 57. A driving instructor's car for a test costs at most NIS 229 (Kol Zchut, 2026). The photo is free; the optician sets the eye-test price (NBN: about NIS 50-80). Pay online, at self-service machines, at the post office or by phone on *5678."
 notes_if:
   - when: true
     text:
@@ -155,6 +155,9 @@ fact_sources:
   notes_if: [gov_transport_convert_license, regs_transport, kz_theory_test_adjustments, nbn_license_conversion, nbn_olim_al_hakvish]
 notes_for_review:
   - fact: timing
+    resolved: true
+    rule: law_wins
+    shown_in: notes_if
     issue: "sources disagree on what restarts the 1-year period of driving on a foreign licence (TRANSPORT-1). Reg. 567א was re-read on 2026-12-09 (Wikisource transcription, last amended 2018) and says what C1 recorded; two official pages and NBN give the 6-month rule instead. Law wins: the regulation is shown in notes_if, and no restart is promised"
     values:
       - { value: "one year from the latest entry preceded by 14 consecutive days abroad, for a resident abroad 1+ continuous year in the 2 years before (reg. 567א); 3 consecutive months for non-residents (reg. 567(b))", source: regs_transport }
@@ -164,6 +167,9 @@ notes_for_review:
   - fact: timing
     issue: "regs. 567/567א do not name olim; that an oleh falls under 567א (one year, no 3-month limit for classes C, C+E, D1, D) is our reading, not a source's. The 3-month heavy-class limit (reg. 567(a)(2), non-residents) is law only and is not shown"
   - fact: steps
+    resolved: true
+    rule: law_wins
+    shown_in: steps
     issue: "sources disagree on the eye test for holders of a full licence for 5+ years (TRANSPORT-2); the regulation's exemption is shown, with a note that the station may still charge"
     values:
       - { value: "exempt for classes 1, A, A1, A2, B (reg. 216(ג1)(1))", source: regs_transport }
@@ -173,7 +179,10 @@ notes_for_review:
   - fact: steps
     issue: "single publisher: ignoring the theory-test SMS, the automatic-only restriction, the 6-month temporary licence and the 2-3 month card delivery are NBN only"
   - fact: cost
-    issue: "figure looks stale: NBN gives the test fee as NIS 152; the regulation (from 1.4.2026) gives NIS 80 for the control test and NIS 165 for a full test (conflict C4). No source says which licence-fee period an oleh pays; the eye-test price is NBN only"
+    resolved: true
+    rule: law_wins
+    shown_in: cost
+    issue: "test fee (conflict C4): the regulation (from 1.4.2026) gives NIS 80 for the control test and NIS 165 for a full test, with Kol Zchut agreeing on 165; NBN's NIS 152 looks like an older fee"
     values:
       - { value: "control test NIS 80, full test NIS 165 (1.4.2026)", source: regs_transport }
       - { value: "full test NIS 165 (April 2026)", source: kz_practical_test }
@@ -188,3 +197,5 @@ notes_for_review:
     issue: "single publisher for ezrach oleh / katin chozer: how the 5 years are counted and the 5-years-in-Israel exclusion are NBN only; the regulation (reg. 216(a)(1)(a)) names only an oleh visa or Teudat Oleh and may route them through the returning-resident clause (216(a)(1)(b)). The Ministry of Transport page counts 5 years from the status date on the Teudat Oleh"
     values:
       - { value: "5 years from the date on the Teudat Oleh / Zakaut / recognition letter; no conversion after 5+ years living in Israel before aliyah", source: nbn_license_conversion }
+  - fact: cost
+    issue: "no source says which licence-fee period an oleh pays; the eye-test price is NBN only"

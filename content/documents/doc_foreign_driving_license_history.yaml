@@ -4,7 +4,9 @@ title:
 how_to_obtain:
   en: "Bring your valid original foreign driving licence and a copy of both sides; the licensing office accepts originals only. To convert it, you show how long you held a full licence right before aliyah: the dates on your current or older licences, or an official confirmation from the authority that issued it (for example a US state DMV driving-history record) showing when your permanent licence was first issued. The Ministry of Transport says a copy of that confirmation is enough, and that you don't need it if the licence itself shows 5 years or more; NBN asks for the original record and advises getting it before aliyah. Several licences can be combined if they overlap with no gap; for extra classes, bring all original licences or proof of seniority. A licence that is not in English needs a translation certified by an Israeli notary. For the oleh car-purchase benefit, the foreign licence must have been issued at least 3 months before aliyah, and the car dealer keeps the original, so keep a copy."
 apostille_needed: "TODO: no fetched source says whether an apostille is needed"
-translation_needed: "TODO: the sources agree that a notarized translation is needed only for a licence that is not in English (Ministry of Transport, Kol Zchut); this field can only say yes or no"
+translation_needed: depends
+translation_condition:
+  en: "Only if the licence is not in English: then bring a translation certified by an Israeli notary."
 verification: unverified
 verified_by: null
 last_verified: null
@@ -63,11 +65,12 @@ fact_sources:
   translation_needed: [gov_transport_convert_license, kz_license_conversion]
 notes_for_review:
   - fact: how_to_obtain
+    resolved: true
+    rule: newer_wins
+    shown_in: how_to_obtain
     issue: "sources differ: a copy of the issuing authority's confirmation is enough (Ministry of Transport, 2026-10-26) vs an original driving-history record (NBN). The official page is newer and shown first; both are given"
     values:
       - { value: "a copy of the official confirmation of the first issue date is enough; not needed if the licence shows 5+ years", source: gov_transport_convert_license }
       - { value: "original driving-history record from the issuing authority", source: nbn_license_conversion }
   - fact: how_to_obtain
     issue: "single source: combining overlapping licences is NBN only"
-  - fact: translation_needed
-    issue: "schema limit: the rule is conditional (only if the licence is not in English), so the yes/no field stays a TODO although two publishers agree"
