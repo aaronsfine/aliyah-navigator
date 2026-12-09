@@ -47,12 +47,17 @@ committed (it lives in the gitignored `.fetch-cache/`).
    - Other blocked sites (jerusalem.muni.il, bluewhitefinance.com, help.easyaliyah.com
      currently answer with bot challenges): try once, then a recent archive snapshot, then list
      as unfetchable.
-7. **Watch for change.** Note each page's last-updated date when shown. Flag figures that look
+7. **Law text: don't use Nevo.** nevo.co.il's robots.txt disallows all crawlers (and names AI
+   agents explicitly), so never fetch it. Read laws and regulations on Hebrew Wikisource
+   (he.wikisource.org, which hosts the consolidated text with amendments) or on the Knesset site
+   (main.knesset.gov.il, fs.knesset.gov.il for Reshumot/bill PDFs). Kol Zchut's English section
+   was removed in 2023 and its search/API are disallowed: use its sitemap or web search.
+8. **Watch for change.** Note each page's last-updated date when shown. Flag figures that look
    stale (e.g. an amount for an earlier year) and recent law changes, such as the 2026 change
    to how olim report foreign income.
-8. **Paraphrase.** Short identifiers (a form number, an office name, an amount) are fine;
+9. **Paraphrase.** Short identifiers (a form number, an office name, an amount) are fine;
    sentences are not.
-9. Fetch date for this research: **2026-12-09**.
+10. Fetch date for this research: **2026-12-09**.
 
 ## Questionnaire today (rules may use these ids)
 
