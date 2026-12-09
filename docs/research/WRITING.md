@@ -81,6 +81,12 @@ notes_for_review:
 - `docs/gov-il-pages.md`: gov.il pages that would upgrade tasks, ranked by how many tasks each
   would upgrade (to be read later in a browser, one page at a time).
 
+## Deadline conflicts
+
+Show the earliest date as the deadline. Put a visible note (in `notes_if`/summary text the user
+sees) that it may have been extended to the later date, and list both sources. Keep the item
+unverified with the conflict in `notes_for_review`.
+
 ## Writing the task
 
 - **Never invent.** If no fetched source gives a value (a deadline, a cost, an office), write

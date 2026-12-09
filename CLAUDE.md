@@ -45,6 +45,10 @@
   and the conflict still goes in `docs/content-conflicts.md`. Watch for recent law changes (e.g.
   the 2026 change to how olim report foreign income) and stale figures on any site. News is
   only a pointer to a change; confirm it in law text or an official page.
+- **Deadline conflicts: be conservative.** When sources disagree on a deadline, show the
+  earliest date as the deadline, with a visible note that it may be later (giving the later
+  date) and links to both sources. The item stays `unverified` with the conflict in
+  `notes_for_review` and `docs/content-conflicts.md`.
 - **Links:** run `npm run check-links` before marking anything `source_checked`. Never use a
   dead link as a source (the validator rejects it); find a working page. Log dead links in
   `docs/sources.md`.
