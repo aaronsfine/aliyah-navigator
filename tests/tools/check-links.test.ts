@@ -82,12 +82,16 @@ describe("checkUrl / checkAll (mocked fetch)", () => {
     expect(calls.every((c) => c.ua === USER_AGENT)).toBe(true);
   });
 
-  it("a 404 on HEAD is dead without a GET; DNS failures are dead", async () => {
+  it("a 404 on HEAD is confirmed by a GET; DNS failures are dead", async () => {
     const { f, calls } = fakeFetch({});
-    expect((await checkUrl(f, "https://a.example/gone")).status).toBe("dead");
-    expect(calls).toHaveLength(1);
+    expect((await checkUrl(f, "https://a.example/gone", 0)).status).toBe("dead");
+    expect(calls.map((c) => c.method)).toEqual(["HEAD", "GET"]);
+    // A transient 404 on HEAD followed by a good GET is ok (seen on gov.il).
+    let n = 0;
+    const flaky = (async () => new Response(n++ === 0 ? "" : "fine", { status: n === 1 ? 404 : 200 })) as unknown as typeof fetch;
+    expect((await checkUrl(flaky, "https://a.example/flaky", 0)).status).toBe("ok");
     const dns = Object.assign(new Error("getaddrinfo"), { code: "ENOTFOUND" });
-    expect((await checkUrl(fakeFetch({ "https://nohost.example/": dns }).f, "https://nohost.example/")).status).toBe("dead");
+    expect((await checkUrl(fakeFetch({ "https://nohost.example/": dns }).f, "https://nohost.example/", 0)).status).toBe("dead");
   });
 
   it("honours robots.txt and fetches it once per host", async () => {

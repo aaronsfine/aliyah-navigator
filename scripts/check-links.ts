@@ -127,11 +127,17 @@ async function request(f: Fetch, url: string, method: "HEAD" | "GET") {
   }
 }
 
-/** HEAD first; GET when HEAD is refused or to look for bot-challenge pages. */
-export async function checkUrl(f: Fetch, url: string): Promise<LinkResult> {
+/** Wait before confirming a 404 / 410 with a GET: some servers (gov.il) answer 404 briefly. */
+export const RECHECK_DELAY_MS = 5000;
+
+/**
+ * HEAD first, then GET (to look for bot-challenge pages). A 404 / 410 on HEAD is confirmed by a
+ * GET after a pause: gov.il was seen answering 404 to pages that loaded fine moments later.
+ */
+export async function checkUrl(f: Fetch, url: string, recheckDelayMs = RECHECK_DELAY_MS): Promise<LinkResult> {
   try {
     const head = await request(f, url, "HEAD");
-    if (head.status === 404 || head.status === 410) return { url, ...classify(head) };
+    if (head.status === 404 || head.status === 410) await sleep(recheckDelayMs);
     const get = await request(f, url, "GET");
     return { url, ...classify(get) };
   } catch (e) {
@@ -170,7 +176,7 @@ export async function checkAll(urls: string[], f: Fetch = fetch, delayMs = PER_H
           if (!robotsAllows(rules, u.pathname + u.search)) result = { url, status: "robots_disallowed" };
           else {
             await sleep(delayMs);
-            result = await checkUrl(f, url);
+            result = await checkUrl(f, url, delayMs ? RECHECK_DELAY_MS : 0);
           }
         }
         results.push(result);
