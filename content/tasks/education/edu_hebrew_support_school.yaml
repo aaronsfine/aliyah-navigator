@@ -155,7 +155,10 @@ fact_sources:
   notes_if: [moe_olim_circular_2025, moe_olim_circular_2024, kz_hebrew_hours, kz_school_sal_klita, moe_parents_sal_klita, kz_meitzav_olim, moe_bagrut_standing_order, kz_bagrut_olim]
 notes_for_review:
   - fact: notes_if
-    issue: "eligibility windows conflict (education C2): the MoE 2025/26 circular (newest procedure text) rolled the dates forward; Kol Zchut (2025-08-24) still shows the 2024/25 dates. The circular wins. No 2026/27 circular was found, so the windows shown may already be out of date"
+    resolved: true
+    rule: law_wins
+    shown_in: notes_if
+    issue: "eligibility windows conflict (education C2): the MoE 2025/26 circular (newest procedure text) rolled the dates forward; Kol Zchut (2025-08-24) still shows the 2024/25 dates. The circular wins"
     values:
       - { value: "kindergarten/primary after 1.1.2025; middle/high after 1.1.2024; 1 weekly hour for 1.1.2021-31.12.2023", source: moe_olim_circular_2025 }
       - { value: "primary after 1.1.2024; middle/high after 1.1.2023; veterans 2020-2022", source: kz_hebrew_hours }
@@ -169,3 +172,5 @@ notes_for_review:
     issue: "Teudat Oleh is asked for Hebrew help by Tel Aviv-Yafo's English page only"
   - fact: notes_if
     issue: "Meitzav adjustments are Kol Zchut only; sal klita amounts are left out (Kol Zchut figures are for 2023/24 arrivals; the 2025/26 table for non-Ethiopian olim did not come through); bagrut levels by starting grade are Kol Zchut (the standing order refers to them). The standing order fetched is the 2018 text; the circular cites a 20.2.2020 replacement, not checked"
+  - fact: notes_if
+    issue: "the windows shown are the 2025/26 circular's; no 2026/27 circular was found, so they may already be out of date"

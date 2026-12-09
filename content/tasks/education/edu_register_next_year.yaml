@@ -47,6 +47,8 @@ cost:
   en: "Registration for a public kindergarten or school is free."
 notes_if:
   - when: true
+    text: { en: "Ages count by calendar year: a child has reached an age for a school year if they reach it by 31 December of that school year. An older Nefesh B'Nefesh guide uses the Hebrew date 1 Tevet as the cut-off instead; the law uses 31 December." }
+  - when: true
     text: { en: "The registration period changes every year. The dates shown are last year's (the 2026/27 season, 19 January to 8 February 2026), not this year's: check the Ministry of Education's registration booklet and your local authority for this year's dates." }
   - when: true
     text: { en: "If you arrive after this year's season has ended, register your child directly with the local authority's education department (see the task on registering within 30 days of aliyah)." }
@@ -178,6 +180,9 @@ notes_for_review:
   - fact: notes_if
     issue: "secondary-school registration timing (a week before Passover) is Kol Zchut only. Jerusalem's dates are TODO (jerusalem.muni.il blocked)"
   - fact: applies_if
+    resolved: true
+    rule: law_wins
+    shown_in: notes_if
     issue: "age cut-off conflict (education C1): law and Kol Zchut use 31 December of the school year; NBN's 2022 guide says the Hebrew date 1 Tevet. The law wins"
     values:
       - { value: "age counts if reached before 31 December of the school year", source: law_compulsory_education }

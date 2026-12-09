@@ -152,6 +152,9 @@ notes_for_review:
   - fact: applies_if
     issue: "the law's 30-day clause speaks of a child who came to Israel as an oleh; whether ezrach oleh and katin chozer children fall under that clause is not stated. The general duty to register a compulsory-age child applies to every child living in Israel, so they are included"
   - fact: applies_if
+    resolved: true
+    rule: law_wins
+    shown_in: notes_if
     issue: "age cut-off conflict (education C1). The law (s.11) and Kol Zchut use 31 December of the school year; NBN's 2022 guide says the Hebrew date 1 Tevet. The law wins; NBN looks outdated"
     values:
       - { value: "age counts if reached before 31 December of the school year", source: law_compulsory_education }
