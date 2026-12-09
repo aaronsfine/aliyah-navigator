@@ -1,0 +1,100 @@
+# From research notes to content YAML: conventions
+
+Read with `docs/research/README.md` (research rules) and `CLAUDE.md` (verification rules).
+Validate with `npm run validate`; it enforces most of what follows.
+
+## Publisher ids (independence)
+
+Two sources with the same `publisher` count as one. Use these ids so independence is judged
+consistently:
+
+| Publisher | id | kind |
+|---|---|---|
+| Laws passed by the Knesset (wherever hosted: Knesset site, Nevo, gov.il) | `knesset` | law |
+| Regulations / procedures of a ministry (text of the regulation or procedure itself) | the ministry's id below | law |
+| Ministry of Aliyah and Integration | `gov_aliyah` | official |
+| Population and Immigration Authority | `gov_population` | official |
+| Tax Authority (incl. Customs) | `gov_tax` | official |
+| Ministry of Transport | `gov_transport` | official |
+| Ministry of Education | `gov_education` | official |
+| Ministry of Health | `gov_health` | official |
+| Ministry of Construction and Housing | `gov_housing` | official |
+| Other gov.il bodies | `gov_<short name>` | official |
+| National Insurance Institute (btl.gov.il) | `btl` | official |
+| Jerusalem / Tel Aviv-Yafo municipality | `jerusalem_muni` / `tel_aviv_muni` | official |
+| Kol Zchut | `kol_zchut` | kol_zchut |
+| Clalit / Maccabi / Meuhedet / Leumit | `clalit` / `maccabi` / `meuhedet` / `leumit` | organization |
+| Nefesh B'Nefesh | `nbn` | organization |
+| Jewish Agency | `jewish_agency` | organization |
+| Yad L'Olim | `yad_lolim` | organization |
+| Blue & White Finance | `bluewhite_finance` | organization |
+| Easy Aliyah | `easy_aliyah` | organization |
+
+Note: a law hosted on Nevo and the same law on the Knesset site are one publisher (`knesset`).
+Kol Zchut summarising a law is a different publisher from the law itself.
+
+## Sources in YAML
+
+```yaml
+sources:
+  - id: kz_he_sal_klita            # short, unique within the item
+    url: https://www.kolzchut.org.il/he/...
+    title: "..."                    # the page's title (a name, not copied prose)
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-10-14        # date shown on the page; null if none
+    fetched: 2026-12-09
+    translation_url: https://www.kolzchut.org.il/en/...   # if an other-language version exists
+```
+
+Archive copies: `url` is the web.archive.org snapshot, `archived_from` the original URL,
+`last_updated` the snapshot date (must be within 12 months of `fetched`).
+
+## Facts
+
+`fact_sources` lists, per fact the task has, the ids of the sources that confirm it:
+`applies_if`, `timing`, `steps`, `documents` (if any), `cost` (if present), `where` (if present),
+`notes_if` (if present). For documents: `how_to_obtain`, `apostille_needed`, `translation_needed`.
+
+- `verification: source_checked` only if **every** fact has sources from 2+ publishers that
+  agree, one of them `law` or a Hebrew `official` page, and nothing is TODO.
+- Otherwise `verification: unverified`, and each problem fact goes in `notes_for_review`:
+
+```yaml
+notes_for_review:
+  - fact: timing
+    issue: single source        # or: sources disagree / figure looks stale (2024 amount) / page unfetchable
+    values:
+      - { value: "within 90 days of arrival", source: nbn_post_aliyah }
+```
+
+## Scope and owner decisions
+
+- v1 covers olim, including ezrach oleh and katin chozer. Returning residents: inventory only,
+  as future work; no tasks, no years-abroad question.
+- Rules that differ per health fund (or per bank / municipality) are recorded per organization,
+  not as conflicts. A task may use the optional `health_fund` question (chosen or planned, or
+  "Not sure") if it needs to.
+- A question about receiving the absorption basket has a "Not sure" option (`unknown: true`),
+  unless it can be derived from status where the law allows.
+- `docs/gov-il-pages.md`: gov.il pages that would upgrade tasks, ranked by how many tasks each
+  would upgrade (to be read later in a browser, one page at a time).
+
+## Writing the task
+
+- **Never invent.** If no fetched source gives a value (a deadline, a cost, an office), write
+  `"TODO: <what is missing>"` and leave the task unverified. Don't turn "as soon as possible"
+  into a number of days unless a source gives one; if a source only says "on arrival" or "in
+  the first days", use a short window starting at day 0 and say in `notes_for_review` that the
+  window is our reading of that wording.
+- `timing.hard_deadline: true` only when a source states a legal deadline or a loss of rights.
+- `timing.offset_days` is relative to arrival unless anchored to another task or a fixed date.
+  Use `age_on` when the source measures age on a date other than arrival.
+- `applies_if` uses only question ids that exist (see `content/questions/`). Write rules for
+  real answers only; never test for null or "not sure"; the engine handles skipped answers.
+- `steps`, `summary`, `title`: plain English, our own words, second person ("Register...").
+- `cost: { en: "Free" }` only if a source says it's free.
+- One task per real step someone has to take. Benefits that arrive automatically become a
+  task only if the person must check, claim, or provide something.
+- File: `content/tasks/<category>/<id>.yaml`, file name = id.
