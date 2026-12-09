@@ -22,6 +22,9 @@ Key task fields:
 | `verification` | `unverified`, `source_checked` (every fact confirmed by 2+ publishers, one of them law text or a Hebrew official page) or `human_verified` (content owner only, with `verified_by` + `last_verified`). Rules in CLAUDE.md. |
 | `sources`, `fact_sources`, `notes_for_review` | Sources with publisher, kind, language, dates; which sources back each fact; open problems (single source, conflicts). |
 
+Documents have `how_to_obtain`, `apostille_needed` and `translation_needed` (true / false, or
+`not_applicable`, e.g. for a document issued in Israel; a `not_applicable` fact needs no source).
+
 Question types: `single`, `multi` (options may be `exclusive`, e.g. "Neither": answers can't combine
 it with anything else), `boolean`, `date`, `year` (a birth year) and `year_list` (one optional birth
 year per person, e.g. children; `[]` = none). `year` / `year_list` questions name an `age_var`: rules
@@ -48,8 +51,10 @@ Age thresholds and the immigration status categories (`aliyah_basis`) are `TODO`
   0–4 children.
 - **Ages** are computed on the date named by the task's optional `age_on`: `arrival` (default),
   `today`, or `window_start` (the day the task's window opens). With no arrival date, today stands
-  in for it; if the window can't be placed, the arrival date is used. `age_on` is only allowed on
-  tasks whose rules use an age.
+  in for it; if the window can't be placed, the arrival date is used. It can also be a fixed
+  calendar date relative to one of those, e.g. `{ month_day: "12-31", year_starts: "09-01" }` =
+  31 December of the September-to-August year containing arrival (`base`, `years_ahead` optional).
+  The dates come from the task's sources. `age_on` is only allowed on tasks whose rules use an age.
 - **Bounded**: only the questions a rule uses are expanded, candidate counts are computed before
   anything is built, and a rule with more than 20,000 combinations is split at and / or / not and
   its parts evaluated alone (a part still over the limit "might apply"). Worst case is about 50 ms

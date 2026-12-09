@@ -102,12 +102,19 @@ export function describeAnswer(q: Question, answer: AnswerValue | undefined, ref
   }
 }
 
+const AGE_BASE_TEXT = {
+  arrival: "the arrival date",
+  today: "today",
+  window_start: "the day this task's window opens",
+} as const;
+
 function describeAgeReference(ref: AgeReference): string {
-  const base = {
-    arrival: "the arrival date",
-    today: "today",
-    window_start: "the day this task's window opens",
-  }[ref.ageOn];
+  const on = ref.ageOn;
+  const base =
+    typeof on === "string"
+      ? AGE_BASE_TEXT[on]
+      : `${on.month_day} of the ${on.year_starts && on.year_starts !== "01-01" ? `year starting ${on.year_starts}` : "calendar year"}` +
+        `${on.years_ahead ? ` + ${on.years_ahead}` : ""} containing ${AGE_BASE_TEXT[on.base ?? "arrival"]}`;
   const fallback =
     ref.ageReferenceFallback === "arrival_unknown"
       ? " (arrival date not set; counted from today)"

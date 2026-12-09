@@ -79,3 +79,46 @@ describe("age_on", () => {
     expect(errs.join("\n")).toMatch(/bad_value: schema: \/age_on must be equal to one of the allowed values/);
   });
 });
+
+describe("age_on: a fixed calendar date", () => {
+  // Synthetic: 31 December of a September-to-August year. Born 2009 -> exactly 17 on 2026-12-31.
+  const schoolYearEnd = { month_day: "12-31", year_starts: "09-01" } as const;
+
+  it("31 December of the September-to-August year containing arrival", () => {
+    const c = run([task("t", { applies_if: under18, age_on: schoolYearEnd })]);
+    // Arrival 2027-03-01 is in the Sept 2026 - Aug 2027 year: 2026-12-31. Age 17 exactly, so it applies (no maybe).
+    expect(find(c, "t")).toMatchObject({ status: "applies", ageReferenceDate: "2026-12-31" });
+  });
+
+  it("years_ahead and base: today", () => {
+    const c = run([task("t", { applies_if: under18, age_on: { ...schoolYearEnd, years_ahead: 1 } })]);
+    expect(find(c, "t")).toMatchObject({ ageReferenceDate: "2027-12-31" });
+    expect(c.notApplicable).toEqual(["t"]); // 18 on 2027-12-31
+    const d = run([task("t", { applies_if: under18, age_on: { base: "today", month_day: "12-31" } })]);
+    expect(find(d, "t")).toMatchObject({ ageReferenceDate: "2026-12-31", status: "applies" });
+  });
+
+  it("base: window_start", () => {
+    const c = run([task("t", { applies_if: under18, age_on: { base: "window_start", month_day: "09-01", year_starts: "09-01" }, timing: { offset_days: { from: 400, to: 430 } } })]);
+    // Window opens 2028-04-04, in the Sept 2027 - Aug 2028 year: 2027-09-01.
+    expect(find(c, "t")).toMatchObject({ ageReferenceDate: "2027-09-01" });
+  });
+
+  it("keeps the arrival fallback when arrival is unknown", () => {
+    const c = run([task("t", { applies_if: under18, age_on: schoolYearEnd })], { ...answers, arrival_date: null });
+    expect(find(c, "t")).toMatchObject({ ageReferenceDate: "2026-12-31", ageReferenceFallback: "arrival_unknown" });
+  });
+
+  it("the validator rejects impossible month-days", () => {
+    for (const md of ["02-29", "02-30", "04-31"]) {
+      const b = asBundle();
+      b.tasks.push({ file: "tasks/x/t.yaml", data: task("t", { applies_if: under18, age_on: { month_day: md } }) });
+      const r = validateContent(b);
+      expect(r.errors.map((e) => e.message).join("\n"), md).toMatch(/age_on: not a valid month-day/);
+    }
+    const b = asBundle();
+    b.tasks.push({ file: "tasks/x/t.yaml", data: task("t", { applies_if: under18, age_on: { month_day: "1-5" } }) });
+    const bad = validateContent(b);
+    expect(bad.errors.length).toBeGreaterThan(0);
+  });
+});

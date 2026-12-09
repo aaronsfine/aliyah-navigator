@@ -31,9 +31,13 @@
           "type": "boolean"
         },
         {
+          "const": "not_applicable"
+        },
+        {
           "$ref": "common.schema.json#/definitions/todo"
         }
-      ]
+      ],
+      "description": "true / false, or not_applicable (e.g. a document issued in Israel; needs no source)."
     },
     "translation_needed": {
       "anyOf": [
@@ -41,9 +45,13 @@
           "type": "boolean"
         },
         {
+          "const": "not_applicable"
+        },
+        {
           "$ref": "common.schema.json#/definitions/todo"
         }
-      ]
+      ],
+      "description": "true / false, or not_applicable (e.g. a document issued in Israel; needs no source)."
     },
     "verification": {
       "$ref": "common.schema.json#/definitions/verificationLevel"

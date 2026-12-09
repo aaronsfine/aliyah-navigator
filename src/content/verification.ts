@@ -49,7 +49,10 @@ export function archiveIsRecent(s: Source): boolean {
 
 /** The facts an item actually has (each needs sources to be source_checked). */
 export function presentFacts(kind: "task" | "document", item: Task | ContentDocument): string[] {
-  if (kind === "document") return [...DOCUMENT_FACTS];
+  if (kind === "document") {
+    const d = item as ContentDocument;
+    return DOCUMENT_FACTS.filter((f) => f === "how_to_obtain" || d[f] !== "not_applicable");
+  }
   const t = item as Task;
   return TASK_FACTS.filter((f) => {
     if (f === "documents") return t.documents.length > 0;

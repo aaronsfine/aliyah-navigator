@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addDays, daysBetween, isLastDayOfYear } from "../../src/engine/dates";
+import { addDays, dateInPeriod, daysBetween, isLastDayOfYear } from "../../src/engine/dates";
 import { possibleAges } from "../../src/engine/rules";
 
 describe("addDays", () => {
@@ -55,5 +55,23 @@ describe("ages from a birth year", () => {
   it("is 0 or 1 for last year's births, 0 for this year's", () => {
     expect(possibleAges(2026, "2027-01-01")).toEqual([0, 1]);
     expect(possibleAges(2027, "2027-03-01")).toEqual([0]);
+  });
+});
+
+describe("dateInPeriod", () => {
+  it("finds the month-day inside the yearly period containing the base date", () => {
+    expect(dateInPeriod("2027-03-10", "12-31", "09-01")).toBe("2026-12-31");
+    expect(dateInPeriod("2026-10-01", "12-31", "09-01")).toBe("2026-12-31");
+    expect(dateInPeriod("2026-09-01", "12-31", "09-01")).toBe("2026-12-31");
+    expect(dateInPeriod("2026-08-31", "12-31", "09-01")).toBe("2025-12-31");
+    expect(dateInPeriod("2027-03-10", "09-01", "09-01")).toBe("2026-09-01");
+    expect(dateInPeriod("2027-03-10", "03-01", "09-01")).toBe("2027-03-01");
+    expect(dateInPeriod("2027-03-10", "12-31")).toBe("2027-12-31");
+    expect(dateInPeriod("2027-03-10", "12-31", "09-01", 1)).toBe("2027-12-31");
+  });
+  it("rejects 29 February and impossible dates", () => {
+    expect(() => dateInPeriod("2027-03-10", "02-29")).toThrow(/month-day/);
+    expect(() => dateInPeriod("2027-03-10", "04-31")).toThrow(/month-day/);
+    expect(() => dateInPeriod("2027-03-10", "12-31", "13-01")).toThrow(/month-day/);
   });
 });

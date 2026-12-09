@@ -56,12 +56,45 @@
       "$ref": "common.schema.json#/definitions/jsonLogic"
     },
     "age_on": {
-      "enum": [
-        "arrival",
-        "today",
-        "window_start"
+      "anyOf": [
+        {
+          "enum": [
+            "arrival",
+            "today",
+            "window_start"
+          ]
+        },
+        {
+          "type": "object",
+          "required": [
+            "month_day"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "base": {
+              "enum": [
+                "arrival",
+                "today",
+                "window_start"
+              ]
+            },
+            "month_day": {
+              "type": "string",
+              "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+            },
+            "year_starts": {
+              "type": "string",
+              "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+            },
+            "years_ahead": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5
+            }
+          }
+        }
       ],
-      "description": "Which date ages in applies_if / notes_if are computed on. arrival (default) = the arrival date; today = the day the checklist is built; window_start = the day this task's window opens. Only allowed when a rule uses an age variable."
+      "description": "Which date ages in applies_if / notes_if are computed on. arrival (default) = the arrival date; today = the day the checklist is built; window_start = the day this task's window opens. Or a fixed calendar date relative to one of those: {base, month_day: \"MM-DD\", year_starts: \"MM-DD\" (default 01-01), years_ahead} = the first month_day on or after the start of the yearly period that contains the base date, plus years_ahead years. Only allowed when a rule uses an age variable."
     },
     "priority": {
       "anyOf": [

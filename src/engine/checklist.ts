@@ -3,8 +3,8 @@
 
 import { isIsoDate, validateAnswers, type AnswerProblem } from "../content/answers";
 import { ARRIVAL_QUESTION_ID } from "../content/constants";
-import type { AgeOn, Answers, Localized, Question, Task } from "../content/types";
-import { addDays } from "./dates";
+import type { AgeBase, AgeOn, Answers, Localized, Question, Task } from "../content/types";
+import { addDays, dateInPeriod } from "./dates";
 import { evaluateRule, hiddenQuestions, makeContext, type EvalContext, type MaybeReason, type RuleResult } from "./rules";
 import {
   DependencyCycleError,
@@ -131,6 +131,14 @@ export function buildChecklist(content: EngineContent, input: ChecklistInput): C
 
   const ageReferenceFor = (task: Task): AgeReference => {
     const ageOn: AgeOn = task.age_on ?? "arrival";
+    if (typeof ageOn === "object") {
+      const base = baseReferenceFor(task, ageOn.base ?? "arrival");
+      const date = dateInPeriod(base.ageReferenceDate, ageOn.month_day, ageOn.year_starts, ageOn.years_ahead);
+      return { ...base, ageOn, ageReferenceDate: date };
+    }
+    return baseReferenceFor(task, ageOn);
+  };
+  const baseReferenceFor = (task: Task, ageOn: AgeBase): AgeReference => {
     if (ageOn === "today") return { ageOn, ageReferenceDate: today };
     if (ageOn === "arrival") return { ageOn, ageReferenceDate, ...arrivalFallback };
     // window_start: place this task as if it applied (its anchors are already decided).

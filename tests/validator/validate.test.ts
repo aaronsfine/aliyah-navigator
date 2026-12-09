@@ -430,6 +430,23 @@ describe("verification", () => {
     expect(errs(task("t1", { fact_sources: { deadline: [] } })).join("\n")).toMatch(/fact_sources must match pattern|property name must be valid|must be equal to one of the allowed values/);
   });
 
+  it("documents: a not_applicable fact needs no source and may not be listed", () => {
+    const d = (over: Record<string, unknown>) =>
+      validateContent(bundle([], { documents: [{ file: "documents/d1.yaml", data: doc("d1", over) }] }))
+        .errors.filter((e) => e.id === "d1")
+        .map((e) => e.message);
+    const base = { verification: "source_checked", sources: [heOfficial, org], apostille_needed: "not_applicable", translation_needed: "not_applicable" };
+    expect(d({ ...base, fact_sources: { how_to_obtain: ["gov_he", "org"] } })).toEqual([]);
+    expect(d({ ...base, fact_sources: { how_to_obtain: ["gov_he", "org"], apostille_needed: ["gov_he"] } })).toContain(
+      'fact_sources lists "apostille_needed", which this document does not have',
+    );
+    // A real true/false still needs its sources.
+    expect(d({ ...base, translation_needed: true, fact_sources: { how_to_obtain: ["gov_he", "org"] } }).join("\n")).toMatch(
+      /source_checked: "translation_needed" needs sources from 2\+ different publishers/,
+    );
+    expect(d({ apostille_needed: "n/a" }).join("\n")).toMatch(/apostille_needed/);
+  });
+
   it("countTodos walks nested values", () => {
     expect(countTodos({ a: "TODO", b: ["x", "TODO: y", { c: "TODO" }], d: "not TODO" })).toBe(3);
   });

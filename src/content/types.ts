@@ -89,7 +89,22 @@ export interface Timing {
   hard_deadline: boolean | Todo;
 }
 
-export type AgeOn = "arrival" | "today" | "window_start";
+export type AgeBase = "arrival" | "today" | "window_start";
+
+/**
+ * A fixed calendar date relative to a base date: the first `month_day` on or after the start
+ * of the yearly period (starting `year_starts`, default "01-01") that contains the base date,
+ * plus `years_ahead` years. E.g. { month_day: "12-31", year_starts: "09-01" } = 31 December of
+ * the September-to-August year containing the base date. The values come from the task's sources.
+ */
+export interface AgeOnDate {
+  base?: AgeBase;
+  month_day: string;
+  year_starts?: string;
+  years_ahead?: number;
+}
+
+export type AgeOn = AgeBase | AgeOnDate;
 
 export interface Task extends Verification {
   id: string;
@@ -118,8 +133,9 @@ export interface ContentDocument extends Verification {
   id: string;
   title: Localized;
   how_to_obtain: Localized;
-  apostille_needed: boolean | Todo;
-  translation_needed: boolean | Todo;
+  /** not_applicable: e.g. an Israeli-issued document; the fact then needs no source. */
+  apostille_needed: boolean | "not_applicable" | Todo;
+  translation_needed: boolean | "not_applicable" | Todo;
 }
 
 /** A content item as loaded from disk, before validation. */

@@ -2,6 +2,7 @@
 // Pure function over an in-memory bundle so it can be unit-tested; the CLI in
 // scripts/validate-content.ts loads files from disk and prints the result.
 
+import { dateInPeriod } from "../engine/dates";
 import Ajv, { type ValidateFunction } from "ajv";
 import addFormats from "ajv-formats";
 import commonSchema from "../../schema/common.schema.json";
@@ -205,6 +206,13 @@ export function validateContent(bundle: ContentBundle, opts: VerificationOptions
 
     if (t.age_on !== undefined && !usesAge(t.applies_if, vars) && !(t.notes_if ?? []).some((n) => usesAge(n.when, vars))) {
       err("task", file, t.id, `age_on has no effect: neither applies_if nor notes_if uses an age variable`);
+    }
+    if (t.age_on !== undefined && typeof t.age_on === "object") {
+      try {
+        dateInPeriod("2027-01-01", t.age_on.month_day, t.age_on.year_starts, t.age_on.years_ahead);
+      } catch (e) {
+        err("task", file, t.id, `age_on: ${(e as Error).message}`);
+      }
     }
 
     const prereqs: string[] = [];
