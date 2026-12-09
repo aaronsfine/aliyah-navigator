@@ -1,0 +1,96 @@
+# Source notes: docs/research/status-ids.md, teudat_maavar_first (F1-F6).
+id: teudat_maavar_first
+title: { en: "Apply for your first Israeli travel document (teudat maavar)" }
+category: id-docs
+summary:
+  en: "From 3 months after aliyah you must travel on an Israeli document. In your first year you cannot get an Israeli passport; the document you can get is a teudat maavar (a laissez-passer issued instead of a passport), valid for 5 years. The same rules apply to children."
+steps:
+  - en: "Wait until 3 months after your aliyah. NBN advises applying once 90 days or 3 full calendar months have passed, whichever is longer, and not booking earlier."
+  - en: "Book an appointment with the Population and Immigration Authority (GoVisit). Each person, adult or child, attends in person."
+  - en: "Pay the fee with an Israeli credit card. Paying online is cheaper."
+  - en: "The document is delivered to a pickup point near your registered address. NBN says this takes about 4 to 6 weeks."
+applies_if: { "==": [{ var: aliyah_basis }, oleh] }
+priority: important
+timing:
+  anchor: arrival
+  # From 3 months (written as 90 days) to the end of the first year, when only a teudat maavar can be issued
+  # (PIBA procedure 3.3.0001 s.1.5.1, 4.7.1; Kol Zchut; NBN).
+  offset_days: { from: 90, to: 365 }
+  hard_deadline: false
+requires: []
+documents: [doc_teudat_maavar]
+where:
+  office: { en: "Population and Immigration Authority bureau, by appointment (GoVisit)" }
+  appointment_required: true
+cost: { en: "TODO: the teudat maavar fee (the PIBA fees page could not be fetched)" }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: piba_procedure_3_3_0001
+    url: "https://web.archive.org/web/20260828162208id_/https://www.gov.il/BlobFolder/policy/piba_policy_127/he/3.3.0001.pdf"
+    title: "נוהל 3.3.0001 – בקשה של עולה למסמך נסיעה ישראלי"
+    publisher: gov_population
+    kind: law
+    language: he
+    last_updated: 2026-08-28
+    fetched: 2026-12-09
+    archived_from: "https://www.gov.il/BlobFolder/policy/piba_policy_127/he/3.3.0001.pdf"
+  - id: kz_passport_olim
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%95%D7%A6%D7%90%D7%AA_%D7%93%D7%A8%D7%9B%D7%95%D7%9F_%D7%90%D7%95_%D7%AA%D7%A2%D7%95%D7%93%D7%AA_%D7%9E%D7%A2%D7%91%D7%A8_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D"
+    title: "הוצאת דרכון או תעודת מעבר לעולים חדשים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-01-04
+    fetched: 2026-12-09
+  - id: kz_biometric_passport
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%95%D7%A6%D7%90%D7%AA_%D7%93%D7%A8%D7%9B%D7%95%D7%9F_%D7%91%D7%99%D7%95%D7%9E%D7%98%D7%A8%D7%99"
+    title: "הוצאת דרכון ביומטרי"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-07-28
+    fetched: 2026-12-09
+  - id: nbn_passport
+    url: "https://www.nbn.org.il/life-in-israel/government-services/obtaining-an-israeli-passport/"
+    title: "Obtaining or Renewing an Israeli Passport"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-08-24
+    fetched: 2026-12-09
+  - id: nbn_first_steps
+    url: "https://www.nbn.org.il/your-first-steps-after-making-aliyah/"
+    title: "Your First Steps After Making Aliyah"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-11-16
+    fetched: 2026-12-09
+  - id: nbn_glossary
+    url: "https://www.nbn.org.il/making-aliyah/the-aliyah-process/your-first-steps/oleh-glossary/"
+    title: "Oleh Glossary"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-11-16
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [piba_procedure_3_3_0001, kz_passport_olim, nbn_passport]
+  timing: [piba_procedure_3_3_0001, kz_passport_olim, nbn_passport, nbn_first_steps, nbn_glossary]
+  steps: [nbn_passport, kz_biometric_passport, kz_passport_olim]
+  documents: [piba_procedure_3_3_0001, kz_passport_olim, nbn_passport]
+  where: [nbn_passport, kz_biometric_passport]
+notes_for_review:
+  - fact: cost
+    issue: "unknown: the teudat maavar fee is on the PIBA fees page (gov.il/he/pages/fees_and_payments), which could not be fetched; Kol Zchut gives only passport fees, and NBN's temporary-passport prices (825/415 NIS) look stale"
+  - fact: timing
+    issue: "single source for the advice to wait 90 days or 3 full months, whichever is longer (NBN); the procedure gives 3 months, written as 90 days"
+    values:
+      - { value: "3 months", source: piba_procedure_3_3_0001 }
+      - { value: "90 days or 3 full months, whichever is longer", source: nbn_passport }
+  - fact: steps
+    issue: "no law text or Hebrew official source for the application steps (NBN and Kol Zchut); delivery time is NBN only (4-6 weeks; Kol Zchut says about 6 weeks for passports). The gov.il teudat maavar service page could not be fetched."
+  - fact: where
+    issue: "no law text or Hebrew official source (NBN and Kol Zchut only)"

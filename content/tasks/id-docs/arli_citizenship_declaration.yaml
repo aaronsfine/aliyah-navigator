@@ -1,0 +1,66 @@
+# Source notes: docs/research/status-ids.md, arli_citizenship_declaration (F1-F4).
+id: arli_citizenship_declaration
+title: { en: "Decide within 3 months whether to decline Israeli citizenship (optional)" }
+category: id-docs
+summary:
+  en: "As an oleh under the Law of Return you become an Israeli citizen on the day of aliyah. If you were a citizen of another country just before aliyah and are an adult, you may declare within 3 months that you do not want Israeli citizenship. Most olim do nothing here; this matters only if Israeli citizenship could affect your other citizenship."
+steps:
+  - en: "Find out how Israeli citizenship affects your other citizenship. The Population Authority advises consulting your community body or a lawyer."
+  - en: "If you want to decline Israeli citizenship, make the declaration on the day of aliyah or within 3 months, while you still hold the foreign citizenship. The minister may accept a declaration up to 3 months late if the delay was for reasons beyond your control."
+  - en: "You can include in your declaration a minor child who came with you. That child may cancel it between the ages of 18 and 22, or within a year after regular army service, whichever is later."
+  - en: "Instead of declaring, you may waive the right to declare, in writing."
+  - en: "If you declare, you are not an Israeli citizen and cannot get an Israeli passport. You can travel on your foreign passport or get a 5-year Israeli laissez-passer for foreigners."
+applies_if:
+  and:
+    - { "==": [{ var: aliyah_basis }, oleh] }
+    # Adult (18+) on the day of aliyah: Citizenship Law s.2(c)(2) (law_citizenship); docs/research/questions.md age table.
+    - { ">=": [{ var: age }, 18] }
+age_on: arrival
+priority: optional
+timing:
+  anchor: arrival
+  # Citizenship Law s.2(c)(2): on the day of aliyah or within 3 months (written as 90 days).
+  offset_days: { from: 0, to: 90 }
+  hard_deadline: true
+requires: []
+documents: []
+where:
+  office: { en: "TODO: where and how to file the declaration (ARLI procedures 4.1.0001 / 4.1.0006 were not fetched)" }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_citizenship
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%90%D7%96%D7%A8%D7%97%D7%95%D7%AA"
+    title: "חוק האזרחות, תשי\"ב-1952"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-08-31
+    fetched: 2026-12-09
+  - id: piba_procedure_3_3_0001
+    url: "https://web.archive.org/web/20260828162208id_/https://www.gov.il/BlobFolder/policy/piba_policy_127/he/3.3.0001.pdf"
+    title: "נוהל 3.3.0001 – בקשה של עולה למסמך נסיעה ישראלי"
+    publisher: gov_population
+    kind: law
+    language: he
+    last_updated: 2026-08-28
+    fetched: 2026-12-09
+    archived_from: "https://www.gov.il/BlobFolder/policy/piba_policy_127/he/3.3.0001.pdf"
+  - id: nbn_passport
+    url: "https://www.nbn.org.il/life-in-israel/government-services/obtaining-an-israeli-passport/"
+    title: "Obtaining or Renewing an Israeli Passport"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-08-24
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [law_citizenship, piba_procedure_3_3_0001]
+  timing: [law_citizenship, piba_procedure_3_3_0001]
+  steps: [law_citizenship, piba_procedure_3_3_0001, nbn_passport]
+notes_for_review:
+  - fact: where
+    issue: "unknown: where and how to file is in ARLI procedures 4.1.0001 / 4.1.0006 (listed in the PIBA procedures table), which were not fetched"
+  - fact: timing
+    issue: "'3 months' in the law is written as 90 days"

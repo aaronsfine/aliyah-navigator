@@ -1,0 +1,84 @@
+# Source notes: docs/research/status-ids.md, report_registry_details_and_address (F1-F7).
+id: report_registry_details_and_address
+title: { en: "Check your registry details and report address changes within 30 days" }
+category: id-docs
+summary:
+  en: "By law you must report your Population Registry details, including your address and your children's details, within 30 days of arriving, and any later change (such as a move) within 30 days. For most olim this happens at the airport or the first Teudat Zehut appointment, so check that the details on your sefach are right."
+steps:
+  - en: "Check the details on your sefach (the Teudat Zehut appendix): your address and the children listed. Report anything missing or wrong."
+  - en: "To change your address, use your personal area on the government website (my.gov.il) once you have registered there. If you have a biometric Teudat Zehut you can also use a self-service station."
+  - en: "Or go to a Population and Immigration Authority bureau (no appointment needed) with form MR5 and your sefach, or send them by post to the national service centre."
+  - en: "You get a new sefach within 5 business days."
+  - en: "Only a permanent home can be registered (not a dormitory or a yeshiva). Parents change the address of children under 18."
+  - en: "In some cases you must come in person or bring proof: a second address change within 12 months, a move to a small locality before local elections, to a kibbutz, moshav or communal settlement, or to Eilat, and a change of a child's address when the parents are not married."
+  - en: "Each time you move later, report the new address within 30 days."
+applies_if: { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+priority: critical
+timing:
+  anchor: arrival
+  # Population Registry Law s.5 (first registration within 30 days) and s.17 (changes within 30 days).
+  offset_days: { from: 0, to: 30 }
+  hard_deadline: true
+requires: []
+documents: [doc_teudat_zehut_sefach]
+where:
+  office: { en: "Online in your personal area on my.gov.il, a self-service station, or a Population and Immigration Authority bureau" }
+  appointment_required: false
+notes_if:
+  - when: true
+    text:
+      en: "Once you update your address, Kol Zchut says that letters sent 50 days or more later by your local authority, the Tax Authority, Bituach Leumi or the licensing authority to a different address are presumed not to have reached you."
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_population_registry
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%9E%D7%A8%D7%A9%D7%9D_%D7%94%D7%90%D7%95%D7%9B%D7%9C%D7%95%D7%A1%D7%99%D7%9F"
+    title: "חוק מרשם האוכלוסין, תשכ\"ה-1965"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-11-29
+    fetched: 2026-12-09
+  - id: kz_address_change
+    url: "https://www.kolzchut.org.il/he/%D7%A9%D7%99%D7%A0%D7%95%D7%99_%D7%9B%D7%AA%D7%95%D7%91%D7%AA_%D7%9E%D7%92%D7%95%D7%A8%D7%99%D7%9D_%D7%91%D7%9E%D7%A8%D7%A9%D7%9D_%D7%94%D7%90%D7%95%D7%9B%D7%9C%D7%95%D7%A1%D7%99%D7%9F"
+    title: "שינוי כתובת מגורים במרשם האוכלוסין"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-12-07
+    fetched: 2026-12-09
+  - id: kz_address_law
+    url: "https://www.kolzchut.org.il/he/%D7%97%D7%95%D7%A7_%D7%A2%D7%93%D7%9B%D7%95%D7%9F_%D7%9B%D7%AA%D7%95%D7%91%D7%AA"
+    title: "חוק עדכון כתובת"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-05-19
+    fetched: 2026-12-09
+  - id: kz_marriage_abroad
+    url: "https://www.kolzchut.org.il/he/%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%A0%D7%99%D7%A9%D7%95%D7%90%D7%99%D7%9D_%D7%90%D7%96%D7%A8%D7%97%D7%99%D7%99%D7%9D_%D7%A9%D7%A0%D7%A2%D7%A8%D7%9B%D7%95_%D7%9E%D7%97%D7%95%D7%A5_%D7%9C%D7%99%D7%A9%D7%A8%D7%90%D7%9C"
+    title: "רישום נישואים אזרחיים שנערכו מחוץ לישראל"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-07-01
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [law_population_registry, kz_address_change]
+  timing: [law_population_registry, kz_address_change, kz_marriage_abroad]
+  steps: [kz_address_change, law_population_registry]
+  documents: [kz_address_change]
+  where: [kz_address_change]
+  notes_if: [kz_address_law]
+notes_for_review:
+  - fact: timing
+    issue: "the 30-day duty after first entry (s.5) is in the law only; Kol Zchut confirms the 30 days for later changes. Law text wins, so this is not a conflict, but there is only one publisher for the first-registration deadline."
+  - fact: steps
+    issue: "single source: the ways to report (my.gov.il, self-service stations, bureau with MR5, post) are Kol Zchut only; the law backs only the in-person cases (s.19C(b)). PIBA procedure 2.13.0001 (2025-12-20) and form MR5 could not be fetched."
+  - fact: documents
+    issue: "single source (Kol Zchut)"
+  - fact: where
+    issue: "single source (Kol Zchut): no appointment needed at the bureau"
+  - fact: notes_if
+    issue: "single source: Kol Zchut's summary of the Address Update Law; the law text itself was not fetched"

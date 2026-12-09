@@ -1,0 +1,95 @@
+# Source notes: docs/research/status-ids.md, israeli_passport_after_first_year (F1-F5), conflicts C3, C4.
+id: israeli_passport_after_first_year
+title: { en: "Get an Israeli passport (from 1 year after aliyah)" }
+category: id-docs
+summary:
+  en: "From one year after aliyah you can apply for an Israeli passport instead of a teudat maavar. Which document you get, and for how long, depends on how much of the time since aliyah you spent in Israel."
+steps:
+  - en: "Between 1 and 5 years after aliyah: if you were in Israel for at least 60% of the time since aliyah, you get a 5-year passport; otherwise a 5-year teudat maavar. If that test is not met but you were in Israel for 60% of the year before you apply, you get a 5-year passport, and your presence is checked again later."
+  - en: "After 5 years: if you were in Israel for 36 of the last 60 months, you get a 10-year passport with no further checks. Otherwise you get a 5-year teudat maavar, or a 5-year passport if you were in Israel for 60% of the last year."
+  - en: "If you made aliyah with your spouse and minor children, they live in Israel as Israeli citizens, and you work abroad, you can get a 5-year passport."
+  - en: "You may choose a teudat maavar instead of a passport."
+  - en: "Book an appointment with the Population and Immigration Authority (GoVisit). Each person attends in person; pay the fee with an Israeli credit card."
+  - en: "An ordinary passport is valid for 10 years; for children under 16 it is valid for 5 years."
+applies_if: { "==": [{ var: aliyah_basis }, oleh] }
+priority: optional
+timing:
+  anchor: arrival
+  # From 1 year after aliyah; the 1-to-5-year rules apply until 5 years (PIBA procedure 3.3.0001 s.1.7.2, 4.8; Kol Zchut).
+  offset_days: { from: 365, to: 1825 }
+  hard_deadline: false
+requires: []
+documents: []
+where:
+  office: { en: "Population and Immigration Authority bureau, by appointment (GoVisit)" }
+  appointment_required: true
+cost: { en: "Kol Zchut's 2026 fees for a first adult passport: 185 NIS paid online from November to February, 290 NIS paid online from March to October, 315 NIS at the bureau. For children: 110, 145 and 165 NIS." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_passports
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%93%D7%A8%D7%9B%D7%95%D7%A0%D7%99%D7%9D"
+    title: "חוק הדרכונים, תשי\"ב-1952"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2023-07-19
+    fetched: 2026-12-09
+  - id: piba_procedure_3_3_0001
+    url: "https://web.archive.org/web/20260828162208id_/https://www.gov.il/BlobFolder/policy/piba_policy_127/he/3.3.0001.pdf"
+    title: "נוהל 3.3.0001 – בקשה של עולה למסמך נסיעה ישראלי"
+    publisher: gov_population
+    kind: law
+    language: he
+    last_updated: 2026-08-28
+    fetched: 2026-12-09
+    archived_from: "https://www.gov.il/BlobFolder/policy/piba_policy_127/he/3.3.0001.pdf"
+  - id: kz_passport_olim
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%95%D7%A6%D7%90%D7%AA_%D7%93%D7%A8%D7%9B%D7%95%D7%9F_%D7%90%D7%95_%D7%AA%D7%A2%D7%95%D7%93%D7%AA_%D7%9E%D7%A2%D7%91%D7%A8_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D"
+    title: "הוצאת דרכון או תעודת מעבר לעולים חדשים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-01-04
+    fetched: 2026-12-09
+  - id: kz_biometric_passport
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%95%D7%A6%D7%90%D7%AA_%D7%93%D7%A8%D7%9B%D7%95%D7%9F_%D7%91%D7%99%D7%95%D7%9E%D7%98%D7%A8%D7%99"
+    title: "הוצאת דרכון ביומטרי"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-07-28
+    fetched: 2026-12-09
+  - id: nbn_passport
+    url: "https://www.nbn.org.il/life-in-israel/government-services/obtaining-an-israeli-passport/"
+    title: "Obtaining or Renewing an Israeli Passport"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-08-24
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [piba_procedure_3_3_0001, kz_passport_olim, nbn_passport]
+  timing: [piba_procedure_3_3_0001, kz_passport_olim, nbn_passport]
+  steps: [piba_procedure_3_3_0001, kz_passport_olim, kz_biometric_passport, law_passports, nbn_passport]
+  where: [kz_biometric_passport, nbn_passport]
+  cost: [kz_biometric_passport]
+notes_for_review:
+  - fact: steps
+    issue: "sources disagree on the passport for an oleh who does not meet the 60% test (conflict C3); the procedure is used"
+    values:
+      - { value: "5-year passport if in Israel 60% of the year before applying, re-checked later", source: piba_procedure_3_3_0001 }
+      - { value: "same as the procedure", source: kz_passport_olim }
+      - { value: "1-year passport after a full consecutive year", source: nbn_passport }
+  - fact: steps
+    issue: "sources disagree on the basis of the 60% test (conflict C4); the procedure is used"
+    values:
+      - { value: "60% of the time from aliyah to the application", source: piba_procedure_3_3_0001 }
+      - { value: "60% of the first year", source: nbn_passport }
+  - fact: steps
+    issue: "single source: choosing a teudat maavar instead of a passport (procedure s.4.8.4 only); booking and payment steps rest on Kol Zchut and NBN (gov.il passport service page not fetched)"
+  - fact: cost
+    issue: "single source: the 2026 fee table is Kol Zchut only (PIBA fees page not fetched); NBN's fee figures look stale"
+  - fact: where
+    issue: "no law text or Hebrew official source (Kol Zchut and NBN only)"

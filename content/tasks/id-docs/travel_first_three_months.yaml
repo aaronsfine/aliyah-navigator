@@ -1,0 +1,117 @@
+# Source notes: docs/research/status-ids.md, travel_first_three_months (F1-F5), conflicts C1, C2.
+id: travel_first_three_months
+title: { en: "Travelling in your first 3 months: exit approval for your foreign passport" }
+category: id-docs
+summary:
+  en: "Israeli citizens must leave and enter Israel on an Israeli document. In your first 3 months after aliyah you may instead travel on your foreign passport with an exit approval. Only needed if you leave Israel in that period."
+steps:
+  - en: "If you plan to leave Israel in your first 3 months, get an exit approval (ishur yetzia) for your foreign passport at a Population and Immigration Authority bureau, or have it approved by border control."
+  - en: "The approval can be used again for later trips, until 110 days after your aliyah."
+  - en: "After 3 months you must travel on an Israeli document: apply for a teudat maavar (see that task)."
+applies_if: { "==": [{ var: aliyah_basis }, oleh] }
+priority: optional
+timing:
+  anchor: arrival
+  # Deadline conflict: 3 months (PIBA procedure 3.3.0001 s.4.4, Kol Zchut, Jewish Agency) vs 120 days (NBN).
+  # The earlier limit is shown: 3 months, written as 90 days. The later date is in notes_if.
+  offset_days: { from: 0, to: 90 }
+  hard_deadline: true
+requires: []
+documents: [doc_exit_approval]
+where:
+  office: { en: "A Population and Immigration Authority bureau, or border control when you leave" }
+  appointment_required: false
+notes_if:
+  - when: true
+    text:
+      en: "The limit may be later than shown. We show 3 months, as given by the Population Authority's procedure 3.3.0001, Kol Zchut and the Jewish Agency; the procedure also lets the exit approval be reused until 110 days after aliyah. NBN gives 120 days. Check with the Population Authority before travelling near the end of this period."
+  - when: true
+    text:
+      en: "NBN reports a temporary relief that lets Israeli citizens without a valid Israeli passport travel on a valid foreign passport without an exit approval, but gives two end dates (30 September 2026 and 31 December 2026). No official page confirming it was found; check with the Population Authority before relying on it."
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_passports
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%93%D7%A8%D7%9B%D7%95%D7%A0%D7%99%D7%9D"
+    title: "חוק הדרכונים, תשי\"ב-1952"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2023-07-19
+    fetched: 2026-12-09
+  - id: piba_procedure_3_3_0001
+    url: "https://web.archive.org/web/20260828162208id_/https://www.gov.il/BlobFolder/policy/piba_policy_127/he/3.3.0001.pdf"
+    title: "נוהל 3.3.0001 – בקשה של עולה למסמך נסיעה ישראלי"
+    publisher: gov_population
+    kind: law
+    language: he
+    last_updated: 2026-08-28
+    fetched: 2026-12-09
+    archived_from: "https://www.gov.il/BlobFolder/policy/piba_policy_127/he/3.3.0001.pdf"
+  - id: kz_passport_olim
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%95%D7%A6%D7%90%D7%AA_%D7%93%D7%A8%D7%9B%D7%95%D7%9F_%D7%90%D7%95_%D7%AA%D7%A2%D7%95%D7%93%D7%AA_%D7%9E%D7%A2%D7%91%D7%A8_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D"
+    title: "הוצאת דרכון או תעודת מעבר לעולים חדשים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-01-04
+    fetched: 2026-12-09
+  - id: ja_aliyah_en
+    url: "https://www.jewishagency.org/aliyah/"
+    title: "Aliyah (FAQ)"
+    publisher: jewish_agency
+    kind: organization
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+    translation_url: "https://www.jewishagency.org/il/aliyah/"
+  - id: ja_aliyah_he
+    url: "https://www.jewishagency.org/il/aliyah/"
+    title: "עלייה (שאלות נפוצות)"
+    publisher: jewish_agency
+    kind: organization
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+    translation_url: "https://www.jewishagency.org/aliyah/"
+  - id: nbn_passport
+    url: "https://www.nbn.org.il/life-in-israel/government-services/obtaining-an-israeli-passport/"
+    title: "Obtaining or Renewing an Israeli Passport"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-08-24
+    fetched: 2026-12-09
+  - id: nbn_first_steps
+    url: "https://www.nbn.org.il/your-first-steps-after-making-aliyah/"
+    title: "Your First Steps After Making Aliyah"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-11-16
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [law_passports, piba_procedure_3_3_0001, kz_passport_olim, nbn_passport]
+  timing: [piba_procedure_3_3_0001, kz_passport_olim, ja_aliyah_en, ja_aliyah_he, nbn_passport]
+  steps: [piba_procedure_3_3_0001, kz_passport_olim, ja_aliyah_he, law_passports]
+  documents: [piba_procedure_3_3_0001, kz_passport_olim]
+  where: [piba_procedure_3_3_0001, nbn_passport]
+  notes_if: [piba_procedure_3_3_0001, kz_passport_olim, ja_aliyah_en, ja_aliyah_he, nbn_passport, nbn_first_steps]
+notes_for_review:
+  - fact: timing
+    issue: "sources disagree on how long an oleh may travel on the foreign passport; the earliest limit (3 months, written as 90 days) is shown, with the later dates in notes_if"
+    values:
+      - { value: "Israeli document needed after 3 months; exit approval reusable until 110 days from aliyah", source: piba_procedure_3_3_0001 }
+      - { value: "3 months", source: kz_passport_olim }
+      - { value: "3 months", source: ja_aliyah_en }
+      - { value: "0-120 days", source: nbn_passport }
+  - fact: notes_if
+    issue: "sources disagree on the end of the temporary relief (no exit approval needed); NBN only, no official page fetched (conflict C2)"
+    values:
+      - { value: "through 2026-12-31 (one paragraph) and through 2026-09-30 (another)", source: nbn_passport }
+      - { value: "through 2026-09-30", source: nbn_first_steps }
+  - fact: where
+    issue: "single source: no appointment needed at the local bureau (NBN only)"
+    values:
+      - { value: "no appointment needed", source: nbn_passport }

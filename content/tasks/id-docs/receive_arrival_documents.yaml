@@ -1,0 +1,98 @@
+# Source notes: docs/research/status-ids.md, receive_arrival_documents (F1-F3).
+id: receive_arrival_documents
+title: { en: "Collect your oleh documents on arrival" }
+category: id-docs
+summary:
+  en: "When you land, the Ministry of Aliyah and Integration and the Population Authority give you your first Israeli documents. Check that you leave the airport with all of them."
+steps:
+  - en: "At the Ministry of Aliyah and Integration desk at the airport, collect your Teudat Oleh (the booklet that shows your oleh benefits)."
+  - en: "Collect your temporary Teudat Zehut with its address appendix (sefach). It is valid for 3 months; you must apply for your biometric Teudat Zehut before it runs out."
+  - en: "Collect the health-fund (kupat cholim) registration form, the form for your future Israeli bank account, and your first absorption basket (sal klita) payment if you are eligible for it."
+  - en: "If you arrived with a group and did not get a temporary Teudat Zehut at the airport, book an appointment at a Population and Immigration Authority bureau to get it and to register for your biometric card."
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    # Olim who receive status inside Israel get their documents at the Ministry of Aliyah branch (change_status_in_israel).
+    - { "==": [{ var: status_in_israel }, false] }
+priority: important
+timing:
+  anchor: arrival
+  # "On arrival": a window starting at day 0 (our reading of the wording; see notes_for_review).
+  offset_days: { from: 0, to: 0 }
+  hard_deadline: false
+requires: []
+documents: [doc_teudat_oleh, doc_temporary_teudat_zehut, doc_health_fund_registration_form, doc_note_of_future_bank_account]
+where:
+  office: { en: "Ministry of Aliyah and Integration desk at the airport" }
+notes_if:
+  - when: { in: [{ var: aliyah_basis }, [ezrach_oleh, katin_chozer]] }
+    text:
+      en: "As an ezrach oleh or katin chozer you get a Teudat Zakaut instead of a Teudat Oleh, either at the airport or at a Ministry of Aliyah office. According to NBN you usually do not get a temporary Teudat Zehut at the airport; NBN's katin chozer guide says katin chozer on NBN group or charter flights do get one."
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: kz_tz_issue
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%95%D7%97%D7%99%D7%93%D7%95%D7%A9_%D7%A9%D7%9C_%D7%AA%D7%A2%D7%95%D7%93%D7%AA_%D7%96%D7%94%D7%95%D7%AA"
+    title: "הוצאה וחידוש של תעודת זהות"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-08-24
+    fetched: 2026-12-09
+  - id: nbn_first_steps
+    url: "https://www.nbn.org.il/your-first-steps-after-making-aliyah/"
+    title: "Your First Steps After Making Aliyah"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-11-16
+    fetched: 2026-12-09
+  - id: nbn_teudat_zehut
+    url: "https://www.nbn.org.il/life-in-israel/government-services/teudat-zehut-israeli-identification/"
+    title: "Teudat Zehut – Israeli Identification"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-07-27
+    fetched: 2026-12-09
+  - id: nbn_glossary
+    url: "https://www.nbn.org.il/making-aliyah/the-aliyah-process/your-first-steps/oleh-glossary/"
+    title: "Oleh Glossary"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-11-16
+    fetched: 2026-12-09
+  - id: nbn_kc_guide
+    url: "https://www.nbn.org.il/making-aliyah/the-aliyah-process/post-aliyah-guides/post-aliyah-guide-katin-chozer-returning-minor/"
+    title: "Post Aliyah Guide: Katin Chozer"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2024-07-31
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [nbn_first_steps, nbn_glossary, kz_tz_issue]
+  timing: [nbn_first_steps, kz_tz_issue]
+  steps: [nbn_first_steps, nbn_teudat_zehut, kz_tz_issue]
+  documents: [nbn_first_steps, nbn_glossary, kz_tz_issue]
+  where: [nbn_first_steps, nbn_glossary]
+  notes_if: [nbn_first_steps, nbn_glossary, nbn_kc_guide]
+notes_for_review:
+  - fact: steps
+    issue: "single source: the list of airport documents (Teudat Oleh, health-fund form, bank form, first sal klita payment) is NBN only; Kol Zchut confirms only the 3-month temporary Teudat Zehut and the bureau appointment for group arrivals. The MoIA guidebooks (gov.il PDFs) could not be fetched."
+    values:
+      - { value: "Teudat Oleh, temporary TZ valid 3 months, health-fund form, first sal klita payment, bank-account form", source: nbn_first_steps }
+      - { value: "temporary TZ valid 3 months for olim registered at the airport", source: kz_tz_issue }
+  - fact: applies_if
+    issue: "single source: the differences for ezrach oleh and katin chozer (Teudat Zakaut, no temporary TZ at the airport) are NBN only; the MoIA definitions page could not be fetched"
+  - fact: notes_if
+    issue: "single source (NBN); the katin chozer guide that gives the group-flight exception is from 2024-07-31, older than NBN's other pages"
+    values:
+      - { value: "EO/KC get a Teudat Zakaut and no temporary TZ at the airport", source: nbn_first_steps }
+      - { value: "KC on NBN group/charter flights do get a temporary TZ", source: nbn_kc_guide }
+  - fact: where
+    issue: "single source: Ministry of Aliyah desk at the airport (NBN only)"
+  - fact: timing
+    issue: "the window (day 0) is our reading of 'on arrival'; no source gives a number of days"
