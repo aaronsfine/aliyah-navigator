@@ -5,7 +5,8 @@ import content from "virtual:content";
 import type { AnswerValue } from "../src/content/types";
 import { localToday } from "../src/app/format";
 import { nextQuestion, previousQuestion, readAnswer, type FormValues } from "../src/app/questions";
-import { renderChecklist, renderQuestion, renderStart, type QuestionView } from "../src/app/render";
+import { renderAbout, renderChecklist, renderQuestion, renderStart, type QuestionView } from "../src/app/render";
+import { cleanSite } from "../src/app/site";
 import {
   emptyState,
   markDone,
@@ -19,9 +20,14 @@ import {
 } from "../src/app/state";
 
 const today = localToday();
+const site = cleanSite(__SITE__); // set at build time by vite.config.ts
 const app = document.getElementById("app")!;
 
-type Screen = { name: "start" } | { name: "question"; id: string; view: QuestionView } | { name: "checklist" };
+type Screen =
+  | { name: "start" }
+  | { name: "question"; id: string; view: QuestionView }
+  | { name: "checklist" }
+  | { name: "about"; back: Screen };
 
 function load(): AppState {
   try {
@@ -55,15 +61,18 @@ function render(opts: { newScreen: boolean; focus?: string } = { newScreen: true
   const scroll = window.scrollY;
   const markup =
     screen.name === "start"
-      ? renderStart(state)
+      ? renderStart(state, site)
       : screen.name === "question"
         ? renderQuestion(content, state, today, content.questions.find((q) => q.id === (screen as { id: string }).id)!, screen.view)
-        : renderChecklist(content, state, today);
+        : screen.name === "about"
+          ? renderAbout(content, site)
+          : renderChecklist(content, state, today, site);
   app.innerHTML = markup.value;
   if (opts.newScreen) {
     window.scrollTo(0, 0);
     (app.querySelector("h1") as HTMLElement | null)?.focus();
-    document.title = screen.name === "checklist" ? "Your checklist · Aliyah Navigator" : "Aliyah Navigator";
+    document.title =
+      screen.name === "checklist" ? "Your checklist · Aliyah Navigator" : screen.name === "about" ? "About · Aliyah Navigator" : "Aliyah Navigator";
   } else {
     for (const d of app.querySelectorAll("details")) if (open.has(detailsKey(d as HTMLDetailsElement))) (d as HTMLDetailsElement).open = true;
     window.scrollTo(0, scroll);
@@ -241,4 +250,20 @@ window.addEventListener("afterprint", () => {
   closedForPrint = [];
 });
 
+// The About page has its own address (#about), so it can be linked and the browser's Back works.
+// Other #fragments are in-page links (steps, documents) and leave the screen alone.
+function syncHash(): void {
+  if (location.hash === "#about") {
+    if (screen.name !== "about") {
+      screen = { name: "about", back: screen };
+      render();
+    }
+  } else if (screen.name === "about") {
+    screen = screen.back;
+    render();
+  }
+}
+window.addEventListener("hashchange", syncHash);
+
 render();
+syncHash();

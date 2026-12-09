@@ -1,0 +1,68 @@
+# Checks and deploys the site to GitHub Pages.
+# Every push and pull request: content validator, typecheck, unit tests, the headless UI smoke test
+# (which fails on any request to another site), then the production build. Any failure stops the
+# run, so nothing is deployed. Only a push to master deploys. Link checking (npm run check-links)
+# is not run here: it contacts the source sites and is run by hand before marking content checked.
+name: Check and deploy
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # Where "Report a problem" links point (owner/name of this repository).
+      SITE_REPO: ${{ github.repository }}
+      # Optional contact address for the About page: Settings > Secrets and variables > Actions >
+      # Variables > SITE_CONTACT_EMAIL. Left out when not set.
+      SITE_CONTACT_EMAIL: ${{ vars.SITE_CONTACT_EMAIL }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Validate content
+        run: npm run validate
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Unit and persona tests
+        run: npm test
+      - name: UI smoke test (headless Chromium)
+        run: |
+          npx playwright install --with-deps chromium
+          npm run ui-smoke
+      - name: Build (the build validates the content again)
+        run: npm run build
+      - uses: actions/configure-pages@v6
+        if: github.event_name != 'pull_request'
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

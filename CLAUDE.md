@@ -88,7 +88,10 @@
    not sure) instead of showing OVERDUE. Yes marks it done; no turns it into a "you may have
    missed this" item with what to do now; not sure keeps it open. Only tasks that still
    matter now appear as urgent. Done, awaiting review (`web/`, `src/app/`, `npm run ui-smoke`).
-4. M4: polish and trust. ICS export, "last verified" display, disclaimer, accessibility, mobile, Hebrew/RTL.
+4. M4: polish and trust. Deploy: done, awaiting review (GitHub Pages via
+   `.github/workflows/deploy.yml`: validate, typecheck, test, ui-smoke, build; "Report a problem
+   with this step" links to a pre-filled GitHub issue; About page at `#about`). Still to do:
+   ICS export, accessibility, mobile, Hebrew/RTL.
 5. M5: content tooling. Authoring guide, staleness report, optional spreadsheet → YAML import.
 - C1: real content. Done, reviewed. C1.1, C1.2 and C1.3 (review changes; C1.2 and C1.3 apply the
   gov.il pages read in a browser, `docs/research/gov-il-pass-1.md` and `gov-il-pass-2.md`): done.
@@ -138,3 +141,6 @@ npm run ui-smoke         # build, then drive the app in headless Chromium (fixed
 - "Clear my data" must not save again afterwards. Stored state is re-checked against the content
   on every load (`parseState`); never trust it.
 - A passed window is never shown as overdue (see `src/app/plan.ts`); every item is in one section.
+- "Report a problem" links (`src/app/site.ts`) carry only the content task's id and title, never
+  answers or item ids (`task@year` holds a child's birth year). Never follow them in ui-smoke.
+- The site is deployed only by the workflow after all checks pass; never push or deploy yourself.

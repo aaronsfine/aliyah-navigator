@@ -102,3 +102,9 @@ details.verification summary { color: var(--muted); font-size: 0.9rem; }
   .item-head input { appearance: none; border: 1.5px solid #333; border-radius: 3px; }
   .item-head input:checked::after { content: "✓"; display: block; text-align: center; line-height: 1.1rem; }
 }
+
+/* Report link, footer and About page (M4). */
+.report { margin: 0.4rem 0 0; font-size: 0.9rem; }
+.site-footer { margin-top: 2rem; padding-top: 0.8rem; border-top: 1px solid #dde1e5; color: var(--muted); font-size: 0.95rem; }
+.about h2 { margin-top: 1.6rem; }
+.about li { margin-bottom: 0.4rem; }

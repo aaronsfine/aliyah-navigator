@@ -2,9 +2,11 @@
 // validated, and bundled into the page: the app makes no network requests at runtime.
 
 import { defineConfig, type Plugin } from "vite";
+import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { loadContent } from "./scripts/lib/load-content";
 import { validateContent } from "./src/content/validate";
+import { cleanSite, repoFromRemote } from "./src/app/site";
 
 const CONTENT_ID = "virtual:content";
 const contentDir = join(import.meta.dirname, "content");
@@ -31,7 +33,25 @@ function contentPlugin(): Plugin {
   };
 }
 
+/** Output of a git command, or "" (no git, no remote). */
+function git(args: string[]): string {
+  try {
+    return execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+  } catch {
+    return "";
+  }
+}
+
+// Where the site is published from (see src/app/site.ts). On GitHub Actions SITE_REPO is the
+// repository and GITHUB_SHA the commit; locally they come from git. SITE_CONTACT_EMAIL is optional.
+const site = cleanSite({
+  repo: process.env.SITE_REPO || repoFromRemote(git(["remote", "get-url", "origin"])),
+  version: (process.env.GITHUB_SHA || git(["rev-parse", "HEAD"])).slice(0, 7) || "dev",
+  contact: process.env.SITE_CONTACT_EMAIL || null,
+});
+
 export default defineConfig({
+  define: { __SITE__: JSON.stringify(site) },
   root: "web",
   base: "./",
   plugins: [contentPlugin()],

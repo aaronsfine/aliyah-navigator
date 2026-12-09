@@ -1,7 +1,7 @@
 // CLI: npm run ui-smoke
 // Builds the web app, serves dist/ locally and drives it in headless Chromium: questionnaire
 // (Skip, an exclusive option, children), "already here" review (yes / no / not sure), progress
-// kept across a reload, print view, and "Clear my data". Fails if the page requests anything
+// kept across a reload, "Report a problem" links, the About page, print view, and "Clear my data". Fails if the page requests anything
 // from another origin or logs an error. The browser clock is fixed, so results don't depend on
 // the real date. Answers are synthetic.
 
@@ -16,6 +16,9 @@ const check = (ok: boolean, what: string) => {
   console.log(`${ok ? "ok  " : "FAIL"} ${what}`);
   if (!ok) failures.push(what);
 };
+
+// Report links need a repository; a synthetic one unless the caller set the real one (CI).
+process.env.SITE_REPO ||= "example-owner/aliyah-navigator";
 
 // "runner" loads vite.config.ts through Vite itself (it imports the TypeScript content loader).
 await build({ logLevel: "warn", configLoader: "runner" });
@@ -93,6 +96,16 @@ try {
   check((await page.locator(`section[aria-labelledby=sec-missed] [id="${ids[1]}"]`).count()) === 1, "no moves it to You may have missed these");
   check((await page.locator(`[id="${ids[1]}"]`).textContent())!.includes("What to do now"), "a missed item says what to do now");
   check((await page.locator(`[id="${ids[2]}"] .review-box.unsure`).count()) === 1, "not sure keeps it open with a note");
+
+  // Report links are plain links to GitHub, never followed here (that would leave the site).
+  const reports = await page.locator("p.report a").evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
+  const prefix = `https://github.com/${process.env.SITE_REPO}/issues/new?title=`;
+  check(reports.length > 10 && reports.every((h) => h.startsWith(prefix)), `each step has a Report a problem link (${reports.length})`);
+  check(reports.every((h) => !decodeURIComponent(h).includes(ARRIVAL)), "report links contain no answers");
+  await page.click("footer.site-footer a[href='#about']");
+  check(/Not official/.test(await body()) && /How sources and verification work/.test(await body()), "About page opens from the footer");
+  await page.goBack();
+  check((await page.locator(".checklist").count()) === 1, "Back returns to the checklist");
 
   await page.reload();
   check((await page.locator(`section[aria-labelledby=sec-missed] [id="${ids[1]}"]`).count()) === 1, "progress is kept after a reload");

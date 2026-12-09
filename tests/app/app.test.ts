@@ -13,7 +13,8 @@ import { verificationView } from "../../src/app/verification";
 import { emptyState, markDone, markNotDone, parseState, serializeState, setReview, STATE_VERSION } from "../../src/app/state";
 import { planChecklist } from "../../src/app/plan";
 import { nextQuestion, previousQuestion, readAnswer, visibleQuestions, type FormValues } from "../../src/app/questions";
-import { renderChecklist, renderQuestion, renderStart } from "../../src/app/render";
+import { renderAbout, renderChecklist, renderQuestion, renderStart } from "../../src/app/render";
+import { cleanSite, repoFromRemote, reportUrl } from "../../src/app/site";
 import { content as fixture } from "../engine/fixture-content";
 
 const { bundle } = loadContent(join(dirname(fileURLToPath(import.meta.url)), "../../content"));
@@ -189,6 +190,56 @@ describe("settled conflicts and translation conditions", () => {
     expect(out).toContain("Owner decision.");
     expect(out).toContain("Translation: depends");
     expect(out).toContain("<strong>Translation:</strong> Only if the licence is not in English");
+  });
+});
+
+describe("publishing: report links and the About page", () => {
+  // Synthetic repository name.
+  const site = cleanSite({ repo: "example-owner/aliyah-navigator", version: "abc1234", contact: null });
+
+  it("reads the repository from a git remote and drops malformed values", () => {
+    expect(repoFromRemote("https://github.com/example-owner/aliyah-navigator.git")).toBe("example-owner/aliyah-navigator");
+    expect(repoFromRemote("git@github.com:example-owner/aliyah-navigator.git")).toBe("example-owner/aliyah-navigator");
+    expect(repoFromRemote("https://gitlab.com/a/b")).toBeNull();
+    expect(cleanSite({ repo: "a/b\"><script>", version: "x y", contact: "not-an-email" })).toEqual({ repo: null, version: "dev", contact: null });
+  });
+
+  it("builds a pre-filled GitHub issue that names the step and nothing about the person", () => {
+    const url = reportUrl("example-owner/aliyah-navigator", { id: "moia_ulpan", kind: "step", title: "Register for a free ulpan", label: "Based on 3 sources" }, "abc1234");
+    expect(url.startsWith("https://github.com/example-owner/aliyah-navigator/issues/new?title=")).toBe(true);
+    const q = new URL(url).searchParams;
+    expect(q.get("title")).toBe("Problem with step: Register for a free ulpan");
+    expect(q.get("body")).toContain("(`moia_ulpan`)");
+    expect(q.get("body")).toContain("This issue is public.");
+  });
+
+  it("puts a report link on every step and document, with no answers in it", () => {
+    const answers = { arrival_date: "2026-09-01", aliyah_basis: "oleh" as const, birth_year: 1983, children: [2016], has_foreign_license: true };
+    const state = { ...emptyState(), answers, finished: true };
+    const out = renderChecklist(repo, state, TODAY, site).value;
+    const c = buildChecklist(repo, { answers, today: TODAY });
+    const links = [...out.matchAll(/href="(https:\/\/github\.com\/example-owner\/aliyah-navigator\/issues\/new\?[^"]+)"/g)].map((m) => m[1]!);
+    expect(out.match(/Report a problem with this step/g)?.length).toBe(c.items.length);
+    expect(out.match(/Report a problem with this document/g)?.length).toBe(c.documents.length);
+    for (const l of links) {
+      const body = decodeURIComponent(l.replace(/&amp;/g, "&"));
+      expect(body, body).not.toMatch(/1983|2016|2026-09-01/);
+      expect(body).not.toContain("born ");
+      expect(body).not.toContain("@"); // item ids like task@2016 are never used
+    }
+    // Without a known repository there are no report links (local builds).
+    expect(renderChecklist(repo, state, TODAY).value).not.toContain("Report a problem");
+  });
+
+  it("has an About page: not official, how verification works, and a contact", () => {
+    const out = renderAbout(repo, { ...site, contact: "help@example.org" }).value;
+    expect(out).toContain("Not official");
+    expect(out).toContain("not run by, or connected to, any government ministry");
+    expect(out).toContain("How sources and verification work");
+    expect(out).toContain('href="https://github.com/example-owner/aliyah-navigator/issues"');
+    expect(out).toContain('href="mailto:help@example.org"');
+    expect(out).toContain("Version abc1234.");
+    expect(renderStart(emptyState(), site).value).toContain('href="#about"');
   });
 });
 

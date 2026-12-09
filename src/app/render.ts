@@ -11,6 +11,7 @@ import { formatDate, relativeDays, timingText } from "./format";
 import { planChecklist, type PlannedItem } from "./plan";
 import { canSkip, visibleQuestions } from "./questions";
 import type { AppState } from "./state";
+import { NO_SITE, issuesUrl, reportUrl, type SiteInfo } from "./site";
 import { factName, languageName, siteOf, verificationView } from "./verification";
 import type { NoteForReview, Verification } from "../content/types";
 
@@ -35,7 +36,15 @@ const DISCLAIMER = html`<p class="disclaimer">A planning aid, not official advic
 
 // ---------------------------------------------------------------- start
 
-export function renderStart(state: AppState): Html {
+/** Links at the bottom of the start screen, the checklist and the About page. */
+function siteFooter(site: SiteInfo, onAbout = false): Html {
+  return html`<footer class="site-footer no-print">
+    ${onAbout ? html`<a href="#">Back</a>` : html`<a href="#about">About this site</a>`}
+    ${site.repo ? html` · ${extLink(issuesUrl(site.repo), "Report a problem or suggest a change")}` : null}
+  </footer>`;
+}
+
+export function renderStart(state: AppState, site: SiteInfo = NO_SITE): Html {
   const started = Object.keys(state.answers).length > 0;
   return html`
     <section class="start">
@@ -51,6 +60,7 @@ export function renderStart(state: AppState): Html {
         ${started ? html`<button type="button" class="danger" data-action="clear">Clear my data</button>` : null}
       </div>
       ${DISCLAIMER}
+      ${siteFooter(site)}
     </section>`;
 }
 
@@ -150,6 +160,18 @@ interface Ctx {
   checklist: Checklist;
   titleOf: (itemId: string) => string;
   docs: Map<string, ContentDocument>;
+  site: SiteInfo;
+}
+
+/**
+ * "Report a problem" link for a step or document (only when the site knows its repository).
+ * Steps pass the content task, not the checklist item: a birthday item's id and title carry a
+ * child's birth year, which must not end up in a public issue.
+ */
+function reportLink(ctx: Ctx, kind: "step" | "document", item: { id: string; title: { en: string } } & Verification): Html | null {
+  if (!ctx.site.repo) return null;
+  const url = reportUrl(ctx.site.repo, { id: item.id, kind, title: item.title.en, label: verificationView(item).label }, ctx.site.version);
+  return html`<p class="report no-print">${extLink(url, `Report a problem with this ${kind}`)}</p>`;
 }
 
 const RULE_TEXT: Record<NonNullable<NoteForReview["rule"]>, string> = {
@@ -285,6 +307,7 @@ function itemCard(p: PlannedItem, ctx: Ctx): Html {
       <h4>Why this is on your list</h4>${whyLines(i, ctx)}
     </details>
     ${verificationDetails(t, ctx)}
+    ${reportLink(ctx, "step", ctx.content.tasks.find((c) => c.id === t.id.split("@")[0]) ?? t)}
   </li>`;
 }
 
@@ -315,11 +338,12 @@ function documentsSection(ctx: Ctx): Html | null {
         <p>${d.how_to_obtain.en}</p>
         ${d.translation_needed === "depends" && d.translation_condition ? html`<p><strong>Translation:</strong> ${d.translation_condition.en}</p>` : null}
         <p class="meta">Needed for: ${taskIds.map((id, k) => html`${k ? ", " : ""}<a href="#item-${id}">${ctx.titleOf(id)}</a>`)}</p>
-        ${verificationDetails(d, ctx)}</li>`;
+        ${verificationDetails(d, ctx)}
+        ${reportLink(ctx, "document", d)}</li>`;
     })}</ul></section>`;
 }
 
-export function renderChecklist(content: AppContent, state: AppState, today: string): Html {
+export function renderChecklist(content: AppContent, state: AppState, today: string, site: SiteInfo = NO_SITE): Html {
   const checklist = buildChecklist(content, { answers: state.answers, today, completed: state.completed });
   const titles = new Map(checklist.items.map((i) => [i.task.id, i.task.title.en]));
   const ctx: Ctx = {
@@ -329,6 +353,7 @@ export function renderChecklist(content: AppContent, state: AppState, today: str
     checklist,
     titleOf: (id) => titles.get(id) ?? id,
     docs: new Map(content.documents.map((d) => [d.id, d])),
+    site,
   };
   const plan = planChecklist(checklist, state, today);
   const arrival = state.answers[ARRIVAL_QUESTION_ID];
@@ -365,5 +390,62 @@ export function renderChecklist(content: AppContent, state: AppState, today: str
         : null}
       ${PRIVACY}
       ${DISCLAIMER}
+      ${siteFooter(site)}
+    </section>`;
+}
+
+// ---------------------------------------------------------------- about
+
+export function renderAbout(content: AppContent, site: SiteInfo = NO_SITE): Html {
+  const items = [...content.tasks, ...content.documents];
+  const pages = new Map(items.flatMap((i) => i.sources.map((s) => [s.url, s] as const)));
+  const publishers = new Set([...pages.values()].map((s) => s.publisher));
+  const fetched = [...pages.values()].map((s) => s.fetched).sort();
+  const lastRead = fetched[fetched.length - 1];
+  return html`
+    <section class="about">
+      <h1 tabindex="-1">About Aliyah Navigator</h1>
+      <h2>What this is</h2>
+      <p>A free planning aid for people making aliyah, including ezrach oleh and katin chozer. You answer a
+      few questions and get a personal checklist of the official steps after arrival: what to do, when,
+      where, what to bring, and why each step is on your list.</p>
+      <p>It covers ${content.tasks.length} steps and ${content.documents.length} documents, based on
+      ${pages.size} pages from ${publishers.size} publishers${lastRead ? `, last read on ${formatDate(lastRead)}` : ""}.</p>
+
+      <h2>Not official</h2>
+      <p>This site is not run by, or connected to, any government ministry, the Jewish Agency or any other
+      organization it quotes. It is not legal or financial advice. Rules and amounts change: always
+      confirm a step with the office that handles it before you rely on it.</p>
+
+      <h2>How sources and verification work</h2>
+      <ul>
+        <li>Every fact in a step (a deadline, an amount, an office, who qualifies) comes from a page that was
+        actually read, listed under the step with its publisher, language, the page's own update date and the
+        date it was read. Text is written in our own words.</li>
+        <li>"Based on N sources" counts publishers, not pages: two pages from one organization count once.</li>
+        <li>A step is marked as checked against sources only when every fact has at least two independent
+        publishers that agree, one of them the law or an official Hebrew government page. Most steps are
+        not there yet; their review notes say what is still open.</li>
+        <li>When sources disagree, the law wins; otherwise the most recently updated source wins, or the
+        content owner decides. The other value is still shown, and the review notes say which rule settled it.
+        When sources disagree on a deadline, the earliest date is shown unless the law or the owner settles it.</li>
+        <li>Steps whose usual time has passed are never shown as overdue: the checklist asks whether you did them.</li>
+      </ul>
+
+      <h2>Your privacy</h2>
+      <p>Your answers are saved only in this browser and are never sent anywhere. The site has no accounts,
+      no analytics and no cookies, and loads nothing from other sites. Like any website, the hosting
+      service may keep ordinary access logs of visits. <strong>Clear my data</strong> on the start screen
+      removes everything the site saved.</p>
+
+      <h2>Contact and corrections</h2>
+      ${site.repo
+        ? html`<p>Found a mistake or an outdated rule? Use "Report a problem with this step" on any step, or
+          ${extLink(issuesUrl(site.repo), "open an issue on GitHub")}. Issues are public and need a GitHub
+          account, so please leave out personal details.</p>`
+        : html`<p>Problem reports go to the project's GitHub page once the site is published.</p>`}
+      ${site.contact ? html`<p>Or write to <a href="mailto:${site.contact}">${site.contact}</a>.</p>` : null}
+      <p class="meta">Version ${site.version}.</p>
+      ${siteFooter(site, true)}
     </section>`;
 }

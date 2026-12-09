@@ -85,6 +85,25 @@ validated and bundled at build time (`vite.config.ts`), so the built `dist/` wor
   this?": yes = done (dated the window's last day), no = "You may have missed this" with what to
   do now and who to ask, not sure = stays open with a note.
 - **Print** opens the steps and hides the buttons. **Clear my data** removes everything stored.
+- **Report a problem with this step** (on every step and document): a plain link to GitHub's
+  new-issue page with the step's title, id, verification label and the site version filled in.
+  None of the person's answers go into it (birthday items report the content task, not the
+  child's year), and nothing is sent until they submit the issue on GitHub. Shown only when the
+  build knows the repository (`SITE_REPO`, or the `origin` remote).
+- **About** (`#about`, linked in the footer): what the site is, that it is not official, how
+  sources and verification work, privacy, and how to report problems (plus an e-mail address if
+  `SITE_CONTACT_EMAIL` is set at build time).
+
+## Deploy (GitHub Pages)
+
+`.github/workflows/deploy.yml` runs on every push and pull request: `npm run validate`,
+`npm run typecheck`, `npm test`, `npm run ui-smoke`, then `npm run build`. Any failure stops
+it. A push to `master` then publishes `dist/` to GitHub Pages. The CSP is the `<meta>` tag in
+`web/index.html` (GitHub Pages can't set response headers). `npm run check-links` is not run in
+CI; it contacts the source sites and is run by hand.
+
+Build-time settings (all optional locally): `SITE_REPO` (`owner/name`, defaults to the GitHub
+`origin` remote; in CI the repository itself), `SITE_CONTACT_EMAIL` (a repository variable).
 
 ## Commands
 
