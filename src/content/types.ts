@@ -29,8 +29,16 @@ export type VerificationLevel = "unverified" | "source_checked" | "human_verifie
 export interface NoteForReview {
   fact: string;
   issue: string;
+  /** For a resolved note, the first value is the one shown. */
   values?: { value: string; source: string }[];
+  /** A conflict settled by `rule` and disclosed in `shown_in`: listed, but no longer blocking. */
+  resolved?: boolean;
+  rule?: ResolutionRule;
+  shown_in?: "summary" | "steps" | "cost" | "where" | "notes_if" | "how_to_obtain";
 }
+
+/** law_wins: law text beats every other source. newer_wins: the most recently updated source. */
+export type ResolutionRule = "law_wins" | "newer_wins";
 
 export interface Verification {
   /** human_verified is set only by the content owner. */
@@ -158,7 +166,9 @@ export interface ContentDocument extends Verification {
   how_to_obtain: Localized;
   /** not_applicable: e.g. an Israeli-issued document; the fact then needs no source. */
   apostille_needed: boolean | "not_applicable" | Todo;
-  translation_needed: boolean | "not_applicable" | Todo;
+  /** depends: translation_condition says when a translation is needed. */
+  translation_needed: "yes" | "no" | "depends" | "not_applicable" | Todo;
+  translation_condition?: Localized;
 }
 
 /** A content item as loaded from disk, before validation. */

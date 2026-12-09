@@ -4,7 +4,7 @@ title:
 how_to_obtain:
   en: "Bring the original marriage certificate issued by the civil authority where you married. It needs an apostille, or, if the country does not issue apostilles, verification by an Israeli consulate. If it is not in Hebrew or Arabic, also bring a Hebrew translation certified by a notary; a short certificate in English may be accepted without one."
 apostille_needed: true
-translation_needed: true
+translation_needed: "yes"
 verification: unverified
 verified_by: null
 last_verified: null

@@ -63,7 +63,7 @@ const doc = (id: string, over: Record<string, unknown> = {}) => ({
   title: { en: "D" },
   how_to_obtain: { en: "H" },
   apostille_needed: false,
-  translation_needed: false,
+  translation_needed: "no",
   verification: "unverified",
   verified_by: null,
   last_verified: null,
@@ -358,7 +358,7 @@ describe("verification", () => {
     expect(r.errors).toEqual([]);
     expect(r.warnings.map((w) => `${w.kind}:${w.id}:${w.message}`)).toEqual([
       "task:t1:unverified (1 TODO placeholder)",
-      "task:t2:unverified (1 note for review)",
+      "task:t2:unverified (1 open note for review)",
       "document:d1:unverified",
     ]);
     expect(r.stats.taskLevels).toEqual({ unverified: 2, source_checked: 0, human_verified: 0 });
@@ -424,7 +424,7 @@ describe("verification", () => {
       "source_checked but 1 TODO placeholder(s) remain",
     );
     expect(errs(checked({ notes_for_review: [{ fact: "timing", issue: "sources disagree" }] }))).toContain(
-      "source_checked but 1 note(s) for review remain; it must stay unverified",
+      "source_checked but 1 open note(s) for review remain; it must stay unverified",
     );
   });
 
@@ -497,10 +497,85 @@ describe("verification", () => {
       'fact_sources lists "apostille_needed", which this document does not have',
     );
     // A real true/false still needs its sources.
-    expect(d({ ...base, translation_needed: true, fact_sources: { how_to_obtain: ["gov_he", "org"] } }).join("\n")).toMatch(
+    expect(d({ ...base, translation_needed: "yes", fact_sources: { how_to_obtain: ["gov_he", "org"] } }).join("\n")).toMatch(
       /source_checked: "translation_needed" needs sources from 2\+ different publishers/,
     );
     expect(d({ apostille_needed: "n/a" }).join("\n")).toMatch(/apostille_needed/);
+  });
+
+  describe("resolved review notes", () => {
+    // Synthetic conflict: the law (2026-01-01) vs an organization page (2026-06-01) vs an older
+    // Hebrew official page (2025-01-01).
+    const lawD = { ...law, last_updated: "2026-01-01" };
+    const orgD = { ...org, last_updated: "2026-06-01" };
+    const govOld = { ...heOfficial, last_updated: "2025-01-01" };
+    const sources = [lawD, orgD, govOld];
+    const visible = { notes_if: [{ when: true, text: { en: "Another source says 60 days." } }] };
+    const note = (over: Record<string, unknown>) => ({
+      fact: "timing",
+      issue: "sources disagree on the window",
+      values: [{ value: "30 days", source: "law" }, { value: "60 days", source: "org" }],
+      resolved: true,
+      rule: "law_wins",
+      shown_in: "notes_if",
+      ...over,
+    });
+    const withNote = (n: object, over: Record<string, unknown> = {}) =>
+      checked({ sources, fact_sources: { ...allFacts(["law", "org"]), notes_if: ["law", "org"] }, ...visible, notes_for_review: [n], ...over });
+
+    it("a settled conflict shown in a visible field does not block source_checked", () => {
+      expect(errs(withNote(note({})))).toEqual([]);
+      expect(errs(withNote(note({ rule: "newer_wins", values: [{ value: "60", source: "org" }, { value: "30", source: "gov_he" }] })))).toEqual([]);
+    });
+
+    it("an open note still blocks it", () => {
+      expect(errs(withNote(note({ resolved: false, rule: undefined, shown_in: undefined })))).toContain(
+        "source_checked but 1 open note(s) for review remain; it must stay unverified",
+      );
+      expect(errs(withNote({ fact: "timing", issue: "one source" }))).toHaveLength(1);
+    });
+
+    it("checks the rule against the sources", () => {
+      expect(errs(withNote(note({ values: [{ value: "60", source: "org" }, { value: "30", source: "law" }] })))).toContain(
+        'notes_for_review (timing, resolved): law_wins: the first value\'s source ("org") must be law text',
+      );
+      expect(errs(withNote(note({ rule: "newer_wins", values: [{ value: "30", source: "law" }, { value: "60", source: "org" }] })))).toContain(
+        'notes_for_review (timing, resolved): newer_wins: the first value\'s source ("law") must be updated later than org',
+      );
+      expect(errs(withNote(note({ rule: "newer_wins", values: [{ value: "60", source: "org" }, { value: "x", source: "kz" }] }), { sources: [...sources, kz] })).join("\n")).toMatch(
+        /newer_wins: every value's source needs a last_updated date \(missing: kz\)/,
+      );
+      expect(errs(withNote(note({ values: [{ value: "30 days", source: "law" }] })))).toContain(
+        "notes_for_review (timing, resolved): a resolved note needs 2+ values from different sources (the conflict)",
+      );
+    });
+
+    it("never lets newer_wins settle a hard deadline", () => {
+      const n = note({ rule: "newer_wins", values: [{ value: "60", source: "org" }, { value: "30", source: "gov_he" }] });
+      const hard = { timing: { anchor: "arrival", offset_days: { from: 0, to: 30 }, hard_deadline: true } };
+      expect(errs(withNote(n, hard)).join("\n")).toMatch(/newer_wins cannot settle a deadline/);
+      expect(errs(withNote(note({}), hard))).toEqual([]);
+    });
+
+    it("needs the disclosure to exist, and the rule fields only on resolved notes", () => {
+      expect(errs(withNote(note({ shown_in: "cost" })))).toContain('notes_for_review (timing, resolved): shown_in names "cost", which this item does not have');
+      expect(errs(withNote(note({ rule: undefined }))).join("\n")).toMatch(/must have required property 'rule'/);
+      expect(errs(withNote(note({ resolved: undefined }))).join("\n")).toMatch(/notes_for_review\/0 must NOT be valid/);
+      // An unverified item may carry resolved notes too; the warning counts only open ones.
+      const r = validateContent(bundle([task("t1", { sources, ...visible, notes_for_review: [note({}), { fact: "cost", issue: "one source" }] })]));
+      expect(r.warnings.find((w) => w.id === "t1")?.message).toBe("unverified (1 open note for review)");
+    });
+  });
+
+  it("documents: translation depends on a condition", () => {
+    const d = (over: Record<string, unknown>) =>
+      validateContent(bundle([], { documents: [{ file: "documents/d1.yaml", data: doc("d1", over) }] }))
+        .errors.filter((e) => e.id === "d1")
+        .map((e) => e.message);
+    expect(d({ translation_needed: "depends", translation_condition: { en: "Only if not in English." } })).toEqual([]);
+    expect(d({ translation_needed: "depends" }).join("\n")).toMatch(/must have required property 'translation_condition'/);
+    expect(d({ translation_needed: "yes", translation_condition: { en: "x" } }).join("\n")).toMatch(/must NOT be valid/);
+    expect(d({ translation_needed: true }).join("\n")).toMatch(/translation_needed/);
   });
 
   it("countTodos walks nested values", () => {

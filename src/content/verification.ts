@@ -8,14 +8,16 @@
 //                   publishers, at least one of them law text or a Hebrew official page.
 //                   Soft facts (steps, documents to bring) may instead rest on one source that
 //                   is law text, a Hebrew official page or a Hebrew Kol Zchut page.
-//                   No TODO, no open review notes.
+//                   No TODO, no open review notes. A conflict settled under the content rules
+//                   (law text wins, or the most recently updated source wins) and disclosed in a
+//                   visible field is a resolved note: it stays listed but does not block.
 //   human_verified  set only by the content owner (verified_by + last_verified).
 //
 // A web.archive.org copy counts only if its snapshot (last_updated) is within
 // ARCHIVE_MAX_AGE_DAYS of the fetch date. A source whose URL is known to be dead is an
 // error at every level: find a working page instead.
 
-import type { ContentDocument, Source, Task } from "./types";
+import type { ContentDocument, NoteForReview, Source, Task } from "./types";
 
 export const ARCHIVE_MAX_AGE_DAYS = 365;
 export const MIN_PUBLISHERS = 2;
@@ -78,6 +80,43 @@ export function presentFacts(kind: "task" | "document", item: Task | ContentDocu
   });
 }
 
+/** Notes that still block source_checked. */
+export const openNotes = (notes: NoteForReview[] | undefined): NoteForReview[] => (notes ?? []).filter((n) => !n.resolved);
+
+/** True when the item has the visible field a resolved note points to. */
+function hasVisibleField(item: Task | ContentDocument, field: NonNullable<NoteForReview["shown_in"]>): boolean {
+  const v = (item as unknown as Record<string, unknown>)[field];
+  if (Array.isArray(v)) return v.length > 0;
+  return v !== undefined && v !== null;
+}
+
+/** Why a resolved note does not meet its rule, or null when it does. */
+function resolutionProblem(n: NoteForReview, item: Task | ContentDocument, byId: Map<string, Source>): string | null {
+  const values = n.values ?? [];
+  const sources = values.map((v) => byId.get(v.source));
+  if (sources.some((s) => !s)) return null; // reported as an unknown source already
+  const ids = new Set(values.map((v) => v.source));
+  if (values.length < 2 || ids.size < 2) return "a resolved note needs 2+ values from different sources (the conflict)";
+  if (!n.shown_in || !hasVisibleField(item, n.shown_in)) return `shown_in names "${n.shown_in}", which this item does not have`;
+  const first = sources[0]!;
+  const others = sources.filter((s) => s!.id !== first.id) as Source[];
+  if (n.rule === "law_wins") {
+    if (first.kind !== "law") return `law_wins: the first value's source ("${first.id}") must be law text`;
+    if (others.some((s) => s.kind === "law")) return "law_wins: another value also rests on law text; the rule does not settle it";
+  }
+  if (n.rule === "newer_wins") {
+    const t = item as Task;
+    if (n.fact === "timing" && t.timing?.hard_deadline === true) {
+      return "newer_wins cannot settle a deadline; show the earliest date and keep the note open, unless the law settles it";
+    }
+    const undated = [first, ...others].filter((s) => !s.last_updated).map((s) => s.id);
+    if (undated.length) return `newer_wins: every value's source needs a last_updated date (missing: ${undated.join(", ")})`;
+    const older = others.filter((s) => s.last_updated! >= first.last_updated!).map((s) => s.id);
+    if (older.length) return `newer_wins: the first value's source ("${first.id}") must be updated later than ${older.join(", ")}`;
+  }
+  return null;
+}
+
 export interface VerificationProblem {
   level: "error" | "warning";
   message: string;
@@ -116,11 +155,19 @@ export function checkItemVerification(
     if (!facts.includes(fact)) err(`fact_sources lists "${fact}", which this ${kind} does not have`);
     for (const id of ids) if (!byId.has(id)) err(`fact_sources.${fact} refers to unknown source "${id}"`);
   }
-  const notes = item.notes_for_review ?? [];
-  for (const n of notes) {
+  const notes = openNotes(item.notes_for_review);
+  for (const n of item.notes_for_review ?? []) {
     for (const v of n.values ?? []) {
       if (!byId.has(v.source)) err(`notes_for_review (${n.fact}) refers to unknown source "${v.source}"`);
     }
+    if (n.resolved) {
+      const problem = resolutionProblem(n, item, byId);
+      if (problem) err(`notes_for_review (${n.fact}, resolved): ${problem}`);
+    }
+  }
+  if (kind === "document") {
+    const d = item as ContentDocument;
+    if (d.translation_needed === "depends" && !d.translation_condition) err(`translation_needed is depends: translation_condition is required`);
   }
 
   if (item.verification !== "human_verified" && (item.verified_by || item.last_verified)) {
@@ -136,7 +183,7 @@ export function checkItemVerification(
 
   if (item.verification === "source_checked") {
     if (todos) err(`source_checked but ${todos} TODO placeholder(s) remain`);
-    if (notes.length) err(`source_checked but ${notes.length} note(s) for review remain; it must stay unverified`);
+    if (notes.length) err(`source_checked but ${notes.length} open note(s) for review remain; it must stay unverified`);
     for (const fact of facts) {
       const usable = (factSources[fact] ?? [])
         .map((id) => byId.get(id))
@@ -159,7 +206,7 @@ export function checkItemVerification(
   if (item.verification === "unverified") {
     const bits = [
       todos ? `${todos} TODO placeholder${todos === 1 ? "" : "s"}` : "",
-      notes.length ? `${notes.length} note${notes.length === 1 ? "" : "s"} for review` : "",
+      notes.length ? `${notes.length} open note${notes.length === 1 ? "" : "s"} for review` : "",
     ].filter(Boolean);
     out.push({ level: "warning", message: `unverified${bits.length ? ` (${bits.join(", ")})` : ""}` });
   }

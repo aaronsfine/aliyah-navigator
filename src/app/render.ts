@@ -12,7 +12,7 @@ import { planChecklist, type PlannedItem } from "./plan";
 import { canSkip, visibleQuestions } from "./questions";
 import type { AppState } from "./state";
 import { factName, languageName, siteOf, verificationView } from "./verification";
-import type { Verification } from "../content/types";
+import type { NoteForReview, Verification } from "../content/types";
 
 export interface AppContent {
   questions: Question[];
@@ -152,6 +152,11 @@ interface Ctx {
   docs: Map<string, ContentDocument>;
 }
 
+const RULE_TEXT: Record<NonNullable<NoteForReview["rule"]>, string> = {
+  law_wins: "Settled: the law is followed.",
+  newer_wins: "Settled: the most recently updated source is followed.",
+};
+
 function verificationDetails(v: Verification, ctx: Ctx): Html {
   const view = verificationView(v);
   const title = new Map(v.sources.map((s) => [s.id, s.title]));
@@ -168,7 +173,7 @@ function verificationDetails(v: Verification, ctx: Ctx): Html {
         : null}
       ${view.notes.length
         ? html`<h4>Review notes</h4><ul class="review-notes">${view.notes.map(
-            (n) => html`<li><strong>${factName(n.fact)}:</strong> ${n.issue}
+            (n) => html`<li><strong>${factName(n.fact)}:</strong> ${n.resolved ? html`<span class="settled">${RULE_TEXT[n.rule!]}</span> ` : null}${n.issue}
               ${n.values?.length
                 ? html`<ul>${n.values.map((x) => html`<li>${x.value} <span class="meta">(${title.get(x.source) ?? x.source})</span></li>`)}</ul>`
                 : null}</li>`,
@@ -293,8 +298,8 @@ function section(id: string, title: string, intro: string | null, items: Planned
 function documentsSection(ctx: Ctx): Html | null {
   const list = ctx.checklist.documents.map((d) => ({ ...d, doc: ctx.docs.get(d.id) })).filter((d) => d.doc);
   if (!list.length) return null;
-  const flag = (v: ContentDocument["apostille_needed"], yes: string, no: string, what: string) =>
-    v === true ? yes : v === false ? no : v === "not_applicable" ? null : `${what}: not confirmed yet`;
+  const flag = (v: boolean | string, yes: string, no: string, what: string) =>
+    v === true || v === "yes" ? yes : v === false || v === "no" ? no : v === "not_applicable" ? null : v === "depends" ? `${what}: depends` : `${what}: not confirmed yet`;
   return html`<section class="documents" aria-labelledby="documents-title">
     <h2 id="documents-title">Documents <span class="count">(${list.length})</span></h2>
     <ul class="items">${list.map(({ doc, taskIds }) => {
@@ -307,6 +312,7 @@ function documentsSection(ctx: Ctx): Html | null {
         <h3>${d.title.en}</h3>
         ${flags.length ? html`<p class="tags">${flags.map((f) => html`<span class="tag">${f}</span>`)}</p>` : null}
         <p>${d.how_to_obtain.en}</p>
+        ${d.translation_needed === "depends" && d.translation_condition ? html`<p><strong>Translation:</strong> ${d.translation_condition.en}</p>` : null}
         <p class="meta">Needed for: ${taskIds.map((id, k) => html`${k ? ", " : ""}<a href="#item-${id}">${ctx.titleOf(id)}</a>`)}</p>
         ${verificationDetails(d, ctx)}</li>`;
     })}</ul></section>`;

@@ -43,10 +43,16 @@
       text, a Hebrew official page or a Hebrew Kol Zchut page. A step that states a hard fact
       (a fee, a deadline, an office) needs the hard-fact rule for that part: move it to cost,
       timing or where, or keep the item unverified with a note.
-    - No TODO, no `notes_for_review`.
+    - No TODO, and no open `notes_for_review`. A conflict settled under the rules below (law
+      text wins, or the most recently updated source wins) and disclosed to the reader in a
+      visible field is kept as a note with `resolved: true`, `rule` (`law_wins` | `newer_wins`)
+      and `shown_in`; its first value is the one shown. Resolved notes don't block. The
+      validator checks the rule against the sources (law text first; or the first value's source
+      has the latest `last_updated`).
   - `human_verified`: set only by the content owner. Never set it.
 - **One source, or sources that disagree:** leave the item `unverified` and list each problem
-  fact in `notes_for_review` with the conflicting values and their sources.
+  fact in `notes_for_review` with the conflicting values and their sources. Single-source facts,
+  gaps, undated sources and deadline conflicts without law text stay open notes.
 - **Conflicts:** law text wins over everything. Otherwise the most recently updated source wins,
   and the conflict still goes in `docs/content-conflicts.md`. Watch for recent law changes (e.g.
   the 2026 change to how olim report foreign income) and stale figures on any site. News is
@@ -54,7 +60,8 @@
 - **Deadline conflicts: be conservative.** When sources disagree on a deadline, show the
   earliest date as the deadline, with a visible note that it may be later (giving the later
   date) and links to both sources. The item stays `unverified` with the conflict in
-  `notes_for_review` and `docs/content-conflicts.md`.
+  `notes_for_review` and `docs/content-conflicts.md`, unless law text settles it (`law_wins`);
+  "newer wins" never settles a deadline (the validator rejects it on a hard deadline's timing).
 - **Links:** run `npm run check-links` before marking anything `source_checked`. Never use a
   dead link as a source (the validator rejects it); find a working page. Log dead links in
   `docs/sources.md`.

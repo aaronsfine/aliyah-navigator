@@ -130,7 +130,7 @@ export function asBundle(): ContentBundle {
     title: label("D"),
     how_to_obtain: label("H"),
     apostille_needed: false,
-    translation_needed: false,
+    translation_needed: "no",
     verification: "unverified",
     verified_by: null,
     last_verified: null,

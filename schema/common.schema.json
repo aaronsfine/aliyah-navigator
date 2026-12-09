@@ -160,7 +160,64 @@
                 "$ref": "#/definitions/id"
               }
             }
+          },
+          "description": "For a resolved note, the first value is the one shown."
+        },
+        "resolved": {
+          "type": "boolean",
+          "description": "true: a conflict settled by `rule` and disclosed to the reader in the field named by `shown_in`."
+        },
+        "rule": {
+          "enum": [
+            "law_wins",
+            "newer_wins"
+          ],
+          "description": "law_wins: the first value's source is law text. newer_wins: the first value's source has the latest last_updated of all the values' sources."
+        },
+        "shown_in": {
+          "enum": [
+            "summary",
+            "steps",
+            "cost",
+            "where",
+            "notes_if",
+            "how_to_obtain"
+          ],
+          "description": "The visible field that tells the reader about the other value."
+        }
+      },
+      "description": "A fact with one source, a gap, or sources that disagree. Open notes keep the item unverified. A conflict settled under the content rules (law text wins, or the most recently updated source wins) and disclosed in a visible note is marked resolved: it stays listed but no longer blocks source_checked.",
+      "if": {
+        "properties": {
+          "resolved": {
+            "const": true
           }
+        },
+        "required": [
+          "resolved"
+        ]
+      },
+      "then": {
+        "required": [
+          "rule",
+          "shown_in",
+          "values"
+        ]
+      },
+      "else": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "rule"
+              ]
+            },
+            {
+              "required": [
+                "shown_in"
+              ]
+            }
+          ]
         }
       }
     }

@@ -42,7 +42,11 @@
     "translation_needed": {
       "anyOf": [
         {
-          "type": "boolean"
+          "enum": [
+            "yes",
+            "no",
+            "depends"
+          ]
         },
         {
           "const": "not_applicable"
@@ -51,7 +55,11 @@
           "$ref": "common.schema.json#/definitions/todo"
         }
       ],
-      "description": "true / false, or not_applicable (e.g. a document issued in Israel; needs no source)."
+      "description": "yes / no, or depends (then translation_condition says when), or not_applicable (e.g. a document issued in Israel; needs no source)."
+    },
+    "translation_condition": {
+      "$ref": "common.schema.json#/definitions/localized",
+      "description": "Required when translation_needed is depends: a short condition, e.g. which languages are accepted without one."
     },
     "verification": {
       "$ref": "common.schema.json#/definitions/verificationLevel"
@@ -103,6 +111,28 @@
       },
       "type": "object",
       "description": "Fact name -> ids of sources confirming it. Needed for every fact the item has before it can be source_checked."
+    }
+  },
+  "if": {
+    "properties": {
+      "translation_needed": {
+        "const": "depends"
+      }
+    },
+    "required": [
+      "translation_needed"
+    ]
+  },
+  "then": {
+    "required": [
+      "translation_condition"
+    ]
+  },
+  "else": {
+    "not": {
+      "required": [
+        "translation_condition"
+      ]
     }
   }
 }
