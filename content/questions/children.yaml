@@ -1,12 +1,11 @@
 id: children
 order: 5
-text: { en: "Are you moving with children? Select all that apply." }
-help: { en: "Optional." }
-type: multi
+text: { en: "Are you moving with children? Add each child; the birth year is optional." }
+help: { en: "Optional. A child's birth year is only used to find age-dependent tasks." }
+type: year_list
 required: false
 sensitive: true
-options:
-  - { value: none, label: { en: "No children" }, exclusive: true }
-  - { value: under_5, label: { en: "Under 5" } }
-  - { value: school_age, label: { en: "School age" } }
-  - { value: adult, label: { en: "Adult children" } }
+item_label: { en: "Child" }
+# Answer: one entry per child, a birth year or null if not given. [] = no children.
+# Rules use the computed ages (age_var), compared against thresholds written in the rules themselves.
+age_var: children_ages

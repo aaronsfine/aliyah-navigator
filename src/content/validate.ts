@@ -8,7 +8,7 @@ import commonSchema from "../../schema/common.schema.json";
 import questionSchema from "../../schema/question.schema.json";
 import taskSchema from "../../schema/task.schema.json";
 import documentSchema from "../../schema/document.schema.json";
-import { checkRule, referencedQuestionIds } from "./jsonlogic-check";
+import { checkRule, referencedQuestionIds, ruleVars } from "./jsonlogic-check";
 import type { ContentBundle, ContentDocument, ContentFile, Question, Task } from "./types";
 
 export type IssueLevel = "error" | "warning";
@@ -149,16 +149,28 @@ export function validateContent(bundle: ContentBundle): ValidationResult {
   const taskIds = new Set(bundle.tasks.map((t) => idOf(t.data)).filter(Boolean) as string[]);
   const docIds = new Set(bundle.documents.map((d) => idOf(d.data)).filter(Boolean) as string[]);
 
-  // 2. Questions: unique order, show_if may only reference earlier questions.
+  // 2. Questions: unique order, unique rule variable names, show_if may only reference
+  //    earlier questions, TODO placeholders (e.g. status categories) are warned about.
+  const vars = ruleVars(qById.values());
+  const varOwner = new Map<string, string>();
+  for (const { data: q } of questions) varOwner.set(q.id, q.id);
+  for (const { file, data: q } of questions) {
+    if (!q.age_var) continue;
+    const prev = varOwner.get(q.age_var);
+    if (prev) err("question", file, q.id, `age_var "${q.age_var}" is already used by ${prev === q.age_var ? "a question id" : `question "${prev}"`}`);
+    else varOwner.set(q.age_var, q.id);
+  }
   const byOrder = new Map<number, string>();
   for (const { file, data: q } of questions) {
+    const todos = countTodos(q);
+    if (todos) warn("question", file, q.id, `${todos} TODO placeholder${todos === 1 ? "" : "s"}`);
     const prev = byOrder.get(q.order);
     if (prev) err("question", file, q.id, `order ${q.order} is also used by "${prev}"`);
     else byOrder.set(q.order, q.id);
 
     if (q.show_if !== undefined) {
       for (const p of checkRule(q.show_if, qById)) err("question", file, q.id, `show_if ${p.path}: ${p.message}`);
-      for (const ref of referencedQuestionIds(q.show_if)) {
+      for (const ref of referencedQuestionIds(q.show_if, vars)) {
         const other = qById.get(ref);
         if (other && other.order >= q.order) {
           err("question", file, q.id, `show_if references "${ref}", which is not asked before this question`);

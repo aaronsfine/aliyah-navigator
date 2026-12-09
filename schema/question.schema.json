@@ -10,7 +10,10 @@
     "order": { "type": "integer", "minimum": 1 },
     "text": { "$ref": "common.schema.json#/definitions/localized" },
     "help": { "$ref": "common.schema.json#/definitions/localized" },
-    "type": { "enum": ["single", "multi", "boolean", "date"] },
+    "type": {
+      "enum": ["single", "multi", "boolean", "date", "year", "year_list"],
+      "description": "year = one birth year (integer). year_list = one optional birth year per person (e.g. children); [] means none."
+    },
     "required": {
       "type": "boolean",
       "description": "If false the UI shows Skip / Prefer not to say. A skipped answer is null."
@@ -41,6 +44,14 @@
         }
       }
     },
+    "age_var": {
+      "$ref": "common.schema.json#/definitions/id",
+      "description": "year / year_list only (required there): name of the derived rule variable holding the age computed from the birth year(s). Thresholds belong in the rules, not here."
+    },
+    "item_label": {
+      "$ref": "common.schema.json#/definitions/localized",
+      "description": "year_list only (required there): label for one entry, e.g. 'Child'."
+    },
     "show_if": { "$ref": "common.schema.json#/definitions/jsonLogic" }
   },
   "allOf": [
@@ -56,6 +67,16 @@
     {
       "if": { "properties": { "type": { "not": { "const": "date" } } } },
       "then": { "not": { "anyOf": [{ "required": ["allow_unknown"] }, { "required": ["unknown_label"] }] } }
+    },
+    {
+      "if": { "properties": { "type": { "enum": ["year", "year_list"] } } },
+      "then": { "required": ["age_var"] },
+      "else": { "not": { "required": ["age_var"] } }
+    },
+    {
+      "if": { "properties": { "type": { "const": "year_list" } } },
+      "then": { "required": ["item_label"] },
+      "else": { "not": { "required": ["item_label"] } }
     }
   ]
 }

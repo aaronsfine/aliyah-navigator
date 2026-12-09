@@ -36,6 +36,8 @@ const questions: Question[] = [
       { value: "big", label: { en: "Big" } },
     ],
   }),
+  q({ id: "birth_year", order: 5, type: "year", sensitive: true, age_var: "age" }),
+  q({ id: "kid_years", order: 6, type: "year_list", sensitive: true, age_var: "kid_ages", item_label: { en: "Child" } }),
 ];
 
 const task = (id: string, over: Record<string, unknown> = {}) => ({
@@ -223,8 +225,8 @@ describe("JSON Logic rules", () => {
       [{ "==": [{ var: "status" }, "c"] }, /"c" is not an option of question "status"/],
       [{ in: ["medium", { var: "kids" }] }, /"medium" is not an option of question "kids"/],
       [{ some: [{ var: "kids" }, { "==": [{ var: "" }, "huge"] }] }, /"huge" is not an option/],
-      [{ "==": [{ var: "kids" }, "small"] }, /multi-select/],
-      [{ "==": [{ var: "has_partner" }, "yes"] }, /is boolean/],
+      [{ "==": [{ var: "kids" }, "small"] }, /"kids" is a list/],
+      [{ "==": [{ var: "has_partner" }, "yes"] }, /boolean answer compared with "yes"/],
       [{ eval: ["x"] }, /unknown or disallowed JSON Logic operator "eval"/],
       [{ log: "x" }, /disallowed/],
       [{ and: [true], or: [false] }, /exactly one operator/],
@@ -344,5 +346,165 @@ describe("findCycles", () => {
       ["c", []],
     ]);
     expect(findCycles(g)).toEqual([]);
+  });
+});
+
+// Ajv runs with strictRequired: false so that `required` may name properties that are only
+// declared in the parent schema (if/then/else branches, and localized.en which is only
+// covered by additionalProperties). Strict mode would reject those schemas at compile time;
+// these tests pin down that every such conditional requirement is still enforced.
+describe("conditionally required fields (strictRequired: false)", () => {
+  const opts = [
+    { value: "x", label: { en: "x" } },
+    { value: "y", label: { en: "y" } },
+  ];
+  // Each case adds one question (order 20) to an otherwise valid bundle.
+  const questionCases: [string, Partial<Question> & Pick<Question, "type">, RegExp | null][] = [
+    ["single with options", { type: "single", options: opts }, null],
+    ["single without options", { type: "single" }, /must have required property 'options'/],
+    ["multi with options", { type: "multi", options: opts }, null],
+    ["multi without options", { type: "multi" }, /must have required property 'options'/],
+    ["boolean with options", { type: "boolean", options: opts }, /must NOT be valid/],
+    ["date with options", { type: "date", options: opts }, /must NOT be valid/],
+    ["year with options", { type: "year", age_var: "a20", options: opts }, /must NOT be valid/],
+    ["date with allow_unknown + unknown_label", { type: "date", allow_unknown: true, unknown_label: { en: "?" } }, null],
+    ["boolean with allow_unknown", { type: "boolean", allow_unknown: true }, /must NOT be valid/],
+    ["single with unknown_label", { type: "single", options: opts, unknown_label: { en: "?" } }, /must NOT be valid/],
+    ["year with age_var", { type: "year", age_var: "a20" }, null],
+    ["year without age_var", { type: "year" }, /must have required property 'age_var'/],
+    ["year_list with age_var + item_label", { type: "year_list", age_var: "a20", item_label: { en: "Child" } }, null],
+    ["year_list without age_var", { type: "year_list", item_label: { en: "Child" } }, /must have required property 'age_var'/],
+    ["year_list without item_label", { type: "year_list", age_var: "a20" }, /must have required property 'item_label'/],
+    ["boolean with age_var", { type: "boolean", age_var: "a20" }, /must NOT be valid/],
+    ["year with item_label", { type: "year", age_var: "a20", item_label: { en: "Child" } }, /must NOT be valid/],
+    ["text without en", { type: "boolean", text: { he: "x" } as never }, /\/text must have required property 'en'/],
+  ];
+  for (const [name, over, expected] of questionCases) {
+    it(`question: ${name} -> ${expected ? "error" : "ok"}`, () => {
+      const b = bundle([]);
+      b.questions.push({ file: "questions/q20.yaml", data: q({ id: "q20", order: 20, ...over }) });
+      const errs = validateContent(b).errors.filter((e) => e.id === "q20").map((e) => e.message);
+      if (expected) expect(errs.join("\n")).toMatch(expected);
+      else expect(errs).toEqual([]);
+    });
+  }
+
+  const timing = (over: Record<string, unknown>) => ({ anchor: "arrival", offset_days: { from: 0, to: 1 }, hard_deadline: false, ...over });
+  const taskCases: [string, Record<string, unknown>, RegExp | null][] = [
+    ["fixed_date anchor with fixed_date", { timing: timing({ anchor: "fixed_date", fixed_date: "2027-01-01" }) }, null],
+    ["fixed_date anchor with TODO fixed_date", { timing: timing({ anchor: "fixed_date", fixed_date: "TODO: date" }) }, null],
+    ["fixed_date anchor without fixed_date", { timing: timing({ anchor: "fixed_date" }) }, /must have required property 'fixed_date'/],
+    ["arrival anchor with fixed_date", { timing: timing({ fixed_date: "2027-01-01" }) }, /\/timing must NOT be valid/],
+    ["task anchor with fixed_date", { timing: timing({ anchor: "task:t0", fixed_date: "2027-01-01" }) }, /\/timing must NOT be valid/],
+    ["title without en", { title: { he: "x" } }, /\/title must have required property 'en'/],
+    ["step without en", { steps: [{ he: "x" }] }, /\/steps\/0 must have required property 'en'/],
+    ["note text without en", { notes_if: [{ when: true, text: { he: "x" } }] }, /\/notes_if\/0\/text must have required property 'en'/],
+  ];
+  for (const [name, over, expected] of taskCases) {
+    it(`task: ${name} -> ${expected ? "error" : "ok"}`, () => {
+      const errs = validateContent(bundle([task("t0"), task("t1", over)]))
+        .errors.filter((e) => e.id === "t1")
+        .map((e) => e.message);
+      if (expected) expect(errs.join("\n")).toMatch(expected);
+      else expect(errs).toEqual([]);
+    });
+  }
+
+  it("document: how_to_obtain without en -> error", () => {
+    const r = validateContent(bundle([], { documents: [{ file: "documents/d1.yaml", data: doc("d1", { how_to_obtain: { he: "x" } }) }] }));
+    expect(messages(r).join("\n")).toMatch(/\/how_to_obtain must have required property 'en'/);
+  });
+});
+
+describe("exclusive options", () => {
+  const qmap = new Map(questions.map((x) => [x.id, x]));
+
+  it("rejects an 'and' that needs an exclusive option together with another option", () => {
+    const rules = [
+      { and: [{ in: ["none", { var: "kids" }] }, { in: ["small", { var: "kids" }] }] },
+      // nested "and" is flattened
+      { and: [{ in: ["small", { var: "kids" }] }, { and: [true, { in: ["none", { var: "kids" }] }] }] },
+    ];
+    for (const rule of rules) {
+      expect(checkRule(rule, qmap).map((p) => p.message).join("\n"), JSON.stringify(rule)).toMatch(
+        /can never be true: "none" is exclusive in question "kids" and cannot be selected together with "small"/,
+      );
+    }
+  });
+
+  it("accepts 'or', and 'and' over non-exclusive options", () => {
+    const rules = [
+      { or: [{ in: ["none", { var: "kids" }] }, { in: ["small", { var: "kids" }] }] },
+      { and: [{ in: ["small", { var: "kids" }] }, { in: ["big", { var: "kids" }] }] },
+      { and: [{ in: ["none", { var: "kids" }] }, { "==": [{ var: "has_partner" }, true] }] },
+    ];
+    for (const rule of rules) expect(checkRule(rule, qmap), JSON.stringify(rule)).toEqual([]);
+  });
+});
+
+describe("birth years and computed ages", () => {
+  const qmap = new Map(questions.map((x) => [x.id, x]));
+
+  it("accepts age and birth-year comparisons with numbers or TODO thresholds", () => {
+    const rules = [
+      { "<": [{ var: "age" }, 30] },
+      { ">=": [{ var: "age" }, "TODO: threshold"] },
+      { "<=": [10, { var: "age" }, 20] },
+      { "<": [{ var: "birth_year" }, 1990] },
+      { some: [{ var: "kid_ages" }, { "<": [{ var: "" }, "TODO: threshold"] }] },
+      { all: [{ var: "kid_years" }, { ">": [{ var: "" }, 2000] }] },
+      { in: [3, { var: "kid_ages" }] },
+    ];
+    for (const rule of rules) expect(checkRule(rule, qmap), JSON.stringify(rule)).toEqual([]);
+  });
+
+  it("flags type mismatches", () => {
+    const cases: [unknown, RegExp][] = [
+      [{ "<": [{ var: "age" }, "eighteen"] }, /age \(age, from birth_year\) is a number; compared with "eighteen"/],
+      [{ "==": [{ var: "age" }, true] }, /is a number/],
+      [{ "<": [{ var: "kid_ages" }, 5] }, /is a list .* use "some" or "all"/],
+      [{ "==": [{ var: "kid_ages" }, 5] }, /is a list/],
+      [{ "<": [{ var: "status" }, 5] }, /question "status" is not a number/],
+      [{ some: [{ var: "kid_ages" }, { "==": [{ var: "" }, "small"] }] }, /one of the ages .* is a number/],
+      [{ "<": [{ var: "ages" }, 5] }, /"ages" does not refer to a known question id or age variable/],
+    ];
+    for (const [rule, re] of cases) {
+      expect(checkRule(rule, qmap).map((p) => p.message).join("\n"), JSON.stringify(rule)).toMatch(re);
+    }
+  });
+
+  it("show_if through an age variable counts as referencing its question", () => {
+    const b = bundle([]);
+    b.questions.push({
+      file: "questions/early.yaml",
+      data: q({ id: "early", order: 4, type: "boolean", show_if: { "<": [{ var: "kid_ages" }, 1] } }),
+    });
+    // order 4 collides with "kids" too; only the show_if ordering error matters here.
+    expect(messages(validateContent(b)).join("\n")).toMatch(/show_if references "kid_years", which is not asked before/);
+  });
+
+  it("rejects an age_var that clashes with a question id or another age_var", () => {
+    const b = bundle([]);
+    b.questions.push({ file: "questions/y1.yaml", data: q({ id: "y1", order: 20, type: "year", age_var: "status" }) });
+    b.questions.push({ file: "questions/y2.yaml", data: q({ id: "y2", order: 21, type: "year", age_var: "age" }) });
+    const all = messages(validateContent(b)).join("\n");
+    expect(all).toMatch(/age_var "status" is already used by a question id/);
+    expect(all).toMatch(/age_var "age" is already used by question "birth_year"/);
+  });
+});
+
+describe("questions with TODO placeholders", () => {
+  it("are warned about, not errors", () => {
+    const b = bundle([]);
+    b.questions.push({
+      file: "questions/st.yaml",
+      data: q({ id: "st", order: 20, type: "single", options: [
+        { value: "todo_a", label: { en: "TODO: category" } },
+        { value: "unsure", label: { en: "Not sure" } },
+      ] }),
+    });
+    const r = validateContent(b);
+    expect(r.errors).toEqual([]);
+    expect(r.warnings.map((w) => `${w.id}:${w.message}`)).toContain("st:1 TODO placeholder");
   });
 });

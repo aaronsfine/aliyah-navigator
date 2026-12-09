@@ -24,19 +24,34 @@ export interface QuestionOption {
   exclusive?: boolean;
 }
 
+export type QuestionType = "single" | "multi" | "boolean" | "date" | "year" | "year_list";
+
 export interface Question {
   id: string;
   order: number;
   text: Localized;
   help?: Localized;
-  type: "single" | "multi" | "boolean" | "date";
+  type: QuestionType;
   required: boolean;
   sensitive: boolean;
   allow_unknown?: boolean;
   unknown_label?: Localized;
   options?: QuestionOption[];
+  /** year / year_list only: name of the derived variable holding the computed age(s). */
+  age_var?: string;
+  /** year_list only: label for one entry, e.g. "Child". */
+  item_label?: Localized;
   show_if?: JsonLogicRule;
 }
+
+/**
+ * One answer, by question type:
+ * single: option value; multi: non-empty array of option values; boolean; date: "YYYY-MM-DD";
+ * year: birth year; year_list: one entry per person, birth year or null if not given ([] = none).
+ * null = skipped / not decided. A missing key is treated as null.
+ */
+export type AnswerValue = string | string[] | boolean | number | (number | null)[] | null;
+export type Answers = Record<string, AnswerValue | undefined>;
 
 export interface Timing {
   /** "arrival" | "fixed_date" | `task:${id}` */

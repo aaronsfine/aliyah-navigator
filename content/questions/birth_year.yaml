@@ -1,0 +1,9 @@
+id: birth_year
+order: 3
+text: { en: "What year were you born?" }
+help: { en: "Optional. Some tasks only apply at certain ages. Only the year is asked." }
+type: year
+required: false
+sensitive: true
+# Rules use the computed age (age_var), compared against thresholds written in the rules themselves.
+age_var: age

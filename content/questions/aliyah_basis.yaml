@@ -5,9 +5,11 @@ help: { en: "If you are not sure, choose \"Not sure\". Tasks that depend on this
 type: single
 required: true
 sensitive: false
-# Option set is product wording, not legal definitions. Content owner to confirm categories.
+# PLACEHOLDER status categories. Replace the todo_status_* options with the categories from
+# official sources (values are ids used by rules; labels are shown to the user).
+# "unsure" is product wording, not a status category.
 options:
-  - { value: law_of_return, label: { en: "Immigrating under the Law of Return" } }
-  - { value: eligible_family_member, label: { en: "Family member of someone eligible under the Law of Return" } }
-  - { value: returning_resident, label: { en: "Returning resident / Israeli citizen returning" } }
-  - { value: unsure, label: { en: "Not sure / other" } }
+  - { value: todo_status_1, label: { en: "TODO: status category from an official source" } }
+  - { value: todo_status_2, label: { en: "TODO: status category from an official source" } }
+  - { value: todo_status_3, label: { en: "TODO: status category from an official source" } }
+  - { value: unsure, label: { en: "Not sure" } }

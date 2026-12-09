@@ -3,6 +3,8 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { loadContent } from "../../scripts/lib/load-content";
 import { validateContent } from "../../src/content/validate";
+import { validateAnswers } from "../../src/content/answers";
+import type { Question } from "../../src/content/types";
 
 const contentDir = join(dirname(fileURLToPath(import.meta.url)), "../../content");
 
@@ -28,5 +30,24 @@ describe("repository content", () => {
       const d = f.data as { verified: boolean; verified_by: string | null };
       if (d.verified) expect(d.verified_by, f.file).toBeTruthy();
     }
+  });
+
+  it('shipping: "neither" is exclusive with the other options', () => {
+    const qs = bundle.questions.map((f) => f.data as Question);
+    const shipping = qs.find((x) => x.id === "shipping")!;
+    expect(shipping.options?.find((o) => o.value === "neither")?.exclusive).toBe(true);
+    const check = (sel: string[]) => validateAnswers(qs, { shipping: sel }, { today: "2026-12-09" });
+    expect(check(["neither"])).toEqual([]);
+    expect(check(["household_goods", "vehicle"])).toEqual([]);
+    for (const other of ["household_goods", "vehicle"]) {
+      expect(check(["neither", other]).map((p) => p.message)).toEqual([`"neither" is exclusive and cannot be combined with "${other}"`]);
+    }
+  });
+
+  it("asks for birth years, not age bands", () => {
+    const qs = bundle.questions.map((f) => f.data as Question);
+    expect(qs.find((x) => x.id === "age_band")).toBeUndefined();
+    expect(qs.find((x) => x.id === "birth_year")).toMatchObject({ type: "year", required: false, age_var: "age" });
+    expect(qs.find((x) => x.id === "children")).toMatchObject({ type: "year_list", required: false, age_var: "children_ages" });
   });
 });
