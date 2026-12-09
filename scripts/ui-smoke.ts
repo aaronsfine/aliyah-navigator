@@ -102,10 +102,21 @@ try {
   const prefix = `https://github.com/${process.env.SITE_REPO}/issues/new?title=`;
   check(reports.length > 10 && reports.every((h) => h.startsWith(prefix)), `each step has a Report a problem link (${reports.length})`);
   check(reports.every((h) => !decodeURIComponent(h).includes(ARRIVAL)), "report links contain no answers");
+  // The link only changes the hash; the About view is drawn by the hashchange handler, which runs
+  // after the click returns. Wait for the view itself, never read the page straight after a click.
+  const shown = (selector: string, state: "visible" | "detached" = "visible") =>
+    page.waitForSelector(selector, { state, timeout: 5000 }).then(() => true, () => false);
   await page.click("footer.site-footer a[href='#about']");
-  check(/Not official/.test(await body()) && /How sources and verification work/.test(await body()), "About page opens from the footer");
+  check(
+    (await shown("section.about")) && new URL(page.url()).hash === "#about" &&
+      /Not official/.test(await body()) && /How sources and verification work/.test(await body()),
+    "About page opens from the footer",
+  );
   await page.goBack();
-  check((await page.locator(".checklist").count()) === 1, "Back returns to the checklist");
+  check(
+    (await shown("section.about", "detached")) && (await shown(".checklist")) && new URL(page.url()).hash !== "#about",
+    "Back returns to the checklist",
+  );
 
   await page.reload();
   check((await page.locator(`section[aria-labelledby=sec-missed] [id="${ids[1]}"]`).count()) === 1, "progress is kept after a reload");
