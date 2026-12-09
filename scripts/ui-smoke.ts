@@ -118,10 +118,21 @@ async function flow(vp: { width: number; height: number }): Promise<void> {
   const notes = page.locator("details.source-notes");
   check((await notes.count()) > 0 && (await page.locator("details.source-notes[open]").count()) === 0, "Source notes are collapsed");
   check(!(await notes.first().locator("ul.notes, p.calm-note").first().isVisible()), "source disagreements are hidden until opened");
+  // Source notes are plain sentences: no reviewers' ids or rule tags (B1.1).
+  const notesText = (await notes.evaluateAll((ds) => ds.map((d) => d.textContent ?? "").join("\n")));
+  check(/We follow the law\./.test(notesText) && !/\b[A-Z]{2,9}-\d+\b|(law|newer) wins|TODO/.test(notesText), "Source notes are in plain words");
+  check(!/TODO/.test(await body()), "no TODO anywhere on the page");
 
   const review = page.locator("section[aria-labelledby=sec-review] li.item");
+  // Optional and information-only steps ask "Handled, or didn't need it?" instead (B1.1).
+  const light = page.locator("section[aria-labelledby=sec-review] li.item:has([data-action=review-handled])");
+  check((await light.count()) > 0, "optional passed steps ask Handled, or didn't need it?");
+  const lightId = (await light.first().getAttribute("id"))!;
+  await page.click(`[id="${lightId}"] [data-action=review-handled]`);
+  check(((await page.locator(`section.done-list [id="${lightId}"]`).textContent()) ?? "").includes("handled"), "Handled moves it to Done, marked handled");
+  const asked = page.locator("section[aria-labelledby=sec-review] li.item:has([data-action=review-yes])");
   const ids: string[] = [];
-  for (let k = 0; k < Math.min(3, await review.count()); k++) ids.push((await review.nth(k).getAttribute("id"))!);
+  for (let k = 0; k < Math.min(3, await asked.count()); k++) ids.push((await asked.nth(k).getAttribute("id"))!);
   check(ids.length === 3, "passed windows are asked about (Did you already do these?)");
   await page.click(`[id="${ids[0]}"] [data-action=review-yes]`);
   await page.click(`[id="${ids[1]}"] [data-action=review-no]`);

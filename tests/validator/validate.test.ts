@@ -351,7 +351,8 @@ describe("verification", () => {
   it("warns on every unverified task and document, with TODO and review-note counts", () => {
     const r = validateContent(
       bundle([
-        task("t1", { title: { en: "TODO: title" } }),
+        // A TODO in a structured field (shown to readers as "not known yet") is only counted.
+        task("t1", { timing: { anchor: "arrival", offset_days: { from: 0, to: "TODO" }, hard_deadline: false } }),
         task("t2", { sources: [org], notes_for_review: [{ fact: "timing", issue: "one source", values: [{ value: "30 days", source: "org" }] }] }),
       ]),
     );
@@ -748,8 +749,31 @@ describe("birth years and computed ages", () => {
   });
 });
 
+describe("TODO placeholders in text readers see (B1.1)", () => {
+  it("are errors in a task's title, steps, where, cost and notes", () => {
+    const r = validateContent(
+      bundle([
+        task("t1", {
+          title: { en: "TODO: title" },
+          steps: [{ en: "ok" }, { en: "TODO: the form" }],
+          where: { office: { en: "TODO: office" }, online_url: "TODO: url" },
+          cost: { en: "TODO: fee" },
+          notes_if: [{ when: true, text: { en: "TODO: note" } }],
+        }),
+      ]),
+    );
+    const msgs = r.errors.filter((e) => e.id === "t1").map((e) => e.message.split(" ")[0]);
+    expect(msgs).toEqual(["title.en", "steps[1].en", "where.office.en", "where.online_url", "cost.en", "notes_if[0].text.en"]);
+  });
+
+  it("are fine in review notes", () => {
+    const r = validateContent(bundle([task("t1", { notes_for_review: [{ fact: "steps", issue: "TODO: find the form" }] })]));
+    expect(r.errors).toEqual([]);
+  });
+});
+
 describe("questions with TODO placeholders", () => {
-  it("are warned about, not errors", () => {
+  it("are errors in an option label, which readers see", () => {
     const b = bundle([]);
     b.questions.push({
       file: "questions/st.yaml",
@@ -759,8 +783,7 @@ describe("questions with TODO placeholders", () => {
       ] }),
     });
     const r = validateContent(b);
-    expect(r.errors).toEqual([]);
-    expect(r.warnings.map((w) => `${w.id}:${w.message}`)).toContain("st:1 TODO placeholder");
+    expect(r.errors.map((e) => `${e.id}:${e.message.split(" ")[0]}`)).toEqual(["st:options[0].label.en"]);
   });
 });
 

@@ -199,7 +199,7 @@ notes_for_review:
     issue: "no legal deadline; the 0-7 day window is our reading of 'as soon as possible' (MoIA, English guide) and 'in the first days after aliyah' (NBN)"
     values:
       - { value: "as soon as possible", source: moia_aliya_tova_en }
-      - { value: "first days after aliyah, before the MoIA meeting", source: nbn_post_aliyah_guides }
+      - { value: "first days after aliyah, before the Ministry of Aliyah meeting", source: nbn_post_aliyah_guides }
   - fact: steps
     issue: "single publisher: booking an appointment and updating an existing account are NBN only (the deposit to activate the account and the signed bank form are also in the Ministry of Aliyah's Hebrew guide, 2023); only the KYC declarations rest on law (AML order sec. 2A)"
   - fact: notes_if

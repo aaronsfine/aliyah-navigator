@@ -92,9 +92,9 @@ fact_sources:
   notes_if: [nbn_ezrach_oleh]
 notes_for_review:
   - fact: applies_if
-    issue: "unclear whether EO parents are covered: NBN says children of an EO born abroad are generally olim, not citizens (consistent with Citizenship Law s.4(a)(2), which does not list citizenship by birth abroad as a qualifying parent's citizenship). EO is kept in the rule with a note telling the user to check. The MoIA definitions page could not be fetched."
+    issue: "unclear whether EO parents are covered: NBN says children of an ezrach oleh born abroad are generally olim, not citizens (consistent with Citizenship Law s.4(a)(2), which does not list citizenship by birth abroad as a qualifying parent's citizenship). EO is kept in the rule with a note telling the user to check. The MoIA definitions page could not be fetched."
     values:
-      - { value: "children of an EO born abroad are generally ordinary olim", source: nbn_ezrach_oleh }
+      - { value: "children of an ezrach oleh born abroad are generally ordinary olim", source: nbn_ezrach_oleh }
   - fact: cost
     issue: "single source (Kol Zchut): free"
     values:

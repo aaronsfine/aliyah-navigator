@@ -260,13 +260,9 @@ export function buildChecklist(content: EngineContent, input: ChecklistInput): C
 
   // 4. Groups, documents, warnings.
   const phaseIndex = (ph: Phase) => PHASES.findIndex((x) => x.id === ph);
-  // "Open for a year or more" lists essential steps first (stable: otherwise checklist order),
-  // even where a prerequisite chain put one later: nothing in it is urgent.
-  const rank = (i: ChecklistItem) => PRIORITY_RANK[i.task.priority] ?? UNKNOWN_PRIORITY_RANK;
-  const groups = PHASES.map((ph) => {
-    const inPhase = items.filter((i) => i.phase === ph.id);
-    return { phase: ph.id as Phase, items: ph.id === "long_running" ? [...inPhase].sort((a, b) => rank(a) - rank(b)) : inPhase };
-  }).filter((g) => g.items.length);
+  // B1.1: within each phase, by start date, then essential first (stable: otherwise checklist order).
+  const groups = PHASES.map((ph) => ({ phase: ph.id as Phase, items: items.filter((i) => i.phase === ph.id).sort(byStartThenPriority) }))
+    .filter((g) => g.items.length);
 
   const docs = new Map<string, string[]>();
   for (const i of items) for (const d of i.task.documents) docs.set(d, [...(docs.get(d) ?? []), i.task.id]);
@@ -293,6 +289,22 @@ export function buildChecklist(content: EngineContent, input: ChecklistInput): C
     documents: [...docs].map(([id, ids]) => ({ id, taskIds: ids })).sort((a, b) => a.id.localeCompare(b.id)),
     warnings,
   };
+}
+
+/**
+ * Display order inside a section: the window's start (date when both have one, otherwise days
+ * from arrival; unknown last), then priority (essential first). Array.sort is stable, so ties
+ * keep checklist order.
+ */
+export function byStartThenPriority(a: ChecklistItem, b: ChecklistItem): number {
+  const wa = a.window;
+  const wb = b.window;
+  let c = 0;
+  if (wa?.fromDate && wb?.fromDate) c = wa.fromDate < wb.fromDate ? -1 : wa.fromDate > wb.fromDate ? 1 : 0;
+  else if (wa?.fromDay != null && wb?.fromDay != null) c = wa.fromDay - wb.fromDay;
+  else c = Number(!(wa?.fromDate || wa?.fromDay != null)) - Number(!(wb?.fromDate || wb?.fromDay != null));
+  const rank = (i: ChecklistItem) => PRIORITY_RANK[i.task.priority] ?? UNKNOWN_PRIORITY_RANK;
+  return c || rank(a) - rank(b);
 }
 
 /** Tasks ordered so that a task's timing anchor comes before it. Throws on an anchor cycle. */

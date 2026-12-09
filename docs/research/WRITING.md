@@ -99,8 +99,11 @@ unverified with the conflict in `notes_for_review` (open), unless law text settl
 
 ## Writing the task
 
-- **Never invent.** If no fetched source gives a value (a deadline, a cost, an office), write
-  `"TODO: <what is missing>"` and leave the task unverified. Don't turn "as soon as possible"
+- **Never invent.** If no fetched source gives a value (a deadline, a cost, an office), leave
+  the task unverified and record the gap in `notes_for_review`. In a structured field (a timing
+  offset, `apostille_needed`) write `"TODO: <what is missing>"`; in text the reader sees (steps,
+  where, cost, notes) leave it out or say plainly whom to ask ("Ask Bituach Leumi which form to
+  use"). `npm run validate` fails on a TODO in reader text. Don't turn "as soon as possible"
   into a number of days unless a source gives one; if a source only says "on arrival" or "in
   the first days", use a short window starting at day 0 and say in `notes_for_review` that the
   window is our reading of that wording.

@@ -55,7 +55,7 @@ where:
   online_url: "https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/%D7%9B%D7%AA%D7%91%D7%95%D7%AA-%D7%A6%D7%99%D7%A8-%D7%94%D7%96%D7%9E%D7%9F/%D7%A6%D7%95-%D7%A8%D7%90%D7%A9%D7%95%D7%9F/%D7%90%D7%99%D7%9A-%D7%9C%D7%94%D7%AA%D7%9B%D7%95%D7%A0%D7%9F-%D7%9C%D7%A6%D7%95-%D7%94%D7%A8%D7%90%D7%A9%D7%95%D7%9F/"
   appointment_required: true
 cost:
-  en: "NBN says travel to the appointment is free with a Rav-Kav if you upload the travel document in your personal area 48 hours before. TODO: whether the appointment itself has any fee (no source states it)."
+  en: "NBN says travel to the appointment is free with a Rav-Kav if you upload the travel document in your personal area 48 hours before. No source we read says whether the appointment itself has a fee."
 notes_if:
   - when: { "in": [{ "var": "aliyah_basis" }, ["ezrach_oleh", "katin_chozer"]] }
     text:
@@ -87,7 +87,7 @@ notes_for_review:
   - fact: notes_if
     issue: "single source: ezrach oleh / katin chozer reported to the IDF by the Ministry of Aliyah (NBN only)"
   - fact: cost
-    issue: "single source (NBN) for free travel; appointment fee unknown (TODO)"
+    issue: "single source (NBN) for free travel; appointment fee unknown"
   - fact: where
     issue: "phone numbers 03-738-8888 / *3529 are NBN only; Meitav 1111 is NBN only"
   - fact: applies_if

@@ -58,8 +58,6 @@ notes_if:
     text: { en: "Middle school (grade 7) and high school (grade 10) registration is separate: according to Kol Zchut it starts about a week before Passover in the year before, on days set by each local authority." }
   - when: true
     text: { en: "Tel Aviv-Yafo: its English pages say kindergarten and grade 1 registration is in January to February (another page says January to March), placements are announced in June and appeal answers come in June to July. Kindergarten registration must be repeated each year." }
-  - when: true
-    text: { en: "TODO: Jerusalem's registration dates and process (jerusalem.muni.il could not be read)." }
 # Dates in the text that are meant to be in the past (a rule's start, a page's update date, a
 # cohort cut-off, last year's season); npm run validate warns about any other past date.
 historical_dates: ["8 February 2026"]
@@ -181,7 +179,7 @@ notes_for_review:
   - fact: steps
     issue: "the 7-day notice and placement in the nearest kindergarten after a missed registration is Kol Zchut only"
   - fact: notes_if
-    issue: "secondary-school registration timing (a week before Passover) is Kol Zchut only. Jerusalem's dates are TODO (jerusalem.muni.il blocked)"
+    issue: "secondary-school registration timing (a week before Passover) is Kol Zchut only. Jerusalem's dates are a gap (jerusalem.muni.il blocked)"
   - fact: applies_if
     resolved: true
     rule: law_wins

@@ -6,7 +6,7 @@ summary: { en: "As a new immigrant you can choose not to be treated as an Israel
 steps:
   - { en: "Understand the choice: for one year from aliyah you would not be treated as an Israeli resident for income tax. That year still counts as part of your 10-year exemption on foreign income. Whether it helps you depends on your situation; we don't recommend either way." }
   - { en: "If you choose it, notify the Tax Authority within 90 days of your arrival, on the form the Tax Authority sets for this." }
-  - { en: "TODO: the form's name or number and how to submit it (the gov.il service page application_for_year_of_acclimatization could not be read)." }
+  - { en: "Ask the Tax Authority for the form and how to submit it." }
 # Who: a first-time resident or veteran returning resident (Income Tax Ordinance sec. 14(b)(1)).
 # Ezrach oleh: included on our reading; katin chozer: unclear (only as a veteran returning resident).
 applies_if:
@@ -21,7 +21,6 @@ requires: []
 documents: []
 where:
   office: { en: "Israel Tax Authority" }
-  online_url: "TODO: the Tax Authority service page for the acclimatization year (gov.il application_for_year_of_acclimatization, unfetchable)"
 notes_if:
   - when: { ">=": [{ var: arrival_date }, "2025-11-05"] }
     text: { en: "Choosing an acclimatization year does not change the date you count as having become resident for the 2026-2030 exemption on Israeli salary and business income." }
@@ -70,6 +69,10 @@ fact_sources:
   where: [income_tax_ordinance, kz_olim_tax_benefits]
   notes_if: [olim_encouragement_law_2026, tax_circular_07_2026, income_tax_ordinance]
 notes_for_review:
+  - fact: where
+    issue: "gap: the Tax Authority service page for the acclimatization year (gov.il application_for_year_of_acclimatization, unfetchable)"
+  - fact: steps
+    issue: "gap: the form's name or number and how to submit it (the gov.il service page application_for_year_of_acclimatization could not be read)"
   - fact: timing
     issue: "single source: the 90-day deadline is in the law only; no official or Kol Zchut page we could read states it"
     values:

@@ -6,7 +6,7 @@ summary: { en: "As a self-employed person you file an income tax return every ye
 steps:
   - { en: "After each tax year, file your annual income tax return by 30 April of the next year, or by 31 May if you must file online as a self-employed person or keep double-entry books. Nefesh B'Nefesh notes that you can get more time if a certified accountant represents you." }
   - { en: "Attach your Teudat Oleh to the return to claim your oleh tax credit points." }
-  - { en: "TODO: the annual return form numbers (no fetched page names them)." }
+  - { en: "Ask the Tax Authority or your accountant which annual return forms apply to you." }
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
@@ -102,6 +102,8 @@ fact_sources:
   documents: [kz_credit_points]
   notes_if: [tax_circular_07_2026, kz_olim_income_exemption, olim_credit_rules_1977, income_tax_ordinance, gov_tax_olim_guide]
 notes_for_review:
+  - fact: steps
+    issue: "gap: the annual return form numbers (no fetched page names them)"
   - fact: steps
     issue: "single source: claiming the oleh points by attaching the Teudat Oleh to the return is Kol Zchut only; the accountant extension is NBN only"
     values:

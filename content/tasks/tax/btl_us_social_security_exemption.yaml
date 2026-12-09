@@ -6,7 +6,7 @@ summary: { en: "Under a temporary provision in force from 2026 to 2035, olim fro
 steps:
   - { en: "Check that you pay social security in the United States on the work or self-employment income in question. The exemption covers only that income." }
   - { en: "Apply at the Bituach Leumi branch in your area." }
-  - { en: "TODO: the form or procedure name for this claim (no Bituach Leumi page on the 2026 rule was found)." }
+  - { en: "Ask Bituach Leumi which form or procedure to use for this claim." }
 # Who: a resident oleh from a country in Table 16-1 (currently only the US): National Insurance
 # Law sec. 350A. EO/KC coverage is not addressed in the sources, so they are included with a note.
 applies_if:
@@ -60,6 +60,8 @@ fact_sources:
   where: [kz_ni_exemption_us]
   notes_if: [national_insurance_law, kz_ni_exemption_us]
 notes_for_review:
+  - fact: steps
+    issue: "gap: the form or procedure name for this claim (no Bituach Leumi page on the 2026 rule was found)"
   - fact: steps
     issue: "single source (Kol Zchut); no BTL page on the 2026 rule was found; form or procedure name unknown"
   - fact: where

@@ -422,6 +422,10 @@
     },
     "historical_dates": {
       "$ref": "common.schema.json#/definitions/historicalDates"
+    },
+    "information_only": {
+      "type": "boolean",
+      "description": "true: the step only informs; nothing has to be done. Like an optional step, once its time has passed it asks \"Handled, or didn't need it?\" instead of \"Did you do this?\"."
     }
   }
 }

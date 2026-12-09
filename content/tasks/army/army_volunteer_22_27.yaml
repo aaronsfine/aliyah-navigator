@@ -19,6 +19,7 @@ applies_if:
     - { "<=": [{ "var": "age" }, 27] }
 age_on: arrival
 priority: optional
+information_only: true
 timing:
   anchor: arrival
   # No source gives a time to decide; the 0-182 day window (before the usual first IDF notice at

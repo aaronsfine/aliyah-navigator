@@ -7,7 +7,7 @@ summary: { en: "Dentists, pharmacists and paramedical professionals such as occu
 steps:
   - { en: "Occupational therapy, physiotherapy, speech therapy and dietetics: your education must be approved and your internship completed. Then you sit a licensing exam, held twice a year (100 multiple-choice questions, pass mark 60; in Hebrew, English or Spanish). You must be in Israel for the exam; you can take it as a tourist with an affidavit signed before an Israeli lawyer." }
   - { en: "Pharmacy and dentistry: you sit the government licensing exams. The Ministry of Aliyah runs or funds prep courses for them (see the prep-course task); for dentistry there is a list of recognized prep-course providers." }
-  - { en: "TODO: how to open a licensing file for each of these professions, the documents and the fees (Ministry of Health guide pages unfetchable)" }
+  - { en: "Ask the Ministry of Health how to open a licensing file for your profession, which documents to bring and what it costs." }
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
@@ -78,6 +78,6 @@ notes_for_review:
   - fact: timing
     issue: "no source gives a time; the -365 to 365 day window is our placement (NBN: the paramedical exam can be taken as a tourist)"
   - fact: steps
-    issue: "single source per profession: the paramedical exam details are NBN only; the pharmacy and dentistry exams are Kol Zchut only; the file-opening steps are TODO (Ministry of Health guide pages unfetchable)"
+    issue: "single source per profession: the paramedical exam details are NBN only; the pharmacy and dentistry exams are Kol Zchut only; the file-opening steps are a gap (Ministry of Health guide pages unfetchable)"
   - fact: documents
     issue: "no source lists the documents for these professions; the degree copies are a general requirement from NBN"

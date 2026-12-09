@@ -8,7 +8,7 @@
 // Only tasks whose window is open now (or opens within URGENT_DAYS) can be urgent.
 // Every item appears in exactly one section.
 
-import type { Checklist, ChecklistItem, Phase } from "../engine";
+import { byStartThenPriority, type Checklist, type ChecklistItem, type Phase } from "../engine";
 import { daysBetween } from "../engine/dates";
 import { LONG_WINDOW_DAYS } from "../engine/schedule";
 import type { AppState, ReviewAnswer } from "./state";
@@ -20,6 +20,16 @@ export const URGENT_DAYS = 14;
  * otherwise it stays in "Open for a year or more". A display choice, not a real-world rule.
  */
 export const LONG_ENDING_SOON_DAYS = 60;
+
+/**
+ * Optional and information-only steps whose time has passed are asked "Handled, or didn't need
+ * it?" instead of "Did you do this?": not doing them is not a miss.
+ */
+export const asksHandled = (item: ChecklistItem): boolean =>
+  item.task.priority === "optional" || item.task.information_only === true;
+
+/** Answers that finish a passed step without a done date. */
+export const FINISHED_REVIEW: readonly ReviewAnswer[] = ["handled", "not_needed"];
 
 export interface PlannedItem {
   item: ChecklistItem;
@@ -62,16 +72,20 @@ export function planChecklist(c: Checklist, state: Pick<AppState, "review">, tod
         (item.hardDeadline === true || item.task.priority === "critical") &&
         daysBetween(today, w!.toDate!) <= URGENT_DAYS;
       const p: PlannedItem = { item, passed, review, urgent };
-      if (item.completedOn) plan.done.push(p);
+      if (item.completedOn || (review !== null && FINISHED_REVIEW.includes(review))) plan.done.push(p);
       else if (passed && review === null) plan.review.push(p);
       else if (passed && review === "no") plan.missed.push(p);
       else if (current) plan.now.push(p);
       else byPhase.set(g.phase, [...(byPhase.get(g.phase) ?? []), p]);
     }
   }
-  // Asked first about what applies; "might apply" items follow.
-  plan.review.sort((a, b) => Number(a.item.status === "maybe") - Number(b.item.status === "maybe"));
-  plan.now.sort((a, b) => Number(b.urgent) - Number(a.urgent) || a.item.window!.toDate!.localeCompare(b.item.window!.toDate!));
+  // Every section: by start date, then essential first. "To do now" keeps "Due soon" items at the
+  // top, as its introduction says.
+  const order = (a: PlannedItem, b: PlannedItem) => byStartThenPriority(a.item, b.item);
+  plan.review.sort(order);
+  plan.missed.sort(order);
+  plan.done.sort(order);
+  plan.now.sort((a, b) => Number(b.urgent) - Number(a.urgent) || order(a, b));
   plan.groups = c.groups.filter((g) => byPhase.has(g.phase)).map((g) => ({ phase: g.phase, items: byPhase.get(g.phase)! }));
   return plan;
 }

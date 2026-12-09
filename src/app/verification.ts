@@ -23,7 +23,7 @@ export interface VerificationView {
 }
 
 const LEVEL_TEXT: Record<Verification["verification"], string> = {
-  unverified: "Not every fact here is confirmed by two independent sources yet. The review notes say what is still open.",
+  unverified: "Not every fact here is confirmed by two independent sources yet. The Source notes say what is still open.",
   source_checked: "Each fact here was checked against at least two independent sources, including an official Hebrew page or the law.",
   human_verified: "Each fact here was checked by a person.",
 };
@@ -83,4 +83,95 @@ export function siteOf(s: Source): string {
   } catch {
     return s.publisher;
   }
+}
+
+// ------------------------------------------------------------- plain source notes (B1.1)
+// The reader sees review notes as plain sentences built from their values and sources, never the
+// reviewers' working text (issue), which carries internal ids and shorthand.
+
+/** How a publisher is named to the reader. */
+const PUBLISHER_NAMES: Record<string, string> = {
+  knesset: "the law",
+  kol_zchut: "Kol Zchut",
+  nbn: "NBN",
+  jewish_agency: "the Jewish Agency",
+  gov_aliyah: "the Ministry of Aliyah",
+  gov_population: "the Population Authority",
+  gov_tax: "the Tax Authority",
+  gov_transport: "the Ministry of Transport",
+  gov_education: "the Ministry of Education",
+  gov_health: "the Ministry of Health",
+  gov_housing: "the Ministry of Construction and Housing",
+  gov_labor: "the Ministry of Labor",
+  btl: "Bituach Leumi",
+  idf: "the IDF",
+  tel_aviv_muni: "the Tel Aviv-Yafo municipality",
+  jerusalem_muni: "the Jerusalem municipality",
+  boi: "the Bank of Israel",
+  israel_bar: "the Israel Bar",
+  shivat_zion: "Shivat Zion",
+  easy_aliyah: "Easy Aliyah",
+  clalit: "Clalit",
+  maccabi: "Maccabi",
+  meuhedet: "Meuhedet",
+  leumit: "Leumit",
+  leumi: "Bank Leumi",
+  nite: "the National Institute for Testing and Evaluation",
+  yad_lolim: "Yad L'Olim",
+  bluewhite_finance: "Blue & White Finance",
+};
+
+/** The reader's name for a source: "the law" for law text (a ministry's own rules: "the X's rules"). */
+export function sourceName(s: Source): string {
+  const name = PUBLISHER_NAMES[s.publisher] ?? s.publisher.replace(/_/g, " ");
+  if (s.kind === "law" && s.publisher !== "knesset") return `${name}'s rules`;
+  return name;
+}
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const list = (names: string[]) =>
+  names.length <= 1 ? (names[0] ?? "") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+const endStop = (s: string) => (/[.!?]$/.test(s) ? s : `${s}.`);
+/** "says" for one source, "say" for several or for "X's rules". */
+const verb = (names: string[]) => (names.length > 1 || /rules$/.test(names[0] ?? "") ? "say" : "says");
+
+export interface PlainNotes {
+  /** One plain sentence per review note with values: [fact name, text]. */
+  lines: { fact: string; text: string }[];
+  /** Review notes with no values (gaps, open questions), only counted. */
+  gaps: number;
+}
+
+/** The review notes of an item as plain sentences for the reader. */
+export function plainSourceNotes(v: Verification): PlainNotes {
+  const byId = new Map(v.sources.map((s) => [s.id, s]));
+  const nameOf = (id: string) => (byId.has(id) ? sourceName(byId.get(id)!) : "one source");
+  const lines: PlainNotes["lines"] = [];
+  let gaps = 0;
+  for (const n of v.notes_for_review ?? []) {
+    const values = n.values ?? [];
+    if (!values.length) {
+      gaps++;
+      continue;
+    }
+    // Sources that give the same value are named together: "Kol Zchut and the Jewish Agency say: 3 months."
+    const groups: { value: string; names: string[] }[] = [];
+    for (const x of values) {
+      const g = groups.find((y) => y.value === x.value) ?? groups[groups.push({ value: x.value, names: [] }) - 1]!;
+      const name = nameOf(x.source);
+      if (!g.names.includes(name)) g.names.push(name);
+    }
+    const said = groups.map((g) => `${cap(list(g.names))} ${verb(g.names)}: ${endStop(g.value)}`).join(" ");
+    let text: string;
+    if (values.length === 1) text = `Only ${list(groups[0]!.names)} ${verb(groups[0]!.names)}: ${endStop(values[0]!.value)} We haven't found a second source for this yet.`;
+    else if (n.resolved && n.rule === "law_wins") text = `${said} We follow the law.`;
+    else if (n.resolved && n.rule === "newer_wins") text = `${said} We follow ${nameOf(values[0]!.source)}, the most recently updated source.`;
+    else if (n.resolved && n.rule === "owner_decision") {
+      const first = nameOf(values[0]!.source);
+      text = `${said} No rule settles this; we chose to show what ${first} ${verb([first])}.`;
+    }
+    else text = `${said} This isn't settled yet, so check with the office before you rely on it.`;
+    lines.push({ fact: factName(n.fact), text });
+  }
+  return { lines, gaps };
 }

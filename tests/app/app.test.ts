@@ -210,10 +210,11 @@ describe("settled conflicts and translation conditions", () => {
   it("labels resolved review notes and shows when a translation is needed", () => {
     const answers = { arrival_date: "2027-03-01", aliyah_basis: "oleh" as const, has_foreign_license: true };
     const out = renderChecklist(repo, { ...emptyState(), answers, finished: true }, TODAY).value;
-    expect(out).toContain("Settled: the law is followed.");
-    expect(out).toContain("Settled: the most recently updated source is followed.");
+    // Settled conflicts, in plain words (B1.1).
+    expect(out).toContain("We follow the law.");
+    expect(out).toContain(", the most recently updated source.");
     // TRANSPORT-3: the office list was chosen by the content owner.
-    expect(out).toContain("Owner decision.");
+    expect(out).toContain("No rule settles this; we chose to show what the Ministry of Transport says.");
     expect(out).toContain("Translation: depends");
     expect(out).toContain("<strong>Translation:</strong> Only if the license is not in English");
   });

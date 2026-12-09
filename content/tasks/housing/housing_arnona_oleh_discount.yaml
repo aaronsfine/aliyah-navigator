@@ -39,8 +39,6 @@ notes_if:
   - when: true
     text: { en: "Tel Aviv-Yafo gives olim 50% off on up to 100 square meters, for up to 12 months within 2 years (rate in force since 1 July 2024). You can apply online, by mail or fax with the PDF form, or by appointment. If someone applies for you, they also need your power of attorney and your ID." }
   - when: true
-    text: { en: "TODO: Jerusalem's oleh arnona rate, form and deadline (jerusalem.muni.il could not be read)." }
-  - when: true
     text: { en: "If you lived in another municipality since your aliyah, you also need a letter from it saying whether you got an oleh discount there and for which dates." }
   - when: true
     text: { en: "If you share the apartment with other registered holders, the discount is split by your share (in Tel Aviv-Yafo, by the number of holders, except for married couples and registered common-law partners)." }
@@ -148,7 +146,7 @@ notes_for_review:
       - { value: "some local authorities may give it retroactively under their own rules", source: kz_arnona_olim }
       - { value: "not retroactive; must be completed by the end of the second year after aliyah", source: nbn_arnona }
   - fact: notes_if
-    issue: "Jerusalem's rate, form and deadline are TODO: jerusalem.muni.il answered with a bot challenge and has no archive snapshot since 2025. The Tel Aviv-Yafo 50% rate is from the municipality's own pages only (per municipality, not a conflict)"
+    issue: "Jerusalem's rate, form and deadline are a gap (B1.1: the note was removed from the text; the Hebrew and English olim arnona pages answered 403 on 2026-12-09, the English page's newest archive snapshot is from 2023-03 and the Hebrew page has none): jerusalem.muni.il answered with a bot challenge and has no archive snapshot since 2025. The Tel Aviv-Yafo 50% rate is from the municipality's own pages only (per municipality, not a conflict)"
   - fact: timing
     resolved: true
     rule: law_wins

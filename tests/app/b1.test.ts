@@ -9,7 +9,7 @@ import { dirname, join } from "node:path";
 import { loadContent } from "../../scripts/lib/load-content";
 import type { Answers, ContentDocument, Question, Task, Verification } from "../../src/content/types";
 import { buildChecklist, type Checklist } from "../../src/engine";
-import { planChecklist } from "../../src/app/plan";
+import { asksHandled, planChecklist } from "../../src/app/plan";
 import { renderChecklist } from "../../src/app/render";
 import { emptyState, markAllDone } from "../../src/app/state";
 import { verificationView } from "../../src/app/verification";
@@ -115,10 +115,22 @@ describe("mark all passed steps as done", () => {
     const plan = planChecklist(buildChecklist(repo, { answers, today: TODAY }), state, TODAY);
     expect(plan.review.length).toBeGreaterThan(1);
     expect(out).toContain(`mark all ${plan.review.length} as done`);
-    expect(out.match(/data-action="review-yes"/g)?.length).toBe(plan.review.length);
+    const light = plan.review.filter((p) => asksHandled(p.item)).length;
+    expect(light).toBeGreaterThan(0);
+    expect(out.match(/data-action="review-yes"/g)?.length).toBe(plan.review.length - light);
+    expect(out.match(/data-action="review-handled"/g)?.length).toBe(light);
     expect(out.match(/data-action="review-not-sure"/g)?.length).toBe(plan.review.length);
-    const all = markAllDone(state, plan.review.map((p) => ({ id: p.item.task.id, date: p.item.window!.toDate! })));
-    expect(planChecklist(buildChecklist(repo, { answers, today: TODAY, completed: all.completed }), all, TODAY).review).toEqual([]);
+    const all = markAllDone(
+      state,
+      plan.review.map((p) => ({ id: p.item.task.id, date: p.item.window!.toDate!, handled: asksHandled(p.item) })),
+    );
+    const after = planChecklist(buildChecklist(repo, { answers, today: TODAY, completed: all.completed }), all, TODAY);
+    expect(after.review).toEqual([]);
+    // Optional steps are "handled" (no date), the others done on their window's last day.
+    for (const p of plan.review) {
+      if (asksHandled(p.item)) expect([all.review[p.item.task.id], all.completed[p.item.task.id]]).toEqual(["handled", undefined]);
+      else expect(all.completed[p.item.task.id]).toBe(p.item.window!.toDate);
+    }
   });
 });
 
@@ -153,7 +165,7 @@ describe("instructions first, source notes collapsed", () => {
     expect(c.indexOf('<details class="more">')).toBeLessThan(c.indexOf('<details class="source-notes">'));
     const notes = c.slice(c.indexOf('<details class="source-notes">'));
     expect(notes).toContain("<summary>Source notes</summary>");
-    expect(notes).toContain("Sources differ on some details of this step");
+    expect(notes).toContain("We follow the law.");
     expect(notes).toContain("temporary relief");
     // Outside Source notes, only a short pointer about the date (a deadline conflict stays visible).
     const before = c.slice(0, c.indexOf('<details class="source-notes">'));
@@ -226,5 +238,34 @@ describe("question 1 and spelling", () => {
     texts.push(page);
     const hits = texts.flatMap((t) => (t.match(new RegExp(BRITISH, "gi")) ?? []).filter((w) => !/https?:/.test(w)));
     expect(hits).toEqual([]);
+  });
+});
+
+describe("B1.1: plain text for readers", () => {
+  // Synthetic answer sets that between them show most steps (rendered without a repository: no report links).
+  const states = [
+    persona("family").answers,
+    persona("couple_2023").answers,
+    persona("retiree").answers,
+    { arrival_date: "2027-03-01", aliyah_basis: "ezrach_oleh", birth_year: 2006, sex: "male", parents_in_israel: "no", has_foreign_license: true },
+    { arrival_date: null, aliyah_basis: "unsure" },
+  ].map((answers) => renderChecklist(repo, { ...emptyState(), answers: answers as Answers, finished: true }, TODAY).value);
+
+  it("shows no TODO anywhere", () => {
+    for (const out of states) expect(out).not.toMatch(/TODO/);
+  });
+
+  it("writes Source notes without internal ids or rule tags", () => {
+    const INTERNAL = /\b[A-Z]{2,9}-\d+\b|\(?(law|newer) wins\)?|law_wins|newer_wins|owner_decision|\bC\d\b|\bC1\.\d|gov-il pass|single source:|\bMoIA\b|\bEO\b|\bKC\b/;
+    let boxes = 0;
+    for (const out of states) {
+      for (const m of out.matchAll(/<details class="source-notes">([\s\S]*?)<\/details>/g)) {
+        boxes++;
+        expect(m[1]).not.toMatch(INTERNAL);
+      }
+      // The reviewers' working notes are not on the page at all.
+      expect(out).not.toContain('class="review-notes"');
+    }
+    expect(boxes).toBeGreaterThan(50);
   });
 });

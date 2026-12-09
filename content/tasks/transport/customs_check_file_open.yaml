@@ -28,7 +28,6 @@ requires: []
 documents: [doc_teudat_oleh]
 where:
   office: { en: "A customs office that serves olim, or customs by email. NBN lists the offices: Jerusalem, Rishon LeZion, Haifa, Ashdod, Be'er Sheva, Ben Gurion Airport (Lod) and Eilat port, with addresses and phone numbers." }
-  online_url: "TODO: the Tax Authority's online service to check eligibility for import-tax benefits on gov.il (known only from a search result; page unfetchable)"
 verification: unverified
 verified_by: null
 last_verified: null
@@ -76,7 +75,7 @@ notes_for_review:
   - fact: timing
     issue: "the file opens automatically (Tax Authority guide); 'within 3 days' is NBN only, and the end of the window (day 14) is our reading"
     values:
-      - { value: "opened automatically from MoIA data", source: gov_tax_customs_guide }
+      - { value: "opened automatically from Ministry of Aliyah data", source: gov_tax_customs_guide }
       - { value: "opened automatically within 3 days of aliyah", source: nbn_customs_benefits }
   - fact: where
-    issue: "the office list is NBN only (dated 2026-03-12; the Tax Authority guide says 'a customs officer or by email'); the online eligibility-check URL is a TODO (gov.il service page not read)"
+    issue: "the office list is NBN only (dated 2026-03-12; the Tax Authority guide says 'a customs officer or by email'); the online eligibility-check URL is a gap (gov.il service page not read; known only from a search result)"

@@ -8,12 +8,12 @@ import type { ContentDocument, Question, Task } from "../content/types";
 import { buildChecklist, describeAnswer, type Checklist, type ChecklistItem, type Phase } from "../engine";
 import { extLink, html, type Html } from "./html";
 import { endsText, formatDate, relativeDays, timingText } from "./format";
-import { planChecklist, type PlannedItem } from "./plan";
+import { asksHandled, planChecklist, type PlannedItem } from "./plan";
 import { canSkip, visibleQuestions } from "./questions";
 import type { AppState } from "./state";
 import { NO_SITE, issuesUrl, reportUrl, type SiteInfo } from "./site";
-import { factName, languageName, siteOf, verificationView } from "./verification";
-import type { NoteForReview, Verification } from "../content/types";
+import { languageName, plainSourceNotes, siteOf, verificationView } from "./verification";
+import type { Verification } from "../content/types";
 
 export interface AppContent {
   questions: Question[];
@@ -175,15 +175,9 @@ function reportLink(ctx: Ctx, kind: "step" | "document", item: { id: string; tit
   return html`<p class="report no-print">${extLink(url, `Report a problem with this ${kind}`)}</p>`;
 }
 
-const RULE_TEXT: Record<NonNullable<NoteForReview["rule"]>, string> = {
-  law_wins: "Settled: the law is followed.",
-  newer_wins: "Settled: the most recently updated source is followed.",
-  owner_decision: "Owner decision.",
-};
 
-function verificationDetails(v: Verification, ctx: Ctx): Html {
+function verificationDetails(v: Verification): Html {
   const view = verificationView(v);
-  const title = new Map(v.sources.map((s) => [s.id, s.title]));
   return html`<details class="verification">
     <summary>${view.label}</summary>
     <div class="verification-body">
@@ -195,15 +189,26 @@ function verificationDetails(v: Verification, ctx: Ctx): Html {
               <span class="meta">${siteOf(s)} · ${languageName(s.language)}${s.last_updated ? ` · page updated ${formatDate(s.last_updated)}` : ""} · read ${formatDate(s.fetched)}${s.archived_from ? " · archived copy" : ""}</span></li>`,
           )}</ul>`
         : null}
-      ${view.notes.length
-        ? html`<h4>Review notes</h4><ul class="review-notes">${view.notes.map(
-            (n) => html`<li><strong>${factName(n.fact)}:</strong> ${n.resolved ? html`<span class="settled">${RULE_TEXT[n.rule!]}</span> ` : null}${n.issue}
-              ${n.values?.length
-                ? html`<ul>${n.values.map((x) => html`<li>${x.value} <span class="meta">(${title.get(x.source) ?? x.source})</span></li>`)}</ul>`
-                : null}</li>`,
-          )}</ul>`
-        : null}
     </div>
+  </details>`;
+}
+
+/**
+ * The collapsed "Source notes": notes about the sources from the content (source_note), then the
+ * review notes as plain sentences ("The law says X. NBN says Y. We follow the law."), then a count
+ * of details still being researched. Never the reviewers' working text.
+ */
+function sourceNotesBox(v: Verification, notes: Html[]): Html | null {
+  const plain = plainSourceNotes(v);
+  if (!notes.length && !plain.lines.length && !plain.gaps) return null;
+  return html`<details class="source-notes">
+    <summary>Source notes</summary>
+    ${notes.length || plain.lines.length
+      ? html`<ul class="notes">${notes}${plain.lines.map((l) => html`<li><strong>${l.fact}:</strong> ${l.text}</li>`)}</ul>`
+      : null}
+    ${plain.gaps
+      ? html`<p class="meta">${plain.gaps === 1 ? "One more detail" : `${plain.gaps} more details`} of this ${"how_to_obtain" in v ? "document" : "step"} still ${plain.gaps === 1 ? "needs" : "need"} a second source or more research.</p>`
+      : null}
   </details>`;
 }
 
@@ -236,10 +241,24 @@ function maybeNote(i: ChecklistItem, ctx: Ctx): Html | null {
   )}</ul></div>`;
 }
 
+/** Optional and information-only steps: "Handled, or didn't need it?" (no date, no "missed"). */
+function handledBox(p: PlannedItem, end: string): Html | null {
+  const id = p.item.task.id;
+  if (p.review === "handled" || p.review === "not_needed") return null;
+  const buttons = html`<div class="buttons no-print">
+    <button type="button" data-action="review-handled" data-id="${id}">Handled</button>
+    <button type="button" data-action="review-not-needed" data-id="${id}">Didn't need it</button>
+    ${p.review !== "not_sure" ? html`<button type="button" data-action="review-not-sure" data-id="${id}">Not sure</button>` : null}</div>`;
+  return p.review === "not_sure"
+    ? html`<div class="review-box unsure"><p>You weren't sure about this one. Its usual time ended on ${formatDate(end)}. It is optional: check whether it still matters to you.</p>${buttons}</div>`
+    : html`<div class="review-box"><p>The usual time for this ended on ${formatDate(end)}. <strong>Handled, or didn't need it?</strong></p>${buttons}</div>`;
+}
+
 function reviewBox(p: PlannedItem, today: string): Html | null {
   const id = p.item.task.id;
   const end = p.item.window?.toDate;
   if (!p.passed || !end) return null;
+  if (asksHandled(p.item)) return handledBox(p, end);
   // "Yes" counts it done on the window's last day; "I've done it now" (after "no") on today.
   const buttons = (yes: string, doneOn: string) => html`<div class="buttons no-print">
     <button type="button" data-action="review-yes" data-id="${id}" data-date="${doneOn}">${yes}</button>
@@ -275,6 +294,7 @@ function itemCard(p: PlannedItem, ctx: Ctx): Html {
     PRIORITY_TAG[t.priority] ?? null,
     p.urgent ? "Due soon" : null,
   ].filter(Boolean) as string[];
+  const finished = p.review === "handled" || p.review === "not_needed";
   const showCheckbox = !(p.passed && p.review === null);
   // The instructions come first; notes about the sources (disagreements, gaps) go in the
   // collapsed "Source notes". A timing disagreement keeps a short visible pointer (CLAUDE.md:
@@ -282,16 +302,17 @@ function itemCard(p: PlannedItem, ctx: Ctx): Html {
   const plainNotes = i.notes.filter((n) => !n.sourceNote);
   const sourceNotes = i.notes.filter((n) => n.sourceNote);
   const noteLine = (n: (typeof i.notes)[number]) => html`<li>${n.status === "maybe" ? html`<em>If this applies to you:</em> ` : null}${n.text.en}</li>`;
-  return html`<li class="item${p.urgent ? " urgent" : ""}${i.completedOn ? " done" : ""}" id="item-${t.id}">
+  return html`<li class="item${p.urgent ? " urgent" : ""}${i.completedOn || finished ? " done" : ""}" id="item-${t.id}">
     <div class="item-head">
       ${showCheckbox
-        ? html`<input type="checkbox" id="done-${t.id}" data-action="toggle-done" data-id="${t.id}" ${i.completedOn ? html`checked` : null}
+        ? html`<input type="checkbox" id="done-${t.id}" data-action="toggle-done" data-id="${t.id}" ${i.completedOn || finished ? html`checked` : null}
             aria-label="Done: ${t.title.en}">`
         : null}
       <h3>${t.title.en}</h3>
     </div>
     ${tags.length ? html`<p class="tags">${tags.map((x) => html`<span class="tag">${x}</span>`)}</p>` : null}
     <p class="when"><strong>${timing.kind}:</strong> ${timing.when}${timing.estimated ? " (estimated)" : ""}
+      ${finished ? html`<span class="meta">· ${p.review === "handled" ? "handled" : "didn't need it"}</span>` : null}
       ${i.window?.toDate && !i.completedOn && !p.passed ? html`<span class="meta">· ends ${endsText(ctx.today, i.window.toDate)}</span>` : null}
       ${i.completedOn ? html`<span class="meta">· done ${formatDate(i.completedOn)}</span>` : null}</p>
     ${v.timingDiffers && !i.completedOn ? html`<p class="calm-note">Sources differ on this date; see Source notes.</p>` : null}
@@ -311,14 +332,8 @@ function itemCard(p: PlannedItem, ctx: Ctx): Html {
       <h4>Why this is on your list</h4>${whyLines(i, ctx)}
     </details>
     ${plainNotes.length ? html`<ul class="notes">${plainNotes.map(noteLine)}</ul>` : null}
-    ${sourceNotes.length || v.hasConflict
-      ? html`<details class="source-notes">
-          <summary>Source notes</summary>
-          ${v.hasConflict ? html`<p class="calm-note">Sources differ on some details of this step. Where they do, both are given; see the review notes under the sources.</p>` : null}
-          ${sourceNotes.length ? html`<ul class="notes">${sourceNotes.map(noteLine)}</ul>` : null}
-        </details>`
-      : null}
-    ${verificationDetails(t, ctx)}
+    ${sourceNotesBox(t, sourceNotes.map(noteLine))}
+    ${verificationDetails(t)}
     ${reportLink(ctx, "step", ctx.content.tasks.find((c) => c.id === t.id.split("@")[0]) ?? t)}
   </li>`;
 }
@@ -351,7 +366,8 @@ function documentsSection(ctx: Ctx): Html | null {
         <p>${d.how_to_obtain.en}</p>
         ${d.translation_needed === "depends" && d.translation_condition ? html`<p><strong>Translation:</strong> ${d.translation_condition.en}</p>` : null}
         <p class="meta">Needed for: ${taskIds.map((id, k) => html`${k ? ", " : ""}<a href="#item-${id}">${ctx.titleOf(id)}</a>`)}</p>
-        ${verificationDetails(d, ctx)}
+        ${sourceNotesBox(d, [])}
+        ${verificationDetails(d)}
         ${reportLink(ctx, "document", d)}</li>`;
     })}</ul></section>`;
 }
@@ -392,8 +408,8 @@ export function renderChecklist(content: AppContent, state: AppState, today: str
         plan.review,
         ctx,
         plan.review.length > 1
-          ? html`<div class="buttons no-print"><button type="button" data-action="review-all-yes">I did all of these: mark all ${plan.review.length} as done</button></div>
-              <p class="meta no-print">Or answer each step below. You can uncheck any of them later.</p>`
+          ? html`<div class="buttons no-print"><button type="button" data-action="review-all-yes">I've dealt with all of these: mark all ${plan.review.length} as done</button></div>
+              <p class="meta no-print">Optional steps are marked "handled", which says nothing about what you did. Or answer each step below; you can uncheck any of them later.</p>`
           : null,
       )}
       ${section("sec-missed", "You may have missed these", "Each one says what to do now.", plan.missed, ctx)}
@@ -402,7 +418,7 @@ export function renderChecklist(content: AppContent, state: AppState, today: str
       ${documentsSection(ctx)}
       ${plan.done.length
         ? html`<section class="done-list" aria-labelledby="done-title"><details>
-            <summary><h2 id="done-title">Done <span class="count">(${plan.done.length})</span></h2></summary>
+            <summary><h2 id="done-title">Done or handled <span class="count">(${plan.done.length})</span></h2></summary>
             <ul class="items">${plan.done.map((p) => itemCard(p, ctx))}</ul></details></section>`
         : null}
       ${checklist.notApplicable.length
@@ -448,9 +464,9 @@ export function renderAbout(content: AppContent, site: SiteInfo = NO_SITE): Html
         <li>"Based on N sources" counts publishers, not pages: two pages from one organization count once.</li>
         <li>A step is marked as checked against sources only when every fact has at least two independent
         publishers that agree, one of them the law or an official Hebrew government page. Most steps are
-        not there yet; their review notes say what is still open.</li>
+        not there yet; their Source notes say what is still open.</li>
         <li>When sources disagree, the law wins; otherwise the most recently updated source wins, or the
-        content owner decides. The other value is still shown, and the review notes say which rule settled it.
+        content owner decides. The other value is still shown in the Source notes, with what we follow and why.
         When sources disagree on a deadline, the earliest date is shown unless the law or the owner settles it.</li>
         <li>Steps whose usual time has passed are never shown as overdue: the checklist asks whether you did them.</li>
       </ul>

@@ -11,7 +11,7 @@ summary:
 steps:
   - en: "Check where you stand: under the Defense Service Law a married woman is exempt from regular service, and a mother or a pregnant woman is exempt once she tells the IDF and gives the evidence the regulations require. Under the IDF's policy for olim who arrive aged 18 to 21, married women are not drafted, and married men and women with children are not drafted but may volunteer for 24 months."
   - en: "Remember that the IDF looks at your family status on the day you would enlist. If you marry, become pregnant or have a child after aliyah, the rules for you change."
-  - en: "TODO: how to tell the IDF and what evidence to give (for example a marriage certificate, a child's birth record or a medical letter for pregnancy). No source we read explains this. NBN calls the married women's exemption automatic, which may mean your Population Registry status is enough; this is not confirmed."
+  - en: "Ask the IDF how to tell them and what evidence to give (for example a marriage certificate, a child's birth record or a medical letter for pregnancy): no source we read explains this. NBN calls the married women's exemption automatic, which may mean your Population Registry status is enough, but this is not confirmed."
 applies_if:
   and:
     - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
@@ -41,17 +41,14 @@ timing:
   hard_deadline: false
 requires: []
 documents: []
-where:
-  office:
-    en: "TODO: where to tell the IDF (probably the recruitment office or the personal area on mitgaisim.idf.il; no source confirms it)"
 verification: unverified
 verified_by: null
 last_verified: null
 notes_for_review:
   - fact: steps
-    issue: "unknown: how to notify and what evidence to give: no fetched source (TODO)"
+    issue: "gap: how to notify and what evidence to give: no fetched source"
   - fact: where
-    issue: "unknown: no source (TODO); gov.il military_service topic page unfetchable"
+    issue: "gap: where to tell the IDF (probably the recruitment office or the personal area on mitgaisim.idf.il); no source; gov.il military_service topic page unfetchable"
   - fact: timing
     issue: "our reading: no source gives a time; the window follows the tzav rishon timing"
   - fact: steps

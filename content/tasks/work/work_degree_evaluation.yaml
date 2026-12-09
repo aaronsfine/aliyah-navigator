@@ -117,4 +117,4 @@ notes_for_review:
   - fact: notes_if
     issue: "single source: the 45-working-day MoIA decision time and the online-degree rules are NBN only (two NBN pages, one publisher); the backlog is from Knesset protocols of January 2025 and may be out of date"
     values:
-      - { value: "MoIA decision within 45 working days", source: nbn_degree_recognition }
+      - { value: "Ministry of Aliyah decision within 45 working days", source: nbn_degree_recognition }

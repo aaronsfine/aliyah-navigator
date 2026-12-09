@@ -228,13 +228,22 @@ app.addEventListener("click", (e) => {
       break;
     case "review-all-yes": {
       // Every unanswered "Did you do this?" step, each dated like its own "Yes" button.
-      const items = [...app.querySelectorAll<HTMLButtonElement>('section[aria-labelledby="sec-review"] [data-action="review-yes"]')].map(
-        (b) => ({ id: b.dataset.id!, date: b.dataset.date! }),
-      );
-      if (!items.length || !window.confirm(`Mark all ${items.length} steps as done? You can uncheck any of them later.`)) return;
+      // Optional and information-only steps have "Handled" instead of "Yes": they become handled.
+      const items = [
+        ...app.querySelectorAll<HTMLButtonElement>(
+          'section[aria-labelledby="sec-review"] [data-action="review-yes"], section[aria-labelledby="sec-review"] [data-action="review-handled"]',
+        ),
+      ].map((b) => ({ id: b.dataset.id!, date: b.dataset.date ?? today, handled: b.dataset.action === "review-handled" }));
+      if (!items.length || !window.confirm(`Mark all ${items.length} steps as done (optional ones as handled)? You can uncheck any of them later.`)) return;
       state = markAllDone(state, items);
       break;
     }
+    case "review-handled":
+      state = setReview(state, id!, "handled");
+      break;
+    case "review-not-needed":
+      state = setReview(state, id!, "not_needed");
+      break;
     case "review-no":
       state = setReview(state, id!, "no");
       break;

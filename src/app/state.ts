@@ -10,7 +10,13 @@ export const STORAGE_KEY = "aliyah-navigator";
 export const STATE_VERSION = 1;
 
 /** Answer to "Did you do this?" for a task whose window has passed. "Yes" is stored as completed. */
-export type ReviewAnswer = "no" | "not_sure";
+/**
+ * Answers about a passed window. "no" and "not_sure" for any step; "handled" and "not_needed"
+ * for optional and information-only steps ("Handled, or didn't need it?"), which then count as
+ * finished without a done date: they say nothing about what the person did.
+ */
+export type ReviewAnswer = "no" | "not_sure" | "handled" | "not_needed";
+const REVIEW_ANSWERS: readonly string[] = ["no", "not_sure", "handled", "not_needed"];
 
 export interface AppState {
   version: typeof STATE_VERSION;
@@ -60,7 +66,7 @@ export function parseState(json: string | null, content: { questions: Question[]
     for (const [id, d] of Object.entries(data.completed)) if (typeof d === "string") state.completed[id] = d;
   }
   if (isObj(data.review)) {
-    for (const [id, r] of Object.entries(data.review)) if (r === "no" || r === "not_sure") state.review[id] = r;
+    for (const [id, r] of Object.entries(data.review)) if (typeof r === "string" && REVIEW_ANSWERS.includes(r)) state.review[id] = r as ReviewAnswer;
   }
   if (typeof data.currentQuestion === "string" && qids.has(data.currentQuestion)) state.currentQuestion = data.currentQuestion;
   state.finished = data.finished === true;
@@ -92,9 +98,13 @@ export function markDone(s: AppState, itemId: string, date: string): AppState {
   return { ...s, completed: { ...s.completed, [itemId]: date }, review };
 }
 
-/** "Yes" for several passed tasks at once; each is dated as given (its window's last day). */
-export function markAllDone(s: AppState, items: { id: string; date: string }[]): AppState {
-  return items.reduce((acc, i) => markDone(acc, i.id, i.date), s);
+/**
+ * "I've dealt with all of these": each passed step gets the answer its own first button gives,
+ * "Yes" (done, dated as given: its window's last day) or, for optional and information-only
+ * steps, "Handled" (no date, nothing implied about what was done).
+ */
+export function markAllDone(s: AppState, items: { id: string; date: string; handled?: boolean }[]): AppState {
+  return items.reduce((acc, i) => (i.handled ? setReview(acc, i.id, "handled") : markDone(acc, i.id, i.date)), s);
 }
 
 /** Unchecking returns a passed task to "Did you do this?". */

@@ -8,7 +8,7 @@ summary:
 steps:
   - { en: "Check the conditions: age 20 or over, an income and assets test, and usually registering with the Employment Service (some people are exempt). Couples must both meet the conditions." }
   - { en: "Submit an income-support claim to Bituach Leumi at your nearest branch." }
-  - { en: "TODO: the income-support claim form and how olim submit it (the general claim procedure was not researched)" }
+  - { en: "Ask Bituach Leumi which claim form to use and how to submit it." }
 # Status: BTL's olim page speaks of olim; whether ezrach oleh and katin chozer use the 12-month
 # olim rule is not stated. Included and flagged.
 # Age 20+, measured when claiming (month 12): Kol Zchut (bituach-leumi S25), single source;
@@ -124,6 +124,8 @@ fact_sources:
   steps: [kz_income_support_eligibility, btl_returning_resident_income_support]
   notes_if: [btl_olim_income_support, btl_olim_income_support_en, kz_income_support_eligibility, nbn_unemployment_new_olim, national_insurance_law, btl_unemployment_eligibility, kz_unemployment, nbn_unemployment_procedures]
 notes_for_review:
+  - fact: steps
+    issue: "gap: the income-support claim form and how olim submit it (the general claim procedure was not researched)"
   - fact: steps
     issue: "the claim procedure for olim was not researched; only BTL's returning-resident page says to submit the claim at a branch. The age 20+, Employment Service and income/assets conditions are Kol Zchut only"
   - fact: applies_if

@@ -23,7 +23,7 @@ timing:
 requires: []
 documents: []
 cost:
-  en: "TODO: amount of the one-time transfer fee that NBN says is added to your first bill (no source gives it)."
+  en: "NBN says a one-time transfer fee is added to your first bill. No source we read gives the amount."
 verification: unverified
 verified_by: null
 last_verified: null
@@ -42,6 +42,8 @@ fact_sources:
   steps: [nbn_utilities]
   cost: [nbn_utilities]
 notes_for_review:
+  - fact: cost
+    issue: "gap: the amount of the one-time transfer fee (no source gives it)"
   - fact: steps
     issue: "single source (NBN); iec.co.il is a JavaScript app and no change-of-holder page was found. The electricity supplier reform (separate NBN article, not fetched) may change these steps"
   - fact: cost

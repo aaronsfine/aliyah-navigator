@@ -94,5 +94,5 @@ notes_for_review:
     shown_in: notes_if
     issue: "the accepted Hebrew proofs differ: NBN also accepts a Hebrew bagrut with 60, which the circular does not list; the circular's list is shown"
     values:
-      - { value: "ulpan Gimel 70+, MoIA/MoE medical Hebrew 65+, YAEL/YAELNET 65+, MoE Hebrew test 65+", source: moh_circular_251_2026 }
+      - { value: "ulpan Gimel 70+, Ministry of Aliyah or Ministry of Education medical Hebrew 65+, YAEL/YAELNET 65+, Ministry of Education Hebrew test 65+", source: moh_circular_251_2026 }
       - { value: "also Hebrew bagrut 60", source: nbn_nursing }

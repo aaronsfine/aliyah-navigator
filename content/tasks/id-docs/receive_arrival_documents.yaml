@@ -105,8 +105,8 @@ notes_for_review:
   - fact: notes_if
     issue: "single source (NBN); the katin chozer guide that gives the group-flight exception is from 2024-07-31, older than NBN's other pages"
     values:
-      - { value: "EO/KC get a Teudat Zakaut and no temporary TZ at the airport", source: nbn_first_steps }
-      - { value: "KC on NBN group/charter flights do get a temporary TZ", source: nbn_kc_guide }
+      - { value: "ezrach oleh and katin chozer get a Teudat Zakaut and no temporary Teudat Zehut at the airport", source: nbn_first_steps }
+      - { value: "katin chozer on NBN group or charter flights do get a temporary Teudat Zehut", source: nbn_kc_guide }
   - fact: timing
     issue: "the window (day 0) is our reading of 'on arrival'; no source gives a number of days"
   - fact: steps

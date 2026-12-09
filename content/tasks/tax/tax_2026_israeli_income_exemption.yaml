@@ -160,10 +160,10 @@ notes_for_review:
   - fact: applies_if
     issue: "ezrach oleh included by inference (the law's oleh definition includes anyone entitled to an absorption basket; Kol Zchut says the basket applies to EO). No page names EO for this benefit"
     values:
-      - { value: "basket entitlement applies also to EO and KC", source: kz_sal_klita }
+      - { value: "basket entitlement applies also to ezrach oleh and katin chozer", source: kz_sal_klita }
   - fact: applies_if
     issue: "katin chozer unclear: may be an 'oleh' via the basket but may not be a first-time resident; veteran-returning-resident route needs a MoIA certificate. Whether a Teudat Zakaut is accepted on form 116ע is not stated. gov-il pass 1: the Tax Authority olim guide and the Ministry of Aliyah reform Q&A both say 'a new oleh who became an Israeli resident for the first time' and name neither ezrach oleh nor katin chozer for this benefit, so it is still open (owner decision: keep this note)"
   - fact: applies_if
     issue: "the rule uses the arrival date; the circular says the date that counts is when the person actually moved their center of life to Israel, which may differ for people who got status inside Israel"
     values:
-      - { value: "date of actually moving the center of life, not MoIA recognition", source: tax_circular_07_2026 }
+      - { value: "date of actually moving the center of life, not the Ministry of Aliyah's recognition", source: tax_circular_07_2026 }

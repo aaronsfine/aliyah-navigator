@@ -15,6 +15,7 @@ applies_if:
     - { ">=": [{ "var": "age" }, 28] }
 age_on: arrival
 priority: optional
+information_only: true
 timing:
   anchor: arrival
   # Informational; no source gives a time. The 0-182 day window is our reading.

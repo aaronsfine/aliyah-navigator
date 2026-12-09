@@ -17,8 +17,12 @@
   deploys the site. Never force-push, or rewrite pushed history, without asking the user first.
 - **No unsourced facts.** Never write a real-world fact (deadline, offset, age threshold,
   status category, office, cost, eligibility, document list, URL) from memory. Since C1, facts
-  are written only from fetched sources under the rules below; anything not yet sourced stays a
-  `"TODO: <what is needed>"` placeholder. Only the content owner sets `human_verified`. Test
+  are written only from fetched sources under the rules below. A gap in a structured field
+  (a timing offset, `apostille_needed`, ...) stays a `"TODO: <what is needed>"` placeholder, which
+  the app shows as "not known yet". Since B1.1 a gap is never written into text the reader sees
+  (title, summary, steps, where, cost, notes_if text, timing estimate, how_to_obtain, question
+  text and labels): leave the text out, or say plainly whom to ask, and record the gap in
+  `notes_for_review`; `npm run validate` fails on a TODO there. Only the content owner sets `human_verified`. Test
   fixtures are synthetic, use obviously fake ids, and say so in a comment.
 - **End-of-milestone report.** At the end of every milestone, tell the user:
   1. what changed,
@@ -104,10 +108,14 @@
    `.github/workflows/deploy.yml`: validate, typecheck, test, ui-smoke, build; "Report a problem
    with this step" links to a pre-filled GitHub issue; About page at `#about`). Still to do:
    ICS export, accessibility, mobile, Hebrew/RTL.
-- B1: beta polish before sharing. Done, awaiting review: phases by when a step is due (and "Open
+- B1: beta polish before sharing. Done: phases by when a step is due (and "Open
   for a year or more"), rough spans over 60 days, "mark all as done", `priority_if` (army steps
   optional when not drafted), collapsed Source notes (`source_note`), past-date check
   (`historical_dates`), question 1 wording, American spelling, ui-smoke at a phone size.
+  B1.1 (small fixes): done, awaiting review. No TODO in reader text (validate error), "Handled,
+  or didn't need it?" for passed Optional and `information_only` steps, Source notes in plain
+  words (`plainSourceNotes`; the reviewers' issue text is never shown), steps sorted by start date
+  then priority within each section.
 5. M5: content tooling. Authoring guide, staleness report, optional spreadsheet → YAML import.
 - C1: real content. Done, reviewed. C1.1, C1.2 and C1.3 (review changes; C1.2 and C1.3 apply the
   gov.il pages read in a browser, `docs/research/gov-il-pass-1.md` and `gov-il-pass-2.md`): done.
@@ -160,6 +168,10 @@ npm run ui-smoke         # build, then drive the app in headless Chromium (fixed
 - "Clear my data" must not save again afterwards. Stored state is re-checked against the content
   on every load (`parseState`); never trust it.
 - A passed window is never shown as overdue (see `src/app/plan.ts`); every item is in one section.
+- Passed Optional and `information_only` steps ask "Handled, or didn't need it?"; "mark all" marks
+  them `handled`, never done with a date, so nothing implies what the reader did.
+- Readers never see `notes_for_review[].issue` (reviewers' text with internal ids): Source notes are
+  built from the notes' values, publishers and rule in `src/app/verification.ts`.
 - "Report a problem" links (`src/app/site.ts`) carry only the content task's id and title, never
   answers or item ids (`task@year` holds a child's birth year). Never follow them in ui-smoke.
 - The site is deployed only by the workflow after all checks pass; never deploy by hand (see Pushing).

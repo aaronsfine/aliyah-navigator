@@ -22,7 +22,6 @@ requires: []
 documents: []
 where:
   office: { en: "Israel Tax Authority, online; information center *4954" }
-cost: { en: "TODO: registration fee, if any (no fetched source gives one)" }
 notes_if:
   - when: true
     text: { en: "If your turnover will go above the osek patur cap, ask the Tax Authority to move you to osek murshe before the payment that takes you over it. If you only export services, osek murshe is often the better choice." }
@@ -69,6 +68,8 @@ fact_sources:
   where: [kz_osek_patur]
   notes_if: [kz_osek_murshe]
 notes_for_review:
+  - fact: cost
+    issue: "gap: registration fee, if any (no fetched source gives one); the cost line was removed until a source gives it"
   - fact: timing
     issue: "our placement: the legal deadline is the day business activity starts (VAT registration reg. 2(a)(2)), which we don't ask; the task is placed in the first 30 days after arrival with no hard deadline"
     values:

@@ -24,8 +24,6 @@ timing:
   hard_deadline: true
 requires: []
 documents: []
-where:
-  office: { en: "TODO: where and how to file the declaration (ARLI procedures 4.1.0001 / 4.1.0006 were not fetched)" }
 verification: unverified
 verified_by: null
 last_verified: null
@@ -60,6 +58,8 @@ fact_sources:
   timing: [law_citizenship, piba_procedure_3_3_0001]
   steps: [law_citizenship, piba_procedure_3_3_0001, nbn_passport]
 notes_for_review:
+  - fact: where
+    issue: "gap: where and how to file the declaration (ARLI procedures 4.1.0001 / 4.1.0006 were not fetched)"
   - fact: where
     issue: "unknown: where and how to file is in ARLI procedures 4.1.0001 / 4.1.0006 (listed in the PIBA procedures table), which were not fetched"
   - fact: timing

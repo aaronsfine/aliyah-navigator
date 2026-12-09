@@ -3,6 +3,7 @@
 // scripts/validate-content.ts loads files from disk and prints the result.
 
 import { pastDateProblems } from "./past-dates";
+import { readerTodos } from "./reader-text";
 import { dateInPeriod } from "../engine/dates";
 import Ajv, { type ValidateFunction } from "ajv";
 import addFormats from "ajv-formats";
@@ -281,6 +282,11 @@ export function validateContent(bundle: ContentBundle, opts: VerificationOptions
   };
   tasks.forEach(({ file, data }) => checkVerification("task", file, data));
   documents.forEach(({ file, data }) => checkVerification("document", file, data));
+
+  // 4b. No placeholders in text the reader sees (B1.1).
+  for (const [kind, list] of [["question", questions], ["task", tasks], ["document", documents]] as const) {
+    for (const { file, data } of list) for (const m of readerTodos(kind, data)) err(kind, file, data.id, m);
+  }
 
   // 5. Dates in the text that have passed (only when today is given: the result depends on it).
   let pastDates = 0;

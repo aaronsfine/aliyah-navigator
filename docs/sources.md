@@ -1369,7 +1369,7 @@ A/1 procedure, ARLI procedures 4.1.0001 and 4.1.0006.
 
 | Page | Problem | What it would have been used for |
 |---|---|---|
-| jerusalem.muni.il (arnona, education registration, kindergartens) | Bot challenge (403); archive snapshots also 403 or none since 2025 | Jerusalem's arnona rate, form and deadline; school and kindergarten registration |
+| jerusalem.muni.il (arnona, education registration, kindergartens) | Bot challenge (403); archive snapshots also 403 or none since 2025. Retried in B1.1 (2026-12-09): the Hebrew and English olim arnona pages (`/he|en/residents/property-tax-arnona/discounts/apartmentsdiscounts/newimmigrant/`) answered 403 to a headless render; the English page's newest archive snapshot is 2023-03-28 (over 12 months), the Hebrew page has none. NBN has no Jerusalem-specific arnona page (its general page gives only the national range). The Jerusalem lines were removed from the arnona and school-registration steps | Jerusalem's arnona rate, form and deadline; school and kindergarten registration |
 | call.gov.il (Ministry of Health info centre, item EL12165) | Connection failed | Ministry of Health page on olim registering with a health fund |
 | doar.israelpost.co.il health-funds page | 403 in plain and headless fetch | Post-office fee for health-fund registration |
 | hagihon.co.il (Jerusalem water), meyavivim.co.il (Tel Aviv water) | Odd response (HTTP 247); timeout | Opening a water account |

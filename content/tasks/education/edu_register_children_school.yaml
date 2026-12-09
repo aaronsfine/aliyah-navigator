@@ -47,8 +47,6 @@ notes_if:
   - when: true
     text: { en: "Tel Aviv-Yafo: send an online request to the Education Service Center. It asks for both parents' IDs with an updated appendix, an arnona bill matching the address on the ID (or, if you rent, the contract pages showing the parties, a term of at least 12 months and the signatures; a contract starting within 3 months is accepted), the de-registration form if you are moving from another authority, details of all your children in education, and the last 2 report cards for grade 7 and up. Its English pages also ask for your Teudat Oleh (needed to arrange Hebrew help) and school grades from abroad for grades 2 to 6." }
   - when: true
-    text: { en: "TODO: Jerusalem's registration office, process and document list (jerusalem.muni.il could not be read)." }
-  - when: true
     text: { en: "Single parents: the authority may also ask for an affidavit about your address and a custody document. A child with no identity document at all is placed only after living in Israel for more than 3 months." }
   - when: true
     text: { en: "Ages count by calendar year of birth: a child counts as having reached an age for a school year if they reach it by 31 December of that school year (for example, grade 1 in 2026/27 is for children born in 2020). An older Nefesh B'Nefesh guide uses the Hebrew date 1 Tevet as the cut-off instead; the law uses 31 December." }
@@ -168,6 +166,6 @@ notes_for_review:
       - { value: "400-450 NIS yearly fee for Gan Chova", source: nbn_school_registration }
       - { value: "no fee for gan; insurance 49 NIS and about 670 NIS a year for extras", source: ta_kindergartens_en }
   - fact: notes_if
-    issue: "Jerusalem's registration details are TODO: jerusalem.muni.il and its archive snapshots answered with a bot challenge (403)"
+    issue: "Jerusalem's registration details are a gap: jerusalem.muni.il and its archive snapshots answered with a bot challenge (403)"
   - fact: steps
     issue: "the class-placement rule (exception only for grades 11-12) is from the MoE 2025/26 circular only; the 2024/25 circular allowed it for grade 11 only. No fetched source says what happens if a family arrives without a permanent address"
