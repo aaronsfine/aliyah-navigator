@@ -23,11 +23,11 @@ under several section titles in the YAML; the first title is shown here.
 | Knesset (laws and regulations: Hebrew Wikisource and Knesset copies) | `knesset` | 24 |
 | National Insurance Institute (Bituach Leumi) | `btl` | 20 |
 | Ministry of Education | `gov_education` | 12 |
-| Israel Tax Authority | `gov_tax` | 7 |
+| Israel Tax Authority | `gov_tax` | 10 |
 | Tel Aviv-Yafo municipality | `tel_aviv_muni` | 7 |
 | Bank of Israel | `boi` | 5 |
 | Shivat Zion | `shivat_zion` | 5 |
-| Ministry of Aliyah and Integration | `gov_aliyah` | 4 |
+| Ministry of Aliyah and Integration | `gov_aliyah` | 6 |
 | Ministry of Labor (incl. Registrar of Engineers and Architects) | `gov_labor` | 4 |
 | IDF | `idf` | 4 |
 | Jewish Agency | `jewish_agency` | 3 |
@@ -42,7 +42,7 @@ under several section titles in the YAML; the first title is shown here.
 | Ministry of Transport | `gov_transport` | 1 |
 | Bank Leumi | `leumi` | 1 |
 | Maccabi health fund | `maccabi` | 1 |
-| **Total** | | **252** |
+| **Total** | | **257** |
 
 ### Kol Zchut (`kol_zchut`, 72)
 
@@ -839,7 +839,23 @@ under several section titles in the YAML; the first title is shown here.
   official, he; last updated: not shown; fetched: 2026-12-09  
   Used by: `edu_register_next_year`
 
-### Israel Tax Authority (`gov_tax`, 7)
+### Israel Tax Authority (`gov_tax`, 10)
+
+- **הארכת תוקף חיקוקים לפי סעיף 38 לחוק-יסוד: הכנסת (Tax Authority notice pa281026-1)**  
+  <https://www.gov.il/he/pages/pa281026-1>  
+  official, he; last updated: 2026-12-07 (published 2026-10-28); fetched: 2026-12-09  
+  Read in a browser, one page at a time, by a separate session at the owner's request (C1.2; `docs/research/gov-il-pass-1.md`). Not checkable by `npm run check-links` (gov.il blocks automated clients).  
+  Used by: `tax_2026_israeli_income_exemption`, `customs_release_imported_vehicle`, `customs_buy_car_with_oleh_benefit`
+- **Import-tax guide for new olim (chapters 1-8)**  
+  <https://www.gov.il/he/pages/guide-for-immigrants-and-foreign-residents>  
+  official, he; last updated: 2026-10-21 (published 2019-08-25); fetched: 2026-12-09  
+  Read in a browser, one page at a time, by a separate session at the owner's request (C1.2; `docs/research/gov-il-pass-1.md`). Not checkable by `npm run check-links` (gov.il blocks automated clients). Spanish, French and Russian versions are linked; the English one was not checked.  
+  Used by: all seven `customs_*` tasks
+- **מדריך הטבות מס הכנסה לעולים חדשים (intro and chapters 3, 5, 7)**  
+  <https://www.gov.il/he/pages/immigrant-guide-1>  
+  official, he; last updated: 2026-11-01 (published 2025-04-24); fetched: 2026-12-09  
+  Read in a browser, one page at a time, by a separate session at the owner's request (C1.2; `docs/research/gov-il-pass-1.md`). Not checkable by `npm run check-links` (gov.il blocks automated clients).  
+  Used by: `tax_2026_israeli_income_exemption`, `tax_credit_points_employee`, `tax_annual_return_self_employed`, `tax_foreign_income_reporting`
 
 - **חוזר מס הכנסה 07/2026 - הוראת השעה חוק עידוד עלייה לישראל וחזרה אליה**  
   <https://www.gov.il/BlobFolder/service/tax-relief-new-immigrants/he/IncomeTax_hozer-7-2026-acc.pdf>  
@@ -949,7 +965,18 @@ under several section titles in the YAML; the first title is shown here.
   organization, en; last updated: not shown; fetched: 2026-12-09  
   Used by: `army_check_service_obligation`, `army_notify_marriage_or_parenthood`, `army_tzav_rishon_after_aliyah`
 
-### Ministry of Aliyah and Integration (`gov_aliyah`, 4)
+### Ministry of Aliyah and Integration (`gov_aliyah`, 6)
+
+- **רפורמת המס לעולים חדשים: שאלות ותשובות**  
+  <https://www.gov.il/he/pages/tax-reform-for-new-olim>  
+  official, he; last updated: 2026-10-20 (published 2026-04-27); fetched: 2026-12-09  
+  Read in a browser, one page at a time, by a separate session at the owner's request (C1.2; `docs/research/gov-il-pass-1.md`). Not checkable by `npm run check-links` (gov.il blocks automated clients). Its "until the end of 2026" window predates the extension notice.  
+  Used by: `tax_2026_israeli_income_exemption`, `tax_foreign_income_reporting`
+- **Eligibility for assistance: definitions (chapters 2, 4, 6)**  
+  <https://www.gov.il/he/pages/eligibility_for_assistance_definitions>  
+  official, he; last updated: 2026-11-01 (published 2018-03-15); fetched: 2026-12-09  
+  Read in a browser, one page at a time, by a separate session at the owner's request (C1.2; `docs/research/gov-il-pass-1.md`). Not checkable by `npm run check-links` (gov.il blocks automated clients).  
+  Used by: `moia_open_file`, `moia_sal_klita`, `health_register_fund`; the `aliyah_basis` question
 
 - **Aliyah Tova! A Guide to Rights for New Olim (2026)**  
   <https://www.gov.il/BlobFolder/guide/new-olim-rights-guide/he/ALIYA-TOVA-en.pdf>  
@@ -1167,6 +1194,9 @@ From the "Hebrew vs English" sections of the notes files, plus the site-wide not
   plain request is a valid source. (A first `npm run check-links` run reported seven of these
   PDFs as 404; they load fine and gov.il was answering 404 briefly. The checker now confirms
   a 404 with a second request; the final run finds them live.)
+  C1.2: five gov.il HTML pages were read by hand in a browser, one at a time, by a separate
+  session at the owner's request (`docs/research/gov-il-pass-1.md`); the owner treats them like
+  any fetched source. They are listed under their publishers above.
 - **Kol Zchut** removed all English content on 2 February 2023 (about 700 pages translated in
   2012-13); old `/en/` URLs redirect to a notice page or a general Hebrew page. No Kol Zchut source
   has an English counterpart. Its search and API are disallowed by robots.txt (`/w/*/index.php`);

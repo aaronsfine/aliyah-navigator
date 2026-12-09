@@ -1,0 +1,102 @@
+# Source notes: docs/research/army.md, army_check_service_obligation F1 and
+# army_volunteer_older_olim (F1-F3); conflicts C2 (length of volunteer service) and C3 (28+).
+# Owner decision (C1.2): arrivals aged 22-27 are not drafted; this item gives volunteering
+# information only. Ages from birth_year, measured on arrival.
+id: army_volunteer_22_27
+title:
+  en: "Volunteering for the IDF if you arrive aged 22 to 27 (information)"
+category: army
+summary:
+  en: "If you arrive aged 22 to 27, you are not drafted into the IDF. You may volunteer if you want to serve. This item explains how; skip it if you don't plan to volunteer."
+steps:
+  - en: "Volunteer service is at least 18 months, according to the IDF. NBN says 18 months in a non-combat role and 24 months in a combat role."
+  - en: "To volunteer, contact the IDF's overseas recruitment unit (Meitav), phone 1111, or Nefesh B'Nefesh's lone-soldier staff. They can tell you what service is open to you and how long it would be."
+applies_if:
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    # IDF policy: age of arrival 22-27 may volunteer (IDF S2, S3, S4).
+    - { ">=": [{ "var": "age" }, 22] }
+    - { "<=": [{ "var": "age" }, 27] }
+age_on: arrival
+priority: optional
+timing:
+  anchor: arrival
+  # No source gives a time to decide; the 0-182 day window (before the usual first IDF notice at
+  # 6 months, army_tzav_rishon_after_aliyah) is our reading.
+  offset_days: { from: 0, to: 182 }
+  hard_deadline: false
+requires: []
+documents: []
+where:
+  office:
+    en: "The IDF's Meitav unit (phone 1111), or Nefesh B'Nefesh's lone-soldier staff"
+notes_if:
+  - when: { ">=": [{ "var": "age" }, 26] }
+    text:
+      en: "From 26 there is also 'Olim Al Bet' (also called Shlav Bet), a reserves track for olim who arrived above draft age: medical and security screening, a short basic training, then a place in a reserve unit (Shivat Zion; we found no IDF page on it)."
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: idf_olim_service_length
+    url: "https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/%D7%A8%D7%90%D7%A9%D7%99/%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%99%D7%99%D7%97%D7%95%D7%93%D7%99/%D7%9E%D7%A9%D7%9A-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%A2%D7%95%D7%9C%D7%99%D7%9D-%D7%97%D7%93%D7%A9%D7%99%D7%9D/"
+    title: "משך שירות עולים חדשים"
+    publisher: idf
+    kind: official
+    language: he
+    last_updated: 2023-11-14
+    fetched: 2026-12-09
+    translation_url: "https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/english/exclusive-service/the-duration-of-a-new-immigrants-military-service/"
+  - id: idf_olim_service_length_en
+    url: "https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/english/exclusive-service/the-duration-of-a-new-immigrants-military-service/"
+    title: "The Duration of a New Immigrant's Military Service"
+    publisher: idf
+    kind: official
+    language: en
+    last_updated: 2023-11-14
+    fetched: 2026-12-09
+    translation_url: "https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/%D7%A8%D7%90%D7%A9%D7%99/%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%99%D7%99%D7%97%D7%95%D7%93%D7%99/%D7%9E%D7%A9%D7%9A-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%A2%D7%95%D7%9C%D7%99%D7%9D-%D7%97%D7%93%D7%A9%D7%99%D7%9D/"
+  - id: nbn_length_of_service
+    url: "https://www.nbn.org.il/nbnlsp/army-service-length-of-service-for-men-and-women/"
+    title: "Length of Service for Olim"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-07-13
+    fetched: 2026-12-09
+  - id: shivat_zion_idf_service
+    url: "https://shivatzion-support.freshdesk.com/en/support/solutions/articles/501000363245-idf-service-for-olim"
+    title: "IDF Service For Olim"
+    publisher: shivat_zion
+    kind: organization
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+  - id: shivat_zion_reserves
+    url: "https://shivatzion-support.freshdesk.com/en/support/solutions/articles/501000371385-idf-reserve-service-for-older-olim"
+    title: "IDF Reserve Service for Older Olim"
+    publisher: shivat_zion
+    kind: organization
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [idf_olim_service_length, idf_olim_service_length_en, nbn_length_of_service]
+  timing: [idf_olim_service_length]
+  steps: [idf_olim_service_length, nbn_length_of_service]
+  where: [nbn_length_of_service]
+  notes_if: [shivat_zion_reserves]
+notes_for_review:
+  - fact: steps
+    issue: "sources disagree (C2): length of volunteer service at arrival age 22-27. Both are shown"
+    values:
+      - { value: "at least 18 months", source: idf_olim_service_length }
+      - { value: "18 months non-combat, 24 months combat", source: nbn_length_of_service }
+  - fact: timing
+    issue: "our reading: no source gives a time to decide; the window ends before the usual first IDF notice (6 months)"
+  - fact: where
+    issue: "single publisher: Meitav 1111 and NBN staff are NBN only"
+  - fact: notes_if
+    issue: "single source: Olim Al Bet is Shivat Zion only (no IDF page found)"
+  - fact: applies_if
+    issue: "our reading: ages are from birth year and measured on the aliyah date; the IDF's age of arrival can be earlier (army_check_service_obligation, C4)"

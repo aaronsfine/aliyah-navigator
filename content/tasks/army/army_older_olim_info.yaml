@@ -1,0 +1,77 @@
+# Source notes: docs/research/army.md, army_volunteer_older_olim F1; conflict C3 (28+).
+# Owner decision (C1.2): one informational line for arrivals aged 28 and over, following the IDF.
+# Nobody in this group is presented as drafted. Ages from birth_year, measured on arrival.
+id: army_older_olim_info
+title:
+  en: "IDF service if you arrive aged 28 or over (information)"
+category: army
+summary:
+  en: "If you arrive aged 28 or over, you are not drafted. If you would like to serve, the IDF decides each request to volunteer individually."
+steps:
+  - en: "If you want to ask about serving, contact the IDF's Meitav unit (phone 1111)."
+applies_if:
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    - { ">=": [{ "var": "age" }, 28] }
+age_on: arrival
+priority: optional
+timing:
+  anchor: arrival
+  # Informational; no source gives a time. The 0-182 day window is our reading.
+  offset_days: { from: 0, to: 182 }
+  hard_deadline: false
+requires: []
+documents: []
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: idf_olim_service_length
+    url: "https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/%D7%A8%D7%90%D7%A9%D7%99/%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%99%D7%99%D7%97%D7%95%D7%93%D7%99/%D7%9E%D7%A9%D7%9A-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%A2%D7%95%D7%9C%D7%99%D7%9D-%D7%97%D7%93%D7%A9%D7%99%D7%9D/"
+    title: "משך שירות עולים חדשים"
+    publisher: idf
+    kind: official
+    language: he
+    last_updated: 2023-11-14
+    fetched: 2026-12-09
+    translation_url: "https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/english/exclusive-service/the-duration-of-a-new-immigrants-military-service/"
+  - id: idf_olim_service_length_en
+    url: "https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/english/exclusive-service/the-duration-of-a-new-immigrants-military-service/"
+    title: "The Duration of a New Immigrant's Military Service"
+    publisher: idf
+    kind: official
+    language: en
+    last_updated: 2023-11-14
+    fetched: 2026-12-09
+    translation_url: "https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/%D7%A8%D7%90%D7%A9%D7%99/%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%99%D7%99%D7%97%D7%95%D7%93%D7%99/%D7%9E%D7%A9%D7%9A-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%A2%D7%95%D7%9C%D7%99%D7%9D-%D7%97%D7%93%D7%A9%D7%99%D7%9D/"
+  - id: nbn_length_of_service
+    url: "https://www.nbn.org.il/nbnlsp/army-service-length-of-service-for-men-and-women/"
+    title: "Length of Service for Olim"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-07-13
+    fetched: 2026-12-09
+  - id: shivat_zion_idf_service
+    url: "https://shivatzion-support.freshdesk.com/en/support/solutions/articles/501000363245-idf-service-for-olim"
+    title: "IDF Service For Olim"
+    publisher: shivat_zion
+    kind: organization
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [idf_olim_service_length, idf_olim_service_length_en, nbn_length_of_service, shivat_zion_idf_service]
+  timing: [idf_olim_service_length]
+  steps: [idf_olim_service_length, nbn_length_of_service]
+notes_for_review:
+  - fact: applies_if
+    issue: "sources disagree (C3): arrival aged 28+. Owner decision (C1.2): show the IDF's line only"
+    values:
+      - { value: "a request to volunteer is decided case by case", source: idf_olim_service_length }
+      - { value: "exempt and not eligible to volunteer", source: nbn_length_of_service }
+      - { value: "not eligible to volunteer", source: shivat_zion_idf_service }
+  - fact: timing
+    issue: "our reading: informational; no source gives a time"
+  - fact: steps
+    issue: "single publisher: Meitav 1111 as the contact is NBN only"

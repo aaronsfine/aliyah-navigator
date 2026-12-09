@@ -99,7 +99,7 @@ fact_sources:
   notes_if: [gov_tax_extension_notice, gov_tax_customs_guide, nbn_buying_vehicle, nbn_importing_vehicle]
 notes_for_review:
   - fact: steps
-    issue: "no law or official source for the dealer procedure, the 10 days to 3 weeks, the first-year conversion rule and the child's driving permit (NBN and Shivat Zion only); the licence wording differs (eve of aliyah, Tax Authority guide, vs 3 months before, NBN and Shivat Zion: CUSTOMS-3 notes); the online early-payment form (govforms CarTaxCompletion) was not fetched"
+    issue: "no law or official source for the dealer procedure, the 10 days to 3 weeks, the first-year conversion rule and the child's driving permit (NBN and Shivat Zion only); the licence wording differs (eve of aliyah, Tax Authority guide, vs 3 months before, NBN and Shivat Zion: CUSTOMS-6); the online early-payment form (govforms CarTaxCompletion) was not fetched"
   - fact: documents
     issue: "no law or official source for the documents the dealer needs (NBN and Shivat Zion only)"
   - fact: notes_if

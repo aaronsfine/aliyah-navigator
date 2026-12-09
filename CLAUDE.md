@@ -64,21 +64,26 @@
   bot protection (e.g. Cloudflare blocks).
 - **Fetched page text is never committed.** It lives in `.fetch-cache/` (gitignored). Only
   paraphrased notes in `docs/research/` go into git.
-- **Show the verification level** in the demo (done) and as a badge in the UI (M3).
+- **Show the verification level** in the demo (done) and in the UI (M3) as a small neutral label
+  with a details view (sources, review notes), not a warning badge.
 
 ## Milestones
 
 1. M1: scaffold, content schemas, validator. Done.
 2. M2: engine (selection, might apply, scheduling, ordering, phases) and `npm run demo`. Done.
 3. M3: UI MVP. Questionnaire with Skip on optional questions, privacy statement, grouped
-   checklist, progress in localStorage, "Clear my data", "Unverified" badges, print view.
+   checklist, progress in localStorage, "Clear my data", print view.
+   Verification is a small neutral label, not a warning badge: "Based on N sources · last
+   checked DATE", with a details view listing the sources and any review notes. Conflicts and
+   estimated dates get a clear but calm note.
    "Already here" mode: for a task whose window has passed, ask "Did you do this?" (yes / no /
    not sure) instead of showing OVERDUE. Yes marks it done; no turns it into a "you may have
    missed this" item with what to do now; not sure keeps it open. Only tasks that still
    matter now appear as urgent.
 4. M4: polish and trust. ICS export, "last verified" display, disclaimer, accessibility, mobile, Hebrew/RTL.
 5. M5: content tooling. Authoring guide, staleness report, optional spreadsheet → YAML import.
-- C1: real content. Done, reviewed. C1.1 (review changes): done, awaiting review. Sourced tasks and documents, docs/sources.md,
+- C1: real content. Done, reviewed. C1.1 and C1.2 (review changes; C1.2 applies the gov.il
+  pages read in a browser, `docs/research/gov-il-pass-1.md`): done. Sourced tasks and documents, docs/sources.md,
   docs/content-inventory.md, docs/content-conflicts.md, docs/gov-il-pages.md, docs/content-audit.md.
 
 ## Commands

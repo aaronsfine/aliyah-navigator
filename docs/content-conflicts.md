@@ -1,4 +1,4 @@
-# Content conflicts (C1)
+# Content conflicts (C1; updated in C1.1 and C1.2)
 
 One entry per conflict: two or more sources disagreeing about the **same** rule. Compiled from the
 "Conflicts" sections of the notes in `docs/research/`, `docs/research/pending-for-sources.md` and
@@ -22,9 +22,9 @@ they are in the last section. The ids in each entry ("Affects") are task and doc
 
 Those that change a deadline, who is eligible, or money.
 
-1. **TAX-1. End of the 2026 Israeli-income exemption window**: 31.12.2026 (law, Tax Authority
-   circular) vs 10.02.2027 (newer Tax Authority sheet, Kol Zchut, NBN, citing an extension notice
-   that could not be read). Deadline and eligibility. 31.12.2026 shown, with a note.
+1. **TAX-1. End of the 2026 Israeli-income exemption window**: resolved in C1.2. The Tax
+   Authority's notice (read in a browser) extends the law's 31.12.2026 to 10.02.2027 under
+   Basic Law: The Knesset s.38. Shown as an arrival-window rule, not a deadline.
 2. **HEALTH-1. 90 days to register with a health fund, for people who became olim in Israel**:
    counted from the status date (law, BTL) vs from arrival (Kol Zchut). Deadline. Law shown.
 3. **BTL-1. National insurance exemption for olim who don't work**: 12 months (law, BTL) vs 6 months
@@ -265,11 +265,13 @@ Zchut and the funds on medical records on switching are compatible in practice.
   - Extended to 10.02.2027 by a Tax Authority notice of 28.10.2026 (an extension of temporary laws
     under the Basic Law: The Knesset): Kol Zchut exemption page (2026-11-09); Tax Authority olim sheet
     (archive snapshot 2026-11-02); NBN (2026-10-25).
-- Shown: 31.12.2026 as the deadline (owner decision; the deadline rule shows the earliest date), with
-  a visible note naming both dates and sources. The rule includes arrivals up to 10.02.2027 so they
-  see the note. The law text says 31.12.2026, but the newer official sources give a legal reason
-  for the later date; the notice itself (gov.il pa281026-1) is unfetchable and is priority 1 in
-  `docs/gov-il-pages.md`.
+- C1.2: the notice itself (gov.il pa281026-1, updated 2026-12-07, read in a browser at the owner's
+  request; `docs/research/gov-il-pass-1.md`) extends the window to 10.02.2027 under section 38 of
+  Basic Law: The Knesset, and the Tax Authority olim guide (2026-11-01) gives the same window. The
+  Ministry of Aliyah Q&A (2026-10-20, "end of 2026") predates the notice.
+- Shown: **resolved**. 10.02.2027 as the end of the arrival window, as an eligibility rule (owner
+  decision: not a deadline), with a note on the extension. The later-dated official notice states
+  its legal basis, so the earliest-date rule no longer applies.
 - Affects: `tax_2026_israeli_income_exemption`.
 
 ### TAX-2. How to claim the 2026 exemption [tax C2]
@@ -306,15 +308,19 @@ Zchut 2026-08-17, shown with its year). Affects `tax_open_business_file`.
   allowed but only 2 tax-free, more than 3 need Communications Ministry approval (NBN shipping
   guide, 2025-04-28, which says it corrects the Tax Authority site's figure of 2) vs 2 computers (a
   third fully taxed) and 2 TVs (Easy Aliyah, no date).
-- Shown: no number as fact; all values in a note, with advice to check the Tax Authority guide
-  before shipping a third. No law or official text was fetched.
+- C1.2: the Tax Authority customs guide for olim (Hebrew, updated 2026-10-21, read in a browser at
+  the owner's request) says up to 3 TVs and 3 personal computers per family.
+- Shown: **resolved**: 3 TVs and 3 computers (official and most recent; agrees with NBN's customs
+  page and Shivat Zion). NBN's 2025 shipping guide and Easy Aliyah are outdated.
 - Affects: `customs_release_household_shipment`.
 
 ### CUSTOMS-2. Electric cars and the oleh rate [customs C2]
 - Values: the general electric-car tax is 48% from January 2026, so an EV buyer won't use the oleh
   benefit (NBN import page, 2025-12-30) vs the electric-car benefit is capped at NIS 22,000, so the
   oleh 50% rate may save more (NBN buying page, 2026-11-25). One publisher.
-- Shown: both, in a note; the buying page is newer. Needs an official source.
+- C1.2: the Tax Authority notice pa281026-1 shows only that the general reduction for electric cars
+  is a temporary order extended to 10.02.2027; it does not compare it with the oleh rate.
+- Shown: both, in a note; the buying page is newer. Still open: needs an official comparison.
 - Affects: `customs_buy_car_with_oleh_benefit`, `customs_release_imported_vehicle`.
 
 ### CUSTOMS-3. Fee to transfer car ownership [customs C3]
@@ -329,13 +335,29 @@ Zchut 2026-08-17, shown with its year). Affects `tax_open_business_file`.
 - Shown: no inspection figure.
 - Affects: `customs_release_household_shipment`.
 
+### CUSTOMS-5. How many oleh-rate cars a married couple gets [C1.2]
+- Values: one car between the spouses at the reduced rate (Tax Authority customs guide,
+  2026-10-21) vs "one vehicle per oleh", not addressing couples (NBN import page, 2025-12-30).
+- Shown: one car per couple (official and most recent).
+- Affects: `customs_prepare_vehicle_import`, `customs_release_imported_vehicle`,
+  `customs_buy_car_with_oleh_benefit`.
+
+### CUSTOMS-6. Foreign driving licence needed for the car benefit [C1.2]
+- Values: a licence from the last country of residence valid on the eve of aliyah (Tax Authority
+  customs guide, 2026-10-21) vs a licence valid / issued at least 3 months before aliyah (NBN car
+  pages; Shivat Zion). Possibly compatible (the guide may simply not mention the 3 months).
+- Shown: both, advising the stricter.
+- Affects: `customs_prepare_vehicle_import`, `customs_buy_car_with_oleh_benefit`.
+
 ## Transport (transport.md)
 
 ### TRANSPORT-1. What restarts the one year of driving on a foreign licence [transport C1]
 - Values: one year from the latest entry, counted only if 14 consecutive days abroad came before it,
   for residents who were abroad 1+ year in the prior 2 years (Transport Regulations reg. 567א,
   `gov_transport`, revised 2026-11-15); 3 consecutive months for non-residents (reg. 567) vs only
-  6 full consecutive months abroad restart it (NBN, 2026-10-13).
+  6 full consecutive months abroad restart it (NBN, 2026-10-13). C1.2 data point: the Tax Authority
+  customs guide (2026-10-21) also says one year from a "determining entry" after 6+ consecutive
+  months abroad, matching NBN.
 - Shown: "one year from your entry"; the regulation is in a note and no reset is promised. Law wins.
 - Affects: `transport_convert_license`.
 
@@ -400,13 +422,14 @@ years. The old Jewish Agency page is dead, so it is not a source.
 - Values: at least 18 months (IDF, 2023-11-14) vs 18 months non-combat, 24 combat (NBN, 2026-07-13).
   Possibly compatible (combat needs an extension).
 - Shown: both, as a partial conflict.
-- Affects: `army_check_service_obligation`.
+- Affects: `army_volunteer_22_27` (C1.2; before, `army_check_service_obligation`).
 
 ### ARMY-3. Arrivals aged 28 and over [army C3]
 - Values: a request to volunteer is decided case by case (IDF Hebrew, 2023-11-14 and 2025-07-01) vs
   exempt and not eligible to volunteer (NBN, 2026-07-13; Shivat Zion, no date).
-- Shown: both, in a note. No law decides it.
-- Affects: `army_check_service_obligation`.
+- Shown (owner decision, C1.2): the IDF's line only ("decided case by case"), as one
+  informational item. No law decides it.
+- Affects: `army_older_olim_info` (C1.2; before, `army_check_service_obligation`).
 
 ### ARMY-4. How the age of arrival is set [army C4]
 - Values: from a stay of more than 4 months in a row (short breaks allowed) or 180 days in total (IDF
@@ -446,8 +469,10 @@ years. The old Jewish Agency page is dead, so it is not a source.
   olim who arrive after 27 vs IDF policy drafts only arrivals aged 18-21 (IDF, 2023-11-14). The law
   lets the Minister of Defence exempt or shorten service by order; that the policy rests on this is
   not confirmed.
-- Shown: the policy as what happens in practice, the law as the outer limit.
-- Affects: `army_check_service_obligation`.
+- Shown (owner decision, C1.2): the IDF policy only. The obligation task applies to arrivals aged
+  18-21; 22-27 get volunteering information; 28+ one informational line. Nobody over 27 is
+  presented as drafted, and the law's wider limits are not shown (kept in `notes_for_review`).
+- Affects: `army_check_service_obligation`, `army_volunteer_22_27`, `army_older_olim_info`.
 
 ## Housing (housing-municipal.md)
 

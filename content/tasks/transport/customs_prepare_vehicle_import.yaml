@@ -93,12 +93,12 @@ fact_sources:
   notes_if: [gov_tax_customs_guide, nbn_car_customs_benefits, nbn_importing_vehicle, nbn_buying_vehicle, shivat_zion_new_car]
 notes_for_review:
   - fact: steps
-    issue: "single source (NBN) for vehicle class, vehicle age, service letter, standards, title, container and import route. The one-car-per-couple rule is the Tax Authority guide's; NBN says 'one vehicle per oleh' without addressing couples (the guide is followed; docs/content-conflicts.md CUSTOMS-3)"
+    issue: "single source (NBN) for vehicle class, vehicle age, service letter, standards, title, container and import route. The one-car-per-couple rule is the Tax Authority guide's; NBN says 'one vehicle per oleh' without addressing couples (the guide is followed; docs/content-conflicts.md CUSTOMS-5)"
     values:
       - { value: "spouses: one car between them at the reduced rate", source: gov_tax_customs_guide }
       - { value: "one vehicle per oleh", source: nbn_importing_vehicle }
   - fact: notes_if
-    issue: "licence condition differs in wording: valid on the eve of aliyah (Tax Authority guide) vs valid at least 3 months before aliyah (NBN, Shivat Zion). Both are shown; the stricter is advised"
+    issue: "licence condition differs in wording (CUSTOMS-6): valid on the eve of aliyah (Tax Authority guide) vs valid at least 3 months before aliyah (NBN, Shivat Zion). Both are shown; the stricter is advised"
     values:
       - { value: "valid licence from the last country of residence on the eve of aliyah", source: gov_tax_customs_guide }
       - { value: "licence valid at least 3 months before aliyah", source: nbn_car_customs_benefits }

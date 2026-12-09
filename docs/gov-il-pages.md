@@ -17,6 +17,25 @@ the content owner asked for the entries below to stay at the top.
    katin chozer get the olim tax benefits, if Kol Zchut doesn't settle it. Tasks: all `tax_*`
    that name olim.
 
+## Read so far
+
+**Pass 1 (2026-12-09)**, read one page at a time in a browser by a separate session at the owner's
+request; notes in `docs/research/gov-il-pass-1.md`, sources in `docs/sources.md`:
+
+| Page | Result |
+|---|---|
+| Tax Authority notice pa281026-1 (priority 1) | Read. TAX-1 resolved: the arrival window ends 10.02.2027. |
+| Tax Authority customs guide for olim, chapters 1-8 (priority 2; ranked row 4) | Read. CUSTOMS-1 resolved; eligibility, period, shipments, extensions and car rules applied to all seven `customs_*` tasks. Chapters 9-11 (prohibited and conditional items, contact) not read. |
+| Tax Authority olim guide `immigrant-guide-1`, intro and chapters 3, 5, 7 (priority 3) | Read. Credit points: ezrach oleh and katin chozer are eligible. The 2026-2030 exemption: names neither status, so **still open** (owner decision: keep the note). Chapters 2, 4, 6 not read. |
+| Ministry of Aliyah tax-reform Q&A `tax-reform-for-new-olim` | Read. Predates the extension notice; confirms the caps and the reporting change. |
+| Ministry of Aliyah eligibility definitions, chapters 2, 4, 6 (ranked row 9) | Read. Official tests for oleh, ezrach oleh and katin chozer, applied to `aliyah_basis`, `moia_open_file`, `health_register_fund`. Chapters 3, 5, 7-9 not read. |
+| Hebrew "Guide for the New Immigrant" PDF (ranked row 1) | Not read: the browser's PDF viewer exposes no text; needs a download. |
+
+Still open after pass 1: customs procedure 10 and the customs eligibility-extension service
+(priority 2), whether ezrach oleh and katin chozer qualify for the 2026-2030 exemption (priority 3),
+and the electric-car comparison (CUSTOMS-2). The ranked list below is from the end of C1 and has
+not been re-ranked.
+
 ## Ranked list
 
 Every gov.il page that the notes in `docs/research/` list as unfetchable, plus the gov.il pages that
