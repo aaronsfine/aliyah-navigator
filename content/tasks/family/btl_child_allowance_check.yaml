@@ -1,0 +1,97 @@
+# Source notes: docs/research/bituach-leumi.md, btl_child_allowance_check (F1-F8); folded
+# btl_notify_travel_abroad F3 (allowance stops after 3 months abroad).
+id: btl_child_allowance_check
+title: { en: "Check that child allowance has started; claim it if not" }
+category: family
+summary:
+  en: "Bituach Leumi pays child allowance for each child under 18 from your aliyah date. It normally starts by itself, using the details the Ministry of Aliyah passes on. If nothing has been paid 2 months after aliyah, file a claim. Claims are paid back only 12 months, so don't wait."
+steps:
+  - en: "About 2 months after aliyah, check your bank account (or your Bituach Leumi personal area) for child allowance payments."
+  - en: "If nothing has arrived, fill in form 5025 (personal child-allowance claim) and send it to the children's department at your nearest Bituach Leumi branch, or upload it through Bituach Leumi's online document service."
+  - en: "Make sure the bank account Bituach Leumi has is in the mother's name or a joint account: when both parents live with the children, the allowance is paid to the mother."
+applies_if:
+  and:
+    # BTL pays olim child allowance from aliyah (btl_olim_children). EO/KC: see notes_for_review.
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    # Under 18: Kol Zchut (kz_child_allowance); BTL pays per child. Age today: the allowance stops at 18
+    # (docs/research/questions.md, age thresholds).
+    - { "some": [{ "var": "children_ages" }, { "<": [{ "var": "" }, 18] }] }
+age_on: today
+priority: critical
+timing:
+  anchor: arrival
+  # Check from 2 months after aliyah (BTL he/en, NBN); claim within 12 months of the start of
+  # entitlement, which for olim is the aliyah date (Kol Zchut only). 2 months = 60 days, 12 months = 365.
+  offset_days: { from: 60, to: 365 }
+  hard_deadline: true
+requires: []
+documents: [doc_btl_form_5025]
+where:
+  office: { en: "The children's department at your nearest Bituach Leumi branch, or Bituach Leumi's online document service" }
+notes_if:
+  - when: { "==": [{ "var": "status_in_israel" }, true] }
+    text:
+      en: "If you became olim after you were already in Israel, the allowance does not start by itself: you must file a claim. It is paid from your arrival date if Bituach Leumi recognises you as residents from then."
+  - when: true
+    text:
+      en: "The allowance stops from the 4th month a child spends abroad (with some exceptions), so tell Bituach Leumi before long trips. Bituach Leumi also opens a savings account for each child who gets the allowance and pays a monthly amount into it; you can choose to add to it from the allowance. A child who makes aliyah without parents is also entitled from aliyah, through a separate claim form at a branch."
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: btl_olim_children
+    url: "https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/yeladim.aspx"
+    title: "ילדים (עולים חדשים)"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+    translation_url: "https://www.btl.gov.il/English%20Homepage/%d7%9e%d7%99%d7%93%d7%a2%20%d7%9c%d7%a7%d7%94%d7%9c%20%d7%99%d7%a2%d7%93/NewOlim/Pages/Children.aspx"
+  - id: btl_olim_children_en
+    url: "https://www.btl.gov.il/English%20Homepage/%d7%9e%d7%99%d7%93%d7%a2%20%d7%9c%d7%a7%d7%94%d7%9c%20%d7%99%d7%a2%d7%93/NewOlim/Pages/Children.aspx"
+    title: "Children - New Olim"
+    publisher: btl
+    kind: official
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+    translation_url: "https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/yeladim.aspx"
+  - id: kz_child_allowance
+    url: "https://www.kolzchut.org.il/he/%D7%A7%D7%A6%D7%91%D7%AA_%D7%99%D7%9C%D7%93%D7%99%D7%9D"
+    title: "קצבת ילדים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-09-22
+    fetched: 2026-12-09
+  - id: nbn_benefits_timetable
+    url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/timetable-of-aliyah-benefits-for-olim-chadashim/"
+    title: "Timetable of Aliyah Benefits"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-06-29
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [btl_olim_children, btl_olim_children_en, kz_child_allowance]
+  timing: [btl_olim_children, btl_olim_children_en, nbn_benefits_timetable, kz_child_allowance]
+  steps: [btl_olim_children, btl_olim_children_en, nbn_benefits_timetable, kz_child_allowance]
+  documents: [btl_olim_children, btl_olim_children_en, nbn_benefits_timetable]
+  where: [btl_olim_children, btl_olim_children_en]
+  notes_if: [btl_olim_children, btl_olim_children_en, kz_child_allowance, nbn_benefits_timetable]
+notes_for_review:
+  - fact: timing
+    issue: "single source for the only hard deadline: a claim must be filed within 12 months of the start of entitlement (the aliyah date for olim) and is paid back at most 12 months; confirm in the National Insurance Law. The 2-month check is BTL (he/en) and NBN."
+    values:
+      - { value: "claim within 12 months of aliyah", source: kz_child_allowance }
+  - fact: steps
+    issue: "single source: the allowance is paid to the mother when both parents live with the children, so the account must be hers or joint"
+    values:
+      - { value: "paid to the mother; account in her name or joint", source: kz_child_allowance }
+  - fact: applies_if
+    issue: "the BTL pages speak of olim; whether ezrach oleh and katin chozer families are covered the same way (automatic start from MoIA data) is not stated in any fetched source. EO/KC are kept in the rule."
+  - fact: where
+    issue: "BTL only (Hebrew and English pages of one publisher); NBN mentions the form but not the office"
+  - fact: notes_if
+    issue: "single sources: the 4th-month-abroad rule and the unaccompanied-child recipient are Kol Zchut (the unaccompanied-child claim is also BTL); the child savings account is NBN only (its NIS 57 monthly amount may be stale and is left out)"

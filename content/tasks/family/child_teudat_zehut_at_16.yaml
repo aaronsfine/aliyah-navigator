@@ -1,0 +1,101 @@
+# Source notes: docs/research/status-ids.md, child_teudat_zehut_at_16 (F1-F3), conflict C7;
+# booking, cost and the 3-month temporary card from biometric_teudat_zehut (F3, F4, F6).
+id: child_teudat_zehut_at_16
+title: { en: "Your child turns 16: get their first Teudat Zehut" }
+category: family
+summary:
+  en: "From age 16 everyone living in Israel must hold a Teudat Zehut (identity card); under 16 it is optional. If a child of yours is 16 or 17, book their first biometric card at a Population and Immigration Authority bureau. A younger child will need one when they turn 16. The first card is free."
+steps:
+  - en: "Book an appointment at any Population and Immigration Authority bureau, online through GoVisit or by phone at *3450."
+  - en: "Your child goes in person. They show a parent's Teudat Zehut in which they are listed (on the sefach), or their own valid Israeli passport."
+  - en: "Bring a parent. Sources differ on when this is required: Kol Zchut says a parent must come if your child agrees to have their fingerprints stored; Nefesh B'Nefesh says one parent always comes with a 16- or 17-year-old (both parents if the parents are not married). To be safe, follow the stricter rule."
+  - en: "At the appointment your child's photo and two fingerprints are taken. The card is delivered by courier to your registered address."
+applies_if:
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    # 16: Population Registry Law s.24 (law_population_registry); Kol Zchut (kz_tz_get). Under 18:
+    # the minor's procedure (NBN: 16-17-year-olds); children 18+ get their own checklist.
+    # Age on the day the window opens (docs/research/questions.md, age thresholds).
+    - { "some": [{ "var": "children_ages" }, { "and": [{ ">=": [{ "var": "" }, 16] }, { "<": [{ "var": "" }, 18] }] }] }
+age_on: window_start
+priority: critical
+timing:
+  anchor: arrival
+  # No source gives a deadline for a minor. The 3 months (90 days) is the validity of the temporary
+  # card given to olim at the airport (kz_tz_issue, nbn_teudat_zehut); used here as our reading.
+  offset_days: { from: 0, to: 90 }
+  hard_deadline: false
+# The minor shows a parent's Teudat Zehut listing them (kz_tz_issue), so the parent's card comes first.
+requires: [biometric_teudat_zehut]
+documents: [doc_teudat_zehut_sefach]
+where:
+  office: { en: "Any Population and Immigration Authority bureau (book through GoVisit or *3450)" }
+  appointment_required: true
+cost: { en: "The first card is free." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_population_registry
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%9E%D7%A8%D7%A9%D7%9D_%D7%94%D7%90%D7%95%D7%9B%D7%9C%D7%95%D7%A1%D7%99%D7%9F"
+    title: "חוק מרשם האוכלוסין, תשכ\"ה-1965"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-11-29
+    fetched: 2026-12-09
+  - id: kz_tz_get
+    url: "https://www.kolzchut.org.il/he/%D7%A7%D7%91%D7%9C%D7%AA_%D7%AA%D7%A2%D7%95%D7%93%D7%AA_%D7%96%D7%94%D7%95%D7%AA"
+    title: "קבלת תעודת זהות"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-07-20
+    fetched: 2026-12-09
+  - id: kz_tz_issue
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%95%D7%97%D7%99%D7%93%D7%95%D7%A9_%D7%A9%D7%9C_%D7%AA%D7%A2%D7%95%D7%93%D7%AA_%D7%96%D7%94%D7%95%D7%AA"
+    title: "הוצאה וחידוש של תעודת זהות"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-08-24
+    fetched: 2026-12-09
+  - id: nbn_teudat_zehut
+    url: "https://www.nbn.org.il/life-in-israel/government-services/teudat-zehut-israeli-identification/"
+    title: "Teudat Zehut – Israeli Identification"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-07-27
+    fetched: 2026-12-09
+  - id: nbn_first_steps
+    url: "https://www.nbn.org.il/your-first-steps-after-making-aliyah/"
+    title: "Your First Steps After Making Aliyah"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-11-16
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [law_population_registry, kz_tz_get, nbn_teudat_zehut]
+  timing: [kz_tz_issue, nbn_teudat_zehut]
+  steps: [kz_tz_issue, nbn_teudat_zehut]
+  documents: [kz_tz_issue]
+  where: [kz_tz_issue, nbn_teudat_zehut]
+  cost: [kz_tz_get, kz_tz_issue, nbn_first_steps]
+notes_for_review:
+  - fact: steps
+    issue: "sources disagree on which parent must attend; PIBA procedure 2.18.0001 (first Teudat Zehut) could not be fetched (gov.il). Both rules are shown to the user."
+    values:
+      - { value: "a parent attends only if the minor agrees to fingerprint storage", source: kz_tz_issue }
+      - { value: "one parent always attends with a 16-17-year-old; both if the parents are not married", source: nbn_teudat_zehut }
+  - fact: timing
+    issue: "no source gives a deadline for a minor's first card; the 0-90 day window borrows the 3-month validity of the adult temporary card (Kol Zchut, NBN). Children who turn 16 after arrival are not given a dated window (the engine has no per-child birthday date); the summary tells parents to apply then."
+  - fact: documents
+    issue: "single source (Kol Zchut): a parent's Teudat Zehut listing the minor, or the minor's Israeli passport"
+    values:
+      - { value: "parent's Teudat Zehut listing the minor, or the minor's valid Israeli passport", source: kz_tz_issue }
+  - fact: where
+    issue: "no law text or Hebrew official source (Kol Zchut and NBN only); the gov.il biometric-ID service page could not be fetched"
+  - fact: cost
+    issue: "no law text or Hebrew official source (Kol Zchut and NBN only); the PIBA fees page could not be fetched"

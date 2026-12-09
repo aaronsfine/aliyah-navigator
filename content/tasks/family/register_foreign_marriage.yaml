@@ -1,0 +1,116 @@
+# Source notes: docs/research/status-ids.md, register_foreign_marriage (F1-F6); status
+# categories F6, F7 (EO, KC). Stale figure: rabbinical-court fee (NBN page from 2023).
+id: register_foreign_marriage
+title: { en: "Register a marriage that took place abroad" }
+category: family
+summary:
+  en: "As an Israeli citizen you must report a marriage to the Population Registry within 30 days. If you married abroad and your marriage is not in the Israeli registry yet, register it at a Population and Immigration Authority bureau. It is free. If your marriage is already registered, skip this task."
+steps:
+  - en: "Check your sefach (the Teudat Zehut appendix) or ask the bureau whether your marriage is already registered. If it is, you are done."
+  - en: "Get your original marriage certificate from the civil authority that issued it, with an apostille (or verified by an Israeli consulate where there is no apostille), and a notarised Hebrew translation unless it is in Hebrew or Arabic."
+  - en: "Fill in form MR6 and go to your local Population and Immigration Authority bureau. If both of you are Israeli, both of you go; if your spouse is not Israeli, only you go."
+  - en: "Bring both Teudot Zehut and Israeli passports and the marriage certificate. You receive a new sefach showing the marriage."
+  - en: "If you want to change your surname because of the marriage, doing so within 6 months of the wedding is free."
+  - en: "If your spouse is not Israeli and wants status in Israel, that is a separate procedure for foreign spouses of Israeli citizens."
+applies_if:
+  and:
+    # EO and KC are Israeli citizens already (Citizenship Law s.4(a)(2); NBN). Olim under the Law of
+    # Return present their marriage documents when they register on arrival (status-ids notes).
+    - { "in": [{ "var": "aliyah_basis" }, ["ezrach_oleh", "katin_chozer"]] }
+    - { "==": [{ "var": "marital_status" }, "married"] }
+priority: critical
+timing:
+  anchor: arrival
+  # Population Registry Law s.17 and Kol Zchut: report a marriage within 30 days. The law counts from
+  # the marriage; for a marriage abroad before arrival we show 30 days from arrival (our reading).
+  offset_days: { from: 0, to: 30 }
+  hard_deadline: false
+requires: []
+documents: [doc_foreign_marriage_certificate, doc_teudat_zehut_sefach]
+where:
+  office: { en: "Your local Population and Immigration Authority bureau" }
+cost: { en: "Free. Changing your surname within 6 months of the marriage is also free." }
+notes_if:
+  - when: true
+    text:
+      en: "If you only have an Orthodox ketuba (no civil certificate), Nefesh B'Nefesh says you can ask the rabbinical court to approve the marriage. NBN gave a fee of 274 NIS on a page from 2023, so check the current fee."
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_population_registry
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%9E%D7%A8%D7%A9%D7%9D_%D7%94%D7%90%D7%95%D7%9B%D7%9C%D7%95%D7%A1%D7%99%D7%9F"
+    title: "חוק מרשם האוכלוסין, תשכ\"ה-1965"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-11-29
+    fetched: 2026-12-09
+  - id: law_citizenship
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%90%D7%96%D7%A8%D7%97%D7%95%D7%AA"
+    title: "חוק האזרחות, תשי\"ב-1952"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-08-31
+    fetched: 2026-12-09
+  - id: piba_procedure_2_11_0001
+    url: "https://web.archive.org/web/20260316203854id_/https://www.gov.il/BlobFolder/policy/procedure_changes_to_personal_status_married_divorced_widowed/he/2.11.0001.pdf"
+    title: "נוהל 2.11.0001 – שינויים ותיקונים במצב אישי"
+    publisher: gov_population
+    kind: law
+    language: he
+    last_updated: 2026-03-16
+    fetched: 2026-12-09
+    archived_from: "https://www.gov.il/BlobFolder/policy/procedure_changes_to_personal_status_married_divorced_widowed/he/2.11.0001.pdf"
+  - id: kz_marriage_abroad
+    url: "https://www.kolzchut.org.il/he/%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%A0%D7%99%D7%A9%D7%95%D7%90%D7%99%D7%9D_%D7%90%D7%96%D7%A8%D7%97%D7%99%D7%99%D7%9D_%D7%A9%D7%A0%D7%A2%D7%A8%D7%9B%D7%95_%D7%9E%D7%97%D7%95%D7%A5_%D7%9C%D7%99%D7%A9%D7%A8%D7%90%D7%9C"
+    title: "רישום נישואים אזרחיים שנערכו מחוץ לישראל"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-07-01
+    fetched: 2026-12-09
+  - id: nbn_personal_status
+    url: "https://www.nbn.org.il/life-in-israel/government-services/approval-of-personal-status/"
+    title: "Approval of Personal Status"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2023-07-16
+    fetched: 2026-12-09
+  - id: nbn_ezrach_oleh
+    url: "https://www.nbn.org.il/making-aliyah/the-aliyah-process/making-aliyah-as-an-ezrach-oleh/"
+    title: "Making Aliyah as an Ezrach Oleh"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-07-12
+    fetched: 2026-12-09
+  - id: nbn_katin_chozer
+    url: "https://www.nbn.org.il/making-aliyah/the-aliyah-process/making-aliyah-as-a-katin-chozer/"
+    title: "Making Aliyah as a Katin Chozer"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-06-30
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [law_population_registry, law_citizenship, kz_marriage_abroad, nbn_ezrach_oleh, nbn_katin_chozer]
+  timing: [law_population_registry, kz_marriage_abroad]
+  steps: [kz_marriage_abroad, nbn_personal_status, piba_procedure_2_11_0001]
+  documents: [piba_procedure_2_11_0001, kz_marriage_abroad, nbn_personal_status]
+  where: [kz_marriage_abroad, nbn_personal_status]
+  cost: [kz_marriage_abroad, piba_procedure_2_11_0001]
+  notes_if: [nbn_personal_status]
+notes_for_review:
+  - fact: steps
+    issue: "form MR6 and who attends (both spouses if both Israeli, only the Israeli spouse otherwise) are Kol Zchut and NBN only; the gov.il personal-status service page could not be fetched. The separate foreign-spouse procedure (5.2.0008) is Kol Zchut only."
+  - fact: timing
+    issue: "the law and Kol Zchut give 30 days from the marriage; counting 30 days from arrival for a marriage that took place abroad before aliyah is our reading, so hard_deadline is false"
+  - fact: where
+    issue: "no law text or Hebrew official source (Kol Zchut and NBN only)"
+  - fact: notes_if
+    issue: "single source, and figure looks stale: rabbinical-court fee from an NBN page last updated 2023-07-16"
+    values:
+      - { value: "274 NIS", source: nbn_personal_status }

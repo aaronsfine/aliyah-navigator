@@ -1,0 +1,91 @@
+# Source notes: docs/research/education.md, edu_daycare_subsidy_olim (F1-F6). All facts are
+# Kol Zchut only; the gov.il daycare pages and the support-tests PDF could not be fetched.
+id: edu_daycare_subsidy_olim
+title: { en: "Apply for the daycare subsidy as olim" }
+category: family
+summary:
+  en: "If your young child goes to a recognised daycare (maon) or family daycare (mishpachton), you can ask the state to pay part of the fees. For up to 2 years from aliyah, oleh parents can get the subsidy at grade 3 without an income test if both parents are in ulpan at least 24 hours a week or registered as job seekers. The subsidy request is a required part of registering your child, even if you don't want a subsidy."
+steps:
+  - en: "Choose a recognised daycare or family daycare (one with a Ministry of Labor symbol) that your child attends at least 5 days a week until 16:00."
+  - en: "Register your child online with the Parents Employment Encouragement Division, then submit the online subsidy request for each child (you log in with the government national login)."
+  - en: "Your oleh status is taken from Bituach Leumi's data. If it is missing, attach your Teudat Oleh to the request."
+  - en: "As olim you get grade 3 whatever your income; if the income test would give you a better grade, you can ask for it instead."
+  - en: "Report any change (work, ulpan, family) within 30 days."
+applies_if:
+  and:
+    # Kol Zchut (kz_daycare_olim): parents who are new olim. EO/KC: see notes_for_review.
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    # Under 2 years 9 months on 1 September (kz_daycare_olim). Only birth years are known, so
+    # "under 3" on 1 September is used; children aged 2 there may or may not qualify (see text).
+    - { "some": [{ "var": "children_ages" }, { "<": [{ "var": "" }, 3] }] }
+# 1 September that opens the September-to-August year containing arrival (kz_daycare_olim).
+age_on: { base: arrival, month_day: "09-01", year_starts: "09-01" }
+priority: important
+timing:
+  anchor: arrival
+  # The oleh terms apply while the opening of the school year is no more than 2 years from aliyah
+  # (kz_daycare_olim). No source gives a deadline after arrival; the 0-730 day window is our reading.
+  offset_days: { from: 0, to: 730 }
+  hard_deadline: false
+requires: []
+documents: [doc_teudat_oleh]
+where:
+  office: { en: "Parents Employment Encouragement Division (online), phone *3080" }
+cost: { en: "The subsidy is roughly 400 to 2,500 NIS a month, depending on your grade. The daycare may charge a registration fee of up to 133 NIS." }
+notes_if:
+  - when: true
+    text:
+      en: "Only children under 2 years and 9 months on 1 September qualify. Registration for the regular season runs once a year (for 2026/27 it was 15 February to 8 March 2026); check the dates for your year. If your child starts in the middle of a month, that month is subsidised only if they start by the 15th. From 2026/27 there is no subsidy if a parent has not settled their status with the army (for example, someone declared a draft evader). Parents who don't meet the oleh conditions are judged by the regular income-based rules."
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: kz_daycare_olim
+    url: "https://www.kolzchut.org.il/he/%D7%A1%D7%99%D7%95%D7%A2_%D7%9C%D7%94%D7%95%D7%A8%D7%99%D7%9D_%D7%A9%D7%94%D7%9D_%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D_%D7%91%D7%9E%D7%99%D7%9E%D7%95%D7%9F_%D7%9E%D7%A2%D7%95%D7%A0%D7%95%D7%AA_%D7%99%D7%95%D7%9D_%D7%95%D7%9E%D7%A9%D7%A4%D7%97%D7%AA%D7%95%D7%A0%D7%99%D7%9D"
+    title: "סיוע להורים שהם עולים חדשים במימון מעונות יום ומשפחתונים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-11-11
+    fetched: 2026-12-09
+  - id: kz_daycare_subsidy
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%A9%D7%AA%D7%AA%D7%A4%D7%95%D7%AA_%D7%91%D7%A9%D7%9B%D7%A8_%D7%9C%D7%99%D7%9E%D7%95%D7%93_%D7%9C%D7%9E%D7%A2%D7%95%D7%A0%D7%95%D7%AA_%D7%99%D7%95%D7%9D_%D7%95%D7%9E%D7%A9%D7%A4%D7%97%D7%AA%D7%95%D7%A0%D7%99%D7%9D_(%D7%A1%D7%91%D7%A1%D7%95%D7%93_%D7%A9%D7%9B%D7%A8_%D7%9C%D7%99%D7%9E%D7%95%D7%93)"
+    title: "השתתפות בשכר לימוד למעונות יום ומשפחתונים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-12-09
+    fetched: 2026-12-09
+  - id: kz_daycare_registration
+    url: "https://www.kolzchut.org.il/he/%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%9C%D7%9E%D7%A2%D7%95%D7%9F_%D7%99%D7%95%D7%9D_%D7%9E%D7%95%D7%9B%D7%A8"
+    title: "רישום למעון יום מוכר"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-12-09
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [kz_daycare_olim, kz_daycare_subsidy]
+  timing: [kz_daycare_olim]
+  steps: [kz_daycare_olim, kz_daycare_subsidy, kz_daycare_registration]
+  documents: [kz_daycare_olim]
+  where: [kz_daycare_olim, kz_daycare_subsidy]
+  cost: [kz_daycare_subsidy, kz_daycare_registration]
+  notes_if: [kz_daycare_olim, kz_daycare_subsidy, kz_daycare_registration]
+notes_for_review:
+  - fact: applies_if
+    issue: "single publisher (Kol Zchut); the official support tests (gov.il PDF appendix 4) and the gov.il daycare pages could not be fetched. Whether ezrach oleh and katin chozer parents count as 'new olim' here is not stated; they are kept in the rule. The 2 years 9 months limit is approximated as 'under 3 on 1 September' (birth year only), and which 1 September counts (the current or the next school year) is our reading."
+  - fact: timing
+    issue: "single publisher (Kol Zchut); no deadline after arrival is given. The 0-730 day window is our reading of 'no more than 2 years from aliyah at the opening of the school year'."
+  - fact: steps
+    issue: "single publisher (Kol Zchut)"
+  - fact: documents
+    issue: "single publisher (Kol Zchut): attach the Teudat Oleh only if Bituach Leumi's data lacks the oleh status"
+  - fact: where
+    issue: "single publisher (Kol Zchut)"
+  - fact: cost
+    issue: "single publisher (Kol Zchut); amounts by grade (gov.il tuition page) not fetched"
+    values:
+      - { value: "subsidy about 400-2,500 NIS a month; registration fee up to 133 NIS", source: kz_daycare_subsidy }
+  - fact: notes_if
+    issue: "single publisher (Kol Zchut); the registration season dates are for 2026/27 only"

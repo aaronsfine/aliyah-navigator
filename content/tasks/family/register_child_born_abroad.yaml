@@ -1,0 +1,107 @@
+# Source notes: docs/research/status-ids.md, register_child_born_abroad (F1-F4); status
+# categories F5, F6 (citizenship by birth abroad; children of an ezrach oleh), F7 (KC).
+id: register_child_born_abroad
+title: { en: "Register a child born abroad to an Israeli citizen" }
+category: family
+summary:
+  en: "An Israeli citizen whose child is born abroad must report the birth to the Population Registry within 30 days, at an Israeli mission abroad or in Israel. If your child was born abroad and is not yet registered, register them now. It is free. If your child is already registered, skip this task."
+steps:
+  - en: "Check whether your child is already listed in the registry (on your sefach). If so, you are done."
+  - en: "Get your child's original birth certificate, authenticated (apostille), and a translation unless it is in Hebrew, English or Arabic. Also bring the hospital's confirmation of the birth."
+  - en: "Both parents go to an Israeli mission abroad (before you move) or to a Population and Immigration Authority bureau in Israel, with both parents' passports or Teudot Zehut."
+applies_if:
+  and:
+    # EO and KC are Israeli citizens (Citizenship Law s.4(a)(2); NBN). See notes_if for EO.
+    - { "in": [{ "var": "aliyah_basis" }, ["ezrach_oleh", "katin_chozer"]] }
+    - { "some": [{ "var": "children" }, true] }
+priority: critical
+timing:
+  anchor: arrival
+  # Population Registry Law s.11, Kol Zchut, NBN: 30 days from the birth, at a mission abroad or in
+  # Israel. For a child born before aliyah we show 30 days from arrival (our reading).
+  offset_days: { from: 0, to: 30 }
+  hard_deadline: false
+requires: []
+documents: [doc_foreign_birth_certificate, doc_teudat_zehut_sefach]
+where:
+  office: { en: "An Israeli mission (embassy or consulate) abroad, or a Population and Immigration Authority bureau in Israel" }
+cost: { en: "Free." }
+notes_if:
+  - when: { "==": [{ "var": "aliyah_basis" }, "ezrach_oleh"] }
+    text:
+      en: "Nefesh B'Nefesh says that the children of an ezrach oleh who were born abroad are generally not Israeli citizens by birth and make aliyah as ordinary olim. Check with the Population and Immigration Authority or the Jewish Agency whether your children can be registered as citizens or need their own aliyah."
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_population_registry
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%9E%D7%A8%D7%A9%D7%9D_%D7%94%D7%90%D7%95%D7%9B%D7%9C%D7%95%D7%A1%D7%99%D7%9F"
+    title: "חוק מרשם האוכלוסין, תשכ\"ה-1965"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-11-29
+    fetched: 2026-12-09
+  - id: law_citizenship
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%90%D7%96%D7%A8%D7%97%D7%95%D7%AA"
+    title: "חוק האזרחות, תשי\"ב-1952"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-08-31
+    fetched: 2026-12-09
+  - id: kz_child_born_abroad
+    url: "https://www.kolzchut.org.il/he/%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%AA%D7%99%D7%A0%D7%95%D7%A7_%D7%A9%D7%A0%D7%95%D7%9C%D7%93_%D7%91%D7%97%D7%95%22%D7%9C_%D7%9C%D7%90%D7%96%D7%A8%D7%97%D7%99%D7%9D_%D7%99%D7%A9%D7%A8%D7%90%D7%9C%D7%99%D7%9D"
+    title: "רישום תינוק שנולד בחו\"ל לאזרחים ישראלים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-03-02
+    fetched: 2026-12-09
+  - id: nbn_unregistered_eo
+    url: "https://www.nbn.org.il/life-in-israel/government-services/how-to-get-an-israeli-passport-as-an-unregistered-ezrach-oleh/"
+    title: "How to Get an Israeli Passport as an Unregistered Ezrach Oleh"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-03-09
+    fetched: 2026-12-09
+  - id: nbn_ezrach_oleh
+    url: "https://www.nbn.org.il/making-aliyah/the-aliyah-process/making-aliyah-as-an-ezrach-oleh/"
+    title: "Making Aliyah as an Ezrach Oleh"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-07-12
+    fetched: 2026-12-09
+  - id: nbn_katin_chozer
+    url: "https://www.nbn.org.il/making-aliyah/the-aliyah-process/making-aliyah-as-a-katin-chozer/"
+    title: "Making Aliyah as a Katin Chozer"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-06-30
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [law_population_registry, law_citizenship, kz_child_born_abroad, nbn_ezrach_oleh, nbn_katin_chozer]
+  timing: [law_population_registry, kz_child_born_abroad, nbn_unregistered_eo]
+  steps: [kz_child_born_abroad]
+  documents: [kz_child_born_abroad]
+  where: [law_population_registry, kz_child_born_abroad, nbn_unregistered_eo]
+  cost: [kz_child_born_abroad]
+  notes_if: [nbn_ezrach_oleh]
+notes_for_review:
+  - fact: applies_if
+    issue: "unclear whether EO parents are covered: NBN says children of an EO born abroad are generally olim, not citizens (consistent with Citizenship Law s.4(a)(2), which does not list citizenship by birth abroad as a qualifying parent's citizenship). EO is kept in the rule with a note telling the user to check. The MoIA definitions page could not be fetched."
+    values:
+      - { value: "children of an EO born abroad are generally ordinary olim", source: nbn_ezrach_oleh }
+  - fact: steps
+    issue: "single source (Kol Zchut): both parents attend; documents and translation rule. The gov.il consular-registration service page could not be fetched."
+  - fact: documents
+    issue: "single source (Kol Zchut): parents' passports or Teudot Zehut, hospital birth confirmation, authenticated birth certificate, translation unless in Hebrew, English or Arabic"
+  - fact: cost
+    issue: "single source (Kol Zchut): free"
+    values:
+      - { value: "free", source: kz_child_born_abroad }
+  - fact: timing
+    issue: "the law, Kol Zchut and NBN give 30 days from the birth; counting 30 days from arrival for a child born before aliyah is our reading, so hard_deadline is false"
