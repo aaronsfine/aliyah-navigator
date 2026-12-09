@@ -33,7 +33,13 @@ documents: []
 notes_if:
   - when: true
     text: { en: "The order does not apply if you already have a better pension arrangement (since 2014, at least 17.5% contributions) under a collective agreement, your contract or another extension order, or if you retired at the mandatory retirement age and receive a pension." }
-verification: source_checked
+verification: unverified
+notes_for_review:
+  - fact: timing
+    issue: "our placement: the law counts the 60 days from the day you start work, which we don't ask; the window assumes a job that starts on arrival. Stays unverified until the window can be tied to a job start."
+    values:
+      - { value: "within 60 days of starting work", source: pension_extension_order_2011 }
+      - { value: "within 60 days of starting work", source: kz_pension_employees }
 verified_by: null
 last_verified: null
 sources:

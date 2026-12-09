@@ -145,6 +145,20 @@ const USAGE = `usage:
   npm run demo -- --list
 options: --today YYYY-MM-DD, --verbose`;
 
+/** Loads and validates content/ once per process (the CLI runs once; tests call runDemo many times). */
+let repositoryContent: { questions: Question[]; tasks: Task[] } | { errors: string } | undefined;
+function loadRepositoryContent() {
+  if (!repositoryContent) {
+    const { bundle, problems } = loadContent(join(root, "content"));
+    const v = validateContent(bundle);
+    repositoryContent =
+      problems.length || v.errors.length
+        ? { errors: [...problems, ...v.errors].map((e) => `  ${e.file}: ${e.message}`).join("\n") }
+        : { questions: bundle.questions.map((f) => f.data as Question), tasks: bundle.tasks.map((f) => f.data as Task) };
+  }
+  return repositoryContent;
+}
+
 export function runDemo(argv: string[], realToday: string): { code: number; out: string } {
   const args = [...argv];
   const take = (flag: string): string | undefined => {
@@ -187,13 +201,9 @@ export function runDemo(argv: string[], realToday: string): { code: number; out:
     ({ questions, tasks } = fixtureContent);
     contentLabel = "synthetic test content";
   } else {
-    const { bundle, problems } = loadContent(join(root, "content"));
-    const v = validateContent(bundle);
-    if (problems.length || v.errors.length) {
-      return fail(`content has errors; run npm run validate\n${[...problems, ...v.errors].map((e) => `  ${e.file}: ${e.message}`).join("\n")}`);
-    }
-    questions = bundle.questions.map((f) => f.data as Question);
-    tasks = bundle.tasks.map((f) => f.data as Task);
+    const loaded = loadRepositoryContent();
+    if ("errors" in loaded) return fail(`content has errors; run npm run validate\n${loaded.errors}`);
+    ({ questions, tasks } = loaded);
     contentLabel = "content/";
   }
 

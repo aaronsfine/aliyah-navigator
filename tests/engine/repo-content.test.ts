@@ -1,5 +1,5 @@
-// The engine on the repository's own (placeholder) content: it must run for every kind
-// of answer set, and placeholder rules must show as "might apply", never be dropped.
+// The engine on the repository's own content: it must run for every kind of answer set,
+// and rules with TODO placeholders must show as "might apply", never be dropped.
 
 import { describe, expect, it } from "vitest";
 import { fileURLToPath } from "node:url";
@@ -34,8 +34,9 @@ describe("engine on repository content", () => {
     });
   }
 
-  it('"none" shipping drops the shipping placeholder task', () => {
+  it('shipping "none" drops the household-shipment tasks', () => {
     const c = buildChecklist(content, { answers: answerSets.neither, today: "2026-12-09" });
-    expect(c.notApplicable).toContain("example_shipping_task");
+    expect(c.notApplicable).toContain("customs_plan_household_shipment");
+    expect(c.notApplicable).toContain("customs_release_household_shipment");
   });
 });

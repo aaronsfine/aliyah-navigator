@@ -51,7 +51,7 @@ describe("npm run demo", () => {
     const r = runDemo(["--answers", bare, "--today", "2027-01-15"], "2030-01-01");
     expect(r.code).toBe(0);
     expect(r.out).toContain("today 2027-01-15 | arrival 2027-05-01");
-    expect(r.out).toMatch(/example_shipping_task/);
+    expect(r.out).toMatch(/customs_plan_household_shipment/);
 
     const bad = join(dir, "bad.json");
     writeFileSync(bad, JSON.stringify({ answers: { aliyah_basis: "unsure", regulated_profession: ["none", "nurse"] } }));

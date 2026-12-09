@@ -37,9 +37,9 @@ Answers are checked by `validateAnswers` (`src/content/answers.ts`).
 The engine tries every possible value of an unknown answer: if the rule's result depends on it,
 the task is listed as **might apply**. A rule with a `TODO` in it also shows as might apply.
 
-Facts not yet filled in are written as strings starting with `TODO`. The current tasks are
-placeholders (`example_*`) that exercise the schema shapes only; they contain no real-world facts.
-Age thresholds and the immigration status categories (`aliyah_basis`) are `TODO` placeholders.
+Facts not yet sourced are written as strings starting with `TODO`. Content is written only from
+fetched sources (see CLAUDE.md); the evidence is in `docs/research/`, the task list in
+`docs/content-inventory.md`, conflicts in `docs/content-conflicts.md` and sources in `docs/sources.md`.
 
 ## Engine (`src/engine`)
 
