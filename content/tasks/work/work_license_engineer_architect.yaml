@@ -1,0 +1,84 @@
+# Facts from docs/research/work.md (work_license_engineer_architect F1-F4). Conflict C6: the
+# registrar's procedure (2023-10-22) wins over NBN's one-year window; NBN's value is listed for review.
+id: work_license_engineer_architect
+title: { en: "Register (and later get licensed) as an engineer or architect" }
+category: work
+summary: { en: "Engineers and architects first register with the Registrar of Engineers and Architects, and can later get a licence after years of registration and experience. Your degree must be from a foreign academic institution recognised by the minister." }
+steps:
+  - { en: "Register: send the registrar's questionnaire, a notarised copy of your diploma, your ID or oleh certificate and the fee. Transcripts are recommended." }
+  - { en: "For a licence you need 3 years of registration and 36 months of experience. Up to 2 years of experience abroad can count, but at least 1 full year must be in Israel." }
+  - { en: "Structural civil engineering, architecture, landscape architecture and chemical engineering also need a licensing exam." }
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - { in: [engineer_or_architect, { var: regulated_profession }] }
+priority: important
+timing:
+  anchor: arrival
+  # No source gives a time to register; our placement.
+  offset_days: { from: 0, to: 365 }
+  hard_deadline: false
+requires: []
+documents: [doc_foreign_degree_verified_copies, doc_professional_experience_letters]
+where:
+  office: { en: "The Registrar of Engineers and Architects" }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: engineers_architects_law
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%9E%D7%94%D7%A0%D7%93%D7%A1%D7%99%D7%9D_%D7%95%D7%94%D7%90%D7%93%D7%A8%D7%99%D7%9B%D7%9C%D7%99%D7%9D"
+    title: "Engineers and Architects Law 1958, secs. 8-11B"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-02-09
+    fetched: 2026-12-09
+  - id: registrar_licensing_procedure
+    url: "https://www.gov.il/BlobFolder/servicequestionnaire/architects-licensing/ar/licensing-procedure.pdf"
+    title: "נוהל רישוי (Registrar of Engineers and Architects)"
+    publisher: gov_labor
+    kind: law
+    language: he
+    last_updated: 2023-10-22
+    fetched: 2026-12-09
+  # Last updated March 2015 (month only, so null here); stale but agrees with the procedure.
+  - id: registrar_architects_guide
+    url: "https://www.gov.il/BlobFolder/generalpage/educationalrequirementsarchitects/he/prof-licensure_fromregistrationtolicensing.pdf"
+    title: "מרישום לרישוי (architects' guide)"
+    publisher: gov_labor
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: nbn_civil_engineering
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/architecture-design/engineering-civil/"
+    title: "Civil Engineering"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2023-05-30
+    fetched: 2026-12-09
+  - id: nbn_architecture
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/architecture-design/architecture/"
+    title: "Architecture"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-02-02
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [engineers_architects_law, nbn_civil_engineering]
+  steps: [registrar_licensing_procedure, registrar_architects_guide, engineers_architects_law, nbn_civil_engineering, nbn_architecture]
+  documents: [nbn_civil_engineering, registrar_licensing_procedure]
+  where: [registrar_licensing_procedure, nbn_architecture]
+notes_for_review:
+  - fact: timing
+    issue: "missing: no source gives a time to register; the 0-365 day window is our placement"
+  - fact: steps
+    issue: "sources disagree on foreign experience (conflict C6); the registrar's procedure is shown. The exam list is from the procedure only. The registration documents are from a 2023 NBN page (stale) plus the procedure (ID and documents for licensing)"
+    values:
+      - { value: "up to 2 years abroad count if 1 year is done in Israel; no aliyah-date window", source: registrar_licensing_procedure }
+      - { value: "experience abroad counts only if the licence application is made within one year of aliyah", source: nbn_civil_engineering }
+  - fact: documents
+    issue: "the document list is from a 2023 NBN page (stale); the gov.il registration service page is unfetchable"

@@ -1,0 +1,139 @@
+# Facts from docs/research/work.md (moia_licensing_exam_prep F1-F6, plus the NBN exam-fee refund
+# mentioned under Problems).
+id: moia_licensing_exam_prep
+title: { en: "Take a Ministry of Aliyah prep course for your professional licensing exam" }
+category: work
+summary: { en: "If a licensing authority tells you that you must sit an Israeli licensing exam (medicine, dentistry, pharmacy, veterinary medicine, accounting or law), the Ministry of Aliyah and Integration runs or funds a prep course. You can get this once, within 10 years of receiving oleh status." }
+steps:
+  - { en: "First get confirmation from your licensing authority that you are entitled to sit its exam. The prep course accepts you only with that confirmation." }
+  - { en: "Ask the employment coordinator at your local Ministry of Aliyah branch for a referral, and ask about help with living costs and travel during the course." }
+  - { en: "For dentistry, you get a voucher for a theory or practical prep course at a recognised provider; you can also ask for it online in your personal area." }
+  - { en: "You must be at least 17 when you apply and have been at least 15 when you received your status." }
+# Age: 17+ when applying, 15+ when status was received (MoIA procedure 6.116 s.5.1, work S7).
+# Measured now (questions.md age thresholds table); the 15+ rule is in the text.
+age_on: today
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - { ">=": [{ var: age }, 17] }
+    - or:
+        - { in: [physician, { var: regulated_profession }] }
+        - { in: [dentist, { var: regulated_profession }] }
+        - { in: [pharmacist, { var: regulated_profession }] }
+        - { in: [veterinarian, { var: regulated_profession }] }
+        - { in: [accountant, { var: regulated_profession }] }
+        - { in: [lawyer, { var: regulated_profession }] }
+priority: optional
+timing:
+  anchor: arrival
+  # Up to 10 years from receiving oleh status (procedure 6.116 s.5.2-5.3; Kol Zchut), as 3652 days.
+  offset_days: { from: 0, to: 3652 }
+  hard_deadline: true
+requires: []
+documents: []
+where:
+  office: { en: "The employment coordinator at your local Ministry of Aliyah and Integration branch" }
+cost: { en: "Medicine and pharmacy courses are free. CPA and law courses: the first sub-course is free, then NIS 2 per study hour. Dentistry: a voucher for up to NIS 7,000, and no more than 80% of the course cost." }
+notes_if:
+  - when: true
+    text: { en: "Courses exist for general medicine, CPA, pharmacy, Israeli law (Dinei Yisrael), veterinary medicine and dentistry. Medicine and pharmacy courses run twice a year for about 6 months in a hospital; in medicine, a score of 70 or more in the course's internal exam adds 10 points to your government exam score. CPA and law courses run twice a year in the Tel Aviv area and open only if enough people enrol." }
+  - when: true
+    text: { en: "NBN also says the ministry refunds a licensing-exam fee of up to NIS 500 within 10 years of aliyah (two exams if you didn't take a ministry prep course), and the full cost of the Dinei Yisrael exams. Ask your branch." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: moia_procedure_6116
+    url: "https://www.gov.il/BlobFolder/generalpage/employment_draft/he/61161full.pdf"
+    title: "MoIA procedure 6.116, approval of course participation"
+    publisher: gov_aliyah
+    kind: law
+    language: he
+    last_updated: 2023-12-20
+    fetched: 2026-12-09
+  - id: kz_prep_medicine
+    url: "https://www.kolzchut.org.il/he/%D7%A7%D7%95%D7%A8%D7%A1_%D7%94%D7%9B%D7%A0%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%9C%D7%A7%D7%A8%D7%90%D7%AA_%D7%91%D7%97%D7%99%D7%A0%D7%AA_%D7%94%D7%A8%D7%99%D7%A9%D7%95%D7%99_%D7%94%D7%9E%D7%9E%D7%A9%D7%9C%D7%AA%D7%99%D7%AA_%D7%91%D7%A8%D7%A4%D7%95%D7%90%D7%94_%D7%9B%D7%9C%D7%9C%D7%99%D7%AA"
+    title: "קורס הכנה לעולים לקראת בחינת הרישוי הממשלתית ברפואה כללית"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-08-13
+    fetched: 2026-12-09
+  - id: kz_prep_cpa
+    url: "https://www.kolzchut.org.il/he/%D7%A7%D7%95%D7%A8%D7%A1_%D7%94%D7%9B%D7%A0%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%9C%D7%A7%D7%A8%D7%90%D7%AA_%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%AA_%D7%9E%D7%95%D7%A2%D7%A6%D7%AA_%D7%A8%D7%95%D7%90%D7%99_%D7%94%D7%97%D7%A9%D7%91%D7%95%D7%9F"
+    title: "קורס הכנה לעולים לקראת בחינות מועצת רואי החשבון"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-08-14
+    fetched: 2026-12-09
+  - id: kz_prep_dinei_yisrael
+    url: "https://www.kolzchut.org.il/he/%D7%A7%D7%95%D7%A8%D7%A1_%D7%94%D7%9B%D7%A0%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%9C%D7%A7%D7%A8%D7%90%D7%AA_%D7%94%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%AA_%D7%91%D7%93%D7%99%D7%A0%D7%99_%D7%9E%D7%93%D7%99%D7%A0%D7%AA_%D7%99%D7%A9%D7%A8%D7%90%D7%9C_%D7%A9%D7%9C_%D7%9C%D7%A9%D7%9B%D7%AA_%D7%A2%D7%95%D7%A8%D7%9B%D7%99-%D7%94%D7%93%D7%99%D7%9F"
+    title: "קורס הכנה לעולים לקראת הבחינות בדיני מדינת ישראל של לשכת עורכי הדין"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-08-14
+    fetched: 2026-12-09
+  - id: kz_prep_pharmacy
+    url: "https://www.kolzchut.org.il/he/%D7%A7%D7%95%D7%A8%D7%A1_%D7%94%D7%9B%D7%A0%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%9C%D7%A7%D7%A8%D7%90%D7%AA_%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%AA_%D7%94%D7%A8%D7%99%D7%A9%D7%95%D7%99_%D7%94%D7%9E%D7%9E%D7%A9%D7%9C%D7%AA%D7%99%D7%95%D7%AA_%D7%91%D7%A8%D7%95%D7%A7%D7%97%D7%95%D7%AA"
+    title: "קורס הכנה לעולים לקראת בחינות הרישוי הממשלתיות ברוקחות"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-08-14
+    fetched: 2026-12-09
+  - id: kz_prep_dentistry
+    url: "https://www.kolzchut.org.il/he/%D7%A7%D7%95%D7%A8%D7%A1_%D7%94%D7%9B%D7%A0%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%9C%D7%A7%D7%A8%D7%90%D7%AA_%D7%91%D7%97%D7%99%D7%A0%D7%AA_%D7%94%D7%A8%D7%99%D7%A9%D7%95%D7%99_%D7%94%D7%9E%D7%9E%D7%A9%D7%9C%D7%AA%D7%99%D7%AA_%D7%91%D7%A8%D7%A4%D7%95%D7%90%D7%AA_%D7%A9%D7%99%D7%A0%D7%99%D7%99%D7%9D"
+    title: "קורס הכנה לעולים לקראת בחינת הרישוי הממשלתית ברפואת שיניים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-08-13
+    fetched: 2026-12-09
+  - id: kz_olim_portal
+    url: "https://www.kolzchut.org.il/he/%D7%A2%D7%95%D7%9C%D7%99%D7%9D"
+    title: "עולים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-08-31
+    fetched: 2026-12-09
+  - id: nbn_physicians_exam
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/physician/physicians-exam/"
+    title: "Physicians Exam"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2024-11-22
+    fetched: 2026-12-09
+  - id: nbn_lawyer
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/law-government-nonprofit/working-as-a-lawyer-in-israel/"
+    title: "Working as a Lawyer in Israel"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-05-17
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [moia_procedure_6116, kz_prep_medicine, kz_prep_cpa, kz_prep_dinei_yisrael, kz_olim_portal]
+  timing: [moia_procedure_6116, kz_prep_medicine, kz_prep_cpa, kz_prep_dinei_yisrael, kz_prep_pharmacy, kz_prep_dentistry]
+  steps: [moia_procedure_6116, kz_prep_medicine, kz_prep_cpa, kz_prep_dinei_yisrael, kz_prep_pharmacy, kz_prep_dentistry]
+  where: [kz_prep_medicine, kz_prep_cpa, kz_prep_dinei_yisrael, kz_prep_pharmacy, kz_prep_dentistry]
+  cost: [kz_prep_medicine, kz_prep_cpa, kz_prep_dinei_yisrael, kz_prep_dentistry, moia_procedure_6116]
+  notes_if: [kz_olim_portal, kz_prep_medicine, kz_prep_cpa, kz_prep_dinei_yisrael, kz_prep_pharmacy, nbn_physicians_exam, nbn_lawyer]
+notes_for_review:
+  - fact: timing
+    issue: "the sources count 10 years from receiving oleh status; we count from the arrival date, which differs for people who got status in Israel"
+  - fact: steps
+    issue: "single publisher: the referral through the branch employment coordinator, living-cost and travel support and the online dentistry request are Kol Zchut only; Kol Zchut cites gov.il employment_courses pages that are unfetchable"
+  - fact: where
+    issue: "single publisher (Kol Zchut)"
+  - fact: cost
+    issue: "the free medicine and pharmacy courses and the NIS 2 per hour fee are Kol Zchut only; only the dentistry cap (NIS 7,000 / 80%) is also in procedure 6.116"
+    values:
+      - { value: "NIS 2 per study hour after the first sub-course (CPA, law)", source: kz_prep_cpa }
+  - fact: notes_if
+    issue: "single publisher per claim: the course list and schedules are Kol Zchut only; the NIS 500 exam-fee refund and the Dinei Yisrael refund are NBN only"
+    values:
+      - { value: "exam fee refund up to NIS 500 within 10 years of aliyah", source: nbn_lawyer }

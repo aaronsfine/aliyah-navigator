@@ -1,0 +1,60 @@
+# Facts from docs/research/work.md (work_license_social_worker F1-F5). The MOLSA page NBN links is
+# dead and is not used.
+id: work_license_social_worker
+title: { en: "Register as a social worker" }
+category: work
+summary: { en: "You may not work as a social worker in Israel until you are listed in the Register of Social Workers. A foreign social work degree counts if the minister recognises the institution and the degree, or if your foreign diploma lets you work or register as a social worker in that country." }
+steps:
+  - { en: "Fill in the application and the consent for a criminal-record check." }
+  - { en: "Prepare your ID with its addendum (or your passport with your visa), proof of about 850 hours of fieldwork, a copy of your diploma notarised in Israel, and your transcripts. English documents need no translation." }
+  - { en: "Expect about 2 to 4 weeks for well-known universities and about 4 months for others." }
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - { in: [social_worker, { var: regulated_profession }] }
+priority: important
+timing:
+  anchor: arrival
+  # No source gives a time; you need an Israeli ID (or passport and visa). Our placement.
+  offset_days: { from: 0, to: 365 }
+  hard_deadline: false
+requires: []
+documents: [doc_foreign_degree_verified_copies]
+cost: { en: "Registration fee NIS 280 (fees change)." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: social_workers_law
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A2%D7%95%D7%91%D7%93%D7%99%D7%9D_%D7%94%D7%A1%D7%95%D7%A6%D7%99%D7%90%D7%9C%D7%99%D7%99%D7%9D"
+    title: "Social Workers Law 1996, secs. 9-10"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-03-09
+    fetched: 2026-12-09
+  - id: nbn_social_work
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/social-services-mental-health/social-work/"
+    title: "Social Work"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-05-12
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [social_workers_law, nbn_social_work]
+  timing: [nbn_social_work]
+  steps: [nbn_social_work]
+  documents: [nbn_social_work]
+  cost: [nbn_social_work]
+notes_for_review:
+  - fact: timing
+    issue: "no source gives a time; the 0-365 day window is our placement"
+  - fact: steps
+    issue: "single source (NBN); the gov.il registration service page is unfetchable and the MOLSA page NBN links is dead"
+  - fact: documents
+    issue: "single source (NBN)"
+  - fact: cost
+    issue: "single source (NBN): NIS 280"
+    values:
+      - { value: "NIS 280", source: nbn_social_work }

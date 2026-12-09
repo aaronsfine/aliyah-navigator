@@ -1,0 +1,104 @@
+# Facts from docs/research/work.md (work_teaching_license F1-F7). Conflict C1 (translation). The
+# 2017 English booklet (S6) is stale; the 2026-27 Hebrew Ministry of Education page (S2) wins.
+id: work_teaching_license
+title: { en: "Get an Israeli teaching licence" }
+category: work
+summary: { en: "To teach in Israel you need a recognised academic degree and a recognised teaching certificate; a recognised degree that includes subject-teaching certification counts as both. The Ministry of Education has counsellors for immigrant teachers, and your first year of teaching counts as your internship year." }
+steps:
+  - { en: "Meet the Ministry of Education district counsellor for immigrant teachers. Bring your ID or oleh certificate and all your education documents. Part of the process can be started online before aliyah." }
+  - { en: "Have your degree evaluated (see the degree-evaluation task), and ask the Ministry of Education committee to recognise your teaching certificate: send the request form, your oleh certificate, your teaching certificate or licence, a signed transcript of your teaching studies, official proof of your teaching seniority and the degree-equivalence confirmation." }
+  - { en: "In your first year, if you teach at least a third of a position, the year is an integration year and counts as your internship: you get a mentor, a 30-hour workshop and an evaluation, and you work on your Hebrew." }
+  - { en: "After the integration year, you receive your teaching licence." }
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - { in: [teacher, { var: regulated_profession }] }
+priority: important
+timing:
+  anchor: arrival
+  # Part can be started online before aliyah (MoE, NBN); no source gives a time. Our placement.
+  offset_days: { from: -365, to: 365 }
+  hard_deadline: false
+requires: []
+documents: [doc_teudat_oleh, doc_foreign_degree_verified_copies, doc_professional_experience_letters]
+where:
+  office: { en: "Ministry of Education: the district counsellor for immigrant teachers" }
+notes_if:
+  - when: true
+    text: { en: "The committee recognises your certificate if it is recognised where you studied. Without a recognised certificate you are referred to a college to complete one; without a degree, to complete a degree." }
+  - when: true
+    text: { en: "In the integration year you take a 120-hour Hebrew course unless you are exempt (for example with an Israeli bagrut, Hebrew courses at a recognised academic institution abroad, a pass at ulpan level Dalet, or a pass in the YAEL test)." }
+  - when: true
+    text: { en: "Your teaching seniority abroad counts for your salary. The employer letters must show dates, hours and your role, and must be translated into Hebrew." }
+  - when: true
+    text: { en: "To help a school take you on, it can get extra hours: up to 8 extra hours in your first two years, available up to 6 years from aliyah (exceptions are possible)." }
+  - when: true
+    text: { en: "Translation of degree and teaching documents: the Ministry of Education's teachers page asks for a Hebrew translation signed by an Israeli notary (with free help from the Ministry of Aliyah), but other sources say English documents need no translation. Ask the counsellor before paying for translations." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: moe_olim_teachers
+    url: "https://poh.education.gov.il/administrative/teaching-entry/jobs-candidacy-teach/new-immigrants-teach/"
+    title: "קליטת עולים חדשים להוראה - תשפ\"ז"
+    publisher: gov_education
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: moe_teacher_booklet_2017
+    url: "https://meyda.education.gov.il/files/staj/MeidaonAcEnglish.pdf"
+    title: "Absorbing New Immigrant Teachers, information booklet"
+    publisher: gov_education
+    kind: official
+    language: en
+    last_updated: 2017-08-27
+    fetched: 2026-12-09
+  - id: nbn_teaching
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/teaching-education/teaching/"
+    title: "Teaching in Elementary and High School"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2024-01-25
+    fetched: 2026-12-09
+  - id: nbn_degree_recognition
+    url: "https://www.nbn.org.il/life-in-israel/employment/degrees-and-licensing/degree-recognition/"
+    title: "Degree Recognition"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-02-02
+    fetched: 2026-12-09
+  - id: knesset_joint_committee_2025_01_20
+    url: "https://fs.knesset.gov.il/25/Committees/25_ptv_5926699.doc"
+    title: "Joint State Control and Aliyah committees protocol, 2025-01-20"
+    publisher: knesset
+    kind: official
+    language: he
+    last_updated: 2025-01-20
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [moe_olim_teachers, moe_teacher_booklet_2017, nbn_teaching]
+  timing: [moe_olim_teachers, moe_teacher_booklet_2017]
+  steps: [moe_olim_teachers, moe_teacher_booklet_2017, nbn_teaching]
+  documents: [moe_olim_teachers, moe_teacher_booklet_2017]
+  where: [moe_olim_teachers, moe_teacher_booklet_2017, nbn_teaching]
+  notes_if: [moe_olim_teachers, moe_teacher_booklet_2017, nbn_teaching, nbn_degree_recognition, knesset_joint_committee_2025_01_20]
+notes_for_review:
+  - fact: applies_if
+    issue: "the two Ministry of Education documents are one publisher; NBN agrees. Applies to all olim statuses (no source distinguishes them)"
+  - fact: timing
+    issue: "no source gives a time; part can be started online before aliyah. The -365 to 365 day window is our placement"
+  - fact: steps
+    issue: "most steps come from Ministry of Education documents only (one publisher); NBN confirms the outline. NBN also says a teacher may start without a licence but must get it during the first year, which the Ministry of Education text doesn't say. The 2017 booklet is stale (contacts, degree-evaluation address, no MoIA route)"
+  - fact: documents
+    issue: "single publisher (Ministry of Education)"
+  - fact: notes_if
+    issue: "translation conflict (C1), shown as a note to ask; the extra-hours rule is from the 2026-27 Ministry of Education page only (the 2017 booklet splits it 8 hours elementary, 6 high school: stale); the seniority translation rule is Ministry of Education only"
+    values:
+      - { value: "Hebrew translation signed by an Israeli notary required", source: moe_olim_teachers }
+      - { value: "no translation needed for English documents", source: nbn_degree_recognition }
+      - { value: "no notarised translation for English, Russian or Ukrainian (Ministry of Education official)", source: knesset_joint_committee_2025_01_20 }
+      - { value: "up to 8 hours in the first two years, up to 6 years from aliyah", source: moe_olim_teachers }
+      - { value: "8 hours elementary, 6 high school", source: moe_teacher_booklet_2017 }

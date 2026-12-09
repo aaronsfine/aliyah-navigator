@@ -1,0 +1,73 @@
+# Facts from docs/research/aliyah-ministry.md (moia_vocational_voucher F1-F2), with the eligibility,
+# window and cap from MoIA procedure 6.116 as read for docs/research/work.md (S7 secs. 5.1-5.3, 8.2.1).
+id: moia_vocational_voucher
+title: { en: "Apply for a Ministry of Aliyah vocational training voucher (optional)" }
+category: work
+summary: { en: "The Ministry of Aliyah and Integration helps pay for a vocational training course for olim who are unemployed or under-employed, whose profession is not in demand, who were referred by an employment centre, or who want to upgrade their skills. You can get it once within 10 years of aliyah." }
+steps:
+  - { en: "Check that you qualify: you need Hebrew at least at ulpan aleph level (or an exemption based on an approved learning disability), and you must be at least 17 when you apply and have been at least 15 when you got your status." }
+  - { en: "Ask your absorption counsellor about your eligibility, or apply in your personal area on the ministry's website with the documents it lists." }
+  - { en: "Choose a course at an institution recognised by the government, or one that commits to helping you find a job." }
+  - { en: "The voucher depends on the ministry's budget, and is approved only once in your eligibility period." }
+# Age: at least 15 when oleh status was received and 17 when applying (MoIA procedure 6.116 s.5.1,
+# work S7); Kol Zchut (aliyah-ministry S9) states the 15+ rule for katin chozer and children of olim.
+# Status date approximated by arrival; the 17+ rule is in the text.
+age_on: arrival
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - { ">=": [{ var: age }, 15] }
+    - or:
+        - { in: [employee, { var: work_situation }] }
+        - { in: [self_employed, { var: work_situation }] }
+        - { in: [not_working, { var: work_situation }] }
+priority: optional
+timing:
+  anchor: arrival
+  # Within 10 years of receiving oleh status (procedure 6.116 s.5.2-5.3; Kol Zchut), as 3652 days.
+  offset_days: { from: 0, to: 3652 }
+  hard_deadline: true
+requires: []
+documents: []
+cost: { en: "The ministry pays up to NIS 7,000, and no more than 80% of the course cost." }
+notes_if:
+  - when: true
+    text: { en: "Olim from Ethiopia have 15 years instead of 10." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: moia_procedure_6116
+    url: "https://www.gov.il/BlobFolder/generalpage/employment_draft/he/61161full.pdf"
+    title: "MoIA procedure 6.116, approval of course participation"
+    publisher: gov_aliyah
+    kind: law
+    language: he
+    last_updated: 2023-12-20
+    fetched: 2026-12-09
+  - id: kz_vocational_voucher
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%A9%D7%AA%D7%AA%D7%A4%D7%95%D7%AA_%D7%91%D7%9E%D7%99%D7%9E%D7%95%D7%9F_%D7%94%D7%9B%D7%A9%D7%A8%D7%94_%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%99%D7%AA_(%D7%95%D7%90%D7%95%D7%A6'%D7%A8%D7%99%D7%9D)_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%95%D7%AA%D7%95%D7%A9%D7%91%D7%99%D7%9D_%D7%97%D7%95%D7%96%D7%A8%D7%99%D7%9D"
+    title: "השתתפות במימון הכשרה מקצועית (ואוצ'רים) לעולים ותושבים חוזרים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-03-11
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [moia_procedure_6116, kz_vocational_voucher]
+  timing: [moia_procedure_6116, kz_vocational_voucher]
+  steps: [kz_vocational_voucher, moia_procedure_6116]
+  cost: [moia_procedure_6116, kz_vocational_voucher]
+  notes_if: [kz_vocational_voucher]
+notes_for_review:
+  - fact: applies_if
+    issue: "sources differ in scope: the procedure sets 17+ when applying and 15+ at status for every eligible group (oleh, ezrach oleh, katin chozer, child of oleh); Kol Zchut states the 15+ rule only for katin chozer and children of olim. The procedure is shown. The Hebrew condition and the work situations (unemployed, under-employed, profession without demand, referred, upgrading skills) are Kol Zchut only; mapping them to employee / self-employed / not working is ours"
+    values:
+      - { value: "all groups: 17+ when applying, 15+ at status", source: moia_procedure_6116 }
+      - { value: "katin chozer and children of olim: status at 15+", source: kz_vocational_voucher }
+  - fact: timing
+    issue: "the sources count 10 years from receiving oleh status; we count from the arrival date, which differs for people who got status in Israel"
+  - fact: steps
+    issue: "single source: applying through the counsellor or the personal area, the Hebrew level and the institution condition and 'subject to budget' are Kol Zchut only (only 'once per eligibility period' is also in the procedure); the gov.il voucher page and document list are unfetchable"
+  - fact: notes_if
+    issue: "single source (Kol Zchut) for the 15-year window for Ethiopian olim"

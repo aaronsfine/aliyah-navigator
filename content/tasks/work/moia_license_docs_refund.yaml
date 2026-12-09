@@ -1,0 +1,108 @@
+# Facts from docs/research/work.md (moia_license_docs_refund F1-F3). Every figure is NBN only; the
+# MoIA PDF that would confirm them (358.pdf) is dead and is not used as a source.
+id: moia_license_docs_refund
+title: { en: "Claim the Ministry of Aliyah refund for certifying or translating licensing documents" }
+category: work
+summary: { en: "If you paid an Israeli notary or an Israeli consulate to certify or translate documents for an Israeli professional licence, the Ministry of Aliyah and Integration can refund part of the cost, if you are below retirement age." }
+steps:
+  - { en: "Keep the receipts for the Israeli notary or consulate fees. Fees for an apostille or a foreign notary are not refunded." }
+  - { en: "After aliyah, bring the receipts to your local Ministry of Aliyah branch and ask for the refund. Costs from up to 2 years before aliyah count." }
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - or:
+        - { in: [physician, { var: regulated_profession }] }
+        - { in: [dentist, { var: regulated_profession }] }
+        - { in: [pharmacist, { var: regulated_profession }] }
+        - { in: [nurse, { var: regulated_profession }] }
+        - { in: [allied_health, { var: regulated_profession }] }
+        - { in: [psychologist, { var: regulated_profession }] }
+        - { in: [social_worker, { var: regulated_profession }] }
+        - { in: [lawyer, { var: regulated_profession }] }
+        - { in: [accountant, { var: regulated_profession }] }
+        - { in: [engineer_or_architect, { var: regulated_profession }] }
+        - { in: [teacher, { var: regulated_profession }] }
+        - { in: [veterinarian, { var: regulated_profession }] }
+        - { in: [other_regulated, { var: regulated_profession }] }
+priority: optional
+timing:
+  anchor: arrival
+  # Only after aliyah (NBN). No source gives a deadline; the end of the window is our placement.
+  offset_days: { from: 0, to: 365 }
+  hard_deadline: false
+requires: []
+documents: []
+where:
+  office: { en: "Your local Ministry of Aliyah and Integration branch" }
+cost: { en: "Refund of up to NIS 4,000." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: nbn_imap_licensing
+    url: "https://www.imap.org.il/licensing-process/"
+    title: "Medical Licensing - IMAP"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+  - id: nbn_nursing
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/nurse/"
+    title: "Nursing"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-08-12
+    fetched: 2026-12-09
+  - id: nbn_psychology_licensing
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/psychology/licensing-overview-psy/"
+    title: "Psychology Licensing Overview"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-06-29
+    fetched: 2026-12-09
+  - id: nbn_lawyer
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/law-government-nonprofit/working-as-a-lawyer-in-israel/"
+    title: "Working as a Lawyer in Israel"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-05-17
+    fetched: 2026-12-09
+  - id: nbn_social_work
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/social-services-mental-health/social-work/"
+    title: "Social Work"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-05-12
+    fetched: 2026-12-09
+  - id: kz_olim_portal
+    url: "https://www.kolzchut.org.il/he/%D7%A2%D7%95%D7%9C%D7%99%D7%9D"
+    title: "עולים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-08-31
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [nbn_imap_licensing, nbn_nursing, nbn_psychology_licensing, nbn_lawyer, nbn_social_work, kz_olim_portal]
+  timing: [nbn_imap_licensing, nbn_nursing, nbn_psychology_licensing, nbn_lawyer, nbn_social_work]
+  steps: [nbn_imap_licensing, nbn_nursing, nbn_psychology_licensing, nbn_lawyer, nbn_social_work]
+  where: [nbn_nursing, nbn_imap_licensing]
+  cost: [nbn_imap_licensing, nbn_nursing, nbn_psychology_licensing, nbn_lawyer, nbn_social_work]
+notes_for_review:
+  - fact: applies_if
+    issue: "Kol Zchut only lists the benefit's title (its linked MoIA PDF, 358.pdf, is dead); the conditions (below retirement age, Israeli notary or consulate fees only) are NBN only. The retirement-age limit is stated in the text, not encoded, because no source in the notes gives the age for this benefit. No source says whether ezrach oleh and katin chozer are included; included here"
+  - fact: timing
+    issue: "single publisher (NBN): only after aliyah, for costs from up to 2 years before. No deadline found; the 365-day window end is our placement"
+  - fact: steps
+    issue: "single publisher (NBN)"
+  - fact: where
+    issue: "single publisher (NBN)"
+  - fact: cost
+    issue: "single publisher (NBN): up to NIS 4,000"
+    values:
+      - { value: "up to NIS 4,000", source: nbn_nursing }

@@ -1,0 +1,83 @@
+# Facts from docs/research/work.md (work_license_allied_health F1-F3). Mostly single source: the
+# Ministry of Health guide pages are unfetchable, so per-profession details stay TODO.
+id: work_license_allied_health
+title: { en: "Get a licence for another health profession (OT, physiotherapy, speech therapy, dietetics, pharmacy, dentistry)" }
+category: work
+summary: { en: "Dentists, pharmacists and paramedical professionals such as occupational therapists, physiotherapists, speech therapists and dietitians need a licence from the Ministry of Health to work in Israel." }
+steps:
+  - { en: "Occupational therapy, physiotherapy, speech therapy and dietetics: your education must be approved and your internship completed. Then you sit a licensing exam, held twice a year (100 multiple-choice questions, pass mark 60; in Hebrew, English or Spanish). You must be in Israel for the exam; you can take it as a tourist with an affidavit signed before an Israeli lawyer." }
+  - { en: "Pharmacy and dentistry: you sit the government licensing exams. The Ministry of Aliyah runs or funds prep courses for them (see the prep-course task); for dentistry there is a list of recognised prep-course providers." }
+  - { en: "TODO: how to open a licensing file for each of these professions, the documents and the fees (Ministry of Health guide pages unfetchable)" }
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - or:
+        - { in: [allied_health, { var: regulated_profession }] }
+        - { in: [pharmacist, { var: regulated_profession }] }
+        - { in: [dentist, { var: regulated_profession }] }
+priority: important
+timing:
+  anchor: arrival
+  # The paramedical exam can be taken as a tourist (NBN); no source gives a time. Our placement.
+  offset_days: { from: -365, to: 365 }
+  hard_deadline: false
+requires: []
+documents: [doc_foreign_degree_verified_copies]
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: nbn_allied_health_license
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/allied-health-professions/therapy/obtaining-license/"
+    title: "Obtaining a License (OT, PT, speech, dietitian)"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-02-23
+    fetched: 2026-12-09
+  - id: moia_procedure_6116
+    url: "https://www.gov.il/BlobFolder/generalpage/employment_draft/he/61161full.pdf"
+    title: "MoIA procedure 6.116, approval of course participation"
+    publisher: gov_aliyah
+    kind: law
+    language: he
+    last_updated: 2023-12-20
+    fetched: 2026-12-09
+  - id: kz_prep_pharmacy
+    url: "https://www.kolzchut.org.il/he/%D7%A7%D7%95%D7%A8%D7%A1_%D7%94%D7%9B%D7%A0%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%9C%D7%A7%D7%A8%D7%90%D7%AA_%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%AA_%D7%94%D7%A8%D7%99%D7%A9%D7%95%D7%99_%D7%94%D7%9E%D7%9E%D7%A9%D7%9C%D7%AA%D7%99%D7%95%D7%AA_%D7%91%D7%A8%D7%95%D7%A7%D7%97%D7%95%D7%AA"
+    title: "קורס הכנה לעולים לקראת בחינות הרישוי הממשלתיות ברוקחות"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-08-14
+    fetched: 2026-12-09
+  - id: kz_prep_dentistry
+    url: "https://www.kolzchut.org.il/he/%D7%A7%D7%95%D7%A8%D7%A1_%D7%94%D7%9B%D7%A0%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%9C%D7%A7%D7%A8%D7%90%D7%AA_%D7%91%D7%97%D7%99%D7%A0%D7%AA_%D7%94%D7%A8%D7%99%D7%A9%D7%95%D7%99_%D7%94%D7%9E%D7%9E%D7%A9%D7%9C%D7%AA%D7%99%D7%AA_%D7%91%D7%A8%D7%A4%D7%95%D7%90%D7%AA_%D7%A9%D7%99%D7%A0%D7%99%D7%99%D7%9D"
+    title: "קורס הכנה לעולים לקראת בחינת הרישוי הממשלתית ברפואת שיניים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-08-13
+    fetched: 2026-12-09
+  - id: nbn_degree_recognition
+    url: "https://www.nbn.org.il/life-in-israel/employment/degrees-and-licensing/degree-recognition/"
+    title: "Degree Recognition"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-02-02
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [moia_procedure_6116, nbn_allied_health_license]
+  timing: [nbn_allied_health_license]
+  steps: [nbn_allied_health_license, kz_prep_pharmacy, kz_prep_dentistry]
+  documents: [nbn_degree_recognition]
+notes_for_review:
+  - fact: applies_if
+    issue: "procedure 6.116 (appendix 2) names the Ministry of Health as the licensing body for dentists and paramedical professions; it doesn't describe the licensing route, so the selection rests on it plus NBN"
+  - fact: timing
+    issue: "no source gives a time; the -365 to 365 day window is our placement (NBN: the paramedical exam can be taken as a tourist)"
+  - fact: steps
+    issue: "single source per profession: the paramedical exam details are NBN only; the pharmacy and dentistry exams are Kol Zchut only; the file-opening steps are TODO (Ministry of Health guide pages unfetchable)"
+  - fact: documents
+    issue: "no source lists the documents for these professions; the degree copies are a general requirement from NBN"

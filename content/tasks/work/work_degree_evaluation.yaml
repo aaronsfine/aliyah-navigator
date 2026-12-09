@@ -1,0 +1,117 @@
+# Facts from docs/research/work.md (work_degree_evaluation F1-F8). Conflict C1 (translation).
+id: work_degree_evaluation
+title: { en: "Have your foreign academic degree evaluated (shkilat to'ar)" }
+category: work
+summary: { en: "If you have an academic degree from abroad, you can have it evaluated to get an official Israeli equivalence. It matters mainly for rank and pay in the public sector, and some private employers ask for it too. Olim who made aliyah from 1 January 2025 apply to the Ministry of Aliyah and Integration; earlier olim apply to the Ministry of Education." }
+steps:
+  - { en: "Find out which ministry handles your request: the Ministry of Aliyah and Integration if your aliyah was on or after 1 January 2025, otherwise the Ministry of Education." }
+  - { en: "Gather your diplomas and a separate transcript from every institution that gave you credits. If you started university after August 2000, add your high-school diploma." }
+  - { en: "Have copies certified as true to the original, by an Israeli lawyer or free of charge by a Ministry of Aliyah absorption adviser." }
+  - { en: "Translation rules are unclear (sources disagree, see the note), so check with the ministry before paying for translations." }
+  - { en: "Apply online: through your personal area on the Ministry of Aliyah website, or, for the Ministry of Education, through its own online system on its students portal. If you are a public-sector candidate on the Ministry of Education route, your employer or HR department also sends a confirmation through a gov.il form." }
+  - { en: "Ministry of Education route: if your request is rejected, you can appeal online within 45 days, with your reasons and documents. Missing documents must be supplied within 30 days; the decision is due within 90 days (it can be extended) and is final, after which only the Labour Court remains." }
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - { "==": [{ var: has_foreign_degree }, "yes"] }
+priority: important
+timing:
+  anchor: arrival
+  # No source gives a time; recommended, not a deadline. The window is our placement.
+  offset_days: { from: 0, to: 365 }
+  hard_deadline: false
+requires: []
+documents: [doc_foreign_degree_verified_copies]
+where:
+  office: { en: "Online only: the Ministry of Aliyah and Integration personal area (aliyah from 1 January 2025), or the Ministry of Education's degree-evaluation system (earlier aliyah)" }
+notes_if:
+  - when: { ">=": [{ var: arrival_date }, "2025-01-01"] }
+    text: { en: "Your aliyah is from 2025 onward, so you apply to the Ministry of Aliyah and Integration. NBN says it aims to decide within 45 working days of your submission." }
+  - when: { "<": [{ var: arrival_date }, "2025-01-01"] }
+    text: { en: "Your aliyah was before 2025, so you apply to the Ministry of Education. In January 2025 the ministry reported a large backlog and long waits, so expect it to take a while." }
+  - when: true
+    text: { en: "The Ministry of Health does not recognise online degrees in medical or paramedical fields, and the Ministry of Education treats professional doctorates (such as DPT or OTD) as master's degrees." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: nbn_degree_recognition
+    url: "https://www.nbn.org.il/life-in-israel/employment/degrees-and-licensing/degree-recognition/"
+    title: "Degree Recognition"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-02-02
+    fetched: 2026-12-09
+  - id: moe_olim_teachers
+    url: "https://poh.education.gov.il/administrative/teaching-entry/jobs-candidacy-teach/new-immigrants-teach/"
+    title: "קליטת עולים חדשים להוראה - תשפ\"ז"
+    publisher: gov_education
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: knesset_aliyah_committee_2025_01_07
+    url: "https://fs.knesset.gov.il/25/Committees/25_ptv_5513832.doc"
+    title: "Aliyah Committee protocol 247, 2025-01-07 (waiting times for degree evaluation)"
+    publisher: knesset
+    kind: official
+    language: he
+    last_updated: 2025-01-07
+    fetched: 2026-12-09
+  - id: knesset_joint_committee_2025_01_20
+    url: "https://fs.knesset.gov.il/25/Committees/25_ptv_5926699.doc"
+    title: "Joint State Control and Aliyah committees protocol, 2025-01-20"
+    publisher: knesset
+    kind: official
+    language: he
+    last_updated: 2025-01-20
+    fetched: 2026-12-09
+  - id: moe_degree_appeal_procedure
+    url: "https://meyda.education.gov.il/files/PortalTalmidim/appeal-proc-div-evaluation-deg.pdf"
+    title: "נוהל ערעור על החלטות הגף להערכת תארים"
+    publisher: gov_education
+    kind: law
+    language: he
+    last_updated: 2025-03-19
+    fetched: 2026-12-09
+    translation_url: "https://meyda.education.gov.il/files/PortalTalmidim/appeal-proc-div-evaluation-deg-eng.pdf"
+  - id: moe_degree_evaluation
+    url: "https://students.education.gov.il/towards-academic-studies/academic-degrees-evaluation"
+    title: "הערכת תארים אקדמיים מחו\"ל"
+    publisher: gov_education
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: nbn_nursing
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/nurse/"
+    title: "Nursing"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-08-12
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [nbn_degree_recognition, moe_olim_teachers, knesset_aliyah_committee_2025_01_07, knesset_joint_committee_2025_01_20]
+  steps: [nbn_degree_recognition, moe_olim_teachers, knesset_joint_committee_2025_01_20, moe_degree_appeal_procedure, moe_degree_evaluation]
+  documents: [nbn_degree_recognition, knesset_joint_committee_2025_01_20]
+  where: [nbn_degree_recognition, moe_olim_teachers, moe_degree_evaluation]
+  notes_if: [nbn_degree_recognition, nbn_nursing, knesset_aliyah_committee_2025_01_07, knesset_joint_committee_2025_01_20]
+notes_for_review:
+  - fact: applies_if
+    issue: "no fetched source says whether ezrach oleh and katin chozer count as olim for the MoIA degree-evaluation unit (they are olim under MoIA rules generally, procedure 6.116 s.5.1); included here. The 1.1.2025 split counts from the aliyah (status) date; the notes use the arrival date"
+  - fact: timing
+    issue: "missing: no source gives a time to apply; the 0-365 day window is our placement (recommended, not a deadline)"
+  - fact: steps
+    issue: "sources disagree on translation (conflict C1); the step tells the user to check. The appeal rules (45 days, 30 days, 90 days) come from the Ministry of Education procedure only. The MoIA service page (documents, fees) is unfetchable"
+    values:
+      - { value: "no translation for English, Arabic, Ukrainian or Russian documents (Ministry of Education route)", source: nbn_degree_recognition }
+      - { value: "no notarised translation needed for English, Russian or Ukrainian (Ministry of Education official, Jan 2025)", source: knesset_joint_committee_2025_01_20 }
+      - { value: "Hebrew translation signed by an Israeli notary required", source: moe_olim_teachers }
+  - fact: documents
+    issue: "the high-school diploma rule and one transcript per institution are NBN only; certification by an Israeli lawyer or a MoIA adviser is NBN plus a Ministry of Education official's statement in a Knesset protocol"
+  - fact: notes_if
+    issue: "single source: the 45-working-day MoIA decision time and the online-degree rules are NBN only (two NBN pages, one publisher); the backlog is from Knesset protocols of January 2025 and may be out of date"
+    values:
+      - { value: "MoIA decision within 45 working days", source: nbn_degree_recognition }

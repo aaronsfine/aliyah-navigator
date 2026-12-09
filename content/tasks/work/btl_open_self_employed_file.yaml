@@ -1,0 +1,82 @@
+# Facts from docs/research/bituach-leumi.md (btl_open_self_employed_file F1-F5). Kept separate from
+# tax_open_business_file (inventory reconciliation) and anchored on it: the file may open
+# automatically after the tax registration.
+id: btl_open_self_employed_file
+title: { en: "Check that Bituach Leumi opened your self-employed file" }
+category: work
+summary: { en: "When you start working as self-employed, you must be registered as self-employed with Bituach Leumi (National Insurance) and pay advance contributions. Registering and paying on time are conditions for benefits such as work-injury, maternity and dependants' benefits." }
+steps:
+  - { en: "If you registered as an osek patur with the Tax Authority, your Bituach Leumi file may have been opened in the same process. Check that you received an advance-payment booklet from Bituach Leumi." }
+  - { en: "If not, report the start of your self-employment on form 6101, online or on paper at the branch near your home or business, or send Bituach Leumi a written notice. Bituach Leumi then sends you an advance-payment booklet." }
+  - { en: "Bituach Leumi counts you as self-employed if you work in your business 20 or more hours a week on average, or earn more than NIS 6,885 a month, or work 12 or more hours a week and earn more than NIS 2,065 (2026 figures). Otherwise your income counts as non-work income." }
+  - { en: "Self-employed people are not insured for unemployment benefit." }
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - { in: [self_employed, { var: work_situation }] }
+priority: critical
+timing:
+  anchor: task:tax_open_business_file
+  # "When the self-employed work begins" (Kol Zchut S33); the tax registration is due by the same day.
+  offset_days: { from: 0, to: 0 }
+  hard_deadline: true
+requires: []
+documents: [doc_btl_form_6101]
+where:
+  office: { en: "Bituach Leumi: form 6101 online, or the branch near your home or business" }
+cost: { en: "2026 rates from age 18 to retirement age: 7.7% (4.47% national insurance plus 3.23% health) on monthly income up to NIS 7,703, then 18% (12.83% plus 5.17%) up to NIS 51,910. If your income is under NIS 3,442 a month, you pay on that minimum." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: kz_btl_self_employed_file
+    url: "https://www.kolzchut.org.il/he/%D7%A4%D7%AA%D7%99%D7%97%D7%AA_%D7%AA%D7%99%D7%A7_%D7%A2%D7%95%D7%A1%D7%A7_%D7%A2%D7%A6%D7%9E%D7%90%D7%99_%D7%91%D7%9E%D7%95%D7%A1%D7%93_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99"
+    title: "פתיחת תיק עוסק עצמאי במוסד לביטוח לאומי"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-03-19
+    fetched: 2026-12-09
+  - id: btl_self_employed_rates
+    url: "https://www.btl.gov.il/Insurance/National%20Insurance/type_list/Self_Employed/Pages/rates.aspx"
+    title: "שיעורי דמי הביטוח - עובד עצמאי"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: btl_unemployment_eligibility
+    url: "https://www.btl.gov.il/benefits/Unemployment/Pages/zakaut.aspx"
+    title: "תנאי הזכאות - אבטלה"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+    translation_url: "https://www.btl.gov.il/English%20Homepage/Benefits/Unemployment%20Insurance/Pages/Conditionsofeligibility.aspx"
+fact_sources:
+  applies_if: [kz_btl_self_employed_file]
+  timing: [kz_btl_self_employed_file]
+  steps: [kz_btl_self_employed_file, btl_unemployment_eligibility]
+  documents: [kz_btl_self_employed_file]
+  where: [kz_btl_self_employed_file]
+  cost: [btl_self_employed_rates]
+notes_for_review:
+  - fact: applies_if
+    issue: "single source: the 2026 definition of self-employed (hours and income thresholds) is Kol Zchut only; no source says whether ezrach oleh and katin chozer are treated differently (none suggests so)"
+    values:
+      - { value: "20+ hours a week, or above NIS 6,885 a month, or 12+ hours and above NIS 2,065", source: kz_btl_self_employed_file }
+  - fact: timing
+    issue: "single source (Kol Zchut): register when self-employed work begins; benefits depend on registering on time. Placing it with the tax registration is our reading"
+    values:
+      - { value: "when the self-employed work begins", source: kz_btl_self_employed_file }
+  - fact: steps
+    issue: "single source: form 6101, the advance-payment booklet and the automatic opening with an osek patur file are Kol Zchut only (only 'not insured for unemployment' is confirmed by Bituach Leumi)"
+  - fact: documents
+    issue: "single source (Kol Zchut) for using form 6101"
+  - fact: where
+    issue: "single source (Kol Zchut)"
+  - fact: cost
+    issue: "single source: the 2026 rates are from the Bituach Leumi rates page only"
+    values:
+      - { value: "7.7% up to NIS 7,703; 18% up to NIS 51,910; minimum base NIS 3,442 (2026)", source: btl_self_employed_rates }

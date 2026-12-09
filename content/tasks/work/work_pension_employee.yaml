@@ -1,0 +1,84 @@
+# Facts from docs/research/banking.md (work_pension_employee F1-F5). Per the inventory, only the
+# law-backed facts are used (coverage, waiting period, rates, contribution base, 60-day choice).
+# Left out as single-source (Kol Zchut only): joining forms (F6), the default-fund list (F7),
+# the fee rule (F8), where to complain (F9) and the 2026 average-wage figure (F4).
+id: work_pension_employee
+title: { en: "Choose your pension fund within 60 days of starting a job" }
+category: work
+summary: { en: "Almost every employee in Israel must be insured in a pension plan, with contributions from both you and your employer. Within 60 days of starting a job, tell your employer in writing which pension fund you choose; if you don't, your employer picks one for you." }
+steps:
+  - { en: "When you start a job, tell your employer in writing, within 60 days, which pension fund (or provident fund) you choose. If you don't, the employer insures you in a new comprehensive pension fund it chooses, from the date you become entitled." }
+  - { en: "You may choose any fund and switch funds later. Your employer may not make its contributions depend on your picking a particular fund." }
+  - { en: "Know when payments start: you are entitled after 6 months of work (the waiting period). If you already have pension insurance when you are hired, you are entitled from your first day; the order doesn't define that insurance, so don't assume a pension plan abroad counts. Your employer pays in after 3 months of work or at the end of the tax year, whichever comes first, back-dated to your first day." }
+  - { en: "Check your payslip. Since 2017 the minimum is 6% from you and 6.5% from your employer for savings, plus at least 6% from your employer for severance (18.5% in total). They are calculated on your salary or on the national average wage, whichever is lower, unless your contract sets a higher base." }
+# Ages: women from 20, men from 21, while employed (extension order 2011 s.4(a)(7), banking S2;
+# Kol Zchut S1). Measured now: see docs/research/questions.md, age thresholds table.
+age_on: today
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - { in: [employee, { var: work_situation }] }
+    - or:
+        - and: [{ "==": [{ var: sex }, female] }, { ">=": [{ var: age }, 20] }]
+        - and: [{ "==": [{ var: sex }, male] }, { ">=": [{ var: age }, 21] }]
+priority: important
+timing:
+  anchor: arrival
+  # 60 days from starting work (extension order s.3(a)(1); Kol Zchut). The start of work is not
+  # asked, so the window assumes a job that starts on arrival; the text says "from starting a job".
+  offset_days: { from: 0, to: 60 }
+  hard_deadline: false
+requires: []
+documents: []
+notes_if:
+  - when: true
+    text: { en: "The order does not apply if you already have a better pension arrangement (since 2014, at least 17.5% contributions) under a collective agreement, your contract or another extension order, or if you retired at the mandatory retirement age and receive a pension." }
+verification: source_checked
+verified_by: null
+last_verified: null
+sources:
+  - id: pension_extension_order_2011
+    url: "https://www.gov.il/BlobFolder/guide/labor-wage/he/workers-rights_working-conditions_pension_H096.pdf"
+    title: "צו הרחבה (נוסח משולב) לפנסיה חובה, י\"פ 6302"
+    publisher: gov_labor
+    kind: law
+    language: he
+    last_updated: 2011-09-27
+    fetched: 2026-12-09
+  - id: pension_increase_order_2016
+    url: "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/extention-order-pension-insurance-2016/he/extention-order-pension-insurance-2016.pdf"
+    title: "צו הרחבה בדבר הגדלת ההפרשות לביטוח פנסיוני במשק"
+    publisher: gov_labor
+    kind: law
+    language: he
+    last_updated: 2016-05-23
+    fetched: 2026-12-09
+  - id: provident_funds_law
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A4%D7%99%D7%A7%D7%95%D7%97_%D7%A2%D7%9C_%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D_%D7%A4%D7%99%D7%A0%D7%A0%D7%A1%D7%99%D7%99%D7%9D_(%D7%A7%D7%95%D7%A4%D7%95%D7%AA_%D7%92%D7%9E%D7%9C)"
+    title: "חוק הפיקוח על שירותים פיננסיים (קופות גמל), התשס\"ה-2005 (sec. 20)"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-08-10
+    fetched: 2026-12-09
+  - id: kz_pension_employees
+    url: "https://www.kolzchut.org.il/he/%D7%97%D7%95%D7%91%D7%AA_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%A4%D7%A0%D7%A1%D7%99%D7%95%D7%A0%D7%99_%D7%9C%D7%A2%D7%95%D7%91%D7%93%D7%99%D7%9D"
+    title: "חובת ביטוח פנסיוני לעובדים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-10-04
+    fetched: 2026-12-09
+  - id: nbn_employee_benefits
+    url: "https://www.nbn.org.il/life-in-israel/employment/employee-rights-and-benefits/employee-benefits/"
+    title: "Employee Benefits"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-08-13
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [pension_extension_order_2011, kz_pension_employees]
+  timing: [pension_extension_order_2011, provident_funds_law, kz_pension_employees]
+  steps: [pension_extension_order_2011, pension_increase_order_2016, provident_funds_law, kz_pension_employees, nbn_employee_benefits]
+  notes_if: [pension_extension_order_2011, kz_pension_employees]

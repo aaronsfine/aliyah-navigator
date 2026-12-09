@@ -1,0 +1,60 @@
+# Facts from docs/research/banking.md (work_pension_self_employed F1-F4). Per the inventory, the
+# 2026 NIS thresholds and the early-retirement age (60) are Kol Zchut only, so they are not stated
+# as numbers, and the "how to open a fund" steps (F5) and fund fees (F6) are left out.
+id: work_pension_self_employed
+title: { en: "Deposit the mandatory self-employed pension by 31 December" }
+category: work
+summary: { en: "If you are self-employed, the law requires you to pay a minimum share of your income into a pension fund each tax year, no later than 31 December. The duty starts once you have been registered with VAT for 6 months, so in the year you first register it applies only if you registered by the end of June." }
+steps:
+  - { en: "The payments must go into a pension fund that pays a monthly pension (a kitzba fund)." }
+  - { en: "Each tax year, pay in at least 4.45% of the part of your income up to half the national average wage, and 12.55% of the part between half and the full average wage. Nothing is required on income above the average wage." }
+  - { en: "If you are also an employee, the amounts paid into a pension for you as an employee (your share and your employer's) are subtracted from what you must pay." }
+  - { en: "Pay by 31 December of the tax year. Late payments don't count back towards your pension rights for that year." }
+# Age: 21+ at the end of the tax year (Economic Efficiency Law 2017-2018 ch. B ss.2-4, banking S6;
+# Kol Zchut S7). The upper limit (early-retirement age) and the 55+ rule are in the text only.
+age_on: { base: today, month_day: "12-31" }
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - { in: [self_employed, { var: work_situation }] }
+    - { ">=": [{ var: age }, 21] }
+priority: critical
+timing:
+  anchor: fixed_date
+  # 31 December of the tax year (Economic Efficiency Law s.3(c),(d); Kol Zchut). The first possible
+  # deadline is 31 December of the arrival year; the note explains when it is a year later.
+  fixed_date: { month_day: "12-31" }
+  offset_days: { from: -183, to: 0 }
+  hard_deadline: true
+requires: [tax_open_business_file]
+documents: []
+notes_if:
+  - when: true
+    text: { en: "The duty does not apply for a tax year if, at the end of that year, you have reached early-retirement age or have been registered with VAT for less than 6 months since you first registered. So if you open your business from July onward, your first deadline is 31 December of the following year. It also never applies to anyone who was 55 or older when the law took effect. Osek patur and osek murshe are treated the same." }
+  - when: true
+    text: { en: "If you don't pay and your income is above 12 times the minimum wage, you get a warning by registered post. Paying the shortfall within 90 days avoids the fine; otherwise the fine is NIS 500, indexed every 1 January." }
+verification: source_checked
+verified_by: null
+last_verified: null
+sources:
+  - id: economic_efficiency_law_2017
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%94%D7%AA%D7%99%D7%99%D7%A2%D7%9C%D7%95%D7%AA_%D7%94%D7%9B%D7%9C%D7%9B%D7%9C%D7%99%D7%AA_(%D7%AA%D7%99%D7%A7%D7%95%D7%A0%D7%99_%D7%97%D7%A7%D7%99%D7%A7%D7%94_%D7%9C%D7%94%D7%A9%D7%92%D7%AA_%D7%99%D7%A2%D7%93%D7%99_%D7%94%D7%AA%D7%A7%D7%A6%D7%99%D7%91_%D7%9C%D7%A9%D7%A0%D7%95%D7%AA_%D7%94%D7%AA%D7%A7%D7%A6%D7%99%D7%91_2017_%D7%95-2018)"
+    title: "חוק ההתייעלות הכלכלית 2017-2018, ch. B (secs. 2-8)"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-12-08
+    fetched: 2026-12-09
+  - id: kz_self_employed_pension
+    url: "https://www.kolzchut.org.il/he/%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%A4%D7%A0%D7%A1%D7%99%D7%95%D7%A0%D7%99_%D7%9C%D7%A2%D7%95%D7%91%D7%93_%D7%A2%D7%A6%D7%9E%D7%90%D7%99"
+    title: "ביטוח פנסיוני לעובד עצמאי"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-11-15
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [economic_efficiency_law_2017, kz_self_employed_pension]
+  timing: [economic_efficiency_law_2017, kz_self_employed_pension]
+  steps: [economic_efficiency_law_2017, kz_self_employed_pension]
+  notes_if: [economic_efficiency_law_2017, kz_self_employed_pension]

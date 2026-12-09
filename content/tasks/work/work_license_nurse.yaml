@@ -1,0 +1,92 @@
+# Facts from docs/research/work.md (work_license_nurse F1-F5). Conflict C3: the Ministry of Health
+# circular 251/2026 (procedure text) wins for the conditions it states; NBN's differing points are
+# listed for review.
+id: work_license_nurse
+title: { en: "Get recognised and licensed as a nurse" }
+category: work
+summary: { en: "To work as a nurse in Israel you need professional recognition from the Ministry of Health's Nursing Administration and then a licence after a government exam. Under a temporary rule in force until 1 April 2028, you must apply within 10 years of finishing your nursing studies, or of your last work as a nurse abroad." }
+steps:
+  - { en: "Check the conditions of the temporary rule: you are 18 or older, an Israeli citizen with an oleh certificate, have a matriculation certificate (or a recognised equivalent or a degree), and completed nursing studies. Either your studies ended in the last 10 years, or you worked as a nurse abroad for at least 18 months in a row within the last 10 years (proved by an employer letter)." }
+  - { en: "Apply in time: the Nursing Administration does not examine requests made more than 10 years after you finished your studies or last worked as a nurse, and a file that lapses cannot be reopened. Your right to sit the exam is also limited in time." }
+  - { en: "Open a file and upload your documents in the Ministry of Health professional-status portal (you can do this before aliyah), and also send certified copies." }
+  - { en: "The Nursing Administration may ask you to take extra courses. After approval, take a short course on the Israeli health system (law, the health system, emergencies), then sit the government licensing exam." }
+# Age: 18+ (Ministry of Health circular 251/2026, work S23). Measured now.
+age_on: today
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - { in: [nurse, { var: regulated_profession }] }
+    - { ">=": [{ var: age }, 18] }
+priority: important
+timing:
+  anchor: arrival
+  # The 10-year limit counts from the end of studies or work, which we don't ask. The file can be
+  # opened before aliyah (NBN). The window is our placement.
+  offset_days: { from: -365, to: 365 }
+  hard_deadline: false
+requires: []
+documents: [doc_foreign_degree_verified_copies, doc_foreign_license_good_standing, doc_professional_experience_letters, doc_teudat_oleh]
+notes_if:
+  - when: true
+    text: { en: "You can take the exam in Hebrew, Arabic, English, Russian, French or Spanish. If you don't take it in Hebrew, you must prove your Hebrew within 3 years of passing (for example ulpan level Gimel with 70 or more, or a recognised medical Hebrew course or Hebrew test with 65 or more); until then you work on a temporary permit, and if you don't prove it you must sit the exam again." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: moh_circular_251_2026
+    url: "https://www.gov.il/BlobFolder/policy/nd251-2026/he/files_circulars_nd_nd251-2026.pdf"
+    title: "MoH Nursing Administration circular 251/2026, recognition of olim nurses (temporary provision)"
+    publisher: gov_health
+    kind: law
+    language: he
+    last_updated: 2026-03-22
+    fetched: 2026-12-09
+  - id: nbn_nursing
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/nurse/"
+    title: "Nursing"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-08-12
+    fetched: 2026-12-09
+  - id: nbn_nursing_exam_prereqs
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/licensing-exam/"
+    title: "Prerequisites for Taking the Licensing Exam"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-03-25
+    fetched: 2026-12-09
+  - id: nbn_nursing_checklist
+    url: "https://www.imap.org.il/wp-content/uploads/2025/11/Document-Checklist_Nursing-19-11-25.pdf"
+    title: "Nursing document checklist incl. Ministry of Health questionnaire"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2025-11-19
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [moh_circular_251_2026]
+  timing: [moh_circular_251_2026, nbn_nursing]
+  steps: [moh_circular_251_2026, nbn_nursing, nbn_nursing_exam_prereqs, nbn_nursing_checklist]
+  documents: [nbn_nursing, nbn_nursing_checklist]
+  notes_if: [moh_circular_251_2026, nbn_nursing]
+notes_for_review:
+  - fact: applies_if
+    issue: "single source: the conditions (18+, oleh certificate, matriculation, the 10-year / 18-month windows) come only from circular 251/2026; NBN does not mention the windows (conflict C3). The circular speaks of a citizen with an oleh certificate; whether ezrach oleh and katin chozer (who get a Teudat Zakaut) qualify is not stated; included here"
+    values:
+      - { value: "studies ended within 10 years, or 18 consecutive months' nursing work abroad within 10 years", source: moh_circular_251_2026 }
+  - fact: timing
+    issue: "the 10-year limit counts from the end of studies or work, not from aliyah, and can't be placed; the -365 to 365 day window is our placement"
+  - fact: steps
+    issue: "sources disagree (conflict C3); the circular is shown. NBN says that after a temporary licence you must work a full year full-time before the permanent licence, and that the exam is held four times a year with a practical exam for olim with 3+ years' experience; the circular says the permanent certificate follows passing the exam (in Hebrew or with Hebrew proof), with no full-year condition"
+    values:
+      - { value: "permanent licence only after a full year of full-time work on a temporary licence", source: nbn_nursing }
+      - { value: "permanent certificate after passing the exam, with Hebrew proof; no full-year condition", source: moh_circular_251_2026 }
+  - fact: documents
+    issue: "single publisher (NBN)"
+  - fact: notes_if
+    issue: "the accepted Hebrew proofs differ: NBN also accepts a Hebrew bagrut with 60, which the circular does not list; the circular's list is shown"
+    values:
+      - { value: "ulpan Gimel 70+, MoIA/MoE medical Hebrew 65+, YAEL/YAELNET 65+, MoE Hebrew test 65+", source: moh_circular_251_2026 }
+      - { value: "also Hebrew bagrut 60", source: nbn_nursing }
