@@ -68,8 +68,8 @@
    checklist, progress in localStorage, "Clear my data", "Unverified" badges, print view.
 4. M4: polish and trust. ICS export, "last verified" display, disclaimer, accessibility, mobile, Hebrew/RTL.
 5. M5: content tooling. Authoring guide, staleness report, optional spreadsheet → YAML import.
-- C1: real content (in progress). Sourced tasks and documents, docs/sources.md,
-  docs/content-inventory.md, docs/content-conflicts.md, independent audit.
+- C1: real content. Done, awaiting review. Sourced tasks and documents, docs/sources.md,
+  docs/content-inventory.md, docs/content-conflicts.md, docs/gov-il-pages.md, docs/content-audit.md.
 
 ## Commands
 
