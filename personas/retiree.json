@@ -1,7 +1,19 @@
 {
   "today": "2026-12-09",
   "answers": {
-    "arrival_date": "2027-03-01", "aliyah_basis": "todo_status_2", "birth_year": 1958, "has_partner": true,
-    "children": [], "work_situation": ["retired"], "shipping": ["household_goods"]
+    "arrival_date": "2027-03-01",
+    "aliyah_basis": "oleh",
+    "birth_year": 1958,
+    "sex": "male",
+    "marital_status": "married",
+    "children": [],
+    "work_situation": [
+      "retired"
+    ],
+    "has_foreign_income_or_assets": "yes",
+    "housing_situation": "own_home",
+    "shipping": "household_goods",
+    "car_plan": "buy_new_in_israel",
+    "has_foreign_license": true
   }
 }

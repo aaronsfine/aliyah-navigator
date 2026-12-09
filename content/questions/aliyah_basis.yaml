@@ -1,15 +1,18 @@
 id: aliyah_basis
 order: 2
 text: { en: "Which best describes your immigration status?" }
-help: { en: "If you are not sure, choose \"Not sure\". Tasks that depend on this will be marked \"might apply\"." }
+help: { en: "The Ministry of Aliyah and Integration decides your status for benefits; your citizenship and your benefits status can differ. If you are not sure, choose \"Not sure\": tasks that depend on it will be marked \"might apply\"." }
 type: single
 required: true
 sensitive: false
-# PLACEHOLDER status categories. Replace the todo_status_* options with the categories from
-# official sources (values are ids used by rules; labels are shown to the user).
-# "unsure" is product wording, not a status category.
+# Categories from docs/research/status-ids.md (status_categories) and docs/research/questions.md:
+# oleh: Law of Return ss.1-4A (incl. family members under 4A; adult children making aliyah with
+#   their parents; former A/1 holders now making aliyah). ezrach_oleh: Citizenship Law s.4(a)(2), NBN.
+# katin_chozer: NBN (the ministry's definition page could not be fetched).
+# not_covered: returning residents and others are out of scope for v1 (owner decision).
 options:
-  - { value: todo_status_1, label: { en: "TODO: status category from an official source" } }
-  - { value: todo_status_2, label: { en: "TODO: status category from an official source" } }
-  - { value: todo_status_3, label: { en: "TODO: status category from an official source" } }
+  - { value: oleh, label: { en: "New immigrant (oleh) under the Law of Return, including a family member of a Jew" } }
+  - { value: ezrach_oleh, label: { en: "Israeli citizen born abroad, coming to live in Israel for the first time (ezrach oleh)" } }
+  - { value: katin_chozer, label: { en: "Israeli citizen who left Israel as a child with a parent and is coming back (katin chozer)" } }
+  - { value: not_covered, label: { en: "Something else (returning resident, temporary resident, other): not covered yet" } }
   - { value: unsure, label: { en: "Not sure" }, unknown: true }

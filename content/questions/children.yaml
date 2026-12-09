@@ -1,5 +1,5 @@
 id: children
-order: 5
+order: 7
 text: { en: "Are you moving with children? Add each child; the birth year is optional." }
 help: { en: "Optional. A child's birth year is only used to find age-dependent tasks." }
 type: year_list

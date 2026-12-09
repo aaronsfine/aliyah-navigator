@@ -1,0 +1,11 @@
+id: us_person
+order: 15
+text: { en: "Are you a US citizen or US tax resident?" }
+help: { en: "Optional." }
+type: single
+required: false
+sensitive: true
+options:
+  - { value: "yes", label: { en: "Yes" } }
+  - { value: "no", label: { en: "No" } }
+  - { value: unsure, label: { en: "Not sure" }, unknown: true }

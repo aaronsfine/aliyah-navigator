@@ -1,0 +1,12 @@
+id: car_plan
+order: 18
+text: { en: "Do you plan to bring a car from abroad or buy a new one in Israel?" }
+help: { en: "Optional." }
+type: single
+required: false
+sensitive: false
+options:
+  - { value: import_car, label: { en: "Bring a car or motorcycle from abroad" } }
+  - { value: buy_new_in_israel, label: { en: "Buy a new car in Israel" } }
+  - { value: no_car, label: { en: "Neither" } }
+  - { value: unsure, label: { en: "Not sure yet" }, unknown: true }

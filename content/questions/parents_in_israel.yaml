@@ -1,0 +1,14 @@
+id: parents_in_israel
+order: 20
+text: { en: "Do your parents live in Israel?" }
+help: { en: "Optional. Used for lone-soldier status if you serve in the army." }
+type: single
+required: false
+sensitive: false
+# Shown to people under 28 on arrival (the IDF's draft and volunteer ages, docs/research/army.md S2),
+# or whose birth year was skipped.
+show_if: { "<": [{ var: age }, 28] }
+options:
+  - { value: "yes", label: { en: "Yes" } }
+  - { value: "no", label: { en: "No" } }
+  - { value: unsure, label: { en: "Not sure" }, unknown: true }

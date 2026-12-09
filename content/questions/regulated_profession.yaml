@@ -1,0 +1,22 @@
+id: regulated_profession
+order: 10
+text: { en: "Do you work in a profession that needs an Israeli licence? Select all that apply." }
+help: { en: "Optional." }
+type: multi
+required: false
+sensitive: false
+options:
+  - { value: physician, label: { en: "Physician" } }
+  - { value: dentist, label: { en: "Dentist" } }
+  - { value: pharmacist, label: { en: "Pharmacist" } }
+  - { value: nurse, label: { en: "Nurse" } }
+  - { value: allied_health, label: { en: "Other health profession (e.g. physiotherapy, occupational or speech therapy, dietitian)" } }
+  - { value: psychologist, label: { en: "Psychologist" } }
+  - { value: social_worker, label: { en: "Social worker" } }
+  - { value: lawyer, label: { en: "Lawyer" } }
+  - { value: accountant, label: { en: "Accountant (CPA)" } }
+  - { value: engineer_or_architect, label: { en: "Engineer or architect" } }
+  - { value: teacher, label: { en: "Teacher" } }
+  - { value: veterinarian, label: { en: "Veterinarian" } }
+  - { value: other_regulated, label: { en: "Another licensed profession" } }
+  - { value: none, label: { en: "None of these" }, exclusive: true }

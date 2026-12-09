@@ -1,5 +1,5 @@
 id: birth_year
-order: 3
+order: 4
 text: { en: "What year were you born?" }
 help: { en: "Optional. Some tasks only apply at certain ages. Only the year is asked." }
 type: year

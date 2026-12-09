@@ -1,0 +1,11 @@
+id: has_foreign_degree
+order: 11
+text: { en: "Do you have an academic degree from outside Israel?" }
+help: { en: "Optional." }
+type: single
+required: false
+sensitive: false
+options:
+  - { value: "yes", label: { en: "Yes" } }
+  - { value: "no", label: { en: "No" } }
+  - { value: unsure, label: { en: "Not sure" }, unknown: true }

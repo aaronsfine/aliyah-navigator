@@ -1,7 +1,0 @@
-id: has_partner
-order: 4
-text: { en: "Are you moving with a spouse or partner?" }
-help: { en: "Optional." }
-type: boolean
-required: false
-sensitive: true

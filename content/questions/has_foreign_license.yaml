@@ -1,0 +1,7 @@
+id: has_foreign_license
+order: 19
+text: { en: "Do you have a valid driving licence from another country?" }
+help: { en: "Optional." }
+type: boolean
+required: false
+sensitive: false

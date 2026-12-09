@@ -1,0 +1,12 @@
+id: child_special_needs
+order: 8
+text: { en: "Does any of your children have a diagnosis or a special-education placement from abroad?" }
+help: { en: "Optional. Used only to show the step of asking for a placement committee." }
+type: single
+required: false
+sensitive: true
+show_if: { some: [{ var: children }, true] }
+options:
+  - { value: "yes", label: { en: "Yes" } }
+  - { value: "no", label: { en: "No" } }
+  - { value: unsure, label: { en: "Not sure" }, unknown: true }

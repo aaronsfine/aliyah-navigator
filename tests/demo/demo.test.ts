@@ -47,23 +47,23 @@ describe("npm run demo", () => {
   it("--answers: your own file, bare or wrapped, and invalid answers are reported", () => {
     const dir = mkdtempSync(join(tmpdir(), "demo-"));
     const bare = join(dir, "bare.json");
-    writeFileSync(bare, JSON.stringify({ arrival_date: "2027-05-01", aliyah_basis: "unsure", shipping: ["neither"] }));
+    writeFileSync(bare, JSON.stringify({ arrival_date: "2027-05-01", aliyah_basis: "unsure", shipping: "household_goods" }));
     const r = runDemo(["--answers", bare, "--today", "2027-01-15"], "2030-01-01");
     expect(r.code).toBe(0);
     expect(r.out).toContain("today 2027-01-15 | arrival 2027-05-01");
-    expect(r.out).toContain("- example_shipping_task");
+    expect(r.out).toMatch(/example_shipping_task/);
 
     const bad = join(dir, "bad.json");
-    writeFileSync(bad, JSON.stringify({ answers: { aliyah_basis: "unsure", shipping: ["neither", "vehicle"] } }));
+    writeFileSync(bad, JSON.stringify({ answers: { aliyah_basis: "unsure", regulated_profession: ["none", "nurse"] } }));
     expect(runDemo(["--answers", bad], TODAY)).toEqual({
       code: 1,
-      out: 'invalid answers:\n  shipping: "neither" is exclusive and cannot be combined with "vehicle"',
+      out: 'invalid answers:\n  regulated_profession: "none" is exclusive and cannot be combined with "nurse"',
     });
   });
 
   it("usage errors", () => {
     expect(runDemo([], TODAY)).toMatchObject({ code: 1, out: expect.stringContaining("usage:") });
-    expect(runDemo(["nobody"], TODAY).out).toMatch(/unknown persona "nobody". Available: family, minimal/);
+    expect(runDemo(["nobody"], TODAY).out).toMatch(/unknown persona "nobody". Available: couple_2023, family, minimal/);
     expect(runDemo(["family", "--today", "soon"], TODAY).out).toMatch(/--today must be YYYY-MM-DD/);
     expect(runDemo(["family", "--colour"], TODAY).out).toMatch(/unknown option --colour/);
     expect(runDemo(["--answers"], TODAY).out).toMatch(/--answers needs a file/);

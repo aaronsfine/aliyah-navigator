@@ -34,16 +34,16 @@ describe("repository content", () => {
     }
   });
 
-  it('shipping: "neither" is exclusive with the other options', () => {
+  it('"none of these" options are exclusive', () => {
     const qs = bundle.questions.map((f) => f.data as Question);
-    const shipping = qs.find((x) => x.id === "shipping")!;
-    expect(shipping.options?.find((o) => o.value === "neither")?.exclusive).toBe(true);
-    const check = (sel: string[]) => validateAnswers(qs, { shipping: sel }, { today: "2026-12-09" });
-    expect(check(["neither"])).toEqual([]);
-    expect(check(["household_goods", "vehicle"])).toEqual([]);
-    for (const other of ["household_goods", "vehicle"]) {
-      expect(check(["neither", other]).map((p) => p.message)).toEqual([`"neither" is exclusive and cannot be combined with "${other}"`]);
-    }
+    const prof = qs.find((x) => x.id === "regulated_profession")!;
+    expect(prof.options?.find((o) => o.value === "none")?.exclusive).toBe(true);
+    const check = (sel: string[]) => validateAnswers(qs, { regulated_profession: sel }, { today: "2026-12-09" });
+    expect(check(["none"])).toEqual([]);
+    expect(check(["nurse", "teacher"])).toEqual([]);
+    expect(check(["none", "nurse"]).map((p) => p.message)).toEqual(['"none" is exclusive and cannot be combined with "nurse"']);
+    const work = qs.find((x) => x.id === "work_situation")!;
+    expect(work.options?.find((o) => o.value === "not_working")?.exclusive).toBe(true);
   });
 
   it("asks for birth years, not age bands", () => {

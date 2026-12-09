@@ -2,7 +2,7 @@
 # eligibility, documents, sources) is a TODO for the content owner to fill and verify.
 # Do not set verified: true until sources, verified_by and last_verified are filled
 # and no TODO remains (the validator enforces this).
-# Shapes exercised: "in" against a multi-select answer; conditional note (notes_if).
+# Shapes exercised: "==" against a single-choice answer; conditional note (notes_if).
 # The rule below only mirrors the user's own answer ("I am shipping goods"); it is NOT an
 # eligibility rule. Replace with verified eligibility conditions.
 id: example_shipping_task
@@ -11,7 +11,7 @@ category: transport
 summary: { en: "TODO: summary" }
 steps:
   - { en: "TODO: step 1" }
-applies_if: { "in": ["household_goods", { "var": "shipping" }] }
+applies_if: { "==": [{ "var": "shipping" }, "household_goods"] }
 priority: "TODO: critical | important | optional"
 timing:
   anchor: arrival
@@ -20,7 +20,7 @@ timing:
 requires: []
 documents: []
 notes_if:
-  - when: { "in": ["vehicle", { "var": "shipping" }] }
+  - when: { "==": [{ "var": "car_plan" }, "import_car"] }
     text: { en: "TODO: extra note shown when also bringing a vehicle" }
 verification: unverified
 verified_by: null

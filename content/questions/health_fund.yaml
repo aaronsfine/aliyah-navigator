@@ -1,0 +1,13 @@
+id: health_fund
+order: 16
+text: { en: "Which health fund (kupat holim) have you chosen or do you plan to join?" }
+help: { en: "Optional. Some deadlines differ by fund." }
+type: single
+required: false
+sensitive: false
+options:
+  - { value: clalit, label: { en: "Clalit" } }
+  - { value: maccabi, label: { en: "Maccabi" } }
+  - { value: meuhedet, label: { en: "Meuhedet" } }
+  - { value: leumit, label: { en: "Leumit" } }
+  - { value: undecided, label: { en: "Not decided yet" }, unknown: true }

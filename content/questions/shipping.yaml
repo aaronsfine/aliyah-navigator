@@ -1,11 +1,11 @@
 id: shipping
-order: 7
-text: { en: "Are you bringing a vehicle or shipping household goods?" }
-help: { en: "Optional." }
-type: multi
+order: 17
+text: { en: "Are you shipping household goods (a lift) to Israel?" }
+help: { en: "Optional. Bringing a car is asked separately." }
+type: single
 required: false
 sensitive: false
 options:
-  - { value: household_goods, label: { en: "Shipping household goods" } }
-  - { value: vehicle, label: { en: "Bringing a vehicle" } }
-  - { value: neither, label: { en: "Neither" }, exclusive: true }
+  - { value: household_goods, label: { en: "Yes, shipping household goods" } }
+  - { value: none, label: { en: "No" } }
+  - { value: unsure, label: { en: "Not sure yet" }, unknown: true }

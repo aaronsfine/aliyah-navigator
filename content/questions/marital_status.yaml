@@ -1,0 +1,11 @@
+id: marital_status
+order: 6
+text: { en: "Are you married or moving with a partner?" }
+help: { en: "Optional. Some rules (army, registering a marriage) depend on being married, not just on having a partner." }
+type: single
+required: false
+sensitive: true
+options:
+  - { value: married, label: { en: "Married" } }
+  - { value: partner_not_married, label: { en: "Partner, not married" } }
+  - { value: no_partner, label: { en: "No partner" } }

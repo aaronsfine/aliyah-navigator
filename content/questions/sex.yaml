@@ -1,0 +1,10 @@
+id: sex
+order: 5
+text: { en: "What is your sex, as it will be registered in Israel?" }
+help: { en: "Optional. Army service and some National Insurance age rules differ by sex. If you skip it, those tasks show both rules." }
+type: single
+required: false
+sensitive: true
+options:
+  - { value: female, label: { en: "Female" } }
+  - { value: male, label: { en: "Male" } }

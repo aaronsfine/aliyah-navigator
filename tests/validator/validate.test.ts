@@ -218,6 +218,12 @@ describe("JSON Logic rules", () => {
     for (const rule of rules) expect(checkRule(rule, qmap), JSON.stringify(rule)).toEqual([]);
   });
 
+  it('rejects "in" with a single-answer question on the right (substring test)', () => {
+    for (const rule of [{ in: ["a", { var: "status" }] }, { in: [true, { var: "has_partner" }] }]) {
+      expect(checkRule(rule, qmap).map((p) => p.message).join("\n"), JSON.stringify(rule)).toMatch(/has a single answer, not a list/);
+    }
+  });
+
   it("flags unknown questions, unknown options, wrong operators", () => {
     const cases: [unknown, RegExp][] = [
       [{ "==": [{ var: "statuss" }, "a"] }, /not refer to a known question/],

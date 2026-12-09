@@ -1,8 +1,9 @@
 # Personas
 
 Answer sets for `npm run demo -- <name>`, against the repository content in `content/`.
-They use the current question ids and option values; if you rename an option (e.g. the
-`todo_status_*` placeholders), update these files too (`npm test` checks them).
+They use the current question ids and option values; if you rename an option, update these
+files too (`npm test` checks them). `couple_2023` is a married couple with no children who made
+aliyah in July 2023 (the month is our choice).
 
 File format, also accepted by `npm run demo -- --answers <file.json>`:
 

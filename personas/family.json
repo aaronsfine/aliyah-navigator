@@ -1,7 +1,32 @@
 {
   "today": "2026-12-09",
   "answers": {
-    "arrival_date": "2027-03-01", "aliyah_basis": "todo_status_1", "birth_year": 1985, "has_partner": true,
-    "children": [2022, 2016, null], "work_situation": ["employee"], "shipping": ["household_goods", "vehicle"]
+    "arrival_date": "2027-03-01",
+    "aliyah_basis": "oleh",
+    "status_in_israel": false,
+    "birth_year": 1985,
+    "sex": "female",
+    "marital_status": "married",
+    "children": [
+      2022,
+      2016,
+      null
+    ],
+    "child_special_needs": "no",
+    "work_situation": [
+      "employee"
+    ],
+    "regulated_profession": [
+      "none"
+    ],
+    "has_foreign_degree": "yes",
+    "housing_situation": "renting",
+    "home_purchase": "plan_to_buy",
+    "has_foreign_income_or_assets": "yes",
+    "us_person": "no",
+    "health_fund": "undecided",
+    "shipping": "household_goods",
+    "car_plan": "import_car",
+    "has_foreign_license": true
   }
 }

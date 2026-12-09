@@ -1,7 +1,7 @@
 id: work_situation
-order: 6
+order: 9
 text: { en: "What will your work situation be? Select all that apply." }
-help: { en: "Optional." }
+help: { en: "Optional. Choose Student if you plan to study for a degree or a preparatory course." }
 type: multi
 required: false
 sensitive: true

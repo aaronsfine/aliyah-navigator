@@ -17,10 +17,10 @@ const content = {
 const answerSets: Record<string, Answers> = {
   minimal: { arrival_date: null, aliyah_basis: "unsure" },
   full: {
-    arrival_date: "2027-03-01", aliyah_basis: "todo_status_1", birth_year: 1980, has_partner: true,
-    children: [2015, null], work_situation: ["employee"], shipping: ["household_goods", "vehicle"],
+    arrival_date: "2027-03-01", aliyah_basis: "oleh", birth_year: 1980, marital_status: "married",
+    children: [2015, null], work_situation: ["employee"], shipping: "household_goods", car_plan: "import_car",
   },
-  neither: { arrival_date: "2027-03-01", aliyah_basis: "unsure", shipping: ["neither"], children: [] },
+  neither: { arrival_date: "2027-03-01", aliyah_basis: "unsure", shipping: "none", children: [] },
 };
 
 describe("engine on repository content", () => {
@@ -34,7 +34,7 @@ describe("engine on repository content", () => {
     });
   }
 
-  it('"neither" shipping drops the shipping placeholder task', () => {
+  it('"none" shipping drops the shipping placeholder task', () => {
     const c = buildChecklist(content, { answers: answerSets.neither, today: "2026-12-09" });
     expect(c.notApplicable).toContain("example_shipping_task");
   });

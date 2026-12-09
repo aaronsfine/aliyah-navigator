@@ -1,0 +1,12 @@
+id: home_purchase
+order: 13
+text: { en: "Have you bought, or do you plan to buy, a home in Israel?" }
+help: { en: "Optional." }
+type: single
+required: false
+sensitive: false
+options:
+  - { value: bought, label: { en: "I bought one (in the year before aliyah or since)" } }
+  - { value: plan_to_buy, label: { en: "I plan to buy" } }
+  - { value: "no", label: { en: "No" } }
+  - { value: unsure, label: { en: "Not sure" }, unknown: true }

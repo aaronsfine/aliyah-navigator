@@ -1,0 +1,17 @@
+{
+  "_comment": "Married couple with no children who made aliyah in 2023. The month (July) is our choice; only the year was given.",
+  "today": "2026-12-09",
+  "answers": {
+    "arrival_date": "2023-07-01",
+    "aliyah_basis": "oleh",
+    "status_in_israel": false,
+    "marital_status": "married",
+    "children": [],
+    "work_situation": [
+      "employee"
+    ],
+    "housing_situation": "renting",
+    "shipping": "none",
+    "car_plan": "no_car"
+  }
+}

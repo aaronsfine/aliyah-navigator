@@ -1,0 +1,11 @@
+id: has_foreign_income_or_assets
+order: 14
+text: { en: "Do you, your spouse or your minor children have income or assets outside Israel?" }
+help: { en: "Optional. For example bank accounts, investments, pensions, property, a company or a trust abroad." }
+type: single
+required: false
+sensitive: true
+options:
+  - { value: "yes", label: { en: "Yes" } }
+  - { value: "no", label: { en: "No" } }
+  - { value: unsure, label: { en: "Not sure" }, unknown: true }

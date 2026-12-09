@@ -266,6 +266,13 @@ function checkComparisons(op: string, args: unknown[], path: string, ctx: Ctx) {
       if (hayRef.value.kind === "options") checkLiteralAgainst({ kind: "option", q: hayRef.value.q }, needle, path, ctx);
       if (hayRef.value.kind === "numbers") checkLiteralAgainst({ kind: "number", what: hayRef.value.what }, needle, path, ctx);
     }
+    // "a" in {var: singleQuestion} tests for a substring of the answer, not membership.
+    if (hayRef && (hayRef.value.kind === "option" || hayRef.value.kind === "boolean")) {
+      ctx.problems.push({
+        path,
+        message: `${describe(hayRef.value)} has a single answer, not a list; "in" with it on the right tests for a substring. Use "==", or {"in": [{"var": "..."}, [ ... ]]}`,
+      });
+    }
     // {var: singleQuestion} in ["a", "b"]
     const needleRef = kindOf(needle, ctx);
     if (needleRef && Array.isArray(haystack)) {
