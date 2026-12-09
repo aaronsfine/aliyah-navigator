@@ -7,7 +7,7 @@ summary:
   en: "The Ministry of Aliyah pays your absorption basket only into an Israeli bank account, so open one in your first days after arrival. The bank stamps the Note of Future Bank Account form you got at the airport, which you then bring to the Ministry of Aliyah."
 steps:
   - { en: "Book an appointment at a bank branch; many banks ask for one." }
-  - { en: "Bring your Teudat Zehut or your Teudat Oleh. By law a Teudat Oleh is accepted as ID at the bank for 30 days from the day it was issued." }
+  - { en: "Bring your Teudat Zehut or your Teudat Oleh. By law a Teudat Oleh is accepted as ID at the bank for 30 days from the day it was issued (the Ministry of Aliyah's 2023 guide mentions 90 days under a temporary order; the current order says 30)." }
   - { en: "Sign the bank's tax-residency and anti-money-laundering declarations. The bank will ask about your occupation, where your money comes from and what you will use the account for." }
   - { en: "Put some money (cash or a cheque) into the account so that it is active: the Ministry of Aliyah cannot pay into an inactive account." }
   - { en: "Ask the bank to stamp your Note of Future Bank Account and keep it for your Ministry of Aliyah appointment." }
@@ -46,6 +46,17 @@ verification: unverified
 verified_by: null
 last_verified: null
 sources:
+  - id: moia_guide_new_immigrant_2023
+    # 9th edition (2023). The content owner downloaded the PDF from gov.il in his own browser and a
+    # separate session read it at his request (docs/research/gov-il-pass-3.md). Older than most
+    # sources: used only where newer sources agree; where it disagrees, the newer source wins.
+    url: "https://www.gov.il/BlobFolder/generalpage/information_olim_tuota/he/guide-for-the-new-immigrant-HE.PDF"
+    title: "Guide for the New Immigrant, 9th edition, 2023 (Ministry of Aliyah and Integration, Hebrew)"
+    publisher: gov_aliyah
+    kind: official
+    language: he
+    last_updated: 2023-11-08
+    fetched: 2026-12-09
   - id: moia_aliya_tova_en
     url: "https://www.gov.il/BlobFolder/guide/new-olim-rights-guide/he/ALIYA-TOVA-en.pdf"
     title: "Aliyah Tova! A Guide to Rights for New Olim (2026)"
@@ -176,25 +187,23 @@ sources:
     last_updated: null
     fetched: 2026-12-09
 fact_sources:
-  applies_if: [moia_aliya_tova_en, kz_sal_klita, nbn_post_aliyah_guides, nbn_bank_account]
+  applies_if: [moia_aliya_tova_en, kz_sal_klita, nbn_post_aliyah_guides, nbn_bank_account, moia_guide_new_immigrant_2023]
   timing: [moia_aliya_tova_en, nbn_post_aliyah_guides, nbn_bank_account]
-  steps: [nbn_post_aliyah_guides, nbn_bank_account, boi_aml_order, moia_absorption_basket_booklet, leumi_olim, kz_fee_tracks, nbn_money_transfer]
-  documents: [boi_aml_order, nbn_post_aliyah_guides, nbn_bank_account, moia_aliya_tova_en, nbn_banking_system, leumi_olim]
+  steps: [nbn_post_aliyah_guides, nbn_bank_account, boi_aml_order, moia_absorption_basket_booklet, leumi_olim, kz_fee_tracks, nbn_money_transfer, moia_guide_new_immigrant_2023]
+  documents: [boi_aml_order, nbn_post_aliyah_guides, nbn_bank_account, moia_aliya_tova_en, nbn_banking_system, leumi_olim, moia_guide_new_immigrant_2023]
   where: [boi_directive_422, kz_open_current_account, leumi_olim]
   cost: [boi_fee_rules, boi_reducing_costs, boi_fees_guide, kz_fee_tracks, nbn_banking_system, leumi_olim]
-  notes_if: [moia_absorption_basket_booklet, kz_sal_klita, kz_open_current_account, boi_directive_422, nbn_post_aliyah_guides, nbn_bank_account, nbn_banking_system, nbn_us_tax, leumi_olim]
+  notes_if: [moia_absorption_basket_booklet, kz_sal_klita, kz_open_current_account, boi_directive_422, nbn_post_aliyah_guides, nbn_bank_account, nbn_banking_system, nbn_us_tax, leumi_olim, moia_guide_new_immigrant_2023]
 notes_for_review:
-  - fact: applies_if
-    issue: "no law text or Hebrew official source: the Ministry of Aliyah guide read is the English edition (no Hebrew edition found); otherwise Kol Zchut and NBN"
   - fact: timing
     issue: "no legal deadline; the 0-7 day window is our reading of 'as soon as possible' (MoIA, English guide) and 'in the first days after aliyah' (NBN)"
     values:
       - { value: "as soon as possible", source: moia_aliya_tova_en }
       - { value: "first days after aliyah, before the MoIA meeting", source: nbn_post_aliyah_guides }
   - fact: steps
-    issue: "single publisher: appointment, active-account deposit, stamping the form and updating an existing account are NBN only (the deposit is also in the English MoIA booklet); only the KYC declarations rest on law (AML order sec. 2A)"
+    issue: "single publisher: booking an appointment and updating an existing account are NBN only (the deposit to activate the account and the signed bank form are also in the Ministry of Aliyah's Hebrew guide, 2023); only the KYC declarations rest on law (AML order sec. 2A)"
   - fact: notes_if
-    issue: "single source: the Teudat Zakaut rule (EO/KC need a Teudat Zehut) is NBN only and matters for EO/KC; the US SSN/W-9/FBAR pointer is NBN only; the 'no airport form after a status change in Israel' note is NBN only"
+    issue: "single source: the Teudat Zakaut rule (EO/KC need a Teudat Zehut) is NBN only and matters for EO/KC; the W-9/FBAR pointer is NBN only (the Ministry of Aliyah's 2023 guide confirms only that some banks ask for a US SSN or a foreign tax number); the 'no airport form after a status change in Israel' note is NBN only"
     values:
       - { value: "Teudat Zakaut holders need a Teudat Zehut at the bank", source: nbn_post_aliyah_guides }
   - fact: cost
@@ -203,3 +212,11 @@ notes_for_review:
       - { value: "basic track capped at NIS 10/month", source: kz_fee_tracks }
   - fact: where
     issue: "per-bank rule: online opening only with an Israeli ID is Leumi's rule (recorded per bank, not a conflict); olim pages of Hapoalim, Discount and Mizrahi were not found"
+  - fact: steps
+    resolved: true
+    rule: law_wins
+    shown_in: steps
+    issue: "BANK-1, how long a Teudat Oleh counts as ID at the bank: 30 days from issue (anti-money-laundering order, revision 2026-08-10) vs 90 days under a temporary order that may change (Ministry of Aliyah guide, 2023). The law text is followed"
+    values:
+      - { value: "30 days from the day it was issued", source: boi_aml_order }
+      - { value: "90 days from issue, under a temporary order", source: moia_guide_new_immigrant_2023 }
