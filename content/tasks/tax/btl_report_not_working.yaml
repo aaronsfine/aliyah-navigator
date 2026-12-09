@@ -1,0 +1,152 @@
+# Facts from docs/research/bituach-leumi.md (btl_report_not_working F1-F7; the automatic
+# first-year exemption from btl_contribution_exemption_first_year F1-F3 is a note here, per the
+# inventory reconciliation).
+id: btl_report_not_working
+title: { en: "Report \"not working\" to Bituach Leumi when your exemption ends" }
+category: tax
+summary: { en: "Every resident aged 18 or over must be insured with Bituach Leumi (National Insurance) and pay contributions unless exempt. If you have no work and no income, once your oleh exemption ends you report this to Bituach Leumi and pay the minimum contributions." }
+steps:
+  - { en: "Report that you are not working on Bituach Leumi form 6101, online or on paper at your nearest branch." }
+  - { en: "Bituach Leumi then mails you a payment booklet, usually within about 3 weeks. Payments are quarterly." }
+  - { en: "Pay on time: late payment can hurt your right to benefits and adds fines and linkage." }
+# Age: 18+ must pay contributions, measured each month (now): Kol Zchut (bituach-leumi S21, S27),
+# NBN S38; see docs/research/questions.md, age thresholds table.
+age_on: today
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - { in: [not_working, { var: work_situation }] }
+    - { ">=": [{ var: age }, 18] }
+priority: important
+timing:
+  anchor: arrival
+  # Month 6 after aliyah, when the free health-insurance period ends (BTL S1; NBN timetable S39).
+  offset_days: { from: 182, to: 212 }
+  hard_deadline: false
+requires: []
+documents: [doc_btl_form_6101]
+where:
+  office: { en: "Your nearest Bituach Leumi branch, or form 6101 online on the Bituach Leumi website" }
+cost: { en: "The minimum for a resident with no work and no income is NIS 266 a month in 2026: NIS 143 national insurance plus NIS 123 health insurance." }
+notes_if:
+  - when: true
+    text: { en: "Your first months are covered: if your income is under NIS 688 a month (2026), the law exempts you from national insurance contributions for up to 12 months from aliyah, and health insurance contributions for 6 months, extended up to 12 months for months in which the Ministry of Aliyah pays you dmei kiyum. Kol Zchut describes the national insurance exemption as 6 months plus 6; the law and Bituach Leumi say 12 months." }
+  - when: { in: [{ var: marital_status }, [married, partner_not_married]] }
+    text: { en: "A non-working woman married to (or the partner of) an insured resident is exempt, and so is a non-working man married to an insured man. A non-working man married to a working woman is not exempt." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: btl_olim_registration
+    url: "https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/rishum.aspx"
+    title: "רישום לקופת חולים ותשלום דמי ביטוח (עולים חדשים)"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+    translation_url: "https://www.btl.gov.il/English%20Homepage/%D7%9E%D7%99%D7%93%D7%A2%20%D7%9C%D7%A7%D7%94%D7%9C%20%D7%99%D7%A2%D7%93/NewOlim/Pages/HMO_Contributions.aspx"
+  - id: btl_not_working_amount
+    url: "https://www.btl.gov.il/Insurance/National%20Insurance/type_list/NotWorking/Pages/ScomNotWorking.aspx"
+    title: "סכום דמי הביטוח ואופן התשלום (לא עובד)"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: btl_not_working_definition
+    url: "https://www.btl.gov.il/Insurance/National%20Insurance/type_list/NotWorking/Pages/HgdaraNotWorking.aspx"
+    title: "הגדרה: לא עובד"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: btl_who_is_exempt_en
+    url: "https://www.btl.gov.il/English%20Homepage/Insurance/National%20Insurance/Pages/Whoisexempt.aspx"
+    title: "Who is exempt from paying national insurance contributions"
+    publisher: btl
+    kind: official
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+  - id: kz_ni_exemption
+    url: "https://www.kolzchut.org.il/he/%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%93%D7%9E%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99"
+    title: "פטור מתשלום דמי ביטוח לאומי"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-06-03
+    fetched: 2026-12-09
+  - id: kz_ni_not_working
+    url: "https://www.kolzchut.org.il/he/%D7%93%D7%9E%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99_%D7%9C%D7%9E%D7%99_%D7%A9%D7%9C%D7%90_%D7%A2%D7%95%D7%91%D7%93"
+    title: "דמי ביטוח לאומי למי שלא עובד"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-08-10
+    fetched: 2026-12-09
+  - id: kz_health_insurance
+    url: "https://www.kolzchut.org.il/he/%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA"
+    title: "ביטוח בריאות"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-03-02
+    fetched: 2026-12-09
+  - id: national_insurance_law
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%94%D7%9C%D7%90%D7%95%D7%9E%D7%99"
+    title: "חוק הביטוח הלאומי [נוסח משולב], התשנ\"ה-1995 (sec. 351)"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: nbn_bituach_leumi
+    url: "https://www.nbn.org.il/life-in-israel/government-services/bituach-leumi/bituach-leumi/"
+    title: "Bituach Leumi"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-05-09
+    fetched: 2026-12-09
+  - id: nbn_benefits_timetable
+    url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/timetable-of-aliyah-benefits-for-olim-chadashim/"
+    title: "Timetable of Aliyah Benefits"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-06-29
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [kz_ni_exemption, nbn_bituach_leumi]
+  timing: [nbn_benefits_timetable, btl_olim_registration, kz_health_insurance]
+  steps: [btl_not_working_definition, kz_ni_not_working, nbn_bituach_leumi]
+  documents: [btl_not_working_definition, kz_ni_not_working]
+  cost: [btl_not_working_amount, kz_ni_not_working]
+  where: [btl_not_working_definition, kz_ni_not_working]
+  notes_if: [national_insurance_law, btl_olim_registration, btl_who_is_exempt_en, kz_ni_exemption, kz_ni_not_working, kz_health_insurance]
+notes_for_review:
+  - fact: timing
+    issue: "reporting at month 6 is NBN's advice only; the end of the 6-month health exemption is BTL + Kol Zchut. The 30-day window from day 182 is our reading"
+    values:
+      - { value: "send the BTL form at month 6 (12 with dmei kiyum)", source: nbn_benefits_timetable }
+  - fact: notes_if
+    issue: "sources disagree on the length of the national insurance exemption for non-working olim. The law wins (12 months) but the conflict is kept and shown"
+    values:
+      - { value: "12 months from aliyah", source: national_insurance_law }
+      - { value: "12 months from aliyah", source: btl_olim_registration }
+      - { value: "12 months", source: btl_who_is_exempt_en }
+      - { value: "6 months, extendable by 6 with dmei kiyum", source: kz_ni_exemption }
+  - fact: notes_if
+    issue: "the spouse exemption rests on Kol Zchut and the BTL English page only (no law or Hebrew official page fetched)"
+    values:
+      - { value: "non-working wife/partner of an insured resident, or man married to an insured man, exempt", source: kz_ni_not_working }
+  - fact: applies_if
+    issue: "the 18+ duty is Kol Zchut + NBN only (no law or Hebrew official page in the notes for this exact point)"
+  - fact: steps
+    issue: "the payment booklet within about 3 weeks is Kol Zchut only"
+    values:
+      - { value: "booklet mailed in about 3 weeks; quarterly payment", source: kz_ni_not_working }
+  - fact: cost
+    issue: "NIS 266 (143 + 123) is a 2026 figure and changes yearly; reduced rates for students and yeshiva students were not researched"

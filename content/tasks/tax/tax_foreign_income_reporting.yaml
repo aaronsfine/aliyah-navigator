@@ -1,0 +1,123 @@
+# Facts from docs/research/tax.md (tax_foreign_income_reporting F1-F6; EO/KC section E3).
+id: tax_foreign_income_reporting
+title: { en: "Check whether you must report foreign income and assets (residents from 1 January 2026)" }
+category: tax
+summary: { en: "Your income from abroad stays exempt from Israeli tax for 10 years after you first become resident. But if you became resident on or after 1 January 2026, you no longer have the old 10-year exemption from reporting that income and your foreign assets, so you may have to file an annual return or a capital declaration." }
+steps:
+  - { en: "Know the exemption: for 10 years from the day you first become an Israeli resident, income produced abroad or coming from assets abroad (including capital gains, and assets bought after aliyah) is exempt from Israeli tax, unless you ask otherwise." }
+  - { en: "Know what changed: Amendment 272 to the Income Tax Ordinance removed, for anyone who first becomes resident from 1 January 2026, the 10-year exemption from filing a return on foreign income and from declaring foreign capital and assets. The tax exemption itself did not change." }
+  - { en: "Check whether you must file a return. You do if, at any point in the year, you, your spouse or a minor child: hold a right in a foreign company that is not listed on a stock exchange; hold other foreign assets worth NIS 2,086,000 or more; or have foreign bank accounts totalling NIS 2,086,000 or more. Being a controlling shareholder, or moving NIS 500,000 or more abroad within 12 months, also means you must file. The assessing officer can also require you to file a return or a capital declaration." }
+  - { en: "If you must file, file the annual return for each tax year by 30 April of the next year (31 May if you must file online as a self-employed person or keep double-entry books). A capital declaration is due on the date in the assessing officer's demand. For olim who became resident in 2026, the first affected year is tax year 2026, filed in 2027." }
+# Who: first-time residents from 1.1.2026 (Amendment 272 sec. 12(a)) with foreign income or assets.
+# Ezrach oleh: included as a first-time resident on our reading of sec. 14(a); katin chozer unclear.
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - { ">=": [{ var: arrival_date }, "2026-01-01"] }
+    - { "==": [{ var: has_foreign_income_or_assets }, "yes"] }
+priority: important
+timing:
+  anchor: arrival
+  offset_days: { from: 0, to: 30 }
+  hard_deadline: false
+requires: []
+documents: []
+where:
+  office: { en: "Israel Tax Authority: your assessing office (pkid shuma), or the online annual return" }
+notes_if:
+  - when: true
+    text: { en: "Which olim must file is our reading of the law and the filing regulations; no official page we could read spells it out. Nefesh B'Nefesh and Easy Aliyah say every oleh resident from 2026 must report worldwide income and foreign assets, while under the regulations someone with small foreign assets and no other trigger may still be exempt. Confirm with a tax professional before deciding that you don't need to file." }
+  - when: true
+    text: { en: "The NIS 2,086,000 threshold is the figure for 2023-2026 and may change." }
+  - when: { "==": [{ var: aliyah_basis }, katin_chozer] }
+    text: { en: "As a katin chozer you lived in Israel as a child, so you may not count as a first-time resident. If you were a non-resident for 10 or more years in a row you may count as a veteran returning resident, with the same 10-year exemption and the same reporting change; with less time abroad you may get neither. Check with the Tax Authority or a tax professional." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: income_tax_ordinance
+    url: "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94"
+    title: "פקודת מס הכנסה [נוסח חדש] (secs. 14, 131, 132, 134ב, 135)"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-09-06
+    fetched: 2026-12-09
+  - id: amendment_272
+    url: "https://fs.knesset.gov.il/25/law/25_lsr_4303082.pdf"
+    title: "חוק לתיקון פקודת מס הכנסה (מס' 272), התשפ\"ד-2024"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2024-04-07
+    fetched: 2026-12-09
+  - id: filing_exemption_regs
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_(%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%94%D7%92%D7%A9%D7%AA_%D7%93%D7%99%D7%9F_%D7%95%D7%97%D7%A9%D7%91%D7%95%D7%9F)"
+    title: "תקנות מס הכנסה (פטור מהגשת דין וחשבון), התשמ\"ח-1988"
+    publisher: gov_tax
+    kind: law
+    language: he
+    last_updated: 2026-08-31
+    fetched: 2026-12-09
+  - id: kz_olim_tax_benefits
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%98%D7%91%D7%95%D7%AA_%D7%9E%D7%A1_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D"
+    title: "הטבות מס לעולים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-05-08
+    fetched: 2026-12-09
+  - id: tax_olim_sheet
+    url: "https://web.archive.org/web/20261102125541id_/https://www.gov.il/BlobFolder/generalpage/new-immigrants-france-081026/he/IncomeTax_new-immigrants-hebrew-081026.pdf"
+    title: "שוקלים עלייה לישראל? (Tax Authority olim benefits sheet)"
+    publisher: gov_tax
+    kind: official
+    language: he
+    last_updated: 2026-11-02
+    fetched: 2026-12-09
+    archived_from: "https://www.gov.il/BlobFolder/generalpage/new-immigrants-france-081026/he/IncomeTax_new-immigrants-hebrew-081026.pdf"
+  - id: nbn_taxation_general
+    url: "https://www.nbn.org.il/life-in-israel/finances/taxes/taxation-in-israel-general-information/"
+    title: "Taxation in Israel - General Information"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-06-17
+    fetched: 2026-12-09
+  - id: nbn_tax_update_2026
+    url: "https://www.nbn.org.il/life-in-israel/finances/taxes/taxation-of-new-immigrants-rules-in-israel/"
+    title: "U.S.-Israel Income Tax Update 2026"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-10-25
+    fetched: 2026-12-09
+  - id: easy_aliyah_tax_2026
+    url: "https://www.easyaliyah.com/blog/major-tax-changes-for-olim-beginning-january-2026"
+    title: "Major Tax Changes for Olim Beginning January 2026"
+    publisher: easy_aliyah
+    kind: organization
+    language: en
+    last_updated: 2025-05-11
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [income_tax_ordinance, amendment_272, kz_olim_tax_benefits, tax_olim_sheet, nbn_tax_update_2026, easy_aliyah_tax_2026]
+  timing: [income_tax_ordinance, nbn_taxation_general]
+  steps: [income_tax_ordinance, amendment_272, filing_exemption_regs, tax_olim_sheet, nbn_tax_update_2026, easy_aliyah_tax_2026]
+  where: [income_tax_ordinance, tax_olim_sheet]
+  notes_if: [income_tax_ordinance, filing_exemption_regs, nbn_tax_update_2026, easy_aliyah_tax_2026]
+notes_for_review:
+  - fact: steps
+    issue: "which olim must file is our reading of how the general filing rules (Ordinance sec. 131, filing-exemption regs. 1 and 3) now apply to olim; no official page says it. NBN and Easy Aliyah go further (every post-2026 oleh with foreign income/assets files). Owner decision: say so, and tell the user to confirm with a tax professional (notes_if)"
+    values:
+      - { value: "must file if foreign company right, foreign assets or accounts of NIS 2,086,000+, controlling shareholder, or NIS 500,000+ moved abroad", source: filing_exemption_regs }
+      - { value: "olim resident from 2026 must report worldwide income and foreign assets", source: nbn_tax_update_2026 }
+      - { value: "all post-2026 olim file returns (page written before the law took effect)", source: easy_aliyah_tax_2026 }
+  - fact: steps
+    issue: "the NIS 2,086,000 threshold is stated for 2023-2026 only"
+    values:
+      - { value: "NIS 2,086,000 (2023-2026)", source: filing_exemption_regs }
+  - fact: timing
+    issue: "our reading: the task is to check early; the window (first 30 days) is not from a source. The legal due date (30 April / 31 May of the next year) is in the steps, because the engine cannot express a yearly calendar date"
+  - fact: applies_if
+    issue: "ezrach oleh included on our reading of sec. 14(a) (first-time resident); katin chozer unclear (may not be a first-time resident; maybe a veteran returning resident). No official page names EO or KC. Would settle it: the gov.il immigrant guide, tax chapter, or tax-reform-for-new-olim (unfetchable)"

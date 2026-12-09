@@ -1,0 +1,82 @@
+# Facts from docs/research/tax.md (tax_acclimatization_year F1-F4; EO/KC section E4).
+id: tax_acclimatization_year
+title: { en: "Decide within 90 days whether to choose an acclimatization year (optional)" }
+category: tax
+summary: { en: "As a new immigrant you can choose not to be treated as an Israeli resident for income tax purposes for one year from aliyah (shnat histaglut). If you want it, you must tell the Tax Authority within 90 days of arriving." }
+steps:
+  - { en: "Understand the choice: for one year from aliyah you would not be treated as an Israeli resident for income tax. That year still counts as part of your 10-year exemption on foreign income. Whether it helps you depends on your situation; we don't recommend either way." }
+  - { en: "If you choose it, notify the Tax Authority within 90 days of your arrival, on the form the Tax Authority sets for this." }
+  - { en: "TODO: the form's name or number and how to submit it (the gov.il service page application_for_year_of_acclimatization could not be read)." }
+# Who: a first-time resident or veteran returning resident (Income Tax Ordinance sec. 14(b)(1)).
+# Ezrach oleh: included on our reading; katin chozer: unclear (only as a veteran returning resident).
+applies_if:
+  in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]]
+priority: optional
+timing:
+  anchor: arrival
+  # 90 days from arrival: Income Tax Ordinance sec. 14(b)(1).
+  offset_days: { from: 0, to: 90 }
+  hard_deadline: true
+requires: []
+documents: []
+where:
+  office: { en: "Israel Tax Authority" }
+  online_url: "TODO: the Tax Authority service page for the acclimatization year (gov.il application_for_year_of_acclimatization, unfetchable)"
+notes_if:
+  - when: { ">=": [{ var: arrival_date }, "2025-11-05"] }
+    text: { en: "Choosing an acclimatization year does not change the date you count as having become resident for the 2026-2030 exemption on Israeli salary and business income." }
+  - when: { "==": [{ var: aliyah_basis }, katin_chozer] }
+    text: { en: "This choice is open to people who become Israeli residents for the first time, or who return after 10 or more years in a row abroad. As a katin chozer you lived in Israel before, so it may apply to you only if you were abroad that long. Check with the Tax Authority." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: income_tax_ordinance
+    url: "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94"
+    title: "פקודת מס הכנסה [נוסח חדש] (sec. 14)"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-09-06
+    fetched: 2026-12-09
+  - id: kz_olim_tax_benefits
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%98%D7%91%D7%95%D7%AA_%D7%9E%D7%A1_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D"
+    title: "הטבות מס לעולים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-05-08
+    fetched: 2026-12-09
+  - id: olim_encouragement_law_2026
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A2%D7%99%D7%93%D7%95%D7%93_%D7%A2%D7%9C%D7%99%D7%99%D7%94_%D7%9C%D7%99%D7%A9%D7%A8%D7%90%D7%9C_%D7%95%D7%97%D7%96%D7%A8%D7%94_%D7%90%D7%9C%D7%99%D7%94_(%D7%94%D7%95%D7%A8%D7%90%D7%AA_%D7%A9%D7%A2%D7%94)"
+    title: "חוק עידוד עלייה לישראל וחזרה אליה (הוראת שעה), התשפ\"ו-2026"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-04-02
+    fetched: 2026-12-09
+  - id: tax_circular_07_2026
+    url: "https://www.gov.il/BlobFolder/service/tax-relief-new-immigrants/he/IncomeTax_hozer-7-2026-acc.pdf"
+    title: "חוזר מס הכנסה 07/2026 - הוראת השעה חוק עידוד עלייה לישראל וחזרה אליה"
+    publisher: gov_tax
+    kind: law
+    language: he
+    last_updated: 2026-07-05
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [income_tax_ordinance, kz_olim_tax_benefits]
+  timing: [income_tax_ordinance]
+  steps: [income_tax_ordinance, kz_olim_tax_benefits]
+  where: [income_tax_ordinance, kz_olim_tax_benefits]
+  notes_if: [olim_encouragement_law_2026, tax_circular_07_2026, income_tax_ordinance]
+notes_for_review:
+  - fact: timing
+    issue: "single source: the 90-day deadline is in the law only; no official or Kol Zchut page we could read states it"
+    values:
+      - { value: "notify within 90 days of arrival", source: income_tax_ordinance }
+  - fact: steps
+    issue: "missing: the form name/number and the channel are on the gov.il service page application_for_year_of_acclimatization (unfetchable)"
+  - fact: where
+    issue: "missing: online service URL (unfetchable gov.il page); Kol Zchut only links to it"
+  - fact: applies_if
+    issue: "ezrach oleh included on our reading of sec. 14(b) (first-time resident); katin chozer unclear (possible only as a veteran returning resident). No page names EO or KC"

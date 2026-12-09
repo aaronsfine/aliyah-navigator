@@ -1,0 +1,76 @@
+# Facts from docs/research/bituach-leumi.md (btl_us_social_security_exemption F1-F5).
+id: btl_us_social_security_exemption
+title: { en: "Claim the Bituach Leumi exemption for olim paying US social security" }
+category: tax
+summary: { en: "Under a temporary provision in force from 2026 to 2035, olim from the United States who pay US social security on their work income are exempt from Israeli national insurance contributions on that income for 5 years." }
+steps:
+  - { en: "Check that you pay social security in the United States on the work or self-employment income in question. The exemption covers only that income." }
+  - { en: "Apply at the Bituach Leumi branch in your area." }
+  - { en: "TODO: the form or procedure name for this claim (no Bituach Leumi page on the 2026 rule was found)." }
+# Who: a resident oleh from a country in Table 16-1 (currently only the US): National Insurance
+# Law sec. 350A. EO/KC coverage is not addressed in the sources, so they are included with a note.
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - { "==": [{ var: us_person }, "yes"] }
+    - or:
+        - { in: [employee, { var: work_situation }] }
+        - { in: [self_employed, { var: work_situation }] }
+priority: important
+timing:
+  anchor: arrival
+  # 5 years from the aliyah visa / Teudat Oleh (National Insurance Law sec. 350A); about 1826 days.
+  offset_days: { from: 0, to: 1826 }
+  hard_deadline: false
+requires: []
+documents: []
+where:
+  office: { en: "The Bituach Leumi branch in your area" }
+notes_if:
+  - when: true
+    text: { en: "The 5 years count from the date your aliyah visa or Teudat Oleh (or Ministry of Aliyah eligibility certificate) was issued. For benefits that need a period of paid contributions, the exempt period counts as if you had paid." }
+  - when: true
+    text: { en: "According to Kol Zchut, the exemption does not cover health insurance contributions, and income not covered by US social security is still charged above certain amounts (2026: self-employed over NIS 3,442 a month, employees over NIS 6,443.85 a month, non-work income over NIS 2,065 a month)." }
+  - when: { in: [{ var: aliyah_basis }, [ezrach_oleh, katin_chozer]] }
+    text: { en: "The law speaks of a resident oleh; we could not confirm whether it covers an ezrach oleh or katin chozer. Ask Bituach Leumi." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: national_insurance_law
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%94%D7%9C%D7%90%D7%95%D7%9E%D7%99"
+    title: "חוק הביטוח הלאומי [נוסח משולב], התשנ\"ה-1995 (sec. 350A, Table 16-1)"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: kz_ni_exemption_us
+    url: "https://www.kolzchut.org.il/he/%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%93%D7%9E%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D"
+    title: "פטור מתשלום דמי ביטוח לאומי לעולים חדשים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-03-15
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [national_insurance_law, kz_ni_exemption_us]
+  timing: [national_insurance_law, kz_ni_exemption_us]
+  steps: [kz_ni_exemption_us]
+  where: [kz_ni_exemption_us]
+  notes_if: [national_insurance_law, kz_ni_exemption_us]
+notes_for_review:
+  - fact: steps
+    issue: "single source (Kol Zchut); no BTL page on the 2026 rule was found; form or procedure name unknown"
+  - fact: where
+    issue: "single source (Kol Zchut)"
+    values:
+      - { value: "BTL branch in your area", source: kz_ni_exemption_us }
+  - fact: notes_if
+    issue: "single source: the health-contribution exclusion and the 2026 income amounts are Kol Zchut only"
+    values:
+      - { value: "self-employed > NIS 3,442; employee > NIS 6,443.85; non-work > NIS 2,065 a month", source: kz_ni_exemption_us }
+  - fact: applies_if
+    issue: "ezrach oleh / katin chozer: not addressed by any source; included with a 'check' note"
+  - fact: applies_if
+    issue: "the rule cannot test 'within 5 years of the aliyah visa' against today's date; older olim see it and the text explains the 5 years"

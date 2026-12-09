@@ -1,0 +1,107 @@
+# Facts from docs/research/tax.md (tax_annual_return_self_employed F1-F3).
+id: tax_annual_return_self_employed
+title: { en: "File your annual tax return and claim your oleh credit points" }
+category: tax
+summary: { en: "As a self-employed person you file an income tax return every year. Your oleh tax credit points are claimed in this return, by attaching your Teudat Oleh." }
+steps:
+  - { en: "After each tax year, file your annual income tax return by 30 April of the next year, or by 31 May if you must file online as a self-employed person or keep double-entry books. Nefesh B'Nefesh notes that you can get more time if a certified accountant represents you." }
+  - { en: "Attach your Teudat Oleh to the return to claim your oleh tax credit points." }
+  - { en: "TODO: the annual return form numbers (no fetched page names them)." }
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - { in: [self_employed, { var: work_situation }] }
+priority: critical
+timing:
+  anchor: arrival
+  offset_days: { from: 0, to: "TODO: 30 April (31 May) of the year after each tax year; the engine cannot express a yearly calendar date" }
+  hard_deadline: true
+requires: [tax_open_business_file]
+documents: [doc_teudat_oleh]
+notes_if:
+  - when:
+      and:
+        - { ">=": [{ var: arrival_date }, "2025-11-05"] }
+        - { "<=": [{ var: arrival_date }, "2027-02-10"] }
+    text: { en: "If you qualify for the 2026-2030 exemption on Israeli business income, you can claim it in this return, or lower your advance payments during the year with form 116ע." }
+  - when: { "==": [{ var: aliyah_basis }, katin_chozer] }
+    text: { en: "As a katin chozer you get oleh credit points only if you left Israel before age 18 and came back after at least 5 years abroad. Check with the Tax Authority." }
+  - when: { "==": [{ var: aliyah_basis }, ezrach_oleh] }
+    text: { en: "We could not confirm whether an ezrach oleh gets oleh credit points. Ask the Tax Authority before you claim them." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: income_tax_ordinance
+    url: "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94"
+    title: "פקודת מס הכנסה [נוסח חדש] (secs. 35, 131, 132)"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-09-06
+    fetched: 2026-12-09
+  - id: kz_credit_points
+    url: "https://www.kolzchut.org.il/he/%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA_%D7%96%D7%99%D7%9B%D7%95%D7%99_%D7%9E%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%94_%D7%97%D7%93%D7%A9"
+    title: "נקודות זיכוי ממס הכנסה לעולה חדש"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-05-08
+    fetched: 2026-12-09
+  - id: nbn_taxation_general
+    url: "https://www.nbn.org.il/life-in-israel/finances/taxes/taxation-in-israel-general-information/"
+    title: "Taxation in Israel - General Information"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-06-17
+    fetched: 2026-12-09
+  - id: tax_circular_07_2026
+    url: "https://www.gov.il/BlobFolder/service/tax-relief-new-immigrants/he/IncomeTax_hozer-7-2026-acc.pdf"
+    title: "חוזר מס הכנסה 07/2026 - הוראת השעה חוק עידוד עלייה לישראל וחזרה אליה"
+    publisher: gov_tax
+    kind: law
+    language: he
+    last_updated: 2026-07-05
+    fetched: 2026-12-09
+  - id: kz_olim_income_exemption
+    url: "https://www.kolzchut.org.il/he/%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D_%D7%95%D7%9C%D7%AA%D7%95%D7%A9%D7%91%D7%99%D7%9D_%D7%97%D7%95%D7%96%D7%A8%D7%99%D7%9D_%D7%95%D7%AA%D7%99%D7%A7%D7%99%D7%9D"
+    title: "פטור ממס הכנסה לעולים חדשים ולתושבים חוזרים ותיקים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-11-09
+    fetched: 2026-12-09
+  - id: olim_credit_rules_1977
+    url: "https://he.wikisource.org/wiki/%D7%9B%D7%9C%D7%9C%D7%99_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_(%D7%96%D7%99%D7%9B%D7%95%D7%99_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%91%D7%9E%D7%A7%D7%A8%D7%99%D7%9D_%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D)"
+    title: "כללי מס הכנסה (זיכוי לעולים במקרים מיוחדים), תשל\"ח-1977"
+    publisher: gov_tax
+    kind: law
+    language: he
+    last_updated: 2025-05-13
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [income_tax_ordinance, tax_circular_07_2026, kz_credit_points]
+  timing: [income_tax_ordinance, nbn_taxation_general]
+  steps: [income_tax_ordinance, nbn_taxation_general, kz_credit_points]
+  documents: [kz_credit_points]
+  notes_if: [tax_circular_07_2026, kz_olim_income_exemption, olim_credit_rules_1977, income_tax_ordinance]
+notes_for_review:
+  - fact: steps
+    issue: "single source: claiming the oleh points by attaching the Teudat Oleh to the return is Kol Zchut only; the accountant extension is NBN only"
+    values:
+      - { value: "attach the Teudat Oleh to the annual return", source: kz_credit_points }
+      - { value: "extension if represented by a certified accountant", source: nbn_taxation_general }
+  - fact: steps
+    issue: "missing: annual return form numbers (1301 / 1214 appeared only in a search snippet, not on a fetched page)"
+  - fact: documents
+    issue: "single source (Kol Zchut)"
+  - fact: timing
+    issue: "the due date is yearly (30 April / 31 May of the next year, sec. 132) and the engine cannot place it, so the window end is TODO"
+  - fact: notes_if
+    issue: "sources disagree on claiming the 2026 exemption during the year (conflict C2): circular 07/2026 allows lower advances on form 116ע; Kol Zchut says only after the year. The circular is followed"
+    values:
+      - { value: "lower advances during the year on form 116ע, or in the return", source: tax_circular_07_2026 }
+      - { value: "refund after the tax year only", source: kz_olim_income_exemption }
+  - fact: applies_if
+    issue: "ezrach oleh / katin chozer coverage for oleh points unclear (see tax_credit_points_employee); included with notes"

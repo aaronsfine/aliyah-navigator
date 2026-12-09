@@ -1,0 +1,95 @@
+# Facts from docs/research/tax.md (tax_open_business_file F1-F7).
+id: tax_open_business_file
+title: { en: "Register your business with VAT and income tax (osek patur / osek murshe)" }
+category: tax
+summary: { en: "If you will work as self-employed, you must register with VAT no later than the day you start your business activity. Registering also opens your income tax file. You register either as an osek patur (exempt dealer, small turnover) or an osek murshe (licensed dealer)." }
+steps:
+  - { en: "Choose your type. You can be an osek patur only if your yearly turnover is up to NIS 122,833 (2026 figure) and your profession is not on the list that must register as osek murshe (for example lawyers, accountants, engineers, doctors, translators and real-estate brokers). Otherwise register as an osek murshe." }
+  - { en: "Register online on the Tax Authority website after identifying yourself, no later than the day you start working. Don't charge VAT or issue tax invoices before you are registered." }
+  - { en: "Have ready a rental or purchase contract for your business premises, if you have premises. Married couples who live apart and apply separately also need form 4440 signed by a lawyer." }
+  - { en: "Once approved, your VAT, income tax and (if needed) withholding files are opened automatically. Based on your answers, the Tax Authority passes your details to Bituach Leumi, which opens a self-employed file for you if one is needed." }
+  - { en: "As an osek patur, report your previous year's turnover to VAT by 31 January every year." }
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - { in: [self_employed, { var: work_situation }] }
+priority: critical
+timing:
+  anchor: arrival
+  offset_days: { from: 0, to: 30 }
+  hard_deadline: false
+requires: []
+documents: []
+where:
+  office: { en: "Israel Tax Authority, online; information centre *4954" }
+cost: { en: "TODO: registration fee, if any (no fetched source gives one)" }
+notes_if:
+  - when: true
+    text: { en: "If your turnover will go above the osek patur cap, ask the Tax Authority to move you to osek murshe before the payment that takes you over it. If you only export services, osek murshe is often the better choice." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: vat_registration_regs
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%9E%D7%A1_%D7%A2%D7%A8%D7%9A_%D7%9E%D7%95%D7%A1%D7%A3_(%D7%A8%D7%99%D7%A9%D7%95%D7%9D)"
+    title: "תקנות מס ערך מוסף (רישום), תשל\"ו-1976"
+    publisher: gov_tax
+    kind: law
+    language: he
+    last_updated: 2026-02-16
+    fetched: 2026-12-09
+  - id: kz_osek_patur
+    url: "https://www.kolzchut.org.il/he/%D7%A2%D7%95%D7%A1%D7%A7_%D7%A4%D7%98%D7%95%D7%A8"
+    title: "עוסק פטור"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-08-17
+    fetched: 2026-12-09
+  - id: kz_osek_murshe
+    url: "https://www.kolzchut.org.il/he/%D7%A2%D7%95%D7%A1%D7%A7_%D7%9E%D7%95%D7%A8%D7%A9%D7%94"
+    title: "עוסק מורשה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-11-03
+    fetched: 2026-12-09
+  - id: nbn_taxation_general
+    url: "https://www.nbn.org.il/life-in-israel/finances/taxes/taxation-in-israel-general-information/"
+    title: "Taxation in Israel - General Information"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-06-17
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [vat_registration_regs, kz_osek_patur, kz_osek_murshe, nbn_taxation_general]
+  timing: [vat_registration_regs, kz_osek_murshe, nbn_taxation_general]
+  steps: [vat_registration_regs, kz_osek_patur, kz_osek_murshe, nbn_taxation_general]
+  where: [kz_osek_patur]
+  notes_if: [kz_osek_murshe]
+notes_for_review:
+  - fact: timing
+    issue: "our placement: the legal deadline is the day business activity starts (VAT registration reg. 2(a)(2)), which we don't ask; the task is placed in the first 30 days after arrival with no hard deadline"
+    values:
+      - { value: "register no later than the day business activity starts", source: vat_registration_regs }
+  - fact: steps
+    issue: "figure differs by year: the 2026 osek patur cap (NIS 122,833) is Kol Zchut only; NBN gives NIS 120,000 for 2024-2025 (stale for 2026)"
+    values:
+      - { value: "NIS 122,833 (2026)", source: kz_osek_patur }
+      - { value: "NIS 120,000 (2024 and 2025)", source: nbn_taxation_general }
+  - fact: steps
+    issue: "online registration with automatic file opening and transfer to Bituach Leumi is Kol Zchut only; NBN describes an older manual order (VAT, then income tax, then Bituach Leumi)"
+    values:
+      - { value: "one online application; files opened automatically; details passed to BTL", source: kz_osek_patur }
+      - { value: "register with VAT, then income tax, then Bituach Leumi", source: nbn_taxation_general }
+  - fact: steps
+    issue: "single source: the yearly turnover declaration by 31 January (postponed to 30.04.2026 for 2025) and form 4440 are Kol Zchut only; NBN also mentions a cancelled cheque from a business account (left out)"
+    values:
+      - { value: "turnover declaration by 31 January", source: kz_osek_patur }
+  - fact: where
+    issue: "single source (Kol Zchut)"
+  - fact: notes_if
+    issue: "single source (Kol Zchut)"
+  - fact: cost
+    issue: "missing: no source gives a fee"

@@ -1,0 +1,153 @@
+# Facts from docs/research/tax.md (tax_2026_israeli_income_exemption F1-F12; conflicts C1, C2;
+# EO/KC section E5).
+id: tax_2026_israeli_income_exemption
+title: { en: "Claim the 2026-2030 exemption on Israeli salary or business income" }
+category: tax
+summary: { en: "A temporary law exempts olim who first became Israeli residents from 5 November 2025 from income tax on their Israeli salary or business income for 2026-2030, up to yearly caps. Under the law the window to become resident ends on 31 December 2026 (it may have been extended to 10 February 2027; see the note). You can claim the exemption during the year on form 116ע, or after the year ends." }
+steps:
+  - { en: "Check that you qualify: you first became an Israeli resident (moved your centre of life to Israel) on or after 5 November 2025 and before the window closed, and you have income from salary or from a business. Passive income such as interest, dividends, rent or capital gains is not covered." }
+  - { en: "To get the exemption during the year, file form 116ע with your assessing office (pkid shuma): as an employee to ask for tax coordination (tiyum mas), or as a self-employed person to ask for lower advance payments. Attach your Teudat Oleh, payslips or income statements from all your employers and payers, and a printout from the Tax Authority's days-in-Israel simulator, which you fill in from your Population Authority record of entries and exits." }
+  - { en: "The amount you can get through the year is limited: NIS 300,000 a year if you are not registered as someone who must file a return, NIS 500,000 if you are (both reduced for the part of 2026 you were not resident). Claim anything above that in your annual return." }
+  - { en: "If you don't claim during the year, or for whatever is left, claim the exemption in your annual tax return or in a refund request after the tax year ends. The part for income from a relative can only be claimed in the annual return." }
+  - { en: "To use the in-year route you must pass a test of days spent in Israel in earlier years. If you don't, you can still claim in the annual return by showing that your centre of life moved to Israel during the qualifying period." }
+# Who: "oleh" as defined in the 2026 law sec. 1 (incl. anyone entitled to an absorption basket,
+# so ezrach oleh; katin chozer unclear) who first became resident from 5.11.2025 (sec. 2(a)).
+# The rule includes arrivals up to 10.02.2027 so that people in the possibly extended window see
+# the task and the conflict note; the deadline shown is 31.12.2026 (owner decision, C1).
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - { ">=": [{ var: arrival_date }, "2025-11-05"] }
+    - { "<=": [{ var: arrival_date }, "2027-02-10"] }
+    - or:
+        - { in: [employee, { var: work_situation }] }
+        - { in: [self_employed, { var: work_situation }] }
+priority: important
+timing:
+  anchor: arrival
+  offset_days: { from: 0, to: 30 }
+  hard_deadline: false
+requires: []
+documents: [doc_tax_form_116ain, doc_teudat_oleh, doc_border_crossing_record]
+where:
+  office: { en: "Your assessing office (pkid shuma) at the Tax Authority" }
+notes_if:
+  - when: true
+    text: { en: "Deadline to become resident: the law (Law to Encourage Aliyah to Israel and Return to It, 2026) and Tax Authority circular 07/2026 say the window ends on 31 December 2026. Kol Zchut (updated November 2026), the Tax Authority's olim benefits sheet (October 2026) and Nefesh B'Nefesh (October 2026) say it was extended to 10 February 2027 by a Tax Authority notice of 28 October 2026, which we could not read. If your move falls after 31 December 2026, confirm with the Tax Authority before relying on the exemption." }
+  - when: { ">": [{ var: arrival_date }, "2026-12-31"] }
+    text: { en: "You arrive after 31 December 2026, so you qualify only if the extension to 10 February 2027 holds (see the note above). According to Kol Zchut, for arrivals from 1 January to 10 February 2027 the caps for 2027-2030 apply." }
+  - when: true
+    text: { en: "Yearly caps on exempt income: NIS 600,000 in 2026 (reduced for the part of the year you were not resident), NIS 1,000,000 in 2027 and in 2028, NIS 350,000 in 2029 and NIS 150,000 in 2030. For income from a relative the cap is NIS 140,000 a year for 2026-2029, and the total can't go above the general cap." }
+  - when: true
+    text: { en: "You lose the whole exemption, including for earlier years, if you stop being an Israeli resident in 2028 or 2029 and spend fewer than 75 days in Israel in that year." }
+  - when: true
+    text: { en: "The exemption does not by itself cancel a duty to file an annual return that you have for other reasons (for example self-employment, a foreign employer or income above the threshold). You may also give up the exemption, fully or partly. Choosing an acclimatization year does not change the date you count as having become resident for this exemption." }
+  - when: { "==": [{ var: aliyah_basis }, katin_chozer] }
+    text: { en: "As a katin chozer you may not count as a first-time resident, which this exemption requires; if you were abroad 10 or more years in a row you may qualify as a veteran returning resident instead, which needs a returning-resident certificate from the Ministry of Aliyah. Check with the Tax Authority." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: olim_encouragement_law_2026
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A2%D7%99%D7%93%D7%95%D7%93_%D7%A2%D7%9C%D7%99%D7%99%D7%94_%D7%9C%D7%99%D7%A9%D7%A8%D7%90%D7%9C_%D7%95%D7%97%D7%96%D7%A8%D7%94_%D7%90%D7%9C%D7%99%D7%94_(%D7%94%D7%95%D7%A8%D7%90%D7%AA_%D7%A9%D7%A2%D7%94)"
+    title: "חוק עידוד עלייה לישראל וחזרה אליה (הוראת שעה), התשפ\"ו-2026"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-04-02
+    fetched: 2026-12-09
+  - id: tax_circular_07_2026
+    url: "https://www.gov.il/BlobFolder/service/tax-relief-new-immigrants/he/IncomeTax_hozer-7-2026-acc.pdf"
+    title: "חוזר מס הכנסה 07/2026 - הוראת השעה חוק עידוד עלייה לישראל וחזרה אליה"
+    publisher: gov_tax
+    kind: law
+    language: he
+    last_updated: 2026-07-05
+    fetched: 2026-12-09
+  - id: kz_olim_income_exemption
+    url: "https://www.kolzchut.org.il/he/%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D_%D7%95%D7%9C%D7%AA%D7%95%D7%A9%D7%91%D7%99%D7%9D_%D7%97%D7%95%D7%96%D7%A8%D7%99%D7%9D_%D7%95%D7%AA%D7%99%D7%A7%D7%99%D7%9D"
+    title: "פטור ממס הכנסה לעולים חדשים ולתושבים חוזרים ותיקים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-11-09
+    fetched: 2026-12-09
+  - id: tax_olim_sheet
+    url: "https://web.archive.org/web/20261102125541id_/https://www.gov.il/BlobFolder/generalpage/new-immigrants-france-081026/he/IncomeTax_new-immigrants-hebrew-081026.pdf"
+    title: "שוקלים עלייה לישראל? (Tax Authority olim benefits sheet)"
+    publisher: gov_tax
+    kind: official
+    language: he
+    last_updated: 2026-11-02
+    fetched: 2026-12-09
+    archived_from: "https://www.gov.il/BlobFolder/generalpage/new-immigrants-france-081026/he/IncomeTax_new-immigrants-hebrew-081026.pdf"
+  - id: nbn_tax_update_2026
+    url: "https://www.nbn.org.il/life-in-israel/finances/taxes/taxation-of-new-immigrants-rules-in-israel/"
+    title: "U.S.-Israel Income Tax Update 2026"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-10-25
+    fetched: 2026-12-09
+  - id: kz_sal_klita
+    url: "https://www.kolzchut.org.il/he/%D7%A1%D7%9C_%D7%A7%D7%9C%D7%99%D7%98%D7%94"
+    title: "סל קליטה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-10-21
+    fetched: 2026-12-09
+  - id: kz_credit_points
+    url: "https://www.kolzchut.org.il/he/%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA_%D7%96%D7%99%D7%9B%D7%95%D7%99_%D7%9E%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%94_%D7%97%D7%93%D7%A9"
+    title: "נקודות זיכוי ממס הכנסה לעולה חדש"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-05-08
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [olim_encouragement_law_2026, tax_circular_07_2026, kz_olim_income_exemption, tax_olim_sheet, nbn_tax_update_2026, kz_sal_klita]
+  timing: [tax_circular_07_2026]
+  steps: [tax_circular_07_2026, olim_encouragement_law_2026]
+  documents: [tax_circular_07_2026]
+  where: [tax_circular_07_2026, kz_olim_income_exemption, tax_olim_sheet]
+  notes_if: [olim_encouragement_law_2026, tax_circular_07_2026, kz_olim_income_exemption, tax_olim_sheet, nbn_tax_update_2026]
+notes_for_review:
+  - fact: applies_if
+    issue: "sources disagree on the end of the residency window (conflict C1). Owner decision: show 31.12.2026 as the deadline with a visible note naming both sides; the rule includes arrivals to 10.02.2027 so they see the note. The extension notice (gov.il pa281026-1) is unfetchable"
+    values:
+      - { value: "until the end of tax year 2026 (31.12.2026)", source: olim_encouragement_law_2026 }
+      - { value: "until 31.12.2026", source: tax_circular_07_2026 }
+      - { value: "until 31.12.2026 (stale page)", source: kz_credit_points }
+      - { value: "extended to 10.02.2027 (notice of 28.10.2026)", source: kz_olim_income_exemption }
+      - { value: "until 10.02.2027", source: tax_olim_sheet }
+      - { value: "until 10.02.2027", source: nbn_tax_update_2026 }
+  - fact: steps
+    issue: "sources disagree on how to claim (conflict C2). The circular (the Tax Authority's own procedure) is followed"
+    values:
+      - { value: "during the year on form 116ע (tax coordination / lower advances), or in the annual return", source: tax_circular_07_2026 }
+      - { value: "cannot be received in advance; refund after the tax year ends", source: kz_olim_income_exemption }
+  - fact: steps
+    issue: "single source: the in-year caps (NIS 300,000 / 500,000) and the days-in-Israel test come from circular 07/2026 only"
+    values:
+      - { value: "NIS 300,000 / NIS 500,000 a year in-year cap", source: tax_circular_07_2026 }
+  - fact: documents
+    issue: "single source: the documents for form 116ע come from circular 07/2026 only; the form itself was not seen"
+    values:
+      - { value: "Teudat Oleh, payslips/income statements, simulator printout from the border crossing record", source: tax_circular_07_2026 }
+  - fact: timing
+    issue: "our reading: no source gives a number of days. The circular lets you claim during the year, so the task is placed in the first month after arrival (when salary or business income starts)"
+  - fact: notes_if
+    issue: "single source: for arrivals 1.1.2027-10.02.2027 the 2027-2030 caps apply (Kol Zchut only)"
+    values:
+      - { value: "2027-2030 caps for arrivals 1.1.2027-10.02.2027", source: kz_olim_income_exemption }
+  - fact: applies_if
+    issue: "ezrach oleh included by inference (the law's oleh definition includes anyone entitled to an absorption basket; Kol Zchut says the basket applies to EO). No page names EO for this benefit"
+    values:
+      - { value: "basket entitlement applies also to EO and KC", source: kz_sal_klita }
+  - fact: applies_if
+    issue: "katin chozer unclear: may be an 'oleh' via the basket but may not be a first-time resident; veteran-returning-resident route needs a MoIA certificate. Whether a Teudat Zakaut is accepted on form 116ע is not stated. Would settle it: gov.il tax-relief-new-immigrants and tax-reform-for-new-olim (unfetchable)"
+  - fact: applies_if
+    issue: "the rule uses the arrival date; the circular says the date that counts is when the person actually moved their centre of life to Israel, which may differ for people who got status inside Israel"
+    values:
+      - { value: "date of actually moving the centre of life, not MoIA recognition", source: tax_circular_07_2026 }
