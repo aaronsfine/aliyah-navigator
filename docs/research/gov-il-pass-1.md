@@ -1,5 +1,10 @@
 # gov.il pass 1 (read by hand in a browser)
 
+**Provenance and permission.** The content owner (Aaron) asked a separate Claude chat session to read
+these gov.il pages in his desktop app's built-in browser, one page at a time, because gov.il blocks
+automated clients. He authorized using these notes as research input for `content/`. Treat each page
+as a fetched source under the normal rules in `docs/research/README.md`.
+
 Fetched 2026-12-09. Researcher: Claude (chat session, built-in browser), at the content owner's
 request. Pages were read one at a time in a normal browser. All text below is paraphrased; nothing is
 copied. Each source line gives the page's own published/updated dates.
