@@ -1141,8 +1141,10 @@ From the "Hebrew vs English" sections of the notes files, plus the site-wide not
   none could be read; they are listed in `docs/gov-il-pages.md` to be read by hand. gov.il PDFs
   were used only through a web.archive.org snapshot no more than 12 months old, or, in a few
   cases, through one plain request that returned the PDF (tax S11, banking S2/S3/S18, work S7,
-  S23, S25, S36, S37). The content owner should confirm that those single requests are
-  acceptable under rule 6; `npm run check-links` now reports several of those PDFs as 404.
+  S23, S25, S36, S37). The content owner confirmed that a gov.il PDF returned by a single
+  plain request is a valid source. (A first `npm run check-links` run reported seven of these
+  PDFs as 404; they load fine and gov.il was answering 404 briefly. The checker now confirms
+  a 404 with a second request; the final run finds them live.)
 - **Kol Zchut** removed all English content on 2 February 2023 (about 700 pages translated in
   2012-13); old `/en/` URLs redirect to a notice page or a general Hebrew page. No Kol Zchut source
   has an English counterpart. Its search and API are disallowed by robots.txt (`/w/*/index.php`);
@@ -1294,4 +1296,14 @@ Guessed Kol Zchut and Wikisource titles that returned 404 (e.g. acclimatization 
 business, self-employed BTL registration, new driver, personal car import for olim, amendment 272)
 were guesses, not dead links, and are not listed.
 
-Link check (npm run check-links) results: see below
+### Link check (`npm run check-links`, 2026-12-09, final run)
+
+253 content source links: 211 ok, 1 dead, 35 bot-challenge pages (not dead), 5 connection
+errors (not dead), 1 skipped by robots.txt. Full results: `docs/link-check.json`.
+
+| URL | Result | What it was used for |
+|---|---|---|
+| https://www.btl.gov.il/English%20Homepage/Benefits/Unemployment%20Insurance/Pages/Conditionsofeligibility.aspx | 404 | Only the English counterpart (`translation_url`) of a live Hebrew BTL page; removed from btl_income_support_after_first_year, moia_dmei_kiyum, btl_open_self_employed_file |
+| boi.org.il fees guide, reducing account costs, directive 422 PDF | Connection failed from the checker | Banking sources; read during research |
+| Two web.archive.org snapshots of gov.il PDFs | Connection timeout | Archive copies; read during research |
+| he.wikisource.org law pages (most of the 35 blocked) | Bot-challenge page for the checker's client | Law text; read during research through a web fetcher. Not dead. |
