@@ -9,6 +9,15 @@ verification: unverified
 verified_by: null
 last_verified: null
 sources:
+  - id: gov_population_biometric_id
+    # Read in a browser by a separate session at the owner's request (docs/research/gov-il-pass-2.md).
+    url: "https://www.gov.il/he/service/biometric_smart_id_request"
+    title: "Applying for a biometric ID card: first card for olim and at 16 (Population Authority, Hebrew)"
+    publisher: gov_population
+    kind: official
+    language: he
+    last_updated: 2025-04-10
+    fetched: 2026-12-09
   - id: kz_tz_issue
     url: "https://www.kolzchut.org.il/he/%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%95%D7%97%D7%99%D7%93%D7%95%D7%A9_%D7%A9%D7%9C_%D7%AA%D7%A2%D7%95%D7%93%D7%AA_%D7%96%D7%94%D7%95%D7%AA"
     title: "הוצאה וחידוש של תעודת זהות"
@@ -42,10 +51,8 @@ sources:
     last_updated: 2026-11-16
     fetched: 2026-12-09
 fact_sources:
-  how_to_obtain: [kz_tz_issue, nbn_teudat_zehut, nbn_first_steps, nbn_glossary]
+  how_to_obtain: [gov_population_biometric_id, kz_tz_issue, nbn_teudat_zehut, nbn_first_steps, nbn_glossary]
 notes_for_review:
-  - fact: how_to_obtain
-    issue: "no law text or Hebrew official source: Kol Zchut and NBN only; the Population Authority procedure 2.18.0002 (first Teudat Zehut for new olim) was not fetched"
   - fact: how_to_obtain
     issue: "single source: who does not get one at the airport (ezrach oleh, katin chozer, former A-1) is NBN only"
     values:

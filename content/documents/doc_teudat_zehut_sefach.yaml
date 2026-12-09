@@ -2,13 +2,31 @@ id: doc_teudat_zehut_sefach
 title:
   en: "Biometric Teudat Zehut with address appendix (sefach)"
 how_to_obtain:
-  en: "Everyone living in Israel aged 16 or over must hold a Teudat Zehut; under 16 it is optional, with a parent's consent. Book an appointment at any Population and Immigration Authority bureau (online through GoVisit or by phone at *3450). Each person attends in person. Your photo and two fingerprints are taken; keeping your fingerprints in the database is optional. Your first card is free; replacing a lost, stolen or damaged card cost 145 NIS in January 2026. The card is valid for 10 years. Kol Zchut says it is delivered by courier to your registered address and handed over with a code. The sefach is the appendix that shows your address and your children. After you report a change of address you get a new one within 5 business days, and it can also be downloaded from the Population Authority website."
+  en: "Everyone living in Israel aged 16 or over must hold a Teudat Zehut; under 16 it is optional, with a parent's consent. Olim registered at the airport get a temporary card valid for 3 months and apply for the biometric card during that time. Book an appointment at any Population and Immigration Authority bureau (online through GoVisit or by phone at *3450). Each person attends in person; a driving licence is not accepted as ID there. Your photo and two fingerprints are taken; keeping your fingerprints in the database is optional (Kol Zchut). Your first card is free; replacing a lost, stolen or damaged card costs 145 NIS (2026). The card is valid for 10 years (Kol Zchut). It is delivered to your registered address and handed over against the delivery code given at the bureau (the Population Authority says by Israel Post registered mail, or the nearest post office if no one is home); it arrives activated. The sefach is the appendix that shows your address and your children. After you report a change of address you get a new one within 5 business days, and it can also be downloaded from the Population Authority website."
 apostille_needed: not_applicable
 translation_needed: not_applicable
 verification: unverified
 verified_by: null
 last_verified: null
 sources:
+  - id: gov_population_biometric_id
+    # Read in a browser by a separate session at the owner's request (docs/research/gov-il-pass-2.md).
+    url: "https://www.gov.il/he/service/biometric_smart_id_request"
+    title: "Applying for a biometric ID card: first card for olim and at 16 (Population Authority, Hebrew)"
+    publisher: gov_population
+    kind: official
+    language: he
+    last_updated: 2025-04-10
+    fetched: 2026-12-09
+  - id: gov_population_fees
+    # Read in a browser by a separate session at the owner's request (docs/research/gov-il-pass-2.md).
+    url: "https://www.gov.il/he/pages/fees_and_payments"
+    title: "Population and Immigration Authority fee table (amounts as of 1 January 2026)"
+    publisher: gov_population
+    kind: official
+    language: he
+    last_updated: 2026-01-06
+    fetched: 2026-12-09
   - id: law_population_registry
     url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%9E%D7%A8%D7%A9%D7%9D_%D7%94%D7%90%D7%95%D7%9B%D7%9C%D7%95%D7%A1%D7%99%D7%9F"
     title: "חוק מרשם האוכלוסין, תשכ\"ה-1965"
@@ -66,20 +84,15 @@ sources:
     last_updated: 2026-11-16
     fetched: 2026-12-09
 fact_sources:
-  how_to_obtain: [law_population_registry, kz_tz_get, kz_tz_issue, kz_address_change, kz_kindergarten_registration, nbn_teudat_zehut, nbn_first_steps]
+  how_to_obtain: [gov_population_biometric_id, gov_population_fees, law_population_registry, kz_tz_get, kz_tz_issue, kz_address_change, kz_kindergarten_registration, nbn_teudat_zehut, nbn_first_steps]
 notes_for_review:
   - fact: how_to_obtain
-    issue: "no law text or Hebrew official source for the procedure: Kol Zchut and NBN only (the law gives only the duty at 16); procedure 2.18.0002 and the gov.il biometric-ID service page were not fetched"
-  - fact: how_to_obtain
-    issue: "sources disagree: how the card is delivered"
+    issue: "sources disagree on delivery: NBN's page also says pickup at a bureau; the Population Authority and Kol Zchut (delivery to the address with a code) are shown"
     values:
+      - { value: "Israel Post registered mail to the address, with a delivery code", source: gov_population_biometric_id }
       - { value: "courier to the registered address, handed over with a code", source: kz_tz_issue }
       - { value: "courier in 7-10 business days, but elsewhere on the same page pickup at a bureau within 10 business days", source: nbn_teudat_zehut }
   - fact: how_to_obtain
-    issue: "single source: 10-year validity"
-    values:
-      - { value: "valid 10 years with or without stored fingerprints", source: kz_tz_issue }
+    issue: "single source: 10-year validity and optional fingerprint storage (Kol Zchut only)"
   - fact: how_to_obtain
-    issue: "figure to recheck: the 145 NIS replacement fee is stated as of January 2026"
-    values:
-      - { value: "145 NIS", source: kz_tz_issue }
+    issue: "single source: the sefach after an address change (within 5 business days; downloadable) is Kol Zchut only"

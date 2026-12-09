@@ -1,4 +1,5 @@
-# Source notes: docs/research/status-ids.md, biometric_teudat_zehut (F1-F9), conflict C6.
+# Source notes: docs/research/status-ids.md, biometric_teudat_zehut (F1-F9), conflict C6;
+# docs/research/gov-il-pass-2.md (S1, S2: biometric_teudat_zehut F1-F6).
 id: biometric_teudat_zehut
 title: { en: "Get your biometric Teudat Zehut" }
 category: id-docs
@@ -6,9 +7,10 @@ summary:
   en: "Everyone living in Israel aged 16 or over must hold a Teudat Zehut (identity card). Apply for your biometric card at a Population and Immigration Authority bureau before your temporary card from the airport runs out (3 months). Your first card is free."
 steps:
   - en: "Book an appointment at any Population and Immigration Authority bureau, online through GoVisit or by phone at *3450."
-  - en: "Go in person (each applicant attends). Bring your temporary Teudat Zehut if you have one and the documents in the list below."
-  - en: "At the appointment your photo and two fingerprints are taken. Keeping your fingerprints in the database is your choice. You sign warning form MR42."
-  - en: "The card is delivered by courier to your registered address and handed over with a delivery code. It is valid for 10 years."
+  - en: "Go in person: each applicant attends (a first-degree relative may apply for someone who is ill or disabled). Bring your temporary Teudat Zehut if you have one, your foreign passport and the documents in the list below. A driving licence is not accepted as ID at the bureau."
+  - en: "At the appointment your photo and two fingerprints are taken; you don't need to bring photos. Keeping your fingerprints in the database is your choice. You sign warning form MR42."
+  - en: "The card is delivered to your registered address and handed over in person against the delivery code you are given at the bureau; keep the code and the password sheet. The Population Authority says Israel Post brings it as registered mail and, if no one is home, takes it to the nearest post office. The card arrives already activated."
+  - en: "The card is valid for 10 years."
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
@@ -18,7 +20,8 @@ age_on: arrival
 priority: critical
 timing:
   anchor: arrival
-  # The temporary card is valid 3 months (written as 90 days); apply within that period (kz_tz_issue, nbn_teudat_zehut, nbn_first_steps).
+  # The temporary card given at the airport is valid 3 months (written as 90 days); apply within
+  # that period (gov_population_biometric_id, kz_tz_issue, nbn_teudat_zehut, nbn_first_steps).
   offset_days: { from: 0, to: 90 }
   hard_deadline: true
 requires: []
@@ -26,18 +29,36 @@ documents: [doc_temporary_teudat_zehut, doc_foreign_birth_certificate, doc_law_o
 where:
   office: { en: "Any Population and Immigration Authority bureau (book through GoVisit or *3450)" }
   appointment_required: true
-cost: { en: "Your first card is free. Replacing a lost, stolen or damaged card cost 145 NIS in January 2026." }
+cost: { en: "Your first card is free. Replacing a lost, stolen or damaged card costs 145 NIS (Population Authority fee table, 2026)." }
 notes_if:
   - when: { in: [{ var: aliyah_basis }, [ezrach_oleh, katin_chozer]] }
     text:
       en: "As an ezrach oleh or katin chozer you already have an Israeli ID number, so NBN says you can book the appointment online from abroad before you arrive (you need an Israeli phone number to book). NBN says you do not need a police background check. You usually get no temporary card at the airport, so the 3-month limit shown here comes from the temporary card that other olim receive; book as soon as you can."
   - when: { "==": [{ var: aliyah_basis }, oleh] }
     text:
-      en: "For new olim, Kol Zchut lists: your foreign passport, birth certificate, documents proving your eligibility under the Law of Return, your marriage, divorce or widowhood certificate (or a personal declaration), the oleh registration questionnaire and a religion and nationality declaration form. NBN adds apostilles, a police background check, your temporary Teudat Zehut and airport paperwork, and, if you have no temporary card, copies and 2 photos."
+      en: "For new olim, the Population Authority and Kol Zchut list: your foreign passport, birth certificate, documents proving your eligibility under the Law of Return, your marriage, divorce or widowhood certificate (or a personal declaration), the oleh registration questionnaire and a religion and nationality declaration form (Kol Zchut). NBN adds apostilles, a police background check, your temporary Teudat Zehut and airport paperwork, and, if you have no temporary card, copies and 2 photos."
 verification: unverified
 verified_by: null
 last_verified: null
 sources:
+  - id: gov_population_biometric_id
+    # Read in a browser by a separate session at the owner's request (docs/research/gov-il-pass-2.md).
+    url: "https://www.gov.il/he/service/biometric_smart_id_request"
+    title: "Applying for a biometric ID card: first card for olim and at 16 (Population Authority, Hebrew)"
+    publisher: gov_population
+    kind: official
+    language: he
+    last_updated: 2025-04-10
+    fetched: 2026-12-09
+  - id: gov_population_fees
+    # Read in a browser by a separate session at the owner's request (docs/research/gov-il-pass-2.md).
+    url: "https://www.gov.il/he/pages/fees_and_payments"
+    title: "Population and Immigration Authority fee table (amounts as of 1 January 2026)"
+    publisher: gov_population
+    kind: official
+    language: he
+    last_updated: 2026-01-06
+    fetched: 2026-12-09
   - id: law_population_registry
     url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%9E%D7%A8%D7%A9%D7%9D_%D7%94%D7%90%D7%95%D7%9B%D7%9C%D7%95%D7%A1%D7%99%D7%9F"
     title: "חוק מרשם האוכלוסין, תשכ\"ה-1965"
@@ -96,29 +117,20 @@ sources:
     fetched: 2026-12-09
 fact_sources:
   applies_if: [law_population_registry, kz_tz_get, kz_tz_issue, nbn_teudat_zehut]
-  timing: [kz_tz_issue, nbn_teudat_zehut, nbn_first_steps]
-  steps: [kz_tz_issue, kz_biometric_passport, nbn_teudat_zehut]
-  documents: [kz_tz_issue, nbn_teudat_zehut, nbn_first_steps]
-  where: [kz_tz_issue, nbn_teudat_zehut]
-  cost: [kz_tz_get, kz_tz_issue, nbn_first_steps]
-  notes_if: [kz_tz_issue, nbn_teudat_zehut, nbn_passport, nbn_first_steps]
+  timing: [gov_population_biometric_id, kz_tz_issue, nbn_teudat_zehut, nbn_first_steps]
+  steps: [gov_population_biometric_id, kz_tz_issue, kz_biometric_passport, nbn_teudat_zehut]
+  documents: [gov_population_biometric_id, kz_tz_issue, nbn_teudat_zehut, nbn_first_steps]
+  where: [gov_population_biometric_id, kz_tz_issue, nbn_teudat_zehut]
+  cost: [gov_population_fees, gov_population_biometric_id, kz_tz_get, kz_tz_issue, nbn_first_steps]
+  notes_if: [gov_population_biometric_id, kz_tz_issue, nbn_teudat_zehut, nbn_passport, nbn_first_steps]
 notes_for_review:
-  - fact: timing
-    issue: "no law text or Hebrew official source: the 3-month deadline (validity of the temporary card) rests on Kol Zchut and NBN; procedure 2.18.0002 (first TZ for new olim) was not fetched. '3 months' is written as 90 days."
   - fact: steps
-    issue: "sources disagree on how the card is delivered; Kol Zchut is used (more recent and consistent)"
+    issue: "sources disagree on delivery: NBN's page also says pickup at a bureau. The Population Authority (Israel Post registered mail, to the address) and Kol Zchut (courier to the address, with a code) agree on delivery to the address and are shown"
     values:
+      - { value: "Israel Post registered mail to the address, handed over with a delivery code; nearest post office if no one is home", source: gov_population_biometric_id }
       - { value: "courier to the registered address, handed over with a code", source: kz_tz_issue }
       - { value: "courier in 7-10 business days, but elsewhere on the same page pickup at a bureau within 10 business days", source: nbn_teudat_zehut }
   - fact: steps
-    issue: "single source: 10-year validity with or without stored fingerprints"
-    values:
-      - { value: "10 years", source: kz_tz_issue }
-  - fact: where
-    issue: "no law text or Hebrew official source (Kol Zchut and NBN only)"
-  - fact: cost
-    issue: "no law text or Hebrew official source; the 145 NIS replacement fee is stated as of January 2026 (PIBA fees page not fetched)"
-    values:
-      - { value: "first card free; replacement 145 NIS (January 2026)", source: kz_tz_issue }
+    issue: "single source: 10-year validity, and that keeping fingerprints is optional (Kol Zchut only; the Population Authority page does not say)"
   - fact: notes_if
     issue: "single source: booking from abroad with an existing ID number, and the background-check exemption for EO/KC, are NBN only"

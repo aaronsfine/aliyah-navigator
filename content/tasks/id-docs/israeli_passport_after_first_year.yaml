@@ -1,4 +1,5 @@
-# Source notes: docs/research/status-ids.md, israeli_passport_after_first_year (F1-F5), conflicts C3, C4.
+# Source notes: docs/research/status-ids.md, israeli_passport_after_first_year (F1-F5), conflicts C3, C4;
+# docs/research/gov-il-pass-2.md (S1: israeli_passport_after_first_year F1).
 id: israeli_passport_after_first_year
 title: { en: "Get an Israeli passport (from 1 year after aliyah)" }
 category: id-docs
@@ -23,11 +24,20 @@ documents: []
 where:
   office: { en: "Population and Immigration Authority bureau, by appointment (GoVisit)" }
   appointment_required: true
-cost: { en: "Kol Zchut's 2026 fees for a first adult passport: 185 NIS paid online from November to February, 290 NIS paid online from March to October, 315 NIS at the bureau. For children: 110, 145 and 165 NIS." }
+cost: { en: "Population Authority fee table (as of 1 January 2026), first adult passport or renewal: 185 NIS paid online from November to February, 290 NIS paid online from March to October, 315 NIS at the bureau. Under 18: 110, 145 and 165 NIS. Payment by credit card only." }
 verification: unverified
 verified_by: null
 last_verified: null
 sources:
+  - id: gov_population_fees
+    # Read in a browser by a separate session at the owner's request (docs/research/gov-il-pass-2.md).
+    url: "https://www.gov.il/he/pages/fees_and_payments"
+    title: "Population and Immigration Authority fee table (amounts as of 1 January 2026)"
+    publisher: gov_population
+    kind: official
+    language: he
+    last_updated: 2026-01-06
+    fetched: 2026-12-09
   - id: law_passports
     url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%93%D7%A8%D7%9B%D7%95%D7%A0%D7%99%D7%9D"
     title: "חוק הדרכונים, תשי\"ב-1952"
@@ -74,7 +84,7 @@ fact_sources:
   timing: [piba_procedure_3_3_0001, kz_passport_olim, nbn_passport]
   steps: [piba_procedure_3_3_0001, kz_passport_olim, kz_biometric_passport, law_passports, nbn_passport]
   where: [kz_biometric_passport, nbn_passport]
-  cost: [kz_biometric_passport]
+  cost: [gov_population_fees, kz_biometric_passport]
 notes_for_review:
   - fact: steps
     issue: "sources disagree on the passport for an oleh who does not meet the 60% test (conflict C3); the procedure is used"
@@ -89,7 +99,5 @@ notes_for_review:
       - { value: "60% of the first year", source: nbn_passport }
   - fact: steps
     issue: "single source: choosing a teudat maavar instead of a passport (procedure s.4.8.4 only); booking and payment steps rest on Kol Zchut and NBN (gov.il passport service page not fetched)"
-  - fact: cost
-    issue: "single source: the 2026 fee table is Kol Zchut only (PIBA fees page not fetched); NBN's fee figures look stale"
   - fact: where
     issue: "no law text or Hebrew official source (Kol Zchut and NBN only)"

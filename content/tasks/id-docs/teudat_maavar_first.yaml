@@ -1,4 +1,5 @@
-# Source notes: docs/research/status-ids.md, teudat_maavar_first (F1-F6).
+# Source notes: docs/research/status-ids.md, teudat_maavar_first (F1-F6); docs/research/gov-il-pass-2.md
+# (S1, S3: teudat_maavar_first F1-F8). Fee conflict: docs/content-conflicts.md ID-1.
 id: teudat_maavar_first
 title: { en: "Apply for your first Israeli travel document (teudat maavar)" }
 category: id-docs
@@ -6,9 +7,10 @@ summary:
   en: "From 3 months after aliyah you must travel on an Israeli document. In your first year you cannot get an Israeli passport; the document you can get is a teudat maavar (a laissez-passer issued instead of a passport), valid for 5 years. The same rules apply to children."
 steps:
   - en: "Wait until 3 months after your aliyah. NBN advises applying once 90 days or 3 full calendar months have passed, whichever is longer, and not booking earlier."
-  - en: "Book an appointment with the Population and Immigration Authority (GoVisit). Each person, adult or child, attends in person."
-  - en: "Pay the fee with an Israeli credit card. Paying online is cheaper."
-  - en: "The document is delivered to a pickup point near your registered address. NBN says this takes about 4 to 6 weeks."
+  - en: "Book an appointment with the Population and Immigration Authority (GoVisit) and pay the fee; paying online is cheaper. Each person, adult or child, attends in person, where your identity is checked against your biometric Teudat Zehut (or you are enrolled biometrically)."
+  - en: "Bring your Teudat Zehut. Your foreign passport or Teudat Oleh can be shown to set how your name is spelled in Latin letters. For a child under 18, the child and the parents attend; if the parents are not married to each other, both must consent, in person or through a lawyer's confirmation. Bring the parent's Teudat Zehut that lists the child, and the child's own if they are over 16."
+  - en: "The document is sent through the HFD delivery company within 6 weeks, with text-message updates. NBN says it goes to a pickup point near your registered address."
+  - en: "It is valid for 5 years and cannot be extended; after that you need a new document. Before you travel, get any visa your destination requires."
 applies_if: { "==": [{ var: aliyah_basis }, oleh] }
 priority: important
 timing:
@@ -22,11 +24,29 @@ documents: [doc_teudat_maavar]
 where:
   office: { en: "Population and Immigration Authority bureau, by appointment (GoVisit)" }
   appointment_required: true
-cost: { en: "TODO: the teudat maavar fee (the PIBA fees page could not be fetched)" }
+cost: { en: "Population Authority fee table (as of 1 January 2026): NIS 110 paid online from November to February, NIS 145 paid online from March to October, NIS 165 at the bureau; the same for children. The Authority's teudat maavar service page gives lower figures (NIS 105, 135 and 155) with no date; the dated fee table is shown. Soldiers and national-service volunteers pay half." }
 verification: unverified
 verified_by: null
 last_verified: null
 sources:
+  - id: gov_population_teudat_maavar
+    # Read in a browser by a separate session at the owner's request (docs/research/gov-il-pass-2.md).
+    url: "https://www.gov.il/he/service/request_for_israeli_biometric_travel_document"
+    title: "Applying for a biometric teudat maavar (Population Authority, Hebrew)"
+    publisher: gov_population
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: gov_population_fees
+    # Read in a browser by a separate session at the owner's request (docs/research/gov-il-pass-2.md).
+    url: "https://www.gov.il/he/pages/fees_and_payments"
+    title: "Population and Immigration Authority fee table (amounts as of 1 January 2026)"
+    publisher: gov_population
+    kind: official
+    language: he
+    last_updated: 2026-01-06
+    fetched: 2026-12-09
   - id: piba_procedure_3_3_0001
     url: "https://web.archive.org/web/20260828162208id_/https://www.gov.il/BlobFolder/policy/piba_policy_127/he/3.3.0001.pdf"
     title: "נוהל 3.3.0001 – בקשה של עולה למסמך נסיעה ישראלי"
@@ -79,18 +99,22 @@ sources:
 fact_sources:
   applies_if: [piba_procedure_3_3_0001, kz_passport_olim, nbn_passport]
   timing: [piba_procedure_3_3_0001, kz_passport_olim, nbn_passport, nbn_first_steps, nbn_glossary]
-  steps: [nbn_passport, kz_biometric_passport, kz_passport_olim]
-  documents: [piba_procedure_3_3_0001, kz_passport_olim, nbn_passport]
-  where: [nbn_passport, kz_biometric_passport]
+  steps: [gov_population_teudat_maavar, nbn_passport, kz_biometric_passport, kz_passport_olim]
+  documents: [gov_population_teudat_maavar, piba_procedure_3_3_0001, kz_passport_olim, nbn_passport]
+  where: [gov_population_teudat_maavar, nbn_passport, kz_biometric_passport]
+  cost: [gov_population_fees, gov_population_teudat_maavar]
 notes_for_review:
   - fact: cost
-    issue: "unknown: the teudat maavar fee is on the PIBA fees page (gov.il/he/pages/fees_and_payments), which could not be fetched; Kol Zchut gives only passport fees, and NBN's temporary-passport prices (825/415 NIS) look stale"
+    issue: "sources disagree (ID-1): the Population Authority's dated fee table vs its teudat maavar service page, whose fee block shows no date. The dated table is shown, with a note. Both are one publisher, so the fee is single-publisher either way"
+    values:
+      - { value: "NIS 110 online (November-February), 145 online (March-October), 165 at the bureau; the same under 18 (fee table as of 1 January 2026)", source: gov_population_fees }
+      - { value: "NIS 105 online (November-February), 135 online (March-October), 155 at the bureau; the same under 18 (no date shown)", source: gov_population_teudat_maavar }
   - fact: timing
     issue: "single source for the advice to wait 90 days or 3 full months, whichever is longer (NBN); the procedure gives 3 months, written as 90 days"
     values:
       - { value: "3 months", source: piba_procedure_3_3_0001 }
       - { value: "90 days or 3 full months, whichever is longer", source: nbn_passport }
+  - fact: applies_if
+    issue: "the service page's list of who may get a first teudat maavar (18+ dual citizens or foreign residents, people who lost 3+ documents, holders of a valid passport, discretion) does not name olim in their first year; the procedure (3.3.0001), Kol Zchut and NBN do. Not a conflict, but worth checking"
   - fact: steps
-    issue: "no law text or Hebrew official source for the application steps (NBN and Kol Zchut); delivery time is NBN only (4-6 weeks; Kol Zchut says about 6 weeks for passports). The gov.il teudat maavar service page could not be fetched."
-  - fact: where
-    issue: "no law text or Hebrew official source (NBN and Kol Zchut only)"
+    issue: "not shown: the service page says to apply for a return visa (NIS 105 in the fee table) before travel; whether that applies to olim holders is unclear (single publisher)"

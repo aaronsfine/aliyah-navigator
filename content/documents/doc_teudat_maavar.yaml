@@ -2,13 +2,31 @@ id: doc_teudat_maavar
 title:
   en: "Teudat maavar (Israeli travel document in your first year)"
 how_to_obtain:
-  en: "In your first year after aliyah you are not entitled to an Israeli passport; the Israeli travel document you can get is a teudat maavar (a laissez-passer issued instead of a passport), valid for 5 years. From 3 months after aliyah you must travel on an Israeli document. NBN advises applying 90 days or 3 full months after aliyah, whichever is longer, and not booking earlier. Book an appointment with the Population and Immigration Authority (GoVisit). Each person attends in person, children as well as adults. Pay the fee with an Israeli credit card (paying online is cheaper). NBN says the document is delivered to a pickup point near your registered address in about 4 to 6 weeks."
+  en: "In your first year after aliyah you are not entitled to an Israeli passport; the Israeli travel document you can get is a teudat maavar (a laissez-passer issued instead of a passport), valid for 5 years and not extendable. From 3 months after aliyah you must travel on an Israeli document. NBN advises applying 90 days or 3 full months after aliyah, whichever is longer, and not booking earlier. Book an appointment with the Population and Immigration Authority (GoVisit) and pay the fee (paying online is cheaper; the fee table as of 1 January 2026 gives NIS 110-165 depending on season and channel, while the service page gives NIS 105-155). Each person attends in person, children with their parents. Bring your Teudat Zehut. It is sent through the HFD delivery company within 6 weeks (NBN: to a pickup point near your registered address)."
 apostille_needed: not_applicable
 translation_needed: not_applicable
 verification: unverified
 verified_by: null
 last_verified: null
 sources:
+  - id: gov_population_teudat_maavar
+    # Read in a browser by a separate session at the owner's request (docs/research/gov-il-pass-2.md).
+    url: "https://www.gov.il/he/service/request_for_israeli_biometric_travel_document"
+    title: "Applying for a biometric teudat maavar (Population Authority, Hebrew)"
+    publisher: gov_population
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: gov_population_fees
+    # Read in a browser by a separate session at the owner's request (docs/research/gov-il-pass-2.md).
+    url: "https://www.gov.il/he/pages/fees_and_payments"
+    title: "Population and Immigration Authority fee table (amounts as of 1 January 2026)"
+    publisher: gov_population
+    kind: official
+    language: he
+    last_updated: 2026-01-06
+    fetched: 2026-12-09
   - id: piba_procedure_3_3_0001
     url: "https://web.archive.org/web/20260828162208id_/https://www.gov.il/BlobFolder/policy/piba_policy_127/he/3.3.0001.pdf"
     title: "נוהל 3.3.0001 – בקשה של עולה למסמך נסיעה ישראלי"
@@ -59,15 +77,14 @@ sources:
     last_updated: 2026-11-16
     fetched: 2026-12-09
 fact_sources:
-  how_to_obtain: [piba_procedure_3_3_0001, kz_passport_olim, kz_biometric_passport, nbn_passport, nbn_first_steps, nbn_glossary]
+  how_to_obtain: [gov_population_teudat_maavar, gov_population_fees, piba_procedure_3_3_0001, kz_passport_olim, kz_biometric_passport, nbn_passport, nbn_first_steps, nbn_glossary]
 notes_for_review:
   - fact: how_to_obtain
-    issue: "missing: the teudat maavar fee (the Population Authority fees page is unfetchable; Kol Zchut gives passport fees only)"
+    issue: "sources disagree (ID-1): the teudat maavar fee in the dated fee table vs the service page"
+    values:
+      - { value: "NIS 110 online (November-February), 145 online (March-October), 165 at the bureau; the same under 18 (fee table as of 1 January 2026)", source: gov_population_fees }
+      - { value: "NIS 105 online (November-February), 135 online (March-October), 155 at the bureau; the same under 18 (no date shown)", source: gov_population_teudat_maavar }
   - fact: how_to_obtain
     issue: "single source: when to apply (90 days or 3 full months, whichever is longer) is NBN only, though consistent with the procedure's 3 months"
     values:
       - { value: "90 days or 3 full months after aliyah, whichever is longer", source: nbn_passport }
-  - fact: how_to_obtain
-    issue: "single source: delivery to a pickup point in about 4-6 weeks"
-    values:
-      - { value: "4-6 weeks to a pickup point", source: nbn_passport }

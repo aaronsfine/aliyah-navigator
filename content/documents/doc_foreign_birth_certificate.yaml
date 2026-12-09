@@ -2,13 +2,31 @@ id: doc_foreign_birth_certificate
 title:
   en: "Foreign birth certificate (showing both parents' names)"
 how_to_obtain:
-  en: "Bring the original birth certificate, showing the names of both your parents. Foreign documents need an apostille. You are asked for it when you make aliyah, including from within Israel, and at your biometric Teudat Zehut appointment. To register a child born abroad, Kol Zchut says you need the child's original, authenticated birth certificate, with a translation unless it is in Hebrew, English or Arabic."
+  en: "Bring the original birth certificate, showing the names of both your parents. You are asked for it when you make aliyah, including from within Israel, and at your biometric Teudat Zehut appointment. Foreign documents need an apostille (or authentication by the Israeli mission); the Population Authority says birth certificates from former Soviet Union countries issued up to 1998 need none. Whether you need a translation depends on the procedure: for a status change in Israel the Population Authority asks for a notarized translation unless the document is in Hebrew or Arabic; to register a child born abroad, Kol Zchut says you need the child's original, authenticated certificate, with a translation unless it is in Hebrew, English or Arabic."
 apostille_needed: true
-translation_needed: "TODO: confirm the translation rule; only Kol Zchut gives one (for registering a child born abroad: needed unless the certificate is in Hebrew, English or Arabic)"
+translation_needed: "TODO: depends on the procedure: status change in Israel needs a notarized translation unless Hebrew or Arabic (Population Authority); registering a child born abroad, not if English (Kol Zchut); aliyah through the Jewish Agency, not stated"
 verification: unverified
 verified_by: null
 last_verified: null
 sources:
+  - id: gov_population_biometric_id
+    # Read in a browser by a separate session at the owner's request (docs/research/gov-il-pass-2.md).
+    url: "https://www.gov.il/he/service/biometric_smart_id_request"
+    title: "Applying for a biometric ID card: first card for olim and at 16 (Population Authority, Hebrew)"
+    publisher: gov_population
+    kind: official
+    language: he
+    last_updated: 2025-04-10
+    fetched: 2026-12-09
+  - id: gov_population_status_change
+    # Read in a browser by a separate session at the owner's request (docs/research/gov-il-pass-2.md).
+    url: "https://www.gov.il/he/service/status_change_from_tourist_to_newcomer"
+    title: "Changing status from tourist to oleh (Population Authority, Hebrew)"
+    publisher: gov_population
+    kind: official
+    language: he
+    last_updated: 2026-05-19
+    fetched: 2026-12-09
   - id: nbn_a1
     url: "https://www.nbn.org.il/making-aliyah/the-aliyah-process/temporary-resident-a-1-visa/"
     title: "Temporary Resident (A-1 Visa)"
@@ -60,17 +78,11 @@ sources:
     last_updated: 2025-03-02
     fetched: 2026-12-09
 fact_sources:
-  how_to_obtain: [nbn_a1, ja_aliyah_en, ja_aliyah_he, kz_tz_issue, nbn_teudat_zehut, kz_child_born_abroad]
-  apostille_needed: [nbn_a1, ja_aliyah_en, ja_aliyah_he, nbn_teudat_zehut]
+  how_to_obtain: [gov_population_status_change, gov_population_biometric_id, nbn_a1, ja_aliyah_en, ja_aliyah_he, kz_tz_issue, nbn_teudat_zehut, kz_child_born_abroad]
+  apostille_needed: [gov_population_status_change, nbn_a1, ja_aliyah_en, ja_aliyah_he, nbn_teudat_zehut]
 notes_for_review:
-  - fact: how_to_obtain
-    issue: "no law text or Hebrew official source (organizations and Kol Zchut only); which office issues it is not stated; the Population Authority status-change page is unfetchable"
-  - fact: apostille_needed
-    issue: "organizations only: NBN and the Jewish Agency say foreign documents need an apostille; no official source fetched"
-    values:
-      - { value: "foreign documents need an apostille", source: nbn_a1 }
-      - { value: "foreign documents need an apostille", source: ja_aliyah_en }
   - fact: translation_needed
-    issue: "single source, and only for registering a child born abroad"
+    issue: "sources differ by procedure: notarized translation unless Hebrew or Arabic for a status change in Israel; English accepted for registering a child born abroad; nothing stated for aliyah through the Jewish Agency"
     values:
-      - { value: "translation needed unless in Hebrew, English or Arabic", source: kz_child_born_abroad }
+      - { value: "notarized translation unless in Hebrew or Arabic (status change)", source: gov_population_status_change }
+      - { value: "translation needed unless in Hebrew, English or Arabic (child born abroad)", source: kz_child_born_abroad }

@@ -1,13 +1,16 @@
-# Source notes: docs/research/status-ids.md, change_status_in_israel (F1-F4).
+# Source notes: docs/research/status-ids.md, change_status_in_israel (F1-F4); docs/research/gov-il-pass-2.md
+# (S4, S5: change_status_in_israel F1-F6).
 id: change_status_in_israel
 title: { en: "Make aliyah from within Israel (status change)" }
 category: id-docs
 summary:
   en: "If you are already in Israel (for example as a tourist, on an A/1 visa or on a program), you apply for oleh status to the Population and Immigration Authority instead of the Jewish Agency. You become a citizen from the day the oleh certificate is given."
 steps:
-  - en: "Gather the same documents you would need to make aliyah from abroad (see the documents list). Foreign documents need an apostille."
-  - en: "Apply directly to the Population and Immigration Authority. Aliyah from abroad goes through the Jewish Agency, but from within Israel you file with the Authority."
+  - en: "Gather your documents (see the list). The Population Authority asks for: original documents proving your eligibility under the Law of Return; a foreign passport valid for at least one more year; the application form; a colour passport photo (3.5 x 4.5 cm); a public document on your personal status issued in the last 6 months (or a notarized affidavit if your country issues none); your birth certificate; any name-change documents; your marriage certificate if you are married; and, if you are over 14, a police certificate issued in the last 6 months, also from any other country where you lived for more than a year. Foreign documents need an apostille (or authentication by the Israeli mission) and a notarized translation, except short documents in Hebrew or Arabic."
+  - en: "Apply online with the Population Authority's application for oleh status (an English form is available), scanning each document separately, both sides. If you can't apply online, go to the information desk of the nearest Population Authority bureau. Aliyah from abroad goes through the Jewish Agency; from within Israel you file with the Authority."
+  - en: "After an email confirmation, the bureau checks your documents. Once the Jewish Agency confirms your eligibility (or Nativ, which invites citizens of former Soviet Union countries to an interview), you are invited to a bureau. The full rules are in Population Authority procedure 5.2.0001."
   - en: "Once the oleh certificate is given, you are an Israeli citizen from that date. Use that date as your arrival date in this checklist."
+  - en: "Then fill in the Ministry of Aliyah and Integration's online status-eligibility check. It looks at your time in Israel before the status and what you did then, and sets your rights accordingly. It asks for your Teudat Zehut; all your passports, including expired ones; the Population Authority record of your entries and exits; proof of where you lived abroad in the 7 years before aliyah; a Masa confirmation if relevant; any army or national service confirmation; enrolment confirmations for each year of study at a recognised institution; a bank confirmation of an account in your name and ID number; and a passport photo. The Jewish Agency or Nefesh B'Nefesh can help."
   - en: "If you held an A/1 visa: NBN says to book with the Population Authority's visa department (not the regular GoVisit queue) to reactivate your ID number and get a Teudat Zehut, and then go to the Ministry of Aliyah and Integration. NBN also says health insurance is not free for you at first: you file Bituach Leumi forms 625 and 628 to restore your residency."
 applies_if:
   and:
@@ -20,15 +23,33 @@ timing:
   offset_days: { from: "TODO: how long before the status date to apply (no fetched source gives a processing time)", to: 0 }
   hard_deadline: false
 requires: []
-documents: [doc_foreign_birth_certificate, doc_law_of_return_proof, doc_foreign_marriage_certificate, doc_police_background_check]
+documents: [doc_foreign_birth_certificate, doc_law_of_return_proof, doc_foreign_marriage_certificate, doc_police_background_check, doc_border_crossing_record]
 where:
-  office: { en: "Population and Immigration Authority" }
-  appointment_required: "TODO: whether an appointment is needed (the PIBA status-change service page could not be fetched)"
-cost: { en: "TODO: fee for the status change (the PIBA fees page could not be fetched)" }
+  office: { en: "Population and Immigration Authority (online application, or the information desk of the nearest bureau)" }
+  appointment_required: true
+cost: { en: "Applying for oleh status is free (Population Authority)." }
 verification: unverified
 verified_by: null
 last_verified: null
 sources:
+  - id: gov_aliyah_status_change
+    # Read in a browser by a separate session at the owner's request (docs/research/gov-il-pass-2.md).
+    url: "https://www.gov.il/he/pages/change-of-status-to-oleh"
+    title: "After a change of status to oleh: eligibility check (Ministry of Aliyah, Hebrew)"
+    publisher: gov_aliyah
+    kind: official
+    language: he
+    last_updated: 2026-10-13
+    fetched: 2026-12-09
+  - id: gov_population_status_change
+    # Read in a browser by a separate session at the owner's request (docs/research/gov-il-pass-2.md).
+    url: "https://www.gov.il/he/service/status_change_from_tourist_to_newcomer"
+    title: "Changing status from tourist to oleh (Population Authority, Hebrew)"
+    publisher: gov_population
+    kind: official
+    language: he
+    last_updated: 2026-05-19
+    fetched: 2026-12-09
   - id: law_return
     url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A9%D7%91%D7%95%D7%AA"
     title: "חוק השבות, תש\"י-1950"
@@ -97,19 +118,18 @@ sources:
     last_updated: 2026-11-16
     fetched: 2026-12-09
 fact_sources:
-  applies_if: [law_return, law_citizenship, ja_aliyah_he, nbn_a1]
+  applies_if: [gov_population_status_change, law_return, law_citizenship, ja_aliyah_he, nbn_a1]
   timing: [law_return, law_citizenship]
-  steps: [law_return, law_citizenship, ja_aliyah_he, nbn_a1, nbn_former_a1, nbn_teudat_zehut, nbn_first_steps]
-  documents: [ja_aliyah_en, ja_aliyah_he, nbn_a1]
-  where: [ja_aliyah_he, nbn_a1]
+  steps: [gov_population_status_change, gov_aliyah_status_change, law_return, law_citizenship, ja_aliyah_he, nbn_a1, nbn_former_a1, nbn_teudat_zehut, nbn_first_steps]
+  documents: [gov_population_status_change, gov_aliyah_status_change, ja_aliyah_en, ja_aliyah_he, nbn_a1]
+  where: [gov_population_status_change, ja_aliyah_he, nbn_a1]
+  cost: [gov_population_status_change]
 notes_for_review:
-  - fact: where
-    issue: "no law text or Hebrew official source: filing with the Population Authority rests on the Jewish Agency and NBN; the PIBA service page (gov.il/he/service/status_change_from_tourist_to_newcomer) and its procedure could not be fetched"
-  - fact: documents
-    issue: "no law text or Hebrew official source: the document list rests on the Jewish Agency and NBN"
   - fact: steps
     issue: "single source: the former A/1 route (visa department, then Ministry of Aliyah, BTL forms 625/628) is NBN only"
   - fact: timing
     issue: "no source gives how long before the status date to apply"
   - fact: cost
-    issue: "fee unknown: the PIBA fees page could not be fetched"
+    issue: "single publisher: that applying for oleh status is free is on the Population Authority page only"
+  - fact: where
+    issue: "single publisher: that applicants are invited to a bureau after the online application (appointment) is the Population Authority page only"

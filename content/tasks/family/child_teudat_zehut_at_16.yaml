@@ -2,6 +2,7 @@
 # conflict C7 (resolved: procedure 2.18.0001); booking and the 3-month temporary card from
 # biometric_teudat_zehut (F3, F4, F6). Children who turn 16 after arrival:
 # child_teudat_zehut_turns_16.
+# Also docs/research/gov-il-pass-2.md (S1, S2: child_teudat_zehut_turns_16 F1-F5).
 id: child_teudat_zehut_at_16
 title: { en: "Your child aged 16 or 17: get their first Teudat Zehut" }
 category: family
@@ -9,10 +10,10 @@ summary:
   en: "From age 16 everyone living in Israel must hold a Teudat Zehut (identity card); under 16 it is optional. If a child of yours is 16 or 17 when you arrive, book their first biometric card at a Population and Immigration Authority bureau. The first card is free. (Younger children get their own item for the year they turn 16.)"
 steps:
   - en: "Book an appointment at any Population and Immigration Authority bureau, online through GoVisit or by phone at *3450."
-  - en: "Your child must go in person. If no parent comes, they bring the original Teudat Zehut of a parent in which they are listed, or their own valid Israeli passport."
+  - en: "Your child must go in person (a first-degree relative may apply instead only if your child is ill or disabled). If no parent comes, they bring the original Teudat Zehut of a parent in which they are listed, or their own valid Israeli passport."
   - en: "A parent's consent is not needed for the card itself. It is needed only if your child's fingerprints are to be stored in the biometric database: then a parent comes and signs form MR39 with your child. Without storage, the fingerprints are kept only on the card's chip."
   - en: "At the bureau your child fills in the application (form MR41) and form MR42; a first card cannot be requested at a self-service station. Their photo and fingerprints are taken there."
-  - en: "The card is delivered by courier. At delivery your child shows a parent's Teudat Zehut with the sefach that lists them."
+  - en: "The card is delivered to your registered address and handed over in person against the delivery code given at the bureau (the Population Authority says by Israel Post registered mail, or the nearest post office if no one is home). At delivery your child shows a parent's Teudat Zehut with the sefach that lists them. The card arrives activated."
 applies_if:
   and:
     - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
@@ -39,6 +40,24 @@ verification: unverified
 verified_by: null
 last_verified: null
 sources:
+  - id: gov_population_biometric_id
+    # Read in a browser by a separate session at the owner's request (docs/research/gov-il-pass-2.md).
+    url: "https://www.gov.il/he/service/biometric_smart_id_request"
+    title: "Applying for a biometric ID card: first card for olim and at 16 (Population Authority, Hebrew)"
+    publisher: gov_population
+    kind: official
+    language: he
+    last_updated: 2025-04-10
+    fetched: 2026-12-09
+  - id: gov_population_fees
+    # Read in a browser by a separate session at the owner's request (docs/research/gov-il-pass-2.md).
+    url: "https://www.gov.il/he/pages/fees_and_payments"
+    title: "Population and Immigration Authority fee table (amounts as of 1 January 2026)"
+    publisher: gov_population
+    kind: official
+    language: he
+    last_updated: 2026-01-06
+    fetched: 2026-12-09
   - id: law_population_registry
     url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%9E%D7%A8%D7%A9%D7%9D_%D7%94%D7%90%D7%95%D7%9B%D7%9C%D7%95%D7%A1%D7%99%D7%9F"
     title: "חוק מרשם האוכלוסין, תשכ\"ה-1965"
@@ -92,17 +111,17 @@ sources:
     last_updated: 2026-11-16
     fetched: 2026-12-09
 fact_sources:
-  applies_if: [law_population_registry, kz_tz_get, nbn_teudat_zehut]
+  applies_if: [gov_population_biometric_id, law_population_registry, kz_tz_get, nbn_teudat_zehut]
   timing: [kz_tz_issue, nbn_teudat_zehut]
-  steps: [piba_procedure_first_tz, kz_tz_issue]
-  documents: [piba_procedure_first_tz, kz_tz_issue]
-  where: [piba_procedure_first_tz, kz_tz_issue, nbn_teudat_zehut]
-  cost: [piba_procedure_first_tz, kz_tz_get, kz_tz_issue, nbn_first_steps]
+  steps: [gov_population_biometric_id, piba_procedure_first_tz, kz_tz_issue]
+  documents: [gov_population_biometric_id, piba_procedure_first_tz, kz_tz_issue]
+  where: [gov_population_biometric_id, piba_procedure_first_tz, kz_tz_issue, nbn_teudat_zehut]
+  cost: [gov_population_fees, gov_population_biometric_id, piba_procedure_first_tz, kz_tz_get, kz_tz_issue, nbn_first_steps]
 notes_for_review:
   - fact: timing
     issue: "no source gives a deadline for a minor's first card (law s.24, the ID validity regulations, procedure 2.18.0001, Kol Zchut and NBN are all silent); the 0-90 day window borrows the 3-month validity of the adult temporary card (Kol Zchut, NBN). A 16- or 17-year-old arriving as an oleh may be in the new-oleh flow (temporary card at the airport, procedure 2.18.0002), which was not fetched."
   - fact: steps
-    issue: "the procedure used (2.18.0001) is the 2021 version from an open-data mirror; its validity rule is already outdated (C8), so the gov.il current version should be checked. C7 is resolved by it (the minor attends; a parent only for fingerprint storage), with Kol Zchut (2026) in agreement; NBN's 'one parent always, both if not married' is not followed."
+    issue: "the procedure used (2.18.0001) is the 2021 version from an open-data mirror; its validity rule is already outdated (C8). The gov.il service page (gov-il pass 2) agrees on attendance and documents but does not mention fingerprint storage or forms MR39/MR41/MR42. C7 is resolved by it (the minor attends; a parent only for fingerprint storage), with Kol Zchut (2026) in agreement; NBN's 'one parent always, both if not married' is not followed."
     values:
       - { value: "the minor attends; a parent comes only to consent to fingerprint storage", source: piba_procedure_first_tz }
       - { value: "a parent must come if the fingerprints are to be stored", source: kz_tz_issue }
