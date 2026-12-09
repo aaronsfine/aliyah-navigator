@@ -29,7 +29,7 @@ request; notes in `docs/research/gov-il-pass-1.md`, sources in `docs/sources.md`
 | Tax Authority olim guide `immigrant-guide-1`, intro and chapters 3, 5, 7 (priority 3) | Read. Credit points: ezrach oleh and katin chozer are eligible. The 2026-2030 exemption: names neither status, so **still open** (owner decision: keep the note). Chapters 2, 4, 6 not read. |
 | Ministry of Aliyah tax-reform Q&A `tax-reform-for-new-olim` | Read. Predates the extension notice; confirms the caps and the reporting change. |
 | Ministry of Aliyah eligibility definitions, chapters 2, 4, 6 (ranked row 9) | Read. Official tests for oleh, ezrach oleh and katin chozer, applied to `aliyah_basis`, `moia_open_file`, `health_register_fund`. Chapters 3, 5, 7-9 not read. |
-| Hebrew "Guide for the New Immigrant" PDF (ranked row 1) | Not read: the browser's PDF viewer exposes no text; needs a download. |
+| Hebrew "Guide for the New Immigrant" PDF (ranked row 1) | Not read in pass 1 (the browser's PDF viewer exposes no text); read in pass 3 from the owner's download. |
 
 **Pass 2 (2026-12-09)**, read the same way at the owner's request; notes in
 `docs/research/gov-il-pass-2.md`:
@@ -47,6 +47,18 @@ request; notes in `docs/research/gov-il-pass-1.md`, sources in `docs/sources.md`
 | Ministry of Aliyah 'nitmachim' income support | Read. The general dmei kiyum tables page was not read. |
 | Housing Ministry rent assistance (intro, chapter 3) | Read. MOIA-5 resolved; 2026 amounts. Chapters for earlier arrivals and seniors not read. |
 | Ministry of Aliyah regulated professions (ranked row 3) | Read for lawyers, CPAs, engineers/architects, psychologists and teachers; nurses, physicians and other health professions not extracted. |
+
+**Pass 3 (2026-12-09)**: the content owner downloaded the Hebrew "Guide for the New Immigrant" PDF
+(ranked row 1) in his own browser and a separate session read it; notes in
+`docs/research/gov-il-pass-3.md`. It is the 9th edition, from 2023, so it is used as a second publisher
+only where newer sources agree. Applied to `receive_arrival_documents`, `banking_open_account`,
+`moia_open_file`, `health_register_fund`, `moia_ulpan`, `moia_private_ulpan_voucher`,
+`housing_arnona_oleh_discount`, `housing_rent_assistance_olim`,
+`housing_mortgage_eligibility_certificate`, `tax_purchase_tax_oleh`, `doc_temporary_teudat_zehut`
+and `doc_teudat_oleh`. New conflicts ID-10 (temporary ID validity) and BANK-1 (bank ID period); the
+newer source or the law wins. Facts found only in the guide were not added (currency declaration
+above NIS 50,000; 5-business-day replies in the personal area; combining up to 3 mortgage
+eligibilities; the population-registry form when no temporary ID is issued).
 
 Still open after pass 1: customs procedure 10 and the customs eligibility-extension service
 (priority 2), whether ezrach oleh and katin chozer qualify for the 2026-2030 exemption (priority 3),

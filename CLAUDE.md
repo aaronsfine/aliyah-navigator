@@ -90,7 +90,9 @@
 4. M4: polish and trust. ICS export, "last verified" display, disclaimer, accessibility, mobile, Hebrew/RTL.
 5. M5: content tooling. Authoring guide, staleness report, optional spreadsheet → YAML import.
 - C1: real content. Done, reviewed. C1.1, C1.2 and C1.3 (review changes; C1.2 and C1.3 apply the
-  gov.il pages read in a browser, `docs/research/gov-il-pass-1.md` and `gov-il-pass-2.md`): done. Sourced tasks and documents, docs/sources.md,
+  gov.il pages read in a browser, `docs/research/gov-il-pass-1.md` and `gov-il-pass-2.md`): done.
+  C1.4 (resolved review notes, translation `depends`, the 2023 Hebrew guide in
+  `gov-il-pass-3.md`): done, awaiting review. Sourced tasks and documents, docs/sources.md,
   docs/content-inventory.md, docs/content-conflicts.md, docs/gov-il-pages.md, docs/content-audit.md.
 
 ## Commands

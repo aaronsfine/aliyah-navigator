@@ -71,6 +71,11 @@ notes_for_review:
       - { value: "within 90 days of arrival", source: nbn_post_aliyah }
 ```
 
+- A conflict settled by law text (`law_wins`) or by the most recently updated source
+  (`newer_wins`), whose other value is named in a visible field, is kept with `resolved: true`,
+  `rule` and `shown_in`, the shown value first. It does not block `source_checked`. Newer-wins never
+  settles a deadline; owner decisions, undated sources and "both are shown" stay open (C1.4).
+
 ## Scope and owner decisions
 
 - v1 covers olim, including ezrach oleh and katin chozer. Returning residents: inventory only,
@@ -87,7 +92,7 @@ notes_for_review:
 
 Show the earliest date as the deadline. Put a visible note (in `notes_if`/summary text the user
 sees) that it may have been extended to the later date, and list both sources. Keep the item
-unverified with the conflict in `notes_for_review`.
+unverified with the conflict in `notes_for_review` (open), unless law text settles it.
 
 ## Writing the task
 

@@ -27,7 +27,7 @@ under several section titles in the YAML; the first title is shown here.
 | Tel Aviv-Yafo municipality | `tel_aviv_muni` | 7 |
 | Bank of Israel | `boi` | 5 |
 | Shivat Zion | `shivat_zion` | 5 |
-| Ministry of Aliyah and Integration | `gov_aliyah` | 11 |
+| Ministry of Aliyah and Integration | `gov_aliyah` | 12 |
 | Ministry of Labor (incl. Registrar of Engineers and Architects) | `gov_labor` | 4 |
 | IDF | `idf` | 4 |
 | Jewish Agency | `jewish_agency` | 3 |
@@ -43,7 +43,7 @@ under several section titles in the YAML; the first title is shown here.
 | Ministry of Construction and Housing | `gov_housing` | 1 |
 | Bank Leumi | `leumi` | 1 |
 | Maccabi health fund | `maccabi` | 1 |
-| **Total** | | **268** |
+| **Total** | | **269** |
 
 ### Kol Zchut (`kol_zchut`, 72)
 
@@ -966,7 +966,13 @@ under several section titles in the YAML; the first title is shown here.
   organization, en; last updated: not shown; fetched: 2026-12-09  
   Used by: `army_check_service_obligation`, `army_notify_marriage_or_parenthood`, `army_tzav_rishon_after_aliyah`
 
-### Ministry of Aliyah and Integration (`gov_aliyah`, 11)
+### Ministry of Aliyah and Integration (`gov_aliyah`, 12)
+
+- **Guide for the New Immigrant, 9th edition, 2023 (Hebrew PDF)**  
+  <https://www.gov.il/BlobFolder/generalpage/information_olim_tuota/he/guide-for-the-new-immigrant-HE.PDF>  
+  official, he; last updated: 2023-11-08 (PDF metadata; title page "Jerusalem 2023"); fetched: 2026-12-09  
+  Downloaded by the content owner in his own browser and read by a separate session at his request (C1.4; `docs/research/gov-il-pass-3.md`). Older than most sources: used as a second publisher where newer sources agree; where it disagrees, the newer source wins (ID-10, BANK-1; MOIA-12 and BTL-1 data points). Not checkable by `npm run check-links`.  
+  Used by: `receive_arrival_documents`, `banking_open_account`, `moia_open_file`, `health_register_fund`, `moia_ulpan`, `moia_private_ulpan_voucher`, `housing_arnona_oleh_discount`, `housing_rent_assistance_olim`, `housing_mortgage_eligibility_certificate`, `tax_purchase_tax_oleh`, `doc_temporary_teudat_zehut`, `doc_teudat_oleh`
 
 - **Absorption basket, with the 2026 amount tables**  
   <https://www.gov.il/he/pages/absorption_basket>  
@@ -1128,7 +1134,7 @@ under several section titles in the YAML; the first title is shown here.
   <https://www.gov.il/he/service/biometric_smart_id_request>  
   official, he; last updated: 2025-04-10; fetched: 2026-12-09  
   Read in a browser, one page at a time, by a separate session at the owner's request (C1.3; `docs/research/gov-il-pass-2.md`). Not checkable by `npm run check-links`.  
-  Used by: `biometric_teudat_zehut`, `doc_teudat_zehut_sefach`, `doc_temporary_teudat_zehut`, `child_teudat_zehut_at_16`, `child_teudat_zehut_turns_16`, `doc_foreign_birth_certificate`, `doc_law_of_return_proof`
+  Used by: `biometric_teudat_zehut`, `doc_teudat_zehut_sefach`, `doc_temporary_teudat_zehut`, `receive_arrival_documents`, `child_teudat_zehut_at_16`, `child_teudat_zehut_turns_16`, `doc_foreign_birth_certificate`, `doc_law_of_return_proof`
 - **Biometric teudat maavar**  
   <https://www.gov.il/he/service/request_for_israeli_biometric_travel_document>  
   official, he; last updated: not shown; fetched: 2026-12-09  
@@ -1257,8 +1263,9 @@ From the "Hebrew vs English" sections of the notes files, plus the site-wide not
   session at the owner's request (`docs/research/gov-il-pass-1.md`); the owner treats them like
   any fetched source. They are listed under their publishers above.
   C1.3: eleven more gov.il pages were read the same way (pass 2, `docs/research/gov-il-pass-2.md`).
-  The browser's PDF viewer exposes no text, so gov.il PDFs (such as the Hebrew Guide for the New
-  Immigrant) are still unread.
+  The browser's PDF viewer exposes no text, so gov.il PDFs stay unread in a browser. C1.4: the
+  owner downloaded the Hebrew Guide for the New Immigrant (2023) himself and a separate session read
+  it (pass 3, `docs/research/gov-il-pass-3.md`).
 - **Kol Zchut** removed all English content on 2 February 2023 (about 700 pages translated in
   2012-13); old `/en/` URLs redirect to a notice page or a general Hebrew page. No Kol Zchut source
   has an English counterpart. Its search and API are disallowed by robots.txt (`/w/*/index.php`);
@@ -1285,7 +1292,7 @@ From the "Hebrew vs English" sections of the notes files, plus the site-wide not
   vs passport page).
 - **Ministry of Aliyah.** Only the English edition of the "Absorption Basket" booklet was archived;
   the Hebrew booklet and Hebrew "Guide for the New Immigrant" have no snapshot, so they could not be
-  compared. NBN (English) leaves out several points Kol Zchut (Hebrew) has: the ulpan extension
+  compared (C1.4: the Hebrew guide was read from the owner's download; see above). NBN (English) leaves out several points Kol Zchut (Hebrew) has: the ulpan extension
   reasons, the 24-month window for income-support recipients, the one-year limit to claim the
   basket after getting status in Israel, and the 95% cap on rent aid. NBN adds details Kol Zchut
   lacks (*2994 booking, documents, family and split-aliyah rates, the newborn rule).
@@ -1340,7 +1347,7 @@ upgrade.
 
 | Page | What it would have been used for |
 |---|---|
-| Ministry of Aliyah "Guide for the New Immigrant" (Hebrew), `information_olim_tuota/he/guide-for-the-new-immigrant-HE.PDF` | Airport documents, first steps, basket, ulpan, housing and health registration |
+| ~~Ministry of Aliyah "Guide for the New Immigrant" (Hebrew)~~: read in C1.4 from the owner's download (listed above under `gov_aliyah`) | Airport documents, first steps, basket, ulpan, housing and health registration |
 | Ministry of Aliyah first-steps guides (`firststeps_he.pdf`, `first_steps_HE.pdf`; the 2018 English edition was not used) | Airport documents, health registration and exemption, ID documents |
 | Ministry of Aliyah health PDFs (`health_27042020_tuota/he/health_he_2607.PDF`, `briut_HE .pdf`; snapshot only from 2024 or none) | Official procedure for registering olim with a health fund, the post-office fee, the exemption |
 | Basket procedure 14.211 (no snapshot) and procedure 1.001 ch. 7 (last snapshot 2023) | Basket eligibility, the katin chozer prior-stay rule |

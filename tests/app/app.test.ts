@@ -179,6 +179,17 @@ describe("already here mode", () => {
   });
 });
 
+describe("settled conflicts and translation conditions", () => {
+  it("labels resolved review notes and shows when a translation is needed", () => {
+    const answers = { arrival_date: "2027-03-01", aliyah_basis: "oleh" as const, has_foreign_license: true };
+    const out = renderChecklist(repo, { ...emptyState(), answers, finished: true }, TODAY).value;
+    expect(out).toContain("Settled: the law is followed.");
+    expect(out).toContain("Settled: the most recently updated source is followed.");
+    expect(out).toContain("Translation: depends");
+    expect(out).toContain("<strong>Translation:</strong> Only if the licence is not in English");
+  });
+});
+
 describe("questionnaire", () => {
   it("skips questions hidden by show_if and walks back and forth", () => {
     const qs = fixture.questions;

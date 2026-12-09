@@ -1,4 +1,4 @@
-# Content conflicts (C1; updated in C1.1, C1.2 and C1.3)
+# Content conflicts (C1; updated in C1.1, C1.2, C1.3 and C1.4)
 
 One entry per conflict: two or more sources disagreeing about the **same** rule. Compiled from the
 "Conflicts" sections of the notes in `docs/research/`, `docs/research/pending-for-sources.md` and
@@ -13,6 +13,31 @@ How the shown value is chosen (CLAUDE.md, `docs/research/WRITING.md`):
 - Deadline conflicts show the **earliest** date as the deadline, with a visible note naming the later
   date and both sources.
 - Every item with an open conflict stays `unverified`, with the conflict in `notes_for_review`.
+- C1.4: a conflict settled by one of the first two rules and disclosed to the reader in a visible
+  field is kept in `notes_for_review` with `resolved: true`, `rule` and `shown_in`; it no longer
+  blocks `source_checked`. "Newer wins" never settles a deadline; owner decisions, undated sources
+  and "both are shown" are not rules, so those conflicts stay open.
+
+## Resolved in content (C1.4)
+
+Marked `resolved` in the YAML (the rule in brackets). Where the other value was not yet visible to
+the reader, a short sentence was added naming it.
+
+- Law wins: ID-1 (`travel_first_three_months`, `doc_exit_approval`), ID-3 and ID-4
+  (`israeli_passport_after_first_year`), ID-7 (`child_teudat_zehut_at_16`, `_turns_16`), BTL-1
+  (`btl_report_not_working`, `btl_health_exemption_extension`), BTL-2, HEALTH-1, TAX-2
+  (`tax_2026_israeli_income_exemption`, `tax_annual_return_self_employed`, `doc_tax_form_116ain`),
+  TRANSPORT-1, TRANSPORT-2, TRANSPORT-4, EDU-1 (`edu_register_children_school`,
+  `edu_register_next_year`), EDU-2, HOUSING-2, WORK-3 (two notes), WORK-4, WORK-5, WORK-6, WORK-7,
+  WORK-10, BANK-1 (`banking_open_account`, `doc_teudat_oleh`).
+- Newer wins: ID-6 (`biometric_teudat_zehut`, `doc_teudat_zehut_sefach`), ID-10
+  (`receive_arrival_documents`, `doc_temporary_teudat_zehut`), MOIA-1, MOIA-3/4, MOIA-5, MOIA-11,
+  MOIA-12, MOIA-13, TRANSPORT-5, ARMY-8 (`army_religious_exemption_women`,
+  `doc_religious_exemption_declaration`).
+- Still open: ID-2, ID-5 (a legal reading, not a rule), ID-9 (undated page), MOIA-2, MOIA-6 to
+  MOIA-10, BTL-3, BTL-4, HEALTH-2 to HEALTH-6, TAX-3, TAX-4, CUSTOMS-1 to CUSTOMS-6, TRANSPORT-3
+  (single publisher), EDU-3, ARMY-1 to ARMY-7, ARMY-9 (owner decision, not a rule), HOUSING-1,
+  WORK-1, WORK-2, WORK-8, WORK-9.
 
 Per owner decision, differences between health funds, municipalities or banks are not conflicts;
 they are in the last section. The ids in each entry ("Affects") are task and document ids in
@@ -35,6 +60,7 @@ Those that change a deadline, who is eligible, or money.
 5. **TRANSPORT-1. What restarts the one year of driving on a foreign licence**: a stay abroad of 14
    consecutive days before entry, under conditions (regulation, re-read in C1.3) vs 6 months abroad
    (Ministry of Transport and Tax Authority pages, NBN). Deadline. Law shown; no reset promised.
+   Resolved in C1.4 (law wins).
 6. **BTL-2. Qualifying period for unemployment benefit**: 12 calendar months in the last 18, partial
    months count (law, BTL) vs 12 consecutive months or 300 days (NBN). Eligibility. Law shown.
 7. **MOIA-5. Rent assistance for arrivals from 1 March 2024**: resolved in C1.3. The Housing
@@ -122,6 +148,12 @@ Those that change a deadline, who is eligible, or money.
   shows the procedure copy is partly out of date.
 - Affects: `biometric_teudat_zehut` (already shows 10 years).
 
+### ID-10. How long the temporary Teudat Zehut is valid [C1.4]
+- Values: 3 months (Population Authority service page, 2025-04-10; Kol Zchut, 2026-08-24; NBN) vs
+  9 months (the Ministry of Aliyah's Hebrew Guide for the New Immigrant, 9th edition, 2023; gov.il pass 3, `docs/research/gov-il-pass-3.md`).
+- Shown: 3 months (the newer official page), with a note naming the guide's 9 months.
+- Affects: `receive_arrival_documents`, `doc_temporary_teudat_zehut`.
+
 ### ID-9. Teudat maavar fee [C1.3]
 - Values: NIS 110 online (November-February), 145 online (March-October), 165 at the bureau, the
   same under 18 (Population Authority fee table, updated 2026-01-06, amounts as of 2026-01-01) vs
@@ -169,7 +201,11 @@ Those that change a deadline, who is eligible, or money.
   years (NBN rent-assistance page, 2025-09-03).
 - C1.3: the Housing Ministry page (2026-10-12) (gov.il pass 2, read in a browser at the owner's request; `docs/research/gov-il-pass-2.md`): from the 7th month after status, for 24
   months.
-- Shown: **resolved**: month 7 to month 30. The "four years" value is no longer shown.
+- Shown: **resolved**: month 7 to month 30. C1.4: the "four years" value is named again in a short
+  visible note, so the resolved note discloses it.
+- Not a conflict (C1.4): the 2023 guide (the Ministry of Aliyah's Hebrew Guide for the New Immigrant, 9th edition, 2023; gov.il pass 3, `docs/research/gov-il-pass-3.md`) gives the earlier rule (from month 8 to the end of
+  year 5, year 6 for single parents). That is the rule for arrivals up to 29 February 2024, a
+  different arrival cohort, which the task already describes; the guide is a second publisher for it.
 - Affects: `housing_rent_assistance_olim`.
 
 ### MOIA-6. Dmei kiyum: late applications
@@ -206,6 +242,10 @@ Those that change a deadline, who is eligible, or money.
   support vs tuition), but no source says so.
 - Shown: 18 months as the deadline (the earliest date), with a visible note giving the 10 years and
   both sources (deadline rule).
+- C1.4: the 2023 guide (the Ministry of Aliyah's Hebrew Guide for the New Immigrant, 9th edition, 2023; gov.il pass 3, `docs/research/gov-il-pass-3.md`) explains the two figures: 18 months is the base rule and a temporary
+  order extends it to 10 years. Same publisher as the 2026 page, and no law text was fetched, so the
+  deadline rule still applies and the conflict stays open; the visible note now gives the explanation.
+  Owner decision needed if the 10 years should be shown as the deadline.
 - Affects: `moia_ulpan`.
 
 ### MOIA-11. Income support ('nitmachim'): single parents' ages [C1.3]
@@ -235,6 +275,8 @@ Those that change a deadline, who is eligible, or money.
   2026-06-03).
 - Shown: 12 months (law). Kol Zchut seems to have mixed it up with the health-insurance exemption,
   which really is 6 + 6. The conflict is kept and shown.
+- C1.4: the 2023 guide (the Ministry of Aliyah's Hebrew Guide for the New Immigrant, 9th edition, 2023; gov.il pass 3, `docs/research/gov-il-pass-3.md`) also describes 6 + 6 (for the health-insurance exemption). Older
+  than the law copy; unchanged, per owner instruction.
 - Affects: `btl_report_not_working`, `btl_health_exemption_extension`.
 
 ### BTL-2. Unemployment qualifying period
@@ -548,6 +590,13 @@ years. The old Jewish Agency page is dead, so it is not a source.
 
 ## Housing (housing-municipal.md)
 
+### HOUSING-2. When the 24 months for the arnona discount start [C1.4]
+- Values: from registration as an oleh in the population registry, or the ezrach oleh status date
+  (arnona discount regulations; Kol Zchut) vs 2 years after aliyah (NBN, 2024-10-10; Jewish Agency).
+  Usually the same day for a Law of Return oleh.
+- Shown: the regulation's wording, with NBN's named in the note.
+- Affects: `housing_arnona_oleh_discount`.
+
 ### HOUSING-1. Can the oleh arnona discount be given retroactively? [housing C1]
 - Values: some local authorities may give it retroactively under their own rules (Kol Zchut,
   2025-03-02) vs not retroactive; must be completed by the end of the second year (NBN, 2024-06-05).
@@ -559,6 +608,14 @@ Wording differences, not logged as conflicts: the start of the 24-month arnona w
 as an oleh in the law and Kol Zchut, "after aliyah" in NBN and the Jewish Agency; the law wording is
 used) and the start of the 15-year mortgage window (aliyah day vs Teudat Oleh date). Both are usually
 the same day. Affects `housing_arnona_oleh_discount`, `housing_mortgage_eligibility_certificate`.
+
+## Banking (banking.md)
+
+### BANK-1. How long a Teudat Oleh counts as ID at the bank [C1.4]
+- Values: 30 days from the day it was issued (anti-money-laundering order for banks, Wikisource
+  revision 2026-08-10) vs 90 days from issue under a temporary order that may change (the Ministry of Aliyah's Hebrew Guide for the New Immigrant, 9th edition, 2023; gov.il pass 3, `docs/research/gov-il-pass-3.md`).
+- Shown: 30 days (law text), with a note naming the guide's 90 days.
+- Affects: `banking_open_account`, `doc_teudat_oleh`.
 
 ## Work (work.md)
 
