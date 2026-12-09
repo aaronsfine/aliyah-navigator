@@ -1,0 +1,61 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "question.schema.json",
+  "title": "Question",
+  "type": "object",
+  "required": ["id", "order", "text", "type", "required", "sensitive"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "$ref": "common.schema.json#/definitions/id" },
+    "order": { "type": "integer", "minimum": 1 },
+    "text": { "$ref": "common.schema.json#/definitions/localized" },
+    "help": { "$ref": "common.schema.json#/definitions/localized" },
+    "type": { "enum": ["single", "multi", "boolean", "date"] },
+    "required": {
+      "type": "boolean",
+      "description": "If false the UI shows Skip / Prefer not to say. A skipped answer is null."
+    },
+    "sensitive": {
+      "type": "boolean",
+      "description": "Touches family, age, health, etc. Sensitive questions must not be required."
+    },
+    "allow_unknown": {
+      "type": "boolean",
+      "description": "Date questions only: offer a 'not decided yet' answer, stored as null."
+    },
+    "unknown_label": { "$ref": "common.schema.json#/definitions/localized" },
+    "options": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["value", "label"],
+        "additionalProperties": false,
+        "properties": {
+          "value": { "$ref": "common.schema.json#/definitions/id" },
+          "label": { "$ref": "common.schema.json#/definitions/localized" },
+          "exclusive": {
+            "type": "boolean",
+            "description": "Multi only: selecting this clears the others (e.g. 'none')."
+          }
+        }
+      }
+    },
+    "show_if": { "$ref": "common.schema.json#/definitions/jsonLogic" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "type": { "enum": ["single", "multi"] } } },
+      "then": { "required": ["options"] },
+      "else": { "not": { "required": ["options"] } }
+    },
+    {
+      "if": { "properties": { "sensitive": { "const": true } } },
+      "then": { "properties": { "required": { "const": false } } }
+    },
+    {
+      "if": { "properties": { "type": { "not": { "const": "date" } } } },
+      "then": { "not": { "anyOf": [{ "required": ["allow_unknown"] }, { "required": ["unknown_label"] }] } }
+    }
+  ]
+}

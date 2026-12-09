@@ -1,0 +1,13 @@
+id: work_situation
+order: 6
+text: { en: "What will your work situation be? Select all that apply." }
+help: { en: "Optional." }
+type: multi
+required: false
+sensitive: true
+options:
+  - { value: employee, label: { en: "Employee" } }
+  - { value: self_employed, label: { en: "Self-employed / freelancer" } }
+  - { value: retired, label: { en: "Retired" } }
+  - { value: student, label: { en: "Student" } }
+  - { value: not_working, label: { en: "Not working" }, exclusive: true }

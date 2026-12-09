@@ -1,0 +1,9 @@
+id: arrival_date
+order: 1
+text: { en: "When do you arrive (or plan to arrive) in Israel?" }
+help: { en: "Used to put dates on your checklist. You can change it later." }
+type: date
+required: true
+sensitive: false
+allow_unknown: true
+unknown_label: { en: "Not decided yet" }

@@ -1,0 +1,27 @@
+# PLACEHOLDER TASK — structure only. Every fact (timing, priority, office, cost,
+# eligibility, documents, sources) is a TODO for the content owner to fill and verify.
+# Do not set verified: true until sources, verified_by and last_verified are filled
+# and no TODO remains (the validator enforces this).
+# Shapes exercised: "some" iteration over a multi-select answer, "and"/"or" combination,
+# and a skipped (null) sensitive answer. Placeholder rule mirrors the answer only.
+id: example_children_task
+title: { en: "TODO: title of a task for families with young children" }
+category: family
+summary: { en: "TODO: summary" }
+steps:
+  - { en: "TODO: step 1" }
+applies_if:
+  "some":
+    - { "var": "children" }
+    - { "in": [{ "var": "" }, ["under_5", "school_age"]] }
+priority: "TODO: critical | important | optional"
+timing:
+  anchor: arrival
+  offset_days: { from: "TODO: integer", to: "TODO: integer" }
+  hard_deadline: "TODO: true/false"
+requires: [example_register_after_arrival]
+documents: []
+verified: false
+verified_by: null
+last_verified: null
+sources: []

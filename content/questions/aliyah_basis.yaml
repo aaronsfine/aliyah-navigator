@@ -1,0 +1,13 @@
+id: aliyah_basis
+order: 2
+text: { en: "Which best describes your immigration status?" }
+help: { en: "If you are not sure, choose \"Not sure\". Tasks that depend on this will be marked \"might apply\"." }
+type: single
+required: true
+sensitive: false
+# Option set is product wording, not legal definitions. Content owner to confirm categories.
+options:
+  - { value: law_of_return, label: { en: "Immigrating under the Law of Return" } }
+  - { value: eligible_family_member, label: { en: "Family member of someone eligible under the Law of Return" } }
+  - { value: returning_resident, label: { en: "Returning resident / Israeli citizen returning" } }
+  - { value: unsure, label: { en: "Not sure / other" } }

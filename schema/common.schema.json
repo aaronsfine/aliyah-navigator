@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "common.schema.json",
+  "definitions": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "todo": {
+      "description": "Placeholder for a fact the content owner has not filled in yet.",
+      "type": "string",
+      "pattern": "^TODO"
+    },
+    "localized": {
+      "description": "Text keyed by language code. English is the source language.",
+      "type": "object",
+      "required": ["en"],
+      "propertyNames": { "pattern": "^[a-z]{2}(-[A-Z]{2})?$" },
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "jsonLogic": {
+      "description": "A JSON Logic rule (https://jsonlogic.com). Literal true/false allowed.",
+      "anyOf": [{ "type": "boolean" }, { "type": "object" }]
+    },
+    "source": {
+      "type": "object",
+      "required": ["url", "title"],
+      "additionalProperties": false,
+      "properties": {
+        "url": { "type": "string", "format": "uri" },
+        "title": { "type": "string", "minLength": 1 },
+        "accessed": { "type": "string", "format": "date" }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "required": ["verified", "verified_by", "last_verified", "sources"],
+      "properties": {
+        "verified": { "type": "boolean" },
+        "verified_by": { "type": ["string", "null"] },
+        "last_verified": {
+          "anyOf": [{ "type": "null" }, { "type": "string", "format": "date" }]
+        },
+        "sources": { "type": "array", "items": { "$ref": "#/definitions/source" } }
+      }
+    }
+  }
+}

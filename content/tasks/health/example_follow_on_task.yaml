@@ -1,0 +1,23 @@
+# PLACEHOLDER TASK — structure only. Every fact (timing, priority, office, cost,
+# eligibility, documents, sources) is a TODO for the content owner to fill and verify.
+# Do not set verified: true until sources, verified_by and last_verified are filled
+# and no TODO remains (the validator enforces this).
+# Shape exercised: timing anchored to completion of another task (anchor: task:<id>).
+id: example_follow_on_task
+title: { en: "TODO: title of a task timed from another task" }
+category: health
+summary: { en: "TODO: summary" }
+steps:
+  - { en: "TODO: step 1" }
+applies_if: true
+priority: "TODO: critical | important | optional"
+timing:
+  anchor: task:example_register_after_arrival
+  offset_days: { from: "TODO: integer", to: "TODO: integer" }
+  hard_deadline: "TODO: true/false"
+requires: []
+documents: []
+verified: false
+verified_by: null
+last_verified: null
+sources: []

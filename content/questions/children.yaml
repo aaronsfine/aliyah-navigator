@@ -1,0 +1,12 @@
+id: children
+order: 5
+text: { en: "Are you moving with children? Select all that apply." }
+help: { en: "Optional." }
+type: multi
+required: false
+sensitive: true
+options:
+  - { value: none, label: { en: "No children" }, exclusive: true }
+  - { value: under_5, label: { en: "Under 5" } }
+  - { value: school_age, label: { en: "School age" } }
+  - { value: adult, label: { en: "Adult children" } }

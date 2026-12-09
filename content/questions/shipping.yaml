@@ -1,0 +1,11 @@
+id: shipping
+order: 7
+text: { en: "Are you bringing a vehicle or shipping household goods?" }
+help: { en: "Optional." }
+type: multi
+required: false
+sensitive: false
+options:
+  - { value: household_goods, label: { en: "Shipping household goods" } }
+  - { value: vehicle, label: { en: "Bringing a vehicle" } }
+  - { value: neither, label: { en: "Neither" }, exclusive: true }
