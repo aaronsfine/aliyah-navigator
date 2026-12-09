@@ -1,0 +1,105 @@
+# Written from docs/research/tax.md (tax_purchase_tax_oleh F1-F8, conflict C3, E6 on EO/KC).
+# Category housing per docs/content-inventory.md. The residence requirement (C3) is not stated as
+# a rule: the sources disagree and sec. 9 of the Real Estate Taxation Law was not fetched.
+id: tax_purchase_tax_oleh
+title: { en: "Claim the reduced purchase tax (mas rechisha) as an oleh" }
+category: housing
+summary:
+  en: "Olim pay reduced purchase tax on a home, and on business premises, bought from one year before aliyah up to seven years after it. You can use the benefit once for a home and once for a business. You have to ask for it from the Real Estate Taxation office when you report the purchase."
+steps:
+  - { en: "When you report the purchase, file the request for a partial purchase-tax exemption for olim (form 2973) with the Real Estate Taxation (Misui Mekarkein) office for the area where the property is." }
+  - { en: "Attach an extract from the population registry that shows your entry details as an oleh." }
+  - { en: "If you buy with your spouse and only one of you is an oleh, the whole purchase counts as bought by the oleh: attach your marriage certificate." }
+  - { en: "If you buy with a partner you are not married to and you marry within 12 months, you can ask for a refund." }
+# Purchase Tax Regulations regs. 12(a), 12A(a): an oleh is someone who entered after 28.2.1963
+# with an oleh visa or certificate, or an A/1 visa (Kol Zchut agrees). Ezrach oleh and katin
+# chozer: not addressed by any source and excluded on the text (tax.md E6): included with a note.
+applies_if:
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    - { "in": [{ "var": "home_purchase" }, ["bought", "plan_to_buy"]] }
+priority: critical
+# The purchase must fall from 1 year before entry as an oleh to 7 years after (regs. 12(b),
+# 12A(a); Kol Zchut; Tax Authority sheet; NBN). -365 to 2555 days (7 x 365, earliest reading).
+timing:
+  anchor: arrival
+  offset_days: { from: -365, to: 2555 }
+  hard_deadline: true
+requires: []
+documents: []
+where:
+  office: { en: "The Real Estate Taxation (Misui Mekarkein) office for the area where the property is." }
+cost:
+  en: "For a home bought by olim who arrived after 15 August 2024 (rates for 15 August 2024 to 15 January 2028): 0% up to NIS 1,978,745, 0.5% up to NIS 6,055,070 and 8% up to NIS 20,183,565; above that there is no oleh rate. The home must be your only apartment. For business premises (and for a home bought by olim who arrived before 15 August 2024, even if it is not their only apartment): 0.5% up to NIS 1,988,090 and 5% above. The thresholds are updated every 16 January."
+notes_if:
+  - when: true
+    text: { en: "Compulsory army or national service is not counted in the 7 years. For an apartment still being built, your aliyah can be up to 3 years after the purchase if you received your aliyah approval within a year of it." }
+  - when: true
+    text: { en: "Sources disagree on whether you must live in the home: Kol Zchut says the oleh rate is for a home you will live in, while an NBN guest article says that since 15 August 2024 it can also be an apartment you won't live in, as long as it is your only one. Ask the Real Estate Taxation office before you rely on either." }
+  - when: { "in": [{ "var": "aliyah_basis" }, ["ezrach_oleh", "katin_chozer"]] }
+    text: { en: "For purchase tax, the regulations define an oleh by an oleh visa, an oleh certificate or an A/1 visa, and no source says whether an ezrach oleh or katin chozer qualifies. Check with the Real Estate Taxation office before you count on the reduced rate." }
+  - when: true
+    text: { en: "Some people on a second stay in Israel also count as olim here, if their first stay was on an A/1 visa for regular army service, study or as a visiting lecturer or expert and they did not use the benefit then." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_purchase_tax_regs
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%9E%D7%99%D7%A1%D7%95%D7%99_%D7%9E%D7%A7%D7%A8%D7%A7%D7%A2%D7%99%D7%9F_(%D7%A9%D7%91%D7%97_%D7%95%D7%A8%D7%9B%D7%99%D7%A9%D7%94)_(%D7%9E%D7%A1_%D7%A8%D7%9B%D7%99%D7%A9%D7%94)"
+    title: "תקנות מיסוי מקרקעין (שבח ורכישה) (מס רכישה)"
+    publisher: gov_tax
+    kind: law
+    language: he
+    last_updated: 2026-10-28
+    fetched: 2026-12-09
+  - id: kz_purchase_tax_olim
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%97%D7%94_%D7%91%D7%9E%D7%A1_%D7%A8%D7%9B%D7%99%D7%A9%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D"
+    title: "הנחה במס רכישה לעולים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-03-31
+    fetched: 2026-12-09
+  - id: tax_olim_sheet_he
+    url: "https://web.archive.org/web/20261102125541id_/https://www.gov.il/BlobFolder/generalpage/new-immigrants-france-081026/he/IncomeTax_new-immigrants-hebrew-081026.pdf"
+    title: "שוקלים עלייה לישראל?"
+    publisher: gov_tax
+    kind: official
+    language: he
+    last_updated: 2026-11-02
+    fetched: 2026-12-09
+    archived_from: "https://www.gov.il/BlobFolder/generalpage/new-immigrants-france-081026/he/IncomeTax_new-immigrants-hebrew-081026.pdf"
+  - id: nbn_purchase_tax
+    url: "https://www.nbn.org.il/life-in-israel/finances/taxes/planning-your-aliyah-purchase-tax/"
+    title: "Planning Your Aliyah: Purchase Tax"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-05-10
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [law_purchase_tax_regs, kz_purchase_tax_olim]
+  timing: [law_purchase_tax_regs, kz_purchase_tax_olim, tax_olim_sheet_he, nbn_purchase_tax]
+  steps: [kz_purchase_tax_olim, law_purchase_tax_regs]
+  where: [kz_purchase_tax_olim]
+  cost: [kz_purchase_tax_olim, tax_olim_sheet_he, law_purchase_tax_regs, nbn_purchase_tax]
+  notes_if: [law_purchase_tax_regs, kz_purchase_tax_olim, nbn_purchase_tax]
+notes_for_review:
+  - fact: notes_if
+    issue: "sources disagree on whether the oleh must live in the home (conflict C3). Reg. 12A requires a residential apartment meeting the single-apartment test of sec. 9(c1c)(2) of the law and says nothing about living there; sec. 9 was not fetched. No residence rule is stated; the user is told to ask"
+    values:
+      - { value: "a home the oleh will live in, which must be their only apartment", source: kz_purchase_tax_olim }
+      - { value: "since 15.08.2024 also an apartment the oleh won't live in, if it is their single residence", source: nbn_purchase_tax }
+  - fact: applies_if
+    issue: "ezrach oleh and katin chozer: no source addresses them; on the text of regs. 12(a)/12A(a) they are excluded (tax.md E6, leans excluded). Included with a 'check' note pending the gov.il form 2973 page"
+  - fact: steps
+    issue: "single source (Kol Zchut): form 2973, the population-registry extract and the marriage certificate; gov.il service page real-estate-2973b and its PDF unfetchable (archive copy is a 403). The spouse and refund rules are also in regs. 12(c),(d), 12A(b),(d)"
+  - fact: where
+    issue: "single source (Kol Zchut)"
+  - fact: cost
+    issue: "figures may go stale: thresholds are indexed every 16 January; residential amounts are in sec. 9(c1c) of the law (not fetched), stated 'for 2026' (Tax Authority) and 'valid to 15.01.2028' (Kol Zchut); business threshold stated for 2024-2027 in the regulation. Kol Zchut's war-time extension of single-apartment timelines (purchases 28.02.2024-30.05.2026) may be out of date"
+    values:
+      - { value: "0% to NIS 1,978,745; 0.5% to 6,055,070; 8% to 20,183,565", source: kz_purchase_tax_olim }
+      - { value: "0.5% to NIS 1,988,090, 5% above (business premises)", source: law_purchase_tax_regs }
+  - fact: timing
+    issue: "the 3-year rule for apartments under construction is Kol Zchut's wording (the regulation text was paraphrased differently in the notes)"

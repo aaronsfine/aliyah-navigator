@@ -1,0 +1,74 @@
+# Written from docs/research/housing-municipal.md (housing_water_account F1-F5).
+# See docs/content-inventory.md. Per-city steps (Tel Aviv-Yafo, Jerusalem) are notes per
+# municipality (owner decision).
+id: housing_water_account
+title: { en: "Put the water account in your name and report your household size" }
+category: housing
+summary:
+  en: "Water and sewage are billed by your municipality or by a separate local water corporation, usually every two to three months. When you move in, put the water account in your name and make sure the corporation knows how many people live in the home: without that, you are billed at the most expensive rate, for two people."
+steps:
+  - { en: "Read the water meter on the day you move in and write the reading down." }
+  - { en: "Find out which body bills water where you live (the municipality or a water corporation) and fill in its new-tenant form." }
+  - { en: "Send the form with the meter reading and your lease." }
+  - { en: "Report the number of people living in the home to the water corporation, usually online, with proof that you live there (the corporation may ask for 3 months of proof). In most places the corporation takes the number from the population registry, so updating your address there may be enough; check your bill." }
+# The v1 statuses (not_covered selects nothing); applies to whoever moves into a home (NBN).
+applies_if:
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    - { "in": [{ "var": "housing_situation" }, ["renting", "own_home"]] }
+priority: important
+# No legal deadline. NBN: at move-in; Kol Zchut: report household size as early as possible.
+# The 0-30 day window is our reading of that wording (see notes_for_review).
+timing:
+  anchor: arrival
+  offset_days: { from: 0, to: 30 }
+  hard_deadline: false
+requires: []
+documents: [doc_lease_or_purchase_contract]
+where:
+  office: { en: "Your municipality's water department or the local water corporation." }
+notes_if:
+  - when: true
+    text: { en: "If you report your household size late, refunds of overcharged water are limited to the last 6 billing periods (12 months)." }
+  - when: true
+    text: { en: "Tel Aviv-Yafo: NBN says to sign the new-tenant form from the municipal website and fax it with the meter reading. Jerusalem: sign the new-tenant form from the Hagihon water corporation's website and fax it with the meter reading. Some cities also ask for your Teudat Zehut. These fax steps may be out of date: check the current way on the municipality's or corporation's site." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: nbn_utilities
+    url: "https://www.nbn.org.il/life-in-israel/community-and-housing/setting-up-your-home-in-israel-community-and-housing/electricity-gas-and-water/"
+    title: "Electricity, Gas and Water"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2025-05-05
+    fetched: 2026-12-09
+  - id: kz_water_household_size
+    url: "https://www.kolzchut.org.il/he/%D7%93%D7%99%D7%95%D7%95%D7%97_%D7%9C%D7%AA%D7%90%D7%92%D7%99%D7%93_%D7%94%D7%9E%D7%99%D7%9D_%D7%A2%D7%9C_%D7%9E%D7%A1%D7%A4%D7%A8_%D7%94%D7%A0%D7%A4%D7%A9%D7%95%D7%AA_%D7%94%D7%9E%D7%AA%D7%92%D7%95%D7%A8%D7%A8%D7%95%D7%AA_%D7%91%D7%93%D7%99%D7%A8%D7%94"
+    title: "דיווח לתאגיד המים על מספר הנפשות המתגוררות בדירה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-03-02
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [nbn_utilities]
+  timing: [nbn_utilities, kz_water_household_size]
+  steps: [nbn_utilities, kz_water_household_size]
+  documents: [nbn_utilities]
+  where: [nbn_utilities]
+  notes_if: [kz_water_household_size, nbn_utilities]
+notes_for_review:
+  - fact: applies_if
+    issue: "single source (NBN)"
+  - fact: timing
+    issue: "no legal deadline; 'at move-in' (NBN) and 'as early as possible' (Kol Zchut) read as a 0-30 day window from arrival"
+  - fact: steps
+    issue: "single source per step: billing body and new-tenant form are NBN only; the household-size report is Kol Zchut only, citing the Water Rules (recognized quantity) 2016 sec. 8, which was not fetched. Water corporation sites unfetchable (meyavivim.co.il timed out, hagihon.co.il odd response)"
+  - fact: documents
+    issue: "single source (NBN)"
+  - fact: where
+    issue: "single source (NBN)"
+  - fact: notes_if
+    issue: "single source: the 12-month refund limit is Kol Zchut only; the per-city fax steps are NBN only (updated 2025-05-05) and may be outdated"

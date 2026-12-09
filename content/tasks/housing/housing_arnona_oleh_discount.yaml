@@ -1,0 +1,145 @@
+# Written from docs/research/housing-municipal.md (housing_arnona_oleh_discount F1-F13, conflict C1).
+# See docs/content-inventory.md. Per-municipality rates (Tel Aviv-Yafo, Jerusalem) are recorded
+# per municipality, not as conflicts (owner decision). Retroactivity (C1, Kol Zchut vs NBN) is a
+# real conflict and stays in notes_for_review. F14 (water bill not discounted, NBN only) left out.
+id: housing_arnona_oleh_discount
+title: { en: "Ask your municipality for the oleh arnona discount" }
+category: housing
+summary:
+  en: "Municipalities may give olim a discount on arnona for 12 months, chosen within the first 24 months after you were registered as an oleh. It is not automatic: once you are the registered arnona payer, send the municipality its discount form with your documents. Each municipality sets its own rate, up to 90% on the first 100 square metres of your home."
+steps:
+  - { en: "First make sure you are registered as the arnona payer (holder) for your home." }
+  - { en: "Get your municipality's arnona discount request form (some municipalities, such as Tel Aviv-Yafo, let you apply online), fill it in and sign it." }
+  - { en: "Send it with your documents to the municipality's arnona department." }
+  - { en: "Keep paying the rest of the year's arnona on time: if it is not paid in full by 31 December the discount is cancelled. Paying by standing order avoids this." }
+# Arnona Discount Regulations 1993 reg. 2(6)(a) (oleh under the Law of Return) and 2(6)(b)
+# (ezrach oleh certificate); Kol Zchut; NBN; Tel Aviv-Yafo. Katin chozer is not covered (NBN
+# arnona page and timetable; the regulation lists only the two groups).
+applies_if:
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh"]] }
+    - { "in": [{ "var": "housing_situation" }, ["renting", "own_home"]] }
+priority: critical
+# 12 months within the 24 months from registration as an oleh (reg. 2(6); Kol Zchut; TA; NBN; JA).
+# After 24 months the right is lost, hence hard_deadline. 730 days = 24 months (earliest reading).
+timing:
+  anchor: arrival
+  offset_days: { from: 0, to: 730 }
+  hard_deadline: true
+requires: [housing_arnona_register_payer]
+documents: [doc_teudat_zehut_sefach, doc_teudat_oleh, doc_lease_or_purchase_contract, doc_previous_authority_arnona_letter]
+where:
+  office: { en: "Your municipality's arnona (collection) department." }
+cost:
+  en: "This is a discount, not a fee. The national rules allow up to 90% off, on the first 100 square metres of a residential apartment, for 12 months; each municipality decides its own rate. You get one discount only (the largest, if you qualify for several), on one home, prorated if you hold the home for part of the year."
+notes_if:
+  - when: true
+    text: { en: "Apply as early as you can. Sources disagree on late requests: Kol Zchut says some municipalities may give the discount retroactively under their own rules, while Nefesh B'Nefesh says it is not retroactive and must be completed by the end of your second year after aliyah. Each municipality sets its own deadline for requests, so ask yours." }
+  - when: true
+    text: { en: "Tel Aviv-Yafo gives olim 50% off on up to 100 square metres, for up to 12 months within 2 years (rate in force since 1 July 2024). You can apply online, by post or fax with the PDF form, or by appointment. If someone applies for you, they also need your power of attorney and your ID." }
+  - when: true
+    text: { en: "TODO: Jerusalem's oleh arnona rate, form and deadline (jerusalem.muni.il could not be read)." }
+  - when: true
+    text: { en: "If you lived in another municipality since your aliyah, you also need a letter from it saying whether you got an oleh discount there and for which dates." }
+  - when: true
+    text: { en: "If you share the apartment with other registered holders, the discount is split by your share (in Tel Aviv-Yafo, by the number of holders, except for married couples and registered common-law partners)." }
+  - when: true
+    text: { en: "Olim who depend on others' help and receive the Bituach Leumi special oleh benefit or oleh nursing benefit can get up to 80% off on the whole apartment instead. Ask Bituach Leumi for a certificate and send it with the request." }
+  - when: { "==": [{ "var": "status_in_israel" }, true] }
+    text: { en: "The 24 months count from the day you were registered as an oleh in the population registry, not from when you entered Israel." }
+  - when: { "==": [{ "var": "aliyah_basis" }, "ezrach_oleh"] }
+    text: { en: "As an ezrach oleh, you qualify with your Ministry of Aliyah ezrach oleh certificate; the 24 months count from the date your status takes effect as written on it." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_arnona_discount_regs
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A1%D7%93%D7%A8%D7%99%D7%9D_%D7%91%D7%9E%D7%A9%D7%A7_%D7%94%D7%9E%D7%93%D7%99%D7%A0%D7%94_(%D7%94%D7%A0%D7%97%D7%94_%D7%9E%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94)"
+    title: "תקנות הסדרים במשק המדינה (הנחה מארנונה), התשנ\"ג-1993"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: kz_arnona_olim
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%97%D7%94_%D7%91%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D"
+    title: "הנחה בארנונה לעולים חדשים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-03-02
+    fetched: 2026-12-09
+  - id: ta_arnona_discounts
+    url: "https://www.tel-aviv.gov.il/Residents/Arnona/Pages/PrivateDiscounts.aspx"
+    title: "הנחות אישיות למגורים"
+    publisher: tel_aviv_muni
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: ta_arnona_olim
+    url: "https://www.tel-aviv.gov.il/Pages/MainItemPage.aspx?WebID=9e6c064d-788a-4b36-a0aa-73f4e95502a9&ListID=8d092124-9b6d-42c6-925e-6da307da7f4e&ItemID=22"
+    title: "עולים חדשים (הנחה בארנונה)"
+    publisher: tel_aviv_muni
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+    translation_url: "https://www.tel-aviv.gov.il/en/Live/NewResidents/Pages/default.aspx"
+  - id: ta_new_residents_en
+    url: "https://www.tel-aviv.gov.il/en/Live/NewResidents/Pages/default.aspx"
+    title: "New Residents"
+    publisher: tel_aviv_muni
+    kind: official
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+  - id: nbn_arnona
+    url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/arnona-reduced-municipal-tax/"
+    title: "Arnona (Reduced Municipal Tax)"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2024-06-05
+    fetched: 2026-12-09
+  - id: nbn_benefits_timetable
+    url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/timetable-of-aliyah-benefits-for-olim-chadashim/"
+    title: "Timetable of Aliyah Benefits"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2024-10-10
+    fetched: 2026-12-09
+  - id: ja_arnona
+    url: "https://www.jewishagency.org/aliyah-benefits/program/8306"
+    title: "Arnona (Municipal Tax), Aliyah benefits"
+    publisher: jewish_agency
+    kind: organization
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [law_arnona_discount_regs, kz_arnona_olim, ta_arnona_olim, nbn_arnona, nbn_benefits_timetable]
+  timing: [law_arnona_discount_regs, kz_arnona_olim, ta_arnona_olim, nbn_arnona, nbn_benefits_timetable, ja_arnona]
+  steps: [law_arnona_discount_regs, kz_arnona_olim, ta_arnona_discounts, ta_arnona_olim, nbn_arnona]
+  documents: [kz_arnona_olim, ta_arnona_olim, nbn_arnona]
+  where: [law_arnona_discount_regs, kz_arnona_olim, ta_arnona_discounts, ta_arnona_olim]
+  cost: [law_arnona_discount_regs, kz_arnona_olim, nbn_arnona, ja_arnona, ta_arnona_discounts]
+  notes_if: [law_arnona_discount_regs, kz_arnona_olim, ta_arnona_discounts, ta_arnona_olim, ta_new_residents_en, nbn_arnona]
+notes_for_review:
+  - fact: notes_if
+    issue: "sources disagree on retroactivity (conflict C1). The regulation is silent and reg. 21 lets each council set the request deadline; Kol Zchut is the more recent source. Shown to the user as 'apply early; depends on your municipality'"
+    values:
+      - { value: "some local authorities may give it retroactively under their own rules", source: kz_arnona_olim }
+      - { value: "not retroactive; must be completed by the end of the second year after aliyah", source: nbn_arnona }
+  - fact: notes_if
+    issue: "Jerusalem's rate, form and deadline are TODO: jerusalem.muni.il answered with a bot challenge and has no archive snapshot since 2025. The Tel Aviv-Yafo 50% rate is from the municipality's own pages only (per municipality, not a conflict)"
+  - fact: timing
+    issue: "start of the 24 months is worded differently: registration as an oleh in the population registry (law, Kol Zchut) vs 'after aliyah' (NBN, Jewish Agency). Usually the same day for a Law of Return oleh; the law wording is used, with a note for status received in Israel"
+    values:
+      - { value: "from registration as an oleh (or the ezrach oleh status date)", source: law_arnona_discount_regs }
+      - { value: "expires 2 years after aliyah", source: nbn_benefits_timetable }
+  - fact: applies_if
+    issue: "katin chozer exclusion is stated only by NBN (arnona page and timetable); the regulation excludes it by omission only"
+  - fact: notes_if
+    issue: "shared-apartment split is Tel Aviv-Yafo and NBN only (no law text read); the 80% variant is law and Kol Zchut"

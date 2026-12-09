@@ -1,0 +1,107 @@
+# Written from docs/research/housing-municipal.md (housing_mortgage_eligibility_certificate F1-F7).
+# See docs/content-inventory.md. No law or official page could be read (gov.il mortgage guide
+# unfetchable; Knesset research PDF not extractable), so this task stays unverified.
+id: housing_mortgage_eligibility_certificate
+title: { en: "Get an oleh mortgage eligibility certificate before taking a mortgage" }
+category: housing
+summary:
+  en: "Olim who have not had rights in a home for the last 10 years can get a government-assisted mortgage, within 15 years of aliyah. Before you take a mortgage, ask a mortgage bank for an eligibility certificate (teudat zakaut); it sets how much assisted loan you can get."
+steps:
+  - { en: "Check that neither you nor your family members had rights in a home (ownership, a lease, a purchase contract, an inheritance, a gift and so on) in the 10 years before you apply." }
+  - { en: "Go to a branch of a mortgage bank and ask for an oleh mortgage eligibility certificate. NBN names Mizrahi Tefahot, Leumi, Hapoalim, Discount, Jerusalem, First International and Mercantile." }
+  - { en: "Bring your Teudat Oleh, the Teudat Zehut cards of everyone applying, confirmation of army service if you served, and your marriage certificate if you are a couple. Family members on the same Teudat Oleh who apply together are all listed on the certificate." }
+  - { en: "You may take the loan at a different bank from the one that issued the certificate: that bank then asks for the certificate to be transferred to it." }
+# Kol Zchut "mortgage for olim", NBN mortgage page: olim holding a valid Teudat Oleh, without a
+# home. Ezrach oleh and katin chozer are not addressed by any source: included, with a note.
+applies_if:
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    - { "==": [{ "var": "home_purchase" }, "plan_to_buy"] }
+# Singles qualify from 21 (Kol Zchut, NBN; docs/research/questions.md age table: measured when
+# applying, approximated by today).
+age_on: today
+priority: critical
+# 15 years from aliyah (Kol Zchut, NBN timetable) / from the teudat oleh date (NBN mortgage page).
+# 5475 days = 15 x 365 (earliest reading). Losing the right after 15 years -> hard_deadline.
+timing:
+  anchor: arrival
+  offset_days: { from: 0, to: 5475 }
+  hard_deadline: true
+requires: []
+documents: [doc_teudat_oleh]
+where:
+  office: { en: "A branch of a mortgage bank." }
+notes_if:
+  - when: { "<": [{ "var": "age" }, 21] }
+    text: { en: "Single applicants qualify only from age 21. Families, including single parents, qualify at any age." }
+  - when: { "in": [{ "var": "aliyah_basis" }, ["ezrach_oleh", "katin_chozer"]] }
+    text: { en: "The sources describe this benefit for olim holding a Teudat Oleh and do not say whether an ezrach oleh or katin chozer qualifies. Ask the mortgage bank or the Ministry of Construction and Housing before you rely on it." }
+  - when: true
+    text: { en: "The certificate is usually valid for one year and can be renewed, always within the 15 years." }
+  - when: true
+    text: { en: "The loan size depends on points for family status, years in Israel, age, disability, army service and priority areas. NBN says the assisted loan is up to about NIS 300,000, usually NIS 100,000 to 200,000, at the Bank of Israel average fixed CPI-linked rate minus 0.5% (at most 3%), for 5 to 30 years, with no early-repayment penalty." }
+  - when: true
+    text: { en: "An Israeli who has lived in Israel for a long time and lives with an oleh may also qualify." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: kz_mortgage_olim
+    url: "https://www.kolzchut.org.il/he/%D7%A1%D7%99%D7%95%D7%A2_%D7%91%D7%A8%D7%9B%D7%99%D7%A9%D7%AA_%D7%93%D7%99%D7%A8%D7%94_(%D7%9E%D7%A9%D7%9B%D7%A0%D7%AA%D7%90)_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D"
+    title: "סיוע ברכישת דירה (משכנתא) לעולים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-03-02
+    fetched: 2026-12-09
+  - id: kz_homeless_definition
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%92%D7%93%D7%A8%D7%AA_%D7%97%D7%A1%D7%A8%D7%99_%D7%93%D7%99%D7%A8%D7%94_%D7%9C%D7%A1%D7%99%D7%95%D7%A2_%D7%91%D7%A9%D7%9B%D7%A8_%D7%93%D7%99%D7%A8%D7%94_%D7%95%D7%9C%D7%A7%D7%91%D7%9C%D7%AA_%D7%9E%D7%A9%D7%9B%D7%A0%D7%AA%D7%90"
+    title: "הגדרת חסרי דירה לסיוע בשכר דירה ולקבלת משכנתא"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-02-04
+    fetched: 2026-12-09
+  - id: kz_housing_eligibility_certificate
+    url: "https://www.kolzchut.org.il/he/%D7%AA%D7%A2%D7%95%D7%93%D7%AA_%D7%96%D7%9B%D7%90%D7%95%D7%AA_%D7%9C%D7%A1%D7%99%D7%95%D7%A2_%D7%91%D7%93%D7%99%D7%95%D7%A8"
+    title: "תעודת זכאות לסיוע בדיור"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-05-27
+    fetched: 2026-12-09
+  - id: nbn_mortgage
+    url: "https://www.nbn.org.il/life-in-israel/community-and-housing/buying-and-renting/mortgage-benefits-in-israel/"
+    title: "Mortgage Benefits in Israel"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-05-10
+    fetched: 2026-12-09
+  - id: nbn_benefits_timetable
+    url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/timetable-of-aliyah-benefits-for-olim-chadashim/"
+    title: "Timetable of Aliyah Benefits"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2024-10-10
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [kz_mortgage_olim, kz_homeless_definition, nbn_mortgage]
+  timing: [kz_mortgage_olim, nbn_mortgage, nbn_benefits_timetable]
+  steps: [kz_mortgage_olim, kz_homeless_definition, kz_housing_eligibility_certificate, nbn_mortgage]
+  documents: [kz_mortgage_olim]
+  where: [kz_mortgage_olim, kz_housing_eligibility_certificate, nbn_mortgage]
+  notes_if: [kz_mortgage_olim, kz_housing_eligibility_certificate, nbn_mortgage]
+notes_for_review:
+  - fact: applies_if
+    issue: "no law, procedure or Hebrew official source (gov.il mortgage guide and calculator unfetchable; Housing Ministry procedure 08/01 snapshot older than 12 months; Knesset research PDF text not extractable). Ezrach oleh and katin chozer not addressed by any source: included with a 'check' note"
+  - fact: timing
+    issue: "start of the 15 years is worded differently; usually the same day, not logged as a conflict"
+    values:
+      - { value: "15 years from the day of aliyah", source: kz_mortgage_olim }
+      - { value: "loan secured within 15 years of the teudat oleh (ma'amad oleh) date", source: nbn_mortgage }
+  - fact: documents
+    issue: "single source (Kol Zchut) for the document list"
+  - fact: notes_if
+    issue: "single publisher: one-year validity is Kol Zchut only (two Kol Zchut pages); the points are Kol Zchut only and the loan amounts, rate and terms are NBN only; the veteran-Israeli partner rule is Kol Zchut + NBN"

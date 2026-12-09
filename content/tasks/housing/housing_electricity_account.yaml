@@ -1,0 +1,52 @@
+# Written from docs/research/housing-municipal.md (housing_electricity_account F1-F2).
+# See docs/content-inventory.md. Every fact is NBN only; iec.co.il could not be read.
+id: housing_electricity_account
+title: { en: "Move the electricity account into your name" }
+category: housing
+summary:
+  en: "When you move in, ask the Israel Electric Corporation to close the previous holder's account with a final meter reading and open the account in your name. Bills come every two months."
+steps:
+  - { en: "Read the electricity meter on the day you move in." }
+  - { en: "Find the contract number at the top of the previous holder's bill." }
+  - { en: "Call the electric company on 103, ask for a final reading for the previous holder, and give your name, Teudat Zehut number and phone number to open the account in your name." }
+# The v1 statuses (not_covered selects nothing); applies to whoever moves into a home (NBN).
+applies_if:
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    - { "in": [{ "var": "housing_situation" }, ["renting", "own_home"]] }
+priority: important
+# No legal deadline. NBN: at move-in. The 0-30 day window is our reading (see notes_for_review).
+timing:
+  anchor: arrival
+  offset_days: { from: 0, to: 30 }
+  hard_deadline: false
+requires: []
+documents: []
+cost:
+  en: "TODO: amount of the one-time transfer fee that NBN says is added to your first bill (no source gives it)."
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: nbn_utilities
+    url: "https://www.nbn.org.il/life-in-israel/community-and-housing/setting-up-your-home-in-israel-community-and-housing/electricity-gas-and-water/"
+    title: "Electricity, Gas and Water"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2025-05-05
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [nbn_utilities]
+  timing: [nbn_utilities]
+  steps: [nbn_utilities]
+  cost: [nbn_utilities]
+notes_for_review:
+  - fact: steps
+    issue: "single source (NBN); iec.co.il is a JavaScript app and no change-of-holder page was found. The electricity supplier reform (separate NBN article, not fetched) may change these steps"
+  - fact: cost
+    issue: "single source (NBN); amount of the transfer fee not given"
+  - fact: timing
+    issue: "no legal deadline; 'at move-in' (NBN) read as a 0-30 day window from arrival"
+  - fact: applies_if
+    issue: "single source (NBN)"

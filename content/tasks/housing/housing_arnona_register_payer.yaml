@@ -1,0 +1,99 @@
+# Written from docs/research/housing-municipal.md (housing_arnona_register_payer F1-F8;
+# housing_gas_supply folded in as a note). See docs/content-inventory.md.
+# Per-municipality rules (Tel Aviv-Yafo) are recorded as notes, not as conflicts (owner decision).
+id: housing_arnona_register_payer
+title: { en: "Register as the arnona payer for your home" }
+category: housing
+summary:
+  en: "Arnona (municipal property tax) is charged to whoever actually holds the home: the owner, or the tenant if you rent, unless your lease says otherwise. Ask your municipality to put the arnona account in your name when you move in. You must be the registered holder to get any personal arnona discount, including the oleh discount."
+steps:
+  - { en: "Contact your municipality's arnona department, through its website or at the municipal office, and ask to be registered as the holder (payer) of your home from the day you moved in." }
+  - { en: "Send your lease or purchase contract and your ID with the request." }
+  - { en: "Choose how you will pay: cash, credit card, or a standing order (hora'at keva) from your bank account." }
+  - { en: "If you are moving out of a rented home, tell the municipality too, with the owner's details, so the arnona is no longer charged to you." }
+# The v1 statuses (not_covered selects nothing); arnona itself applies to anyone who holds a home
+# (Tel Aviv-Yafo holder definition, Kol Zchut "arnona", NBN).
+applies_if:
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    - { "in": [{ "var": "housing_situation" }, ["renting", "own_home"]] }
+priority: important
+# No legal deadline found. NBN recommends doing it when you move in; the 0-30 day window is our
+# reading of that wording (see notes_for_review).
+timing:
+  anchor: arrival
+  offset_days: { from: 0, to: 30 }
+  hard_deadline: false
+requires: []
+documents: [doc_lease_or_purchase_contract, doc_teudat_zehut_sefach]
+where:
+  office: { en: "Your municipality's arnona department (online or at the municipal office)." }
+notes_if:
+  - when: true
+    text: { en: "Tel Aviv-Yafo: you can report the change of holder online on the municipality's holders service, or send the printed change-of-holder form by fax or post; the service centre is at Ibn Gvirol 69 (phone *3013). It asks for a full signed lease of at least one year, or for buyers the signed purchase contract and ID copies; a tenant who is not Israeli updates in person with an ID or passport. If the old holder left and nobody new was reported, the owner is treated as the holder. You can ask to move a discount or standing order from your previous address in the same request." }
+  - when: true
+    text: { en: "Putting the account in your name when you move in also protects you from being charged for a previous tenant's arnona debt." }
+  - when: true
+    text: { en: "Water, electricity and cooking gas are separate accounts. Gas comes either from a central building tank, refilled automatically, or from cylinders you order from a gas company." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: ta_arnona_discounts
+    url: "https://www.tel-aviv.gov.il/Residents/Arnona/Pages/PrivateDiscounts.aspx"
+    title: "הנחות אישיות למגורים"
+    publisher: tel_aviv_muni
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: ta_arnona_switching
+    url: "https://www.tel-aviv.gov.il/Residents/Arnona/Pages/ArnonaSwitching.aspx"
+    title: "חילופי מחזיקים בארנונה"
+    publisher: tel_aviv_muni
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: nbn_arnona
+    url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/arnona-reduced-municipal-tax/"
+    title: "Arnona (Reduced Municipal Tax)"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2024-06-05
+    fetched: 2026-12-09
+  - id: nbn_utilities
+    url: "https://www.nbn.org.il/life-in-israel/community-and-housing/setting-up-your-home-in-israel-community-and-housing/electricity-gas-and-water/"
+    title: "Electricity, Gas and Water"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2025-05-05
+    fetched: 2026-12-09
+  - id: kz_arnona
+    url: "https://www.kolzchut.org.il/he/%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94"
+    title: "ארנונה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-07-07
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [ta_arnona_discounts, nbn_arnona, kz_arnona]
+  timing: [nbn_arnona]
+  steps: [ta_arnona_switching, nbn_arnona]
+  documents: [ta_arnona_switching, nbn_arnona]
+  where: [ta_arnona_discounts, ta_arnona_switching, nbn_arnona]
+  notes_if: [ta_arnona_discounts, ta_arnona_switching, nbn_arnona, nbn_utilities]
+notes_for_review:
+  - fact: timing
+    issue: "single source, and no legal deadline found: 'when you move in' is NBN advice; the 0-30 day window from arrival is our reading of it"
+    values:
+      - { value: "when you move in (recommendation)", source: nbn_arnona }
+  - fact: steps
+    issue: "single publisher per detail: the general website/office route and payment methods are NBN only; the move-out step is Tel Aviv-Yafo only; no law text fetched for the duty to report a change of holder (Municipalities Ordinance not read)"
+  - fact: where
+    issue: "Jerusalem's arnona procedure could not be read (jerusalem.muni.il bot challenge, no recent archive); only Tel Aviv-Yafo is described"
+  - fact: notes_if
+    issue: "single source: the previous-tenant-debt advice and the gas note are NBN only; the Tel Aviv-Yafo note is the municipality's own pages (per municipality, not a conflict)"
