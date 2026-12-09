@@ -1,0 +1,105 @@
+# Written from docs/research/banking.md (banking_transfer_funds_from_abroad F1-F6).
+# See docs/content-inventory.md.
+id: banking_transfer_funds_from_abroad
+title: { en: "Prepare source-of-funds documents before moving money to Israel" }
+category: banking
+summary:
+  en: "Israeli banks must check where money comes from, so a transfer from abroad can be held up until you show where it came from. Before your aliyah, set up your foreign bank for transfers and gather papers that show the source of the money."
+steps:
+  - { en: "Before you leave, make sure your foreign bank lets you send international transfers and use online banking. Some banks need you to come in person to send a wire unless you arrange it in advance." }
+  - { en: "Gather papers that show where the money comes from. Banks may ask for tax returns, bank statements, or a letter from a lawyer or accountant confirming the source and that foreign tax was paid. Money from selling property usually needs a lawyer's letter." }
+  - { en: "Expect your Israeli bank to ask about your occupation, the source of the money and what the account is for. If you don't give the information, the bank can refuse the transaction or send the money back." }
+  - { en: "If you use a currency transfer company instead of a bank, check that it is licensed." }
+# The bank's KYC duty applies to every customer; olim bringing money from abroad are the ones
+# this task is for. not_covered selects nothing.
+applies_if:
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    - { "==": [{ "var": "has_foreign_income_or_assets" }, "yes"] }
+priority: important
+# No deadline. NBN: set up the foreign bank before aliyah. The window (30 days before arrival up
+# to arrival) is our reading of "before aliyah" (see notes_for_review).
+timing:
+  anchor: arrival
+  offset_days: { from: -30, to: 0 }
+  hard_deadline: false
+requires: []
+documents: [doc_source_of_funds_documents]
+where:
+  office: { en: "Your Israeli bank, or a licensed currency transfer company." }
+notes_if:
+  - when: true
+    text: { en: "A cash deposit of more than NIS 50,000 (or the same in foreign currency) is reported to the tax authorities." }
+  - when: true
+    text: { en: "Moving money out of Israel later can require a declaration that no tax is owed, so consider keeping your foreign account open." }
+  - when: { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    text: { en: "If you put money you held abroad before aliyah into a foreign-currency fixed deposit within 90 days of bringing it to Israel, the interest may be tax-free: see the task on form 2402." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: boi_aml_order
+    url: "https://he.wikisource.org/wiki/%D7%A6%D7%95_%D7%90%D7%99%D7%A1%D7%95%D7%A8_%D7%94%D7%9C%D7%91%D7%A0%D7%AA_%D7%94%D7%95%D7%9F_(%D7%97%D7%95%D7%91%D7%95%D7%AA_%D7%96%D7%99%D7%94%D7%95%D7%99,_%D7%93%D7%99%D7%95%D7%95%D7%97_%D7%95%D7%A0%D7%99%D7%94%D7%95%D7%9C_%D7%A8%D7%99%D7%A9%D7%95%D7%9E%D7%99%D7%9D_%D7%A9%D7%9C_%D7%AA%D7%90%D7%92%D7%99%D7%93%D7%99%D7%9D_%D7%91%D7%A0%D7%A7%D7%90%D7%99%D7%99%D7%9D_%D7%9C%D7%9E%D7%A0%D7%99%D7%A2%D7%AA_%D7%94%D7%9C%D7%91%D7%A0%D7%AA_%D7%94%D7%95%D7%9F_%D7%95%D7%9E%D7%99%D7%9E%D7%95%D7%9F_%D7%98%D7%A8%D7%95%D7%A8)"
+    title: "צו איסור הלבנת הון (חובות זיהוי, דיווח וניהול רישומים של תאגידים בנקאיים), התשס\"א-2001"
+    publisher: boi
+    kind: law
+    language: he
+    last_updated: 2026-08-10
+    fetched: 2026-12-09
+  - id: nbn_banking_system
+    url: "https://www.nbn.org.il/life-in-israel/finances/banking-and-foreign-currency/a-guide-to-navigating-the-israeli-banking-system-some-practical-tips/"
+    title: "Guide to Navigating the Israeli Banking System"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-05-09
+    fetched: 2026-12-09
+  - id: nbn_money_transfer
+    url: "https://www.nbn.org.il/life-in-israel/finances/banking-and-foreign-currency/money-transfer-and-currency-conversion/"
+    title: "Money Transfer and Currency Conversion"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-05-14
+    fetched: 2026-12-09
+  - id: gov_tax_fx_deposit_order
+    url: "https://he.wikisource.org/wiki/%D7%A6%D7%95_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_(%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%9E%D7%A1_%D7%A2%D7%9C_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_%D7%9E%D7%A8%D7%99%D7%91%D7%99%D7%AA_%D7%A2%D7%9C_%D7%A4%D7%99%D7%A7%D7%93%D7%95%D7%9F_%D7%91%D7%9E%D7%98%D7%91%D7%A2_%D7%97%D7%95%D7%A5)"
+    title: "צו מס הכנסה (פטור ממס על הכנסה מריבית על פיקדון במטבע חוץ), התשס\"ג-2002"
+    publisher: gov_tax
+    kind: law
+    language: he
+    last_updated: 2025-05-13
+    fetched: 2026-12-09
+  - id: kz_tax_benefits_olim
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%98%D7%91%D7%95%D7%AA_%D7%9E%D7%A1_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D"
+    title: "הטבות מס לעולים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-05-08
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [boi_aml_order, nbn_banking_system, nbn_money_transfer]
+  timing: [nbn_banking_system, nbn_money_transfer]
+  steps: [boi_aml_order, nbn_banking_system, nbn_money_transfer]
+  documents: [nbn_banking_system, nbn_money_transfer]
+  where: [nbn_money_transfer]
+  notes_if: [nbn_banking_system, nbn_money_transfer, gov_tax_fx_deposit_order, kz_tax_benefits_olim]
+notes_for_review:
+  - fact: applies_if
+    issue: "only the bank's duty to identify the customer and ask about the source of funds rests on law (AML order sec. 2A); tying it to olim bringing money is NBN only"
+  - fact: timing
+    issue: "single publisher (NBN, two pages) and no deadline; the window of 30 days before arrival is our reading of 'before aliyah'"
+    values:
+      - { value: "before aliyah, set up the foreign bank for wires", source: nbn_banking_system }
+  - fact: steps
+    issue: "single publisher: preparing the foreign bank, the examples of documents, the lawyer's letter for property proceeds and the licensed-broker check are NBN only"
+  - fact: documents
+    issue: "single publisher (NBN); the law says only that banks must ask, not which documents"
+  - fact: where
+    issue: "single source: the licensed currency transfer company point is NBN only (NBN names the Capital Market Authority as regulator; not checked)"
+  - fact: notes_if
+    issue: "single source, not checked against the AML reporting rules: the NIS 50,000 cash-deposit report and the 'no tax owed' declaration for transfers out are NBN only"
+    values:
+      - { value: "cash deposits above NIS 50,000 are reported to the tax authorities", source: nbn_money_transfer }
+      - { value: "transfers out can require a declaration that no tax is owed", source: nbn_banking_system }

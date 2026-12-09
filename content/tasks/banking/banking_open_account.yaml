@@ -1,0 +1,205 @@
+# Written from docs/research/banking.md (banking_open_account F1-F9, banking_fee_track folded in as
+# a note) and docs/research/aliyah-ministry.md (moia_open_file F1-F2). See docs/content-inventory.md.
+id: banking_open_account
+title: { en: "Open an Israeli bank account and get the airport bank form stamped" }
+category: banking
+summary:
+  en: "The Ministry of Aliyah pays your absorption basket only into an Israeli bank account, so open one in your first days after arrival. The bank stamps the Note of Future Bank Account form you got at the airport, which you then bring to the Ministry of Aliyah."
+steps:
+  - { en: "Book an appointment at a bank branch; many banks ask for one." }
+  - { en: "Bring your Teudat Zehut or your Teudat Oleh. By law a Teudat Oleh is accepted as ID at the bank for 30 days from the day it was issued." }
+  - { en: "Sign the bank's tax-residency and anti-money-laundering declarations. The bank will ask about your occupation, where your money comes from and what you will use the account for." }
+  - { en: "Put some money (cash or a cheque) into the account so that it is active: the Ministry of Aliyah cannot pay into an inactive account." }
+  - { en: "Ask the bank to stamp your Note of Future Bank Account and keep it for your Ministry of Aliyah appointment." }
+  - { en: "If you already have an Israeli account, update it with your ID number and your Teudat Oleh or Teudat Zakaut instead of opening a new one." }
+  - { en: "Ask about the bank's olim package and its fixed-price fee tracks before you sign." }
+# All three v1 statuses: the basket (paid only into an Israeli account) covers oleh, EO and KC
+# (Ministry of Aliyah guide, Kol Zchut "sal klita", NBN). not_covered selects nothing.
+applies_if: { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+priority: important
+# No legal deadline. MoIA: "as soon as possible"; NBN: in the first days after aliyah, before the
+# MoIA meeting. The 0-7 day window is our reading of that wording (see notes_for_review).
+timing:
+  anchor: arrival
+  offset_days: { from: 0, to: 7 }
+  hard_deadline: false
+requires: []
+documents: [doc_teudat_oleh, doc_note_of_future_bank_account]
+where:
+  office: { en: "A bank branch of your choice. Adults can also open an account online with remote identification at some banks; Bank Leumi allows this only once you hold an Israeli ID card." }
+cost:
+  en: "No Bank of Israel rule gives olim a fee exemption. Banks offer olim packages (for example reduced or waived fees for a limited time) as commercial offers that differ per bank. Every bank except the postal bank must offer a basic fixed-price fee track, capped at NIS 10 a month."
+notes_if:
+  - when: { "==": [{ "var": "marital_status" }, "married"] }
+    text: { en: "Married couples open a joint account so that the basket is paid to the family, and both spouses come to the bank (the Ministry of Aliyah booklet also allows one spouse to bring a notarized power of attorney from the other). You can also sign a survivorship form so the account is not frozen if one of you dies." }
+  - when: { "in": [{ "var": "aliyah_basis" }, ["ezrach_oleh", "katin_chozer"]] }
+    text: { en: "The 30-day rule is for the Teudat Oleh. If you hold a Teudat Zakaut, expect the bank to ask for an Israeli Teudat Zehut." }
+  - when: { "==": [{ "var": "status_in_israel" }, true] }
+    text: { en: "If you received your status in Israel rather than at the airport, you were not given the Note of Future Bank Account at the airport." }
+  - when: { "==": [{ "var": "us_person" }, "yes"] }
+    text: { en: "US citizens: the bank will ask for your Social Security number and a W-9 form, because Israeli banks report US account holders. Israeli accounts may also mean you have to file an FBAR in the US; this is US tax law, so ask a US tax adviser." }
+  - when: true
+    text: { en: "A bank must let any resident open a current account that stays in credit unless it has a reasonable reason to refuse. It must give you a written decision with reasons within 10 business days and may ask only for documents relevant to that decision. Complaints go to the bank's public-enquiries unit." }
+  - when: true
+    text: { en: "Banks' olim terms differ: Bank Leumi, for example, opens accounts only after aliyah and asks for proof of your foreign citizenship. Compare banks and ask what happens to the fees when the olim package ends." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: moia_aliya_tova_en
+    url: "https://www.gov.il/BlobFolder/guide/new-olim-rights-guide/he/ALIYA-TOVA-en.pdf"
+    title: "Aliyah Tova! A Guide to Rights for New Olim (2026)"
+    publisher: gov_aliyah
+    kind: official
+    language: en
+    last_updated: null # the PDF shows only the edition year (2026)
+    fetched: 2026-12-09
+  - id: moia_absorption_basket_booklet
+    url: "https://web.archive.org/web/20261008024008id_/https://www.gov.il/BlobFolder/generalpage/firststeps_guides_tuota/he/SAL_KLITA_eng_WEB.pdf"
+    title: "The Absorption Basket (booklet, 21st edition)"
+    publisher: gov_aliyah
+    kind: official
+    language: en
+    last_updated: 2026-10-08
+    fetched: 2026-12-09
+    archived_from: "https://www.gov.il/BlobFolder/generalpage/firststeps_guides_tuota/he/SAL_KLITA_eng_WEB.pdf"
+  - id: kz_sal_klita
+    url: "https://www.kolzchut.org.il/he/%D7%A1%D7%9C_%D7%A7%D7%9C%D7%99%D7%98%D7%94"
+    title: "סל קליטה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-10-21
+    fetched: 2026-12-09
+  - id: kz_open_current_account
+    url: "https://www.kolzchut.org.il/he/%D7%A4%D7%AA%D7%99%D7%97%D7%AA_%D7%97%D7%A9%D7%91%D7%95%D7%9F_%D7%A2%D7%95%D7%91%D7%A8_%D7%95%D7%A9%D7%91_%D7%91%D7%91%D7%A0%D7%A7_(%D7%97%D7%A9%D7%91%D7%95%D7%9F_%D7%A2%D7%95%22%D7%A9)"
+    title: "פתיחת חשבון עובר ושב בבנק (חשבון עו\"ש)"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-05-18
+    fetched: 2026-12-09
+  - id: kz_fee_tracks
+    url: "https://www.kolzchut.org.il/he/%D7%9E%D7%A1%D7%9C%D7%95%D7%9C%D7%99_%D7%A2%D7%9E%D7%9C%D7%95%D7%AA_%D7%91%D7%9E%D7%97%D7%99%D7%A8_%D7%97%D7%95%D7%93%D7%A9%D7%99_%D7%A7%D7%91%D7%95%D7%A2_%D7%91%D7%97%D7%A9%D7%91%D7%95%D7%9F_%D7%A2%D7%95%D7%91%D7%A8_%D7%95%D7%A9%D7%91_%D7%91%D7%91%D7%A0%D7%A7"
+    title: "מסלולי עמלות במחיר חודשי קבוע בחשבון עובר ושב בבנק"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-11-09
+    fetched: 2026-12-09
+  - id: boi_aml_order
+    url: "https://he.wikisource.org/wiki/%D7%A6%D7%95_%D7%90%D7%99%D7%A1%D7%95%D7%A8_%D7%94%D7%9C%D7%91%D7%A0%D7%AA_%D7%94%D7%95%D7%9F_(%D7%97%D7%95%D7%91%D7%95%D7%AA_%D7%96%D7%99%D7%94%D7%95%D7%99,_%D7%93%D7%99%D7%95%D7%95%D7%97_%D7%95%D7%A0%D7%99%D7%94%D7%95%D7%9C_%D7%A8%D7%99%D7%A9%D7%95%D7%9E%D7%99%D7%9D_%D7%A9%D7%9C_%D7%AA%D7%90%D7%92%D7%99%D7%93%D7%99%D7%9D_%D7%91%D7%A0%D7%A7%D7%90%D7%99%D7%99%D7%9D_%D7%9C%D7%9E%D7%A0%D7%99%D7%A2%D7%AA_%D7%94%D7%9C%D7%91%D7%A0%D7%AA_%D7%94%D7%95%D7%9F_%D7%95%D7%9E%D7%99%D7%9E%D7%95%D7%9F_%D7%98%D7%A8%D7%95%D7%A8)"
+    title: "צו איסור הלבנת הון (חובות זיהוי, דיווח וניהול רישומים של תאגידים בנקאיים), התשס\"א-2001"
+    publisher: boi
+    kind: law
+    language: he
+    last_updated: 2026-08-10
+    fetched: 2026-12-09
+  - id: boi_directive_422
+    url: "https://www.boi.org.il/media/qplnii52/422.pdf"
+    title: "הוראת ניהול בנקאי תקין 422 - פתיחת חשבון עובר ושב ביתרת זכות וניהול חשבון (גרסה 4)"
+    publisher: boi
+    kind: law
+    language: he
+    last_updated: 2023-03-26
+    fetched: 2026-12-09
+  - id: boi_fee_rules
+    url: "https://he.wikisource.org/wiki/%D7%9B%D7%9C%D7%9C%D7%99_%D7%94%D7%91%D7%A0%D7%A7%D7%90%D7%95%D7%AA_(%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%9C%D7%9C%D7%A7%D7%95%D7%97)_(%D7%A2%D7%9E%D7%9C%D7%95%D7%AA)"
+    title: "כללי הבנקאות (שירות ללקוח) (עמלות), התשס\"ח-2008"
+    publisher: boi
+    kind: law
+    language: he
+    last_updated: 2026-08-10
+    fetched: 2026-12-09
+  - id: boi_reducing_costs
+    url: "https://www.boi.org.il/information/bank-paymnts/guide/reducing-bank-account-costs/"
+    title: "הוזלת עלויות ניהול חשבון הבנק"
+    publisher: boi
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: boi_fees_guide
+    url: "https://www.boi.org.il/information/bank-paymnts/guide/fees_guide/"
+    title: "מדריך עמלות"
+    publisher: boi
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: nbn_post_aliyah_guides
+    url: "https://www.nbn.org.il/making-aliyah/the-aliyah-process/post-aliyah-guides/"
+    title: "Your First Steps After Making Aliyah (post-aliyah guides)"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-11-16
+    fetched: 2026-12-09
+  - id: nbn_bank_account
+    url: "https://www.nbn.org.il/life-in-israel/community-and-housing/setting-up-your-home-in-israel-community-and-housing/opening-a-bank-account-in-israel/"
+    title: "Opening a Bank Account in Israel"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-05-14
+    fetched: 2026-12-09
+  - id: nbn_banking_system
+    url: "https://www.nbn.org.il/life-in-israel/finances/banking-and-foreign-currency/a-guide-to-navigating-the-israeli-banking-system-some-practical-tips/"
+    title: "Guide to Navigating the Israeli Banking System"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-05-09
+    fetched: 2026-12-09
+  - id: nbn_money_transfer
+    url: "https://www.nbn.org.il/life-in-israel/finances/banking-and-foreign-currency/money-transfer-and-currency-conversion/"
+    title: "Money Transfer and Currency Conversion"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-05-14
+    fetched: 2026-12-09
+  - id: nbn_us_tax
+    url: "https://www.nbn.org.il/life-in-israel/finances/taxes/us-tax-compliance/"
+    title: "US Tax Compliance"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-10-25
+    fetched: 2026-12-09
+  - id: leumi_olim
+    url: "https://www.leumi.co.il/minisite/olim_en/"
+    title: "Welcome to Israel! (Bank Leumi olim minisite)"
+    publisher: leumi
+    kind: organization
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [moia_aliya_tova_en, kz_sal_klita, nbn_post_aliyah_guides, nbn_bank_account]
+  timing: [moia_aliya_tova_en, nbn_post_aliyah_guides, nbn_bank_account]
+  steps: [nbn_post_aliyah_guides, nbn_bank_account, boi_aml_order, moia_absorption_basket_booklet, leumi_olim, kz_fee_tracks, nbn_money_transfer]
+  documents: [boi_aml_order, nbn_post_aliyah_guides, nbn_bank_account, moia_aliya_tova_en, nbn_banking_system, leumi_olim]
+  where: [boi_directive_422, kz_open_current_account, leumi_olim]
+  cost: [boi_fee_rules, boi_reducing_costs, boi_fees_guide, kz_fee_tracks, nbn_banking_system, leumi_olim]
+  notes_if: [moia_absorption_basket_booklet, kz_sal_klita, kz_open_current_account, boi_directive_422, nbn_post_aliyah_guides, nbn_bank_account, nbn_banking_system, nbn_us_tax, leumi_olim]
+notes_for_review:
+  - fact: applies_if
+    issue: "no law text or Hebrew official source: the Ministry of Aliyah guide read is the English edition (no Hebrew edition found); otherwise Kol Zchut and NBN"
+  - fact: timing
+    issue: "no legal deadline; the 0-7 day window is our reading of 'as soon as possible' (MoIA, English guide) and 'in the first days after aliyah' (NBN)"
+    values:
+      - { value: "as soon as possible", source: moia_aliya_tova_en }
+      - { value: "first days after aliyah, before the MoIA meeting", source: nbn_post_aliyah_guides }
+  - fact: steps
+    issue: "single publisher: appointment, active-account deposit, stamping the form and updating an existing account are NBN only (the deposit is also in the English MoIA booklet); only the KYC declarations rest on law (AML order sec. 2A)"
+  - fact: notes_if
+    issue: "single source: the Teudat Zakaut rule (EO/KC need a Teudat Zehut) is NBN only and matters for EO/KC; the US SSN/W-9/FBAR pointer is NBN only; the 'no airport form after a status change in Israel' note is NBN only"
+    values:
+      - { value: "Teudat Zakaut holders need a Teudat Zehut at the bank", source: nbn_post_aliyah_guides }
+  - fact: cost
+    issue: "figure may become stale: the fee rules contain an amendment in force from 2027-07-01 that removes the basic/extended track definitions; recheck the NIS 10 cap and the track wording then"
+    values:
+      - { value: "basic track capped at NIS 10/month", source: kz_fee_tracks }
+  - fact: where
+    issue: "per-bank rule: online opening only with an Israeli ID is Leumi's rule (recorded per bank, not a conflict); olim pages of Hapoalim, Discount and Mizrahi were not found"

@@ -1,0 +1,66 @@
+# Written from docs/research/tax.md (tax_fx_deposit_declaration F1-F3, and E7 for EO/KC).
+# Category banking per docs/content-inventory.md.
+id: tax_fx_deposit_declaration
+title: { en: "Declare your oleh status to the bank for a tax-free foreign-currency deposit (form 2402)" }
+category: banking
+summary:
+  en: "For 20 years after you first become an Israeli resident, the interest on a foreign-currency fixed deposit made with money you held abroad before aliyah can be tax-free. To get this, you give the bank form 2402 within 14 days of first opening the deposit."
+steps:
+  - { en: "Use only money you held abroad before your aliyah, and not business income." }
+  - { en: "Put it into a foreign-currency fixed deposit of at least 3 months at an Israeli bank, within 90 days of transferring it to Israel." }
+  - { en: "Within 14 days of first opening the deposit, give the bank form 2402, your declaration that you qualify." }
+  - { en: "Don't use the deposit as a loan or as security for a loan to your relatives or to a company you control: the exemption is conditional on this." }
+# The order covers someone who became an Israeli resident for the first time, for 20 years.
+# oleh: covered. ezrach_oleh: covered on our reading (first-time resident); katin_chozer: unclear,
+# probably not (was a resident before). Both included with a note (docs/research/tax.md E7).
+applies_if:
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    - { "==": [{ "var": "has_foreign_income_or_assets" }, "yes"] }
+priority: important
+# The exemption lasts 20 years from first becoming a resident (order sec. 2; Kol Zchut):
+# 20 years = 7305 days from arrival. The 14-day legal deadline runs from opening the deposit,
+# which is not a task, so it is stated in the steps rather than as the window.
+timing:
+  anchor: arrival
+  offset_days: { from: 0, to: 7305 }
+  hard_deadline: false
+requires: [banking_open_account]
+documents: [doc_tax_form_2402]
+where:
+  office: { en: "The Israeli bank where you open the deposit." }
+notes_if:
+  - when: { "in": [{ "var": "aliyah_basis" }, ["ezrach_oleh", "katin_chozer"]] }
+    text: { en: "This exemption is for people who become Israeli residents for the first time. If you lived in Israel before (for example as a child), it may not apply to you: check with the bank or the Tax Authority before relying on it." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: gov_tax_fx_deposit_order
+    url: "https://he.wikisource.org/wiki/%D7%A6%D7%95_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_(%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%9E%D7%A1_%D7%A2%D7%9C_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_%D7%9E%D7%A8%D7%99%D7%91%D7%99%D7%AA_%D7%A2%D7%9C_%D7%A4%D7%99%D7%A7%D7%93%D7%95%D7%9F_%D7%91%D7%9E%D7%98%D7%91%D7%A2_%D7%97%D7%95%D7%A5)"
+    title: "צו מס הכנסה (פטור ממס על הכנסה מריבית על פיקדון במטבע חוץ), התשס\"ג-2002"
+    publisher: gov_tax
+    kind: law
+    language: he
+    last_updated: 2025-05-13
+    fetched: 2026-12-09
+  - id: kz_tax_benefits_olim
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%98%D7%91%D7%95%D7%AA_%D7%9E%D7%A1_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D"
+    title: "הטבות מס לעולים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-05-08
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [gov_tax_fx_deposit_order, kz_tax_benefits_olim]
+  timing: [gov_tax_fx_deposit_order, kz_tax_benefits_olim]
+  steps: [gov_tax_fx_deposit_order, kz_tax_benefits_olim]
+  documents: [gov_tax_fx_deposit_order, kz_tax_benefits_olim]
+  where: [gov_tax_fx_deposit_order, kz_tax_benefits_olim]
+  notes_if: [gov_tax_fx_deposit_order]
+notes_for_review:
+  - fact: applies_if
+    issue: "status coverage unclear: the order covers first-time residents and names no MoIA status. EO is included on our reading (never lived in Israel); KC is probably excluded (was a resident as a child) but is included with a 'check first' note, per the writing brief. Without the EO/KC part every fact has law + Kol Zchut. Would settle it: a Tax Authority or bank page on form 2402 eligibility (none found)"
+  - fact: notes_if
+    issue: "single source, our reading of the order's 'first-time resident' test for EO/KC; no page names either status"
