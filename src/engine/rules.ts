@@ -26,7 +26,7 @@ import { isLastDayOfYear, yearOf } from "./dates";
 /** Most children tried when the children question was skipped. */
 export const MAX_ENUM_LIST_ENTRIES = 4;
 /** Most answer combinations tried for one rule before giving up with "maybe". */
-export const MAX_COMBINATIONS = 50_000;
+export const MAX_COMBINATIONS = 20_000;
 
 export type Tri = "yes" | "no" | "maybe";
 
@@ -47,13 +47,6 @@ export interface RuleResult {
 }
 
 type Assignment = Record<string, unknown>;
-
-interface Candidates {
-  certain: boolean;
-  /** Cannot be enumerated (e.g. a date not given). */
-  unbounded: boolean;
-  assignments: Assignment[];
-}
 
 export interface EvalContext {
   questions: Map<string, Question>;
@@ -159,58 +152,75 @@ function product<T>(lists: T[][]): T[][] {
 }
 
 // ---------------------------------------------------------------------------
-// Candidates per question
+// Candidates per question. Each plan knows how many candidates it has *before* building
+// them, so an oversized combination is refused without being generated.
 
 /** Every valid answer to a multi question: any non-empty set of normal options, or one exclusive option alone. */
 export function allMultiAnswers(q: Question): string[][] {
   const options = q.options ?? [];
   const normal = options.filter((o) => !o.exclusive).map((o) => o.value);
   const out: string[][] = [];
-  for (let mask = 1; mask < 1 << normal.length; mask++) {
-    out.push(normal.filter((_, i) => mask & (1 << i)));
+  for (let mask = 1; mask < 2 ** normal.length; mask++) {
+    out.push(normal.filter((_, i) => Math.floor(mask / 2 ** i) % 2 === 1));
   }
   for (const o of options.filter((x) => x.exclusive)) out.push([o.value]);
   return out;
 }
 
-function candidatesFor(q: Question, thresholds: Set<number>, ctx: EvalContext): Candidates {
-  const one = (a: Assignment): Candidates => ({ certain: true, unbounded: false, assignments: [a] });
-  const many = (assignments: Assignment[]): Candidates => ({
-    certain: assignments.length <= 1,
-    unbounded: false,
-    assignments,
-  });
+/** Number of multisets of `k` items drawn from `n` kinds: C(n+k-1, k). Approximate (float) when huge. */
+function multisetCount(n: number, k: number): number {
+  if (k === 0) return 1;
+  if (n === 0) return 0;
+  let c = 1;
+  for (let i = 1; i <= k; i++) c = (c * (n + i - 1)) / i;
+  return Math.round(c);
+}
+
+interface Plan {
+  /** How many candidate assignments there are (computed without building them). */
+  count: number;
+  /** Cannot be enumerated (e.g. a date not given). */
+  unbounded: boolean;
+  build: () => Assignment[];
+}
+
+function planFor(q: Question, thresholds: Set<number>, ctx: EvalContext): Plan {
+  const fixed = (a: Assignment): Plan => ({ count: 1, unbounded: false, build: () => [a] });
+  const lazy = (count: number, build: () => Assignment[]): Plan => ({ count, unbounded: false, build });
   const ageVar = q.age_var;
 
   if (ctx.hidden.has(q.id)) {
-    if (q.type === "multi") return one({ [q.id]: [] });
-    if (q.type === "year_list") return one({ [q.id]: [], ...(ageVar ? { [ageVar]: [] } : {}) });
-    return one({ [q.id]: null, ...(ageVar ? { [ageVar]: null } : {}) });
+    if (q.type === "multi") return fixed({ [q.id]: [] });
+    if (q.type === "year_list") return fixed({ [q.id]: [], ...(ageVar ? { [ageVar]: [] } : {}) });
+    return fixed({ [q.id]: null, ...(ageVar ? { [ageVar]: null } : {}) });
   }
 
   const answer: AnswerValue = ctx.answers[q.id] ?? null;
   switch (q.type) {
     case "boolean":
-      return answer === null ? many([{ [q.id]: true }, { [q.id]: false }]) : one({ [q.id]: answer });
+      return answer === null ? lazy(2, () => [{ [q.id]: true }, { [q.id]: false }]) : fixed({ [q.id]: answer });
 
     case "date":
-      return answer === null
-        ? { certain: false, unbounded: true, assignments: [{ [q.id]: null }] }
-        : one({ [q.id]: answer });
+      return answer === null ? { count: 1, unbounded: true, build: () => [{ [q.id]: null }] } : fixed({ [q.id]: answer });
 
     case "single": {
       const options = q.options ?? [];
       const chosen = options.find((o) => o.value === answer);
-      if (chosen && !chosen.unknown) return one({ [q.id]: answer });
-      return many(options.filter((o) => !o.unknown).map((o) => ({ [q.id]: o.value })));
+      if (chosen && !chosen.unknown) return fixed({ [q.id]: answer });
+      const values = options.filter((o) => !o.unknown).map((o) => o.value);
+      return lazy(values.length, () => values.map((v) => ({ [q.id]: v })));
     }
 
-    case "multi":
-      return answer === null ? many(allMultiAnswers(q).map((v) => ({ [q.id]: v }))) : one({ [q.id]: answer });
+    case "multi": {
+      if (answer !== null) return fixed({ [q.id]: answer });
+      const options = q.options ?? [];
+      const normal = options.filter((o) => !o.exclusive).length;
+      return lazy(2 ** normal - 1 + (options.length - normal), () => allMultiAnswers(q).map((v) => ({ [q.id]: v })));
+    }
 
     case "year": {
       const people = peopleFor(answer as number | null, thresholds, ctx.ageReferenceDate);
-      return many(people.map((p) => ({ [q.id]: p.year, ...(ageVar ? { [ageVar]: p.age } : {}) })));
+      return lazy(people.length, () => people.map((p) => ({ [q.id]: p.year, ...(ageVar ? { [ageVar]: p.age } : {}) })));
     }
 
     case "year_list": {
@@ -218,20 +228,25 @@ function candidatesFor(q: Question, thresholds: Set<number>, ctx: EvalContext): 
         [q.id]: ps.map((p) => p.year),
         ...(ageVar ? { [ageVar]: ps.map((p) => p.age) } : {}),
       });
+      const pool = candidatePeople(thresholds, ctx.ageReferenceDate);
       if (answer === null) {
         // Skipped: try no children, and 1..N children with any candidate birth years.
-        const pool = candidatePeople(thresholds, ctx.ageReferenceDate);
-        const lists: Person[][] = [];
-        for (let n = 0; n <= MAX_ENUM_LIST_ENTRIES; n++) lists.push(...multisets(pool, n));
-        return many(lists.map(toAssignment));
+        let count = 0;
+        for (let n = 0; n <= MAX_ENUM_LIST_ENTRIES; n++) count += multisetCount(pool.length, n);
+        return lazy(count, () => {
+          const lists: Person[][] = [];
+          for (let n = 0; n <= MAX_ENUM_LIST_ENTRIES; n++) lists.push(...multisets(pool, n));
+          return lists.map(toAssignment);
+        });
       }
       const entries = answer as (number | null)[];
-      const known = entries.filter((y): y is number => y !== null);
+      const known = entries.filter((y): y is number => y !== null).map((y) => peopleFor(y, thresholds, ctx.ageReferenceDate));
       const missing = entries.length - known.length;
-      const knownOptions = product(known.map((y) => peopleFor(y, thresholds, ctx.ageReferenceDate)));
-      const missingOptions = multisets(candidatePeople(thresholds, ctx.ageReferenceDate), missing);
-      const lists = knownOptions.flatMap((k) => missingOptions.map((m) => [...k, ...m]));
-      return many(lists.map(toAssignment));
+      const count = known.reduce((n, opts) => n * opts.length, 1) * multisetCount(pool.length, missing);
+      return lazy(count, () => {
+        const missingOptions = multisets(pool, missing);
+        return product(known).flatMap((k) => missingOptions.map((m) => toAssignment([...k, ...m])));
+      });
     }
   }
 }
@@ -243,42 +258,103 @@ function truthy(rule: JsonLogicRule, data: Assignment): boolean {
   return jsonLogic.truthy(jsonLogic.apply(rule as never, data));
 }
 
-/** Evaluates a rule against answers that may be skipped or uncertain. */
-export function evaluateRule(rule: JsonLogicRule | undefined, ctx: EvalContext): RuleResult {
-  if (rule === undefined || rule === true) return { result: "yes", uncertain: [] };
-  if (rule === false) return { result: "no", uncertain: [] };
-  if (containsTodo(rule)) return { result: "maybe", reason: "placeholder", uncertain: [] };
-
+/**
+ * Exact evaluation by trying every combination of candidate answers. Returns undefined,
+ * without building anything, when there are more than MAX_COMBINATIONS combinations.
+ */
+function enumerate(rule: JsonLogicRule, ctx: EvalContext): RuleResult | undefined {
   const thresholds = numericLiterals(rule);
   const refs = [...referencedQuestionIds(rule, ctx.vars)].filter((id) => ctx.questions.has(id)).sort();
-  const perQuestion = refs.map((id) => ({ id, c: candidatesFor(ctx.questions.get(id)!, thresholds, ctx) }));
-  const uncertain = perQuestion.filter((p) => !p.c.certain).map((p) => p.id);
+  const plans = refs.map((id) => ({ id, plan: planFor(ctx.questions.get(id)!, thresholds, ctx) }));
+  const uncertain = plans.filter((p) => p.plan.unbounded || p.plan.count > 1).map((p) => p.id);
 
-  if (perQuestion.some((p) => p.c.unbounded)) return { result: "maybe", reason: "unknown_answers", uncertain };
-  const total = perQuestion.reduce((n, p) => n * p.c.assignments.length, 1);
-  if (total > MAX_COMBINATIONS) return { result: "maybe", reason: "too_many_combinations", uncertain };
+  if (plans.some((p) => p.plan.unbounded)) return { result: "maybe", reason: "unknown_answers", uncertain };
+  const total = plans.reduce((n, p) => n * p.plan.count, 1);
+  if (total > MAX_COMBINATIONS) return undefined;
 
+  const lists = plans.map((p) => p.plan.build());
   let sawTrue = false;
   let sawFalse = false;
   // Odometer over the candidate lists, stopping as soon as both outcomes are seen.
-  const idx = perQuestion.map(() => 0);
+  const idx = lists.map(() => 0);
   try {
     for (;;) {
       const data: Assignment = {};
-      perQuestion.forEach((p, i) => Object.assign(data, p.c.assignments[idx[i]]));
+      lists.forEach((list, i) => Object.assign(data, list[idx[i]]));
       if (truthy(rule, data)) sawTrue = true;
       else sawFalse = true;
       if (sawTrue && sawFalse) break;
       let i = idx.length - 1;
-      while (i >= 0 && ++idx[i] === perQuestion[i].c.assignments.length) idx[i--] = 0;
+      while (i >= 0 && ++idx[i] === lists[i].length) idx[i--] = 0;
       if (i < 0) break;
     }
   } catch (e) {
     return { result: "maybe", reason: "rule_error", uncertain, error: (e as Error).message };
   }
-
   if (sawTrue && sawFalse) return { result: "maybe", reason: "unknown_answers", uncertain };
   return { result: sawTrue ? "yes" : "no", uncertain: [] };
+}
+
+const REASON_PRECEDENCE: MaybeReason[] = ["rule_error", "placeholder", "too_many_combinations", "unknown_answers"];
+
+function combineMaybes(parts: RuleResult[]): RuleResult {
+  const maybes = parts.filter((p) => p.result === "maybe");
+  const reason = REASON_PRECEDENCE.find((r) => maybes.some((m) => m.reason === r))!;
+  const error = maybes.find((m) => m.error)?.error;
+  const uncertain = [...new Set(maybes.flatMap((m) => m.uncertain))].sort();
+  return { result: "maybe", reason, uncertain, ...(error ? { error } : {}) };
+}
+
+/** The connective of a rule node ("and", "or", "!", "!!"), if it is one, with its operands. */
+function connective(rule: JsonLogicRule): { op: "and" | "or" | "!" | "!!"; args: JsonLogicRule[] } | undefined {
+  if (typeof rule !== "object" || rule === null || Array.isArray(rule) || Object.keys(rule).length !== 1) return undefined;
+  const op = Object.keys(rule)[0];
+  if (op !== "and" && op !== "or" && op !== "!" && op !== "!!") return undefined;
+  const raw = (rule as Record<string, unknown>)[op];
+  // json-logic: {"!": x} and {"!": [x]} are the same.
+  const args = (Array.isArray(raw) ? raw : [raw]) as JsonLogicRule[];
+  return { op, args: op === "!" || op === "!!" ? args.slice(0, 1) : args };
+}
+
+/**
+ * Evaluates a rule against answers that may be skipped or uncertain.
+ *
+ * Bounded: at most MAX_COMBINATIONS combinations are evaluated per (sub)rule, and the count
+ * is known before any candidate is built. When the whole rule is over the limit, or contains
+ * a TODO, it is split at and / or / not and the parts are evaluated on their own (three-valued
+ * logic): "no" AND anything is "no", "yes" OR anything is "yes". Splitting can only turn an
+ * exact answer into "maybe", never the reverse, so a task is never wrongly dropped.
+ */
+export function evaluateRule(rule: JsonLogicRule | undefined, ctx: EvalContext): RuleResult {
+  if (rule === undefined || rule === true) return { result: "yes", uncertain: [] };
+  if (rule === false) return { result: "no", uncertain: [] };
+
+  const todo = containsTodo(rule);
+  if (!todo) {
+    const exact = enumerate(rule, ctx);
+    if (exact) return exact;
+  }
+
+  const c = connective(rule);
+  if (!c) {
+    if (todo) return { result: "maybe", reason: "placeholder", uncertain: [] };
+    const uncertain = [...referencedQuestionIds(rule, ctx.vars)]
+      .filter((id) => ctx.questions.has(id) && planFor(ctx.questions.get(id)!, numericLiterals(rule), ctx).count !== 1)
+      .sort();
+    return { result: "maybe", reason: "too_many_combinations", uncertain };
+  }
+
+  const parts = c.args.map((a) => evaluateRule(a, ctx));
+  if (c.op === "!" || c.op === "!!") {
+    const p = parts[0] ?? { result: "no" as Tri, uncertain: [] };
+    if (p.result === "maybe") return p;
+    const yes = (p.result === "yes") === (c.op === "!!");
+    return { result: yes ? "yes" : "no", uncertain: [] };
+  }
+  const decisive: Tri = c.op === "and" ? "no" : "yes";
+  if (parts.some((p) => p.result === decisive)) return { result: decisive, uncertain: [] };
+  if (parts.every((p) => p.result !== "maybe")) return { result: c.op === "and" ? "yes" : "no", uncertain: [] };
+  return combineMaybes(parts);
 }
 
 /**

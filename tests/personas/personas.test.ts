@@ -8,9 +8,7 @@ import { buildChecklist, type Checklist } from "../../src/engine";
 import type { Answers } from "../../src/content/types";
 import { validateContent } from "../../src/content/validate";
 import { asBundle, content } from "../engine/fixture-content";
-
-const TODAY = "2026-12-09";
-const ARRIVAL = "2027-03-01";
+import { FIXTURE_TODAY as TODAY, fixturePersonas as P } from "./fixture-personas";
 
 const run = (answers: Answers, completed?: Record<string, string>) => buildChecklist(content, { answers, today: TODAY, completed });
 const ids = (c: Checklist) => c.items.map((i) => i.task.id);
@@ -23,10 +21,7 @@ describe("persona fixtures", () => {
   });
 
   it("single adult", () => {
-    const c = run({
-      arrival_date: ARRIVAL, status: "status_a", birth_year: 1995, has_partner: false,
-      children: [], work: ["employee"], shipping: ["neither"],
-    });
+    const c = run(P.single_adult);
     expect(ids(c)).toEqual(["prep_docs", "register", "bank", "employee", "health_fund", "status_a_only", "later_review"]);
     expect(maybes(c)).toEqual({});
     expect(phases(c)).toEqual({
@@ -38,10 +33,7 @@ describe("persona fixtures", () => {
   });
 
   it("family with children (one child's birth year not given)", () => {
-    const c = run({
-      arrival_date: ARRIVAL, status: "status_a", birth_year: 1985, has_partner: true,
-      children: [2022, 2016, null], work: ["employee"], shipping: ["goods", "vehicle"],
-    });
+    const c = run(P.family);
     expect(ids(c)).toEqual([
       "prep_docs", "register", "shipping_goods", "partner_docs", "bank", "employee", "health_fund",
       "status_a_only", "young_children", "any_children", "later_review",
@@ -63,10 +55,7 @@ describe("persona fixtures", () => {
   });
 
   it("retiree", () => {
-    const c = run({
-      arrival_date: ARRIVAL, status: "status_b", birth_year: 1958, has_partner: true,
-      children: [], work: ["retired"], shipping: ["goods"],
-    });
+    const c = run(P.retiree);
     expect(ids(c)).toEqual([
       "prep_docs", "register", "shipping_goods", "partner_docs", "bank", "health_fund", "senior", "retired", "later_review",
     ]);
@@ -76,10 +65,7 @@ describe("persona fixtures", () => {
   });
 
   it("student", () => {
-    const c = run({
-      arrival_date: ARRIVAL, status: "status_a", birth_year: 2004, has_partner: false,
-      children: [], work: ["student"], shipping: ["neither"],
-    });
+    const c = run(P.student);
     expect(ids(c)).toEqual([
       "prep_docs", "register", "bank", "health_fund", "status_a_only", "student", "young_adult", "later_review",
     ]);
@@ -87,10 +73,7 @@ describe("persona fixtures", () => {
   });
 
   it("self-employed, arrival not decided, status not sure", () => {
-    const c = run({
-      arrival_date: null, status: "unsure", birth_year: 1990, has_partner: false,
-      children: [], work: ["self_employed"], shipping: ["vehicle"],
-    });
+    const c = run(P.self_employed);
     expect(ids(c)).toEqual([
       "prep_docs", "register", "self_employed", "bank", "health_fund", "status_a_only", "annual_report", "later_review",
     ]);
@@ -111,7 +94,7 @@ describe("persona fixtures", () => {
   });
 
   it("minimal answers: everything optional skipped; nothing is dropped", () => {
-    const c = run({ arrival_date: null, status: "unsure" });
+    const c = run(P.minimal);
     expect(c.notApplicable).toEqual([]);
     expect(ids(c)).toEqual([
       "prep_docs", "register", "self_employed", "shipping_goods", "partner_docs", "bank", "employee", "health_fund",

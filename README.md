@@ -43,8 +43,16 @@ Age thresholds and the immigration status categories (`aliyah_basis`) are `TODO`
 
 - **Selection**: `applies_if` is evaluated three ways (applies / might apply / not applicable), see above.
   Unknown inputs are: skipped answers, "Not sure", a child without a birth year, and the age from a birth
-  year (one of two ages unless the reference date is 31 Dec). Ages are computed on the arrival date,
-  or today if it isn't known. A skipped children answer is tried with 0–4 children.
+  year (one of two ages unless the reference date is 31 Dec). A skipped children answer is tried with
+  0–4 children.
+- **Ages** are computed on the date named by the task's optional `age_on`: `arrival` (default),
+  `today`, or `window_start` (the day the task's window opens). With no arrival date, today stands
+  in for it; if the window can't be placed, the arrival date is used. `age_on` is only allowed on
+  tasks whose rules use an age.
+- **Bounded**: only the questions a rule uses are expanded, candidate counts are computed before
+  anything is built, and a rule with more than 20,000 combinations is split at and / or / not and
+  its parts evaluated alone (a part still over the limit "might apply"). Worst case is about 50 ms
+  per rule; a checklist with every question skipped builds in well under a second.
 - **Timing**: `arrival` offsets give days relative to arrival (dates too, once arrival is known).
   `task:<id>` opens with that task's window and closes `to` days after it closes, or counts from its
   completion date once checked off. `fixed_date` gives dates. TODO timing → "unplaced".
@@ -60,4 +68,11 @@ npm install
 npm run validate     # content validator; errors fail, unverified content is a warning
 npm test             # unit tests
 npm run typecheck
+npm run demo -- family                      # checklist for personas/family.json (content/)
+npm run demo -- --answers my-answers.json   # your own answers (format: personas/README.md)
+npm run demo -- --fixture minimal           # synthetic test content, where rules are real shapes
+npm run demo -- --list                      # personas; options: --today YYYY-MM-DD, --verbose
 ```
+
+`npm run demo` prints the phases, tasks in order with their windows, why each task is on the
+list (or might apply), and with `--verbose`, why the others don't apply.

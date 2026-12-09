@@ -4,4 +4,6 @@ export { evaluateRule, hiddenQuestions, makeContext, possibleAges } from "./rule
 export type { MaybeReason, RuleResult, Tri } from "./rules";
 export { DependencyCycleError, PHASES } from "./schedule";
 export type { Phase, UnplacedReason, Window } from "./schedule";
+export { describeAnswer, describeRule, explainExcluded, explainItem } from "./explain";
+export type { AgeReference } from "./checklist";
 export { addDays, daysBetween } from "./dates";

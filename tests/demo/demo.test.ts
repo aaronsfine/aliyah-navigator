@@ -1,0 +1,89 @@
+import { describe, expect, it } from "vitest";
+import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { parseInputFile, runDemo } from "../../scripts/demo";
+import { loadContent } from "../../scripts/lib/load-content";
+import { validateAnswers } from "../../src/content/answers";
+import type { Question } from "../../src/content/types";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
+const TODAY = "2026-12-09";
+
+describe("npm run demo", () => {
+  it("fixture persona: phases, order, windows and reasons", () => {
+    const { code, out } = runDemo(["--fixture", "family"], TODAY);
+    expect(code).toBe(0);
+    expect(out).toContain("11 tasks (11 apply, 0 might apply), 6 don't apply.");
+    const order = [...out.matchAll(/^\s+\d+\. \[[A-Z ]+\] (\w+)/gm)].map((m) => m[1]);
+    expect(order).toEqual([
+      "prep_docs", "shipping_goods", "partner_docs", "register", "bank", "employee", "health_fund",
+      "status_a_only", "young_children", "any_children", "later_review",
+    ]);
+    expect(out).toMatch(/BEFORE YOU ARRIVE\n\s+1\. \[APPLIES\] prep_docs\n\s+priority: critical · day -60 to -14, 2026-12-31 → 2027-02-15/);
+    expect(out).toContain("why: rule: has_partner is yes");
+    expect(out).toContain("why: rule: any of children_ages has it < 6");
+    expect(out).toContain("why: ages on the arrival date, 2027-03-01");
+    expect(out).toContain("note: vehicle note");
+  });
+
+  it("explains might-apply and, with --verbose, doesn't-apply", () => {
+    const minimal = runDemo(["--fixture", "minimal"], TODAY).out;
+    expect(minimal).toMatch(/\[MIGHT APPLY\] partner_docs[\s\S]*?depends on: has_partner: skipped/);
+    expect(minimal).toMatch(/\[MIGHT APPLY\] status_a_only[\s\S]*?depends on: status: Not sure/);
+    const retiree = runDemo(["--fixture", "retiree", "--verbose"], TODAY).out;
+    expect(retiree).toMatch(/- status_a_only\n\s+why not: rule: status is "status_a"\n\s+why not: your answers: status: B/);
+  });
+
+  it("every repository persona runs", () => {
+    for (const f of readdirSync(join(root, "personas")).filter((x) => x.endsWith(".json"))) {
+      const r = runDemo([f.slice(0, -5)], TODAY);
+      expect(r.code, `${f}: ${r.out}`).toBe(0);
+    }
+  });
+
+  it("--answers: your own file, bare or wrapped, and invalid answers are reported", () => {
+    const dir = mkdtempSync(join(tmpdir(), "demo-"));
+    const bare = join(dir, "bare.json");
+    writeFileSync(bare, JSON.stringify({ arrival_date: "2027-05-01", aliyah_basis: "unsure", shipping: ["neither"] }));
+    const r = runDemo(["--answers", bare, "--today", "2027-01-15"], "2030-01-01");
+    expect(r.code).toBe(0);
+    expect(r.out).toContain("today 2027-01-15 | arrival 2027-05-01");
+    expect(r.out).toContain("- example_shipping_task");
+
+    const bad = join(dir, "bad.json");
+    writeFileSync(bad, JSON.stringify({ answers: { aliyah_basis: "unsure", shipping: ["neither", "vehicle"] } }));
+    expect(runDemo(["--answers", bad], TODAY)).toEqual({
+      code: 1,
+      out: 'invalid answers:\n  shipping: "neither" is exclusive and cannot be combined with "vehicle"',
+    });
+  });
+
+  it("usage errors", () => {
+    expect(runDemo([], TODAY)).toMatchObject({ code: 1, out: expect.stringContaining("usage:") });
+    expect(runDemo(["nobody"], TODAY).out).toMatch(/unknown persona "nobody". Available: family, minimal/);
+    expect(runDemo(["family", "--today", "soon"], TODAY).out).toMatch(/--today must be YYYY-MM-DD/);
+    expect(runDemo(["family", "--colour"], TODAY).out).toMatch(/unknown option --colour/);
+    expect(runDemo(["--answers"], TODAY).out).toMatch(/--answers needs a file/);
+    expect(runDemo(["--answers", join(root, "missing.json")], TODAY).out).toMatch(/file not found/);
+  });
+
+  it("parseInputFile", () => {
+    expect(parseInputFile('{"a": 1}', TODAY)).toEqual({ answers: { a: 1 }, today: TODAY });
+    expect(parseInputFile('{"answers": {"a": 1}, "today": "2027-01-01", "completed": {"t": "2027-01-02"}}', TODAY)).toEqual({
+      answers: { a: 1 }, today: "2027-01-01", completed: { t: "2027-01-02" },
+    });
+    expect(() => parseInputFile("[1]", TODAY)).toThrow(/expected a JSON object/);
+  });
+});
+
+describe("personas/*.json", () => {
+  it("are valid answers for the repository questions", () => {
+    const questions = loadContent(join(root, "content")).bundle.questions.map((f) => f.data as Question);
+    for (const f of readdirSync(join(root, "personas")).filter((x) => x.endsWith(".json"))) {
+      const { answers, today } = JSON.parse(readFileSync(join(root, "personas", f), "utf8"));
+      expect(validateAnswers(questions, answers, { today }), f).toEqual([]);
+    }
+  });
+});

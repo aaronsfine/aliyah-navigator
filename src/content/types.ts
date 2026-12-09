@@ -64,6 +64,8 @@ export interface Timing {
   hard_deadline: boolean | Todo;
 }
 
+export type AgeOn = "arrival" | "today" | "window_start";
+
 export interface Task extends Verification {
   id: string;
   title: Localized;
@@ -71,6 +73,8 @@ export interface Task extends Verification {
   summary: Localized;
   steps: Localized[];
   applies_if: JsonLogicRule;
+  /** Date that ages in applies_if / notes_if are computed on. Default "arrival". */
+  age_on?: AgeOn;
   priority: "critical" | "important" | "optional" | Todo;
   timing: Timing;
   /** Ordering-only prerequisites; no timing implied. */

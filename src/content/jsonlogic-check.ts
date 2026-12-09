@@ -39,6 +39,8 @@ export interface RuleVar {
   /** The question whose answer this variable is, or is derived from. */
   question: Question;
   value: ValueKind;
+  /** A computed age (or list of ages), as opposed to an answer. */
+  isAge: boolean;
 }
 
 /**
@@ -48,7 +50,7 @@ export interface RuleVar {
 export function ruleVars(questions: Iterable<Question>): Map<string, RuleVar> {
   const out = new Map<string, RuleVar>();
   for (const q of questions) {
-    const add = (name: string, value: ValueKind) => out.set(name, { name, question: q, value });
+    const add = (name: string, value: ValueKind, isAge = false) => out.set(name, { name, question: q, value, isAge });
     switch (q.type) {
       case "boolean": add(q.id, { kind: "boolean" }); break;
       case "date": add(q.id, { kind: "date" }); break;
@@ -56,11 +58,11 @@ export function ruleVars(questions: Iterable<Question>): Map<string, RuleVar> {
       case "multi": add(q.id, { kind: "options", q }); break;
       case "year":
         add(q.id, { kind: "number", what: `birth year (${q.id})` });
-        if (q.age_var) add(q.age_var, { kind: "number", what: `age (${q.age_var}, from ${q.id})` });
+        if (q.age_var) add(q.age_var, { kind: "number", what: `age (${q.age_var}, from ${q.id})` }, true);
         break;
       case "year_list":
         add(q.id, { kind: "numbers", what: `birth years (${q.id})` });
-        if (q.age_var) add(q.age_var, { kind: "numbers", what: `ages (${q.age_var}, from ${q.id})` });
+        if (q.age_var) add(q.age_var, { kind: "numbers", what: `ages (${q.age_var}, from ${q.id})` }, true);
         break;
     }
   }
@@ -132,6 +134,11 @@ export function referencedVarNames(rule: unknown): Set<string> {
   };
   walk(rule, false);
   return out;
+}
+
+/** True if a rule uses a computed age variable. */
+export function usesAge(rule: unknown, vars: Map<string, RuleVar>): boolean {
+  return [...referencedVarNames(rule)].some((n) => vars.get(n)?.isAge);
 }
 
 /** Question ids a rule depends on, directly or through a derived variable such as an age. */

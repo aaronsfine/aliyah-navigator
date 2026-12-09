@@ -3,9 +3,11 @@
 
 import { isIsoDate, validateAnswers, type AnswerProblem } from "../content/answers";
 import { ARRIVAL_QUESTION_ID } from "../content/constants";
-import type { Answers, Localized, Question, Task } from "../content/types";
-import { evaluateRule, hiddenQuestions, makeContext, type MaybeReason, type RuleResult } from "./rules";
+import type { AgeOn, Answers, Localized, Question, Task } from "../content/types";
+import { addDays } from "./dates";
+import { evaluateRule, hiddenQuestions, makeContext, type EvalContext, type MaybeReason, type RuleResult } from "./rules";
 import {
+  DependencyCycleError,
   orderTasks,
   phaseOf,
   PHASES,
@@ -34,7 +36,18 @@ export interface ChecklistNote {
   status: "applies" | "maybe";
 }
 
-export interface ChecklistItem {
+/** Which date a task's ages were computed on, and whether a fallback was needed. */
+export interface AgeReference {
+  ageOn: AgeOn;
+  ageReferenceDate: string;
+  /**
+   * arrival_unknown: no arrival date, today stands in for it.
+   * window_start_unknown: the task's window can't be placed; the arrival date (or today) was used.
+   */
+  ageReferenceFallback?: "arrival_unknown" | "window_start_unknown";
+}
+
+export interface ChecklistItem extends AgeReference {
   task: Task;
   /** "maybe" = might apply: it depends on answers that were skipped or uncertain, or on unfinished content. */
   status: "applies" | "maybe";
@@ -64,6 +77,10 @@ export interface Checklist {
   groups: { phase: Phase; items: ChecklistItem[] }[];
   /** Tasks that do not apply. */
   notApplicable: string[];
+  /** The same tasks, with the date their ages were computed on (for explanations). */
+  excluded: ({ task: Task } & AgeReference)[];
+  /** Questions hidden by show_if (their answers count as "not applicable"). */
+  hiddenQuestions: string[];
   /** Documents needed by the tasks on the checklist, with the tasks that need them. */
   documents: { id: string; taskIds: string[] }[];
   /** Content problems noticed while building, e.g. a prerequisite scheduled after its dependent. */
@@ -93,22 +110,45 @@ export function buildChecklist(content: EngineContent, input: ChecklistInput): C
 
   const arrivalRaw = answers[ARRIVAL_QUESTION_ID];
   const arrivalDate = typeof arrivalRaw === "string" ? arrivalRaw : null;
+  // Ages on arrival; when arrival isn't decided, today stands in for it.
   const ageReferenceDate = arrivalDate ?? today;
+  const arrivalFallback = arrivalDate ? {} : { ageReferenceFallback: "arrival_unknown" as const };
 
-  // 1. Selection.
+  // 1. Selection. Tasks are decided anchors-first, because a task with age_on: window_start
+  //    needs its window, which depends on whether (and when) its anchor task applies.
   const hidden = hiddenQuestions(content.questions, answers, ageReferenceDate);
-  const ctx = makeContext(content.questions, answers, ageReferenceDate, hidden);
+  const contexts = new Map<string, EvalContext>();
+  const contextOn = (date: string) => {
+    let c = contexts.get(date);
+    if (!c) contexts.set(date, (c = makeContext(content.questions, answers, date, hidden)));
+    return c;
+  };
   const selected = new Map<string, Task>();
   const results = new Map<string, RuleResult>();
-  const notApplicable: string[] = [];
-  for (const task of content.tasks) {
-    const r = evaluateRule(task.applies_if, ctx);
-    if (r.result === "no") notApplicable.push(task.id);
-    else {
+  const ageRefs = new Map<string, AgeReference>();
+
+  const ageReferenceFor = (task: Task): AgeReference => {
+    const ageOn: AgeOn = task.age_on ?? "arrival";
+    if (ageOn === "today") return { ageOn, ageReferenceDate: today };
+    if (ageOn === "arrival") return { ageOn, ageReferenceDate, ...arrivalFallback };
+    // window_start: place this task as if it applied (its anchors are already decided).
+    const p = placeTasks({ selected: new Map([...selected, [task.id, task]]), arrivalDate, completed }).get(task.id)!;
+    if (p.window?.fromDate) return { ageOn, ageReferenceDate: p.window.fromDate };
+    if (p.window?.fromDay != null) return { ageOn, ageReferenceDate: addDays(ageReferenceDate, p.window.fromDay), ...arrivalFallback };
+    return { ageOn, ageReferenceDate, ageReferenceFallback: "window_start_unknown" };
+  };
+
+  for (const task of anchorsFirst(content.tasks)) {
+    const ref = ageReferenceFor(task);
+    const r = evaluateRule(task.applies_if, contextOn(ref.ageReferenceDate));
+    ageRefs.set(task.id, ref);
+    if (r.result !== "no") {
       selected.set(task.id, task);
       results.set(task.id, r);
     }
   }
+
+  const notApplicable = content.tasks.filter((t) => !selected.has(t.id)).map((t) => t.id);
 
   // 2. Timing and order.
   const placements = placeTasks({ selected, arrivalDate, completed });
@@ -122,11 +162,12 @@ export function buildChecklist(content: EngineContent, input: ChecklistInput): C
     const completedOn = completed[id] ?? null;
     const notes: ChecklistNote[] = [];
     for (const n of task.notes_if ?? []) {
-      const nr = evaluateRule(n.when, ctx);
+      const nr = evaluateRule(n.when, contextOn(ageRefs.get(id)!.ageReferenceDate));
       if (nr.result !== "no") notes.push({ text: n.text, status: toStatus(nr) });
     }
     return {
       task,
+      ...ageRefs.get(id)!,
       status: toStatus(r),
       ...(r.reason ? { maybeReason: r.reason } : {}),
       uncertainQuestions: r.uncertain,
@@ -167,7 +208,28 @@ export function buildChecklist(content: EngineContent, input: ChecklistInput): C
     items,
     groups,
     notApplicable,
+    excluded: notApplicable.map((id) => ({ task: content.tasks.find((t) => t.id === id)!, ...ageRefs.get(id)! })),
+    hiddenQuestions: [...hidden].sort(),
     documents: [...docs].map(([id, ids]) => ({ id, taskIds: ids })).sort((a, b) => a.id.localeCompare(b.id)),
     warnings,
   };
+}
+
+/** Tasks ordered so that a task's timing anchor comes before it. Throws on an anchor cycle. */
+function anchorsFirst(tasks: Task[]): Task[] {
+  const byId = new Map(tasks.map((t) => [t.id, t]));
+  const out: Task[] = [];
+  const state = new Map<string, "visiting" | "done">();
+  const visit = (t: Task, path: string[]) => {
+    const s = state.get(t.id);
+    if (s === "done") return;
+    if (s === "visiting") throw new DependencyCycleError([...path.slice(path.indexOf(t.id)), t.id]);
+    state.set(t.id, "visiting");
+    const anchor = t.timing.anchor.startsWith("task:") ? byId.get(t.timing.anchor.slice("task:".length)) : undefined;
+    if (anchor) visit(anchor, [...path, t.id]);
+    state.set(t.id, "done");
+    out.push(t);
+  };
+  for (const t of tasks) visit(t, []);
+  return out;
 }

@@ -9,7 +9,7 @@ import questionSchema from "../../schema/question.schema.json";
 import taskSchema from "../../schema/task.schema.json";
 import documentSchema from "../../schema/document.schema.json";
 import { ARRIVAL_QUESTION_ID } from "./constants";
-import { checkRule, referencedQuestionIds, ruleVars } from "./jsonlogic-check";
+import { checkRule, referencedQuestionIds, ruleVars, usesAge } from "./jsonlogic-check";
 import type { ContentBundle, ContentDocument, ContentFile, Question, Task } from "./types";
 
 export { ARRIVAL_QUESTION_ID };
@@ -198,6 +198,10 @@ export function validateContent(bundle: ContentBundle): ValidationResult {
     (t.notes_if ?? []).forEach((n, i) => {
       for (const p of checkRule(n.when, qById)) err("task", file, t.id, `notes_if[${i}].when ${p.path}: ${p.message}`);
     });
+
+    if (t.age_on !== undefined && !usesAge(t.applies_if, vars) && !(t.notes_if ?? []).some((n) => usesAge(n.when, vars))) {
+      err("task", file, t.id, `age_on has no effect: neither applies_if nor notes_if uses an age variable`);
+    }
 
     const prereqs: string[] = [];
     for (const r of t.requires) {
