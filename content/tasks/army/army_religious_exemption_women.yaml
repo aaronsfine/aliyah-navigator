@@ -46,6 +46,9 @@ verified_by: null
 last_verified: null
 notes_for_review:
   - fact: cost
+    resolved: true
+    rule: newer_wins
+    shown_in: cost
     issue: "sources disagree (C6, same publisher): the newer figure is shown; confirm on the gov.il Rabbanut payment page (unfetchable)"
     values:
       - { value: "65 NIS", source: nbn_religious_exemption }

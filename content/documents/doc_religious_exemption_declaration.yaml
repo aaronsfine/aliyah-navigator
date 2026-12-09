@@ -39,6 +39,9 @@ notes_for_review:
   - fact: how_to_obtain
     issue: "single source: the practical steps, processing time and the 90-day rule come from NBN only; no Hebrew official or IDF page fetched"
   - fact: how_to_obtain
+    resolved: true
+    rule: newer_wins
+    shown_in: how_to_obtain
     issue: "sources disagree: Rabbanut fee (army.md C6); the newer figure is used"
     values:
       - { value: "65 NIS", source: nbn_religious_ptor }
