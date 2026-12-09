@@ -1,0 +1,26 @@
+id: doc_tax_form_101
+title:
+  en: "Form 101 (employee tax card)"
+how_to_obtain:
+  en: "Your employer gives you form 101. Fill it in when you start a job and again at the start of each tax year, and attach your Teudat Oleh so that your oleh tax credit points are counted."
+apostille_needed: not_applicable
+translation_needed: not_applicable
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: kz_credit_points
+    url: "https://www.kolzchut.org.il/he/%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA_%D7%96%D7%99%D7%9B%D7%95%D7%99_%D7%9E%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%94_%D7%97%D7%93%D7%A9"
+    title: "נקודות זיכוי ממס הכנסה לעולה חדש"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-05-08
+    fetched: 2026-12-09
+fact_sources:
+  how_to_obtain: [kz_credit_points]
+notes_for_review:
+  - fact: how_to_obtain
+    issue: "single source (Kol Zchut); the Ministry of Aliyah immigrant guide (tax chapter) that would confirm it is unfetchable"
+    values:
+      - { value: "form 101 at the start of work and each tax year, with the Teudat Oleh attached", source: kz_credit_points }

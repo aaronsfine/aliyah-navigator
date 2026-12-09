@@ -1,0 +1,70 @@
+id: doc_law_of_return_proof
+title:
+  en: "Proof of eligibility under the Law of Return"
+how_to_obtain:
+  en: "This is evidence that you are Jewish, or that you are the child, grandchild or spouse of a Jew, or the spouse of a Jew's child or grandchild, as the Law of Return defines it. If you make aliyah from abroad, you give it to the Jewish Agency; if you are already in Israel, you file directly with the Population and Immigration Authority, with the same documents. The Population Authority also asks for it at your first biometric Teudat Zehut appointment. Foreign documents need an apostille."
+apostille_needed: true
+translation_needed: "TODO: no fetched source says whether a translation is needed"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_return
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A9%D7%91%D7%95%D7%AA"
+    title: "חוק השבות, תש\"י-1950"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2023-07-19
+    fetched: 2026-12-09
+    translation_url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/the-law-of-return/"
+  - id: ja_aliyah_he
+    url: "https://www.jewishagency.org/il/aliyah/"
+    title: "עלייה (שאלות נפוצות)"
+    publisher: jewish_agency
+    kind: organization
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+    translation_url: "https://www.jewishagency.org/aliyah/"
+  - id: ja_aliyah_en
+    url: "https://www.jewishagency.org/aliyah/"
+    title: "Aliyah (FAQ)"
+    publisher: jewish_agency
+    kind: organization
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+    translation_url: "https://www.jewishagency.org/il/aliyah/"
+  - id: nbn_a1
+    url: "https://www.nbn.org.il/making-aliyah/the-aliyah-process/temporary-resident-a-1-visa/"
+    title: "Temporary Resident (A-1 Visa)"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-07-20
+    fetched: 2026-12-09
+  - id: kz_tz_issue
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%95%D7%97%D7%99%D7%93%D7%95%D7%A9_%D7%A9%D7%9C_%D7%AA%D7%A2%D7%95%D7%93%D7%AA_%D7%96%D7%94%D7%95%D7%AA"
+    title: "הוצאה וחידוש של תעודת זהות"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-08-24
+    fetched: 2026-12-09
+fact_sources:
+  how_to_obtain: [law_return, ja_aliyah_he, ja_aliyah_en, nbn_a1, kz_tz_issue]
+  apostille_needed: [nbn_a1, ja_aliyah_en]
+notes_for_review:
+  - fact: how_to_obtain
+    issue: "missing: which documents count as proof is not listed in any fetched source; the procedure comes from organizations only (the Population Authority status-change page is unfetchable)"
+  - fact: how_to_obtain
+    issue: "sources disagree on who is covered: the law text lists child, grandchild, spouse and spouse of a child or grandchild; the Jewish Agency also lists widows and widowers"
+    values:
+      - { value: "child, grandchild, spouse, spouse of child or grandchild (s.4A)", source: law_return }
+      - { value: "adds widows and widowers", source: ja_aliyah_en }
+  - fact: apostille_needed
+    issue: "organizations only"
+    values:
+      - { value: "foreign documents need an apostille", source: nbn_a1 }
+      - { value: "foreign documents need an apostille", source: ja_aliyah_en }

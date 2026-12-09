@@ -1,0 +1,74 @@
+id: doc_teudat_oleh
+title:
+  en: "Teudat Oleh or Teudat Zakaut (Ministry of Aliyah and Integration certificate)"
+how_to_obtain:
+  en: "The Ministry of Aliyah and Integration issues it. If you arrive from abroad as an oleh, you normally get your Teudat Oleh at the airport. Ezrach oleh and katin chozer get a Teudat Zakaut instead, either at the airport or at a Ministry of Aliyah office. If you received your status after arriving in Israel (for example as a former A-1 holder), or you are a spouse who arrives after the rest of the family, you get it at your local Ministry of Aliyah branch. For opening a bank account, a Teudat Oleh counts as an identity card for 30 days from the day it was issued."
+apostille_needed: not_applicable
+translation_needed: not_applicable
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: nbn_post_aliyah_guides
+    url: "https://www.nbn.org.il/making-aliyah/the-aliyah-process/post-aliyah-guides/"
+    title: "Your First Steps After Making Aliyah (post-aliyah guides)"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-11-16
+    fetched: 2026-12-09
+  - id: nbn_first_steps
+    url: "https://www.nbn.org.il/your-first-steps-after-making-aliyah/"
+    title: "Your First Steps After Making Aliyah"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-11-16
+    fetched: 2026-12-09
+  - id: nbn_glossary
+    url: "https://www.nbn.org.il/making-aliyah/the-aliyah-process/your-first-steps/oleh-glossary/"
+    title: "Oleh Glossary"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-11-16
+    fetched: 2026-12-09
+  - id: boi_aml_order
+    url: "https://he.wikisource.org/wiki/%D7%A6%D7%95_%D7%90%D7%99%D7%A1%D7%95%D7%A8_%D7%94%D7%9C%D7%91%D7%A0%D7%AA_%D7%94%D7%95%D7%9F_(%D7%97%D7%95%D7%91%D7%95%D7%AA_%D7%96%D7%99%D7%94%D7%95%D7%99,_%D7%93%D7%99%D7%95%D7%95%D7%97_%D7%95%D7%A0%D7%99%D7%94%D7%95%D7%9C_%D7%A8%D7%99%D7%A9%D7%95%D7%9E%D7%99%D7%9D_%D7%A9%D7%9C_%D7%AA%D7%90%D7%92%D7%99%D7%93%D7%99%D7%9D_%D7%91%D7%A0%D7%A7%D7%90%D7%99%D7%99%D7%9D_%D7%9C%D7%9E%D7%A0%D7%99%D7%A2%D7%AA_%D7%94%D7%9C%D7%91%D7%A0%D7%AA_%D7%94%D7%95%D7%9F_%D7%95%D7%9E%D7%99%D7%9E%D7%95%D7%9F_%D7%98%D7%A8%D7%95%D7%A8)"
+    title: "צו איסור הלבנת הון (חובות זיהוי, דיווח וניהול רישומים של תאגידים בנקאיים), התשס\"א-2001"
+    publisher: boi
+    kind: law
+    language: he
+    last_updated: 2026-08-10
+    fetched: 2026-12-09
+  - id: moia_absorption_basket_booklet
+    url: "https://web.archive.org/web/20261008024008id_/https://www.gov.il/BlobFolder/generalpage/firststeps_guides_tuota/he/SAL_KLITA_eng_WEB.pdf"
+    title: "The Absorption Basket (booklet, 21st edition)"
+    publisher: gov_aliyah
+    kind: official
+    language: en
+    last_updated: 2026-10-08
+    fetched: 2026-12-09
+    archived_from: "https://www.gov.il/BlobFolder/generalpage/firststeps_guides_tuota/he/SAL_KLITA_eng_WEB.pdf"
+  - id: law_return
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A9%D7%91%D7%95%D7%AA"
+    title: "חוק השבות, תש\"י-1950"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2023-07-19
+    fetched: 2026-12-09
+    translation_url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/the-law-of-return/"
+fact_sources:
+  how_to_obtain: [nbn_post_aliyah_guides, nbn_first_steps, nbn_glossary, boi_aml_order, moia_absorption_basket_booklet]
+notes_for_review:
+  - fact: how_to_obtain
+    issue: "single source: where and to whom it is issued (airport or branch; Teudat Zakaut for ezrach oleh and katin chozer) comes from NBN only; the Ministry of Aliyah definitions page is unfetchable"
+    values:
+      - { value: "airport for olim from abroad; branch for status obtained in Israel and spouses arriving later", source: nbn_post_aliyah_guides }
+      - { value: "Teudat Zakaut for ezrach oleh and katin chozer, at the airport or a Ministry of Aliyah office", source: nbn_first_steps }
+  - fact: how_to_obtain
+    issue: "wording: the Law of Return also uses 'oleh certificate' for the legal certificate under section 3; this document is the Ministry of Aliyah benefits booklet, and content should not mix the two"
+    values:
+      - { value: "oleh certificate in the legal sense (s.3)", source: law_return }
+      - { value: "Teudat Oleh as the Ministry of Aliyah benefits booklet", source: nbn_glossary }

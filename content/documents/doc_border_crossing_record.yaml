@@ -1,0 +1,48 @@
+id: doc_border_crossing_record
+title:
+  en: "Record of your entries to and exits from Israel (Population Authority)"
+how_to_obtain:
+  en: "The Population and Immigration Authority can issue a record of the dates you entered and left Israel (in Hebrew, 'birur pratim al nosea'). You may need it to fill in the Tax Authority's days-in-Israel simulator for the 2026-2030 income exemption, and to work out your age of arrival for IDF service. Katin chozer and former A-1 holders whose status was not approved abroad by the Jewish Agency also bring it to the Ministry of Aliyah. NBN says to ask the Population Authority for it."
+apostille_needed: not_applicable
+translation_needed: not_applicable
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: tax_circular_07_2026
+    url: "https://www.gov.il/BlobFolder/service/tax-relief-new-immigrants/he/IncomeTax_hozer-7-2026-acc.pdf"
+    title: "חוזר מס הכנסה 07/2026 - הוראת השעה חוק עידוד עלייה לישראל וחזרה אליה"
+    publisher: gov_tax
+    kind: law
+    language: he
+    last_updated: 2026-07-05
+    fetched: 2026-12-09
+  - id: nbn_service_length
+    url: "https://www.nbn.org.il/nbnlsp/army-service-length-of-service-for-men-and-women/"
+    title: "Length of Service for Olim"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-07-13
+    fetched: 2026-12-09
+  - id: nbn_bnei_mehagrim
+    url: "https://www.nbn.org.il/nbnlsp/information-ben-mehagrim/"
+    title: "Length of Service for Bnei Mehagrim"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-01-21
+    fetched: 2026-12-09
+  - id: nbn_post_aliyah_guides
+    url: "https://www.nbn.org.il/making-aliyah/the-aliyah-process/post-aliyah-guides/"
+    title: "Your First Steps After Making Aliyah (post-aliyah guides)"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-11-16
+    fetched: 2026-12-09
+fact_sources:
+  how_to_obtain: [tax_circular_07_2026, nbn_service_length, nbn_bnei_mehagrim, nbn_post_aliyah_guides]
+notes_for_review:
+  - fact: how_to_obtain
+    issue: "missing: how to request it (online or at a bureau, fee, how long it takes) is not in any fetched source; the Population Authority service page was not found"

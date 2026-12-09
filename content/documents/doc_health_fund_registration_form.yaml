@@ -1,0 +1,62 @@
+id: doc_health_fund_registration_form
+title:
+  en: "Health fund registration form (your copy) or online confirmation"
+how_to_obtain:
+  en: "This is your proof that you registered with a health fund (kupat cholim). At the Ministry of Aliyah desk at the airport you choose a fund on the registration form. Within 90 days of aliyah you can instead register at a post office (show your Teudat Zehut; there is a fee) or on the National Insurance Institute (Bituach Leumi) website. Online registration is free, works from about 3 weeks after arrival, and needs a personal Israeli credit card to identify you; print the confirmation. After 90 days you can register only at the Bituach Leumi branch near your home. Keep your copy of the form and take it to a branch of your fund to complete joining."
+apostille_needed: not_applicable
+translation_needed: not_applicable
+verification: source_checked
+verified_by: null
+last_verified: null
+sources:
+  - id: btl_olim_health_registration
+    url: "https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/rishum.aspx"
+    title: "רישום לקופת חולים ותשלום דמי ביטוח (עולים חדשים)"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+    translation_url: "https://www.btl.gov.il/English%20Homepage/%D7%9E%D7%99%D7%93%D7%A2%20%D7%9C%D7%A7%D7%94%D7%9C%20%D7%99%D7%A2%D7%93/NewOlim/Pages/HMO_Contributions.aspx"
+  - id: btl_registration_channels
+    url: "https://www.btl.gov.il/Insurance/Health_Insurance/RishumKupot/Pages/Rishum.aspx"
+    title: "ביצוע הרישום"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: btl_registration_olim
+    url: "https://www.btl.gov.il/Insurance/Health_Insurance/RishumKupot/Pages/olim.aspx"
+    title: "עולים חדשים - רישום לקופות חולים"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: kz_health_fund_registration
+    url: "https://www.kolzchut.org.il/he/%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%9C%D7%A7%D7%95%D7%A4%D7%AA_%D7%97%D7%95%D7%9C%D7%99%D7%9D"
+    title: "רישום לקופת חולים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-03-02
+    fetched: 2026-12-09
+  - id: kz_health_insurance
+    url: "https://www.kolzchut.org.il/he/%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA"
+    title: "ביטוח בריאות"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-03-02
+    fetched: 2026-12-09
+  - id: nbn_first_steps
+    url: "https://www.nbn.org.il/your-first-steps-after-making-aliyah/"
+    title: "Your First Steps After Making Aliyah"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-11-16
+    fetched: 2026-12-09
+fact_sources:
+  how_to_obtain: [btl_olim_health_registration, btl_registration_channels, btl_registration_olim, kz_health_fund_registration, kz_health_insurance, nbn_first_steps]

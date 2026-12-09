@@ -1,0 +1,35 @@
+id: doc_school_records_abroad
+title:
+  en: "School reports from abroad"
+how_to_obtain:
+  en: "Ask your children's school abroad for their reports. Tel Aviv-Yafo asks for grades from the school abroad for pupils in grades 2 to 6, and for the last 2 report cards for pupils in grade 7 and above. We did not find what other municipalities ask for."
+apostille_needed: "TODO: no fetched source says whether an apostille is needed"
+translation_needed: "TODO: no fetched source says whether a translation is needed"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: ta_elementary_schools_en
+    url: "https://www.tel-aviv.gov.il/en/Live/Education/Pages/ElementarySchools.aspx"
+    title: "Elementary Schools"
+    publisher: tel_aviv_muni
+    kind: official
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+  - id: ta_education_forms
+    url: "https://www.tel-aviv.gov.il/Residents/Education/Pages/EducationForms.aspx"
+    title: "פניות, טפסים ומסמכי רישום למסגרות חינוך"
+    publisher: tel_aviv_muni
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+fact_sources:
+  how_to_obtain: [ta_elementary_schools_en, ta_education_forms]
+notes_for_review:
+  - fact: how_to_obtain
+    issue: "single source: Tel Aviv-Yafo only (one publisher)"
+    values:
+      - { value: "grades for grades 2-6", source: ta_elementary_schools_en }
+      - { value: "last 2 report cards for grade 7 and up", source: ta_education_forms }

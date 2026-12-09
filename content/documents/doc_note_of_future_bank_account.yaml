@@ -1,0 +1,49 @@
+id: doc_note_of_future_bank_account
+title:
+  en: "Note of Future Bank Account (bank form from the airport)"
+how_to_obtain:
+  en: "You get this form at the airport together with your Teudat Oleh or Teudat Zakaut. When you open your Israeli bank account, the bank stamps it. Bring it to your Ministry of Aliyah appointment so your absorption payments can be paid into the account. Former A-1 holders and olim b'sheinit do not receive it at the airport."
+apostille_needed: not_applicable
+translation_needed: not_applicable
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: nbn_post_aliyah_guides
+    url: "https://www.nbn.org.il/making-aliyah/the-aliyah-process/post-aliyah-guides/"
+    title: "Your First Steps After Making Aliyah (post-aliyah guides)"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-11-16
+    fetched: 2026-12-09
+  - id: nbn_bank_account
+    url: "https://www.nbn.org.il/life-in-israel/community-and-housing/setting-up-your-home-in-israel-community-and-housing/opening-a-bank-account-in-israel/"
+    title: "Opening a Bank Account in Israel"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-05-14
+    fetched: 2026-12-09
+  - id: nbn_first_steps
+    url: "https://www.nbn.org.il/your-first-steps-after-making-aliyah/"
+    title: "Your First Steps After Making Aliyah"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-11-16
+    fetched: 2026-12-09
+  - id: moia_absorption_basket_booklet
+    url: "https://web.archive.org/web/20261008024008id_/https://www.gov.il/BlobFolder/generalpage/firststeps_guides_tuota/he/SAL_KLITA_eng_WEB.pdf"
+    title: "The Absorption Basket (booklet, 21st edition)"
+    publisher: gov_aliyah
+    kind: official
+    language: en
+    last_updated: 2026-10-08
+    fetched: 2026-12-09
+    archived_from: "https://www.gov.il/BlobFolder/generalpage/firststeps_guides_tuota/he/SAL_KLITA_eng_WEB.pdf"
+fact_sources:
+  how_to_obtain: [nbn_post_aliyah_guides, nbn_bank_account, nbn_first_steps, moia_absorption_basket_booklet]
+notes_for_review:
+  - fact: how_to_obtain
+    issue: "no law text or Hebrew official source: NBN and the English Ministry of Aliyah booklet only; what olim without the airport form use instead is not stated"

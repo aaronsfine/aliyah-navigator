@@ -1,0 +1,81 @@
+id: doc_exit_approval
+title:
+  en: "Exit approval (ishur yetzia) for travelling on your foreign passport"
+how_to_obtain:
+  en: "In your first 3 months after aliyah you may leave Israel on your foreign passport with an exit approval. Get it at a Population and Immigration Authority bureau (NBN says no appointment is needed at your local bureau), or have it approved by border control. The approval can be used again until 110 days after your aliyah. After 3 months you must travel on an Israeli document such as a teudat maavar. NBN reports a temporary relief that lets Israeli citizens without a valid Israeli passport travel on a valid foreign passport without an exit approval, but gives two different end dates (30 September 2026 and 31 December 2026); check with the Population Authority before you rely on it."
+apostille_needed: not_applicable
+translation_needed: not_applicable
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: piba_procedure_3_3_0001
+    url: "https://web.archive.org/web/20260828162208id_/https://www.gov.il/BlobFolder/policy/piba_policy_127/he/3.3.0001.pdf"
+    title: "נוהל 3.3.0001 – בקשה של עולה למסמך נסיעה ישראלי"
+    publisher: gov_population
+    kind: law
+    language: he
+    last_updated: 2026-08-28
+    fetched: 2026-12-09
+    archived_from: "https://www.gov.il/BlobFolder/policy/piba_policy_127/he/3.3.0001.pdf"
+  - id: kz_passport_olim
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%95%D7%A6%D7%90%D7%AA_%D7%93%D7%A8%D7%9B%D7%95%D7%9F_%D7%90%D7%95_%D7%AA%D7%A2%D7%95%D7%93%D7%AA_%D7%9E%D7%A2%D7%91%D7%A8_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D"
+    title: "הוצאת דרכון או תעודת מעבר לעולים חדשים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-01-04
+    fetched: 2026-12-09
+  - id: ja_aliyah_en
+    url: "https://www.jewishagency.org/aliyah/"
+    title: "Aliyah (FAQ)"
+    publisher: jewish_agency
+    kind: organization
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+    translation_url: "https://www.jewishagency.org/il/aliyah/"
+  - id: ja_aliyah_he
+    url: "https://www.jewishagency.org/il/aliyah/"
+    title: "עלייה (שאלות נפוצות)"
+    publisher: jewish_agency
+    kind: organization
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+    translation_url: "https://www.jewishagency.org/aliyah/"
+  - id: nbn_passport
+    url: "https://www.nbn.org.il/life-in-israel/government-services/obtaining-an-israeli-passport/"
+    title: "Obtaining or Renewing an Israeli Passport"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-08-24
+    fetched: 2026-12-09
+  - id: nbn_first_steps
+    url: "https://www.nbn.org.il/your-first-steps-after-making-aliyah/"
+    title: "Your First Steps After Making Aliyah"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-11-16
+    fetched: 2026-12-09
+fact_sources:
+  how_to_obtain: [piba_procedure_3_3_0001, kz_passport_olim, ja_aliyah_en, ja_aliyah_he, nbn_passport, nbn_first_steps]
+notes_for_review:
+  - fact: how_to_obtain
+    issue: "sources disagree: end of the temporary relief (no exit approval needed); no official page fetched"
+    values:
+      - { value: "through 2026-12-31 (one paragraph) and through 2026-09-30 (another paragraph)", source: nbn_passport }
+      - { value: "through 2026-09-30", source: nbn_first_steps }
+  - fact: how_to_obtain
+    issue: "sources disagree on the window; the procedure is used (3 months, approval valid to day 110)"
+    values:
+      - { value: "approval valid until 110 days from aliyah; Israeli document needed after 3 months", source: piba_procedure_3_3_0001 }
+      - { value: "3 months", source: kz_passport_olim }
+      - { value: "3 months", source: ja_aliyah_en }
+      - { value: "0-120 days", source: nbn_passport }
+  - fact: how_to_obtain
+    issue: "single source: no appointment needed at the local bureau"
+    values:
+      - { value: "no appointment needed", source: nbn_passport }

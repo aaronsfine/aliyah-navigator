@@ -1,0 +1,50 @@
+id: doc_tax_form_116ain
+title:
+  en: "Form 116ע (claiming the 2026-2030 oleh income exemption during the year)"
+how_to_obtain:
+  en: "If you qualify for the 2026-2030 exemption on Israeli salary or business income, you can use form 116ע during the year: as an employee to ask for tax coordination (tiyum mas), or as a self-employed person to ask for lower advance payments. File it with your assessing office (pkid shuma). Attach your Teudat Oleh, payslips or income statements from all your employers and payers, and a printout from the Tax Authority's days-in-Israel simulator, which you fill in from your Population Authority record of entries and exits. Kol Zchut says instead that the exemption can only be claimed as a refund after the tax year ends."
+apostille_needed: not_applicable
+translation_needed: not_applicable
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: tax_circular_07_2026
+    url: "https://www.gov.il/BlobFolder/service/tax-relief-new-immigrants/he/IncomeTax_hozer-7-2026-acc.pdf"
+    title: "חוזר מס הכנסה 07/2026 - הוראת השעה חוק עידוד עלייה לישראל וחזרה אליה"
+    publisher: gov_tax
+    kind: law
+    language: he
+    last_updated: 2026-07-05
+    fetched: 2026-12-09
+  - id: kz_olim_income_exemption
+    url: "https://www.kolzchut.org.il/he/%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D_%D7%95%D7%9C%D7%AA%D7%95%D7%A9%D7%91%D7%99%D7%9D_%D7%97%D7%95%D7%96%D7%A8%D7%99%D7%9D_%D7%95%D7%AA%D7%99%D7%A7%D7%99%D7%9D"
+    title: "פטור ממס הכנסה לעולים חדשים ולתושבים חוזרים ותיקים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-11-09
+    fetched: 2026-12-09
+  - id: tax_olim_sheet
+    url: "https://web.archive.org/web/20261102125541id_/https://www.gov.il/BlobFolder/generalpage/new-immigrants-france-081026/he/IncomeTax_new-immigrants-hebrew-081026.pdf"
+    title: "שוקלים עלייה לישראל? (Tax Authority olim benefits sheet)"
+    publisher: gov_tax
+    kind: official
+    language: he
+    last_updated: 2026-11-02
+    fetched: 2026-12-09
+    archived_from: "https://www.gov.il/BlobFolder/generalpage/new-immigrants-france-081026/he/IncomeTax_new-immigrants-hebrew-081026.pdf"
+fact_sources:
+  how_to_obtain: [tax_circular_07_2026, kz_olim_income_exemption, tax_olim_sheet]
+notes_for_review:
+  - fact: how_to_obtain
+    issue: "sources disagree: whether the exemption can be claimed during the year"
+    values:
+      - { value: "during the year on form 116ע (tax coordination or lower advances), or in the annual return", source: tax_circular_07_2026 }
+      - { value: "cannot be received in advance; claim a refund after the tax year", source: kz_olim_income_exemption }
+  - fact: how_to_obtain
+    issue: "single source: the documents to attach come from the Tax Authority circular only"
+    values:
+      - { value: "Teudat Oleh, payslips or income statements, days-in-Israel simulator printout", source: tax_circular_07_2026 }
+  - fact: how_to_obtain
+    issue: "missing: the form itself was not seen, and where to download it is not stated (the gov.il service page tax-relief-new-immigrants is unfetchable)"

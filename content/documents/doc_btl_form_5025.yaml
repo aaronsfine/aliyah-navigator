@@ -1,0 +1,47 @@
+id: doc_btl_form_5025
+title:
+  en: "Bituach Leumi form 5025 (personal claim for child allowance)"
+how_to_obtain:
+  en: "Child allowance for olim normally starts automatically, using the Ministry of Aliyah's data. If no payment has arrived 2 months after aliyah, fill in form 5025 (a personal claim for child allowance) and give it to the children's department at your nearest Bituach Leumi branch, or send it with Bituach Leumi's online send-documents service."
+apostille_needed: not_applicable
+translation_needed: not_applicable
+verification: source_checked
+verified_by: null
+last_verified: null
+sources:
+  - id: btl_olim_children
+    url: "https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/yeladim.aspx"
+    title: "ילדים (עולים חדשים)"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+    translation_url: "https://www.btl.gov.il/English%20Homepage/%d7%9e%d7%99%d7%93%d7%a2%20%d7%9c%d7%a7%d7%94%d7%9c%20%d7%99%d7%a2%d7%93/NewOlim/Pages/Children.aspx"
+  - id: btl_olim_children_en
+    url: "https://www.btl.gov.il/English%20Homepage/%d7%9e%d7%99%d7%93%d7%a2%20%d7%9c%d7%a7%d7%94%d7%9c%20%d7%99%d7%a2%d7%93/NewOlim/Pages/Children.aspx"
+    title: "Children - New Olim"
+    publisher: btl
+    kind: official
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+    translation_url: "https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/yeladim.aspx"
+  - id: kz_child_allowance
+    url: "https://www.kolzchut.org.il/he/%D7%A7%D7%A6%D7%91%D7%AA_%D7%99%D7%9C%D7%93%D7%99%D7%9D"
+    title: "קצבת ילדים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-09-22
+    fetched: 2026-12-09
+  - id: nbn_benefits_timetable
+    url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/timetable-of-aliyah-benefits-for-olim-chadashim/"
+    title: "Timetable of Aliyah Benefits"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-06-29
+    fetched: 2026-12-09
+fact_sources:
+  how_to_obtain: [btl_olim_children, btl_olim_children_en, kz_child_allowance, nbn_benefits_timetable]

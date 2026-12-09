@@ -1,0 +1,26 @@
+id: doc_special_education_assessments
+title:
+  en: "Special-education assessments from abroad"
+how_to_obtain:
+  en: "If your child had a diagnosis or a special-education placement abroad, bring the valid assessments. The local authority where you will live uses them to schedule an eligibility and placement committee, which can meet online before aliyah if needed. The assessments must be in Hebrew or English; documents in other languages need a translation certified by a notary."
+apostille_needed: "TODO: no fetched source says whether an apostille is needed"
+translation_needed: "TODO: confirm with a second source; the Ministry of Education circular says a notarised translation is needed only for assessments not in Hebrew or English"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: moe_olim_circular
+    url: "https://apps.education.gov.il/Mankal/Hodaa.aspx?siduri=358"
+    title: "חוזר מנכ\"ל: קליטה ושילוב של תלמידים עולים ושל תלמידים תושבים חוזרים בשנת הלימודים תשפ\"ו"
+    publisher: gov_education
+    kind: law
+    language: he
+    last_updated: 2025-09-30
+    fetched: 2026-12-09
+fact_sources:
+  how_to_obtain: [moe_olim_circular]
+notes_for_review:
+  - fact: how_to_obtain
+    issue: "single source (Ministry of Education circular 2025/26)"
+    values:
+      - { value: "valid assessments in Hebrew or English; other languages translated and notarised", source: moe_olim_circular }

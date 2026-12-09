@@ -1,0 +1,41 @@
+id: doc_previous_authority_arnona_letter
+title:
+  en: "Letter from your previous local authority about the oleh arnona discount"
+how_to_obtain:
+  en: "If you lived in another local authority after aliyah, the municipality where you now ask for the oleh arnona discount wants a letter from your previous one, saying whether you got an oleh discount there and for which dates. Ask your previous municipality for it. Tel Aviv-Yafo issues this letter through an online form or at its service centre."
+apostille_needed: not_applicable
+translation_needed: not_applicable
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: kz_arnona_olim
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%97%D7%94_%D7%91%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D"
+    title: "הנחה בארנונה לעולים חדשים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-03-02
+    fetched: 2026-12-09
+  - id: ta_arnona_discounts
+    url: "https://www.tel-aviv.gov.il/Residents/Arnona/Pages/PrivateDiscounts.aspx"
+    title: "הנחות אישיות למגורים"
+    publisher: tel_aviv_muni
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: ta_arnona_olim
+    url: "https://www.tel-aviv.gov.il/Pages/MainItemPage.aspx?WebID=9e6c064d-788a-4b36-a0aa-73f4e95502a9&ListID=8d092124-9b6d-42c6-925e-6da307da7f4e&ItemID=22"
+    title: "עולים חדשים (הנחה בארנונה)"
+    publisher: tel_aviv_muni
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+    translation_url: "https://www.tel-aviv.gov.il/en/Live/NewResidents/Pages/default.aspx"
+fact_sources:
+  how_to_obtain: [kz_arnona_olim, ta_arnona_discounts, ta_arnona_olim]
+notes_for_review:
+  - fact: how_to_obtain
+    issue: "missing: how local authorities other than Tel Aviv-Yafo issue the letter (Jerusalem's site is unfetchable)"

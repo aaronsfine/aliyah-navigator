@@ -1,0 +1,26 @@
+id: doc_vehicle_import_documents
+title:
+  en: "Papers for importing your car"
+how_to_obtain:
+  en: "If you ship a car, customs and the Ministry of Transport need these, all in your name: proof that the car meets European standards (a Certificate of Conformity), or for a US or Canadian car the Certificate of Title and a full CARFAX report; the original purchase invoice with the full vehicle details; the foreign registration; the customs declaration form (meches 21); the shipper's delivery order; the shipping and insurance invoices; and a letter from the manufacturer's official importer in Israel (or a licensed garage expert in that make) saying it can service the car and supply original parts. You may also be asked for an affidavit that the car was not in an accident. Make sure your title to the car is clear: a leased car or disputed ownership delays release."
+apostille_needed: "TODO: no fetched source says whether an apostille is needed"
+translation_needed: "TODO: no fetched source says whether a translation is needed"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: nbn_importing_vehicle
+    url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/importing-a-vehicle/"
+    title: "Importing a Vehicle"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2025-12-30
+    fetched: 2026-12-09
+fact_sources:
+  how_to_obtain: [nbn_importing_vehicle]
+notes_for_review:
+  - fact: how_to_obtain
+    issue: "single source (NBN); no Tax Authority or Ministry of Transport page fetched"
+    values:
+      - { value: "document list for releasing an imported car", source: nbn_importing_vehicle }

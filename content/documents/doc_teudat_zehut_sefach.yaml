@@ -1,0 +1,85 @@
+id: doc_teudat_zehut_sefach
+title:
+  en: "Biometric Teudat Zehut with address appendix (sefach)"
+how_to_obtain:
+  en: "Everyone living in Israel aged 16 or over must hold a Teudat Zehut; under 16 it is optional, with a parent's consent. Book an appointment at any Population and Immigration Authority bureau (online through GoVisit or by phone at *3450). Each person attends in person. Your photo and two fingerprints are taken; keeping your fingerprints in the database is optional. Your first card is free; replacing a lost, stolen or damaged card cost 145 NIS in January 2026. The card is valid for 10 years. Kol Zchut says it is delivered by courier to your registered address and handed over with a code. The sefach is the appendix that shows your address and your children. After you report a change of address you get a new one within 5 business days, and it can also be downloaded from the Population Authority website."
+apostille_needed: not_applicable
+translation_needed: not_applicable
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_population_registry
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%9E%D7%A8%D7%A9%D7%9D_%D7%94%D7%90%D7%95%D7%9B%D7%9C%D7%95%D7%A1%D7%99%D7%9F"
+    title: "חוק מרשם האוכלוסין, תשכ\"ה-1965"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-11-29
+    fetched: 2026-12-09
+  - id: kz_tz_get
+    url: "https://www.kolzchut.org.il/he/%D7%A7%D7%91%D7%9C%D7%AA_%D7%AA%D7%A2%D7%95%D7%93%D7%AA_%D7%96%D7%94%D7%95%D7%AA"
+    title: "קבלת תעודת זהות"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-07-20
+    fetched: 2026-12-09
+  - id: kz_tz_issue
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%95%D7%97%D7%99%D7%93%D7%95%D7%A9_%D7%A9%D7%9C_%D7%AA%D7%A2%D7%95%D7%93%D7%AA_%D7%96%D7%94%D7%95%D7%AA"
+    title: "הוצאה וחידוש של תעודת זהות"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-08-24
+    fetched: 2026-12-09
+  - id: kz_address_change
+    url: "https://www.kolzchut.org.il/he/%D7%A9%D7%99%D7%A0%D7%95%D7%99_%D7%9B%D7%AA%D7%95%D7%91%D7%AA_%D7%9E%D7%92%D7%95%D7%A8%D7%99%D7%9D_%D7%91%D7%9E%D7%A8%D7%A9%D7%9D_%D7%94%D7%90%D7%95%D7%9B%D7%9C%D7%95%D7%A1%D7%99%D7%9F"
+    title: "שינוי כתובת מגורים במרשם האוכלוסין"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-12-07
+    fetched: 2026-12-09
+  - id: kz_kindergarten_registration
+    url: "https://www.kolzchut.org.il/he/%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%9C%D7%92%D7%9F_%D7%99%D7%9C%D7%93%D7%99%D7%9D"
+    title: "רישום לגן ילדים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-01-01
+    fetched: 2026-12-09
+  - id: nbn_teudat_zehut
+    url: "https://www.nbn.org.il/life-in-israel/government-services/teudat-zehut-israeli-identification/"
+    title: "Teudat Zehut – Israeli Identification"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-07-27
+    fetched: 2026-12-09
+  - id: nbn_first_steps
+    url: "https://www.nbn.org.il/your-first-steps-after-making-aliyah/"
+    title: "Your First Steps After Making Aliyah"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-11-16
+    fetched: 2026-12-09
+fact_sources:
+  how_to_obtain: [law_population_registry, kz_tz_get, kz_tz_issue, kz_address_change, kz_kindergarten_registration, nbn_teudat_zehut, nbn_first_steps]
+notes_for_review:
+  - fact: how_to_obtain
+    issue: "no law text or Hebrew official source for the procedure: Kol Zchut and NBN only (the law gives only the duty at 16); procedure 2.18.0002 and the gov.il biometric-ID service page were not fetched"
+  - fact: how_to_obtain
+    issue: "sources disagree: how the card is delivered"
+    values:
+      - { value: "courier to the registered address, handed over with a code", source: kz_tz_issue }
+      - { value: "courier in 7-10 business days, but elsewhere on the same page pickup at a bureau within 10 business days", source: nbn_teudat_zehut }
+  - fact: how_to_obtain
+    issue: "single source: 10-year validity"
+    values:
+      - { value: "valid 10 years with or without stored fingerprints", source: kz_tz_issue }
+  - fact: how_to_obtain
+    issue: "figure to recheck: the 145 NIS replacement fee is stated as of January 2026"
+    values:
+      - { value: "145 NIS", source: kz_tz_issue }

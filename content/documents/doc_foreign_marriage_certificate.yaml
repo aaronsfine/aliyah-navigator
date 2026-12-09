@@ -1,0 +1,40 @@
+id: doc_foreign_marriage_certificate
+title:
+  en: "Foreign marriage certificate (apostilled, with a Hebrew translation)"
+how_to_obtain:
+  en: "Bring the original marriage certificate issued by the civil authority where you married. It needs an apostille, or, if the country does not issue apostilles, verification by an Israeli consulate. If it is not in Hebrew or Arabic, also bring a Hebrew translation certified by a notary; a short certificate in English may be accepted without one."
+apostille_needed: true
+translation_needed: true
+verification: source_checked
+verified_by: null
+last_verified: null
+sources:
+  - id: piba_procedure_2_11_0001
+    url: "https://web.archive.org/web/20260316203854id_/https://www.gov.il/BlobFolder/policy/procedure_changes_to_personal_status_married_divorced_widowed/he/2.11.0001.pdf"
+    title: "נוהל 2.11.0001 – שינויים ותיקונים במצב אישי"
+    publisher: gov_population
+    kind: law
+    language: he
+    last_updated: 2026-03-16
+    fetched: 2026-12-09
+    archived_from: "https://www.gov.il/BlobFolder/policy/procedure_changes_to_personal_status_married_divorced_widowed/he/2.11.0001.pdf"
+  - id: kz_marriage_abroad
+    url: "https://www.kolzchut.org.il/he/%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%A0%D7%99%D7%A9%D7%95%D7%90%D7%99%D7%9D_%D7%90%D7%96%D7%A8%D7%97%D7%99%D7%99%D7%9D_%D7%A9%D7%A0%D7%A2%D7%A8%D7%9B%D7%95_%D7%9E%D7%97%D7%95%D7%A5_%D7%9C%D7%99%D7%A9%D7%A8%D7%90%D7%9C"
+    title: "רישום נישואים אזרחיים שנערכו מחוץ לישראל"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-07-01
+    fetched: 2026-12-09
+  - id: nbn_personal_status
+    url: "https://www.nbn.org.il/life-in-israel/government-services/approval-of-personal-status/"
+    title: "Approval of Personal Status"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2023-07-16
+    fetched: 2026-12-09
+fact_sources:
+  how_to_obtain: [piba_procedure_2_11_0001, kz_marriage_abroad, nbn_personal_status]
+  apostille_needed: [piba_procedure_2_11_0001, kz_marriage_abroad, nbn_personal_status]
+  translation_needed: [piba_procedure_2_11_0001, kz_marriage_abroad]

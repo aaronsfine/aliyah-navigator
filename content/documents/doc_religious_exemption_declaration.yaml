@@ -1,0 +1,50 @@
+id: doc_religious_exemption_declaration
+title:
+  en: "Religious-grounds declaration and IDF exemption letter (ptor)"
+how_to_obtain:
+  en: "Under the law, a woman who declares in writing, before a judge or a rabbinical-court dayan, that her religious conviction prevents her from serving, that she keeps kosher at home and outside, and that she does not travel on Shabbat, is exempt once she hands the declaration to the IDF recruitment officer. NBN describes the steps: go to a Rabbanut office, say that you do not wish to serve for religious reasons (a short talk with a rabbi may be needed), get the signed declaration (hatzharah), and hand it in at a recruitment office. The exemption letter (ptor) comes by post; keep it, because you need it to start sherut leumi. NBN says processing takes 2 to 3 months and that you should have the exemption at least 90 days before your enlistment date. The Rabbanut fee is 65 NIS according to NBN's newer page (an older NBN page says 45 NIS), paid only by Israeli credit or debit card, or online in advance."
+apostille_needed: not_applicable
+translation_needed: not_applicable
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_security_service
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%91%D7%98%D7%97%D7%95%D7%9F"
+    title: "חוק שירות בטחון [נוסח משולב], התשמ\"ו-1986"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-09-27
+    fetched: 2026-12-09
+  - id: nbn_religious_ptor
+    url: "https://www.nbn.org.il/sherut-leumi/idf-exemption-for-religious-reasons/"
+    title: "IDF Ptor (Exemption) for Religious Reasons"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-07-02
+    fetched: 2026-12-09
+  - id: nbn_sherut_leumi
+    url: "https://www.nbn.org.il/sherut-leumi/sherut-leumi-national-service/"
+    title: "Sherut Leumi: National Service"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2025-12-02
+    fetched: 2026-12-09
+fact_sources:
+  how_to_obtain: [law_security_service, nbn_religious_ptor, nbn_sherut_leumi]
+notes_for_review:
+  - fact: how_to_obtain
+    issue: "single source: the practical steps, processing time and the 90-day rule come from NBN only; no Hebrew official or IDF page fetched"
+  - fact: how_to_obtain
+    issue: "sources disagree: Rabbanut fee (army.md C6); the newer figure is used"
+    values:
+      - { value: "65 NIS", source: nbn_religious_ptor }
+      - { value: "45 NIS", source: nbn_sherut_leumi }
+  - fact: how_to_obtain
+    issue: "wording to check: the law says the declaration is made before a judge or a rabbinical-court dayan; NBN says to go to the Rabbanut (the 1978 regulations were not fetched)"
+    values:
+      - { value: "before a judge or a rabbinical-court dayan", source: law_security_service }
+      - { value: "at a Rabbanut office", source: nbn_religious_ptor }

@@ -1,0 +1,126 @@
+id: doc_foreign_degree_verified_copies
+title:
+  en: "Foreign diplomas and transcripts (certified copies)"
+how_to_obtain:
+  en: "Get your diplomas and transcripts from each institution that gave you credits. Transcripts should list your courses with hours or credits (the Ministry of Health also wants course descriptions). How the copies must be certified depends on the authority. For degree evaluation by the Ministry of Aliyah: a copy certified as true by an Israeli lawyer, or free of charge by a Ministry of Aliyah absorption adviser; if you started university after August 2000, also your high-school diploma. For the Ministry of Health (doctors, nurses, psychologists): a copy notarised abroad with an apostille on the notary's signature, a copy notarised by an Israeli notary, or a copy verified by an Israeli consulate; don't send originals. For the Israel Bar: originals, or copies certified by an Israeli lawyer or consulate. For social workers: a copy notarised in Israel. For engineers and architects: a notarised copy. For the CPA Council: the original, a copy certified by an Israeli lawyer, or a copy notarised abroad and authenticated by the Israeli consul. Translation rules also differ: the Israel Bar wants a Hebrew translation by a notary unless the document is in English; social workers and psychologists need none for English; the Ministry of Education wants a Hebrew translation signed by an Israeli notary for teachers. For degree evaluation and Ministry of Health files the sources disagree, so check with the authority."
+apostille_needed: "TODO: depends on the authority; only the Ministry of Health route mentions an apostille, as one of three ways to certify a copy"
+translation_needed: "TODO: depends on the authority, and sources disagree for degree evaluation and for Ministry of Health files"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: nbn_degree_recognition
+    url: "https://www.nbn.org.il/life-in-israel/employment/degrees-and-licensing/degree-recognition/"
+    title: "Degree Recognition"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-02-02
+    fetched: 2026-12-09
+  - id: knesset_committee_2025_01_20
+    url: "https://fs.knesset.gov.il/25/Committees/25_ptv_5926699.doc"
+    title: "Joint State Control and Aliyah committees, protocol of 2025-01-20"
+    publisher: knesset
+    kind: official
+    language: he
+    last_updated: 2025-01-20
+    fetched: 2026-12-09
+  - id: nbn_imap_licensing
+    url: "https://www.imap.org.il/licensing-process/"
+    title: "Medical Licensing - IMAP"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+  - id: nbn_nursing
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/nurse/"
+    title: "Nursing"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-08-12
+    fetched: 2026-12-09
+  - id: nbn_psychology
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/psychology/licensing-overview-psy/"
+    title: "Psychology Licensing Overview"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-06-29
+    fetched: 2026-12-09
+  - id: nbn_nursing_checklist
+    url: "https://www.imap.org.il/wp-content/uploads/2025/11/Document-Checklist_Nursing-19-11-25.pdf"
+    title: "Nursing document checklist (incl. Ministry of Health questionnaire)"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2025-11-19
+    fetched: 2026-12-09
+  - id: israel_bar_foreign_graduates
+    url: "https://www.israelbar.org.il/article_inner.asp?pgId=448136&catId=4965"
+    title: "נוהל פתיחת תיק לבוגר משפטים/עורך דין מחו\"ל"
+    publisher: israel_bar
+    kind: official
+    language: he
+    last_updated: 2023-09-27
+    fetched: 2026-12-09
+  - id: nbn_social_work
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/social-services-mental-health/social-work/"
+    title: "Social Work"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-05-12
+    fetched: 2026-12-09
+  - id: nbn_civil_engineering
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/architecture-design/engineering-civil/"
+    title: "Civil Engineering"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2023-05-30
+    fetched: 2026-12-09
+  - id: nbn_accounting
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/accounting-finance/accounting/"
+    title: "Accounting"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2025-11-23
+    fetched: 2026-12-09
+  - id: moe_olim_teachers
+    url: "https://poh.education.gov.il/administrative/teaching-entry/jobs-candidacy-teach/new-immigrants-teach/"
+    title: "קליטת עולים חדשים להוראה - תשפ\"ז"
+    publisher: gov_education
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: nbn_physicians_exam
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/physician/physicians-exam/"
+    title: "Physicians Exam"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2024-11-22
+    fetched: 2026-12-09
+fact_sources:
+  how_to_obtain: [nbn_degree_recognition, knesset_committee_2025_01_20, nbn_imap_licensing, nbn_nursing, nbn_psychology, nbn_nursing_checklist, israel_bar_foreign_graduates, nbn_social_work, nbn_civil_engineering, nbn_accounting, moe_olim_teachers]
+notes_for_review:
+  - fact: how_to_obtain
+    issue: "single source per authority: each authority's certification rule rests mostly on one publisher (NBN for the Ministry of Aliyah, Ministry of Health, social workers, engineers and the CPA Council; the Israel Bar's own page for lawyers); no Ministry of Aliyah or Ministry of Health page fetched"
+  - fact: translation_needed
+    issue: "sources disagree: translation for degree evaluation (content conflict C1 in work.md)"
+    values:
+      - { value: "no translation for English, Arabic, Ukrainian or Russian documents", source: nbn_degree_recognition }
+      - { value: "no notarised translation for English, Russian or Ukrainian", source: knesset_committee_2025_01_20 }
+      - { value: "Hebrew translation signed by an Israeli notary required", source: moe_olim_teachers }
+  - fact: translation_needed
+    issue: "sources disagree: translation for Ministry of Health files (content conflict C2 in work.md)"
+    values:
+      - { value: "documents not in Hebrew or English translated into Hebrew and notarised", source: nbn_imap_licensing }
+      - { value: "documents not in Hebrew or Arabic translated into Hebrew by a qualified translator", source: nbn_nursing_checklist }
+      - { value: "documents not in Hebrew or Arabic translated into Hebrew by a qualified translator", source: nbn_physicians_exam }
+  - fact: how_to_obtain
+    issue: "missing: the Ministry of Aliyah's own rules for olim from 2025 (its degree-evaluation service page is unfetchable)"

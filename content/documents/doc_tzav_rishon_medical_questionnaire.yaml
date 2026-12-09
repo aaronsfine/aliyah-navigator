@@ -1,0 +1,35 @@
+id: doc_tzav_rishon_medical_questionnaire
+title:
+  en: "Tzav rishon medical questionnaire"
+how_to_obtain:
+  en: "The medical questionnaire comes with your first IDF notice (tzav rishon), and you can also download it from the IDF recruitment site (mitgaisim.idf.il). Fill in the first part yourself; your family doctor fills in the rest (height, weight, blood pressure and pulse). It is valid for 3 months. The IDF says to send it, signed, about two weeks before your appointment; NBN says to return it within 14 days of receiving the notice."
+apostille_needed: not_applicable
+translation_needed: not_applicable
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: idf_tzav_rishon
+    url: "https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/%D7%9B%D7%AA%D7%91%D7%95%D7%AA-%D7%A6%D7%99%D7%A8-%D7%94%D7%96%D7%9E%D7%9F/%D7%A6%D7%95-%D7%A8%D7%90%D7%A9%D7%95%D7%9F/%D7%90%D7%99%D7%9A-%D7%9C%D7%94%D7%AA%D7%9B%D7%95%D7%A0%D7%9F-%D7%9C%D7%A6%D7%95-%D7%94%D7%A8%D7%90%D7%A9%D7%95%D7%9F/"
+    title: "איך להתכונן לצו הראשון"
+    publisher: idf
+    kind: official
+    language: he
+    last_updated: 2021-11-01
+    fetched: 2026-12-09
+  - id: nbn_tzav_rishon
+    url: "https://www.nbn.org.il/nbnlsp/joining-the-israeli-army-tzav-rishon-first-notice-and-drafting/"
+    title: "Tzav Rishon (First Notice) and IDF Draft"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2023-03-30
+    fetched: 2026-12-09
+fact_sources:
+  how_to_obtain: [idf_tzav_rishon, nbn_tzav_rishon]
+notes_for_review:
+  - fact: how_to_obtain
+    issue: "sources disagree: when to return it (army.md C5)"
+    values:
+      - { value: "send it signed about two weeks before the appointment", source: idf_tzav_rishon }
+      - { value: "return it within 14 days of receiving the notice", source: nbn_tzav_rishon }

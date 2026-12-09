@@ -1,0 +1,61 @@
+id: doc_lease_or_purchase_contract
+title:
+  en: "Lease or purchase contract for your home"
+how_to_obtain:
+  en: "Your signed lease from the landlord, or your signed purchase contract if you bought the home. You need it to register as the arnona payer, to ask for the oleh arnona discount, and to register your children for school as proof of address. Tel Aviv-Yafo asks for a full lease of at least one year that shows both parties, the address and the period, with signatures (for school registration it also accepts a lease starting within 3 months); buyers bring the signed purchase contract and copies of their ID. NBN also says the lease must be for at least 12 months. The rules of other municipalities were not checked."
+apostille_needed: not_applicable
+translation_needed: not_applicable
+verification: source_checked
+verified_by: null
+last_verified: null
+sources:
+  - id: ta_arnona_switching
+    url: "https://www.tel-aviv.gov.il/Residents/Arnona/Pages/ArnonaSwitching.aspx"
+    title: "חילופי מחזיקים בארנונה"
+    publisher: tel_aviv_muni
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: ta_education_forms
+    url: "https://www.tel-aviv.gov.il/Residents/Education/Pages/EducationForms.aspx"
+    title: "פניות, טפסים ומסמכי רישום למסגרות חינוך"
+    publisher: tel_aviv_muni
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: nbn_arnona
+    url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/arnona-reduced-municipal-tax/"
+    title: "Arnona (Reduced Municipal Tax)"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2024-06-05
+    fetched: 2026-12-09
+  - id: nbn_school_registration
+    url: "https://www.nbn.org.il/life-in-israel/education/child-and-teen/school-registration/"
+    title: "School Registration"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+  - id: kz_kindergarten_registration
+    url: "https://www.kolzchut.org.il/he/%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%9C%D7%92%D7%9F_%D7%99%D7%9C%D7%93%D7%99%D7%9D"
+    title: "רישום לגן ילדים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-01-01
+    fetched: 2026-12-09
+  - id: kz_school_registration
+    url: "https://www.kolzchut.org.il/he/%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%9C%D7%91%D7%99%D7%AA_%D7%A1%D7%A4%D7%A8_%D7%99%D7%A1%D7%95%D7%93%D7%99"
+    title: "רישום לבית ספר יסודי"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-01-01
+    fetched: 2026-12-09
+fact_sources:
+  how_to_obtain: [ta_arnona_switching, ta_education_forms, nbn_arnona, nbn_school_registration, kz_kindergarten_registration, kz_school_registration]

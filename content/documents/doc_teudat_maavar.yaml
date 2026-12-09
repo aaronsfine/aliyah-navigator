@@ -1,0 +1,73 @@
+id: doc_teudat_maavar
+title:
+  en: "Teudat maavar (Israeli travel document in your first year)"
+how_to_obtain:
+  en: "In your first year after aliyah you are not entitled to an Israeli passport; the Israeli travel document you can get is a teudat maavar (a laissez-passer issued instead of a passport), valid for 5 years. From 3 months after aliyah you must travel on an Israeli document. NBN advises applying 90 days or 3 full months after aliyah, whichever is longer, and not booking earlier. Book an appointment with the Population and Immigration Authority (GoVisit). Each person attends in person, children as well as adults. Pay the fee with an Israeli credit card (paying online is cheaper). NBN says the document is delivered to a pickup point near your registered address in about 4 to 6 weeks."
+apostille_needed: not_applicable
+translation_needed: not_applicable
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: piba_procedure_3_3_0001
+    url: "https://web.archive.org/web/20260828162208id_/https://www.gov.il/BlobFolder/policy/piba_policy_127/he/3.3.0001.pdf"
+    title: "נוהל 3.3.0001 – בקשה של עולה למסמך נסיעה ישראלי"
+    publisher: gov_population
+    kind: law
+    language: he
+    last_updated: 2026-08-28
+    fetched: 2026-12-09
+    archived_from: "https://www.gov.il/BlobFolder/policy/piba_policy_127/he/3.3.0001.pdf"
+  - id: kz_passport_olim
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%95%D7%A6%D7%90%D7%AA_%D7%93%D7%A8%D7%9B%D7%95%D7%9F_%D7%90%D7%95_%D7%AA%D7%A2%D7%95%D7%93%D7%AA_%D7%9E%D7%A2%D7%91%D7%A8_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D"
+    title: "הוצאת דרכון או תעודת מעבר לעולים חדשים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-01-04
+    fetched: 2026-12-09
+  - id: kz_biometric_passport
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%95%D7%A6%D7%90%D7%AA_%D7%93%D7%A8%D7%9B%D7%95%D7%9F_%D7%91%D7%99%D7%95%D7%9E%D7%98%D7%A8%D7%99"
+    title: "הוצאת דרכון ביומטרי"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-07-28
+    fetched: 2026-12-09
+  - id: nbn_passport
+    url: "https://www.nbn.org.il/life-in-israel/government-services/obtaining-an-israeli-passport/"
+    title: "Obtaining or Renewing an Israeli Passport"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-08-24
+    fetched: 2026-12-09
+  - id: nbn_first_steps
+    url: "https://www.nbn.org.il/your-first-steps-after-making-aliyah/"
+    title: "Your First Steps After Making Aliyah"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-11-16
+    fetched: 2026-12-09
+  - id: nbn_glossary
+    url: "https://www.nbn.org.il/making-aliyah/the-aliyah-process/your-first-steps/oleh-glossary/"
+    title: "Oleh Glossary"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-11-16
+    fetched: 2026-12-09
+fact_sources:
+  how_to_obtain: [piba_procedure_3_3_0001, kz_passport_olim, kz_biometric_passport, nbn_passport, nbn_first_steps, nbn_glossary]
+notes_for_review:
+  - fact: how_to_obtain
+    issue: "missing: the teudat maavar fee (the Population Authority fees page is unfetchable; Kol Zchut gives passport fees only)"
+  - fact: how_to_obtain
+    issue: "single source: when to apply (90 days or 3 full months, whichever is longer) is NBN only, though consistent with the procedure's 3 months"
+    values:
+      - { value: "90 days or 3 full months after aliyah, whichever is longer", source: nbn_passport }
+  - fact: how_to_obtain
+    issue: "single source: delivery to a pickup point in about 4-6 weeks"
+    values:
+      - { value: "4-6 weeks to a pickup point", source: nbn_passport }

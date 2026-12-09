@@ -1,0 +1,29 @@
+id: doc_tax_form_2402
+title:
+  en: "Form 2402 (oleh declaration for a tax-free foreign-currency deposit)"
+how_to_obtain:
+  en: "If you put money you held abroad before aliyah into a foreign-currency fixed deposit at an Israeli bank, the interest can be tax-free. To claim this, give the bank where you open the deposit form 2402, your declaration as an oleh, within 14 days of first opening the deposit."
+apostille_needed: not_applicable
+translation_needed: not_applicable
+verification: source_checked
+verified_by: null
+last_verified: null
+sources:
+  - id: order_fx_deposit
+    url: "https://he.wikisource.org/wiki/%D7%A6%D7%95_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_(%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%9E%D7%A1_%D7%A2%D7%9C_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_%D7%9E%D7%A8%D7%99%D7%91%D7%99%D7%AA_%D7%A2%D7%9C_%D7%A4%D7%99%D7%A7%D7%93%D7%95%D7%9F_%D7%91%D7%9E%D7%98%D7%91%D7%A2_%D7%97%D7%95%D7%A5)"
+    title: "צו מס הכנסה (פטור ממס על הכנסה מריבית על פיקדון במטבע חוץ), התשס\"ג-2002"
+    publisher: gov_tax
+    kind: law
+    language: he
+    last_updated: 2025-05-13
+    fetched: 2026-12-09
+  - id: kz_olim_tax_benefits
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%98%D7%91%D7%95%D7%AA_%D7%9E%D7%A1_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D"
+    title: "הטבות מס לעולים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-05-08
+    fetched: 2026-12-09
+fact_sources:
+  how_to_obtain: [order_fx_deposit, kz_olim_tax_benefits]

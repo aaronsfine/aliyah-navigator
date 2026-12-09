@@ -1,0 +1,26 @@
+id: doc_customs_postal_exemption_form
+title:
+  en: "Customs exemption request for a postal package"
+how_to_obtain:
+  en: "When the post office tells you a package has arrived, send the customs exemption request form (a Hebrew form that NBN links to) with copies of your Teudat Oleh and of your Teudat Zehut with its sefach to the customs email address NBN gives. Collect the package after customs confirms, about a week later. This works only once customs has opened your oleh file."
+apostille_needed: not_applicable
+translation_needed: not_applicable
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: nbn_customs_benefits
+    url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/understanding-customs-benefits/"
+    title: "Understanding Your Customs Benefits"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-03-12
+    fetched: 2026-12-09
+fact_sources:
+  how_to_obtain: [nbn_customs_benefits]
+notes_for_review:
+  - fact: how_to_obtain
+    issue: "single source (NBN); the form itself was not fetched, and the gov.il personal-import declaration page is unfetchable"
+    values:
+      - { value: "send the form with Teudat Oleh and Teudat Zehut copies to customs by email", source: nbn_customs_benefits }

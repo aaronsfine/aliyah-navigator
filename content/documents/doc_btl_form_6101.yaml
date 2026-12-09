@@ -1,0 +1,29 @@
+id: doc_btl_form_6101
+title:
+  en: "Bituach Leumi form 6101 (multi-year report)"
+how_to_obtain:
+  en: "Form 6101 is how you tell Bituach Leumi (National Insurance) that you are not working. You can fill it in online on the Bituach Leumi website, or on paper and hand it in at your nearest branch."
+apostille_needed: not_applicable
+translation_needed: not_applicable
+verification: source_checked
+verified_by: null
+last_verified: null
+sources:
+  - id: btl_not_working_definition
+    url: "https://www.btl.gov.il/Insurance/National%20Insurance/type_list/NotWorking/Pages/HgdaraNotWorking.aspx"
+    title: "הגדרה: לא עובד"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: kz_ni_not_working
+    url: "https://www.kolzchut.org.il/he/%D7%93%D7%9E%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99_%D7%9C%D7%9E%D7%99_%D7%A9%D7%9C%D7%90_%D7%A2%D7%95%D7%91%D7%93"
+    title: "דמי ביטוח לאומי למי שלא עובד"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-08-10
+    fetched: 2026-12-09
+fact_sources:
+  how_to_obtain: [btl_not_working_definition, kz_ni_not_working]

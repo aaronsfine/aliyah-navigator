@@ -1,0 +1,52 @@
+id: doc_temporary_teudat_zehut
+title:
+  en: "Temporary Teudat Zehut (from the airport)"
+how_to_obtain:
+  en: "Olim who are registered at the airport get a temporary Teudat Zehut there, with an address appendix (sefach). There is no charge for it. It is valid for 3 months, and you must apply for your biometric Teudat Zehut before it runs out. If you arrived in a group and did not get one at the airport, book an appointment at a Population and Immigration Authority bureau to get it. According to NBN, ezrach oleh, katin chozer and former A-1 holders do not get one at the airport, except katin chozer on NBN group or charter flights."
+apostille_needed: not_applicable
+translation_needed: not_applicable
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: kz_tz_issue
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%95%D7%97%D7%99%D7%93%D7%95%D7%A9_%D7%A9%D7%9C_%D7%AA%D7%A2%D7%95%D7%93%D7%AA_%D7%96%D7%94%D7%95%D7%AA"
+    title: "הוצאה וחידוש של תעודת זהות"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-08-24
+    fetched: 2026-12-09
+  - id: nbn_teudat_zehut
+    url: "https://www.nbn.org.il/life-in-israel/government-services/teudat-zehut-israeli-identification/"
+    title: "Teudat Zehut – Israeli Identification"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-07-27
+    fetched: 2026-12-09
+  - id: nbn_first_steps
+    url: "https://www.nbn.org.il/your-first-steps-after-making-aliyah/"
+    title: "Your First Steps After Making Aliyah"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-11-16
+    fetched: 2026-12-09
+  - id: nbn_glossary
+    url: "https://www.nbn.org.il/making-aliyah/the-aliyah-process/your-first-steps/oleh-glossary/"
+    title: "Oleh Glossary"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-11-16
+    fetched: 2026-12-09
+fact_sources:
+  how_to_obtain: [kz_tz_issue, nbn_teudat_zehut, nbn_first_steps, nbn_glossary]
+notes_for_review:
+  - fact: how_to_obtain
+    issue: "no law text or Hebrew official source: Kol Zchut and NBN only; the Population Authority procedure 2.18.0002 (first Teudat Zehut for new olim) was not fetched"
+  - fact: how_to_obtain
+    issue: "single source: who does not get one at the airport (ezrach oleh, katin chozer, former A-1) is NBN only"
+    values:
+      - { value: "no temporary Teudat Zehut at the airport for ezrach oleh, katin chozer and former A-1", source: nbn_first_steps }

@@ -1,0 +1,64 @@
+id: doc_foreign_driving_license_history
+title:
+  en: "Foreign driving licence and proof of your driving history"
+how_to_obtain:
+  en: "Bring your valid original foreign driving licence and a copy of both sides. To convert it, you show how long you held a full licence, without a gap, right before aliyah: either the dates on your current or older licences, or an original driving-history record from the authority that issued the licence (for example a US state DMV) showing the first issue date, the current issue date and the expiry date. Several licences can be combined if they overlap with no gap. NBN advises getting the driving-history record before aliyah. Kol Zchut says a licence that is not in English needs a translation certified by a notary. For the oleh car-purchase benefit, the foreign licence must have been issued at least 3 months before aliyah, and the car dealer keeps the original, so keep a copy."
+apostille_needed: "TODO: no fetched source says whether an apostille is needed"
+translation_needed: "TODO: confirm with a second source; only Kol Zchut says a notarised translation is needed, and only for a licence not in English"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: kz_license_conversion
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%9E%D7%A8%D7%AA_%D7%A8%D7%99%D7%A9%D7%99%D7%95%D7%9F_%D7%A0%D7%94%D7%99%D7%92%D7%94_%D7%96%D7%A8_%D7%9C%D7%A8%D7%99%D7%A9%D7%99%D7%95%D7%9F_%D7%A0%D7%94%D7%99%D7%92%D7%94_%D7%99%D7%A9%D7%A8%D7%90%D7%9C%D7%99"
+    title: "המרת רישיון נהיגה זר לרישיון נהיגה ישראלי"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-08-06
+    fetched: 2026-12-09
+  - id: nbn_license_conversion
+    url: "https://www.nbn.org.il/life-in-israel/government-services/converting-your-foreign-drivers-license/"
+    title: "Converting your Foreign Driver's License"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-10-13
+    fetched: 2026-12-09
+  - id: nbn_olim_al_hakvish
+    url: "https://www.nbn.org.il/olim-al-hakvish/"
+    title: "Olim Al HaKvish – Driver's License Conversion Made Simple"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-12-03
+    fetched: 2026-12-09
+  - id: nbn_buying_vehicle
+    url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/buying-a-vehicle-in-israel/"
+    title: "Buying a Vehicle in Israel"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-11-25
+    fetched: 2026-12-09
+  - id: shivat_zion_new_car
+    url: "https://shivatzion-support.freshdesk.com/en/support/solutions/articles/501000348787-buying-a-new-car-with-olim-benefits"
+    title: "Buying a New Car with Olim Benefits"
+    publisher: shivat_zion
+    kind: organization
+    language: en
+    last_updated: 2026-05-18
+    fetched: 2026-12-09
+fact_sources:
+  how_to_obtain: [kz_license_conversion, nbn_license_conversion, nbn_olim_al_hakvish, nbn_buying_vehicle, shivat_zion_new_car]
+notes_for_review:
+  - fact: how_to_obtain
+    issue: "single source: the driving-history record (e.g. DMV) and combining licences come from NBN only"
+    values:
+      - { value: "original driving-history record from the issuing authority", source: nbn_license_conversion }
+  - fact: how_to_obtain
+    issue: "no law text or Hebrew official source: the gov.il licence-conversion page is unfetchable"
+  - fact: translation_needed
+    issue: "single source"
+    values:
+      - { value: "notarised translation if the licence is not in English", source: kz_license_conversion }

@@ -1,0 +1,78 @@
+id: doc_professional_experience_letters
+title:
+  en: "Employer letters proving your professional experience"
+how_to_obtain:
+  en: "Ask each employer for an official letter on its letterhead, signed, with your start and end dates, your hours or job percentage, and a description of your role. If you were self-employed, the Israel Bar accepts a letter you write yourself. Licensing bodies use these letters to count your experience (for example for nurses, lawyers, accountants, engineers and architects), and the Ministry of Education uses them for teachers' seniority."
+apostille_needed: "TODO: no fetched source says whether an apostille is needed"
+translation_needed: "TODO: only the Ministry of Education says a Hebrew translation is needed (for teachers' seniority letters); other authorities' rules not found"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: nbn_nursing
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/nurse/"
+    title: "Nursing"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-08-12
+    fetched: 2026-12-09
+  - id: moh_circular_251_2026
+    url: "https://www.gov.il/BlobFolder/policy/nd251-2026/he/files_circulars_nd_nd251-2026.pdf"
+    title: "חוזר מינהל הסיעוד 251/2026 (recognition of olim nurses)"
+    publisher: gov_health
+    kind: law
+    language: he
+    last_updated: 2026-03-22
+    fetched: 2026-12-09
+  - id: nbn_lawyer
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/law-government-nonprofit/working-as-a-lawyer-in-israel/"
+    title: "Working as a Lawyer in Israel"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-05-17
+    fetched: 2026-12-09
+  - id: nbn_accounting
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/accounting-finance/accounting/"
+    title: "Accounting"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2025-11-23
+    fetched: 2026-12-09
+  - id: registrar_engineers_procedure
+    url: "https://www.gov.il/BlobFolder/servicequestionnaire/architects-licensing/ar/licensing-procedure.pdf"
+    title: "נוהל רישוי (Registrar of Engineers and Architects)"
+    publisher: gov_labor
+    kind: law
+    language: he
+    last_updated: 2023-10-22
+    fetched: 2026-12-09
+  - id: moe_olim_teachers
+    url: "https://poh.education.gov.il/administrative/teaching-entry/jobs-candidacy-teach/new-immigrants-teach/"
+    title: "קליטת עולים חדשים להוראה - תשפ\"ז"
+    publisher: gov_education
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: nbn_social_work
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/social-services-mental-health/social-work/"
+    title: "Social Work"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-05-12
+    fetched: 2026-12-09
+fact_sources:
+  how_to_obtain: [nbn_nursing, moh_circular_251_2026, nbn_lawyer, nbn_accounting, registrar_engineers_procedure, moe_olim_teachers, nbn_social_work]
+notes_for_review:
+  - fact: translation_needed
+    issue: "single source"
+    values:
+      - { value: "Hebrew translation required for seniority letters", source: moe_olim_teachers }
+  - fact: how_to_obtain
+    issue: "single source: the self-written letter for self-employed lawyers"
+    values:
+      - { value: "self-employed write their own letter", source: nbn_lawyer }
