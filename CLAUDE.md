@@ -10,7 +10,11 @@
   `docs/research/` notes as soon as its research is done, each area's YAML as soon as it's written.
 - **Stop for review.** After each milestone (or round of review changes): `npm test`,
   `npm run typecheck` and `npm run validate` all pass; commit on `master`; then stop and wait
-  for review. Do not start the next milestone until asked. Never push; there is no remote.
+  for review. Do not start the next milestone until asked.
+- **Pushing.** Push to `origin/master` (github.com/aaronsfine/aliyah-navigator) only after a
+  milestone (or round of review changes) is committed and all checks pass (`npm test`,
+  `npm run typecheck`, `npm run validate`, `npm run ui-smoke`); a push to `master`
+  deploys the site. Never force-push, or rewrite pushed history, without asking the user first.
 - **No unsourced facts.** Never write a real-world fact (deadline, offset, age threshold,
   status category, office, cost, eligibility, document list, URL) from memory. Since C1, facts
   are written only from fetched sources under the rules below; anything not yet sourced stays a
@@ -143,4 +147,4 @@ npm run ui-smoke         # build, then drive the app in headless Chromium (fixed
 - A passed window is never shown as overdue (see `src/app/plan.ts`); every item is in one section.
 - "Report a problem" links (`src/app/site.ts`) carry only the content task's id and title, never
   answers or item ids (`task@year` holds a child's birth year). Never follow them in ui-smoke.
-- The site is deployed only by the workflow after all checks pass; never push or deploy yourself.
+- The site is deployed only by the workflow after all checks pass; never deploy by hand (see Pushing).
