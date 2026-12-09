@@ -153,6 +153,28 @@ describe("requires and anchors", () => {
     );
   });
 
+  it("birthday anchor: needs timing.birthday with a year_list question; nothing may be timed from it", () => {
+    const bday = (question: string) => ({ anchor: "birthday", birthday: { question, age: 16 }, offset_days: { from: 0, to: 364 }, hard_deadline: false });
+    expect(messages(validateContent(bundle([task("ok", { timing: bday("kid_years") })])))).toEqual([]);
+    const r = validateContent(
+      bundle([
+        task("b1", { timing: bday("nobody") }),
+        task("b2", { timing: bday("birth_year") }),
+        task("b3", { timing: bday("kid_years") }),
+        task("after_b3", { timing: { anchor: "task:b3", offset_days: { from: 0, to: 1 }, hard_deadline: false } }),
+        task("no_obj", { timing: { anchor: "birthday", offset_days: { from: 0, to: 1 }, hard_deadline: false } }),
+      ]),
+    );
+    expect(messages(r)).toEqual(
+      expect.arrayContaining([
+        'timing.birthday.question refers to unknown question "nobody"',
+        'timing.birthday.question "birth_year" must be a year_list question',
+        'timing.anchor refers to "b3", which is timed per birthday (one item per person); not supported',
+        expect.stringMatching(/must have required property 'birthday'/),
+      ]),
+    );
+  });
+
   it("rejects self references", () => {
     const r = validateContent(
       bundle([

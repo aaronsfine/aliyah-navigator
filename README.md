@@ -16,7 +16,7 @@ Key task fields:
 | Field | Meaning |
 |---|---|
 | `applies_if` | [JSON Logic](https://jsonlogic.com) rule over answers (`{"var": "<question_id>"}`). Skipped answers are `null`. |
-| `timing.anchor` | `arrival`, `fixed_date` (+ `timing.fixed_date`: a date, or a date relative to arrival such as `{ month_day: "04-30", years_ahead: 1 }` = 30 April of the year after arrival), or `task:<id>` (timed from another task). |
+| `timing.anchor` | `arrival`, `fixed_date` (+ `timing.fixed_date`: a date, or a date relative to arrival such as `{ month_day: "04-30", years_ahead: 1 }` = 30 April of the year after arrival), `birthday` (+ `timing.birthday: { question, age }`: one item per birth year in a year_list answer, id `<task>@<year>`, timed from 1 January of the year that person reaches `age`; offsets count days of a 365-day year; an unknown birth year gives one undated `<task>@unknown` item that might apply), or `task:<id>` (timed from another task; not from a birthday task). |
 | `timing.offset_days` | `{from, to}` signed day window relative to the anchor. **Negative = before** (e.g. pre-arrival tasks). |
 | `timing.estimate` | Optional text, set when the dates are an estimate (e.g. last year's season repeated). The window is then shown as estimated, with this text. |
 | `requires` | Ordering-only prerequisites (no timing implied). |

@@ -198,6 +198,7 @@ export function validateContent(bundle: ContentBundle, opts: VerificationOptions
 
   // 3. Tasks: rules, references, timing.
   const edges = new Map<string, string[]>();
+  const birthdayTasks = new Set(tasks.filter((x) => x.data.timing?.anchor === "birthday").map((x) => x.data.id));
   for (const { file, data: t } of tasks) {
     for (const p of checkRule(t.applies_if, qById)) err("task", file, t.id, `applies_if ${p.path}: ${p.message}`);
     (t.notes_if ?? []).forEach((n, i) => {
@@ -233,7 +234,15 @@ export function validateContent(bundle: ContentBundle, opts: VerificationOptions
       const anchorId = t.timing.anchor.slice("task:".length);
       if (anchorId === t.id) err("task", file, t.id, `timing.anchor refers to itself`);
       else if (!taskIds.has(anchorId)) err("task", file, t.id, `timing.anchor refers to unknown task "${anchorId}"`);
+      else if (birthdayTasks.has(anchorId)) {
+        err("task", file, t.id, `timing.anchor refers to "${anchorId}", which is timed per birthday (one item per person); not supported`);
+      }
       prereqs.push(anchorId);
+    }
+    if (t.timing.birthday) {
+      const q = qById.get(t.timing.birthday.question);
+      if (!q) err("task", file, t.id, `timing.birthday.question refers to unknown question "${t.timing.birthday.question}"`);
+      else if (q.type !== "year_list") err("task", file, t.id, `timing.birthday.question "${q.id}" must be a year_list question`);
     }
     edges.set(t.id, prereqs.filter((r) => r !== t.id));
 

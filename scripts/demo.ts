@@ -35,6 +35,7 @@ const UNPLACED_TEXT: Record<string, string> = {
   anchor_not_on_list: "timed from a task that doesn't apply to you",
   anchor_unplaced: "timed from a task that can't be scheduled yet",
   no_arrival_date: "set an arrival date to place it",
+  no_birth_year: "give the birth year to place it",
 };
 
 interface Input {
@@ -102,7 +103,7 @@ export function renderChecklist(
       const tag = `${i.status === "applies" ? "APPLIES" : "MIGHT APPLY"} · ${i.verification}`;
       out.push(`  ${n}. [${tag}] ${i.task.id}${i.task.title.en === i.task.id ? "" : ` — ${i.task.title.en}`}`);
       out.push(`     priority: ${i.task.priority} · ${windowText(i)}`);
-      if (i.dateEstimate) out.push(`     dates: ${i.dateEstimate.en}`);
+      if (i.dateEstimate && i.window?.fromDate) out.push(`     dates: ${i.dateEstimate.en}`);
       if (i.after.length) out.push(`     after: ${i.after.join(", ")}`);
       for (const line of explainItem(i, ex)) out.push(`     why: ${line}`);
       for (const note of i.notes) out.push(`     note${note.status === "maybe" ? " (might apply)" : ""}: ${note.text.en}`);

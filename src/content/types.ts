@@ -81,8 +81,15 @@ export type AnswerValue = string | string[] | boolean | number | (number | null)
 export type Answers = Record<string, AnswerValue | undefined>;
 
 export interface Timing {
-  /** "arrival" | "fixed_date" | `task:${id}` */
+  /** "arrival" | "fixed_date" | "birthday" | `task:${id}` */
   anchor: string;
+  /**
+   * anchor "birthday": one item per birth year in a year_list answer (e.g. children), timed
+   * from 1 January of the year that person reaches `age` (only birth years are asked). People
+   * who reach the age before the age-reference year are left out; tasks for them use the
+   * arrival anchor.
+   */
+  birthday?: { question: string; age: number };
   /**
    * A date, or a calendar date relative to the arrival date: the first `month_day` on or after
    * the start of the yearly period (from `year_starts`) containing arrival, plus `years_ahead`

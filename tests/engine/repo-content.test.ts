@@ -27,7 +27,9 @@ describe("engine on repository content", () => {
   for (const [name, answers] of Object.entries(answerSets)) {
     it(`builds a checklist: ${name}`, () => {
       const c = buildChecklist(content, { answers, today: "2026-12-09" });
-      expect(c.items.length + c.notApplicable.length).toBe(content.tasks.length);
+      // Birthday tasks become one item per birth year (`<task>@<year>`): count content tasks.
+      const onList = new Set(c.items.map((i) => i.task.id.replace(/@.*$/, "")));
+      expect(onList.size + c.notApplicable.length).toBe(content.tasks.length);
       for (const i of c.items) {
         if (JSON.stringify(i.task.applies_if).includes("TODO")) expect(i).toMatchObject({ status: "maybe", maybeReason: "placeholder" });
       }

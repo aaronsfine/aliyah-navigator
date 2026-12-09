@@ -1,15 +1,18 @@
-# Source notes: docs/research/status-ids.md, child_teudat_zehut_at_16 (F1-F3), conflict C7;
-# booking, cost and the 3-month temporary card from biometric_teudat_zehut (F3, F4, F6).
+# Source notes: docs/research/status-ids.md, child_teudat_zehut_at_16 (F1-F3; C1.1 F4-F18),
+# conflict C7 (resolved: procedure 2.18.0001); booking and the 3-month temporary card from
+# biometric_teudat_zehut (F3, F4, F6). Children who turn 16 after arrival:
+# child_teudat_zehut_turns_16.
 id: child_teudat_zehut_at_16
-title: { en: "Your child turns 16: get their first Teudat Zehut" }
+title: { en: "Your child aged 16 or 17: get their first Teudat Zehut" }
 category: family
 summary:
-  en: "From age 16 everyone living in Israel must hold a Teudat Zehut (identity card); under 16 it is optional. If a child of yours is 16 or 17, book their first biometric card at a Population and Immigration Authority bureau. A younger child will need one when they turn 16. The first card is free."
+  en: "From age 16 everyone living in Israel must hold a Teudat Zehut (identity card); under 16 it is optional. If a child of yours is 16 or 17 when you arrive, book their first biometric card at a Population and Immigration Authority bureau. The first card is free. (Younger children get their own item for the year they turn 16.)"
 steps:
   - en: "Book an appointment at any Population and Immigration Authority bureau, online through GoVisit or by phone at *3450."
-  - en: "Your child goes in person. They show a parent's Teudat Zehut in which they are listed (on the sefach), or their own valid Israeli passport."
-  - en: "Bring a parent. Sources differ on when this is required: Kol Zchut says a parent must come if your child agrees to have their fingerprints stored; Nefesh B'Nefesh says one parent always comes with a 16- or 17-year-old (both parents if the parents are not married). To be safe, follow the stricter rule."
-  - en: "At the appointment your child's photo and two fingerprints are taken. The card is delivered by courier to your registered address."
+  - en: "Your child must go in person. If no parent comes, they bring the original Teudat Zehut of a parent in which they are listed, or their own valid Israeli passport."
+  - en: "A parent's consent is not needed for the card itself. It is needed only if your child's fingerprints are to be stored in the biometric database: then a parent comes and signs form MR39 with your child. Without storage, the fingerprints are kept only on the card's chip."
+  - en: "At the bureau your child fills in the application (form MR41) and form MR42; a first card cannot be requested at a self-service station. Their photo and fingerprints are taken there."
+  - en: "The card is delivered by courier. At delivery your child shows a parent's Teudat Zehut with the sefach that lists them."
 applies_if:
   and:
     - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
@@ -43,6 +46,18 @@ sources:
     kind: law
     language: he
     last_updated: 2026-11-29
+    fetched: 2026-12-09
+  # The 2021 version of the procedure, from a copy on the odata.org.il open-data portal (the
+  # gov.il original, /he/departments/policies/first_id_procedure, could not be read). Its
+  # validity rule (4.3.4) is outdated (C8); only the attendance, documents, forms, office and
+  # fee sections are used, each also on Kol Zchut (2026).
+  - id: piba_procedure_first_tz
+    url: "https://www.odata.org.il/dataset/af5291a3-98aa-4649-ace2-2e4109485d8f/resource/8e10e53e-1c11-4e0e-8349-eb76c3c0e6a2/download/2.18.0001.pdf"
+    title: "נוהל 2.18.0001 – נוהל הנפקת תעודת זהות ראשונה (לגילאי 16)"
+    publisher: gov_population
+    kind: law
+    language: he
+    last_updated: 2021-04-18
     fetched: 2026-12-09
   - id: kz_tz_get
     url: "https://www.kolzchut.org.il/he/%D7%A7%D7%91%D7%9C%D7%AA_%D7%AA%D7%A2%D7%95%D7%93%D7%AA_%D7%96%D7%94%D7%95%D7%AA"
@@ -79,23 +94,16 @@ sources:
 fact_sources:
   applies_if: [law_population_registry, kz_tz_get, nbn_teudat_zehut]
   timing: [kz_tz_issue, nbn_teudat_zehut]
-  steps: [kz_tz_issue, nbn_teudat_zehut]
-  documents: [kz_tz_issue]
-  where: [kz_tz_issue, nbn_teudat_zehut]
-  cost: [kz_tz_get, kz_tz_issue, nbn_first_steps]
+  steps: [piba_procedure_first_tz, kz_tz_issue]
+  documents: [piba_procedure_first_tz, kz_tz_issue]
+  where: [piba_procedure_first_tz, kz_tz_issue, nbn_teudat_zehut]
+  cost: [piba_procedure_first_tz, kz_tz_get, kz_tz_issue, nbn_first_steps]
 notes_for_review:
-  - fact: steps
-    issue: "sources disagree on which parent must attend; PIBA procedure 2.18.0001 (first Teudat Zehut) could not be fetched (gov.il). Both rules are shown to the user."
-    values:
-      - { value: "a parent attends only if the minor agrees to fingerprint storage", source: kz_tz_issue }
-      - { value: "one parent always attends with a 16-17-year-old; both if the parents are not married", source: nbn_teudat_zehut }
   - fact: timing
-    issue: "no source gives a deadline for a minor's first card; the 0-90 day window borrows the 3-month validity of the adult temporary card (Kol Zchut, NBN). Children who turn 16 after arrival are not given a dated window (the engine has no per-child birthday date); the summary tells parents to apply then."
-  - fact: documents
-    issue: "single source (Kol Zchut): a parent's Teudat Zehut listing the minor, or the minor's Israeli passport"
+    issue: "no source gives a deadline for a minor's first card (law s.24, the ID validity regulations, procedure 2.18.0001, Kol Zchut and NBN are all silent); the 0-90 day window borrows the 3-month validity of the adult temporary card (Kol Zchut, NBN). A 16- or 17-year-old arriving as an oleh may be in the new-oleh flow (temporary card at the airport, procedure 2.18.0002), which was not fetched."
+  - fact: steps
+    issue: "the procedure used (2.18.0001) is the 2021 version from an open-data mirror; its validity rule is already outdated (C8), so the gov.il current version should be checked. C7 is resolved by it (the minor attends; a parent only for fingerprint storage), with Kol Zchut (2026) in agreement; NBN's 'one parent always, both if not married' is not followed."
     values:
-      - { value: "parent's Teudat Zehut listing the minor, or the minor's valid Israeli passport", source: kz_tz_issue }
-  - fact: where
-    issue: "no law text or Hebrew official source (Kol Zchut and NBN only); the gov.il biometric-ID service page could not be fetched"
-  - fact: cost
-    issue: "no law text or Hebrew official source (Kol Zchut and NBN only); the PIBA fees page could not be fetched"
+      - { value: "the minor attends; a parent comes only to consent to fingerprint storage", source: piba_procedure_first_tz }
+      - { value: "a parent must come if the fingerprints are to be stored", source: kz_tz_issue }
+      - { value: "one parent always attends with a 16-17-year-old; both if the parents are not married", source: nbn_teudat_zehut }

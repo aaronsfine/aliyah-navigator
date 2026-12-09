@@ -39,7 +39,8 @@ export type UnplacedReason =
   | "timing_todo" // offsets or fixed_date are still TODO
   | "anchor_not_on_list" // timed from a task that does not apply to this user
   | "anchor_unplaced" // timed from a task that itself cannot be placed
-  | "no_arrival_date"; // has fixed dates, but they cannot be placed relative to an unknown arrival
+  | "no_arrival_date" // has fixed dates, but they cannot be placed relative to an unknown arrival
+  | "no_birth_year"; // timed from a birthday, but that person's birth year was not given
 
 export type Placement = { window: Window; unplaced?: undefined } | { window: Window | null; unplaced: UnplacedReason };
 
@@ -98,6 +99,10 @@ export function placeTasks(ctx: ScheduleContext): Map<string, Placement> {
         },
       };
     }
+
+    // Birthday tasks are split into dated items by buildChecklist; one still timed from a
+    // birthday here is for a person whose birth year is unknown.
+    if (anchor === "birthday") return { window: null, unplaced: "no_birth_year" };
 
     if (anchor === "fixed_date") {
       if (fixed_date === undefined || (typeof fixed_date === "string" && fixed_date.startsWith("TODO"))) {

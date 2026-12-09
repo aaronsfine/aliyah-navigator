@@ -186,3 +186,47 @@ describe("input checks", () => {
     expect(() => build([], undefined, undefined, "today")).toThrow(/today must be a date/);
   });
 });
+
+describe("birthday anchor (one item per birth year)", () => {
+  // Synthetic: a task for each child under 16 on arrival, timed from the year they turn 16.
+  const at16 = task("id16", {
+    applies_if: { some: [{ var: "children_ages" }, { "<": [{ var: "" }, 16] }] },
+    timing: { anchor: "birthday", birthday: { question: "children", age: 16 }, offset_days: { from: 0, to: 364 } },
+  });
+  const answers = (children: (number | null)[] | undefined): Answers => ({
+    arrival_date: "2027-03-01",
+    status: "status_a",
+    ...(children ? { children } : {}),
+  });
+
+  it("splits into one dated item per distinct birth year, whole calendar years (leap years too)", () => {
+    const c = build([at16], answers([2016, 2022, 2016, 2005]));
+    expect(ids(c)).toEqual(["id16@2016", "id16@2022"]);
+    expect(item(c, "id16@2016")).toMatchObject({
+      status: "applies",
+      window: { fromDate: "2032-01-01", toDate: "2032-12-31" }, // 2032 is a leap year
+    });
+    expect(item(c, "id16@2022").window).toMatchObject({ fromDate: "2038-01-01", toDate: "2038-12-31" });
+    expect(item(c, "id16@2016").task.title.en).toBe("id16 (born 2016)");
+  });
+
+  it("leaves out children who reach the age in or before the arrival year", () => {
+    // 2011 turns 16 in 2027 (the arrival year): covered by an arrival-anchored task instead.
+    expect(ids(build([at16], answers([2011, 2012])))).toEqual(["id16@2012"]);
+  });
+
+  it("an unknown birth year gives one undated item that might apply", () => {
+    const c = build([at16], answers([2016, null]));
+    expect(ids(c)).toContain("id16@unknown");
+    expect(item(c, "id16@unknown")).toMatchObject({ status: "maybe", unplaced: "no_birth_year", window: null });
+    expect(item(c, "id16@unknown").uncertainQuestions).toContain("children");
+  });
+
+  it("completion is per item; the base id and unknown ids are rejected", () => {
+    const c = build([at16], answers([2016, 2022]), { "id16@2016": "2032-05-01" });
+    expect(item(c, "id16@2016").completedOn).toBe("2032-05-01");
+    expect(item(c, "id16@2022").completedOn).toBeNull();
+    expect(() => build([at16], answers([2016]), { id16: "2032-05-01" })).toThrow(InvalidAnswersError);
+    expect(() => build([at16], answers([2016]), { "id16@20xx": "2032-05-01" })).toThrow(InvalidAnswersError);
+  });
+});

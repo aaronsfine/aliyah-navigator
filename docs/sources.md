@@ -20,7 +20,7 @@ under several section titles in the YAML; the first title is shown here.
 |---|---|---|
 | Kol Zchut | `kol_zchut` | 72 |
 | Nefesh B'Nefesh | `nbn` | 64 |
-| Knesset (laws and regulations: Hebrew Wikisource and Knesset copies) | `knesset` | 22 |
+| Knesset (laws and regulations: Hebrew Wikisource and Knesset copies) | `knesset` | 24 |
 | National Insurance Institute (Bituach Leumi) | `btl` | 20 |
 | Ministry of Education | `gov_education` | 12 |
 | Israel Tax Authority | `gov_tax` | 7 |
@@ -34,7 +34,7 @@ under several section titles in the YAML; the first title is shown here.
 | Leumit health fund | `leumit` | 3 |
 | Easy Aliyah | `easy_aliyah` | 2 |
 | Ministry of Health | `gov_health` | 2 |
-| Population and Immigration Authority | `gov_population` | 2 |
+| Population and Immigration Authority | `gov_population` | 4 |
 | Israel Bar Association | `israel_bar` | 2 |
 | Meuhedet health fund | `meuhedet` | 2 |
 | NITE (National Institute for Testing and Evaluation) | `nite` | 2 |
@@ -42,7 +42,7 @@ under several section titles in the YAML; the first title is shown here.
 | Ministry of Transport | `gov_transport` | 1 |
 | Bank Leumi | `leumi` | 1 |
 | Maccabi health fund | `maccabi` | 1 |
-| **Total** | | **248** |
+| **Total** | | **252** |
 
 ### Kol Zchut (`kol_zchut`, 72)
 
@@ -93,7 +93,7 @@ under several section titles in the YAML; the first title is shown here.
 - **הוצאה וחידוש של תעודת זהות**  
   <https://www.kolzchut.org.il/he/%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%95%D7%97%D7%99%D7%93%D7%95%D7%A9_%D7%A9%D7%9C_%D7%AA%D7%A2%D7%95%D7%93%D7%AA_%D7%96%D7%94%D7%95%D7%AA>  
   kol_zchut, he; last updated: 2026-08-24; fetched: 2026-12-09  
-  Used by: `biometric_teudat_zehut`, `child_teudat_zehut_at_16`, `doc_foreign_birth_certificate`, `doc_law_of_return_proof`, `doc_temporary_teudat_zehut`, `doc_teudat_zehut_sefach`, `receive_arrival_documents`
+  Used by: `biometric_teudat_zehut`, `child_teudat_zehut_at_16`, `child_teudat_zehut_turns_16`, `doc_foreign_birth_certificate`, `doc_law_of_return_proof`, `doc_temporary_teudat_zehut`, `doc_teudat_zehut_sefach`, `receive_arrival_documents`
 - **הוצאת דרכון או תעודת מעבר לעולים חדשים**  
   <https://www.kolzchut.org.il/he/%D7%94%D7%95%D7%A6%D7%90%D7%AA_%D7%93%D7%A8%D7%9B%D7%95%D7%9F_%D7%90%D7%95_%D7%AA%D7%A2%D7%95%D7%93%D7%AA_%D7%9E%D7%A2%D7%91%D7%A8_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D>  
   kol_zchut, he; last updated: 2026-01-04; fetched: 2026-12-09  
@@ -257,7 +257,7 @@ under several section titles in the YAML; the first title is shown here.
 - **קבלת תעודת זהות**  
   <https://www.kolzchut.org.il/he/%D7%A7%D7%91%D7%9C%D7%AA_%D7%AA%D7%A2%D7%95%D7%93%D7%AA_%D7%96%D7%94%D7%95%D7%AA>  
   kol_zchut, he; last updated: 2025-07-20; fetched: 2026-12-09  
-  Used by: `biometric_teudat_zehut`, `child_teudat_zehut_at_16`, `doc_teudat_zehut_sefach`
+  Used by: `biometric_teudat_zehut`, `child_teudat_zehut_at_16`, `child_teudat_zehut_turns_16`, `doc_teudat_zehut_sefach`
 - **קורס הכנה לעולים לקראת בחינות הרישוי הממשלתיות ברוקחות**  
   <https://www.kolzchut.org.il/he/%D7%A7%D7%95%D7%A8%D7%A1_%D7%94%D7%9B%D7%A0%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%9C%D7%A7%D7%A8%D7%90%D7%AA_%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%AA_%D7%94%D7%A8%D7%99%D7%A9%D7%95%D7%99_%D7%94%D7%9E%D7%9E%D7%A9%D7%9C%D7%AA%D7%99%D7%95%D7%AA_%D7%91%D7%A8%D7%95%D7%A7%D7%97%D7%95%D7%AA>  
   kol_zchut, he; last updated: 2025-08-14; fetched: 2026-12-09  
@@ -548,7 +548,7 @@ under several section titles in the YAML; the first title is shown here.
 - **Teudat Zehut – Israeli Identification**  
   <https://www.nbn.org.il/life-in-israel/government-services/teudat-zehut-israeli-identification/>  
   organization, en; last updated: 2026-07-27; fetched: 2026-12-09  
-  Used by: `biometric_teudat_zehut`, `change_status_in_israel`, `child_teudat_zehut_at_16`, `doc_foreign_birth_certificate`, `doc_police_background_check`, `doc_temporary_teudat_zehut`, `doc_teudat_zehut_sefach`, `receive_arrival_documents`
+  Used by: `biometric_teudat_zehut`, `change_status_in_israel`, `child_teudat_zehut_at_16`, `child_teudat_zehut_turns_16`, `doc_foreign_birth_certificate`, `doc_police_background_check`, `doc_temporary_teudat_zehut`, `doc_teudat_zehut_sefach`, `receive_arrival_documents`
 - **Timetable of Aliyah Benefits**  
   <https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/timetable-of-aliyah-benefits-for-olim-chadashim/>  
   organization, en; last updated: 2026-06-29 (another item records 2024-10-10); fetched: 2026-12-09  
@@ -594,7 +594,16 @@ under several section titles in the YAML; the first title is shown here.
   organization, en; last updated: 2026-11-16; fetched: 2026-12-09  
   Used by: `banking_open_account`, `doc_border_crossing_record`, `doc_note_of_future_bank_account`, `doc_teudat_oleh`, `moia_open_file`, `moia_ulpan`
 
-### Knesset (laws and regulations: Hebrew Wikisource and Knesset copies) (`knesset`, 22)
+### Knesset (laws and regulations: Hebrew Wikisource and Knesset copies) (`knesset`, 24)
+
+- **חוק החזקת תעודת זהות והצגתה, התשמ"ג-1982 (Holding and Showing an Identity Card Law; added in C1.1)**  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%97%D7%96%D7%A7%D7%AA_%D7%AA%D7%A2%D7%95%D7%93%D7%AA_%D7%96%D7%94%D7%95%D7%AA_%D7%95%D7%94%D7%A6%D7%92%D7%AA%D7%94>  
+  law, he; last updated: 2025-05-13; fetched: 2026-12-09  
+  Used by: `child_teudat_zehut_turns_16`
+- **תקנות מרשם האוכלוסין (תקופת תוקפן ופקיעת תוקפן של תעודות זהות), התשע"ב-2012 (ID validity regulations; added in C1.1)**  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%9E%D7%A8%D7%A9%D7%9D_%D7%94%D7%90%D7%95%D7%9B%D7%9C%D7%95%D7%A1%D7%99%D7%9F_(%D7%AA%D7%A7%D7%95%D7%A4%D7%AA_%D7%AA%D7%95%D7%A7%D7%A4%D7%9F_%D7%95%D7%A4%D7%A7%D7%99%D7%A2%D7%AA_%D7%AA%D7%95%D7%A7%D7%A4%D7%9F_%D7%A9%D7%9C_%D7%AA%D7%A2%D7%95%D7%93%D7%95%D7%AA_%D7%96%D7%94%D7%95%D7%AA)>  
+  law, he; last updated: 2026-03-22; fetched: 2026-12-09  
+  Used by: `child_teudat_zehut_turns_16`
 
 - **Aliyah Committee protocol 247, 2025-01-07 (waiting times for degree evaluation)**  
   <https://fs.knesset.gov.il/25/Committees/25_ptv_5513832.doc>  
@@ -668,7 +677,7 @@ under several section titles in the YAML; the first title is shown here.
 - **חוק מרשם האוכלוסין, תשכ"ה-1965**  
   <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%9E%D7%A8%D7%A9%D7%9D_%D7%94%D7%90%D7%95%D7%9B%D7%9C%D7%95%D7%A1%D7%99%D7%9F>  
   law, he; last updated: 2026-11-29; fetched: 2026-12-09  
-  Used by: `biometric_teudat_zehut`, `child_teudat_zehut_at_16`, `doc_teudat_zehut_sefach`, `register_child_born_abroad`, `register_foreign_marriage`, `report_registry_details_and_address`
+  Used by: `biometric_teudat_zehut`, `child_teudat_zehut_at_16`, `child_teudat_zehut_turns_16`, `doc_teudat_zehut_sefach`, `register_child_born_abroad`, `register_foreign_marriage`, `report_registry_details_and_address`
 - **חוק עידוד עלייה לישראל וחזרה אליה (הוראת שעה), התשפ"ו-2026**  
   <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A2%D7%99%D7%93%D7%95%D7%93_%D7%A2%D7%9C%D7%99%D7%99%D7%94_%D7%9C%D7%99%D7%A9%D7%A8%D7%90%D7%9C_%D7%95%D7%97%D7%96%D7%A8%D7%94_%D7%90%D7%9C%D7%99%D7%94_(%D7%94%D7%95%D7%A8%D7%90%D7%AA_%D7%A9%D7%A2%D7%94)>  
   law, he; last updated: 2026-04-02; fetched: 2026-12-09  
@@ -1055,7 +1064,20 @@ under several section titles in the YAML; the first title is shown here.
   law, he; last updated: 2025-05-13; fetched: 2026-12-09  
   Used by: `work_license_physician`
 
-### Population and Immigration Authority (`gov_population`, 2)
+### Population and Immigration Authority (`gov_population`, 4)
+
+- **נוהל 2.18.0001 – נוהל הנפקת תעודת זהות ראשונה (לגילאי 16) (added in C1.1)**  
+  <https://www.odata.org.il/dataset/af5291a3-98aa-4649-ace2-2e4109485d8f/resource/8e10e53e-1c11-4e0e-8349-eb76c3c0e6a2/download/2.18.0001.pdf>  
+  law, he; last updated: 2021-04-18; fetched: 2026-12-09  
+  A copy on the odata.org.il open-data portal; the gov.il original
+  (<https://www.gov.il/he/departments/policies/first_id_procedure>) could not be read. Its
+  validity rule (4.3.4, 5 years without stored fingerprints) is outdated (conflict ID-8), so
+  other parts may be too; only parts that Kol Zchut (2026) confirms are relied on.  
+  Used by: `child_teudat_zehut_at_16`, `child_teudat_zehut_turns_16`
+- **בקשה לתעודת זהות ביומטרית (טופס מר/41) (added in C1.1)**  
+  <https://www.gov.il/BlobFolder/service/biometric_smart_id_request/he/id_request_form_240118_0.pdf>  
+  official, he; last updated: 2017-10 (form date); fetched: 2026-12-09 (single plain request)  
+  Used by: `child_teudat_zehut_turns_16`
 
 - **נוהל 2.11.0001 – שינויים ותיקונים במצב אישי**  
   <https://web.archive.org/web/20260316203854id_/https://www.gov.il/BlobFolder/policy/procedure_changes_to_personal_status_married_divorced_widowed/he/2.11.0001.pdf>  

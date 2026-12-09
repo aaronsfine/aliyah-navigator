@@ -72,9 +72,13 @@
 2. M2: engine (selection, might apply, scheduling, ordering, phases) and `npm run demo`. Done.
 3. M3: UI MVP. Questionnaire with Skip on optional questions, privacy statement, grouped
    checklist, progress in localStorage, "Clear my data", "Unverified" badges, print view.
+   "Already here" mode: for a task whose window has passed, ask "Did you do this?" (yes / no /
+   not sure) instead of showing OVERDUE. Yes marks it done; no turns it into a "you may have
+   missed this" item with what to do now; not sure keeps it open. Only tasks that still
+   matter now appear as urgent.
 4. M4: polish and trust. ICS export, "last verified" display, disclaimer, accessibility, mobile, Hebrew/RTL.
 5. M5: content tooling. Authoring guide, staleness report, optional spreadsheet → YAML import.
-- C1: real content. Done, awaiting review. Sourced tasks and documents, docs/sources.md,
+- C1: real content. Done, reviewed. C1.1 (review changes): done, awaiting review. Sourced tasks and documents, docs/sources.md,
   docs/content-inventory.md, docs/content-conflicts.md, docs/gov-il-pages.md, docs/content-audit.md.
 
 ## Commands
@@ -102,3 +106,5 @@ npm run fetch-rendered -- <url>   # render a JavaScript page headless into .fetc
   Unknown answers are expanded to their possible values in `src/engine/rules.ts`.
 - Candidate counts are computed before candidates are built; keep it that way (bounded evaluation).
 - The engine is pure: `today` is an input; nothing reads the clock or does I/O.
+- A `birthday` task becomes several items (`<task>@<year>`, `<task>@unknown`) after selection;
+  item ids are not always content task ids (completion is keyed by item id).

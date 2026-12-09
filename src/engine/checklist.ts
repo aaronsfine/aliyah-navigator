@@ -4,7 +4,7 @@
 import { isIsoDate, validateAnswers, type AnswerProblem } from "../content/answers";
 import { ARRIVAL_QUESTION_ID } from "../content/constants";
 import type { AgeBase, AgeOn, Answers, Localized, Question, Task } from "../content/types";
-import { addDays, dateInPeriod } from "./dates";
+import { addDays, dateInPeriod, yearOf } from "./dates";
 import { evaluateRule, hiddenQuestions, makeContext, type EvalContext, type MaybeReason, type RuleResult } from "./rules";
 import {
   DependencyCycleError,
@@ -91,6 +91,10 @@ export interface Checklist {
   warnings: string[];
 }
 
+/** Day of a 365-day year on which 29 February falls in a leap year (1 January = 0). */
+const LEAP_DAY_OF_YEAR = 59;
+const isLeapYear = (y: number) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+
 export class InvalidAnswersError extends Error {
   constructor(public readonly problems: AnswerProblem[]) {
     super(`invalid answers: ${problems.map((p) => `${p.questionId}: ${p.message}`).join("; ")}`);
@@ -106,8 +110,13 @@ export function buildChecklist(content: EngineContent, input: ChecklistInput): C
 
   const problems = validateAnswers(content.questions, answers, { today });
   const taskIds = new Set(content.tasks.map((t) => t.id));
+  const birthdayIds = new Set(content.tasks.filter((t) => t.timing.anchor === "birthday").map((t) => t.id));
+  const isItemId = (id: string) => {
+    const m = /^(.+)@(\d{4}|unknown)$/.exec(id);
+    return m ? birthdayIds.has(m[1]!) : taskIds.has(id) && !birthdayIds.has(id);
+  };
   for (const [id, date] of Object.entries(completed)) {
-    if (!taskIds.has(id)) problems.push({ questionId: `completed.${id}`, message: "unknown task id" });
+    if (!isItemId(id)) problems.push({ questionId: `completed.${id}`, message: "unknown task id" });
     else if (!isIsoDate(date)) problems.push({ questionId: `completed.${id}`, message: `not a date: ${JSON.stringify(date)}` });
   }
   if (problems.length) throw new InvalidAnswersError(problems);
@@ -161,6 +170,44 @@ export function buildChecklist(content: EngineContent, input: ChecklistInput): C
   }
 
   const notApplicable = content.tasks.filter((t) => !selected.has(t.id)).map((t) => t.id);
+
+  // 1b. Birthday tasks become one item per birth year (id `<task>@<year>`), each a fixed-date
+  //     task from 1 January of the year that person reaches the age. People who reach it before
+  //     the age-reference year are left out. An unknown birth year gives one undated item
+  //     (`<task>@unknown`) that might apply. Offsets count days of a 365-day year (29 February
+  //     is skipped, so { from: 0, to: 364 } is always 1 January to 31 December). Bounded by the
+  //     year_list answer's size limit.
+  for (const [id, task] of [...selected]) {
+    const b = task.timing.birthday;
+    if (task.timing.anchor !== "birthday" || !b) continue;
+    selected.delete(id);
+    const raw = answers[b.question];
+    const list: (number | null)[] = Array.isArray(raw) ? (raw as (number | null)[]) : [null];
+    const refYear = yearOf(ageReferenceDate);
+    const years = [...new Set(list.filter((y): y is number => typeof y === "number"))]
+      .filter((y) => y + b.age > refYear)
+      .sort((x, y) => x - y);
+    const base = results.get(id)!;
+    const add = (key: string, label: string, timing: Task["timing"], r: RuleResult) => {
+      const iid = `${id}@${key}`;
+      selected.set(iid, { ...task, id: iid, title: { ...task.title, en: `${task.title.en} (${label})` }, timing });
+      results.set(iid, r);
+      ageRefs.set(iid, ageRefs.get(id)!);
+    };
+    for (const y of years) {
+      const { birthday: _, ...timing } = task.timing;
+      const year = y + b.age;
+      const { from, to } = timing.offset_days;
+      const shift = (d: number | string) =>
+        typeof d === "number" && isLeapYear(year) && d >= LEAP_DAY_OF_YEAR ? d + 1 : d;
+      const offset_days = { from: shift(from), to: shift(to) } as Task["timing"]["offset_days"];
+      add(String(y), `born ${y}`, { ...timing, anchor: "fixed_date", fixed_date: `${year}-01-01`, offset_days }, base);
+    }
+    if (list.some((y) => y === null)) {
+      const uncertain = base.uncertain.includes(b.question) ? base.uncertain : [...base.uncertain, b.question];
+      add("unknown", "birth year not given", task.timing, { result: "maybe", reason: "unknown_answers", uncertain });
+    }
+  }
 
   // 2. Timing and order.
   const placements = placeTasks({ selected, arrivalDate, completed });

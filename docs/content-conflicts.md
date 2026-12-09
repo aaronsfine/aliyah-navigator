@@ -96,8 +96,21 @@ Those that change a deadline, who is eligible, or money.
 - Values: a parent attends only if the minor agrees to fingerprint storage (Kol Zchut, 2026-08-24)
   vs one parent always attends with a 16-17-year-old, both if the parents are not married (NBN,
   2026-07-27).
-- Shown: both rules, with a note. Unresolved; PIBA procedure 2.18.0001 (gov.il) would settle it.
-- Affects: `child_teudat_zehut_at_16`.
+  C1.1: Population Authority procedure 2.18.0001 (2021 version, open-data copy): the minor must
+  attend; a parent is needed only to consent to storing fingerprints (form MR39), not for the
+  card itself.
+- Shown: the procedure's rule (law-level procedure text wins; Kol Zchut agrees). NBN's rule is not
+  followed. The items stay unverified because the procedure copy is from 2021 and partly outdated
+  (ID-8); the current gov.il version should be checked.
+- Affects: `child_teudat_zehut_at_16`, `child_teudat_zehut_turns_16`.
+
+### ID-8. Teudat Zehut validity without stored fingerprints [status-ids C8, C1.1]
+- Values: 5 years without fingerprint storage, 10 with it (procedure 2.18.0001, 2021-04-18; form
+  MR41, 10/2017) vs 10 years with no such split (ID validity regulations reg. 2(a), Wikisource
+  page edited 2026-03-22; Kol Zchut, 2026-08-24: 10 years either way since 2022-07-01).
+- Shown: 10 years (law text wins, and it is the most recent). Not used in the new tasks; it
+  shows the procedure copy is partly out of date.
+- Affects: `biometric_teudat_zehut` (already shows 10 years).
 
 ## Ministry of Aliyah (aliyah-ministry.md)
 

@@ -121,8 +121,17 @@
       "properties": {
         "anchor": {
           "type": "string",
-          "pattern": "^(arrival|fixed_date|task:[a-z][a-z0-9_]*)$",
-          "description": "arrival = the user's arrival date; task:<id> = completion of another task; fixed_date = timing.fixed_date."
+          "pattern": "^(arrival|fixed_date|birthday|task:[a-z][a-z0-9_]*)$",
+          "description": "arrival = the user's arrival date; task:<id> = completion of another task; fixed_date = timing.fixed_date; birthday = one item per birth year in timing.birthday.question, from 1 January of the year the person reaches timing.birthday.age."
+        },
+        "birthday": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["question", "age"],
+          "properties": {
+            "question": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+            "age": { "type": "integer", "minimum": 0, "maximum": 120 }
+          }
         },
         "fixed_date": {
           "anyOf": [
@@ -205,25 +214,18 @@
           "description": "Set when the dates are an estimate (e.g. last year's dates repeated): what they are based on. Shown with the window."
         }
       },
-      "if": {
-        "properties": {
-          "anchor": {
-            "const": "fixed_date"
-          }
+      "allOf": [
+        {
+          "if": { "properties": { "anchor": { "const": "fixed_date" } } },
+          "then": { "required": ["fixed_date"] },
+          "else": { "not": { "required": ["fixed_date"] } }
+        },
+        {
+          "if": { "properties": { "anchor": { "const": "birthday" } } },
+          "then": { "required": ["birthday"] },
+          "else": { "not": { "required": ["birthday"] } }
         }
-      },
-      "then": {
-        "required": [
-          "fixed_date"
-        ]
-      },
-      "else": {
-        "not": {
-          "required": [
-            "fixed_date"
-          ]
-        }
-      }
+      ]
     },
     "requires": {
       "type": "array",

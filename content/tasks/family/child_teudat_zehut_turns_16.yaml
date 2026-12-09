@@ -1,0 +1,132 @@
+# Source notes: docs/research/status-ids.md, "Child turning 16 after arrival (C1.1)", F4-F18;
+# conflicts C7 (resolved by procedure 2.18.0001) and C8 (validity; not used here).
+# Children who are 16 or 17 on arrival: child_teudat_zehut_at_16.
+id: child_teudat_zehut_turns_16
+title: { en: "Your child turns 16: get their first Teudat Zehut" }
+category: family
+summary:
+  en: "From the day they turn 16, everyone living in Israel must hold a Teudat Zehut (identity card) and carry it. There is no set period to apply in: the duty starts on the 16th birthday. Book your child's first card at a Population and Immigration Authority bureau around their birthday. The first card is free. No source says the Authority sends a reminder."
+steps:
+  - en: "After your child's 16th birthday, book an appointment at any Population and Immigration Authority bureau, online through the Authority's booking site or by phone at *3450."
+  - en: "Your child must go in person. If no parent comes, they bring the original Teudat Zehut of a parent in which they are listed, or their own valid Israeli passport."
+  - en: "A parent's consent is not needed for the card itself. It is needed only if your child's fingerprints are to be stored in the biometric database: then a parent comes and signs form MR39 with your child. Without storage, the fingerprints are kept only on the card's chip. If your child already has an Israeli biometric passport issued after 16 with stored fingerprints, a parent must come."
+  - en: "At the bureau your child fills in the application (form MR41) and form MR42; a first card cannot be requested at a self-service station. Their photo and fingerprints are taken there."
+  - en: "The card is delivered by courier. At delivery your child shows a parent's Teudat Zehut with the sefach that lists them."
+applies_if:
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    # A child under 16 on arrival (by birth year) turns 16 later: Population Registry Law s.24
+    # (from 16), procedure 2.18.0001 s.1.1 and 4.1 (any resident living in Israel, no difference
+    # for olim), Kol Zchut kz_tz_get. The engine adds one item per such birth year.
+    - { "some": [{ "var": "children_ages" }, { "<": [{ "var": "" }, 16] }] }
+age_on: arrival
+priority: important
+# The duty starts on the 16th birthday (law s.24: "has turned 16"); no source gives a period to
+# apply in. Only birth years are asked, so the window is the calendar year the child turns 16
+# (our placement, not a deadline).
+timing:
+  anchor: birthday
+  birthday: { question: children, age: 16 }
+  offset_days: { from: 0, to: 364 }
+  hard_deadline: false
+  estimate:
+    en: "Shown as the whole year your child turns 16, because only birth years are asked. The duty starts on the 16th birthday itself; no source gives a deadline."
+requires: []
+documents: [doc_teudat_zehut_sefach]
+where:
+  office: { en: "Any Population and Immigration Authority bureau (book online or at *3450)" }
+  appointment_required: true
+cost: { en: "The first card is free." }
+notes_if:
+  - when: true
+    text: { en: "From 16 your child must carry the card and show it when asked by the police or other officials; not getting a card is an offence under the Population Registry Law." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_population_registry
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%9E%D7%A8%D7%A9%D7%9D_%D7%94%D7%90%D7%95%D7%9B%D7%9C%D7%95%D7%A1%D7%99%D7%9F"
+    title: "חוק מרשם האוכלוסין, תשכ\"ה-1965"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-11-29
+    fetched: 2026-12-09
+  - id: law_id_carrying
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%97%D7%96%D7%A7%D7%AA_%D7%AA%D7%A2%D7%95%D7%93%D7%AA_%D7%96%D7%94%D7%95%D7%AA_%D7%95%D7%94%D7%A6%D7%92%D7%AA%D7%94"
+    title: "חוק החזקת תעודת זהות והצגתה, התשמ\"ג-1982"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2025-05-13
+    fetched: 2026-12-09
+  - id: regs_id_validity
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%9E%D7%A8%D7%A9%D7%9D_%D7%94%D7%90%D7%95%D7%9B%D7%9C%D7%95%D7%A1%D7%99%D7%9F_(%D7%AA%D7%A7%D7%95%D7%A4%D7%AA_%D7%AA%D7%95%D7%A7%D7%A4%D7%9F_%D7%95%D7%A4%D7%A7%D7%99%D7%A2%D7%AA_%D7%AA%D7%95%D7%A7%D7%A4%D7%9F_%D7%A9%D7%9C_%D7%AA%D7%A2%D7%95%D7%93%D7%95%D7%AA_%D7%96%D7%94%D7%95%D7%AA)"
+    title: "תקנות מרשם האוכלוסין (תקופת תוקפן ופקיעת תוקפן של תעודות זהות), התשע\"ב-2012"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-03-22
+    fetched: 2026-12-09
+  # The 2021 version of the procedure, from a copy on the odata.org.il open-data portal (the
+  # gov.il original, /he/departments/policies/first_id_procedure, could not be read). Its
+  # validity rule (4.3.4) is outdated (C8) and is not used here.
+  - id: piba_procedure_first_tz
+    url: "https://www.odata.org.il/dataset/af5291a3-98aa-4649-ace2-2e4109485d8f/resource/8e10e53e-1c11-4e0e-8349-eb76c3c0e6a2/download/2.18.0001.pdf"
+    title: "נוהל 2.18.0001 – נוהל הנפקת תעודת זהות ראשונה (לגילאי 16)"
+    publisher: gov_population
+    kind: law
+    language: he
+    last_updated: 2021-04-18
+    fetched: 2026-12-09
+  - id: piba_form_mr41
+    url: "https://www.gov.il/BlobFolder/service/biometric_smart_id_request/he/id_request_form_240118_0.pdf"
+    title: "בקשה לתעודת זהות ביומטרית (טופס מר/41)"
+    publisher: gov_population
+    kind: official
+    language: he
+    last_updated: 2017-10-01
+    fetched: 2026-12-09
+  - id: kz_tz_get
+    url: "https://www.kolzchut.org.il/he/%D7%A7%D7%91%D7%9C%D7%AA_%D7%AA%D7%A2%D7%95%D7%93%D7%AA_%D7%96%D7%94%D7%95%D7%AA"
+    title: "קבלת תעודת זהות"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-07-20
+    fetched: 2026-12-09
+  - id: kz_tz_issue
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%95%D7%97%D7%99%D7%93%D7%95%D7%A9_%D7%A9%D7%9C_%D7%AA%D7%A2%D7%95%D7%93%D7%AA_%D7%96%D7%94%D7%95%D7%AA"
+    title: "הוצאה וחידוש של תעודת זהות"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-08-24
+    fetched: 2026-12-09
+  - id: nbn_teudat_zehut
+    url: "https://www.nbn.org.il/life-in-israel/government-services/teudat-zehut-israeli-identification/"
+    title: "Teudat Zehut – Israeli Identification"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-07-27
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [law_population_registry, piba_procedure_first_tz, kz_tz_get]
+  timing: [law_population_registry, regs_id_validity, piba_procedure_first_tz, kz_tz_get, kz_tz_issue]
+  steps: [piba_procedure_first_tz, kz_tz_issue]
+  documents: [piba_procedure_first_tz, piba_form_mr41, kz_tz_issue]
+  where: [piba_procedure_first_tz, kz_tz_issue]
+  cost: [piba_procedure_first_tz, kz_tz_get, kz_tz_issue]
+  notes_if: [law_population_registry, law_id_carrying]
+notes_for_review:
+  - fact: timing
+    issue: "our placement: the duty starts on the 16th birthday and no source gives a period to apply in (law s.24, ID validity regulations, procedure, Kol Zchut, NBN all silent). The window is the whole calendar year the child turns 16 because only birth years are asked; a birth month or date question would allow a window from the birthday."
+  - fact: notes_if
+    issue: "single publisher: the duty to carry the card from 16 and the offence for not getting one come from two laws only (Population Registry Law s.35(b)(5); law on holding and showing an ID s.2, s.4), both Knesset; no official or Kol Zchut page restates them."
+  - fact: steps
+    issue: "the procedure used (2.18.0001) is the 2021 version from an open-data mirror; its validity rule is already outdated (C8), so the gov.il current version should be checked. C7 is resolved by it (the minor attends; a parent only for fingerprint storage), with Kol Zchut (2026) in agreement; NBN's 'one parent always, both if not married' is not followed."
+    values:
+      - { value: "the minor attends; a parent comes only to consent to fingerprint storage", source: piba_procedure_first_tz }
+      - { value: "a parent must come if the fingerprints are to be stored", source: kz_tz_issue }
+      - { value: "one parent always attends with a 16-17-year-old; both if the parents are not married", source: nbn_teudat_zehut }
