@@ -1,0 +1,89 @@
+# Written from docs/research/aliyah-ministry.md (moia_private_ulpan_voucher F1-F3 and the
+# "Private ulpan voucher terms" conflict). See docs/content-inventory.md. Kol Zchut (2025-03) and
+# NBN (2025-10) disagree on hours, payments, copay and the public-ulpan prerequisite; no official
+# text was fetched (gov.il heb_studies page unfetchable), so both are shown and the task stays
+# unverified.
+id: moia_private_ulpan_voucher
+title: { en: "Get a voucher for private Hebrew study (optional)" }
+category: education
+summary:
+  en: "Instead of (or as well as) the free public ulpan, olim aged 17 and over can get a Ministry of Aliyah and Integration voucher that pays back part of a recognised private Hebrew course. You can use it within 10 years of receiving your status. Get the ministry's approval before you sign up or pay."
+steps:
+  - { en: "Ask your absorption counsellor, or use the ministry's online personal area, for an eligibility approval first. The approval letter is valid for 3 months." }
+  - { en: "Register with the private ulpan, and pay only once you have a written confirmation that you are enrolled." }
+  - { en: "Attend the course and keep your receipts: the reimbursement depends on your attendance and, under Kol Zchut's description, on the final exam." }
+  - { en: "Send the receipt and the documents the ministry asks for to get your money back. Sources differ on how it is paid: Kol Zchut describes 3 payments (40%, 30% and 30%, linked to 60% and 80% attendance and the final exam; olim aged 60 and over may skip the exam), claimed within a year of finishing; Nefesh B'Nefesh describes 2 instalments." }
+# Kol Zchut S3, NBN S23: olim from 17, within 10 years of status (15 years for olim from Ethiopia,
+# Yemen and Bnei Menashe). Age at aliyah is our reading (questions.md age table).
+applies_if:
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    - { ">=": [{ "var": "age" }, 17] }
+age_on: arrival
+priority: optional
+# 10 years from status (Kol Zchut, NBN); the right ends then, hence hard_deadline. 3652 days =
+# 10 years.
+timing:
+  anchor: arrival
+  offset_days: { from: 0, to: 3652 }
+  hard_deadline: true
+requires: [moia_open_file]
+documents: []
+where:
+  office: { en: "Your absorption counsellor at the local Ministry of Aliyah and Integration branch, or the ministry's online personal area." }
+cost:
+  en: "The voucher pays back part of the course fee. Kol Zchut says it covers up to what you paid, at most 5,000 NIS. Nefesh B'Nefesh says that from 2 to 10 years after aliyah you pay a non-refundable 200 NIS share yourself."
+notes_if:
+  - when: true
+    text: { en: "Sources differ on the course rules. Kol Zchut: you can use the voucher before, after or instead of ulpan aleph; the course lasts up to 6 months (8 with prior written approval), with a minimum number of hours by group size (320, 260 or 150). Nefesh B'Nefesh (more recent): a private ulpan is usually 200 hours, up to 6 months, up to 12 students; in your first 2 years after aliyah you can use it only after finishing a public ulpan. Ask your absorption counsellor which rules apply now." }
+  - when: true
+    text: { en: "Olim from Ethiopia, Yemen and the Bnei Menashe community have 15 years instead of 10." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: kz_ulpan
+    url: "https://www.kolzchut.org.il/he/%D7%9E%D7%99%D7%9E%D7%95%D7%9F_%D7%9C%D7%99%D7%9E%D7%95%D7%93%D7%99_%D7%94%D7%A9%D7%A4%D7%94_%D7%94%D7%A2%D7%91%D7%A8%D7%99%D7%AA_%D7%91%D7%90%D7%95%D7%9C%D7%A4%D7%9F_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D"
+    title: "מימון לימודי השפה העברית באולפן לעולים חדשים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-03-10
+    fetched: 2026-12-09
+  - id: nbn_ulpan
+    url: "https://www.nbn.org.il/life-in-israel/learning-hebrew/ulpan/"
+    title: "Ulpan and Hebrew Learning Resources"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2025-10-28
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [kz_ulpan, nbn_ulpan]
+  timing: [kz_ulpan, nbn_ulpan]
+  steps: [kz_ulpan, nbn_ulpan]
+  where: [kz_ulpan]
+  cost: [kz_ulpan, nbn_ulpan]
+  notes_if: [kz_ulpan, nbn_ulpan]
+notes_for_review:
+  - fact: steps
+    issue: "sources disagree on reimbursement: Kol Zchut 3 payments (40/30/30) tied to attendance and the final exam, claimed within a year of finishing; NBN 2 instalments. NBN is newer; no official text fetched"
+    values:
+      - { value: "3 payments (40/30/30), 60% and 80% attendance and final exam; within one year of finishing", source: kz_ulpan }
+      - { value: "2 instalments", source: nbn_ulpan }
+  - fact: cost
+    issue: "sources disagree: Kol Zchut gives a cap of 5,000 NIS and no copay; NBN gives a 200 NIS non-refundable copay for years 2-10"
+    values:
+      - { value: "up to the amount paid, max 5,000 NIS", source: kz_ulpan }
+      - { value: "200 NIS non-refundable copay 2-10 years after aliyah", source: nbn_ulpan }
+  - fact: notes_if
+    issue: "sources disagree on hours, group size and the public-ulpan prerequisite in the first 2 years"
+    values:
+      - { value: "before, after or instead of ulpan aleph; up to 6 (8) months; minimum 320/260/150 hours by group size", source: kz_ulpan }
+      - { value: "usually 200 hours, up to 6 months, up to 12 students; first 2 years only after a public ulpan", source: nbn_ulpan }
+  - fact: applies_if
+    issue: "no law or Hebrew official source (gov.il heb_studies page and ulpan procedures unfetchable). Whether ezrach oleh and katin chozer are covered is not stated: included. Age at aliyah is our reading"
+  - fact: timing
+    issue: "no law or Hebrew official source for the 10-year window (15 for olim from Ethiopia, Yemen, Bnei Menashe)"
+  - fact: where
+    issue: "single source (Kol Zchut)"

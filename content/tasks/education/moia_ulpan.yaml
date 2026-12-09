@@ -1,0 +1,116 @@
+# Written from docs/research/aliyah-ministry.md (moia_ulpan F1-F7). See docs/content-inventory.md.
+# No law or Hebrew official source: ulpan procedure 12.191 and the gov.il ulpan pages could not be
+# fetched (aliyah-ministry "Unfetchable"), so the task stays unverified.
+id: moia_ulpan
+title: { en: "Register for a free ulpan within 18 months" }
+category: education
+summary:
+  en: "New olim aged 17 and over can study Hebrew for free in an ulpan run by the Ministry of Aliyah and Integration with the Ministry of Education and the Jewish Agency. You must use this right within 18 months of aliyah, so register early, ideally at your first meeting with your absorption counsellor."
+steps:
+  - { en: "Ask your absorption counsellor at your local Ministry of Aliyah and Integration branch to register you, or register through the ministry's online personal area." }
+  - { en: "Choose a course: a morning ulpan runs about 5 months, 5 days a week; an evening ulpan runs up to 10 months, 3 days a week. The basic level (ulpan aleph) is about 420 to 450 hours." }
+  - { en: "Expect the ulpan to be near the address on your Teudat Zehut. A class opens only when enough students sign up; otherwise you are referred to an ulpan in another area." }
+  - { en: "Take the final exam: passing it gives you seniority in government and public-sector jobs equal to the months you studied." }
+# Kol Zchut S3 and NBN S24: olim from age 17. The sources don't say on which date; age at aliyah is
+# our reading (docs/research/questions.md age table). Ezrach oleh and katin chozer are included
+# because the sources speak of "new olim" without saying whether they are covered (see notes).
+applies_if:
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    - { ">=": [{ "var": "age" }, 17] }
+age_on: arrival
+priority: critical
+# Kol Zchut S3, NBN S24: the right lasts 18 months from aliyah (24 for NII income-support
+# recipients; see notes_if). After that the right is lost, hence hard_deadline. 547 days = 18 months
+# (earliest reading).
+timing:
+  anchor: arrival
+  offset_days: { from: 0, to: 547 }
+  hard_deadline: true
+requires: [moia_open_file]
+documents: []
+where:
+  office: { en: "Your absorption counsellor at the local Ministry of Aliyah and Integration branch, or the ministry's online personal area." }
+cost:
+  en: "Free. If you receive the absorption basket, travel to the ulpan is covered by it; others may get travel costs if the ulpan is outside their town."
+notes_if:
+  - when: true
+    text: { en: "If you receive income support (havtachat hachnasa) from Bituach Leumi, you have 24 months instead of 18. You can also ask the branch for an extension because of pregnancy and birth, childcare, a move, family distress or illness." }
+  - when: true
+    text: { en: "While you study in a morning ulpan 5 days a week, you can get Bituach Leumi income support without reporting to the employment bureau. Keep proof that you attend the ulpan." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: kz_ulpan
+    url: "https://www.kolzchut.org.il/he/%D7%9E%D7%99%D7%9E%D7%95%D7%9F_%D7%9C%D7%99%D7%9E%D7%95%D7%93%D7%99_%D7%94%D7%A9%D7%A4%D7%94_%D7%94%D7%A2%D7%91%D7%A8%D7%99%D7%AA_%D7%91%D7%90%D7%95%D7%9C%D7%A4%D7%9F_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D"
+    title: "מימון לימודי השפה העברית באולפן לעולים חדשים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-03-10
+    fetched: 2026-12-09
+  - id: kz_nii_ulpan_exemption
+    url: "https://www.kolzchut.org.il/he/%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%94%D7%AA%D7%99%D7%99%D7%A6%D7%91%D7%95%D7%AA_%D7%91%D7%9C%D7%A9%D7%9B%D7%AA_%D7%94%D7%AA%D7%A2%D7%A1%D7%95%D7%A7%D7%94_%D7%9C%D7%A6%D7%95%D7%A8%D7%9A_%D7%A7%D7%91%D7%9C%D7%AA_%D7%94%D7%91%D7%98%D7%97%D7%AA_%D7%94%D7%9B%D7%A0%D7%A1%D7%94"
+    title: "פטור מהתייצבות בלשכת התעסוקה לצורך קבלת הבטחת הכנסה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-09-30
+    fetched: 2026-12-09
+  - id: nbn_ulpan
+    url: "https://www.nbn.org.il/life-in-israel/learning-hebrew/ulpan/"
+    title: "Ulpan and Hebrew Learning Resources"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2025-10-28
+    fetched: 2026-12-09
+  - id: nbn_rights_benefits
+    url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/"
+    title: "Aliyah Rights and Benefits"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-03-25
+    fetched: 2026-12-09
+  - id: nbn_first_steps
+    url: "https://www.nbn.org.il/making-aliyah/the-aliyah-process/post-aliyah-guides/"
+    title: "Your First Steps After Making Aliyah"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+  - id: moia_basket_booklet
+    url: "https://web.archive.org/web/20261008024008id_/https://www.gov.il/BlobFolder/generalpage/firststeps_guides_tuota/he/SAL_KLITA_eng_WEB.pdf"
+    title: "The Absorption Basket (booklet, 21st edition)"
+    publisher: gov_aliyah
+    kind: official
+    language: en
+    last_updated: 2026-10-08
+    fetched: 2026-12-09
+    archived_from: "https://www.gov.il/BlobFolder/generalpage/firststeps_guides_tuota/he/SAL_KLITA_eng_WEB.pdf"
+fact_sources:
+  applies_if: [kz_ulpan, nbn_rights_benefits]
+  timing: [kz_ulpan, nbn_rights_benefits]
+  steps: [kz_ulpan, nbn_ulpan, nbn_rights_benefits, nbn_first_steps]
+  where: [kz_ulpan, nbn_rights_benefits]
+  cost: [kz_ulpan, nbn_rights_benefits, moia_basket_booklet]
+  notes_if: [kz_ulpan, nbn_rights_benefits, kz_nii_ulpan_exemption]
+notes_for_review:
+  - fact: timing
+    issue: "no law or Hebrew official source for the 18-month window (Kol Zchut and NBN agree); ulpan procedure 12.191 and gov.il ulpan pages unfetchable"
+    values:
+      - { value: "18 months from aliyah", source: kz_ulpan }
+      - { value: "18 months from aliyah", source: nbn_rights_benefits }
+  - fact: applies_if
+    issue: "no law or Hebrew official source for the age 17 threshold (Kol Zchut and NBN agree); the date the age is measured on is not stated (age at aliyah is our reading). Whether ezrach oleh and katin chozer are covered is not stated by the sources: included"
+  - fact: steps
+    issue: "no law or Hebrew official source. The location by Teudat Zehut address is NBN only; the seniority months after the final exam are Kol Zchut only"
+  - fact: where
+    issue: "no law or Hebrew official source (Kol Zchut and NBN)"
+  - fact: cost
+    issue: "no Hebrew official source: free (Kol Zchut, NBN); travel in the basket from the ministry's English booklet (archive copy) and Kol Zchut"
+  - fact: notes_if
+    issue: "the 24-month window for income-support recipients and the extension reasons are Kol Zchut only (NBN omits them); the employment-bureau exemption is Kol Zchut only"

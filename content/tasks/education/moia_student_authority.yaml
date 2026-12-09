@@ -1,0 +1,136 @@
+# Written from docs/research/aliyah-ministry.md (moia_student_authority F1-F5) merged with
+# docs/research/education.md (moia_student_authority F1-F7; edu_mechinat_olim and
+# edu_psychometric_olim folded in as notes), per docs/content-inventory.md "Reconciliations".
+# No official source: the gov.il Student Authority pages are unfetchable, so the task stays
+# unverified.
+id: moia_student_authority
+title: { en: "Apply to the Student Authority for tuition funding (incl. Mechinat Olim)" }
+category: education
+summary:
+  en: "The Student Authority (run by the Ministry of Aliyah and Integration with the Jewish Agency) can pay up to the full standard tuition for olim, children of olim, ezrach oleh and katin chozer at a recognised institution. You must start studying within 36 months of receiving your status (army and national service don't count), and before age 27 for a first degree, pre-academic programme (mechina) or certificate, or before 30 for a master's degree or retraining. Apply online every academic year."
+steps:
+  - { en: "If you can, open a preliminary account with the Student Authority before aliyah (Nefesh B'Nefesh recommends it). Funding counts only from your aliyah date." }
+  - { en: "Get accepted to an institution and programme the Student Authority recognises. You must live in Israel throughout your studies." }
+  - { en: "Apply online every academic year. Kol Zchut gives these deadlines: new students for semester A by 10 November, continuing students by 1 October, semester B by 1 April, summer semester by 15 August." }
+  - { en: "Do the required social-community service (shachak) for each year of funding." }
+  - { en: "If you are liable for army service and study before enlisting, you need a deferral approval from the end of your first year of studies." }
+  - { en: "If you stop studying, tell the Student Authority within 2 weeks. You may take a break of up to 2 academic years." }
+# Statuses: Kol Zchut (education S21) and NBN (S24): olim, children of olim, ezrach oleh, katin
+# chozer. Study plans: work_situation = student (questions.md). Ages: BA, mechina, practical
+# engineer or certificate before 27; MA or retraining before 30 (Kol Zchut S21, NBN S24, S25);
+# measured when studies start; "today" is the approximation in the questions.md age table.
+applies_if:
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    - { "in": ["student", { "var": "work_situation" }] }
+    - { "<": [{ "var": "age" }, 30] }
+age_on: today
+priority: critical
+# Start studies within 36 months of status, not counting army or national service (Kol Zchut, NBN).
+# Missing it loses the funding, hence hard_deadline. 1095 days = 36 months.
+timing:
+  anchor: arrival
+  offset_days: { from: 0, to: 1095 }
+  hard_deadline: true
+requires: []
+documents: [doc_foreign_degree_verified_copies]
+where:
+  office: { en: "The Student Authority (Ministry of Aliyah and Integration with the Jewish Agency), through its regional units." }
+cost:
+  en: "Up to 100% of the standard tuition for each year of the programme's standard length, plus one extra year for required supplementary courses, and up to 4,500 NIS for Hebrew or English language studies. Registration fees, the psychometric and other entrance exams, and repeated courses are not covered."
+notes_if:
+  - when: { ">=": [{ "var": "age" }, 27] }
+    text: { en: "From age 27 only a master's degree or retraining can be funded (before age 30). Nefesh B'Nefesh says turning the age limit after you have started does not matter." }
+  - when: true
+    text: { en: "The 36 months do not include army service (including up to 1 year of career service), national service or hesder yeshiva (up to 4 years); Nefesh B'Nefesh says Masa programmes are not counted either. Graduates of Naale who became olim must start within 12 months of finishing the programme, and within 36 months of the later of their status change or the end of the programme." }
+  - when: true
+    text: { en: "Bring your acceptance letter, your previous education certificates (original high-school diploma and transcripts), and confirmation of army or national service, or of a deferral or exemption. Continuing students also need a transcript with an average of 60 or more." }
+  - when: true
+    text: { en: "Academic conditions: for a first degree you need an Israeli bagrut, a recognised foreign high-school diploma or a recognised Israeli mechina certificate; for a master's degree, a recognised first degree. At the Open University without a bagrut, funding starts only after 18 credits. Exceptions: academics in a pre-academic (TAKA) programme up to 32, and a special academic aliyah programme up to 35." }
+  - when: true
+    text: { en: "Mechinat Olim: if your school diploma is not equivalent to a bagrut, the Student Authority can fund a pre-academic programme for olim and then your first degree. Nefesh B'Nefesh says you need Hebrew at about ulpan bet level, must start before your 27th birthday and within 3 years of aliyah, and that the programmes start with a compulsory summer ulpan. Some foreign diplomas are treated as equivalent (for example certain combinations of UK A-levels, Canadian or US exams), and English-language programmes may admit on SAT, ACT or psychometric scores: check with the institution first." }
+  - when: true
+    text: { en: "Psychometric exam: many universities require it. It is offered in Hebrew, Arabic, Russian, French and a combined English version, but not in every language on every date or in every area. If you take it in a language other than Hebrew, you also take a Hebrew proficiency test (YAEL). Register with your Israeli ID number (or the number on your Teudat Oleh) and bring your original ID or passport. Scores are valid for at least 7 years." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: kz_student_tuition
+    url: "https://www.kolzchut.org.il/he/%D7%9E%D7%99%D7%9E%D7%95%D7%9F_%D7%A9%D7%9B%D7%A8_%D7%9C%D7%99%D7%9E%D7%95%D7%93_%D7%9C%D7%A1%D7%98%D7%95%D7%93%D7%A0%D7%98%D7%99%D7%9D_%D7%A2%D7%95%D7%9C%D7%99%D7%9D"
+    title: "מימון שכר לימוד לסטודנטים עולים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-12-10
+    fetched: 2026-12-09
+  - id: kz_student_authority
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%9E%D7%99%D7%A0%D7%94%D7%9C_%D7%9C%D7%A1%D7%98%D7%95%D7%93%D7%A0%D7%98%D7%99%D7%9D_%D7%A2%D7%95%D7%9C%D7%99%D7%9D"
+    title: "המינהל לסטודנטים עולים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-12-08
+    fetched: 2026-12-09
+  - id: nbn_student_authority
+    url: "https://www.nbn.org.il/life-in-israel/education/higher-education/applying-for-assistance-from-the-student-authority/"
+    title: "Student Authority Tuition Benefits"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-05-10
+    fetched: 2026-12-09
+  - id: nbn_rights_benefits
+    url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/"
+    title: "Aliyah Rights and Benefits"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-03-25
+    fetched: 2026-12-09
+  - id: nbn_mechina
+    url: "https://www.nbn.org.il/life-in-israel/education/higher-education/university-mechina/"
+    title: "Mechinat Olim and Bagrut Equivalency"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-08-01
+    fetched: 2026-12-09
+  - id: nite_psychometric
+    url: "https://www.nite.org.il/two-domain-psychometric-entrance-test/registration-procedures/"
+    title: "מידע לנרשמים לבחינה הפסיכומטרית"
+    publisher: nite
+    kind: organization
+    language: he
+    last_updated: 2026-08-05
+    fetched: 2026-12-09
+  - id: nite_hebrew_tests
+    url: "https://www.nite.org.il/other-tests/hebrew-proficiency-tests/"
+    title: "בחינות ידע בעברית"
+    publisher: nite
+    kind: organization
+    language: he
+    last_updated: 2023-07-06
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [kz_student_tuition, nbn_student_authority, nbn_rights_benefits, nbn_mechina]
+  timing: [kz_student_tuition, nbn_student_authority, nbn_rights_benefits]
+  steps: [kz_student_tuition, nbn_student_authority]
+  documents: [kz_student_tuition, nbn_student_authority]
+  where: [kz_student_authority]
+  cost: [kz_student_tuition, nbn_student_authority]
+  notes_if: [kz_student_tuition, nbn_student_authority, nbn_mechina, nite_psychometric, nite_hebrew_tests]
+notes_for_review:
+  - fact: applies_if
+    issue: "no law or Hebrew official source (gov.il Student Authority pages unfetchable); statuses and age limits agree in Kol Zchut and NBN. The age is measured when studies start; 'today' is an approximation. The rule's upper bound (under 30) leaves out the TAKA-academic (32) and special academic aliyah programme (35) exceptions, which are Kol Zchut only"
+  - fact: timing
+    issue: "no law or Hebrew official source for the 36-month window (Kol Zchut and NBN agree). The Masa exclusion and 'funding counts only from the aliyah date' are NBN only"
+  - fact: steps
+    issue: "the yearly application deadlines (10 Nov, 1 Oct, 1 Apr, 15 Aug) and the shachak service are Kol Zchut only; the preliminary account before aliyah is NBN only; the army deferral is Kol Zchut only"
+  - fact: documents
+    issue: "Kol Zchut lists acceptance letter, certificates, army confirmation and the 60 average; NBN adds the original diploma and transcripts. No official list"
+  - fact: where
+    issue: "single source (Kol Zchut): Student Authority with four regional units"
+  - fact: cost
+    issue: "no official source; the graduate standard of 16,490 NIS a year is NBN only and is left out"
+  - fact: notes_if
+    issue: "Mechinat Olim conditions (ulpan bet level, summer ulpan, diploma equivalents) are NBN only; the open-university rule is Kol Zchut only; psychometric and YAEL facts are from NITE only (publisher id 'nite' proposed by education.md; recorded as kind organization because NITE is not a government body)"

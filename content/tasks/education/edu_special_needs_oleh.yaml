@@ -1,0 +1,63 @@
+# Written from docs/research/education.md (edu_special_needs_oleh F1-F3). Single source: the
+# Ministry of Education's 2025/26 olim circular (procedure text). See docs/content-inventory.md.
+id: edu_special_needs_oleh
+title: { en: "Special education for a child diagnosed before aliyah" }
+category: education
+summary:
+  en: "If your child had a diagnosis of a disability, or was in special education, abroad, you can ask the local authority where you will live to arrange an eligibility and placement committee for them. If needed, the committee can meet online before your aliyah. Bring the assessments from abroad."
+steps:
+  - { en: "Gather your child's assessments and special-education documents from abroad. They must be in Hebrew or English; documents in other languages need a translation certified by a notary." }
+  - { en: "Contact the local authority where you will live and ask it to schedule an eligibility and placement committee. To schedule it, the authority needs proof that you live (or will live) there." }
+  - { en: "If your child needs a placement from the start of school, ask whether the committee can be held online before your aliyah." }
+# Ministry of Education olim circular 2025/26 (education S10): parents with documents of a
+# disability or special-education study abroad. Statuses as in the circular's olim definition
+# (oleh and ezrach oleh pupils); katin chozer is our reading (see notes_for_review).
+applies_if:
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    - { "==": [{ "var": "child_special_needs" }, "yes"] }
+priority: important
+# The circular allows the committee before aliyah "if needed" and requires proof of residence;
+# it gives no number of days. The window (from arrival to 30 days after) is our reading.
+timing:
+  anchor: arrival
+  offset_days: { from: 0, to: 30 }
+  hard_deadline: false
+requires: []
+documents: [doc_special_education_assessments]
+where:
+  office: { en: "The local authority (municipality or local council) where you will live." }
+notes_if:
+  - when: true
+    text: { en: "For a new oleh child with no diagnosis from abroad, a referral to a placement committee normally comes only from the third year after aliyah, once language and adjustment difficulties have been ruled out. Exceptions go through the Ministry of Education's district olim instructors." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: moe_olim_circular_2025
+    url: "https://apps.education.gov.il/Mankal/Hodaa.aspx?siduri=358"
+    title: "חוזר מנכ\"ל: קליטה ושילוב של תלמידים עולים ושל תלמידים תושבים חוזרים בשנת הלימודים תשפ\"ו"
+    publisher: gov_education
+    kind: law
+    language: he
+    last_updated: 2025-09-30
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [moe_olim_circular_2025]
+  steps: [moe_olim_circular_2025]
+  documents: [moe_olim_circular_2025]
+  where: [moe_olim_circular_2025]
+  notes_if: [moe_olim_circular_2025]
+notes_for_review:
+  - fact: applies_if
+    issue: "single source (MoE 2025/26 olim circular). Katin chozer included as our reading of the circular's ezrach oleh definition; not stated by any source"
+  - fact: steps
+    issue: "single source (MoE 2025/26 olim circular)"
+  - fact: documents
+    issue: "single source (MoE 2025/26 olim circular): Hebrew or English, other languages with notarised translation"
+  - fact: where
+    issue: "single source (MoE 2025/26 olim circular)"
+  - fact: notes_if
+    issue: "single source (MoE 2025/26 olim circular): referral from the third year after aliyah"
+  - fact: timing
+    issue: "no source gives days: the circular says the committee can be held before aliyah if needed and needs proof of residence; the 0-30 days after arrival window is our reading"

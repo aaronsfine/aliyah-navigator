@@ -1,0 +1,189 @@
+# Written from docs/research/education.md (edu_register_next_year F1-F5, conflict C1).
+# See docs/content-inventory.md. Per-municipality rules (Tel Aviv-Yafo; Jerusalem unfetchable)
+# are recorded per municipality, not as conflicts. The 2027/28 season dates could not be read
+# (the MoE booklet's text is not extractable), so the window repeats the 2026/27 dates
+# (19 January to 8 February) and says so.
+id: edu_register_next_year
+title: { en: "Register for next school year in the winter registration season" }
+category: education
+summary:
+  en: "Registration for kindergarten and for grade 1 of the next school year takes place each winter, in a national period set by the Ministry of Education (for 2026/27 it ran from 19 January to 8 February 2026). Each local authority publishes its own days within that period. If a child of yours will be 3 to 6 in the next school year, register them in that season. Kindergarten registration has to be repeated every year."
+steps:
+  - { en: "Check your local authority's registration dates and places for the season. Each authority sets at least 6 registration days within the national period, 2 of them with afternoon hours." }
+  - { en: "Register online if the authority already has your family on record; otherwise register in person at the education department." }
+  - { en: "Choose the stream (state or state-religious). Placement follows the authority's registration zones, with priority to the nearest kindergarten or school." }
+  - { en: "You are told the placement before the summer holiday. If you disagree, you can ask the authority to change it." }
+  - { en: "If you miss the season, the authority sends you a written notice to register within 7 days; if you still don't, it places your child in the nearest kindergarten." }
+# Ages: Compulsory Education Law s.1 and s.11 (age reached before 31 December of the school
+# year); Kol Zchut S1, S2 and the MoE registration circular S13 (birth-year cohorts). Kindergarten
+# from 3, grade 1 at 6 (Kol Zchut cohorts). years_ahead: 1 = 31 December of the school year after
+# the one that contains arrival. School year taken as starting 1 September (closest sourced
+# reference: MoE olim circular arrival periods 1.9-31.8; see notes_for_review).
+applies_if:
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    - some:
+        - { "var": "children_ages" }
+        - and:
+            - { ">=": [{ "var": "" }, 3] }
+            - { "<=": [{ "var": "" }, 6] }
+age_on: { month_day: "12-31", year_starts: "09-01", years_ahead: 1 }
+priority: important
+# 2026/27 season: 19.01.2026-08.02.2026 (Kol Zchut S1, S2; MoE circular S13). The first 19 January
+# after the 1 September that starts the school year containing arrival = the next season.
+# Not a legal deadline with loss of rights (late registration leads to a notice and placement).
+timing:
+  anchor: fixed_date
+  fixed_date: { month_day: "01-19", year_starts: "09-01" }
+  offset_days: { from: 0, to: 20 }
+  hard_deadline: false
+requires: []
+documents: [doc_teudat_zehut_sefach, doc_lease_or_purchase_contract]
+where:
+  office: { en: "The education department of your local authority (municipality or local council)." }
+cost:
+  en: "Registration for a public kindergarten or school is free."
+notes_if:
+  - when: true
+    text: { en: "The registration period changes every year. The dates shown are those of the 2026/27 season (19 January to 8 February); check the Ministry of Education's registration booklet and your local authority for the current dates." }
+  - when: true
+    text: { en: "If you arrive after this year's season has ended, register your child directly with the local authority's education department (see the task on registering within 30 days of aliyah)." }
+  - when: true
+    text: { en: "To keep a child aged 3 to 5 at home or in an unrecognised private kindergarten, you need an exemption from the Compulsory Education Law." }
+  - when: true
+    text: { en: "Middle school (grade 7) and high school (grade 10) registration is separate: according to Kol Zchut it starts about a week before Passover in the year before, on days set by each local authority." }
+  - when: true
+    text: { en: "Tel Aviv-Yafo: its English pages say kindergarten and grade 1 registration is in January to February (another page says January to March), placements are announced in June and appeal answers come in June to July. Kindergarten registration must be repeated each year." }
+  - when: true
+    text: { en: "TODO: Jerusalem's registration dates and process (jerusalem.muni.il could not be read)." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_compulsory_education
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%9C%D7%99%D7%9E%D7%95%D7%93_%D7%97%D7%95%D7%91%D7%94"
+    title: "חוק לימוד חובה, תש\"ט-1949"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-06-18
+    fetched: 2026-12-09
+  - id: kz_register_gan
+    url: "https://www.kolzchut.org.il/he/%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%9C%D7%92%D7%9F_%D7%99%D7%9C%D7%93%D7%99%D7%9D"
+    title: "רישום לגן ילדים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-01-01
+    fetched: 2026-12-09
+  - id: kz_register_primary
+    url: "https://www.kolzchut.org.il/he/%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%9C%D7%91%D7%99%D7%AA_%D7%A1%D7%A4%D7%A8_%D7%99%D7%A1%D7%95%D7%93%D7%99"
+    title: "רישום לבית ספר יסודי"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-01-01
+    fetched: 2026-12-09
+  - id: kz_register_secondary
+    url: "https://www.kolzchut.org.il/he/%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%9C%D7%91%D7%99%D7%AA_%D7%A1%D7%A4%D7%A8_%D7%A2%D7%9C-%D7%99%D7%A1%D7%95%D7%93%D7%99"
+    title: "רישום לבית ספר על-יסודי"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-09-15
+    fetched: 2026-12-09
+  - id: moe_registration_circular_2026
+    url: "https://apps.education.gov.il/Mankal/Hodaa.aspx?siduri=361"
+    title: "חוזר מנכ\"ל: רישום לגני ילדים ולבתי ספר יסודיים לשנת הלימודים תשפ\"ז"
+    publisher: gov_education
+    kind: law
+    language: he
+    last_updated: 2026-01-01
+    fetched: 2026-12-09
+  - id: moe_parents_registration
+    url: "https://parents.education.gov.il/prhnet/gov-education/kindergarten/registration"
+    title: "רישום לגן ולבית ספר"
+    publisher: gov_education
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: moe_booklet_gan_2027
+    url: "https://meyda.education.gov.il/files/MinhalPedagogy/amchi/rishumganeytaspah.pdf"
+    title: "חוברת רישום והעברה לגני ילדים תשפ\"ח"
+    publisher: gov_education
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: nbn_school_registration
+    url: "https://www.nbn.org.il/life-in-israel/education/child-and-teen/school-registration/"
+    title: "School Registration"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+  - id: nbn_school_system_guide
+    url: "https://www.nbn.org.il/life-in-israel/education/child-and-teen/olehs-guide-to-navigating-the-israeli-school-system/"
+    title: "Oleh's Guide to Navigating the Israeli School System"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2022-03-01
+    fetched: 2026-12-09
+  - id: ta_kindergartens_en
+    url: "https://www.tel-aviv.gov.il/en/Live/Education/Pages/Kindergartens.aspx"
+    title: "Kindergartens"
+    publisher: tel_aviv_muni
+    kind: official
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+  - id: ta_elementary_en
+    url: "https://www.tel-aviv.gov.il/en/Live/Education/Pages/ElementarySchools.aspx"
+    title: "Elementary Schools"
+    publisher: tel_aviv_muni
+    kind: official
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+  - id: ta_education_forms
+    url: "https://www.tel-aviv.gov.il/Residents/Education/Pages/EducationForms.aspx"
+    title: "פניות, טפסים ומסמכי רישום למסגרות חינוך"
+    publisher: tel_aviv_muni
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [law_compulsory_education, kz_register_gan, kz_register_primary, moe_registration_circular_2026]
+  timing: [kz_register_gan, kz_register_primary, moe_registration_circular_2026, ta_elementary_en]
+  steps: [kz_register_gan, kz_register_primary, nbn_school_registration, ta_elementary_en]
+  documents: [kz_register_gan, kz_register_primary, nbn_school_registration, ta_education_forms]
+  where: [kz_register_gan, kz_register_primary, ta_elementary_en, ta_education_forms]
+  cost: [law_compulsory_education, kz_register_gan]
+  notes_if: [moe_parents_registration, moe_booklet_gan_2027, kz_register_gan, kz_register_secondary, ta_kindergartens_en, ta_elementary_en]
+notes_for_review:
+  - fact: timing
+    issue: "the window repeats the 2026/27 season (19.1-8.2.2026). The 2027/28 booklet is published but its Hebrew text could not be extracted (dates around the 9th and 29th of a month in 2027 are visible); needs a human read. Arrivals between the end of a season and 31 August get the season that already passed (the note points them to the 30-day registration task)"
+    values:
+      - { value: "19.01.2026 to 08.02.2026", source: moe_registration_circular_2026 }
+      - { value: "19.01.2026 to 08.02.2026", source: kz_register_gan }
+      - { value: "January to February (one page), January to March (another page)", source: ta_kindergartens_en }
+  - fact: steps
+    issue: "the 7-day notice and placement in the nearest kindergarten after a missed registration is Kol Zchut only"
+  - fact: notes_if
+    issue: "secondary-school registration timing (a week before Passover) is Kol Zchut only. Jerusalem's dates are TODO (jerusalem.muni.il blocked)"
+  - fact: applies_if
+    issue: "age cut-off conflict (education C1): law and Kol Zchut use 31 December of the school year; NBN's 2022 guide says the Hebrew date 1 Tevet. The law wins"
+    values:
+      - { value: "age counts if reached before 31 December of the school year", source: law_compulsory_education }
+      - { value: "cut-off is the Hebrew date 1 Tevet", source: nbn_school_system_guide }
+  - fact: applies_if
+    issue: "age_on uses a school year starting 1 September. No fetched source states the start date directly; the closest sourced reference is the MoE olim circular's 1 September to 31 August arrival periods (education S10)"
+  - fact: cost
+    issue: "NBN (undated) mentions a 400-450 NIS yearly fee for compulsory kindergarten, against free registration (law, Kol Zchut); Tel Aviv-Yafo lists insurance and extras as parent payments (per municipality). Not strictly the same rule (education C3); NBN looks stale"
+    values:
+      - { value: "registration free", source: kz_register_gan }
+      - { value: "400-450 NIS yearly fee for Gan Chova", source: nbn_school_registration }

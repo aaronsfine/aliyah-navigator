@@ -1,0 +1,170 @@
+# Written from docs/research/education.md (edu_register_children_school F1-F9, conflicts C1, C3).
+# See docs/content-inventory.md. The 30-day deadline is in the Compulsory Education Law only
+# (single source, owner decision: keep it as the deadline, task unverified). Per-municipality
+# rules (Tel Aviv-Yafo; Jerusalem unfetchable) are recorded per municipality, not as conflicts.
+id: edu_register_children_school
+title: { en: "Register your children with the municipality's education department within 30 days" }
+category: education
+summary:
+  en: "Children aged 3 to 17 who live in Israel must be in kindergarten or school. If your child arrives as an oleh at that age, the law gives you 30 days from the day of aliyah to register them with the education department of the local authority (municipality or council) where you live. This is separate from the winter registration season: you can and must register at any time of year."
+steps:
+  - { en: "Find the education department of your local authority. Every local authority must keep at least one registration office open at least once a week all year round for kindergarten and school registration." }
+  - { en: "Register in person: online registration is usually only for families the authority already has on record, so a first registration of olim or new residents is normally done at the office (Tel Aviv-Yafo takes an online request through its Education Service Center)." }
+  - { en: "Bring your ID with its appendix (sefach) listing the child, and proof of address (an arnona bill in your name, or your rental contract). A child who has no Israeli ID yet can be registered with a passport or birth certificate. Bring school reports from abroad as well." }
+  - { en: "Choose the stream (state or state-religious). Placement follows the authority's registration zones, with priority to the nearest school; you can ask the authority to change the placement." }
+  - { en: "One parent registering is enough: the other parent is then exempt." }
+  - { en: "Your child will normally be placed in the class for their age. Only pupils entering grade 11 or 12 may ask for an exception, together with the school." }
+# Ages: Compulsory Education Law s.1 (child 3-13, youth 14-17 at the start of the school year)
+# and s.11 (an age counts if reached before 31 December of the school year); Kol Zchut S1, S2
+# (birth-year cohorts). The school year is taken as starting 1 September: the notes do not state
+# the start date directly; the closest sourced reference is the MoE circular's 1.9-31.8 arrival
+# periods (education S10) and the 1 September daycare date (S19). See notes_for_review.
+applies_if:
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    - some:
+        - { "var": "children_ages" }
+        - and:
+            - { ">=": [{ "var": "" }, 3] }
+            - { "<=": [{ "var": "" }, 17] }
+age_on: { month_day: "12-31", year_starts: "09-01" }
+priority: critical
+# Compulsory Education Law s.3(b)(3): an oleh child or youth of compulsory age must be registered
+# within 30 days of the day of aliyah. Legal deadline, hence hard_deadline.
+timing:
+  anchor: arrival
+  offset_days: { from: 0, to: 30 }
+  hard_deadline: true
+requires: []
+documents: [doc_teudat_zehut_sefach, doc_lease_or_purchase_contract, doc_teudat_oleh, doc_school_records_abroad]
+where:
+  office: { en: "The education department of your local authority (municipality or local council)." }
+cost:
+  en: "Registration is free. The authority may not charge an advance fee or make registration depend on other payments such as arnona. Education in official kindergartens and schools is free by law for children of compulsory age, though schools and municipalities may ask for some parent payments."
+notes_if:
+  - when: true
+    text: { en: "If you move to another local authority later, you must register your child with the new authority within 30 days of the move, and bring a de-registration form from the previous one." }
+  - when: true
+    text: { en: "Tel Aviv-Yafo: send an online request to the Education Service Center. It asks for both parents' IDs with an updated appendix, an arnona bill matching the address on the ID (or, if you rent, the contract pages showing the parties, a term of at least 12 months and the signatures; a contract starting within 3 months is accepted), the de-registration form if you are moving from another authority, details of all your children in education, and the last 2 report cards for grade 7 and up. Its English pages also ask for your Teudat Oleh (needed to arrange Hebrew help) and school grades from abroad for grades 2 to 6." }
+  - when: true
+    text: { en: "TODO: Jerusalem's registration office, process and document list (jerusalem.muni.il could not be read)." }
+  - when: true
+    text: { en: "Single parents: the authority may also ask for an affidavit about your address and a custody document. A child with no identity document at all is placed only after living in Israel for more than 3 months." }
+  - when: true
+    text: { en: "Ages count by calendar year of birth: a child counts as having reached an age for a school year if they reach it by 31 December of that school year (for example, grade 1 in 2026/27 is for children born in 2020). An older Nefesh B'Nefesh guide uses the Hebrew date 1 Tevet as the cut-off instead; the law uses 31 December." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_compulsory_education
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%9C%D7%99%D7%9E%D7%95%D7%93_%D7%97%D7%95%D7%91%D7%94"
+    title: "חוק לימוד חובה, תש\"ט-1949"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-06-18
+    fetched: 2026-12-09
+  - id: kz_register_gan
+    url: "https://www.kolzchut.org.il/he/%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%9C%D7%92%D7%9F_%D7%99%D7%9C%D7%93%D7%99%D7%9D"
+    title: "רישום לגן ילדים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-01-01
+    fetched: 2026-12-09
+  - id: kz_register_primary
+    url: "https://www.kolzchut.org.il/he/%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%9C%D7%91%D7%99%D7%AA_%D7%A1%D7%A4%D7%A8_%D7%99%D7%A1%D7%95%D7%93%D7%99"
+    title: "רישום לבית ספר יסודי"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-01-01
+    fetched: 2026-12-09
+  - id: kz_register_secondary
+    url: "https://www.kolzchut.org.il/he/%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%9C%D7%91%D7%99%D7%AA_%D7%A1%D7%A4%D7%A8_%D7%A2%D7%9C-%D7%99%D7%A1%D7%95%D7%93%D7%99"
+    title: "רישום לבית ספר על-יסודי"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-09-15
+    fetched: 2026-12-09
+  - id: moe_olim_circular_2025
+    url: "https://apps.education.gov.il/Mankal/Hodaa.aspx?siduri=358"
+    title: "חוזר מנכ\"ל: קליטה ושילוב של תלמידים עולים ושל תלמידים תושבים חוזרים בשנת הלימודים תשפ\"ו"
+    publisher: gov_education
+    kind: law
+    language: he
+    last_updated: 2025-09-30
+    fetched: 2026-12-09
+  - id: nbn_school_registration
+    url: "https://www.nbn.org.il/life-in-israel/education/child-and-teen/school-registration/"
+    title: "School Registration"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+  - id: nbn_school_system_guide
+    url: "https://www.nbn.org.il/life-in-israel/education/child-and-teen/olehs-guide-to-navigating-the-israeli-school-system/"
+    title: "Oleh's Guide to Navigating the Israeli School System"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2022-03-01
+    fetched: 2026-12-09
+  - id: ta_kindergartens_en
+    url: "https://www.tel-aviv.gov.il/en/Live/Education/Pages/Kindergartens.aspx"
+    title: "Kindergartens"
+    publisher: tel_aviv_muni
+    kind: official
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+  - id: ta_elementary_en
+    url: "https://www.tel-aviv.gov.il/en/Live/Education/Pages/ElementarySchools.aspx"
+    title: "Elementary Schools"
+    publisher: tel_aviv_muni
+    kind: official
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+  - id: ta_education_forms
+    url: "https://www.tel-aviv.gov.il/Residents/Education/Pages/EducationForms.aspx"
+    title: "פניות, טפסים ומסמכי רישום למסגרות חינוך"
+    publisher: tel_aviv_muni
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [law_compulsory_education, kz_register_gan, kz_register_primary, kz_register_secondary]
+  timing: [law_compulsory_education]
+  steps: [law_compulsory_education, kz_register_gan, kz_register_primary, nbn_school_registration, ta_elementary_en, ta_education_forms, moe_olim_circular_2025]
+  documents: [kz_register_gan, kz_register_primary, nbn_school_registration, ta_elementary_en, ta_education_forms]
+  where: [kz_register_gan, kz_register_primary, ta_elementary_en, ta_education_forms]
+  cost: [law_compulsory_education, kz_register_gan, kz_register_primary, kz_register_secondary]
+  notes_if: [law_compulsory_education, kz_register_gan, kz_register_primary, nbn_school_system_guide, ta_elementary_en, ta_education_forms]
+notes_for_review:
+  - fact: timing
+    issue: "single source: the 30-day deadline from aliyah is only in the Compulsory Education Law s.3(b)(3); Kol Zchut and NBN do not mention it. Kept as the deadline (owner decision)"
+    values:
+      - { value: "register within 30 days of the day of aliyah", source: law_compulsory_education }
+  - fact: applies_if
+    issue: "the law's 30-day clause speaks of a child who came to Israel as an oleh; whether ezrach oleh and katin chozer children fall under that clause is not stated. The general duty to register a compulsory-age child applies to every child living in Israel, so they are included"
+  - fact: applies_if
+    issue: "age cut-off conflict (education C1). The law (s.11) and Kol Zchut use 31 December of the school year; NBN's 2022 guide says the Hebrew date 1 Tevet. The law wins; NBN looks outdated"
+    values:
+      - { value: "age counts if reached before 31 December of the school year", source: law_compulsory_education }
+      - { value: "cut-off is the Hebrew date 1 Tevet", source: nbn_school_system_guide }
+  - fact: applies_if
+    issue: "age_on uses a school year starting 1 September. No fetched source states the school year's start date directly; the closest sourced reference is the MoE olim circular's arrival periods of 1 September to 31 August (education S10) and the daycare age date of 1 September (education S19, Kol Zchut)"
+  - fact: cost
+    issue: "related figures disagree (education C3, not strictly the same rule): Kol Zchut and the law say registration and compulsory education are free; NBN (undated) mentions a 400-450 NIS yearly fee for compulsory kindergarten; Tel Aviv-Yafo charges no fee for kindergarten itself but about 49 NIS insurance and about 670 NIS a year for culture basket and extra studies (per municipality). NBN's figure looks stale. No amount is shown to the user"
+    values:
+      - { value: "registration free; no advance fee", source: kz_register_gan }
+      - { value: "400-450 NIS yearly fee for Gan Chova", source: nbn_school_registration }
+      - { value: "no fee for gan; insurance 49 NIS and about 670 NIS a year for extras", source: ta_kindergartens_en }
+  - fact: notes_if
+    issue: "Jerusalem's registration details are TODO: jerusalem.muni.il and its archive snapshots answered with a bot challenge (403)"
+  - fact: steps
+    issue: "the class-placement rule (exception only for grades 11-12) is from the MoE 2025/26 circular only; the 2024/25 circular allowed it for grade 11 only. No fetched source says what happens if a family arrives without a permanent address"
