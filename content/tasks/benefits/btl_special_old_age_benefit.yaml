@@ -1,0 +1,138 @@
+# Facts from docs/research/bituach-leumi.md (btl_special_old_age_benefit F1-F12; returning-resident
+# F6 is out of scope). btl_notify_travel_abroad is folded in as a note (inventory).
+id: btl_special_old_age_benefit
+title: { en: "Claim the special old-age benefit (olim who arrive above the age limit)" }
+category: benefits
+summary:
+  en: "Men who first come to live in Israel after age 62, and women who come after their retirement age (62 to 65 depending on birth year), are not covered by Bituach Leumi's old-age insurance. They can claim a means-tested special old-age benefit instead. It is paid only from the month you claim it, so claim as soon as you can."
+steps:
+  - { en: "Fill in Bituach Leumi's claim form for the special old-age benefit. The claim for income supplement is an appendix to the same form." }
+  - { en: "Attach your Teudat Oleh and the supporting documents the form lists. Kol Zchut mentions payslips or employer certificates (especially for the 2 years before the claim), your employer's confirmation that you stopped or reduced work, a rental contract if you rent out property, interest or dividend statements, and for a child over 18, proof of studies or service." }
+  - { en: "Send the claim through Bituach Leumi's online send-documents service, or hand it in at your nearest branch (also by post, fax or the branch drop box)." }
+# Ages at first becoming resident (= arrival, docs/research/questions.md age table):
+#   men: after 62 (National Insurance Law Table A1 Part C; BTL; Kol Zchut; NBN). Completed age
+#   62 or more is used: "after age 62" means past the 62nd birthday.
+#   women: after their retirement age, by birth year (Kol Zchut table, single source): born up to
+#   1959 -> 62; 1960 -> 62y4m; 1961 -> 62y8m; 1962 -> 63; 1963 -> 63y3m; 1964 -> 63y6m;
+#   1965 -> 63y9m; 1966 -> 64; 1967 -> 64y3m; 1968 -> 64y6m; 1969 -> 64y9m; 1970+ -> 65.
+#   The rule uses the whole-year part of each threshold, so women a few months short of their
+#   exact retirement age are included (the summary gives the exact rule).
+# Status: BTL speaks of new immigrants; whether ezrach oleh and katin chozer (a former resident as a
+# child) count as first becoming resident is not stated. Included and flagged.
+age_on: arrival
+applies_if:
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    - or:
+        - and:
+            - { "==": [{ "var": "sex" }, "male"] }
+            - { ">=": [{ "var": "age" }, 62] }
+        - and:
+            - { "==": [{ "var": "sex" }, "female"] }
+            - or:
+                - and: [{ "<=": [{ "var": "birth_year" }, 1961] }, { ">=": [{ "var": "age" }, 62] }]
+                - and: [{ "<=": [1962, { "var": "birth_year" }, 1965] }, { ">=": [{ "var": "age" }, 63] }]
+                - and: [{ "<=": [1966, { "var": "birth_year" }, 1969] }, { ">=": [{ "var": "age" }, 64] }]
+                - and: [{ ">=": [{ "var": "birth_year" }, 1970] }, { ">=": [{ "var": "age" }, 65] }]
+priority: critical
+# Paid from the 1st of the month the claim is filed, with no back pay (BTL Hebrew and English;
+# Kol Zchut): every month of delay is lost. The 0-30 day window is our reading of "claim as soon
+# as eligible".
+timing:
+  anchor: arrival
+  offset_days: { from: 0, to: 30 }
+  hard_deadline: true
+requires: []
+documents: [doc_teudat_oleh]
+where:
+  office: { en: "Bituach Leumi's online send-documents service, or your nearest Bituach Leumi branch" }
+  online_url: "https://www.btl.gov.il/benefits/old_age/Pages/%d7%92%d7%9e%d7%9c%d7%aa%20%d7%96%d7%a7%d7%a0%d7%94%20%d7%9e%d7%99%d7%95%d7%97%d7%93%d7%aa.aspx"
+notes_if:
+  - when: true
+    text: { en: "The benefit is means-tested even past the age at which the regular old-age pension has no income test. In 2026, work income before age 70 must be under NIS 10,113 a month for a single person or NIS 13,484 for a couple (three times those amounts from 70), and other income of you and your partner must not exceed the benefit plus income supplement. The absorption basket and dmei kiyum do not count as income." }
+  - when: true
+    text: { en: "You qualify only if neither you nor your partner receives a Bituach Leumi pension (for men there are some exceptions when the partner receives an old-age or work-disability pension). Kol Zchut says a married woman whose husband gets no pension qualifies from age 70." }
+  - when: true
+    text: { en: "The benefit is paid on the 28th of each month. Health insurance contributions are deducted from it." }
+  - when: true
+    text: { en: "Tell Bituach Leumi when you go abroad. Kol Zchut says the benefit continues only for the month you leave and the following month. NBN advises telling Bituach Leumi before any trip of a month or more." }
+  - when: true
+    text: { en: "If you were insured in a country that has a social security agreement with Israel, ask Bituach Leumi's foreign relations department to assess your rights under the agreement. NBN says the claim form may be mailed to you automatically, whether or not you qualify." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: btl_special_old_age
+    url: "https://www.btl.gov.il/benefits/old_age/Pages/%d7%92%d7%9e%d7%9c%d7%aa%20%d7%96%d7%a7%d7%a0%d7%94%20%d7%9e%d7%99%d7%95%d7%97%d7%93%d7%aa.aspx"
+    title: "גמלת אזרח ותיק מיוחדת לעולה חדש ותושב חוזר"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+    translation_url: "https://www.btl.gov.il/English%20Homepage/Benefits/Old%20Age%20Insurance/Pages/Specialold-agebenefit.aspx"
+  - id: btl_special_old_age_en
+    url: "https://www.btl.gov.il/English%20Homepage/Benefits/Old%20Age%20Insurance/Pages/Specialold-agebenefit.aspx"
+    title: "Special old-age benefit for new immigrant and returning resident"
+    publisher: btl
+    kind: official
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+  - id: kz_special_old_age
+    url: "https://www.kolzchut.org.il/he/%D7%92%D7%9E%D7%9C%D7%AA_%D7%96%D7%99%D7%A7%D7%A0%D7%94_%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%AA_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%95%D7%9C%D7%AA%D7%95%D7%A9%D7%91%D7%99%D7%9D_%D7%97%D7%95%D7%96%D7%A8%D7%99%D7%9D"
+    title: "גמלת זיקנה מיוחדת לעולים ולתושבים חוזרים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-11-18
+    fetched: 2026-12-09
+  - id: kz_old_age_eligibility
+    url: "https://www.kolzchut.org.il/he/%D7%AA%D7%A0%D7%90%D7%99_%D7%96%D7%9B%D7%90%D7%95%D7%AA_%D7%9C%D7%A7%D7%A6%D7%91%D7%AA_%D7%96%D7%99%D7%A7%D7%A0%D7%94"
+    title: "תנאי זכאות לקצבת זיקנה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-09-22
+    fetched: 2026-12-09
+  - id: national_insurance_law
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%94%D7%9C%D7%90%D7%95%D7%9E%D7%99"
+    title: "חוק הביטוח הלאומי [נוסח משולב], התשנ\"ה-1995 (Table A1)"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: nbn_bituach_leumi
+    url: "https://www.nbn.org.il/life-in-israel/government-services/bituach-leumi/bituach-leumi/"
+    title: "Bituach Leumi"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-05-09
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [national_insurance_law, btl_special_old_age, btl_special_old_age_en, kz_special_old_age, kz_old_age_eligibility, nbn_bituach_leumi]
+  timing: [btl_special_old_age, btl_special_old_age_en, kz_special_old_age]
+  steps: [btl_special_old_age, btl_special_old_age_en, kz_special_old_age]
+  documents: [btl_special_old_age, btl_special_old_age_en, kz_special_old_age]
+  where: [btl_special_old_age, btl_special_old_age_en, kz_special_old_age]
+  notes_if: [btl_special_old_age, btl_special_old_age_en, kz_special_old_age, kz_old_age_eligibility, nbn_bituach_leumi]
+notes_for_review:
+  - fact: applies_if
+    issue: "the women's retirement age per birth year is Kol Zchut only; the law copy read (Table A1 Part A) stops at births to December 1955 and the Retirement Age Law was not fetched"
+    values:
+      - { value: "born up to 1959: 62; 1960: 62y4m ... 1970+: 65", source: kz_special_old_age }
+  - fact: applies_if
+    issue: "wording of the men's limit differs: the law says above 62, NBN says 62 and beyond. The rule uses completed age 62 or more"
+    values:
+      - { value: "first became resident above age 62", source: national_insurance_law }
+      - { value: "62 and beyond", source: nbn_bituach_leumi }
+  - fact: applies_if
+    issue: "no source says whether ezrach oleh and katin chozer count as first becoming resident after the age limit (katin chozer were residents as children); included pending review"
+  - fact: steps
+    issue: "the supporting-document list (payslips, employer confirmation, rental contract, interest statements, child's studies) is Kol Zchut only"
+  - fact: timing
+    issue: "the 0-30 day window is our reading of 'claim as soon as eligible'; the no-back-pay rule itself is BTL + Kol Zchut"
+  - fact: notes_if
+    issue: "the 2026 income caps change yearly; 'married woman from 70' and 'paid only for the month of departure and the next' are Kol Zchut only; the 1-month travel advice and the automatic mailing of the form are NBN only"

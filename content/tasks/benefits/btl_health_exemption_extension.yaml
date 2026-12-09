@@ -1,0 +1,135 @@
+# Facts from docs/research/bituach-leumi.md (btl_contribution_exemption_first_year F1-F5) and
+# docs/research/health.md (health_tax_exemption_extension F1-F5), merged per the inventory
+# reconciliation. No receives_dmei_kiyum question: the rule is moia_dmei_kiyum's condition and the
+# timing anchors on task:moia_dmei_kiyum. The automatic 12-month national insurance exemption is
+# a note.
+id: btl_health_exemption_extension
+title: { en: "Send proof of dmei kiyum to Bituach Leumi to extend your health-insurance exemption" }
+category: benefits
+summary:
+  en: "If you have no income (or less than NIS 688 a month in 2026), you pay no health insurance contributions for your first 6 months. The exemption can be extended for up to 6 more months, but only for months in which the Ministry of Aliyah pays you dmei kiyum, and only if you send Bituach Leumi proof of it."
+steps:
+  - { en: "Once the Ministry of Aliyah starts paying you dmei kiyum, get proof of the payments." }
+  - { en: "Send the proof to the collection department of your nearest Bituach Leumi branch, or upload it with Bituach Leumi's online send-documents service." }
+# Same condition as moia_dmei_kiyum (inventory reconciliation). The exemption covers olim with no
+# income or income under NIS 688/month (BTL Hebrew olim page; Kol Zchut); BTL's English page asks
+# ezrach oleh and katin chozer for their MoIA certificate to apply the oleh exemption.
+# Age: as moia_dmei_kiyum (below retirement age when applying; 67 as inclusive upper bound, NBN).
+age_on: window_start
+applies_if:
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    - { "in": ["not_working", { "var": "work_situation" }] }
+    - { "<": [{ "var": "age" }, 67] }
+priority: important
+# The health exemption is 6 months from the aliyah date, extended only for months with dmei kiyum
+# (BTL; Kol Zchut; NBN timetable). Send proof once dmei kiyum starts; the 0-30 day window after
+# the dmei kiyum application is our reading.
+timing:
+  anchor: task:moia_dmei_kiyum
+  offset_days: { from: 0, to: 30 }
+  hard_deadline: false
+requires: []
+documents: [doc_proof_of_dmei_kiyum]
+where:
+  office: { en: "The collection department of your nearest Bituach Leumi branch, or Bituach Leumi's online send-documents service" }
+notes_if:
+  - when: true
+    text: { en: "Without dmei kiyum, the free health insurance ends after 6 months. If you still have no work and no income, you then report to Bituach Leumi and pay the minimum contribution (see the task about reporting that you are not working)." }
+  - when: true
+    text: { en: "Your national insurance exemption is separate and automatic: by law, olim with income under the threshold pay no national insurance contributions for up to 12 months from aliyah. Kol Zchut describes it as 6 months plus 6 with dmei kiyum; the law and Bituach Leumi say 12 months." }
+  - when: { ">=": [{ "var": "age" }, 62] }
+    text: { en: "According to Kol Zchut, if you first became an Israeli resident after age 62, you pay no national insurance contributions at all, but you still owe health insurance contributions." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: btl_olim_registration
+    url: "https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/rishum.aspx"
+    title: "רישום לקופת חולים ותשלום דמי ביטוח (עולים חדשים)"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+    translation_url: "https://www.btl.gov.il/English%20Homepage/%D7%9E%D7%99%D7%93%D7%A2%20%D7%9C%D7%A7%D7%94%D7%9C%20%D7%99%D7%A2%D7%93/NewOlim/Pages/HMO_Contributions.aspx"
+  - id: btl_faq_oleh_health
+    url: "https://www.btl.gov.il/About/faq/bituhachBriuut/Pages/sheela14.aspx"
+    title: "אני עולה חדש, האם עליי לשלם דמי ביטוח בריאות?"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+    translation_url: "https://www.btl.gov.il/English%20Homepage/About/Frequent_questions/Health-Insurance/Pages/sheela14.aspx"
+  - id: btl_who_is_exempt_en
+    url: "https://www.btl.gov.il/English%20Homepage/Insurance/National%20Insurance/Pages/Whoisexempt.aspx"
+    title: "Who is exempt from paying national insurance contributions"
+    publisher: btl
+    kind: official
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+  - id: kz_ni_exemption
+    url: "https://www.kolzchut.org.il/he/%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%93%D7%9E%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99"
+    title: "פטור מתשלום דמי ביטוח לאומי"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-06-03
+    fetched: 2026-12-09
+  - id: kz_health_insurance
+    url: "https://www.kolzchut.org.il/he/%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA"
+    title: "ביטוח בריאות"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-03-02
+    fetched: 2026-12-09
+  - id: national_insurance_law
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%94%D7%9C%D7%90%D7%95%D7%9E%D7%99"
+    title: "חוק הביטוח הלאומי [נוסח משולב], התשנ\"ה-1995 (sec. 351)"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: nbn_benefits_timetable
+    url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/timetable-of-aliyah-benefits-for-olim-chadashim/"
+    title: "Timetable of Aliyah Benefits"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-06-29
+    fetched: 2026-12-09
+  - id: nbn_sal_klita_calculator
+    url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/sal-klita-calculator/"
+    title: "Sal Klita Calculator"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-03-18
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [btl_olim_registration, btl_faq_oleh_health, btl_who_is_exempt_en, kz_health_insurance, kz_ni_exemption, nbn_benefits_timetable, nbn_sal_klita_calculator]
+  timing: [btl_olim_registration, btl_faq_oleh_health, kz_health_insurance, nbn_benefits_timetable]
+  steps: [btl_olim_registration, kz_ni_exemption]
+  documents: [btl_olim_registration, kz_ni_exemption]
+  where: [btl_olim_registration, kz_ni_exemption]
+  notes_if: [national_insurance_law, btl_olim_registration, btl_who_is_exempt_en, kz_ni_exemption, kz_health_insurance, nbn_benefits_timetable]
+notes_for_review:
+  - fact: timing
+    issue: "sources count the 6-month health exemption from different dates (differs only for people who got status in Israel). BTL is followed. The 0-30 day window after the dmei kiyum application is our reading"
+    values:
+      - { value: "6 months from the aliyah date", source: btl_olim_registration }
+      - { value: "6 months from the day oleh status was received", source: kz_health_insurance }
+  - fact: notes_if
+    issue: "sources disagree on the length of the national insurance exemption. The law wins (12 months) but the conflict is kept and shown"
+    values:
+      - { value: "12 months from aliyah", source: national_insurance_law }
+      - { value: "12 months from aliyah", source: btl_olim_registration }
+      - { value: "6 months, extendable by 6 with dmei kiyum", source: kz_ni_exemption }
+  - fact: notes_if
+    issue: "'no national insurance contributions after arriving above 62' is Kol Zchut only on this exact point (consistent with the law's old-age table). The age is measured on the window start, not arrival, as an approximation"
+  - fact: applies_if
+    issue: "the rule copies moia_dmei_kiyum's condition, including its retirement-age bound (67, NBN) and its open EO/KC question; the NIS 688 threshold is a 2026 figure and changes yearly"

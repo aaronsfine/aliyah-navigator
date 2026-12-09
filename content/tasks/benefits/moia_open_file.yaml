@@ -1,0 +1,96 @@
+# Facts from docs/research/aliyah-ministry.md (moia_open_file F1-F8). Anchored on
+# task:banking_open_account (inventory reconciliation: the bank stamps the form MoIA needs).
+id: moia_open_file
+title: { en: "Open your file at the local Ministry of Aliyah branch" }
+category: benefits
+summary:
+  en: "After you open your Israeli bank account, you meet the Ministry of Aliyah and Integration at your local branch. You give them your bank details so your absorption basket can be paid, and you hear about your payment dates, ulpan and local services."
+steps:
+  - { en: "Book an appointment at your local Ministry of Aliyah branch by phone at *2994. NBN says appointments are not booked through the MyVisit site." }
+  - { en: "Come once per family: both spouses attend, children do not need to come." }
+  - { en: "Bring your Teudat Oleh or Teudat Zakaut, your Teudat Zehut, and the Note of Future Bank Account form that the bank stamped when you opened your account." }
+  - { en: "At the meeting you get the dates of your absorption basket payments, information about ulpan and a referral, and information about local services." }
+  - { en: "If your bank details change later, tell the Ministry of Aliyah straight away. Kol Zchut advises not changing your account in the first years." }
+# All three v1 statuses get a Teudat Oleh or Teudat Zakaut and open a file (NBN post-aliyah guide;
+# Kol Zchut "sal klita"; MoIA absorption basket booklet). not_covered selects nothing.
+applies_if: { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+priority: important
+# No official deadline. Sources say to open the account and give MoIA the details in the first
+# days after arrival; the 0-14 day window after the bank account is our reading (notes_for_review).
+timing:
+  anchor: task:banking_open_account
+  offset_days: { from: 0, to: 14 }
+  hard_deadline: false
+requires: []
+documents: [doc_teudat_oleh, doc_note_of_future_bank_account]
+where:
+  office: { en: "Your local Ministry of Aliyah and Integration branch. Information centre: *2994 or 03-9733333, Sunday to Thursday 8:30-16:00, in Hebrew, Russian, English, French, Spanish, Portuguese and Amharic." }
+  appointment_required: true
+notes_if:
+  - when: { "==": [{ "var": "status_in_israel" }, true] }
+    text: { en: "If you received your status in Israel (for example as a former A-1 holder), you collect your Teudat Oleh or Teudat Zakaut itself at this meeting. You did not get the Note of Future Bank Account at the airport." }
+  - when: { "in": [{ "var": "aliyah_basis" }, ["ezrach_oleh", "katin_chozer"]] }
+    text: { en: "Ezrach oleh and katin chozer: also bring your Israeli passport." }
+  - when: { "or": [{ "==": [{ "var": "aliyah_basis" }, "katin_chozer"] }, { "==": [{ "var": "status_in_israel" }, true] }] }
+    text: { en: "Katin chozer and former A-1 holders: also bring passport photos. If your status was not approved abroad by the Jewish Agency, bring a Population Authority printout of your entries to and exits from Israel." }
+  - when: { "==": [{ "var": "marital_status" }, "married"] }
+    text: { en: "If your spouse is an Israeli, a veteran oleh or a returning resident, they can be added to a joint Teudat Oleh at this meeting." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: nbn_post_aliyah_guides
+    url: "https://www.nbn.org.il/making-aliyah/the-aliyah-process/post-aliyah-guides/"
+    title: "Your First Steps After Making Aliyah"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+  - id: kz_sal_klita
+    url: "https://www.kolzchut.org.il/he/%D7%A1%D7%9C_%D7%A7%D7%9C%D7%99%D7%98%D7%94"
+    title: "סל קליטה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-10-21
+    fetched: 2026-12-09
+  - id: kz_moia
+    url: "https://www.kolzchut.org.il/he/%D7%9E%D7%A9%D7%A8%D7%93_%D7%94%D7%A2%D7%9C%D7%99%D7%99%D7%94_%D7%95%D7%94%D7%A7%D7%9C%D7%99%D7%98%D7%94"
+    title: "משרד העלייה והקליטה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-08-14
+    fetched: 2026-12-09
+  - id: moia_absorption_basket_booklet
+    url: "https://web.archive.org/web/20261008024008id_/https://www.gov.il/BlobFolder/generalpage/firststeps_guides_tuota/he/SAL_KLITA_eng_WEB.pdf"
+    title: "The Absorption Basket (booklet, 21st edition)"
+    publisher: gov_aliyah
+    kind: official
+    language: en
+    last_updated: 2026-10-08
+    fetched: 2026-12-09
+    archived_from: "https://www.gov.il/BlobFolder/generalpage/firststeps_guides_tuota/he/SAL_KLITA_eng_WEB.pdf"
+fact_sources:
+  applies_if: [kz_sal_klita, moia_absorption_basket_booklet, nbn_post_aliyah_guides]
+  timing: [kz_sal_klita, moia_absorption_basket_booklet, nbn_post_aliyah_guides]
+  steps: [nbn_post_aliyah_guides, kz_sal_klita, moia_absorption_basket_booklet, kz_moia]
+  documents: [nbn_post_aliyah_guides, moia_absorption_basket_booklet]
+  where: [kz_moia, moia_absorption_basket_booklet, nbn_post_aliyah_guides]
+  notes_if: [nbn_post_aliyah_guides]
+notes_for_review:
+  - fact: timing
+    issue: "no source gives a deadline for the first MoIA meeting; sources say only 'in the first days after arrival'. The 0-14 day window after opening the bank account is our reading"
+  - fact: steps
+    issue: "booking by *2994 (not MyVisit), one appointment per family and the content of the meeting are NBN only; the gov.il appointment page is unfetchable"
+    values:
+      - { value: "book by *2994, not via MyVisit; one appointment per family; both spouses attend", source: nbn_post_aliyah_guides }
+  - fact: documents
+    issue: "the full document list is NBN only; the booklet confirms only the bank-form requirement"
+  - fact: where
+    issue: "appointment_required rests on NBN only; the opening hours and languages are Kol Zchut only (the booklet confirms the phone number); the branch list on gov.il is unfetchable"
+  - fact: notes_if
+    issue: "the extra documents for EO/KC/former A-1 and the joint Teudat Oleh for a spouse are NBN only"
+  - fact: applies_if
+    issue: "the English booklet is not a Hebrew official page; no law or Hebrew official source confirms which statuses open a file (gov.il eligibility definitions unfetchable)"

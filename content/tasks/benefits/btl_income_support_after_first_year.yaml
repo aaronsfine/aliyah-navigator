@@ -1,0 +1,141 @@
+# Facts from docs/research/bituach-leumi.md (btl_income_support_after_first_year F1-F6; returning
+# residents F4 are out of scope). btl_unemployment_eligibility is folded in as a note (inventory).
+id: btl_income_support_after_first_year
+title: { en: "Check eligibility for Bituach Leumi income support after 12 months" }
+category: benefits
+summary:
+  en: "The Ministry of Aliyah's dmei kiyum ends after your first year. After that, if you have little or no income, Bituach Leumi's income support (havtachat hachnasa) may apply. Olim can qualify after 12 months in Israel instead of the usual 24, as long as less than 5 years have passed since aliyah."
+steps:
+  - { en: "Check the conditions: age 20 or over, an income and assets test, and usually registering with the Employment Service (some people are exempt). Couples must both meet the conditions." }
+  - { en: "Submit an income-support claim to Bituach Leumi at your nearest branch." }
+  - { en: "TODO: the income-support claim form and how olim submit it (the general claim procedure was not researched)" }
+# Status: BTL's olim page speaks of olim; whether ezrach oleh and katin chozer use the 12-month
+# olim rule is not stated. Included and flagged.
+# Age 20+, measured when claiming (month 12): Kol Zchut (bituach-leumi S25), single source;
+# docs/research/questions.md age table.
+age_on: window_start
+applies_if:
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    - { "in": ["not_working", { "var": "work_situation" }] }
+    - { ">=": [{ "var": "age" }, 20] }
+priority: important
+# 12 months in Israel (not necessarily in a row), less than 5 years since aliyah (BTL Hebrew and
+# English; Kol Zchut). Shown at month 12, when MoIA dmei kiyum ends (NBN; Kol Zchut).
+timing:
+  anchor: arrival
+  offset_days: { from: 365, to: 395 }
+  hard_deadline: false
+requires: []
+documents: []
+notes_if:
+  - when: true
+    text: { en: "The 12 months in Israel do not have to be in a row. After 5 years from aliyah, olim with 12 months in Israel qualify only if they are single parents, separated from their partner, ill, pregnant, living in an institution or in drug rehabilitation; otherwise the general rule of 24 months in a row applies. NBN says the support is granted case by case." }
+  - when: true
+    text: { en: "Unemployment benefit (dmei avtala) has no special rule for olim. It needs 12 calendar months of insured work within the 18 months before you stop working (even one day worked counts for that month), so in practice you need about a year of work in Israel first. Self-employed people are not insured for unemployment." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: btl_olim_income_support
+    url: "https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/havtachtHacnasa.aspx"
+    title: "הבטחת הכנסה (עולים חדשים)"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+    translation_url: "https://www.btl.gov.il/English%20Homepage/%d7%9e%d7%99%d7%93%d7%a2%20%d7%9c%d7%a7%d7%94%d7%9c%20%d7%99%d7%a2%d7%93/NewOlim/Pages/IncomeSupport.aspx"
+  - id: btl_olim_income_support_en
+    url: "https://www.btl.gov.il/English%20Homepage/%d7%9e%d7%99%d7%93%d7%a2%20%d7%9c%d7%a7%d7%94%d7%9c%20%d7%99%d7%a2%d7%93/NewOlim/Pages/IncomeSupport.aspx"
+    title: "Income support - New Olim"
+    publisher: btl
+    kind: official
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+  - id: btl_returning_resident_income_support
+    url: "https://www.btl.gov.il/Audience/toshavChozer/Pages/havtachatHachnasa.aspx"
+    title: "קצבת הבטחת הכנסה לתושב חוזר"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: btl_unemployment_eligibility
+    url: "https://www.btl.gov.il/benefits/Unemployment/Pages/zakaut.aspx"
+    title: "תנאי הזכאות - אבטלה"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+    translation_url: "https://www.btl.gov.il/English%20Homepage/Benefits/Unemployment%20Insurance/Pages/Conditionsofeligibility.aspx"
+  - id: kz_income_support_eligibility
+    url: "https://www.kolzchut.org.il/he/%D7%96%D7%9B%D7%90%D7%95%D7%AA_%D7%9C%D7%92%D7%9E%D7%9C%D7%AA_%D7%94%D7%91%D7%98%D7%97%D7%AA_%D7%94%D7%9B%D7%A0%D7%A1%D7%94"
+    title: "זכאות לגמלת הבטחת הכנסה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-09-14
+    fetched: 2026-12-09
+  - id: kz_unemployment
+    url: "https://www.kolzchut.org.il/he/%D7%93%D7%9E%D7%99_%D7%90%D7%91%D7%98%D7%9C%D7%94"
+    title: "דמי אבטלה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-10-21
+    fetched: 2026-12-09
+  - id: national_insurance_law
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%94%D7%9C%D7%90%D7%95%D7%9E%D7%99"
+    title: "חוק הביטוח הלאומי [נוסח משולב], התשנ\"ה-1995 (sec. 161)"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: nbn_benefits_timetable
+    url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/timetable-of-aliyah-benefits-for-olim-chadashim/"
+    title: "Timetable of Aliyah Benefits"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-06-29
+    fetched: 2026-12-09
+  - id: nbn_unemployment_new_olim
+    url: "https://www.nbn.org.il/life-in-israel/employment/employee-rights-and-benefits/unemployment-benefits-for-new-olim/"
+    title: "Unemployment Benefits for New Olim"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-06-01
+    fetched: 2026-12-09
+  - id: nbn_unemployment_procedures
+    url: "https://www.nbn.org.il/life-in-israel/employment/employee-rights-and-benefits/unemployment-procedures/"
+    title: "Unemployment Procedures"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-09-14
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [btl_olim_income_support, btl_olim_income_support_en, kz_income_support_eligibility]
+  timing: [btl_olim_income_support, kz_income_support_eligibility, nbn_benefits_timetable, nbn_unemployment_new_olim]
+  steps: [kz_income_support_eligibility, btl_returning_resident_income_support]
+  notes_if: [btl_olim_income_support, btl_olim_income_support_en, kz_income_support_eligibility, nbn_unemployment_new_olim, national_insurance_law, btl_unemployment_eligibility, kz_unemployment, nbn_unemployment_procedures]
+notes_for_review:
+  - fact: steps
+    issue: "the claim procedure for olim was not researched; only BTL's returning-resident page says to submit the claim at a branch. The age 20+, Employment Service and income/assets conditions are Kol Zchut only"
+  - fact: applies_if
+    issue: "age 20+ is Kol Zchut only; no source says whether ezrach oleh and katin chozer use the olim 12-month rule; low earners who work may also qualify but are not selected (no income question)"
+    values:
+      - { value: "age 20+", source: kz_income_support_eligibility }
+  - fact: notes_if
+    issue: "sources disagree on the unemployment qualifying period. The law wins (12 calendar months in the last 18); NBN's wording looks like an older rule"
+    values:
+      - { value: "12 calendar months with contributions in the 18 months before; a partial month counts", source: national_insurance_law }
+      - { value: "12 calendar months with contributions in the 18 months before", source: btl_unemployment_eligibility }
+      - { value: "12 consecutive months, or 300 days within 18 months", source: nbn_unemployment_procedures }
+  - fact: notes_if
+    issue: "'granted case by case' is NBN only"

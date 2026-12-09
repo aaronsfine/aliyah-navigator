@@ -1,0 +1,157 @@
+# Facts from docs/research/aliyah-ministry.md (moia_dmei_kiyum F1-F12). btl_unemployment_eligibility
+# (bituach-leumi) is folded in as a note (inventory). Amounts are left out: the only figures are
+# Kol Zchut's 2021 amounts and NBN's undated chart, which disagree (notes_for_review).
+id: moia_dmei_kiyum
+title: { en: "Apply for income support (dmei kiyum) for months 7-12 if you are not working" }
+category: benefits
+summary:
+  en: "In the second half of your first year, after the absorption basket ends, the Ministry of Aliyah can pay income support (dmei kiyum) to olim who are not working or earn very little. It is not automatic: you apply through your absorption counsellor, and you should do it in month 7."
+steps:
+  - { en: "In your 7th month after aliyah, contact your personal absorption counsellor at your local Ministry of Aliyah branch and ask to apply for dmei kiyum." }
+  - { en: "Bring your Teudat Zehut and your Teudat Oleh. Single parents: the Teudat Oleh should list your children. If you own a car, bring Bituach Leumi's mobility-allowance approval." }
+  - { en: "According to NBN, check in with your counsellor every month while you receive it." }
+# Status: the sources speak of olim in their first year and do not say whether ezrach oleh and
+# katin chozer are covered; included and flagged (brief rule). Not working: Kol Zchut, NBN, booklet.
+# Age: below retirement age, measured when applying (month 7): docs/research/questions.md age
+# table (Kol Zchut, single source). 67 is the men's retirement age given by NBN (sal-klita
+# calculator); it is used as the upper bound so that nobody below retirement age is left out.
+age_on: window_start
+applies_if:
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    - { "in": ["not_working", { "var": "work_situation" }] }
+    - { "<": [{ "var": "age" }, 67] }
+priority: critical
+# Months 7-12 after aliyah, only after the basket ends (Kol Zchut, booklet, NBN). Deadline
+# conflict: NBN says it is not paid retroactively (apply in month 7); Kol Zchut says a late
+# application may get one month back. The earliest date is used (WRITING.md, deadline conflicts).
+timing:
+  anchor: arrival
+  offset_days: { from: 182, to: 212 }
+  hard_deadline: true
+requires: []
+documents: [doc_teudat_oleh]
+where:
+  office: { en: "Your personal absorption counsellor at your local Ministry of Aliyah and Integration branch" }
+notes_if:
+  - when: true
+    text: { en: "Deadline: NBN says dmei kiyum is not paid for months before you apply, so apply in month 7. Kol Zchut says a late application may still get one month back if your counsellor recommends it, so the real limit may be a month later. Apply as early as you can." }
+  - when: true
+    text: { en: "It is not paid to people at retirement age, to students in academic programmes, or (according to NBN) to people whose spouse earns more than the minimum wage. It is paid only in your first year." }
+  - when: { ">=": [{ "var": "age" }, 55] }
+    text: { en: "Kol Zchut describes a pre-retirement group (women 55-60, men 60-65) who can get it if neither spouse works or is in a course, they get no help from entrepreneur funds, and they have no car unless they receive Bituach Leumi's mobility allowance." }
+  - when: true
+    text: { en: "Single parents (from 18 to retirement age, youngest child up to 7 living with them) have their own group with its own conditions; ask your counsellor. NBN says women who give birth in the first year can receive it from month 7 or from the birth, whichever is later, until month 12, and olim still in their first ulpan when the second year starts may have it extended while they attend." }
+  - when: true
+    text: { en: "If you do not receive an absorption basket, you may be eligible from the start rather than from month 7. Ask your counsellor." }
+  - when: true
+    text: { en: "After month 12, check whether you qualify for Bituach Leumi income support instead. Bituach Leumi's unemployment benefit has no special rule for olim: it needs 12 months of insured work in Israel within the last 18 months." }
+  - when: true
+    text: { en: "In a crisis, you can also ask your counsellor about a one-off grant from the district manager's fund." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: kz_dmei_kiyum_under_65
+    url: "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%94%D7%91%D7%98%D7%97%D7%AA_%D7%A7%D7%99%D7%95%D7%9D_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%9E%D7%AA%D7%97%D7%AA_%D7%9C%D7%92%D7%99%D7%9C_65"
+    title: "תשלום הבטחת קיום לעולים מתחת לגיל 65"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-03-02
+    fetched: 2026-12-09
+  - id: kz_dmei_kiyum_single_parent
+    url: "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%94%D7%91%D7%98%D7%97%D7%AA_%D7%A7%D7%99%D7%95%D7%9D_%D7%9C%D7%9E%D7%A9%D7%A4%D7%97%D7%95%D7%AA_%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%A9%D7%91%D7%A8%D7%90%D7%A9%D7%9F_%D7%94%D7%95%D7%A8%D7%94_%D7%A2%D7%A6%D7%9E%D7%90%D7%99_(%D7%9E%D7%A9%D7%A4%D7%97%D7%95%D7%AA_%D7%97%D7%93_%D7%94%D7%95%D7%A8%D7%99%D7%95%D7%AA)"
+    title: "תשלום הבטחת קיום למשפחות עולים שבראשן הורה עצמאי (משפחות חד הוריות)"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-03-02
+    fetched: 2026-12-09
+  - id: kz_sal_klita
+    url: "https://www.kolzchut.org.il/he/%D7%A1%D7%9C_%D7%A7%D7%9C%D7%99%D7%98%D7%94"
+    title: "סל קליטה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-10-21
+    fetched: 2026-12-09
+  - id: kz_unemployment
+    url: "https://www.kolzchut.org.il/he/%D7%93%D7%9E%D7%99_%D7%90%D7%91%D7%98%D7%9C%D7%94"
+    title: "דמי אבטלה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-10-21
+    fetched: 2026-12-09
+  - id: moia_absorption_basket_booklet
+    url: "https://web.archive.org/web/20261008024008id_/https://www.gov.il/BlobFolder/generalpage/firststeps_guides_tuota/he/SAL_KLITA_eng_WEB.pdf"
+    title: "The Absorption Basket (booklet, 21st edition)"
+    publisher: gov_aliyah
+    kind: official
+    language: en
+    last_updated: 2026-10-08
+    fetched: 2026-12-09
+    archived_from: "https://www.gov.il/BlobFolder/generalpage/firststeps_guides_tuota/he/SAL_KLITA_eng_WEB.pdf"
+  - id: nbn_unemployment_new_olim
+    url: "https://www.nbn.org.il/life-in-israel/employment/employee-rights-and-benefits/unemployment-benefits-for-new-olim/"
+    title: "Unemployment Benefits for New Olim"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2025-07-28
+    fetched: 2026-12-09
+  - id: nbn_sal_klita_calculator
+    url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/sal-klita-calculator/"
+    title: "Sal Klita Calculator"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-03-18
+    fetched: 2026-12-09
+  - id: btl_unemployment_eligibility
+    url: "https://www.btl.gov.il/benefits/Unemployment/Pages/zakaut.aspx"
+    title: "תנאי הזכאות - אבטלה"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+    translation_url: "https://www.btl.gov.il/English%20Homepage/Benefits/Unemployment%20Insurance/Pages/Conditionsofeligibility.aspx"
+  - id: national_insurance_law
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%94%D7%9C%D7%90%D7%95%D7%9E%D7%99"
+    title: "חוק הביטוח הלאומי [נוסח משולב], התשנ\"ה-1995 (sec. 161)"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [kz_dmei_kiyum_under_65, kz_sal_klita, moia_absorption_basket_booklet, nbn_unemployment_new_olim, nbn_sal_klita_calculator]
+  timing: [kz_sal_klita, moia_absorption_basket_booklet, nbn_unemployment_new_olim, kz_dmei_kiyum_under_65, kz_dmei_kiyum_single_parent]
+  steps: [moia_absorption_basket_booklet, nbn_unemployment_new_olim, kz_dmei_kiyum_under_65, kz_dmei_kiyum_single_parent]
+  documents: [kz_dmei_kiyum_under_65, kz_dmei_kiyum_single_parent]
+  where: [moia_absorption_basket_booklet, nbn_unemployment_new_olim, kz_dmei_kiyum_under_65]
+  notes_if: [kz_dmei_kiyum_under_65, kz_dmei_kiyum_single_parent, kz_sal_klita, kz_unemployment, moia_absorption_basket_booklet, nbn_unemployment_new_olim, btl_unemployment_eligibility, national_insurance_law]
+notes_for_review:
+  - fact: timing
+    issue: "deadline conflict on retroactive payment; the earliest date (apply in month 7) is shown with a note"
+    values:
+      - { value: "not paid retroactively; apply in month 7", source: nbn_unemployment_new_olim }
+      - { value: "a late application may get one retroactive month on the counsellor's recommendation", source: kz_dmei_kiyum_under_65 }
+  - fact: applies_if
+    issue: "no source says whether ezrach oleh and katin chozer are covered; included pending review"
+  - fact: applies_if
+    issue: "the retirement-age limit and the pre-retirement group (women 55-60, men 60-65) are Kol Zchut only (2021 data, page title says 'under 65'); the rule uses 67 (NBN's men's retirement age) as an inclusive upper bound. Low earners below the income ceiling may also qualify but are not selected (no income question)"
+    values:
+      - { value: "olim under 65; pre-retirement group women 55-60, men 60-65", source: kz_dmei_kiyum_under_65 }
+      - { value: "retirement age: men 67, women by birth date", source: nbn_sal_klita_calculator }
+  - fact: documents
+    issue: "the document list is Kol Zchut only"
+  - fact: notes_if
+    issue: "the spouse-income exclusion, the birth rule and the ulpan extension are NBN only; the single-parent group and the crisis grant are Kol Zchut only; 'eligible from the start without a basket' is the booklet only"
+  - fact: amounts
+    issue: "amounts are left out: Kol Zchut's figures are from 2021 and NBN's chart is undated; they disagree. The gov.il tables (income_insurance_needy_tables) are unfetchable"
+    values:
+      - { value: "1,730-4,400 NIS a month (as of 2021); single-parent group 2,897-4,400", source: kz_dmei_kiyum_under_65 }
+      - { value: "1,524 (single, head under 55) to 4,400 NIS (single parent with 2 children, head 55+); income ceilings 2,680-4,836", source: nbn_unemployment_new_olim }

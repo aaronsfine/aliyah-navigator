@@ -1,0 +1,167 @@
+# Facts from docs/research/aliyah-ministry.md (moia_sal_klita F1-F17). Eligibility is derived from
+# aliyah_basis (owner decision, docs/research/questions.md): no basket question, no years-abroad
+# question; the prior-stay rule is a note. btl_notify_travel_abroad (bituach-leumi) is folded in as
+# a note. Basket amounts are not stated as facts: the only official table is the archived 2023
+# booklet with 1 January 2024 figures, and NBN's 2026 table is internally inconsistent (see
+# notes_for_review).
+id: moia_sal_klita
+title: { en: "Receive the absorption basket (sal klita)" }
+category: benefits
+summary:
+  en: "The absorption basket is money from the Ministry of Aliyah and Integration to help you live in your first months. The first part is paid at the airport and the rest is paid into your Israeli bank account in monthly payments over your first half year. The amount depends on your family and your age."
+steps:
+  - { en: "At Ben Gurion airport you receive the first payment: part of it in cash, and the rest by bank transfer once you have given your bank details." }
+  - { en: "Open an Israeli bank account and give the details to the Ministry of Aliyah at your first branch meeting (see the tasks for the bank account and the Ministry of Aliyah file)." }
+  - { en: "Check that the monthly payments arrive in your account over your first 6 months. NBN says they are paid between the 1st and the 15th of each month; before holidays they may come about a week early." }
+  - { en: "If a payment is missing or wrong, contact your local Ministry of Aliyah branch." }
+# All three v1 statuses are tied to the basket: first entry with an oleh visa or recognised as
+# oleh, including ezrach oleh and katin chozer (Kol Zchut "sal klita"; MoIA booklet; NBN
+# calculator). The prior-stay condition is a note, not a rule (owner decision).
+applies_if: { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+# Pre-retirement note: within 5 years of retirement age; men 67, women by birth date 62-65
+# (MoIA booklet; NBN calculator; women's table: Kol Zchut special old-age benefit page). 57 is
+# the lowest age that can be within 5 years. Age measured from status (= arrival).
+age_on: arrival
+priority: critical
+# Payments over the first 6 months after arrival (Kol Zchut, booklet, NBN). No user deadline
+# except for status changers (note below).
+timing:
+  anchor: arrival
+  offset_days: { from: 0, to: 180 }
+  hard_deadline: false
+requires: []
+documents: []
+where:
+  office: { en: "Your local Ministry of Aliyah and Integration branch (for problems with payments)" }
+notes_if:
+  - when: { "==": [{ "var": "status_in_israel" }, true] }
+    text: { en: "If you received oleh status inside Israel, there is no airport payment and the basket does not start by itself. The first payment is a bank deposit arranged at your branch, and you must apply at the branch within one year of getting your status, or you lose it." }
+  - when: true
+    text: { en: "If you lived in Israel before your aliyah, check with your absorption counsellor whether you qualify. The basket is for people who spent at most 24 months in Israel (in a row or in total) in the 3 years before getting status; time in MASA programmes and in the army or national service does not count. Under the ministry's procedure, people who lived in Israel for longer periods in the 7 years before status get less help or none." }
+  - when: { "==": [{ "var": "aliyah_basis" }, "katin_chozer"] }
+    text: { en: "Katin chozer: the 24-month rule does not apply to you. The Ministry of Aliyah booklet allows up to 4 months in Israel per calendar year before status; NBN instead says you must have spent less than one year in Israel before aliyah. Ask your absorption counsellor." }
+  - when: true
+    text: { en: "Leaving Israel stops the payments. They start again only if you come back within the first year after aliyah; if you don't come back within 12 months, you lose the rest. The Ministry of Aliyah booklet and Kol Zchut say to go to your branch with your passport showing the entry stamp, and to expect about 14 days' wait; NBN says the payments restart by themselves 14 days after you return. NBN also advises telling Bituach Leumi before any trip abroad of a month or more." }
+  - when: true
+    text: { en: "The basket includes help with rent for your first 6 months, so there is no separate rent payment in that period." }
+  - when: { "in": [{ "var": "marital_status" }, ["married", "partner_not_married"]] }
+    text: { en: "Couples: according to NBN, an oleh married to an ezrach oleh or katin chozer gets the couple rate. If your spouse is a returning resident, you get the family rate only if you have children born abroad, otherwise the single rate. If one spouse arrives first, that spouse gets the single rate plus the children, and the difference is paid when the rest of the family arrives." }
+  - when: true
+    text: { en: "NBN says a baby born after aliyah while the payments are still running can be added for the remaining payments, but not for earlier ones." }
+  - when: { ">=": [{ "var": "age" }, 57] }
+    text: { en: "If you are within 5 years of retirement age (67 for men; 62 to 65 for women, depending on birth date), the basket is paid at a higher pre-retirement rate. NBN says it is recalculated automatically. You can receive the basket and a Bituach Leumi pension together, but claim the pension promptly: it is not paid for earlier months." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: kz_sal_klita
+    url: "https://www.kolzchut.org.il/he/%D7%A1%D7%9C_%D7%A7%D7%9C%D7%99%D7%98%D7%94"
+    title: "סל קליטה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-10-21
+    fetched: 2026-12-09
+  - id: kz_rent_assistance_olim
+    url: "https://www.kolzchut.org.il/he/%D7%A1%D7%99%D7%95%D7%A2_%D7%91%D7%A9%D7%9B%D7%A8_%D7%93%D7%99%D7%A8%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D"
+    title: "סיוע בשכר דירה לעולים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-03-02
+    fetched: 2026-12-09
+  - id: kz_special_old_age
+    url: "https://www.kolzchut.org.il/he/%D7%92%D7%9E%D7%9C%D7%AA_%D7%96%D7%99%D7%A7%D7%A0%D7%94_%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%AA_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%95%D7%9C%D7%AA%D7%95%D7%A9%D7%91%D7%99%D7%9D_%D7%97%D7%95%D7%96%D7%A8%D7%99%D7%9D"
+    title: "גמלת זיקנה מיוחדת לעולים ולתושבים חוזרים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-11-18
+    fetched: 2026-12-09
+  - id: moia_absorption_basket_booklet
+    url: "https://web.archive.org/web/20261008024008id_/https://www.gov.il/BlobFolder/generalpage/firststeps_guides_tuota/he/SAL_KLITA_eng_WEB.pdf"
+    title: "The Absorption Basket (booklet, 21st edition)"
+    publisher: gov_aliyah
+    kind: official
+    language: en
+    last_updated: 2026-10-08
+    fetched: 2026-12-09
+    archived_from: "https://www.gov.il/BlobFolder/generalpage/firststeps_guides_tuota/he/SAL_KLITA_eng_WEB.pdf"
+  - id: moia_procedure_1001_period
+    url: "https://web.archive.org/web/20251030190433id_/https://www.gov.il/BlobFolder/generalpage/procedures_draft_1/he/tkufa0100108.pdf"
+    title: "נוהל 1.001 כללי הסיוע היסודיים, פרק תקופת הזכאות"
+    publisher: gov_aliyah
+    kind: law
+    language: he
+    last_updated: 2025-10-30
+    fetched: 2026-12-09
+    archived_from: "https://www.gov.il/BlobFolder/generalpage/procedures_draft_1/he/tkufa0100108.pdf"
+  - id: nbn_sal_klita_calculator
+    url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/sal-klita-calculator/"
+    title: "Sal Klita Calculator"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-03-18
+    fetched: 2026-12-09
+  - id: nbn_rights_benefits
+    url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/"
+    title: "Aliyah Rights and Benefits"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-03-25
+    fetched: 2026-12-09
+  - id: nbn_bituach_leumi
+    url: "https://www.nbn.org.il/life-in-israel/government-services/bituach-leumi/bituach-leumi/"
+    title: "Bituach Leumi"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-05-09
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [kz_sal_klita, moia_absorption_basket_booklet, nbn_sal_klita_calculator]
+  timing: [kz_sal_klita, moia_absorption_basket_booklet, nbn_sal_klita_calculator, nbn_rights_benefits]
+  steps: [kz_sal_klita, moia_absorption_basket_booklet, nbn_sal_klita_calculator, nbn_rights_benefits]
+  where: [kz_sal_klita, moia_absorption_basket_booklet]
+  notes_if: [kz_sal_klita, kz_rent_assistance_olim, kz_special_old_age, moia_absorption_basket_booklet, moia_procedure_1001_period, nbn_sal_klita_calculator, nbn_rights_benefits, nbn_bituach_leumi]
+notes_for_review:
+  - fact: applies_if
+    issue: "no law or Hebrew official page confirms which statuses get the basket: the Absorption Basket Law leaves eligibility to the ministry's procedures, procedure 14.211 is unfetchable, and the MoIA booklet is English. The prior-stay condition is shown as a note, not a rule (owner decision: no years-abroad question)"
+  - fact: notes_if
+    issue: "the 12-month claim deadline for those who got status in Israel is in the MoIA booklet only (Kol Zchut and NBN confirm only that there is no airport payment)"
+    values:
+      - { value: "apply at the branch within one year of getting oleh status", source: moia_absorption_basket_booklet }
+  - fact: notes_if
+    issue: "sources disagree on restarting payments after a trip abroad. The official booklet and Kol Zchut are followed; NBN is shown as the other view"
+    values:
+      - { value: "visit the branch with the passport entry stamp; about 14 days' wait", source: moia_absorption_basket_booklet }
+      - { value: "visit the branch with the passport entry stamp; about 14 days' wait", source: kz_sal_klita }
+      - { value: "restarts automatically 14 days after return", source: nbn_rights_benefits }
+  - fact: notes_if
+    issue: "sources disagree on the katin chozer prior-stay rule (the booklet is older but official; procedure 1.001 also mentions a 4-month yearly allowance, but its snapshot is more than 12 months old)"
+    values:
+      - { value: "up to 4 months in Israel per calendar year before status", source: moia_absorption_basket_booklet }
+      - { value: "less than one year in Israel in total before aliyah", source: nbn_rights_benefits }
+  - fact: notes_if
+    issue: "the 3-7 / 7+ year rule comes from procedure 1.001, whose snapshot (2025-10-30) is more than 12 months old; NBN states it as 'no more than 3 years in Israel in the 7 years before aliyah'"
+    values:
+      - { value: "more than 7 years in the 7 years before status: no help; 3-7 years: reduced help", source: moia_procedure_1001_period }
+      - { value: "sal klita needs no more than 3 years in Israel in the 7 years before aliyah", source: nbn_rights_benefits }
+  - fact: notes_if
+    issue: "the couple / mishpachat olim / split-aliyah rates, the newborn rule, the automatic pre-retirement recalculation and the pension note are NBN only; the 1-month Bituach Leumi travel advice is NBN only"
+  - fact: notes_if
+    issue: "the women's retirement-age range (62-65 by birth date) behind the age-57 note comes from Kol Zchut only"
+  - fact: steps
+    issue: "payment days (1st-15th) are NBN only and the holiday advance is Kol Zchut only. The booklet counts the airport payment plus 6 monthly payments as 7 payments"
+  - fact: amounts
+    issue: "basket amounts are left out of the task: the only official table is stale and NBN's 2026 table is internally inconsistent. Needs the current gov.il absorption_basket table (unfetchable)"
+    values:
+      - { value: "booklet, figures as of 1 January 2024: single 20,491; couple 39,065; single parent 33,126 NIS; child 0-4 12,120, 4-18 8,049, 18-21 10,673", source: moia_absorption_basket_booklet }
+      - { value: "NBN table headed 'beginning 1 January 2026' (intro says new rates from 1 January 2025): single 21,694 (its split-aliyah text says 21,194); couple 41,359; single parent 35,071 NIS; child 0-4 12,831, 4-17 8,521, 18-21 11,300", source: nbn_sal_klita_calculator }
+  - fact: amounts
+    issue: "child age band differs: 4-18 (booklet, 2024) vs 4-17 (NBN, 2026)"
+    values:
+      - { value: "4-18", source: moia_absorption_basket_booklet }
+      - { value: "4-17", source: nbn_sal_klita_calculator }
