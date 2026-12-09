@@ -31,13 +31,22 @@ notes_if:
         - { "<=": [{ var: arrival_date }, "2027-02-10"] }
     text: { en: "If you qualify for the 2026-2030 exemption on Israeli business income, you can claim it in this return, or lower your advance payments during the year with form 116ע." }
   - when: { "==": [{ var: aliyah_basis }, katin_chozer] }
-    text: { en: "As a katin chozer you get oleh credit points only if you left Israel before age 18 and came back after at least 5 years abroad. Check with the Tax Authority." }
+    text: { en: "As a katin chozer you get oleh credit points if you left Israel as a minor and came back after at least 5 years abroad, with proof of both. If you were abroad for less than 5 years, check with the Tax Authority." }
   - when: { "==": [{ var: aliyah_basis }, ezrach_oleh] }
-    text: { en: "We could not confirm whether an ezrach oleh gets oleh credit points. Ask the Tax Authority before you claim them." }
+    text: { en: "The Tax Authority's olim guide lists ezrach oleh among those who get oleh credit points." }
 verification: unverified
 verified_by: null
 last_verified: null
 sources:
+  # Read in a browser by a separate session at the owner's request (docs/research/gov-il-pass-1.md).
+  - id: gov_tax_olim_guide
+    url: "https://www.gov.il/he/pages/immigrant-guide-1"
+    title: "מדריך הטבות מס הכנסה לעולים חדשים"
+    publisher: gov_tax
+    kind: official
+    language: he
+    last_updated: 2026-11-01
+    fetched: 2026-12-09
   - id: income_tax_ordinance
     url: "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94"
     title: "פקודת מס הכנסה [נוסח חדש] (secs. 35, 131, 132)"
@@ -91,7 +100,7 @@ fact_sources:
   timing: [income_tax_ordinance, nbn_taxation_general]
   steps: [income_tax_ordinance, nbn_taxation_general, kz_credit_points]
   documents: [kz_credit_points]
-  notes_if: [tax_circular_07_2026, kz_olim_income_exemption, olim_credit_rules_1977, income_tax_ordinance]
+  notes_if: [tax_circular_07_2026, kz_olim_income_exemption, olim_credit_rules_1977, income_tax_ordinance, gov_tax_olim_guide]
 notes_for_review:
   - fact: steps
     issue: "single source: claiming the oleh points by attaching the Teudat Oleh to the return is Kol Zchut only; the accountant extension is NBN only"
@@ -110,5 +119,5 @@ notes_for_review:
     values:
       - { value: "lower advances during the year on form 116ע, or in the return", source: tax_circular_07_2026 }
       - { value: "refund after the tax year only", source: kz_olim_income_exemption }
-  - fact: applies_if
-    issue: "ezrach oleh / katin chozer coverage for oleh points unclear (see tax_credit_points_employee); included with notes"
+  - fact: notes_if
+    issue: "ezrach oleh credit points: single publisher (Tax Authority olim guide); see tax_credit_points_employee"

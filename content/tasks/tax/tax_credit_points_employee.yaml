@@ -1,4 +1,5 @@
-# Facts from docs/research/tax.md (tax_credit_points_employee F1-F9; EO/KC section E1, E2).
+# Facts from docs/research/tax.md (tax_credit_points_employee F1-F9; EO/KC section E1, E2) and
+# docs/research/gov-il-pass-1.md (tax_credit_points_employee F1-F4).
 id: tax_credit_points_employee
 title: { en: "Claim your oleh tax credit points from your employer (form 101)" }
 category: tax
@@ -8,8 +9,8 @@ steps:
   - { en: "The credit period runs without a break from your aliyah date, including months in which you have no income, and months you don't use are lost when it ends. If you only work part of a tax year, you can still use that whole year's points against the salary you earn in the months you work." }
   - { en: "If a tax year ends and your employer did not give you the points, ask the Tax Authority for an income tax refund, online or at your local assessing office (pkid shuma). You can claim up to 6 years back." }
 # Who: "oleh" under Income Tax Ordinance sec. 35(d), plus the 1977 rules (minors who left Israel
-# and came back after 5+ years). Ezrach oleh is unclear on the text, so it is included with a note
-# (owner decision: include where unclear, flag for review).
+# and came back after 5+ years). The Tax Authority olim guide lists oleh chadash, ezrach oleh and
+# katin chozer as eligible (gov-il pass 1, F1, F3).
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
@@ -28,17 +29,26 @@ notes_if:
   - when: { "<": [{ var: arrival_date }, "2022-01-01"] }
     text: { en: "You arrived before 2022, so your credit period is 42 months, not 54." }
   - when: true
-    text: { en: "Months of regular IDF service and of post-secondary study are not counted in the credit period, so for soldiers and students it lasts longer. If you live abroad continuously for between 6 months and 3 years, you can ask for that time to be left out of the period too." }
+    text: { en: "Months of regular IDF service, national service and post-secondary study can be left out of the credit period on request, so for soldiers and students it lasts longer. If you live abroad continuously for between 6 months and 3 years, you can ask for that time to be left out of the period too." }
   - when: true
     text: { en: "In 2026 one credit point is worth NIS 2,904 a year (NIS 242 a month). Points only reduce tax you would otherwise pay; they can't take your tax below zero. If your salary is too low to use them, you may be able to use them against other taxable income (for example interest or capital gains) through a refund request or an annual return." }
   - when: { "==": [{ var: aliyah_basis }, katin_chozer] }
-    text: { en: "As a katin chozer, the tax rules count you as an oleh for these points only if you left Israel before age 18 and came back after at least 5 years abroad. If you were abroad for less than 5 years, you may not get them. Check with the Tax Authority." }
+    text: { en: "As a katin chozer you get these points if you left Israel as a minor and came back after at least 5 years abroad, with proof of both. This tax test (5 years) is not the same as the Ministry of Aliyah's katin chozer test (4 years); if you were abroad for less than 5 years, check with the Tax Authority." }
   - when: { "==": [{ var: aliyah_basis }, ezrach_oleh] }
-    text: { en: "We could not confirm whether an ezrach oleh gets these oleh credit points: the law's definition of oleh refers to an oleh visa or certificate, which you don't hold. Ask the Tax Authority or the Ministry of Aliyah before you count on them." }
+    text: { en: "The Tax Authority's olim guide lists ezrach oleh among those who get these oleh credit points." }
 verification: unverified
 verified_by: null
 last_verified: null
 sources:
+  # Read in a browser by a separate session at the owner's request (docs/research/gov-il-pass-1.md).
+  - id: gov_tax_olim_guide
+    url: "https://www.gov.il/he/pages/immigrant-guide-1"
+    title: "מדריך הטבות מס הכנסה לעולים חדשים"
+    publisher: gov_tax
+    kind: official
+    language: he
+    last_updated: 2026-11-01
+    fetched: 2026-12-09
   - id: kz_credit_points
     url: "https://www.kolzchut.org.il/he/%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA_%D7%96%D7%99%D7%9B%D7%95%D7%99_%D7%9E%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%94_%D7%97%D7%93%D7%A9"
     title: "נקודות זיכוי ממס הכנסה לעולה חדש"
@@ -81,12 +91,12 @@ sources:
     last_updated: 2026-06-17
     fetched: 2026-12-09
 fact_sources:
-  applies_if: [income_tax_ordinance, olim_credit_rules_1977, kz_credit_points, tax_olim_sheet, nbn_taxation_general]
-  timing: [income_tax_ordinance, kz_credit_points, tax_olim_sheet, nbn_taxation_general]
+  applies_if: [income_tax_ordinance, olim_credit_rules_1977, gov_tax_olim_guide, kz_credit_points, tax_olim_sheet, nbn_taxation_general]
+  timing: [income_tax_ordinance, gov_tax_olim_guide, kz_credit_points, tax_olim_sheet, nbn_taxation_general]
   steps: [kz_credit_points, income_tax_ordinance]
   documents: [kz_credit_points]
   where: [kz_credit_points, tax_olim_sheet]
-  notes_if: [income_tax_ordinance, olim_credit_rules_1977, kz_credit_points, tax_olim_sheet]
+  notes_if: [income_tax_ordinance, olim_credit_rules_1977, gov_tax_olim_guide, kz_credit_points, tax_olim_sheet]
 notes_for_review:
   - fact: steps
     issue: "single source: handing in form 101 with the Teudat Oleh, and the 6-year refund, come from Kol Zchut only (the gov.il immigrant guide, tax chapter, is unfetchable)"
@@ -94,13 +104,15 @@ notes_for_review:
       - { value: "form 101 with the Teudat Oleh at the start of work and each tax year", source: kz_credit_points }
       - { value: "refund up to 6 years back", source: kz_credit_points }
   - fact: applies_if
-    issue: "ezrach oleh: unclear (leans excluded on the text of sec. 35(d)); no fetched page names EO. Included with a 'check' note pending the gov.il immigrant guide, tax chapter"
+    issue: "ezrach oleh: single publisher. The Tax Authority olim guide (gov-il pass 1, updated 01.11.2026) lists EO as eligible; the Ordinance's definition (sec. 35(d)) does not name EO, and no second publisher (Kol Zchut, NBN, law) states it"
     values:
+      - { value: "eligible: oleh chadash, ezrach oleh, katin chozer", source: gov_tax_olim_guide }
       - { value: "oleh = holder of an oleh visa/certificate, or entitled A/1 holder, or classes the minister adds", source: income_tax_ordinance }
   - fact: applies_if
-    issue: "katin chozer: covered only if they left as a minor and returned after 5+ years abroad (1977 rules); law only, no official or Kol Zchut page applies it to KC. The rules' test (left under 18) differs from MoIA's KC test (left under 14)"
+    issue: "katin chozer: single publisher. The 1977 rules (left as a minor, back after 5+ years) and the Tax Authority olim guide (KC eligible; same 5-year test) are both Tax Authority texts; no Kol Zchut or NBN page applies the rule to KC. The 5-year test differs from MoIA's 4-year KC test (different laws; not a conflict)"
     values:
-      - { value: "left Israel under 18, came back after 5+ years: counts as oleh for sec. 35 points", source: olim_credit_rules_1977 }
+      - { value: "left Israel as a minor, came back after 5+ years: counts as oleh for sec. 35 points", source: olim_credit_rules_1977 }
+      - { value: "katin chozer eligible; left as a minor and returned after 5+ years, with proof", source: gov_tax_olim_guide }
   - fact: notes_if
     issue: "the point value (NIS 2,904 / NIS 242) is a 2026 figure and changes every year; using the points against non-salary income is Kol Zchut only"
     values:
