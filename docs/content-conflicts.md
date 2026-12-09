@@ -1,0 +1,541 @@
+# Content conflicts (C1)
+
+One entry per conflict: two or more sources disagreeing about the **same** rule. Compiled from the
+"Conflicts" sections of the notes in `docs/research/`, `docs/research/pending-for-sources.md` and
+the `notes_for_review` entries in the content YAML whose issue says the sources disagree. All
+pages were fetched on 2026-12-09; the date after each source is the page's own last-updated date
+(or "no date" if none is shown).
+
+How the shown value is chosen (CLAUDE.md, `docs/research/WRITING.md`):
+
+- Law or regulation text wins over everything.
+- Otherwise the most recently updated source wins, and the conflict is still logged here.
+- Deadline conflicts show the **earliest** date as the deadline, with a visible note naming the later
+  date and both sources.
+- Every item with an open conflict stays `unverified`, with the conflict in `notes_for_review`.
+
+Per owner decision, differences between health funds, municipalities or banks are not conflicts;
+they are in the last section. The ids in each entry ("Affects") are task and document ids in
+`content/`. The original label in the notes (e.g. status-ids C1) is given in brackets.
+
+## Most important conflicts
+
+Those that change a deadline, who is eligible, or money.
+
+1. **TAX-1. End of the 2026 Israeli-income exemption window**: 31.12.2026 (law, Tax Authority
+   circular) vs 10.02.2027 (newer Tax Authority sheet, Kol Zchut, NBN, citing an extension notice
+   that could not be read). Deadline and eligibility. 31.12.2026 shown, with a note.
+2. **HEALTH-1. 90 days to register with a health fund, for people who became olim in Israel**:
+   counted from the status date (law, BTL) vs from arrival (Kol Zchut). Deadline. Law shown.
+3. **BTL-1. National insurance exemption for olim who don't work**: 12 months (law, BTL) vs 6 months
+   extendable by 6 (Kol Zchut). Money. Law shown.
+4. **ID-1. How long an oleh may travel on the foreign passport**: 3 months with an exit approval
+   reusable to day 110 (PIBA procedure, Kol Zchut, Jewish Agency) vs 120 days (NBN). Deadline.
+   3 months shown.
+5. **TRANSPORT-1. What restarts the one year of driving on a foreign licence**: a stay abroad of 14
+   consecutive days before entry, under conditions (regulation) vs 6 full months abroad (NBN).
+   Deadline. No reset promised.
+6. **BTL-2. Qualifying period for unemployment benefit**: 12 calendar months in the last 18, partial
+   months count (law, BTL) vs 12 consecutive months or 300 days (NBN). Eligibility. Law shown.
+7. **MOIA-5. Rent assistance for arrivals from 1 March 2024**: until month 30 (Kol Zchut, NBN rights
+   page) vs up to four years (NBN rent page). Money. Month 30 shown, with a note.
+8. **TAX-2. How to claim the 2026 exemption**: during the year on form 116ע or in the annual return
+   (Tax Authority circular) vs only as a refund after the year (Kol Zchut). Money and timing.
+   Circular shown.
+
+## Status and ID documents (status-ids.md)
+
+### ID-1. Travelling on the foreign passport after aliyah [status-ids C1]
+- Values:
+  - Exit approval valid until 110 days after aliyah; an Israeli document is needed after 3 months:
+    PIBA procedure 3.3.0001 (`gov_population`, archive snapshot 2026-08-28).
+  - 3 months: Kol Zchut (2026-01-04); Jewish Agency (English and Hebrew, no date).
+  - 0 to 120 days: NBN passport page (2026-08-24).
+- Shown: 3 months (written as 90 days) as the limit, with the procedure's day 110 and NBN's 120 days in
+  a visible note. The procedure is official procedure text, and the deadline rule shows the
+  earliest date.
+- Affects: `travel_first_three_months`, `doc_exit_approval`.
+
+### ID-2. End of the temporary relief (travel on a foreign passport without an exit approval) [status-ids C2]
+- Values: through 31.12.2026 and, in another paragraph, through 30.09.2026 (NBN passport page,
+  2026-08-24); through 30.09.2026 (NBN first-steps page, 2026-11-16). One publisher; no official
+  page fetched.
+- Shown: neither date as fact. A note gives both dates and tells the user to check with the
+  Population Authority. Needs the PIBA announcement (URL not found).
+- Affects: `travel_first_three_months`, `doc_exit_approval`.
+
+### ID-3. Passport for an oleh who does not meet the 60% presence test [status-ids C3]
+- Values: a 5-year passport if the oleh was in Israel 60% of the period, re-checked later (PIBA
+  procedure 3.3.0001, snapshot 2026-08-28; Kol Zchut 2026-01-04) vs a 1-year passport after a full
+  consecutive year (NBN, 2026-08-24).
+- Shown: the procedure (official procedure text; Kol Zchut agrees).
+- Affects: `israeli_passport_after_first_year`.
+
+### ID-4. Basis of the 60% test for the first passport [status-ids C4]
+- Values: 60% of the time from aliyah to the application (PIBA procedure, snapshot 2026-08-28) vs 60%
+  of the first year (NBN, 2026-08-24).
+- Shown: the procedure.
+- Affects: `israeli_passport_after_first_year`.
+
+### ID-5. Who is covered by the Law of Return s.4A [status-ids C5]
+- Values: child, grandchild, spouse, and spouse of a child or grandchild (law text, Wikisource, edited
+  2023-07-19) vs the same plus widows and widowers (Jewish Agency, English and Hebrew, no date).
+- Shown: the law's wording. Search results mention a Supreme Court ruling on widows (news, not
+  confirmed) and bills to remove the grandchild clause (none found passed); the content owner should
+  check practice.
+- Affects: `doc_law_of_return_proof`.
+
+### ID-6. How the biometric Teudat Zehut is delivered [status-ids C6]
+- Values: courier to the registered address, handed over with a code (Kol Zchut, 2026-08-24) vs
+  courier in 7-10 business days and, further down the same page, pickup at a bureau within 10
+  business days (NBN, 2026-07-27).
+- Shown: Kol Zchut (more recent and consistent; NBN's pickup text looks left over from the pilot).
+- Affects: `biometric_teudat_zehut`, `doc_teudat_zehut_sefach`.
+
+### ID-7. Which parent attends a minor's first Teudat Zehut [status-ids C7]
+- Values: a parent attends only if the minor agrees to fingerprint storage (Kol Zchut, 2026-08-24)
+  vs one parent always attends with a 16-17-year-old, both if the parents are not married (NBN,
+  2026-07-27).
+- Shown: both rules, with a note. Unresolved; PIBA procedure 2.18.0001 (gov.il) would settle it.
+- Affects: `child_teudat_zehut_at_16`.
+
+## Ministry of Aliyah (aliyah-ministry.md)
+
+### MOIA-1. Restarting the absorption basket after a trip abroad
+- Values: visit the branch with the passport entry stamp, about 14 days' wait (Ministry of Aliyah
+  booklet, `gov_aliyah`, archive snapshot 2026-10-08; Kol Zchut 2026-10-21) vs restarts
+  automatically 14 days after return (NBN, 2026-03-25).
+- Shown: the branch visit (official source; Kol Zchut is also the most recent). NBN's view is in the
+  note.
+- Affects: `moia_sal_klita`.
+
+### MOIA-2. Katin chozer: allowed stay in Israel before status
+- Values: up to 4 months per calendar year (Ministry of Aliyah booklet, snapshot 2026-10-08;
+  procedure 1.001 also mentions it, but its snapshot is older than 12 months) vs less than one year
+  in total (NBN, 2026-03-25).
+- Shown: as a note, following the official booklet (no years-abroad question, owner decision).
+- Affects: `moia_sal_klita`.
+
+### MOIA-3. Child age band in the basket tables
+- Values: 4-18 (Ministry of Aliyah booklet, 2024 figures) vs 4-17 (NBN calculator, 2026-03-18).
+- Shown: no amounts or bands; unresolved until the current gov.il basket table is read.
+- Affects: `moia_sal_klita`.
+
+### MOIA-4. Basket amounts
+- Values: 2024 official figures (booklet) vs 2026 NBN figures, which are internally inconsistent
+  (single person 21,194 vs 21,694; 2025 vs 2026 header). Different years, so not a true conflict.
+- Shown: amounts left out.
+- Affects: `moia_sal_klita`.
+
+### MOIA-5. Rent assistance: how long, for arrivals from 1 March 2024
+- Values: until month 30 after aliyah (Kol Zchut 2025-03-02; NBN rights page 2026-03-25) vs up to four
+  years (NBN rent-assistance page, 2025-09-03).
+- Shown: month 30 (earliest, two pages agree, and the most recently updated page says it), with the
+  later value in a note.
+- Affects: `housing_rent_assistance_olim`.
+
+### MOIA-6. Dmei kiyum: late applications
+- Values: not paid retroactively, apply in month 7 (NBN, 2025-07-28) vs a late application may get
+  one retroactive month on the counsellor's recommendation (Kol Zchut, 2025-03-02).
+- Shown: apply in month 7 (earliest; NBN is also more recent), with a note.
+- Affects: `moia_dmei_kiyum`.
+
+### MOIA-7. Dmei kiyum amounts
+- Values: 1,730-4,400 NIS a month, 2021 figures (Kol Zchut, 2025-03-02) vs 1,524-4,400 NIS with
+  income ceilings 2,680-4,836 (NBN, 2025-07-28, chart undated).
+- Shown: amounts left out; the gov.il tables are unfetchable.
+- Affects: `moia_dmei_kiyum`.
+
+### MOIA-8. Private ulpan voucher: terms
+- Values (Kol Zchut 2025-03-10 vs NBN 2025-10-28): 3 payments (40/30/30) tied to attendance and the
+  final exam, claimed within a year vs 2 instalments; up to the amount paid, max 5,000 NIS, no
+  copay vs a 200 NIS non-refundable copay in years 2-10; minimum hours by group size and use before,
+  after or instead of ulpan aleph vs usually 200 hours, up to 12 students, and only after a public
+  ulpan in the first 2 years.
+- Shown: both versions, named, in the steps and notes. No official text was fetched.
+- Affects: `moia_private_ulpan_voucher`.
+
+### MOIA-9. Ministry of Aliyah business support
+- Values: the business-consulting centres ended (Kol Zchut, 2026-04) vs free MATI services for olim
+  up to 10 years (NBN, 2026-06).
+- Shown: not built (the notes say not to publish without an official source).
+- Affects: none (candidate `moia_business_support` dropped).
+
+## Bituach Leumi (bituach-leumi.md)
+
+### BTL-1. National insurance exemption for olim who don't work
+- Values: 12 months from aliyah (National Insurance Law s.351; BTL Hebrew olim page; BTL English
+  "who is exempt" page, no dates) vs 6 months, extendable by 6 with dmei kiyum (Kol Zchut,
+  2026-06-03).
+- Shown: 12 months (law). Kol Zchut seems to have mixed it up with the health-insurance exemption,
+  which really is 6 + 6. The conflict is kept and shown.
+- Affects: `btl_report_not_working`, `btl_health_exemption_extension`.
+
+### BTL-2. Unemployment qualifying period
+- Values: 12 calendar months with contributions in the last 18, a partial month counts (law s.161;
+  BTL, no date; Kol Zchut 2026-10-21) vs 12 consecutive months, or 300 days in 18 months (NBN,
+  2026-09-14).
+- Shown: the law. NBN's wording looks like an older rule.
+- Affects: `btl_income_support_after_first_year`.
+
+### BTL-3. Start of the 6-month health-insurance exemption
+- Values: 6 months from the aliyah date (BTL olim page, no date) vs from the day oleh status was
+  received (Kol Zchut, 2025-03-02). Differs only for people who got status in Israel.
+- Shown: BTL (official; no law text fetched on this point).
+- Affects: `btl_health_exemption_extension`.
+
+### BTL-4. Special old-age benefit: men's age limit
+- Values: first became resident above age 62 (law) vs 62 and beyond (NBN, 2026-05-09).
+- Shown: the rule uses completed age 62 or more; a wording difference to check.
+- Affects: `btl_special_old_age_benefit`.
+
+### BTL-5. Returning residents: child allowance through the Ministry of Aliyah
+- Values: after 2 years abroad (BTL page) vs 5+ years abroad, or katin chozer / ezrach oleh (Kol
+  Zchut 2025-03-02; BTL residency page).
+- Shown: nothing; returning residents are future work (owner decision).
+- Affects: none in v1.
+
+## Health (health.md, pending-for-sources.md)
+
+### HEALTH-1. The 90 days to register with a fund, for people who got oleh status in Israel [pending-for-sources]
+- Values: 90 days from the day oleh status was received (National Health Insurance Law s.3A(b)(5);
+  BTL olim registration page, no date) vs 90 days from arrival in Israel (Kol Zchut, 2025-03-02).
+- Shown: the law, in a note for status changers. (bituach-leumi.md read the BTL page as counting from
+  the aliyah date; the YAML follows the law text.)
+- Affects: `health_register_fund`.
+
+### HEALTH-2. When an oleh's health cover starts [health C1]
+- Values: only after going to the fund and receiving the magnetic card (Kol Zchut, 2025-03-02) vs
+  from the registration date (Meuhedet rights page, no date, possibly old) vs from registration,
+  backdated to the aliyah date (Maccabi olim page, 2026-05-18); BTL says an oleh's first
+  registration takes effect immediately (no date).
+- Shown: no promise of backdated cover; the user is told to complete both steps quickly. BTL
+  (official) supports "from registration". No law text fetched settles it.
+- Affects: `health_activate_membership`.
+
+### HEALTH-3. When online registration opens [health C2]
+- Values: about 3 weeks after arrival (BTL olim page; Kol Zchut 2025-03-02) vs from the day of aliyah
+  (Maccabi, 2026-05-18).
+- Shown: BTL (official).
+- Affects: `health_register_fund`.
+
+### HEALTH-4. Leumit supplementary insurance: oleh offer
+- Values: no oleh waiver in Leumit's plan rules (November 2025) vs the first 3 months of Gold/Silver
+  free for new olim who join within a month (Leumit English Ramat Beit Shemesh page, no date).
+- Shown: both, in a note. Leumit's own pages disagree, so this is a conflict even though per-fund
+  rules are not.
+- Affects: `health_supplementary_insurance`.
+
+### HEALTH-5. Deadline to cancel a switch between funds [health C6]
+- Values: by the 20th of the month before the switch (BTL; Kol Zchut) vs by the 15th (Leumit) vs up to
+  ten days before (NBN, 2025-01-20). BTL and Kol Zchut also pair the last switch date with
+  1 December / 20 November while their own table says 1 November.
+- Shown: not used (switching is not a v1 task). BTL would win.
+- Affects: none in v1.
+
+### HEALTH-6. Returning residents: length of an "absence year"; address for waiting-period cheques [health C4, C5]
+- Values: 182 days abroad in 12 months (law s.58; BTL) vs 183 days (Kol Zchut, 2026-01-15); cheques to
+  the Health Insurance unit, Yafo 217 (BTL) vs the head office, Weizman 13 (Kol Zchut, 2026-01-15).
+- Shown: nothing (returning residents are future work). Law and BTL would win.
+- Affects: none in v1.
+
+Not conflicts (health C7, C8): the 2-month minimum waiting period is consistent with the law; Kol
+Zchut and the funds on medical records on switching are compatible in practice.
+
+## Tax (tax.md)
+
+### TAX-1. End of the 2026 Israeli-income exemption window [tax C1]
+- Values:
+  - Until the end of tax year 2026 (31.12.2026): the 2026 olim encouragement law (`knesset`,
+    2026-04-02); Tax Authority circular 07/2026 (2026-07-05); Kol Zchut credit-points page
+    (2026-05-08, stale on this point).
+  - Extended to 10.02.2027 by a Tax Authority notice of 28.10.2026 (an extension of temporary laws
+    under the Basic Law: The Knesset): Kol Zchut exemption page (2026-11-09); Tax Authority olim sheet
+    (archive snapshot 2026-11-02); NBN (2026-10-25).
+- Shown: 31.12.2026 as the deadline (owner decision; the deadline rule shows the earliest date), with
+  a visible note naming both dates and sources. The rule includes arrivals up to 10.02.2027 so they
+  see the note. The law text says 31.12.2026, but the newer official sources give a legal reason
+  for the later date; the notice itself (gov.il pa281026-1) is unfetchable and is priority 1 in
+  `docs/gov-il-pages.md`.
+- Affects: `tax_2026_israeli_income_exemption`.
+
+### TAX-2. How to claim the 2026 exemption [tax C2]
+- Values: during the year through tax coordination or lower advance payments on form 116ע, or in the
+  annual return (Tax Authority circular 07/2026, 2026-07-05) vs cannot be received in advance, only
+  as a refund after the tax year (Kol Zchut, 2026-11-09).
+- Shown: the circular (the Tax Authority's own procedure). Kol Zchut's text seems to predate it.
+- Affects: `tax_2026_israeli_income_exemption`, `tax_annual_return_self_employed`,
+  `doc_tax_form_116ain`.
+
+### TAX-3. Purchase tax for olim: must the oleh live in the apartment? [tax C3]
+- Values: a home the oleh will live in, which must be their only apartment (Kol Zchut, 2026-03-31) vs
+  since 15.08.2024 also an apartment the oleh won't live in, if it is their single residence (NBN
+  guest article, 2026-05-10). Regulation 12A requires a residential apartment meeting the
+  single-apartment test of sec. 9 of the law and says nothing about living there; sec. 9 was not
+  fetched.
+- Shown: no residence rule; the user is told to ask. The regulation appears to support NBN.
+- Affects: `tax_purchase_tax_oleh`.
+
+### TAX-4. Basic credit points for residents [tax C4]
+- Values: 2.25 for every resident (Kol Zchut) vs men 2.5, women 2.75 (Tax Authority olim sheet) vs
+  men 2.25, women 3.25 (NBN).
+- Shown: not used (not an oleh task).
+- Affects: none in v1.
+
+Stale figures (not conflicts): NBN's credit-point value (NIS 235, and 242 "in 2024") and osek patur
+cap (NIS 120,000 for 2024-2025) are older than the 2026 values (NIS 242 a month; NIS 122,833, Kol
+Zchut 2026-08-17, shown with its year). Affects `tax_open_business_file`.
+
+## Customs (customs.md)
+
+### CUSTOMS-1. Tax-free computers and TVs per family [customs C1]
+- Values: 3 computers and 3 TVs (NBN customs page, 2026-03-12; Shivat Zion, 2026-03-31) vs 3 computers
+  allowed but only 2 tax-free, more than 3 need Communications Ministry approval (NBN shipping
+  guide, 2025-04-28, which says it corrects the Tax Authority site's figure of 2) vs 2 computers (a
+  third fully taxed) and 2 TVs (Easy Aliyah, no date).
+- Shown: no number as fact; all values in a note, with advice to check the Tax Authority guide
+  before shipping a third. No law or official text was fetched.
+- Affects: `customs_release_household_shipment`.
+
+### CUSTOMS-2. Electric cars and the oleh rate [customs C2]
+- Values: the general electric-car tax is 48% from January 2026, so an EV buyer won't use the oleh
+  benefit (NBN import page, 2025-12-30) vs the electric-car benefit is capped at NIS 22,000, so the
+  oleh 50% rate may save more (NBN buying page, 2026-11-25). One publisher.
+- Shown: both, in a note; the buying page is newer. Needs an official source.
+- Affects: `customs_buy_car_with_oleh_benefit`, `customs_release_imported_vehicle`.
+
+### CUSTOMS-3. Fee to transfer car ownership [customs C3]
+- Values: NIS 257 at the post office, 235 online (NBN, 2026-11-25) vs NIS 235 and 222 (Shivat Zion,
+  2026-05-18).
+- Shown: not used in content. NBN is newer and may reflect a yearly update.
+- Affects: none.
+
+### CUSTOMS-4. Cost of a customs inspection [customs C4]
+- Values: about NIS 5,500-6,000 (cost table) vs up to NIS 4,500 for a 20' or 7,500 for a 40' container
+  (FAQ), both in one shipping company's guest post on NBN (2025-04-28).
+- Shown: no inspection figure.
+- Affects: `customs_release_household_shipment`.
+
+## Transport (transport.md)
+
+### TRANSPORT-1. What restarts the one year of driving on a foreign licence [transport C1]
+- Values: one year from the latest entry, counted only if 14 consecutive days abroad came before it,
+  for residents who were abroad 1+ year in the prior 2 years (Transport Regulations reg. 567א,
+  `gov_transport`, revised 2026-11-15); 3 consecutive months for non-residents (reg. 567) vs only
+  6 full consecutive months abroad restart it (NBN, 2026-10-13).
+- Shown: "one year from your entry"; the regulation is in a note and no reset is promised. Law wins.
+- Affects: `transport_convert_license`.
+
+### TRANSPORT-2. Eye test for holders of a full licence for 5+ years [transport C2]
+- Values: exempt for classes 1, A, A1, A2, B (reg. 216(ג1)(1), revised 2026-11-15) vs an eye test is
+  needed (NBN, 2026-10-13) vs may be needed (Kol Zchut, 2025-08-06).
+- Shown: the regulation's exemption, while keeping the optician visit (photo), which every applicant
+  makes in the online process.
+- Affects: `transport_convert_license`.
+
+### TRANSPORT-3. Which licensing offices do conversions [transport C3]
+- Values: 10 all-class offices plus Rehovot, Petah Tikva and Ramat Gan for class B (Kol Zchut,
+  2025-08-06) vs 15 offices including Be'er Sheva, Beit Shemesh, Dimona and Eilat (NBN article,
+  2026-10-13) vs a list adding Carmiel, Kiryat Shmona, Ramla, Hadera and Rehovot and omitting Dimona
+  (NBN branches page, 2026-05-19). No law source.
+- Shown: no office list; the official gov.il branch list is unfetchable.
+- Affects: `transport_convert_license`.
+
+### TRANSPORT-4. Driving test fee [transport C4]
+- Values: control test NIS 80, full test NIS 165 from 1.4.2026 (regulation, revised 2026-11-15; Kol
+  Zchut agrees on 165, 2026-04-14) vs NIS 152 (NBN, 2026-10-13).
+- Shown: the regulation's figures. NBN's looks like an older fee.
+- Affects: `transport_convert_license`.
+
+Stale (transport C5): older guides gave a 3-year conversion window; the regulation and NBN give 5
+years. The old Jewish Agency page is dead, so it is not a source.
+
+## Education (education.md)
+
+### EDU-1. Age cut-off for the school year [education C1]
+- Values: age counts if reached before 31 December of the school year (Compulsory Education Law s.11,
+  Wikisource, edited 2026-06-18; Kol Zchut 2026-01-01; Ministry of Education circular) vs the Hebrew
+  date 1 Tevet (NBN school guide, 2022-03-01).
+- Shown: the law. NBN looks outdated.
+- Affects: `edu_register_children_school`, `edu_register_next_year`.
+
+### EDU-2. Dates for extra Hebrew hours for oleh pupils [education C2]
+- Values: kindergarten and primary after 1.1.2025, middle and high school after 1.1.2024, 1 weekly hour
+  for 2021-2023 arrivals (Ministry of Education circular 2025/26, 2025-09-30) vs primary after
+  1.1.2024, middle and high after 1.1.2023 (Kol Zchut, 2025-08-24, matching the 2024/25 circular).
+- Shown: the 2025/26 circular (newest procedure text). No 2026/27 circular was found, so the windows
+  may already be out of date.
+- Affects: `edu_hebrew_support_school`.
+
+### EDU-3. Kindergarten fees [education C3]
+- Values: registration and compulsory education are free (law; Kol Zchut 2026-01-01) vs a 400-450 NIS
+  yearly fee for compulsory kindergarten (NBN, no date). Tel Aviv-Yafo's insurance and extras
+  (about 49 and 670 NIS a year) are per-municipality parent payments, not part of this conflict.
+- Shown: no amount. NBN's figure looks stale.
+- Affects: `edu_register_children_school`.
+
+## Army (army.md)
+
+### ARMY-1. Which arrivals the current service table covers [army C1]
+- Values: arrivals from 1.6.2020, with a different table for May 2015 to May 2020 (IDF, 2023-11-14 and
+  2025-07-01) vs one table for arrivals from 1.6.2015 (NBN, 2026-07-13).
+- Shown: the IDF (the body that sets the policy, restated in 2025). Neither is law. Rarely matters
+  for new olim.
+- Affects: `army_check_service_obligation`.
+
+### ARMY-2. Volunteer service for arrivals aged 22-27 [army C2]
+- Values: at least 18 months (IDF, 2023-11-14) vs 18 months non-combat, 24 combat (NBN, 2026-07-13).
+  Possibly compatible (combat needs an extension).
+- Shown: both, as a partial conflict.
+- Affects: `army_check_service_obligation`.
+
+### ARMY-3. Arrivals aged 28 and over [army C3]
+- Values: a request to volunteer is decided case by case (IDF Hebrew, 2023-11-14 and 2025-07-01) vs
+  exempt and not eligible to volunteer (NBN, 2026-07-13; Shivat Zion, no date).
+- Shown: both, in a note. No law decides it.
+- Affects: `army_check_service_obligation`.
+
+### ARMY-4. How the age of arrival is set [army C4]
+- Values: from a stay of more than 4 months in a row (short breaks allowed) or 180 days in total (IDF
+  English, 2023-11-14) vs from the aliyah date if under 120 days in a calendar year, reset after 12
+  months away (a Masa year) or 24 months away, under IDF review (NBN, 2026-07-13). The IDF Hebrew page
+  states no rule.
+- Shown: unresolved; needs the IDF Hebrew rule.
+- Affects: `army_check_service_obligation`.
+
+### ARMY-5. Combat and section 16A roles [army, obligation F3]
+- Values: 24 months of additional regular service as a placement condition, elite units longer (IDF,
+  2023-11-14) vs single women in combat serve a full 32 months; some roles need full service or longer
+  (NBN, 2026-07-13).
+- Shown: both.
+- Affects: `army_check_service_obligation`.
+
+### ARMY-6. Married olim with children [army, English vs table]
+- Values: married men and women with a child are exempt (IDF English, 2023-11-14) vs not drafted but
+  may volunteer for 24 months (IDF table, same date) vs a married woman aged 18-21 may volunteer for
+  24 months (Shivat Zion, no date).
+- Shown: the table (not drafted, may volunteer).
+- Affects: `army_notify_marriage_or_parenthood`.
+
+### ARMY-7. When to return the medical questionnaire [army C5]
+- Values: about two weeks before the appointment (IDF, 2021-11-01) vs within 14 days of receiving the
+  notice (NBN, 2023-03-30). Both could hold.
+- Shown: the step tells the user to meet both.
+- Affects: `army_tzav_rishon_after_aliyah`, `doc_tzav_rishon_medical_questionnaire`.
+
+### ARMY-8. Rabbanut fee for the religious declaration [army C6]
+- Values: NIS 65 (NBN, 2026-07-02) vs NIS 45 (NBN, 2025-12-02). One publisher.
+- Shown: NIS 65 (more recent). Confirm on the gov.il Rabbanut payment page.
+- Affects: `army_religious_exemption_women`, `doc_religious_exemption_declaration`.
+
+### ARMY-9. Law vs IDF policy on who is called up [army C7]
+- Values: the Defence Service Law allows call-up of men to 29 and women to 26, with 20/18 months for
+  olim who arrive after 27 vs IDF policy drafts only arrivals aged 18-21 (IDF, 2023-11-14). The law
+  lets the Minister of Defence exempt or shorten service by order; that the policy rests on this is
+  not confirmed.
+- Shown: the policy as what happens in practice, the law as the outer limit.
+- Affects: `army_check_service_obligation`.
+
+## Housing (housing-municipal.md)
+
+### HOUSING-1. Can the oleh arnona discount be given retroactively? [housing C1]
+- Values: some local authorities may give it retroactively under their own rules (Kol Zchut,
+  2025-03-02) vs not retroactive; must be completed by the end of the second year (NBN, 2024-06-05).
+  The regulation is silent; reg. 21 lets each council set the request deadline.
+- Shown: "apply early; depends on your municipality" (Kol Zchut is more recent).
+- Affects: `housing_arnona_oleh_discount`.
+
+Wording differences, not logged as conflicts: the start of the 24-month arnona window (registration
+as an oleh in the law and Kol Zchut, "after aliyah" in NBN and the Jewish Agency; the law wording is
+used) and the start of the 15-year mortgage window (aliyah day vs Teudat Oleh date). Both are usually
+the same day. Affects `housing_arnona_oleh_discount`, `housing_mortgage_eligibility_certificate`.
+
+## Work (work.md)
+
+### WORK-1. Translation of documents for degree evaluation [work C1]
+- Values: no translation for English, Arabic, Ukrainian or Russian documents (NBN, 2026-02-02) vs no
+  notarised translation for English, Russian or Ukrainian (Ministry of Education official at a Knesset
+  committee, 2025-01-20) vs a Hebrew translation signed by an Israeli notary (Ministry of Education
+  teachers page 2026-27, no date; same text as the 2017 booklet).
+- Shown: the step tells the user to check. The newest page's text looks carried over from 2017, and
+  the other two agree. The Ministry of Aliyah route (olim from 2025) is unknown.
+- Affects: `work_degree_evaluation`, `work_teaching_license`, `doc_foreign_degree_verified_copies`.
+
+### WORK-2. Translation for Ministry of Health files [work C2]
+- Values: documents not in Hebrew or English must be translated into Hebrew and notarised (NBN/IMAP,
+  no date) vs documents not in Hebrew or Arabic, by a qualified translator (Ministry of Health
+  questionnaire reproduced by NBN, 2025-11-19; NBN 2024-11-22). One publisher carries both.
+- Shown: the step says to check with the Ministry of Health.
+- Affects: `work_license_physician`, `doc_foreign_degree_verified_copies`.
+
+### WORK-3. Nursing licence for olim [work C3]
+- Values: a full year of full-time work on a temporary licence before the permanent licence; exam four
+  times a year, with a practical exam for 3+ years' experience; Hebrew bagrut 60 accepted (NBN,
+  2026-08-12) vs permanent certificate after passing the exam with Hebrew proof, no full-year
+  condition, 10-year / 18-month eligibility windows, a Hebrew-proof list without the bagrut
+  (Ministry of Health circular 251/2026, 2026-03-22).
+- Shown: the circular (procedure text).
+- Affects: `work_license_nurse`.
+
+### WORK-4. Who recognises a foreign law degree [work C4]
+- Values: an official appointed by the Minister of Justice, with an appeals committee (Bar Association
+  Law s.25(2), 25F, 2024 amendment, edited 2026-08-25) vs the Hebrew University's foreign-degree unit
+  (Israel Bar, 2023-09-27; NBN, 2026-05-17).
+- Shown: the law. The Bar's page is probably out of date.
+- Affects: `work_license_lawyer`.
+
+### WORK-5. Exemption from the bar exam [work C5]
+- Values: 5+ years as a lawyer or judge, or 7+ years' recognised practice, and the internship within
+  10 years of aliyah (at least for the last group) (law s.38(a)) vs 5 years' practice abroad exempts,
+  no 10-year condition (NBN, 2026-05-17).
+- Shown: the law. Whether the 10-year condition covers the 5-year group needs a legal reading.
+- Affects: `work_license_lawyer`.
+
+### WORK-6. Engineers: foreign experience [work C6]
+- Values: up to 2 years abroad count if 1 year is done in Israel, no aliyah-date window (Registrar's
+  procedure, `gov_labor`, 2023-10-22) vs counts only if the licence application is made within one
+  year of aliyah (NBN, 2023-05-30).
+- Shown: the procedure (newer, official).
+- Affects: `work_license_engineer_architect`.
+
+### WORK-7. CPA internship [work C7]
+- Values: at least 2 years' internship, in Israel or abroad (CPA Law s.4, edited 2026-01-27) vs a
+  6-month internship for every accountant, normally 24 reducible to 6 (NBN, 2025-11-23, quoting an
+  interviewee).
+- Shown: the law. The 6-month figure has no official source.
+- Affects: `work_license_cpa`.
+
+### WORK-8. Extra teaching hours for oleh teachers
+- Values: up to 8 hours in the first two years, up to 6 years from aliyah (Ministry of Education
+  2026-27 page) vs 8 hours elementary, 6 high school (Ministry of Education booklet, 2017-08-27).
+- Shown: the current page; the 2017 booklet is stale.
+- Affects: `work_teaching_license`.
+
+### WORK-9. Vocational training voucher: age conditions
+- Values: 17+ when applying and 15+ at status, for every eligible group (Ministry of Aliyah procedure
+  6.116, 2023-12-20) vs the 15+ rule only for katin chozer and children of olim (Kol Zchut,
+  2026-03-11).
+- Shown: the procedure.
+- Affects: `moia_vocational_voucher`.
+
+## Per-organization differences (not conflicts)
+
+Per owner decision, each organization's own rule is recorded for that organization and no winner is
+picked.
+
+- **Health funds, supplementary insurance for olim:** Clalit (no waiting periods if joined within 1
+  year of aliyah), Maccabi (full waiver in the first year), Meuhedet (fund within 1 year of becoming an
+  oleh and the plan within 90 days of joining the fund), Leumit (no waiver in its rules; see
+  HEALTH-4). NBN's "within 90 days of arrival" is general advice. Affects
+  `health_supplementary_insurance`.
+- **Health funds, membership card and documents:** Maccabi (Teudat Zehut and Teudat Oleh), Clalit
+  (card mailed within 3 weeks), Leumit (card by mail). Maccabi's own advice to register within 10
+  days is left out (single source). Affects `health_activate_membership`, `health_register_fund`.
+- **Municipalities, arnona discount:** Tel Aviv-Yafo 50% (from 01.07.2024) vs the national maximum of
+  90%; NBN says 50-90% is customary. Jerusalem's rate, form and deadline are TODO (site blocked).
+  Affects `housing_arnona_oleh_discount`, `housing_arnona_register_payer`,
+  `doc_previous_authority_arnona_letter`.
+- **Municipalities, kindergarten parent payments:** Tel Aviv-Yafo charges insurance and extras (see
+  EDU-3). Affects `edu_register_children_school`.
+- **Banks:** Leumi opens accounts only after aliyah and online only with an Israeli ID; olim pages for
+  Hapoalim, Discount and Mizrahi-Tefahot were not found. Affects `banking_open_account`.

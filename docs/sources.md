@@ -1,0 +1,1297 @@
+# Sources (C1)
+
+Every source cited in the content YAML (`content/tasks/**`, `content/documents/*.yaml`), grouped by
+publisher and deduplicated by URL, then reliability notes, unfetchable pages and dead links. All
+pages were fetched on 2026-12-09 (see `docs/research/README.md`). Publisher ids follow
+`docs/research/WRITING.md`; two sources with the same publisher count as one.
+
+Compiled from the YAML `sources` lists and the notes files in `docs/research/`. Regenerate the
+first section whenever sources are added to the YAML.
+
+Each entry gives: title, URL, kind and language, the page's last-updated date (if shown), the
+fetch date, the other-language URL (if any), the original URL for archive copies, and the ids of
+the tasks and documents that cite it. Where two items record a different last-updated date for
+the same URL, both are shown. Law pages on Wikisource are cited per section, so one URL can appear
+under several section titles in the YAML; the first title is shown here.
+
+## Sources by publisher
+
+| Publisher | id | Sources |
+|---|---|---|
+| Kol Zchut | `kol_zchut` | 72 |
+| Nefesh B'Nefesh | `nbn` | 64 |
+| Knesset (laws and regulations: Hebrew Wikisource and Knesset copies) | `knesset` | 22 |
+| National Insurance Institute (Bituach Leumi) | `btl` | 20 |
+| Ministry of Education | `gov_education` | 12 |
+| Israel Tax Authority | `gov_tax` | 7 |
+| Tel Aviv-Yafo municipality | `tel_aviv_muni` | 7 |
+| Bank of Israel | `boi` | 5 |
+| Shivat Zion | `shivat_zion` | 5 |
+| Ministry of Aliyah and Integration | `gov_aliyah` | 4 |
+| Ministry of Labor (incl. Registrar of Engineers and Architects) | `gov_labor` | 4 |
+| IDF | `idf` | 4 |
+| Jewish Agency | `jewish_agency` | 3 |
+| Leumit health fund | `leumit` | 3 |
+| Easy Aliyah | `easy_aliyah` | 2 |
+| Ministry of Health | `gov_health` | 2 |
+| Population and Immigration Authority | `gov_population` | 2 |
+| Israel Bar Association | `israel_bar` | 2 |
+| Meuhedet health fund | `meuhedet` | 2 |
+| NITE (National Institute for Testing and Evaluation) | `nite` | 2 |
+| Clalit health fund | `clalit` | 1 |
+| Ministry of Transport | `gov_transport` | 1 |
+| Bank Leumi | `leumi` | 1 |
+| Maccabi health fund | `maccabi` | 1 |
+| **Total** | | **248** |
+
+### Kol Zchut (`kol_zchut`, 72)
+
+- **אגרת חינוך (סל קליטה) לתלמידים עולים חדשים**  
+  <https://www.kolzchut.org.il/he/%D7%90%D7%92%D7%A8%D7%AA_%D7%97%D7%99%D7%A0%D7%95%D7%9A_(%D7%A1%D7%9C_%D7%A7%D7%9C%D7%99%D7%98%D7%94)_%D7%9C%D7%AA%D7%9C%D7%9E%D7%99%D7%93%D7%99%D7%9D_%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2025-03-02; fetched: 2026-12-09  
+  Used by: `edu_hebrew_support_school`
+- **אישור להוצאת רישיון נהיגה**  
+  <https://www.kolzchut.org.il/he/%D7%90%D7%99%D7%A9%D7%95%D7%A8_%D7%9C%D7%94%D7%95%D7%A6%D7%90%D7%AA_%D7%A8%D7%99%D7%A9%D7%99%D7%95%D7%9F_%D7%A0%D7%94%D7%99%D7%92%D7%94>  
+  kol_zchut, he; last updated: 2026-07-02; fetched: 2026-12-09  
+  Used by: `transport_convert_license`
+- **ארנונה**  
+  <https://www.kolzchut.org.il/he/%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94>  
+  kol_zchut, he; last updated: 2026-07-07; fetched: 2026-12-09  
+  Used by: `housing_arnona_register_payer`
+- **ביטוח בריאות**  
+  <https://www.kolzchut.org.il/he/%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA>  
+  kol_zchut, he; last updated: 2025-03-02; fetched: 2026-12-09  
+  Used by: `btl_health_exemption_extension`, `btl_report_not_working`, `doc_health_fund_registration_form`, `health_activate_membership`, `health_register_fund`
+- **ביטוח פנסיוני לעובד עצמאי**  
+  <https://www.kolzchut.org.il/he/%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%A4%D7%A0%D7%A1%D7%99%D7%95%D7%A0%D7%99_%D7%9C%D7%A2%D7%95%D7%91%D7%93_%D7%A2%D7%A6%D7%9E%D7%90%D7%99>  
+  kol_zchut, he; last updated: 2026-11-15; fetched: 2026-12-09  
+  Used by: `work_pension_self_employed`
+- **גמלת זיקנה מיוחדת לעולים ולתושבים חוזרים**  
+  <https://www.kolzchut.org.il/he/%D7%92%D7%9E%D7%9C%D7%AA_%D7%96%D7%99%D7%A7%D7%A0%D7%94_%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%AA_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%95%D7%9C%D7%AA%D7%95%D7%A9%D7%91%D7%99%D7%9D_%D7%97%D7%95%D7%96%D7%A8%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2025-11-18; fetched: 2026-12-09  
+  Used by: `btl_special_old_age_benefit`, `moia_sal_klita`
+- **דיווח לתאגיד המים על מספר הנפשות המתגוררות בדירה**  
+  <https://www.kolzchut.org.il/he/%D7%93%D7%99%D7%95%D7%95%D7%97_%D7%9C%D7%AA%D7%90%D7%92%D7%99%D7%93_%D7%94%D7%9E%D7%99%D7%9D_%D7%A2%D7%9C_%D7%9E%D7%A1%D7%A4%D7%A8_%D7%94%D7%A0%D7%A4%D7%A9%D7%95%D7%AA_%D7%94%D7%9E%D7%AA%D7%92%D7%95%D7%A8%D7%A8%D7%95%D7%AA_%D7%91%D7%93%D7%99%D7%A8%D7%94>  
+  kol_zchut, he; last updated: 2025-03-02; fetched: 2026-12-09  
+  Used by: `housing_water_account`
+- **דמי אבטלה**  
+  <https://www.kolzchut.org.il/he/%D7%93%D7%9E%D7%99_%D7%90%D7%91%D7%98%D7%9C%D7%94>  
+  kol_zchut, he; last updated: 2026-10-21; fetched: 2026-12-09  
+  Used by: `btl_income_support_after_first_year`, `moia_dmei_kiyum`
+- **דמי ביטוח לאומי למי שלא עובד**  
+  <https://www.kolzchut.org.il/he/%D7%93%D7%9E%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99_%D7%9C%D7%9E%D7%99_%D7%A9%D7%9C%D7%90_%D7%A2%D7%95%D7%91%D7%93>  
+  kol_zchut, he; last updated: 2026-08-10; fetched: 2026-12-09  
+  Used by: `btl_report_not_working`, `doc_btl_form_6101`
+- **הגדרת חסרי דירה לסיוע בשכר דירה ולקבלת משכנתא**  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%92%D7%93%D7%A8%D7%AA_%D7%97%D7%A1%D7%A8%D7%99_%D7%93%D7%99%D7%A8%D7%94_%D7%9C%D7%A1%D7%99%D7%95%D7%A2_%D7%91%D7%A9%D7%9B%D7%A8_%D7%93%D7%99%D7%A8%D7%94_%D7%95%D7%9C%D7%A7%D7%91%D7%9C%D7%AA_%D7%9E%D7%A9%D7%9B%D7%A0%D7%AA%D7%90>  
+  kol_zchut, he; last updated: 2026-02-04; fetched: 2026-12-09  
+  Used by: `housing_mortgage_eligibility_certificate`
+- **הגשת בקשה להכרה כחייל בודד (הליך)**  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%92%D7%A9%D7%AA_%D7%91%D7%A7%D7%A9%D7%94_%D7%9C%D7%94%D7%9B%D7%A8%D7%94_%D7%9B%D7%97%D7%99%D7%99%D7%9C_%D7%91%D7%95%D7%93%D7%93>  
+  kol_zchut, he; last updated: 2025-03-02; fetched: 2026-12-09  
+  Used by: `army_lone_soldier_recognition`
+- **הוצאה וחידוש של תעודת זהות**  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%95%D7%97%D7%99%D7%93%D7%95%D7%A9_%D7%A9%D7%9C_%D7%AA%D7%A2%D7%95%D7%93%D7%AA_%D7%96%D7%94%D7%95%D7%AA>  
+  kol_zchut, he; last updated: 2026-08-24; fetched: 2026-12-09  
+  Used by: `biometric_teudat_zehut`, `child_teudat_zehut_at_16`, `doc_foreign_birth_certificate`, `doc_law_of_return_proof`, `doc_temporary_teudat_zehut`, `doc_teudat_zehut_sefach`, `receive_arrival_documents`
+- **הוצאת דרכון או תעודת מעבר לעולים חדשים**  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%95%D7%A6%D7%90%D7%AA_%D7%93%D7%A8%D7%9B%D7%95%D7%9F_%D7%90%D7%95_%D7%AA%D7%A2%D7%95%D7%93%D7%AA_%D7%9E%D7%A2%D7%91%D7%A8_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2026-01-04; fetched: 2026-12-09  
+  Used by: `doc_exit_approval`, `doc_teudat_maavar`, `israeli_passport_after_first_year`, `teudat_maavar_first`, `travel_first_three_months`
+- **הוצאת דרכון ביומטרי**  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%95%D7%A6%D7%90%D7%AA_%D7%93%D7%A8%D7%9B%D7%95%D7%9F_%D7%91%D7%99%D7%95%D7%9E%D7%98%D7%A8%D7%99>  
+  kol_zchut, he; last updated: 2026-07-28; fetched: 2026-12-09  
+  Used by: `biometric_teudat_zehut`, `doc_teudat_maavar`, `israeli_passport_after_first_year`, `teudat_maavar_first`
+- **הוראת העברית כשפה שנייה והקצאת שעות לתלמידים עולים חדשים**  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%95%D7%A8%D7%90%D7%AA_%D7%94%D7%A2%D7%91%D7%A8%D7%99%D7%AA_%D7%9B%D7%A9%D7%A4%D7%94_%D7%A9%D7%A0%D7%99%D7%99%D7%94_%D7%95%D7%94%D7%A7%D7%A6%D7%90%D7%AA_%D7%A9%D7%A2%D7%95%D7%AA_%D7%9C%D7%AA%D7%9C%D7%9E%D7%99%D7%93%D7%99%D7%9D_%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2025-08-24; fetched: 2026-12-09  
+  Used by: `edu_hebrew_support_school`
+- **הטבות מס לעולים**  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%98%D7%91%D7%95%D7%AA_%D7%9E%D7%A1_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2026-05-08; fetched: 2026-12-09  
+  Used by: `banking_transfer_funds_from_abroad`, `doc_tax_form_2402`, `tax_acclimatization_year`, `tax_foreign_income_reporting`, `tax_fx_deposit_declaration`
+- **המינהל לסטודנטים עולים**  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%9E%D7%99%D7%A0%D7%94%D7%9C_%D7%9C%D7%A1%D7%98%D7%95%D7%93%D7%A0%D7%98%D7%99%D7%9D_%D7%A2%D7%95%D7%9C%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2025-12-08; fetched: 2026-12-09  
+  Used by: `moia_student_authority`
+- **המרת רישיון נהיגה זר לרישיון נהיגה ישראלי**  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%9E%D7%A8%D7%AA_%D7%A8%D7%99%D7%A9%D7%99%D7%95%D7%9F_%D7%A0%D7%94%D7%99%D7%92%D7%94_%D7%96%D7%A8_%D7%9C%D7%A8%D7%99%D7%A9%D7%99%D7%95%D7%9F_%D7%A0%D7%94%D7%99%D7%92%D7%94_%D7%99%D7%A9%D7%A8%D7%90%D7%9C%D7%99>  
+  kol_zchut, he; last updated: 2025-08-06; fetched: 2026-12-09  
+  Used by: `doc_foreign_driving_license_history`, `transport_convert_license`
+- **הנחה בארנונה לעולים חדשים**  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%97%D7%94_%D7%91%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2025-03-02; fetched: 2026-12-09  
+  Used by: `doc_previous_authority_arnona_letter`, `housing_arnona_oleh_discount`
+- **הנחה במס רכישה לעולים**  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%97%D7%94_%D7%91%D7%9E%D7%A1_%D7%A8%D7%9B%D7%99%D7%A9%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2026-03-31; fetched: 2026-12-09  
+  Used by: `tax_purchase_tax_oleh`
+- **השתתפות במימון הכשרה מקצועית (ואוצ'רים) לעולים ותושבים חוזרים**  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%A9%D7%AA%D7%AA%D7%A4%D7%95%D7%AA_%D7%91%D7%9E%D7%99%D7%9E%D7%95%D7%9F_%D7%94%D7%9B%D7%A9%D7%A8%D7%94_%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%99%D7%AA_(%D7%95%D7%90%D7%95%D7%A6'%D7%A8%D7%99%D7%9D)_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%95%D7%AA%D7%95%D7%A9%D7%91%D7%99%D7%9D_%D7%97%D7%95%D7%96%D7%A8%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2026-03-11; fetched: 2026-12-09  
+  Used by: `moia_vocational_voucher`
+- **השתתפות בשכר לימוד למעונות יום ומשפחתונים**  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%A9%D7%AA%D7%AA%D7%A4%D7%95%D7%AA_%D7%91%D7%A9%D7%9B%D7%A8_%D7%9C%D7%99%D7%9E%D7%95%D7%93_%D7%9C%D7%9E%D7%A2%D7%95%D7%A0%D7%95%D7%AA_%D7%99%D7%95%D7%9D_%D7%95%D7%9E%D7%A9%D7%A4%D7%97%D7%AA%D7%95%D7%A0%D7%99%D7%9D_(%D7%A1%D7%91%D7%A1%D7%95%D7%93_%D7%A9%D7%9B%D7%A8_%D7%9C%D7%99%D7%9E%D7%95%D7%93)>  
+  kol_zchut, he; last updated: 2026-12-09; fetched: 2026-12-09  
+  Used by: `edu_daycare_subsidy_olim`
+- **התאמות בבחינות הבגרות לתלמידים עולים**  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%AA%D7%90%D7%9E%D7%95%D7%AA_%D7%91%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%AA_%D7%94%D7%91%D7%92%D7%A8%D7%95%D7%AA_%D7%9C%D7%AA%D7%9C%D7%9E%D7%99%D7%93%D7%99%D7%9D_%D7%A2%D7%95%D7%9C%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2025-03-02; fetched: 2026-12-09  
+  Used by: `edu_hebrew_support_school`
+- **התאמות בבחינות ההסמכה של לשכת עורכי הדין לנבחנים עולים חדשים**  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%AA%D7%90%D7%9E%D7%95%D7%AA_%D7%91%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%AA_%D7%94%D7%94%D7%A1%D7%9E%D7%9B%D7%94_%D7%A9%D7%9C_%D7%9C%D7%A9%D7%9B%D7%AA_%D7%A2%D7%95%D7%A8%D7%9B%D7%99_%D7%94%D7%93%D7%99%D7%9F_%D7%9C%D7%A0%D7%91%D7%97%D7%A0%D7%99%D7%9D_%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2026-08-31; fetched: 2026-12-09  
+  Used by: `work_license_lawyer`
+- **התאמות בבחינת התיאוריה של משרד הרישוי**  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%AA%D7%90%D7%9E%D7%95%D7%AA_%D7%91%D7%91%D7%97%D7%99%D7%A0%D7%AA_%D7%94%D7%AA%D7%99%D7%90%D7%95%D7%A8%D7%99%D7%94_%D7%A9%D7%9C_%D7%9E%D7%A9%D7%A8%D7%93_%D7%94%D7%A8%D7%99%D7%A9%D7%95%D7%99>  
+  kol_zchut, he; last updated: 2026-02-24; fetched: 2026-12-09  
+  Used by: `transport_convert_license`
+- **התאמות לתלמידים עולים חדשים במבחני המיצ"ב**  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%AA%D7%90%D7%9E%D7%95%D7%AA_%D7%9C%D7%AA%D7%9C%D7%9E%D7%99%D7%93%D7%99%D7%9D_%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D_%D7%91%D7%9E%D7%91%D7%97%D7%A0%D7%99_%D7%94%D7%9E%D7%99%D7%A6%22%D7%91>  
+  kol_zchut, he; last updated: 2025-09-03; fetched: 2026-12-09  
+  Used by: `edu_hebrew_support_school`
+- **התנדבות לשירות לאומי-אזרחי (הליך)**  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%AA%D7%A0%D7%93%D7%91%D7%95%D7%AA_%D7%9C%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%90%D7%96%D7%A8%D7%97%D7%99>  
+  kol_zchut, he; last updated: 2026-07-07; fetched: 2026-12-09  
+  Used by: `army_lone_soldier_recognition`, `army_sherut_leumi_option`
+- **זכאות לגמלת הבטחת הכנסה**  
+  <https://www.kolzchut.org.il/he/%D7%96%D7%9B%D7%90%D7%95%D7%AA_%D7%9C%D7%92%D7%9E%D7%9C%D7%AA_%D7%94%D7%91%D7%98%D7%97%D7%AA_%D7%94%D7%9B%D7%A0%D7%A1%D7%94>  
+  kol_zchut, he; last updated: 2026-09-14; fetched: 2026-12-09  
+  Used by: `btl_income_support_after_first_year`
+- **חובת ביטוח פנסיוני לעובדים**  
+  <https://www.kolzchut.org.il/he/%D7%97%D7%95%D7%91%D7%AA_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%A4%D7%A0%D7%A1%D7%99%D7%95%D7%A0%D7%99_%D7%9C%D7%A2%D7%95%D7%91%D7%93%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2026-10-04; fetched: 2026-12-09  
+  Used by: `work_pension_employee`
+- **חוק עדכון כתובת**  
+  <https://www.kolzchut.org.il/he/%D7%97%D7%95%D7%A7_%D7%A2%D7%93%D7%9B%D7%95%D7%9F_%D7%9B%D7%AA%D7%95%D7%91%D7%AA>  
+  kol_zchut, he; last updated: 2025-05-19; fetched: 2026-12-09  
+  Used by: `report_registry_details_and_address`
+- **מבחן נהיגה מעשי (טסט) לרכב פרטי**  
+  <https://www.kolzchut.org.il/he/%D7%9E%D7%91%D7%97%D7%9F_%D7%A0%D7%94%D7%99%D7%92%D7%94_%D7%9E%D7%A2%D7%A9%D7%99_(%D7%98%D7%A1%D7%98)_%D7%9C%D7%A8%D7%9B%D7%91_%D7%A4%D7%A8%D7%98%D7%99>  
+  kol_zchut, he; last updated: 2026-04-14; fetched: 2026-12-09  
+  Used by: `transport_convert_license`
+- **מימון לימודי השפה העברית באולפן לעולים חדשים**  
+  <https://www.kolzchut.org.il/he/%D7%9E%D7%99%D7%9E%D7%95%D7%9F_%D7%9C%D7%99%D7%9E%D7%95%D7%93%D7%99_%D7%94%D7%A9%D7%A4%D7%94_%D7%94%D7%A2%D7%91%D7%A8%D7%99%D7%AA_%D7%91%D7%90%D7%95%D7%9C%D7%A4%D7%9F_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2025-03-10; fetched: 2026-12-09  
+  Used by: `moia_private_ulpan_voucher`, `moia_ulpan`
+- **מימון שכר לימוד לסטודנטים עולים**  
+  <https://www.kolzchut.org.il/he/%D7%9E%D7%99%D7%9E%D7%95%D7%9F_%D7%A9%D7%9B%D7%A8_%D7%9C%D7%99%D7%9E%D7%95%D7%93_%D7%9C%D7%A1%D7%98%D7%95%D7%93%D7%A0%D7%98%D7%99%D7%9D_%D7%A2%D7%95%D7%9C%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2025-12-10; fetched: 2026-12-09  
+  Used by: `moia_student_authority`
+- **מסלולי עמלות במחיר חודשי קבוע בחשבון עובר ושב בבנק**  
+  <https://www.kolzchut.org.il/he/%D7%9E%D7%A1%D7%9C%D7%95%D7%9C%D7%99_%D7%A2%D7%9E%D7%9C%D7%95%D7%AA_%D7%91%D7%9E%D7%97%D7%99%D7%A8_%D7%97%D7%95%D7%93%D7%A9%D7%99_%D7%A7%D7%91%D7%95%D7%A2_%D7%91%D7%97%D7%A9%D7%91%D7%95%D7%9F_%D7%A2%D7%95%D7%91%D7%A8_%D7%95%D7%A9%D7%91_%D7%91%D7%91%D7%A0%D7%A7>  
+  kol_zchut, he; last updated: 2025-11-09; fetched: 2026-12-09  
+  Used by: `banking_open_account`
+- **מעבר בין קופות חולים**  
+  <https://www.kolzchut.org.il/he/%D7%9E%D7%A2%D7%91%D7%A8_%D7%91%D7%99%D7%9F_%D7%A7%D7%95%D7%A4%D7%95%D7%AA_%D7%97%D7%95%D7%9C%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2025-11-17; fetched: 2026-12-09  
+  Used by: `health_activate_membership`, `health_register_fund`
+- **מענק מטעם משרד העלייה והקליטה לחייל בודד או מתנדב בודד בשירות לאומי-אזרחי (זכות)**  
+  <https://www.kolzchut.org.il/he/%D7%9E%D7%A2%D7%A0%D7%A7_%D7%9E%D7%98%D7%A2%D7%9D_%D7%9E%D7%A9%D7%A8%D7%93_%D7%94%D7%A2%D7%9C%D7%99%D7%99%D7%94_%D7%95%D7%94%D7%A7%D7%9C%D7%99%D7%98%D7%94_%D7%9C%D7%97%D7%99%D7%99%D7%9C_%D7%91%D7%95%D7%93%D7%93_%D7%90%D7%95_%D7%9E%D7%AA%D7%A0%D7%93%D7%91_%D7%91%D7%95%D7%93%D7%93_%D7%91%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%90%D7%96%D7%A8%D7%97%D7%99>  
+  kol_zchut, he; last updated: 2025-10-26; fetched: 2026-12-09  
+  Used by: `army_lone_soldier_recognition`
+- **מרכז תעסוקה לעולים ותושבים חוזרים**  
+  <https://www.kolzchut.org.il/he/%D7%9E%D7%A8%D7%9B%D7%96_%D7%AA%D7%A2%D7%A1%D7%95%D7%A7%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%95%D7%AA%D7%95%D7%A9%D7%91%D7%99%D7%9D_%D7%97%D7%95%D7%96%D7%A8%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2025-12-10; fetched: 2026-12-09  
+  Used by: `moia_employment_center`
+- **משרד העלייה והקליטה**  
+  <https://www.kolzchut.org.il/he/%D7%9E%D7%A9%D7%A8%D7%93_%D7%94%D7%A2%D7%9C%D7%99%D7%99%D7%94_%D7%95%D7%94%D7%A7%D7%9C%D7%99%D7%98%D7%94>  
+  kol_zchut, he; last updated: 2025-08-14; fetched: 2026-12-09  
+  Used by: `moia_employment_center`, `moia_open_file`
+- **נקודות זיכוי ממס הכנסה לעולה חדש**  
+  <https://www.kolzchut.org.il/he/%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA_%D7%96%D7%99%D7%9B%D7%95%D7%99_%D7%9E%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%94_%D7%97%D7%93%D7%A9>  
+  kol_zchut, he; last updated: 2026-05-08; fetched: 2026-12-09  
+  Used by: `doc_tax_form_101`, `tax_2026_israeli_income_exemption`, `tax_annual_return_self_employed`, `tax_credit_points_employee`
+- **סיוע ברכישת דירה (משכנתא) לעולים**  
+  <https://www.kolzchut.org.il/he/%D7%A1%D7%99%D7%95%D7%A2_%D7%91%D7%A8%D7%9B%D7%99%D7%A9%D7%AA_%D7%93%D7%99%D7%A8%D7%94_(%D7%9E%D7%A9%D7%9B%D7%A0%D7%AA%D7%90)_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2025-03-02; fetched: 2026-12-09  
+  Used by: `housing_mortgage_eligibility_certificate`
+- **סיוע בשכר דירה לעולים**  
+  <https://www.kolzchut.org.il/he/%D7%A1%D7%99%D7%95%D7%A2_%D7%91%D7%A9%D7%9B%D7%A8_%D7%93%D7%99%D7%A8%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2025-03-02; fetched: 2026-12-09  
+  Used by: `housing_rent_assistance_olim`, `moia_sal_klita`
+- **סיוע להורים שהם עולים חדשים במימון מעונות יום ומשפחתונים**  
+  <https://www.kolzchut.org.il/he/%D7%A1%D7%99%D7%95%D7%A2_%D7%9C%D7%94%D7%95%D7%A8%D7%99%D7%9D_%D7%A9%D7%94%D7%9D_%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D_%D7%91%D7%9E%D7%99%D7%9E%D7%95%D7%9F_%D7%9E%D7%A2%D7%95%D7%A0%D7%95%D7%AA_%D7%99%D7%95%D7%9D_%D7%95%D7%9E%D7%A9%D7%A4%D7%97%D7%AA%D7%95%D7%A0%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2025-11-11; fetched: 2026-12-09  
+  Used by: `edu_daycare_subsidy_olim`
+- **סל קליטה**  
+  <https://www.kolzchut.org.il/he/%D7%A1%D7%9C_%D7%A7%D7%9C%D7%99%D7%98%D7%94>  
+  kol_zchut, he; last updated: 2026-10-21; fetched: 2026-12-09  
+  Used by: `banking_open_account`, `moia_dmei_kiyum`, `moia_open_file`, `moia_sal_klita`, `tax_2026_israeli_income_exemption`
+- **עולים**  
+  <https://www.kolzchut.org.il/he/%D7%A2%D7%95%D7%9C%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2026-08-31; fetched: 2026-12-09  
+  Used by: `moia_license_docs_refund`, `moia_licensing_exam_prep`
+- **עוסק מורשה**  
+  <https://www.kolzchut.org.il/he/%D7%A2%D7%95%D7%A1%D7%A7_%D7%9E%D7%95%D7%A8%D7%A9%D7%94>  
+  kol_zchut, he; last updated: 2026-11-03; fetched: 2026-12-09  
+  Used by: `tax_open_business_file`
+- **עוסק פטור**  
+  <https://www.kolzchut.org.il/he/%D7%A2%D7%95%D7%A1%D7%A7_%D7%A4%D7%98%D7%95%D7%A8>  
+  kol_zchut, he; last updated: 2026-08-17; fetched: 2026-12-09  
+  Used by: `tax_open_business_file`
+- **פטור מהתייצבות בלשכת התעסוקה לצורך קבלת הבטחת הכנסה**  
+  <https://www.kolzchut.org.il/he/%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%94%D7%AA%D7%99%D7%99%D7%A6%D7%91%D7%95%D7%AA_%D7%91%D7%9C%D7%A9%D7%9B%D7%AA_%D7%94%D7%AA%D7%A2%D7%A1%D7%95%D7%A7%D7%94_%D7%9C%D7%A6%D7%95%D7%A8%D7%9A_%D7%A7%D7%91%D7%9C%D7%AA_%D7%94%D7%91%D7%98%D7%97%D7%AA_%D7%94%D7%9B%D7%A0%D7%A1%D7%94>  
+  kol_zchut, he; last updated: 2026-09-30; fetched: 2026-12-09  
+  Used by: `moia_ulpan`
+- **פטור ממס הכנסה לעולים חדשים ולתושבים חוזרים ותיקים**  
+  <https://www.kolzchut.org.il/he/%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D_%D7%95%D7%9C%D7%AA%D7%95%D7%A9%D7%91%D7%99%D7%9D_%D7%97%D7%95%D7%96%D7%A8%D7%99%D7%9D_%D7%95%D7%AA%D7%99%D7%A7%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2026-11-09; fetched: 2026-12-09  
+  Used by: `doc_tax_form_116ain`, `tax_2026_israeli_income_exemption`, `tax_annual_return_self_employed`
+- **פטור מתשלום דמי ביטוח לאומי**  
+  <https://www.kolzchut.org.il/he/%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%93%D7%9E%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99>  
+  kol_zchut, he; last updated: 2026-06-03; fetched: 2026-12-09  
+  Used by: `btl_health_exemption_extension`, `btl_report_not_working`, `doc_proof_of_dmei_kiyum`
+- **פטור מתשלום דמי ביטוח לאומי לעולים חדשים**  
+  <https://www.kolzchut.org.il/he/%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%93%D7%9E%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2026-03-15; fetched: 2026-12-09  
+  Used by: `btl_us_social_security_exemption`
+- **פתיחת חשבון עובר ושב בבנק (חשבון עו"ש)**  
+  <https://www.kolzchut.org.il/he/%D7%A4%D7%AA%D7%99%D7%97%D7%AA_%D7%97%D7%A9%D7%91%D7%95%D7%9F_%D7%A2%D7%95%D7%91%D7%A8_%D7%95%D7%A9%D7%91_%D7%91%D7%91%D7%A0%D7%A7_(%D7%97%D7%A9%D7%91%D7%95%D7%9F_%D7%A2%D7%95%22%D7%A9)>  
+  kol_zchut, he; last updated: 2026-05-18; fetched: 2026-12-09  
+  Used by: `banking_open_account`
+- **פתיחת תיק עוסק עצמאי במוסד לביטוח לאומי**  
+  <https://www.kolzchut.org.il/he/%D7%A4%D7%AA%D7%99%D7%97%D7%AA_%D7%AA%D7%99%D7%A7_%D7%A2%D7%95%D7%A1%D7%A7_%D7%A2%D7%A6%D7%9E%D7%90%D7%99_%D7%91%D7%9E%D7%95%D7%A1%D7%93_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99>  
+  kol_zchut, he; last updated: 2026-03-19; fetched: 2026-12-09  
+  Used by: `btl_open_self_employed_file`
+- **קבלת תעודת זהות**  
+  <https://www.kolzchut.org.il/he/%D7%A7%D7%91%D7%9C%D7%AA_%D7%AA%D7%A2%D7%95%D7%93%D7%AA_%D7%96%D7%94%D7%95%D7%AA>  
+  kol_zchut, he; last updated: 2025-07-20; fetched: 2026-12-09  
+  Used by: `biometric_teudat_zehut`, `child_teudat_zehut_at_16`, `doc_teudat_zehut_sefach`
+- **קורס הכנה לעולים לקראת בחינות הרישוי הממשלתיות ברוקחות**  
+  <https://www.kolzchut.org.il/he/%D7%A7%D7%95%D7%A8%D7%A1_%D7%94%D7%9B%D7%A0%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%9C%D7%A7%D7%A8%D7%90%D7%AA_%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%AA_%D7%94%D7%A8%D7%99%D7%A9%D7%95%D7%99_%D7%94%D7%9E%D7%9E%D7%A9%D7%9C%D7%AA%D7%99%D7%95%D7%AA_%D7%91%D7%A8%D7%95%D7%A7%D7%97%D7%95%D7%AA>  
+  kol_zchut, he; last updated: 2025-08-14; fetched: 2026-12-09  
+  Used by: `moia_licensing_exam_prep`, `work_license_allied_health`
+- **קורס הכנה לעולים לקראת בחינות מועצת רואי החשבון**  
+  <https://www.kolzchut.org.il/he/%D7%A7%D7%95%D7%A8%D7%A1_%D7%94%D7%9B%D7%A0%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%9C%D7%A7%D7%A8%D7%90%D7%AA_%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%AA_%D7%9E%D7%95%D7%A2%D7%A6%D7%AA_%D7%A8%D7%95%D7%90%D7%99_%D7%94%D7%97%D7%A9%D7%91%D7%95%D7%9F>  
+  kol_zchut, he; last updated: 2025-08-14; fetched: 2026-12-09  
+  Used by: `moia_licensing_exam_prep`, `work_license_cpa`
+- **קורס הכנה לעולים לקראת בחינת הרישוי הממשלתית ברפואה כללית**  
+  <https://www.kolzchut.org.il/he/%D7%A7%D7%95%D7%A8%D7%A1_%D7%94%D7%9B%D7%A0%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%9C%D7%A7%D7%A8%D7%90%D7%AA_%D7%91%D7%97%D7%99%D7%A0%D7%AA_%D7%94%D7%A8%D7%99%D7%A9%D7%95%D7%99_%D7%94%D7%9E%D7%9E%D7%A9%D7%9C%D7%AA%D7%99%D7%AA_%D7%91%D7%A8%D7%A4%D7%95%D7%90%D7%94_%D7%9B%D7%9C%D7%9C%D7%99%D7%AA>  
+  kol_zchut, he; last updated: 2025-08-13; fetched: 2026-12-09  
+  Used by: `moia_licensing_exam_prep`
+- **קורס הכנה לעולים לקראת בחינת הרישוי הממשלתית ברפואת שיניים**  
+  <https://www.kolzchut.org.il/he/%D7%A7%D7%95%D7%A8%D7%A1_%D7%94%D7%9B%D7%A0%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%9C%D7%A7%D7%A8%D7%90%D7%AA_%D7%91%D7%97%D7%99%D7%A0%D7%AA_%D7%94%D7%A8%D7%99%D7%A9%D7%95%D7%99_%D7%94%D7%9E%D7%9E%D7%A9%D7%9C%D7%AA%D7%99%D7%AA_%D7%91%D7%A8%D7%A4%D7%95%D7%90%D7%AA_%D7%A9%D7%99%D7%A0%D7%99%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2025-08-13; fetched: 2026-12-09  
+  Used by: `moia_licensing_exam_prep`, `work_license_allied_health`
+- **קורס הכנה לעולים לקראת הבחינות בדיני מדינת ישראל של לשכת עורכי הדין**  
+  <https://www.kolzchut.org.il/he/%D7%A7%D7%95%D7%A8%D7%A1_%D7%94%D7%9B%D7%A0%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%9C%D7%A7%D7%A8%D7%90%D7%AA_%D7%94%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%AA_%D7%91%D7%93%D7%99%D7%A0%D7%99_%D7%9E%D7%93%D7%99%D7%A0%D7%AA_%D7%99%D7%A9%D7%A8%D7%90%D7%9C_%D7%A9%D7%9C_%D7%9C%D7%A9%D7%9B%D7%AA_%D7%A2%D7%95%D7%A8%D7%9B%D7%99-%D7%94%D7%93%D7%99%D7%9F>  
+  kol_zchut, he; last updated: 2025-08-14; fetched: 2026-12-09  
+  Used by: `moia_licensing_exam_prep`
+- **קצבת ילדים**  
+  <https://www.kolzchut.org.il/he/%D7%A7%D7%A6%D7%91%D7%AA_%D7%99%D7%9C%D7%93%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2026-09-22; fetched: 2026-12-09  
+  Used by: `btl_child_allowance_check`, `doc_btl_form_5025`
+- **רישום לבית ספר יסודי**  
+  <https://www.kolzchut.org.il/he/%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%9C%D7%91%D7%99%D7%AA_%D7%A1%D7%A4%D7%A8_%D7%99%D7%A1%D7%95%D7%93%D7%99>  
+  kol_zchut, he; last updated: 2026-01-01; fetched: 2026-12-09  
+  Used by: `doc_lease_or_purchase_contract`, `edu_register_children_school`, `edu_register_next_year`
+- **רישום לבית ספר על-יסודי**  
+  <https://www.kolzchut.org.il/he/%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%9C%D7%91%D7%99%D7%AA_%D7%A1%D7%A4%D7%A8_%D7%A2%D7%9C-%D7%99%D7%A1%D7%95%D7%93%D7%99>  
+  kol_zchut, he; last updated: 2025-09-15; fetched: 2026-12-09  
+  Used by: `edu_register_children_school`, `edu_register_next_year`
+- **רישום לגן ילדים**  
+  <https://www.kolzchut.org.il/he/%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%9C%D7%92%D7%9F_%D7%99%D7%9C%D7%93%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2026-01-01; fetched: 2026-12-09  
+  Used by: `doc_lease_or_purchase_contract`, `doc_teudat_zehut_sefach`, `edu_register_children_school`, `edu_register_next_year`
+- **רישום למעון יום מוכר**  
+  <https://www.kolzchut.org.il/he/%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%9C%D7%9E%D7%A2%D7%95%D7%9F_%D7%99%D7%95%D7%9D_%D7%9E%D7%95%D7%9B%D7%A8>  
+  kol_zchut, he; last updated: 2026-12-09; fetched: 2026-12-09  
+  Used by: `edu_daycare_subsidy_olim`
+- **רישום לקופת חולים**  
+  <https://www.kolzchut.org.il/he/%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%9C%D7%A7%D7%95%D7%A4%D7%AA_%D7%97%D7%95%D7%9C%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2025-03-02; fetched: 2026-12-09  
+  Used by: `doc_health_fund_registration_form`, `health_activate_membership`, `health_register_fund`
+- **רישום נישואים אזרחיים שנערכו מחוץ לישראל**  
+  <https://www.kolzchut.org.il/he/%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%A0%D7%99%D7%A9%D7%95%D7%90%D7%99%D7%9D_%D7%90%D7%96%D7%A8%D7%97%D7%99%D7%99%D7%9D_%D7%A9%D7%A0%D7%A2%D7%A8%D7%9B%D7%95_%D7%9E%D7%97%D7%95%D7%A5_%D7%9C%D7%99%D7%A9%D7%A8%D7%90%D7%9C>  
+  kol_zchut, he; last updated: 2026-07-01; fetched: 2026-12-09  
+  Used by: `doc_foreign_marriage_certificate`, `register_foreign_marriage`, `report_registry_details_and_address`
+- **רישום תינוק שנולד בחו"ל לאזרחים ישראלים**  
+  <https://www.kolzchut.org.il/he/%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%AA%D7%99%D7%A0%D7%95%D7%A7_%D7%A9%D7%A0%D7%95%D7%9C%D7%93_%D7%91%D7%97%D7%95%22%D7%9C_%D7%9C%D7%90%D7%96%D7%A8%D7%97%D7%99%D7%9D_%D7%99%D7%A9%D7%A8%D7%90%D7%9C%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2025-03-02; fetched: 2026-12-09  
+  Used by: `doc_foreign_birth_certificate`, `register_child_born_abroad`
+- **שינוי כתובת מגורים במרשם האוכלוסין**  
+  <https://www.kolzchut.org.il/he/%D7%A9%D7%99%D7%A0%D7%95%D7%99_%D7%9B%D7%AA%D7%95%D7%91%D7%AA_%D7%9E%D7%92%D7%95%D7%A8%D7%99%D7%9D_%D7%91%D7%9E%D7%A8%D7%A9%D7%9D_%D7%94%D7%90%D7%95%D7%9B%D7%9C%D7%95%D7%A1%D7%99%D7%9F>  
+  kol_zchut, he; last updated: 2026-12-07; fetched: 2026-12-09  
+  Used by: `doc_teudat_zehut_sefach`, `report_registry_details_and_address`
+- **שירותי בריאות נוספים (ביטוח משלים)**  
+  <https://www.kolzchut.org.il/he/%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_%D7%A0%D7%95%D7%A1%D7%A4%D7%99%D7%9D_(%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9E%D7%A9%D7%9C%D7%99%D7%9D)>  
+  kol_zchut, he; last updated: 2025-03-02; fetched: 2026-12-09  
+  Used by: `health_supplementary_insurance`
+- **תנאי זכאות לקצבת זיקנה**  
+  <https://www.kolzchut.org.il/he/%D7%AA%D7%A0%D7%90%D7%99_%D7%96%D7%9B%D7%90%D7%95%D7%AA_%D7%9C%D7%A7%D7%A6%D7%91%D7%AA_%D7%96%D7%99%D7%A7%D7%A0%D7%94>  
+  kol_zchut, he; last updated: 2026-09-22; fetched: 2026-12-09  
+  Used by: `btl_special_old_age_benefit`
+- **תעודת זכאות לסיוע בדיור**  
+  <https://www.kolzchut.org.il/he/%D7%AA%D7%A2%D7%95%D7%93%D7%AA_%D7%96%D7%9B%D7%90%D7%95%D7%AA_%D7%9C%D7%A1%D7%99%D7%95%D7%A2_%D7%91%D7%93%D7%99%D7%95%D7%A8>  
+  kol_zchut, he; last updated: 2026-05-27; fetched: 2026-12-09  
+  Used by: `housing_mortgage_eligibility_certificate`
+- **תשלום הבטחת קיום למשפחות עולים שבראשן הורה עצמאי (משפחות חד הוריות)**  
+  <https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%94%D7%91%D7%98%D7%97%D7%AA_%D7%A7%D7%99%D7%95%D7%9D_%D7%9C%D7%9E%D7%A9%D7%A4%D7%97%D7%95%D7%AA_%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%A9%D7%91%D7%A8%D7%90%D7%A9%D7%9F_%D7%94%D7%95%D7%A8%D7%94_%D7%A2%D7%A6%D7%9E%D7%90%D7%99_(%D7%9E%D7%A9%D7%A4%D7%97%D7%95%D7%AA_%D7%97%D7%93_%D7%94%D7%95%D7%A8%D7%99%D7%95%D7%AA)>  
+  kol_zchut, he; last updated: 2025-03-02; fetched: 2026-12-09  
+  Used by: `moia_dmei_kiyum`
+- **תשלום הבטחת קיום לעולים מתחת לגיל 65**  
+  <https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%94%D7%91%D7%98%D7%97%D7%AA_%D7%A7%D7%99%D7%95%D7%9D_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%9E%D7%AA%D7%97%D7%AA_%D7%9C%D7%92%D7%99%D7%9C_65>  
+  kol_zchut, he; last updated: 2025-03-02; fetched: 2026-12-09  
+  Used by: `moia_dmei_kiyum`
+
+### Nefesh B'Nefesh (`nbn`, 64)
+
+- **Accounting**  
+  <https://www.nbn.org.il/life-in-israel/employment/professions-index/accounting-finance/accounting/>  
+  organization, en; last updated: 2025-11-23; fetched: 2026-12-09  
+  Used by: `doc_foreign_degree_verified_copies`, `doc_foreign_license_good_standing`, `doc_professional_experience_letters`, `work_license_cpa`
+- **Aliyah Rights and Benefits**  
+  <https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/>  
+  organization, en; last updated: 2026-03-25; fetched: 2026-12-09  
+  Used by: `housing_rent_assistance_olim`, `moia_sal_klita`, `moia_student_authority`, `moia_ulpan`
+- **Approval of Personal Status**  
+  <https://www.nbn.org.il/life-in-israel/government-services/approval-of-personal-status/>  
+  organization, en; last updated: 2023-07-16; fetched: 2026-12-09  
+  Used by: `doc_foreign_marriage_certificate`, `register_foreign_marriage`
+- **Architecture**  
+  <https://www.nbn.org.il/life-in-israel/employment/professions-index/architecture-design/architecture/>  
+  organization, en; last updated: 2026-02-02; fetched: 2026-12-09  
+  Used by: `work_license_engineer_architect`
+- **Arnona (Reduced Municipal Tax)**  
+  <https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/arnona-reduced-municipal-tax/>  
+  organization, en; last updated: 2024-06-05; fetched: 2026-12-09  
+  Used by: `doc_lease_or_purchase_contract`, `housing_arnona_oleh_discount`, `housing_arnona_register_payer`
+- **Bituach Leumi**  
+  <https://www.nbn.org.il/life-in-israel/government-services/bituach-leumi/bituach-leumi/>  
+  organization, en; last updated: 2026-05-09; fetched: 2026-12-09  
+  Used by: `btl_report_not_working`, `btl_special_old_age_benefit`, `moia_sal_klita`
+- **Buying a Vehicle in Israel**  
+  <https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/buying-a-vehicle-in-israel/>  
+  organization, en; last updated: 2026-11-25; fetched: 2026-12-09  
+  Used by: `customs_buy_car_with_oleh_benefit`, `customs_prepare_vehicle_import`, `customs_release_imported_vehicle`, `doc_foreign_driving_license_history`
+- **Civil Engineering**  
+  <https://www.nbn.org.il/life-in-israel/employment/professions-index/architecture-design/engineering-civil/>  
+  organization, en; last updated: 2023-05-30; fetched: 2026-12-09  
+  Used by: `doc_foreign_degree_verified_copies`, `work_license_engineer_architect`
+- **Converting your Foreign Driver's License**  
+  <https://www.nbn.org.il/life-in-israel/government-services/converting-your-foreign-drivers-license/>  
+  organization, en; last updated: 2026-10-13; fetched: 2026-12-09  
+  Used by: `doc_foreign_driving_license_history`, `transport_convert_license`
+- **Customs Benefits for a Car Purchased or Imported**  
+  <https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/customs-benefits-for-a-car-purchased-or-imported/>  
+  organization, en; last updated: not shown; fetched: 2026-12-09  
+  Used by: `customs_buy_car_with_oleh_benefit`, `customs_extend_eligibility`, `customs_prepare_vehicle_import`, `customs_release_imported_vehicle`
+- **Degree Recognition**  
+  <https://www.nbn.org.il/life-in-israel/employment/degrees-and-licensing/degree-recognition/>  
+  organization, en; last updated: 2026-02-02; fetched: 2026-12-09  
+  Used by: `doc_foreign_degree_verified_copies`, `work_degree_evaluation`, `work_license_allied_health`, `work_teaching_license`
+- **Electricity, Gas and Water**  
+  <https://www.nbn.org.il/life-in-israel/community-and-housing/setting-up-your-home-in-israel-community-and-housing/electricity-gas-and-water/>  
+  organization, en; last updated: 2025-05-05; fetched: 2026-12-09  
+  Used by: `housing_arnona_register_payer`, `housing_electricity_account`, `housing_water_account`
+- **Employee Benefits**  
+  <https://www.nbn.org.il/life-in-israel/employment/employee-rights-and-benefits/employee-benefits/>  
+  organization, en; last updated: 2026-08-13; fetched: 2026-12-09  
+  Used by: `work_pension_employee`
+- **Guide to Navigating the Israeli Banking System**  
+  <https://www.nbn.org.il/life-in-israel/finances/banking-and-foreign-currency/a-guide-to-navigating-the-israeli-banking-system-some-practical-tips/>  
+  organization, en; last updated: 2026-05-09; fetched: 2026-12-09  
+  Used by: `banking_open_account`, `banking_transfer_funds_from_abroad`, `doc_source_of_funds_documents`
+- **How to Get an Israeli Passport as an Unregistered Ezrach Oleh**  
+  <https://www.nbn.org.il/life-in-israel/government-services/how-to-get-an-israeli-passport-as-an-unregistered-ezrach-oleh/>  
+  organization, en; last updated: 2026-03-09; fetched: 2026-12-09  
+  Used by: `register_child_born_abroad`
+- **IDF Ptor (Exemption) for Religious Reasons**  
+  <https://www.nbn.org.il/sherut-leumi/idf-exemption-for-religious-reasons/>  
+  organization, en; last updated: 2026-07-02; fetched: 2026-12-09  
+  Used by: `army_religious_exemption_women`, `army_sherut_leumi_option`, `doc_religious_exemption_declaration`
+- **Importing a Vehicle**  
+  <https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/importing-a-vehicle/>  
+  organization, en; last updated: 2025-12-30; fetched: 2026-12-09  
+  Used by: `customs_buy_car_with_oleh_benefit`, `customs_extend_eligibility`, `customs_prepare_vehicle_import`, `customs_release_imported_vehicle`, `doc_vehicle_import_documents`
+- **Kupot Cholim**  
+  <https://www.nbn.org.il/life-in-israel/healthcare-in-israel/kupot-cholim/kupot-cholim/>  
+  organization, en; last updated: 2026-05-09; fetched: 2026-12-09  
+  Used by: `health_bring_medications`, `health_supplementary_insurance`
+- **Length of Service for Bnei Mehagrim**  
+  <https://www.nbn.org.il/nbnlsp/information-ben-mehagrim/>  
+  organization, en; last updated: 2026-01-21; fetched: 2026-12-09  
+  Used by: `army_check_service_obligation`, `army_sherut_leumi_option`, `doc_border_crossing_record`
+- **Length of Service for Olim**  
+  <https://www.nbn.org.il/nbnlsp/army-service-length-of-service-for-men-and-women/>  
+  organization, en; last updated: 2026-07-13; fetched: 2026-12-09  
+  Used by: `army_check_service_obligation`, `army_child_approaching_draft_age`, `army_lone_soldier_recognition`, `army_notify_marriage_or_parenthood`, `army_sherut_leumi_option`, `army_tzav_rishon_after_aliyah`, `doc_border_crossing_record`
+- **Limited Permits**  
+  <https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/physician/limited-permits/>  
+  organization, en; last updated: 2024-01-17; fetched: 2026-12-09  
+  Used by: `work_license_physician`
+- **Making Aliyah as a Former A-1 Visa Holder**  
+  <https://www.nbn.org.il/making-aliyah/the-aliyah-process/making-aliyah-as-a-former-a-1-visa-holder/>  
+  organization, en; last updated: 2026-06-21; fetched: 2026-12-09  
+  Used by: `change_status_in_israel`
+- **Making Aliyah as a Katin Chozer**  
+  <https://www.nbn.org.il/making-aliyah/the-aliyah-process/making-aliyah-as-a-katin-chozer/>  
+  organization, en; last updated: 2026-06-30; fetched: 2026-12-09  
+  Used by: `register_child_born_abroad`, `register_foreign_marriage`
+- **Making Aliyah as an Ezrach Oleh**  
+  <https://www.nbn.org.il/making-aliyah/the-aliyah-process/making-aliyah-as-an-ezrach-oleh/>  
+  organization, en; last updated: 2026-07-12; fetched: 2026-12-09  
+  Used by: `register_child_born_abroad`, `register_foreign_marriage`
+- **Mechinat Olim and Bagrut Equivalency**  
+  <https://www.nbn.org.il/life-in-israel/education/higher-education/university-mechina/>  
+  organization, en; last updated: 2026-08-01; fetched: 2026-12-09  
+  Used by: `moia_student_authority`
+- **Medical Licensing - IMAP**  
+  <https://www.imap.org.il/licensing-process/>  
+  organization, en; last updated: not shown; fetched: 2026-12-09  
+  Used by: `doc_foreign_degree_verified_copies`, `doc_foreign_license_good_standing`, `moia_license_docs_refund`, `work_license_physician`
+- **Misrad Harishui Branches**  
+  <https://www.nbn.org.il/life-in-israel/government-services/government-office-locations/misrad-harishui-branches/>  
+  organization, en; last updated: 2026-05-19; fetched: 2026-12-09  
+  Used by: `transport_convert_license`
+- **Money Transfer and Currency Conversion**  
+  <https://www.nbn.org.il/life-in-israel/finances/banking-and-foreign-currency/money-transfer-and-currency-conversion/>  
+  organization, en; last updated: 2026-05-14; fetched: 2026-12-09  
+  Used by: `banking_open_account`, `banking_transfer_funds_from_abroad`, `doc_source_of_funds_documents`
+- **Mortgage Benefits in Israel**  
+  <https://www.nbn.org.il/life-in-israel/community-and-housing/buying-and-renting/mortgage-benefits-in-israel/>  
+  organization, en; last updated: 2026-05-10; fetched: 2026-12-09  
+  Used by: `housing_mortgage_eligibility_certificate`
+- **Nursing**  
+  <https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/nurse/>  
+  organization, en; last updated: 2026-08-12; fetched: 2026-12-09  
+  Used by: `doc_foreign_degree_verified_copies`, `doc_foreign_license_good_standing`, `doc_professional_experience_letters`, `moia_license_docs_refund`, `work_degree_evaluation`, `work_license_nurse`, `work_license_physician`
+- **Nursing document checklist incl. Ministry of Health questionnaire**  
+  <https://www.imap.org.il/wp-content/uploads/2025/11/Document-Checklist_Nursing-19-11-25.pdf>  
+  organization, en; last updated: 2025-11-19; fetched: 2026-12-09  
+  Used by: `doc_foreign_degree_verified_copies`, `work_license_nurse`, `work_license_physician`
+- **Obtaining a License (OT, PT, speech, dietitian)**  
+  <https://www.nbn.org.il/life-in-israel/employment/professions-index/allied-health-professions/therapy/obtaining-license/>  
+  organization, en; last updated: 2026-02-23; fetched: 2026-12-09  
+  Used by: `work_license_allied_health`
+- **Obtaining or Renewing an Israeli Passport**  
+  <https://www.nbn.org.il/life-in-israel/government-services/obtaining-an-israeli-passport/>  
+  organization, en; last updated: 2026-08-24; fetched: 2026-12-09  
+  Used by: `arli_citizenship_declaration`, `biometric_teudat_zehut`, `doc_exit_approval`, `doc_teudat_maavar`, `israeli_passport_after_first_year`, `teudat_maavar_first`, `travel_first_three_months`
+- **Oleh Glossary**  
+  <https://www.nbn.org.il/making-aliyah/the-aliyah-process/your-first-steps/oleh-glossary/>  
+  organization, en; last updated: 2026-11-16; fetched: 2026-12-09  
+  Used by: `doc_temporary_teudat_zehut`, `doc_teudat_maavar`, `doc_teudat_oleh`, `receive_arrival_documents`, `teudat_maavar_first`
+- **Oleh's Guide to Navigating the Israeli School System**  
+  <https://www.nbn.org.il/life-in-israel/education/child-and-teen/olehs-guide-to-navigating-the-israeli-school-system/>  
+  organization, en; last updated: 2022-03-01; fetched: 2026-12-09  
+  Used by: `edu_hebrew_support_school`, `edu_register_children_school`, `edu_register_next_year`
+- **Olim Al HaKvish – Driver's License Conversion Made Simple**  
+  <https://www.nbn.org.il/olim-al-hakvish/>  
+  organization, en; last updated: 2026-12-03; fetched: 2026-12-09  
+  Used by: `doc_foreign_driving_license_history`, `transport_convert_license`
+- **Opening a Bank Account in Israel**  
+  <https://www.nbn.org.il/life-in-israel/community-and-housing/setting-up-your-home-in-israel-community-and-housing/opening-a-bank-account-in-israel/>  
+  organization, en; last updated: 2026-05-14; fetched: 2026-12-09  
+  Used by: `banking_open_account`, `doc_note_of_future_bank_account`
+- **Physicians Exam**  
+  <https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/physician/physicians-exam/>  
+  organization, en; last updated: 2024-11-22; fetched: 2026-12-09  
+  Used by: `doc_foreign_degree_verified_copies`, `moia_licensing_exam_prep`, `work_license_physician`
+- **Planning Your Aliyah: Purchase Tax**  
+  <https://www.nbn.org.il/life-in-israel/finances/taxes/planning-your-aliyah-purchase-tax/>  
+  organization, en; last updated: 2026-05-10; fetched: 2026-12-09  
+  Used by: `tax_purchase_tax_oleh`
+- **Post Aliyah Guide: Katin Chozer**  
+  <https://www.nbn.org.il/making-aliyah/the-aliyah-process/post-aliyah-guides/post-aliyah-guide-katin-chozer-returning-minor/>  
+  organization, en; last updated: 2024-07-31; fetched: 2026-12-09  
+  Used by: `receive_arrival_documents`
+- **Prerequisites for Taking the Licensing Exam**  
+  <https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/licensing-exam/>  
+  organization, en; last updated: 2026-03-25; fetched: 2026-12-09  
+  Used by: `work_license_nurse`
+- **Psychology Licensing Overview**  
+  <https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/psychology/licensing-overview-psy/>  
+  organization, en; last updated: 2026-06-29; fetched: 2026-12-09  
+  Used by: `doc_foreign_degree_verified_copies`, `doc_foreign_license_good_standing`, `moia_license_docs_refund`, `work_license_psychologist`
+- **Rental Assistance**  
+  <https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/rental-assistance/>  
+  organization, en; last updated: 2025-09-03; fetched: 2026-12-09  
+  Used by: `housing_rent_assistance_olim`
+- **Sal Klita Calculator**  
+  <https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/sal-klita-calculator/>  
+  organization, en; last updated: 2026-03-18; fetched: 2026-12-09  
+  Used by: `btl_health_exemption_extension`, `moia_dmei_kiyum`, `moia_sal_klita`
+- **School Registration**  
+  <https://www.nbn.org.il/life-in-israel/education/child-and-teen/school-registration/>  
+  organization, en; last updated: not shown; fetched: 2026-12-09  
+  Used by: `doc_lease_or_purchase_contract`, `edu_register_children_school`, `edu_register_next_year`
+- **Sherut Leumi: National Service**  
+  <https://www.nbn.org.il/sherut-leumi/sherut-leumi-national-service/>  
+  organization, en; last updated: 2025-12-02; fetched: 2026-12-09  
+  Used by: `army_religious_exemption_women`, `army_sherut_leumi_option`, `doc_religious_exemption_declaration`
+- **Shipping Guide**  
+  <https://www.nbn.org.il/making-aliyah/the-aliyah-process/shipping-appliances/shipping-guide/>  
+  organization, en; last updated: 2025-04-28; fetched: 2026-12-09  
+  Used by: `customs_plan_household_shipment`, `customs_prepare_vehicle_import`, `customs_release_household_shipment`
+- **Social Work**  
+  <https://www.nbn.org.il/life-in-israel/employment/professions-index/social-services-mental-health/social-work/>  
+  organization, en; last updated: 2026-05-12; fetched: 2026-12-09  
+  Used by: `doc_foreign_degree_verified_copies`, `doc_professional_experience_letters`, `moia_license_docs_refund`, `work_license_social_worker`
+- **Student Authority Tuition Benefits**  
+  <https://www.nbn.org.il/life-in-israel/education/higher-education/applying-for-assistance-from-the-student-authority/>  
+  organization, en; last updated: 2026-05-10; fetched: 2026-12-09  
+  Used by: `moia_student_authority`
+- **Taxation in Israel - General Information**  
+  <https://www.nbn.org.il/life-in-israel/finances/taxes/taxation-in-israel-general-information/>  
+  organization, en; last updated: 2026-06-17; fetched: 2026-12-09  
+  Used by: `tax_annual_return_self_employed`, `tax_credit_points_employee`, `tax_foreign_income_reporting`, `tax_open_business_file`
+- **Teaching in Elementary and High School**  
+  <https://www.nbn.org.il/life-in-israel/employment/professions-index/teaching-education/teaching/>  
+  organization, en; last updated: 2024-01-25; fetched: 2026-12-09  
+  Used by: `work_teaching_license`
+- **Temporary Resident (A-1 Visa)**  
+  <https://www.nbn.org.il/making-aliyah/the-aliyah-process/temporary-resident-a-1-visa/>  
+  organization, en; last updated: 2026-07-20; fetched: 2026-12-09  
+  Used by: `change_status_in_israel`, `doc_foreign_birth_certificate`, `doc_law_of_return_proof`, `doc_police_background_check`
+- **Teudat Zehut – Israeli Identification**  
+  <https://www.nbn.org.il/life-in-israel/government-services/teudat-zehut-israeli-identification/>  
+  organization, en; last updated: 2026-07-27; fetched: 2026-12-09  
+  Used by: `biometric_teudat_zehut`, `change_status_in_israel`, `child_teudat_zehut_at_16`, `doc_foreign_birth_certificate`, `doc_police_background_check`, `doc_temporary_teudat_zehut`, `doc_teudat_zehut_sefach`, `receive_arrival_documents`
+- **Timetable of Aliyah Benefits**  
+  <https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/timetable-of-aliyah-benefits-for-olim-chadashim/>  
+  organization, en; last updated: 2026-06-29 (another item records 2024-10-10); fetched: 2026-12-09  
+  Used by: `btl_child_allowance_check`, `btl_health_exemption_extension`, `btl_income_support_after_first_year`, `btl_report_not_working`, `doc_btl_form_5025`, `housing_arnona_oleh_discount`, `housing_mortgage_eligibility_certificate`
+- **Tzav Rishon (First Notice) and IDF Draft**  
+  <https://www.nbn.org.il/nbnlsp/joining-the-israeli-army-tzav-rishon-first-notice-and-drafting/>  
+  organization, en; last updated: 2023-03-30; fetched: 2026-12-09  
+  Used by: `army_check_service_obligation`, `army_lone_soldier_recognition`, `army_notify_marriage_or_parenthood`, `army_religious_exemption_women`, `army_tzav_rishon_after_aliyah`, `doc_tzav_rishon_medical_questionnaire`
+- **U.S.-Israel Income Tax Update 2026**  
+  <https://www.nbn.org.il/life-in-israel/finances/taxes/taxation-of-new-immigrants-rules-in-israel/>  
+  organization, en; last updated: 2026-10-25; fetched: 2026-12-09  
+  Used by: `tax_2026_israeli_income_exemption`, `tax_foreign_income_reporting`
+- **US Tax Compliance**  
+  <https://www.nbn.org.il/life-in-israel/finances/taxes/us-tax-compliance/>  
+  organization, en; last updated: 2026-10-25; fetched: 2026-12-09  
+  Used by: `banking_open_account`
+- **Ulpan and Hebrew Learning Resources**  
+  <https://www.nbn.org.il/life-in-israel/learning-hebrew/ulpan/>  
+  organization, en; last updated: 2025-10-28; fetched: 2026-12-09  
+  Used by: `moia_private_ulpan_voucher`, `moia_ulpan`
+- **Understanding Your Customs Benefits**  
+  <https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/understanding-customs-benefits/>  
+  organization, en; last updated: 2026-03-12; fetched: 2026-12-09  
+  Used by: `customs_check_file_open`, `customs_extend_eligibility`, `customs_plan_household_shipment`, `customs_release_household_shipment`, `doc_customs_postal_exemption_form`
+- **Unemployment Benefits for New Olim**  
+  <https://www.nbn.org.il/life-in-israel/employment/employee-rights-and-benefits/unemployment-benefits-for-new-olim/>  
+  organization, en; last updated: 2026-06-01 (another item records 2025-07-28); fetched: 2026-12-09  
+  Used by: `btl_income_support_after_first_year`, `moia_dmei_kiyum`
+- **Unemployment Procedures**  
+  <https://www.nbn.org.il/life-in-israel/employment/employee-rights-and-benefits/unemployment-procedures/>  
+  organization, en; last updated: 2026-09-14; fetched: 2026-12-09  
+  Used by: `btl_income_support_after_first_year`
+- **Working as a Lawyer in Israel**  
+  <https://www.nbn.org.il/life-in-israel/employment/professions-index/law-government-nonprofit/working-as-a-lawyer-in-israel/>  
+  organization, en; last updated: 2026-05-17; fetched: 2026-12-09  
+  Used by: `doc_professional_experience_letters`, `moia_license_docs_refund`, `moia_licensing_exam_prep`, `work_license_lawyer`
+- **Your First Steps After Making Aliyah**  
+  <https://www.nbn.org.il/your-first-steps-after-making-aliyah/>  
+  organization, en; last updated: 2026-11-16; fetched: 2026-12-09  
+  Used by: `biometric_teudat_zehut`, `change_status_in_israel`, `child_teudat_zehut_at_16`, `doc_exit_approval`, `doc_health_fund_registration_form`, `doc_note_of_future_bank_account`, `doc_temporary_teudat_zehut`, `doc_teudat_maavar`, `doc_teudat_oleh`, `doc_teudat_zehut_sefach`, `health_activate_membership`, `health_register_fund`, `health_supplementary_insurance`, `receive_arrival_documents`, `teudat_maavar_first`, `travel_first_three_months`
+- **Your First Steps After Making Aliyah (post-aliyah guides)**  
+  <https://www.nbn.org.il/making-aliyah/the-aliyah-process/post-aliyah-guides/>  
+  organization, en; last updated: 2026-11-16; fetched: 2026-12-09  
+  Used by: `banking_open_account`, `doc_border_crossing_record`, `doc_note_of_future_bank_account`, `doc_teudat_oleh`, `moia_open_file`, `moia_ulpan`
+
+### Knesset (laws and regulations: Hebrew Wikisource and Knesset copies) (`knesset`, 22)
+
+- **Aliyah Committee protocol 247, 2025-01-07 (waiting times for degree evaluation)**  
+  <https://fs.knesset.gov.il/25/Committees/25_ptv_5513832.doc>  
+  official, he; last updated: 2025-01-07; fetched: 2026-12-09  
+  Used by: `work_degree_evaluation`
+- **Bar Association Law 1961, secs. 24-25F, 35, 37A, 38**  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%9C%D7%A9%D7%9B%D7%AA_%D7%A2%D7%95%D7%A8%D7%9B%D7%99_%D7%94%D7%93%D7%99%D7%9F>  
+  law, he; last updated: 2026-08-25; fetched: 2026-12-09  
+  Used by: `work_license_lawyer`
+- **CPA Law 1955, secs. 2A, 4**  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A8%D7%95%D7%90%D7%99_%D7%97%D7%A9%D7%91%D7%95%D7%9F>  
+  law, he; last updated: 2026-01-27; fetched: 2026-12-09  
+  Used by: `work_license_cpa`
+- **Engineers and Architects Law 1958, secs. 8-11B**  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%9E%D7%94%D7%A0%D7%93%D7%A1%D7%99%D7%9D_%D7%95%D7%94%D7%90%D7%93%D7%A8%D7%99%D7%9B%D7%9C%D7%99%D7%9D>  
+  law, he; last updated: 2026-02-09; fetched: 2026-12-09  
+  Used by: `work_license_engineer_architect`
+- **Joint State Control and Aliyah committees protocol, 2025-01-20**  
+  <https://fs.knesset.gov.il/25/Committees/25_ptv_5926699.doc>  
+  official, he; last updated: 2025-01-20; fetched: 2026-12-09  
+  Used by: `doc_foreign_degree_verified_copies`, `work_degree_evaluation`, `work_teaching_license`
+- **Physicians Ordinance [New Version] 1976, secs. 4, 19, 19A**  
+  <https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%94%D7%A8%D7%95%D7%A4%D7%90%D7%99%D7%9D>  
+  law, he; last updated: 2026-03-09; fetched: 2026-12-09  
+  Used by: `work_license_physician`
+- **Psychologists Law 1977, secs. 2, 9, 15**  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A4%D7%A1%D7%99%D7%9B%D7%95%D7%9C%D7%95%D7%92%D7%99%D7%9D>  
+  law, he; last updated: 2026-10-22; fetched: 2026-12-09  
+  Used by: `work_license_psychologist`
+- **Social Workers Law 1996, secs. 9-10**  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A2%D7%95%D7%91%D7%93%D7%99%D7%9D_%D7%94%D7%A1%D7%95%D7%A6%D7%99%D7%90%D7%9C%D7%99%D7%99%D7%9D>  
+  law, he; last updated: 2026-03-09; fetched: 2026-12-09  
+  Used by: `work_license_social_worker`
+- **חוק ביטוח בריאות ממלכתי, התשנ"ד-1994**  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_%D7%9E%D7%9E%D7%9C%D7%9B%D7%AA%D7%99>  
+  law, he; last updated: not shown; fetched: 2026-12-09  
+  Used by: `health_register_fund`
+- **חוק האזרחות, תשי"ב-1952**  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%90%D7%96%D7%A8%D7%97%D7%95%D7%AA>  
+  law, he; last updated: 2026-08-31; fetched: 2026-12-09  
+  Used by: `arli_citizenship_declaration`, `change_status_in_israel`, `register_child_born_abroad`, `register_foreign_marriage`
+- **חוק הביטוח הלאומי [נוסח משולב], התשנ"ה-1995 (sec. 351)**  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%94%D7%9C%D7%90%D7%95%D7%9E%D7%99>  
+  law, he; last updated: not shown; fetched: 2026-12-09  
+  Used by: `btl_health_exemption_extension`, `btl_income_support_after_first_year`, `btl_report_not_working`, `btl_special_old_age_benefit`, `btl_us_social_security_exemption`, `moia_dmei_kiyum`
+- **חוק הדרכונים, תשי"ב-1952**  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%93%D7%A8%D7%9B%D7%95%D7%A0%D7%99%D7%9D>  
+  law, he; last updated: 2023-07-19; fetched: 2026-12-09  
+  Used by: `israeli_passport_after_first_year`, `travel_first_three_months`
+- **חוק ההתייעלות הכלכלית 2017-2018, ch. B (secs. 2-8)**  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%94%D7%AA%D7%99%D7%99%D7%A2%D7%9C%D7%95%D7%AA_%D7%94%D7%9B%D7%9C%D7%9B%D7%9C%D7%99%D7%AA_(%D7%AA%D7%99%D7%A7%D7%95%D7%A0%D7%99_%D7%97%D7%A7%D7%99%D7%A7%D7%94_%D7%9C%D7%94%D7%A9%D7%92%D7%AA_%D7%99%D7%A2%D7%93%D7%99_%D7%94%D7%AA%D7%A7%D7%A6%D7%99%D7%91_%D7%9C%D7%A9%D7%A0%D7%95%D7%AA_%D7%94%D7%AA%D7%A7%D7%A6%D7%99%D7%91_2017_%D7%95-2018)>  
+  law, he; last updated: 2026-12-08; fetched: 2026-12-09  
+  Used by: `work_pension_self_employed`
+- **חוק הפיקוח על שירותים פיננסיים (קופות גמל), התשס"ה-2005 (sec. 20)**  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A4%D7%99%D7%A7%D7%95%D7%97_%D7%A2%D7%9C_%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D_%D7%A4%D7%99%D7%A0%D7%A0%D7%A1%D7%99%D7%99%D7%9D_(%D7%A7%D7%95%D7%A4%D7%95%D7%AA_%D7%92%D7%9E%D7%9C)>  
+  law, he; last updated: 2026-08-10; fetched: 2026-12-09  
+  Used by: `work_pension_employee`
+- **חוק השבות, תש"י-1950**  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A9%D7%91%D7%95%D7%AA>  
+  law, he; last updated: 2023-07-19; fetched: 2026-12-09  
+  Translation: <https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/the-law-of-return/>  
+  Used by: `change_status_in_israel`, `doc_law_of_return_proof`, `doc_teudat_oleh`
+- **חוק לימוד חובה, תש"ט-1949**  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%9C%D7%99%D7%9E%D7%95%D7%93_%D7%97%D7%95%D7%91%D7%94>  
+  law, he; last updated: 2026-06-18; fetched: 2026-12-09  
+  Used by: `edu_hebrew_support_school`, `edu_register_children_school`, `edu_register_next_year`
+- **חוק לתיקון פקודת מס הכנסה (מס' 272), התשפ"ד-2024**  
+  <https://fs.knesset.gov.il/25/law/25_lsr_4303082.pdf>  
+  law, he; last updated: 2024-04-07; fetched: 2026-12-09  
+  Used by: `tax_foreign_income_reporting`
+- **חוק מרשם האוכלוסין, תשכ"ה-1965**  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%9E%D7%A8%D7%A9%D7%9D_%D7%94%D7%90%D7%95%D7%9B%D7%9C%D7%95%D7%A1%D7%99%D7%9F>  
+  law, he; last updated: 2026-11-29; fetched: 2026-12-09  
+  Used by: `biometric_teudat_zehut`, `child_teudat_zehut_at_16`, `doc_teudat_zehut_sefach`, `register_child_born_abroad`, `register_foreign_marriage`, `report_registry_details_and_address`
+- **חוק עידוד עלייה לישראל וחזרה אליה (הוראת שעה), התשפ"ו-2026**  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A2%D7%99%D7%93%D7%95%D7%93_%D7%A2%D7%9C%D7%99%D7%99%D7%94_%D7%9C%D7%99%D7%A9%D7%A8%D7%90%D7%9C_%D7%95%D7%97%D7%96%D7%A8%D7%94_%D7%90%D7%9C%D7%99%D7%94_(%D7%94%D7%95%D7%A8%D7%90%D7%AA_%D7%A9%D7%A2%D7%94)>  
+  law, he; last updated: 2026-04-02; fetched: 2026-12-09  
+  Used by: `tax_2026_israeli_income_exemption`, `tax_acclimatization_year`
+- **חוק שירות בטחון [נוסח משולב], התשמ"ו-1986**  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%91%D7%98%D7%97%D7%95%D7%9F>  
+  law, he; last updated: 2026-09-27; fetched: 2026-12-09  
+  Used by: `army_check_service_obligation`, `army_child_approaching_draft_age`, `army_lone_soldier_recognition`, `army_notify_marriage_or_parenthood`, `army_religious_exemption_women`, `army_tzav_rishon_after_aliyah`, `doc_religious_exemption_declaration`
+- **פקודת מס הכנסה [נוסח חדש] (sec. 14)**  
+  <https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94>  
+  law, he; last updated: 2026-09-06; fetched: 2026-12-09  
+  Used by: `tax_acclimatization_year`, `tax_annual_return_self_employed`, `tax_credit_points_employee`, `tax_foreign_income_reporting`
+- **תקנות הסדרים במשק המדינה (הנחה מארנונה), התשנ"ג-1993**  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A1%D7%93%D7%A8%D7%99%D7%9D_%D7%91%D7%9E%D7%A9%D7%A7_%D7%94%D7%9E%D7%93%D7%99%D7%A0%D7%94_(%D7%94%D7%A0%D7%97%D7%94_%D7%9E%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94)>  
+  law, he; last updated: not shown; fetched: 2026-12-09  
+  Used by: `housing_arnona_oleh_discount`
+
+### National Insurance Institute (Bituach Leumi) (`btl`, 20)
+
+- **Children - New Olim**  
+  <https://www.btl.gov.il/English%20Homepage/%d7%9e%d7%99%d7%93%d7%a2%20%d7%9c%d7%a7%d7%94%d7%9c%20%d7%99%d7%a2%d7%93/NewOlim/Pages/Children.aspx>  
+  official, en; last updated: not shown; fetched: 2026-12-09  
+  Translation: <https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/yeladim.aspx>  
+  Used by: `btl_child_allowance_check`, `doc_btl_form_5025`
+- **Income support - New Olim**  
+  <https://www.btl.gov.il/English%20Homepage/%d7%9e%d7%99%d7%93%d7%a2%20%d7%9c%d7%a7%d7%94%d7%9c%20%d7%99%d7%a2%d7%93/NewOlim/Pages/IncomeSupport.aspx>  
+  official, en; last updated: not shown; fetched: 2026-12-09  
+  Used by: `btl_income_support_after_first_year`
+- **Registration to HMO and payment of insurance contributions - New Olim**  
+  <https://www.btl.gov.il/English%20Homepage/%D7%9E%D7%99%D7%93%D7%A2%20%D7%9C%D7%A7%D7%94%D7%9C%20%D7%99%D7%A2%D7%93/NewOlim/Pages/HMO_Contributions.aspx>  
+  official, en; last updated: not shown; fetched: 2026-12-09  
+  Translation: <https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/rishum.aspx>  
+  Used by: `doc_proof_of_dmei_kiyum`
+- **Special old-age benefit for new immigrant and returning resident**  
+  <https://www.btl.gov.il/English%20Homepage/Benefits/Old%20Age%20Insurance/Pages/Specialold-agebenefit.aspx>  
+  official, en; last updated: not shown; fetched: 2026-12-09  
+  Used by: `btl_special_old_age_benefit`
+- **Who is exempt from paying national insurance contributions**  
+  <https://www.btl.gov.il/English%20Homepage/Insurance/National%20Insurance/Pages/Whoisexempt.aspx>  
+  official, en; last updated: not shown; fetched: 2026-12-09  
+  Used by: `btl_health_exemption_extension`, `btl_report_not_working`
+- **אני עולה חדש, האם עליי לשלם דמי ביטוח בריאות?**  
+  <https://www.btl.gov.il/About/faq/bituhachBriuut/Pages/sheela14.aspx>  
+  official, he; last updated: not shown; fetched: 2026-12-09  
+  Translation: <https://www.btl.gov.il/English%20Homepage/About/Frequent_questions/Health-Insurance/Pages/sheela14.aspx>  
+  Used by: `btl_health_exemption_extension`
+- **ביצוע הרישום**  
+  <https://www.btl.gov.il/Insurance/Health_Insurance/RishumKupot/Pages/Rishum.aspx>  
+  official, he; last updated: not shown; fetched: 2026-12-09  
+  Used by: `doc_health_fund_registration_form`, `health_register_fund`
+- **גמלת אזרח ותיק מיוחדת לעולה חדש ותושב חוזר**  
+  <https://www.btl.gov.il/benefits/old_age/Pages/%d7%92%d7%9e%d7%9c%d7%aa%20%d7%96%d7%a7%d7%a0%d7%94%20%d7%9e%d7%99%d7%95%d7%97%d7%93%d7%aa.aspx>  
+  official, he; last updated: not shown; fetched: 2026-12-09  
+  Translation: <https://www.btl.gov.il/English%20Homepage/Benefits/Old%20Age%20Insurance/Pages/Specialold-agebenefit.aspx>  
+  Used by: `btl_special_old_age_benefit`
+- **הבטחת הכנסה (עולים חדשים)**  
+  <https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/havtachtHacnasa.aspx>  
+  official, he; last updated: not shown; fetched: 2026-12-09  
+  Translation: <https://www.btl.gov.il/English%20Homepage/%d7%9e%d7%99%d7%93%d7%a2%20%d7%9c%d7%a7%d7%94%d7%9c%20%d7%99%d7%a2%d7%93/NewOlim/Pages/IncomeSupport.aspx>  
+  Used by: `btl_income_support_after_first_year`
+- **הגדרה: לא עובד**  
+  <https://www.btl.gov.il/Insurance/National%20Insurance/type_list/NotWorking/Pages/HgdaraNotWorking.aspx>  
+  official, he; last updated: not shown; fetched: 2026-12-09  
+  Used by: `btl_report_not_working`, `doc_btl_form_6101`
+- **ילדים (עולים חדשים)**  
+  <https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/yeladim.aspx>  
+  official, he; last updated: not shown; fetched: 2026-12-09  
+  Translation: <https://www.btl.gov.il/English%20Homepage/%d7%9e%d7%99%d7%93%d7%a2%20%d7%9c%d7%a7%d7%94%d7%9c%20%d7%99%d7%a2%d7%93/NewOlim/Pages/Children.aspx>  
+  Used by: `btl_child_allowance_check`, `doc_btl_form_5025`
+- **מעבר בין קופות חולים וביטול מעבר**  
+  <https://www.btl.gov.il/insurance/health_insurance/rishumkupot/pages/maaverkupot.aspx>  
+  official, he; last updated: not shown; fetched: 2026-12-09  
+  Used by: `health_activate_membership`, `health_register_fund`
+- **סכום דמי הביטוח ואופן התשלום (לא עובד)**  
+  <https://www.btl.gov.il/Insurance/National%20Insurance/type_list/NotWorking/Pages/ScomNotWorking.aspx>  
+  official, he; last updated: not shown; fetched: 2026-12-09  
+  Used by: `btl_report_not_working`
+- **עולים חדשים - רישום לקופות חולים**  
+  <https://www.btl.gov.il/Insurance/Health_Insurance/RishumKupot/Pages/olim.aspx>  
+  official, he; last updated: not shown; fetched: 2026-12-09  
+  Used by: `doc_health_fund_registration_form`, `health_register_fund`
+- **קצבת הבטחת הכנסה לתושב חוזר**  
+  <https://www.btl.gov.il/Audience/toshavChozer/Pages/havtachatHachnasa.aspx>  
+  official, he; last updated: not shown; fetched: 2026-12-09  
+  Used by: `btl_income_support_after_first_year`
+- **רישום ילדים**  
+  <https://www.btl.gov.il/Insurance/Health_Insurance/RishumKupot/Pages/RishumKids.aspx>  
+  official, he; last updated: not shown; fetched: 2026-12-09  
+  Used by: `health_register_fund`
+- **רישום לקופות חולים**  
+  <https://www.btl.gov.il/Insurance/Health_Insurance/RishumKupot/Pages/default.aspx>  
+  official, he; last updated: not shown; fetched: 2026-12-09  
+  Translation: <https://www.btl.gov.il/English%20Homepage/Insurance/Health%20Insurance/Registration/Pages/default.aspx>  
+  Used by: `health_register_fund`
+- **רישום לקופת חולים ותשלום דמי ביטוח (עולים חדשים)**  
+  <https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/rishum.aspx>  
+  official, he; last updated: not shown; fetched: 2026-12-09  
+  Translation: <https://www.btl.gov.il/English%20Homepage/%D7%9E%D7%99%D7%93%D7%A2%20%D7%9C%D7%A7%D7%94%D7%9C%20%D7%99%D7%A2%D7%93/NewOlim/Pages/HMO_Contributions.aspx>  
+  Used by: `btl_health_exemption_extension`, `btl_report_not_working`, `doc_health_fund_registration_form`, `doc_proof_of_dmei_kiyum`, `health_register_fund`
+- **שיעורי דמי הביטוח - עובד עצמאי**  
+  <https://www.btl.gov.il/Insurance/National%20Insurance/type_list/Self_Employed/Pages/rates.aspx>  
+  official, he; last updated: not shown; fetched: 2026-12-09  
+  Used by: `btl_open_self_employed_file`
+- **תנאי הזכאות - אבטלה**  
+  <https://www.btl.gov.il/benefits/Unemployment/Pages/zakaut.aspx>  
+  official, he; last updated: not shown; fetched: 2026-12-09  
+  Translation: <https://www.btl.gov.il/English%20Homepage/Benefits/Unemployment%20Insurance/Pages/Conditionsofeligibility.aspx>  
+  Used by: `btl_income_support_after_first_year`, `btl_open_self_employed_file`, `moia_dmei_kiyum`
+
+### Ministry of Education (`gov_education`, 12)
+
+- **Absorbing New Immigrant Teachers, information booklet**  
+  <https://meyda.education.gov.il/files/staj/MeidaonAcEnglish.pdf>  
+  official, en; last updated: 2017-08-27; fetched: 2026-12-09  
+  Used by: `work_teaching_license`
+- **הוראת קבע: זכויות של תלמידים עולים הנבחנים בבחינות הבגרות**  
+  <https://apps.education.gov.il/Mankal/horaa.aspx?siduri=83>  
+  law, he; last updated: 2018-01-01; fetched: 2026-12-09  
+  Used by: `edu_hebrew_support_school`
+- **הערכת תארים אקדמיים מחו"ל**  
+  <https://students.education.gov.il/towards-academic-studies/academic-degrees-evaluation>  
+  official, he; last updated: not shown; fetched: 2026-12-09  
+  Used by: `work_degree_evaluation`
+- **חוברת רישום והעברה לגני ילדים תשפ"ח**  
+  <https://meyda.education.gov.il/files/MinhalPedagogy/amchi/rishumganeytaspah.pdf>  
+  official, he; last updated: not shown; fetched: 2026-12-09  
+  Used by: `edu_register_next_year`
+- **חוזר מנכ"ל: קליטה ושילוב של תלמידים עולים ושל תלמידים תושבים חוזרים בשנת הלימודים תשפ"ה**  
+  <https://apps.education.gov.il/Mankal/Hodaa.aspx?siduri=331>  
+  law, he; last updated: 2024-11-07; fetched: 2026-12-09  
+  Used by: `edu_hebrew_support_school`
+- **חוזר מנכ"ל: קליטה ושילוב של תלמידים עולים ושל תלמידים תושבים חוזרים בשנת הלימודים תשפ"ו**  
+  <https://apps.education.gov.il/Mankal/Hodaa.aspx?siduri=358>  
+  law, he; last updated: 2025-09-30; fetched: 2026-12-09  
+  Used by: `doc_special_education_assessments`, `edu_hebrew_support_school`, `edu_register_children_school`, `edu_special_needs_oleh`
+- **חוזר מנכ"ל: רישום לגני ילדים ולבתי ספר יסודיים לשנת הלימודים תשפ"ז**  
+  <https://apps.education.gov.il/Mankal/Hodaa.aspx?siduri=361>  
+  law, he; last updated: 2026-01-01; fetched: 2026-12-09  
+  Used by: `edu_register_next_year`
+- **נוהל ערעור על החלטות הגף להערכת תארים**  
+  <https://meyda.education.gov.il/files/PortalTalmidim/appeal-proc-div-evaluation-deg.pdf>  
+  law, he; last updated: 2025-03-19; fetched: 2026-12-09  
+  Translation: <https://meyda.education.gov.il/files/PortalTalmidim/appeal-proc-div-evaluation-deg-eng.pdf>  
+  Used by: `work_degree_evaluation`
+- **סל קליטה לתלמידים עולים חדשים**  
+  <https://parents.education.gov.il/prhnet/gov-education/studies/absorption_basket>  
+  official, he; last updated: not shown; fetched: 2026-12-09  
+  Used by: `edu_hebrew_support_school`
+- **קליטת עולים חדשים להוראה - תשפ"ז**  
+  <https://poh.education.gov.il/administrative/teaching-entry/jobs-candidacy-teach/new-immigrants-teach/>  
+  official, he; last updated: not shown; fetched: 2026-12-09  
+  Used by: `doc_foreign_degree_verified_copies`, `doc_professional_experience_letters`, `work_degree_evaluation`, `work_teaching_license`
+- **קליטת תלמידים עולים חדשים ותושבים חוזרים**  
+  <https://parents.education.gov.il/prhnet/gov-education/studies/newcomers-rights>  
+  official, he; last updated: not shown; fetched: 2026-12-09  
+  Used by: `edu_hebrew_support_school`
+- **רישום לגן ולבית ספר**  
+  <https://parents.education.gov.il/prhnet/gov-education/kindergarten/registration>  
+  official, he; last updated: not shown; fetched: 2026-12-09  
+  Used by: `edu_register_next_year`
+
+### Israel Tax Authority (`gov_tax`, 7)
+
+- **חוזר מס הכנסה 07/2026 - הוראת השעה חוק עידוד עלייה לישראל וחזרה אליה**  
+  <https://www.gov.il/BlobFolder/service/tax-relief-new-immigrants/he/IncomeTax_hozer-7-2026-acc.pdf>  
+  law, he; last updated: 2026-07-05; fetched: 2026-12-09  
+  Used by: `doc_border_crossing_record`, `doc_tax_form_116ain`, `tax_2026_israeli_income_exemption`, `tax_acclimatization_year`, `tax_annual_return_self_employed`
+- **כללי מס הכנסה (זיכוי לעולים במקרים מיוחדים), תשל"ח-1977**  
+  <https://he.wikisource.org/wiki/%D7%9B%D7%9C%D7%9C%D7%99_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_(%D7%96%D7%99%D7%9B%D7%95%D7%99_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%91%D7%9E%D7%A7%D7%A8%D7%99%D7%9D_%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D)>  
+  law, he; last updated: 2025-05-13; fetched: 2026-12-09  
+  Used by: `tax_annual_return_self_employed`, `tax_credit_points_employee`
+- **צו מס הכנסה (פטור ממס על הכנסה מריבית על פיקדון במטבע חוץ), התשס"ג-2002**  
+  <https://he.wikisource.org/wiki/%D7%A6%D7%95_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_(%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%9E%D7%A1_%D7%A2%D7%9C_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_%D7%9E%D7%A8%D7%99%D7%91%D7%99%D7%AA_%D7%A2%D7%9C_%D7%A4%D7%99%D7%A7%D7%93%D7%95%D7%9F_%D7%91%D7%9E%D7%98%D7%91%D7%A2_%D7%97%D7%95%D7%A5)>  
+  law, he; last updated: 2025-05-13; fetched: 2026-12-09  
+  Used by: `banking_transfer_funds_from_abroad`, `doc_tax_form_2402`, `tax_fx_deposit_declaration`
+- **שוקלים עלייה לישראל?**  
+  <https://web.archive.org/web/20261102125541id_/https://www.gov.il/BlobFolder/generalpage/new-immigrants-france-081026/he/IncomeTax_new-immigrants-hebrew-081026.pdf>  
+  official, he; last updated: 2026-11-02; fetched: 2026-12-09  
+  Archived from: <https://www.gov.il/BlobFolder/generalpage/new-immigrants-france-081026/he/IncomeTax_new-immigrants-hebrew-081026.pdf>  
+  Used by: `doc_tax_form_116ain`, `tax_2026_israeli_income_exemption`, `tax_credit_points_employee`, `tax_foreign_income_reporting`, `tax_purchase_tax_oleh`
+- **תקנות מיסוי מקרקעין (שבח ורכישה) (מס רכישה)**  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%9E%D7%99%D7%A1%D7%95%D7%99_%D7%9E%D7%A7%D7%A8%D7%A7%D7%A2%D7%99%D7%9F_(%D7%A9%D7%91%D7%97_%D7%95%D7%A8%D7%9B%D7%99%D7%A9%D7%94)_(%D7%9E%D7%A1_%D7%A8%D7%9B%D7%99%D7%A9%D7%94)>  
+  law, he; last updated: 2026-10-28; fetched: 2026-12-09  
+  Used by: `tax_purchase_tax_oleh`
+- **תקנות מס הכנסה (פטור מהגשת דין וחשבון), התשמ"ח-1988**  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_(%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%94%D7%92%D7%A9%D7%AA_%D7%93%D7%99%D7%9F_%D7%95%D7%97%D7%A9%D7%91%D7%95%D7%9F)>  
+  law, he; last updated: 2026-08-31; fetched: 2026-12-09  
+  Used by: `tax_foreign_income_reporting`
+- **תקנות מס ערך מוסף (רישום), תשל"ו-1976**  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%9E%D7%A1_%D7%A2%D7%A8%D7%9A_%D7%9E%D7%95%D7%A1%D7%A3_(%D7%A8%D7%99%D7%A9%D7%95%D7%9D)>  
+  law, he; last updated: 2026-02-16; fetched: 2026-12-09  
+  Used by: `tax_open_business_file`
+
+### Tel Aviv-Yafo municipality (`tel_aviv_muni`, 7)
+
+- **Elementary Schools**  
+  <https://www.tel-aviv.gov.il/en/Live/Education/Pages/ElementarySchools.aspx>  
+  official, en; last updated: not shown; fetched: 2026-12-09  
+  Used by: `doc_school_records_abroad`, `edu_hebrew_support_school`, `edu_register_children_school`, `edu_register_next_year`
+- **Kindergartens**  
+  <https://www.tel-aviv.gov.il/en/Live/Education/Pages/Kindergartens.aspx>  
+  official, en; last updated: not shown; fetched: 2026-12-09  
+  Used by: `edu_register_children_school`, `edu_register_next_year`
+- **New Residents**  
+  <https://www.tel-aviv.gov.il/en/Live/NewResidents/Pages/default.aspx>  
+  official, en; last updated: not shown; fetched: 2026-12-09  
+  Used by: `housing_arnona_oleh_discount`
+- **הנחות אישיות למגורים**  
+  <https://www.tel-aviv.gov.il/Residents/Arnona/Pages/PrivateDiscounts.aspx>  
+  official, he; last updated: not shown; fetched: 2026-12-09  
+  Used by: `doc_previous_authority_arnona_letter`, `housing_arnona_oleh_discount`, `housing_arnona_register_payer`
+- **חילופי מחזיקים בארנונה**  
+  <https://www.tel-aviv.gov.il/Residents/Arnona/Pages/ArnonaSwitching.aspx>  
+  official, he; last updated: not shown; fetched: 2026-12-09  
+  Used by: `doc_lease_or_purchase_contract`, `housing_arnona_register_payer`
+- **עולים חדשים (הנחה בארנונה)**  
+  <https://www.tel-aviv.gov.il/Pages/MainItemPage.aspx?WebID=9e6c064d-788a-4b36-a0aa-73f4e95502a9&ListID=8d092124-9b6d-42c6-925e-6da307da7f4e&ItemID=22>  
+  official, he; last updated: not shown; fetched: 2026-12-09  
+  Translation: <https://www.tel-aviv.gov.il/en/Live/NewResidents/Pages/default.aspx>  
+  Used by: `doc_previous_authority_arnona_letter`, `housing_arnona_oleh_discount`
+- **פניות, טפסים ומסמכי רישום למסגרות חינוך**  
+  <https://www.tel-aviv.gov.il/Residents/Education/Pages/EducationForms.aspx>  
+  official, he; last updated: not shown; fetched: 2026-12-09  
+  Used by: `doc_lease_or_purchase_contract`, `doc_school_records_abroad`, `edu_register_children_school`, `edu_register_next_year`
+
+### Bank of Israel (`boi`, 5)
+
+- **הוזלת עלויות ניהול חשבון הבנק**  
+  <https://www.boi.org.il/information/bank-paymnts/guide/reducing-bank-account-costs/>  
+  official, he; last updated: not shown; fetched: 2026-12-09  
+  Used by: `banking_open_account`
+- **הוראת ניהול בנקאי תקין 422 - פתיחת חשבון עובר ושב ביתרת זכות וניהול חשבון (גרסה 4)**  
+  <https://www.boi.org.il/media/qplnii52/422.pdf>  
+  law, he; last updated: 2023-03-26; fetched: 2026-12-09  
+  Used by: `banking_open_account`
+- **כללי הבנקאות (שירות ללקוח) (עמלות), התשס"ח-2008**  
+  <https://he.wikisource.org/wiki/%D7%9B%D7%9C%D7%9C%D7%99_%D7%94%D7%91%D7%A0%D7%A7%D7%90%D7%95%D7%AA_(%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%9C%D7%9C%D7%A7%D7%95%D7%97)_(%D7%A2%D7%9E%D7%9C%D7%95%D7%AA)>  
+  law, he; last updated: 2026-08-10; fetched: 2026-12-09  
+  Used by: `banking_open_account`
+- **מדריך עמלות**  
+  <https://www.boi.org.il/information/bank-paymnts/guide/fees_guide/>  
+  official, he; last updated: not shown; fetched: 2026-12-09  
+  Used by: `banking_open_account`
+- **צו איסור הלבנת הון (חובות זיהוי, דיווח וניהול רישומים של תאגידים בנקאיים), התשס"א-2001**  
+  <https://he.wikisource.org/wiki/%D7%A6%D7%95_%D7%90%D7%99%D7%A1%D7%95%D7%A8_%D7%94%D7%9C%D7%91%D7%A0%D7%AA_%D7%94%D7%95%D7%9F_(%D7%97%D7%95%D7%91%D7%95%D7%AA_%D7%96%D7%99%D7%94%D7%95%D7%99,_%D7%93%D7%99%D7%95%D7%95%D7%97_%D7%95%D7%A0%D7%99%D7%94%D7%95%D7%9C_%D7%A8%D7%99%D7%A9%D7%95%D7%9E%D7%99%D7%9D_%D7%A9%D7%9C_%D7%AA%D7%90%D7%92%D7%99%D7%93%D7%99%D7%9D_%D7%91%D7%A0%D7%A7%D7%90%D7%99%D7%99%D7%9D_%D7%9C%D7%9E%D7%A0%D7%99%D7%A2%D7%AA_%D7%94%D7%9C%D7%91%D7%A0%D7%AA_%D7%94%D7%95%D7%9F_%D7%95%D7%9E%D7%99%D7%9E%D7%95%D7%9F_%D7%98%D7%A8%D7%95%D7%A8)>  
+  law, he; last updated: 2026-08-10; fetched: 2026-12-09  
+  Used by: `banking_open_account`, `banking_transfer_funds_from_abroad`, `doc_source_of_funds_documents`, `doc_teudat_oleh`
+
+### Shivat Zion (`shivat_zion`, 5)
+
+- **Aliyah Customs Benefits**  
+  <https://shivatzion-support.freshdesk.com/en/support/solutions/articles/501000348712-aliyah-customs-benefits>  
+  organization, en; last updated: 2026-03-31; fetched: 2026-12-09  
+  Used by: `customs_check_file_open`, `customs_extend_eligibility`, `customs_plan_household_shipment`, `customs_release_household_shipment`
+- **Buying a New Car with Olim Benefits**  
+  <https://shivatzion-support.freshdesk.com/en/support/solutions/articles/501000348787-buying-a-new-car-with-olim-benefits>  
+  organization, en; last updated: 2026-05-18; fetched: 2026-12-09  
+  Used by: `customs_buy_car_with_oleh_benefit`, `customs_prepare_vehicle_import`, `customs_release_imported_vehicle`, `doc_foreign_driving_license_history`
+- **IDF First Draft Notice**  
+  <https://shivatzion-support.freshdesk.com/en/support/solutions/articles/501000348791-idf-first-draft-notice>  
+  organization, en; last updated: not shown; fetched: 2026-12-09  
+  Used by: `army_tzav_rishon_after_aliyah`
+- **IDF Reserve Service for Older Olim**  
+  <https://shivatzion-support.freshdesk.com/en/support/solutions/articles/501000371385-idf-reserve-service-for-older-olim>  
+  organization, en; last updated: not shown; fetched: 2026-12-09  
+  Used by: `army_check_service_obligation`
+- **IDF Service For Olim**  
+  <https://shivatzion-support.freshdesk.com/en/support/solutions/articles/501000363245-idf-service-for-olim>  
+  organization, en; last updated: not shown; fetched: 2026-12-09  
+  Used by: `army_check_service_obligation`, `army_notify_marriage_or_parenthood`, `army_tzav_rishon_after_aliyah`
+
+### Ministry of Aliyah and Integration (`gov_aliyah`, 4)
+
+- **Aliyah Tova! A Guide to Rights for New Olim (2026)**  
+  <https://www.gov.il/BlobFolder/guide/new-olim-rights-guide/he/ALIYA-TOVA-en.pdf>  
+  official, en; last updated: not shown; fetched: 2026-12-09  
+  Used by: `banking_open_account`
+- **The Absorption Basket (booklet, 21st edition)**  
+  <https://web.archive.org/web/20261008024008id_/https://www.gov.il/BlobFolder/generalpage/firststeps_guides_tuota/he/SAL_KLITA_eng_WEB.pdf>  
+  official, en; last updated: 2026-10-08; fetched: 2026-12-09  
+  Archived from: <https://www.gov.il/BlobFolder/generalpage/firststeps_guides_tuota/he/SAL_KLITA_eng_WEB.pdf>  
+  Used by: `banking_open_account`, `doc_note_of_future_bank_account`, `doc_teudat_oleh`, `moia_dmei_kiyum`, `moia_open_file`, `moia_sal_klita`, `moia_ulpan`
+- **MoIA procedure 6.116, approval of course participation**  
+  <https://www.gov.il/BlobFolder/generalpage/employment_draft/he/61161full.pdf>  
+  law, he; last updated: 2023-12-20; fetched: 2026-12-09  
+  Used by: `moia_licensing_exam_prep`, `moia_vocational_voucher`, `work_license_allied_health`
+- **נוהל 1.001 כללי הסיוע היסודיים, פרק תקופת הזכאות**  
+  <https://web.archive.org/web/20251030190433id_/https://www.gov.il/BlobFolder/generalpage/procedures_draft_1/he/tkufa0100108.pdf>  
+  law, he; last updated: 2025-10-30; fetched: 2026-12-09  
+  Archived from: <https://www.gov.il/BlobFolder/generalpage/procedures_draft_1/he/tkufa0100108.pdf>  
+  Used by: `moia_sal_klita`
+
+### Ministry of Labor (incl. Registrar of Engineers and Architects) (`gov_labor`, 4)
+
+- **מרישום לרישוי (architects' guide)**  
+  <https://www.gov.il/BlobFolder/generalpage/educationalrequirementsarchitects/he/prof-licensure_fromregistrationtolicensing.pdf>  
+  official, he; last updated: not shown; fetched: 2026-12-09  
+  Used by: `work_license_engineer_architect`
+- **נוהל רישוי (Registrar of Engineers and Architects)**  
+  <https://www.gov.il/BlobFolder/servicequestionnaire/architects-licensing/ar/licensing-procedure.pdf>  
+  law, he; last updated: 2023-10-22; fetched: 2026-12-09  
+  Used by: `doc_professional_experience_letters`, `work_license_engineer_architect`
+- **צו הרחבה (נוסח משולב) לפנסיה חובה, י"פ 6302**  
+  <https://www.gov.il/BlobFolder/guide/labor-wage/he/workers-rights_working-conditions_pension_H096.pdf>  
+  law, he; last updated: 2011-09-27; fetched: 2026-12-09  
+  Used by: `work_pension_employee`
+- **צו הרחבה בדבר הגדלת ההפרשות לביטוח פנסיוני במשק**  
+  <https://www.gov.il/BlobFolder/dynamiccollectorresultitem/extention-order-pension-insurance-2016/he/extention-order-pension-insurance-2016.pdf>  
+  law, he; last updated: 2016-05-23; fetched: 2026-12-09  
+  Used by: `work_pension_employee`
+
+### IDF (`idf`, 4)
+
+- **The Duration of a New Immigrant's Military Service**  
+  <https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/english/exclusive-service/the-duration-of-a-new-immigrants-military-service/>  
+  official, en; last updated: 2023-11-14; fetched: 2026-12-09  
+  Translation: <https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/%D7%A8%D7%90%D7%A9%D7%99/%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%99%D7%99%D7%97%D7%95%D7%93%D7%99/%D7%9E%D7%A9%D7%9A-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%A2%D7%95%D7%9C%D7%99%D7%9D-%D7%97%D7%93%D7%A9%D7%99%D7%9D/>  
+  Used by: `army_check_service_obligation`, `army_notify_marriage_or_parenthood`, `army_tzav_rishon_after_aliyah`
+- **איך להתכונן לצו הראשון**  
+  <https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/%D7%9B%D7%AA%D7%91%D7%95%D7%AA-%D7%A6%D7%99%D7%A8-%D7%94%D7%96%D7%9E%D7%9F/%D7%A6%D7%95-%D7%A8%D7%90%D7%A9%D7%95%D7%9F/%D7%90%D7%99%D7%9A-%D7%9C%D7%94%D7%AA%D7%9B%D7%95%D7%A0%D7%9F-%D7%9C%D7%A6%D7%95-%D7%94%D7%A8%D7%90%D7%A9%D7%95%D7%9F/>  
+  official, he; last updated: 2021-11-01; fetched: 2026-12-09  
+  Used by: `army_child_approaching_draft_age`, `army_tzav_rishon_after_aliyah`, `doc_tzav_rishon_medical_questionnaire`
+- **בני מהגרים ובני שליחים**  
+  <https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/%D7%A8%D7%90%D7%A9%D7%99/%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%99%D7%99%D7%97%D7%95%D7%93%D7%99/%D7%91%D7%A0%D7%99-%D7%9E%D7%94%D7%92%D7%A8%D7%99%D7%9D-%D7%95%D7%91%D7%A0%D7%99-%D7%A9%D7%9C%D7%99%D7%97%D7%99%D7%9D/>  
+  official, he; last updated: 2025-07-01; fetched: 2026-12-09  
+  Used by: `army_check_service_obligation`, `army_notify_marriage_or_parenthood`, `army_religious_exemption_women`, `army_tzav_rishon_after_aliyah`
+- **משך שירות עולים חדשים**  
+  <https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/%D7%A8%D7%90%D7%A9%D7%99/%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%99%D7%99%D7%97%D7%95%D7%93%D7%99/%D7%9E%D7%A9%D7%9A-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%A2%D7%95%D7%9C%D7%99%D7%9D-%D7%97%D7%93%D7%A9%D7%99%D7%9D/>  
+  official, he; last updated: 2023-11-14; fetched: 2026-12-09  
+  Translation: <https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/english/exclusive-service/the-duration-of-a-new-immigrants-military-service/>  
+  Used by: `army_check_service_obligation`, `army_lone_soldier_recognition`, `army_notify_marriage_or_parenthood`, `army_religious_exemption_women`, `army_tzav_rishon_after_aliyah`
+
+### Jewish Agency (`jewish_agency`, 3)
+
+- **Aliyah (FAQ)**  
+  <https://www.jewishagency.org/aliyah/>  
+  organization, en; last updated: not shown; fetched: 2026-12-09  
+  Translation: <https://www.jewishagency.org/il/aliyah/>  
+  Used by: `change_status_in_israel`, `doc_exit_approval`, `doc_foreign_birth_certificate`, `doc_law_of_return_proof`, `doc_police_background_check`, `travel_first_three_months`
+- **Arnona (Municipal Tax), Aliyah benefits**  
+  <https://www.jewishagency.org/aliyah-benefits/program/8306>  
+  organization, en; last updated: not shown; fetched: 2026-12-09  
+  Used by: `housing_arnona_oleh_discount`
+- **עלייה (שאלות נפוצות)**  
+  <https://www.jewishagency.org/il/aliyah/>  
+  organization, he; last updated: not shown; fetched: 2026-12-09  
+  Translation: <https://www.jewishagency.org/aliyah/>  
+  Used by: `change_status_in_israel`, `doc_exit_approval`, `doc_foreign_birth_certificate`, `doc_law_of_return_proof`, `doc_police_background_check`, `travel_first_three_months`
+
+### Leumit health fund (`leumit`, 3)
+
+- **Leumit Ramat Beit Shemesh**  
+  <https://www.leumit.co.il/en/ramat-beit-shemesh/>  
+  organization, en; last updated: not shown; fetched: 2026-12-09  
+  Used by: `health_supplementary_insurance`
+- **New Oleh Primer Guide**  
+  <https://www.leumit.co.il/en/leumit-general/new-oleh-primer-guide/>  
+  organization, en; last updated: not shown; fetched: 2026-12-09  
+  Used by: `health_activate_membership`
+- **לאומית כסף/זהב - הסכם לשירותי בריאות נוספים, נובמבר 2025**  
+  <https://www.leumit.co.il/media/lbahr5ri/%D7%97%D7%95%D7%91%D7%A8%D7%AA-%D7%9C%D7%90%D7%95%D7%9E%D7%99%D7%AA-%D7%96%D7%94%D7%91-%D7%95%D7%9B%D7%A1%D7%A3-91125.pdf>  
+  organization, he; last updated: not shown; fetched: 2026-12-09  
+  Used by: `health_supplementary_insurance`
+
+### Easy Aliyah (`easy_aliyah`, 2)
+
+- **Customs Benefits**  
+  <https://www.easyaliyah.com/aliyah-benefits-customs-benefits>  
+  organization, en; last updated: not shown; fetched: 2026-12-09  
+  Used by: `customs_check_file_open`, `customs_extend_eligibility`, `customs_plan_household_shipment`, `customs_release_household_shipment`
+- **Major Tax Changes for Olim Beginning January 2026**  
+  <https://www.easyaliyah.com/blog/major-tax-changes-for-olim-beginning-january-2026>  
+  organization, en; last updated: 2025-05-11; fetched: 2026-12-09  
+  Used by: `tax_foreign_income_reporting`
+
+### Ministry of Health (`gov_health`, 2)
+
+- **MoH Nursing Administration circular 251/2026, recognition of olim nurses (temporary provision)**  
+  <https://www.gov.il/BlobFolder/policy/nd251-2026/he/files_circulars_nd_nd251-2026.pdf>  
+  law, he; last updated: 2026-03-22; fetched: 2026-12-09  
+  Used by: `doc_professional_experience_letters`, `work_license_nurse`
+- **Physicians Regulations (exemption from exam) 1988**  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A8%D7%95%D7%A4%D7%90%D7%99%D7%9D_(%D7%AA%D7%A0%D7%90%D7%99%D7%9D_%D7%9C%D7%9E%D7%AA%D7%9F_%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%97%D7%95%D7%91%D7%AA_%D7%91%D7%97%D7%99%D7%A0%D7%94)>  
+  law, he; last updated: 2025-05-13; fetched: 2026-12-09  
+  Used by: `work_license_physician`
+
+### Population and Immigration Authority (`gov_population`, 2)
+
+- **נוהל 2.11.0001 – שינויים ותיקונים במצב אישי**  
+  <https://web.archive.org/web/20260316203854id_/https://www.gov.il/BlobFolder/policy/procedure_changes_to_personal_status_married_divorced_widowed/he/2.11.0001.pdf>  
+  law, he; last updated: 2026-03-16; fetched: 2026-12-09  
+  Archived from: <https://www.gov.il/BlobFolder/policy/procedure_changes_to_personal_status_married_divorced_widowed/he/2.11.0001.pdf>  
+  Used by: `doc_foreign_marriage_certificate`, `register_foreign_marriage`
+- **נוהל 3.3.0001 – בקשה של עולה למסמך נסיעה ישראלי**  
+  <https://web.archive.org/web/20260828162208id_/https://www.gov.il/BlobFolder/policy/piba_policy_127/he/3.3.0001.pdf>  
+  law, he; last updated: 2026-08-28; fetched: 2026-12-09  
+  Archived from: <https://www.gov.il/BlobFolder/policy/piba_policy_127/he/3.3.0001.pdf>  
+  Used by: `arli_citizenship_declaration`, `doc_exit_approval`, `doc_teudat_maavar`, `israeli_passport_after_first_year`, `teudat_maavar_first`, `travel_first_three_months`
+
+### Israel Bar Association (`israel_bar`, 2)
+
+- **התאמות לבחינות**  
+  <https://www.israelbar.biz/mitmachim_tochen/bchinot/hatamot_lebchinot/>  
+  official, he; last updated: not shown; fetched: 2026-12-09  
+  Used by: `work_license_lawyer`
+- **נוהל פתיחת תיק לבוגר משפטים/עורך דין מחו"ל**  
+  <https://www.israelbar.org.il/article_inner.asp?pgId=448136&catId=4965>  
+  official, he; last updated: 2023-09-27; fetched: 2026-12-09  
+  Used by: `doc_foreign_degree_verified_copies`, `doc_foreign_license_good_standing`, `work_license_lawyer`
+
+### Meuhedet health fund (`meuhedet`, 2)
+
+- **זכויות תושב לפי חוק הבריאות**  
+  <https://www.meuhedet.co.il/%D7%9E%D7%99%D7%93%D7%A2-%D7%9C%D7%9C%D7%A7%D7%95%D7%97/%D7%96%D7%9B%D7%90%D7%95%D7%AA-%D7%9E%D7%AA%D7%95%D7%A7%D7%A3-%D7%97%D7%95%D7%A7%D7%99%D7%9D/%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA-%D7%AA%D7%95%D7%A9%D7%91-%D7%9C%D7%A4%D7%99-%D7%97%D7%95%D7%A7-%D7%94%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA/>  
+  organization, he; last updated: not shown; fetched: 2026-12-09  
+  Used by: `health_activate_membership`, `health_register_fund`
+- **תקנון מאוחדת שיא, אוגוסט 2026**  
+  <https://www.meuhedet.co.il/media/8362/%D7%A9%D7%99%D7%90-%D7%90%D7%95%D7%92%D7%95%D7%A1%D7%98-2026.pdf>  
+  organization, he; last updated: not shown; fetched: 2026-12-09  
+  Used by: `health_supplementary_insurance`
+
+### NITE (National Institute for Testing and Evaluation) (`nite`, 2)
+
+- **בחינות ידע בעברית**  
+  <https://www.nite.org.il/other-tests/hebrew-proficiency-tests/>  
+  organization, he; last updated: 2023-07-06; fetched: 2026-12-09  
+  Used by: `moia_student_authority`
+- **מידע לנרשמים לבחינה הפסיכומטרית**  
+  <https://www.nite.org.il/two-domain-psychometric-entrance-test/registration-procedures/>  
+  organization, he; last updated: 2026-08-05; fetched: 2026-12-09  
+  Used by: `moia_student_authority`
+
+### Clalit health fund (`clalit`, 1)
+
+- **שאלות ותשובות (כללית מושלם)**  
+  <https://mushlam.clalit.co.il/he/about_clalit_mushlam/Pages/information.aspx>  
+  organization, he; last updated: not shown; fetched: 2026-12-09  
+  Used by: `health_activate_membership`, `health_supplementary_insurance`
+
+### Ministry of Transport (`gov_transport`, 1)
+
+- **תקנות התעבורה, התשכ"א–1961**  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%AA%D7%A2%D7%91%D7%95%D7%A8%D7%94>  
+  law, he; last updated: 2026-11-15; fetched: 2026-12-09  
+  Used by: `transport_convert_license`
+
+### Bank Leumi (`leumi`, 1)
+
+- **Welcome to Israel! (Bank Leumi olim minisite)**  
+  <https://www.leumi.co.il/minisite/olim_en/>  
+  organization, en; last updated: not shown; fetched: 2026-12-09  
+  Used by: `banking_open_account`
+
+### Maccabi health fund (`maccabi`, 1)
+
+- **עולים חדשים**  
+  <https://www.maccabi4u.co.il/contact-us/join_maccabi/new_immigrants/>  
+  organization, he; last updated: 2026-05-18; fetched: 2026-12-09  
+  Used by: `health_activate_membership`, `health_supplementary_insurance`
+
+## Reliability notes
+
+From the "Hebrew vs English" sections of the notes files, plus the site-wide notes in
+`docs/research/README.md`.
+
+### Site-wide
+
+- **gov.il** blocks every automated client with Cloudflare (plain fetch, headless browser and web
+  fetch alike). Its HTML pages are JavaScript apps whose archive snapshots are empty shells, so
+  none could be read; they are listed in `docs/gov-il-pages.md` to be read by hand. gov.il PDFs
+  were used only through a web.archive.org snapshot no more than 12 months old, or, in a few
+  cases, through one plain request that returned the PDF (tax S11, banking S2/S3/S18, work S7,
+  S23, S25, S36, S37). The content owner should confirm that those single requests are
+  acceptable under rule 6; `npm run check-links` now reports several of those PDFs as 404.
+- **Kol Zchut** removed all English content on 2 February 2023 (about 700 pages translated in
+  2012-13); old `/en/` URLs redirect to a notice page or a general Hebrew page. No Kol Zchut source
+  has an English counterpart. Its search and API are disallowed by robots.txt (`/w/*/index.php`);
+  pages were found through its sitemap and web search, with its Crawl-delay of 5 seconds. Russian
+  and Arabic versions exist for many pages (not used).
+- **nevo.co.il** disallows all crawlers in robots.txt and names AI agents explicitly. It was never
+  used; laws were read on Hebrew Wikisource or the Knesset site. One customs page was fetched by
+  mistake before the check; it was deleted unread and nothing from it is used.
+- **Hebrew Wikisource** pages served the law text during research, but `npm run check-links` now
+  gets a bot-challenge page for them.
+- **NBN** pages are English only (the Hebrew site heb.nbn.org.il was not checked). Several are guest
+  posts by lawyers, accountants or shipping companies, and some are stale (2022-2023 pages, older
+  fees). NBN pages sometimes disagree with each other or within one page (travel relief end date,
+  passport rules, EV tax, translation rules, the Rabbanut fee).
+- **jerusalem.muni.il, bluewhitefinance.com, help.easyaliyah.com, leumit.co.il (English pages),
+  easyaliyah.com** answered with bot challenges or timeouts on the single try.
+
+### Hebrew vs English, by topic
+
+- **Status and IDs.** The Jewish Agency English and Hebrew aliyah pages agree (both add widows to
+  the Law of Return list, and both give the 3-month foreign-passport rule). NBN's English Law of
+  Return gives the 1950 wording with the amendments listed separately; it matches the Hebrew statute.
+  NBN is inconsistent with itself on the travel-relief end date and on passports (first-steps page
+  vs passport page).
+- **Ministry of Aliyah.** Only the English edition of the "Absorption Basket" booklet was archived;
+  the Hebrew booklet and Hebrew "Guide for the New Immigrant" have no snapshot, so they could not be
+  compared. NBN (English) leaves out several points Kol Zchut (Hebrew) has: the ulpan extension
+  reasons, the 24-month window for income-support recipients, the one-year limit to claim the
+  basket after getting status in Israel, and the 95% cap on rent aid. NBN adds details Kol Zchut
+  lacks (*2994 booking, documents, family and split-aliyah rates, the newborn rule).
+- **Bituach Leumi.** The English olim registration page leaves out the 12-month national insurance
+  exemption that the Hebrew page states (the English "who is exempt" page has it); it also leaves
+  out online registration after 3 weeks, the tourist-who-changed-status route and the extra 6 months
+  for dmei kiyum recipients. Child allowance, income support and special old-age pages agree in both
+  languages. Two English health pages (waiting period, redeeming the waiting period) returned only
+  navigation. The olim-section links for the old-age benefit are JavaScript redirects that need a
+  rendered fetch.
+- **Health funds.** Leumit's English primer says the basic package is free for the first six
+  months, which BTL makes conditional on income; its English Ramat Beit Shemesh page offers 3 free
+  months of Gold/Silver, which its Hebrew plan rules do not list. Meuhedet's English join page has
+  no oleh information (the Hebrew site has an olim page). NBN links a health.gov.il page that
+  redirects to call.gov.il, which could not be reached.
+- **Tax.** The Tax Authority olim sheet exists in Hebrew and English; the English PDF had no
+  snapshot and is now dead, so they were not compared. NBN tax pages are guest articles, partly out
+  of date (point value, osek patur cap); NBN's 2026 update page is current. gov.il tax service
+  pages exist in both languages but neither could be read.
+- **Customs.** Kol Zchut has no article on olim customs rights; its customs-grant article was emptied
+  (the right no longer exists) and its olim portal points only to the Tax Authority guide. Easy
+  Aliyah's car-benefit page is broken (the heading shows an unrelated airport-taxi answer).
+- **Transport.** Kol Zchut's conversion page is Hebrew only. NBN adds detail Kol Zchut lacks, but
+  differs from the Hebrew regulations on the reset rule, the eye test and the test fee. NBN links an
+  old Aliyahpedia URL for the conversion article.
+- **Education.** Tel Aviv-Yafo's English pages are undated FAQs that mix years; the Hebrew forms page
+  has the current document list (de-registration form, report cards from grade 7, 12-month lease
+  rule) that the English page lacks. NBN school pages are partly stale (2022, Hebrew-date cut-off,
+  kindergarten fee). The Ministry of Education parent leaflets in English were not read.
+- **Army.** The IDF English page leaves out what the Hebrew page says about family status on the
+  enlistment day, married women not being drafted and case-by-case requests at 28+; it adds a
+  definition of the arrival date that the Hebrew page lacks; and it calls married parents
+  "exempt" while the table says they may volunteer. Kol Zchut has no article on olim's draft duty.
+- **Housing.** Tel Aviv-Yafo's English new-residents page gives only the rate and limits for the
+  arnona discount and says to apply in person, omitting the online form and documents that the
+  Hebrew page has; its Hebrew link goes to the home page. NBN omits the 80% dependency variant.
+- **Banking.** Only the 2026 English edition of the Ministry of Aliyah "Aliyah Tova" guide was found.
+  Leumi's English olim minisite keeps its FAQ in a data file; no Hebrew olim page was found. Bank of
+  Israel consumer guides are Hebrew only.
+- **Work.** The Israel Bar's English "Foreign Lawyers" page covers only practising foreign law; the
+  olim route to full admission is on the Hebrew page only. The Ministry of Education's English
+  teacher booklet (2017) is outdated against the current Hebrew page. NBN lawyer, nursing and
+  engineering pages miss or misstate official conditions (see `docs/content-conflicts.md`).
+
+## Unfetchable pages
+
+Pages that would have been used but could not be read. **gov.il HTML pages are not repeated
+here**: they are all in `docs/gov-il-pages.md`, with what each would confirm and the ids it would
+upgrade.
+
+### gov.il PDFs with no usable archive snapshot
+
+| Page | What it would have been used for |
+|---|---|
+| Ministry of Aliyah "Guide for the New Immigrant" (Hebrew), `information_olim_tuota/he/guide-for-the-new-immigrant-HE.PDF` | Airport documents, first steps, basket, ulpan, housing and health registration |
+| Ministry of Aliyah first-steps guides (`firststeps_he.pdf`, `first_steps_HE.pdf`; the 2018 English edition was not used) | Airport documents, health registration and exemption, ID documents |
+| Ministry of Aliyah health PDFs (`health_27042020_tuota/he/health_he_2607.PDF`, `briut_HE .pdf`; snapshot only from 2024 or none) | Official procedure for registering olim with a health fund, the post-office fee, the exemption |
+| Basket procedure 14.211 (no snapshot) and procedure 1.001 ch. 7 (last snapshot 2023) | Basket eligibility, the katin chozer prior-stay rule |
+| Ulpan procedures 372 (last 2024) and 12.191 (none); `olpan2019 -en.pdf` (snapshot 2025-06, too old) | Ulpan window, private ulpan voucher |
+| Employment procedures `61161full.pdf`, `6119full.pdf` | Vocational voucher, ulpan travel grant |
+| Housing Ministry procedures 08/04 (rent aid) and 08/01 (mortgage; snapshot 2025-05, too old); Ministry of Aliyah procedure 5.084 (public housing) | Rent assistance amounts and window; mortgage eligibility; public housing (not built) |
+| PIBA form MR5 (address change) and procedure 2.18.0013 (delivery of the biometric ID) | Address reporting; how the Teudat Zehut is delivered |
+| Customs procedure 10 (`Noal_10_Yavo_Eishi_ACC.pdf`), `customs_meches24.pdf`, `customs_nealim_Noal_26.1` | The procedure text for every customs task (oleh exemptions, shipments, items) |
+| Tax Authority form 2973 PDF (only snapshot is a 403); 2008 olim reform background PDF | Purchase-tax exemption for olim; foreign-income reporting |
+| Ministry of Transport text on converting foreign licences (`legalinfo/1961`) | Procedure-level source for licence conversion |
+| Daycare support tests (appendix 4) and the TAKA English PDF (not looked up in the archive) | Daycare subsidy; mechina for olim |
+| PIBA first-passport procedure 3.2.0001 (2022 snapshot only) | Not used |
+
+Procedures named on fetched pages but not found online: PIBA 2.18.0002 (first Teudat Zehut for
+olim), the status-change procedure, 5.2.0023 (spouses married less than a year before aliyah), the
+A/1 procedure, ARLI procedures 4.1.0001 and 4.1.0006.
+
+### Other official or organization pages that could not be read
+
+| Page | Problem | What it would have been used for |
+|---|---|---|
+| jerusalem.muni.il (arnona, education registration, kindergartens) | Bot challenge (403); archive snapshots also 403 or none since 2025 | Jerusalem's arnona rate, form and deadline; school and kindergarten registration |
+| call.gov.il (Ministry of Health info centre, item EL12165) | Connection failed | Ministry of Health page on olim registering with a health fund |
+| doar.israelpost.co.il health-funds page | 403 in plain and headless fetch | Post-office fee for health-fund registration |
+| hagihon.co.il (Jerusalem water), meyavivim.co.il (Tel Aviv water) | Odd response (HTTP 247); timeout | Opening a water account |
+| iec.co.il | JavaScript app; no change-of-holder page found | Opening an electricity account |
+| haotzarsheli.mof.gov.il (choosing a pension product); itur.mof.gov.il (Har HaKesef) | Connection failed; JavaScript app | Pension choice; finding old savings (not built) |
+| chamber.org.il consolidated pension order | Sucuri bot challenge | Second copy of the pension extension order |
+| students.education.gov.il academic degree evaluation | Empty shell; rendered fetch left the answers collapsed | Degree evaluation (pre-2025 route) |
+| Ministry of Education parents portal accordions | Collapsed sections did not render | Foreign certificates, definitions, registration ages |
+| Ministry of Education 2027/28 registration booklets; Tel Aviv-Yafo school registration PDF; Tel Aviv-Yafo arnona orders 2026/2027 | Fetched, but the Hebrew text could not be extracted | 2027 registration dates (needs a human read); the others were stale or not needed |
+| Knesset research PDF on housing-loan criteria | Fetched, Hebrew text not extractable | Official second source for the mortgage eligibility certificate |
+| Ministry of Transport 75+ medical form (archive 2026-03-13) | Hebrew text not extractable | Not used |
+| Customs Tariff and Exemptions Order | No fetchable copy (not on Wikisource or the Knesset site; Nevo disallowed) | The legal basis of every oleh customs exemption |
+| bluewhitefinance.com | 403 | Tax pages for olim |
+| help.easyaliyah.com (vehicle benefit, licence conversion, bank account articles) | Timeout / connection failed | A second organization source for the car benefit, licence conversion and bank account |
+| shivat-zion.com car-benefit article | 403 (the same content was read on its help desk) | Car benefit |
+| ishurim.prat.idf.il | Login service | IDF approvals |
+| Knesset bill extending service for olim (`25_lst_7266213.pdf`) | Seen only in search results | Status check before the army conflicts are settled |
+| Religious and conscience exemption regulations (1978) | Not fetched | Army religious exemption |
+| Maccabi English "Well-Come" pages, Leumit Hebrew olim content | Seen only in search snippets | Health-fund documents for olim |
+| Meuhedet Adif plan rules, July 2026 | 404; superseded by the September 2026 file (not fetched) | Per-fund supplementary insurance |
+
+## Dead links
+
+Pages that answered 404, 500, redirected away, or were removed. None of them is used as a source.
+
+| URL | What happened | What it was / would have been used for |
+|---|---|---|
+| https://www.gov.il/BlobFolder/generalpage/new-immigrants-france-081026/he/IncomeTax_new-immigrants-english-081026.pdf | Dead (found by `npm run check-links` while writing documents) | English version of the Tax Authority olim sheet; was only a `translation_url` and was removed from `doc_tax_form_2402` |
+| https://www.nbn.org.il/making-aliyah/the-aliyah-process/benefits-affected-by-previous-stays-in-israel/ | HTTP 500 twice (still listed in NBN's sitemap) | Prior-stay rules for ezrach oleh and the basket |
+| https://archive.jewishagency.org/aliyah-benefits/program/8246 and .../8311 | Redirect to the Jewish Agency home page | Benefit pages |
+| https://archive.jewishagency.org/now-youre-here/program/8756 | Redirects to jewishagency.org, which answers 404 | "Opening a Customs File", second source for `customs_check_file_open` |
+| https://archive.jewishagency.org/now-youre-here/program/8591 | 404 (latest snapshot 2022) | Licence conversion; held the old 3-year window |
+| https://archive.jewishagency.org/first-steps/program/5146 | Redirects to an unrelated page (absorption centers) | Olim and the IDF |
+| http://haotzarsheli.mof.gov.il/Documents/english.pdf | No response | Child savings plan (linked from NBN's benefits timetable) |
+| https://www.gov.il/BlobFolder/generalpage/employment_draft/he/358.pdf | 200 in 2023, 404 in 2024; no snapshot within 12 months | Ministry of Aliyah funding of notarised translations (`moia_license_docs_refund`) |
+| http://www.molsa.gov.il/CommunityInfo/SocialWorkersRegistration/Pages/SocialWorkersAbroadInstitutes.aspx | No response (linked from NBN) | Social workers trained abroad |
+| https://www.health.gov.il/English/Services/MedicalAndHealthProfessions/nursing/study/Pages/temporary_permit.aspx | Redirects to an error page (502) (linked from NBN) | Nursing temporary permit |
+| Israel Bar olim page, link to the Israeli-law exam list | Points to a file path on a staff computer | Bar exam subjects |
+| Kol Zchut page on refusing a passport to an oleh in the first year | Content removed (the prohibition was cancelled) | Passport in the first year |
+| Kol Zchut pages on the supplementary basket grant, the basket-loan exemption and Ministry of Aliyah business consulting | Removed because the rights ended | Basket; business support (not built) |
+| Kol Zchut English pages (all) | Removed 2 Feb 2023; redirect to a notice | English counterparts |
+| Old NBN Aliyahpedia URLs | Redirect to current pages (work) | Use the current URLs |
+
+Guessed Kol Zchut and Wikisource titles that returned 404 (e.g. acclimatization year, opening a
+business, self-employed BTL registration, new driver, personal car import for olim, amendment 272)
+were guesses, not dead links, and are not listed.
+
+Link check (npm run check-links) results: see below
