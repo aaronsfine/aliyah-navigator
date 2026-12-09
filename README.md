@@ -68,6 +68,23 @@ fetched sources (see CLAUDE.md); the evidence is in `docs/research/`, the task l
 - **Phases** (by window start, days from arrival): before arrival (< 0), first week (0–6), first month
   (7–30), months 2–6 (31–182), later (183+), unplaced. These are display groupings, not legal deadlines.
 
+## Web app (`web/`, `src/app/`)
+
+A static page; answers stay in the browser (localStorage) and nothing is sent anywhere. Content is
+validated and bundled at build time (`vite.config.ts`), so the built `dist/` works offline.
+
+- **Questionnaire**: one question at a time, Back / Skip (optional questions only) / Next; questions
+  hidden by `show_if` are skipped. Personal questions say so. Invalid input explains itself.
+- **Checklist**: "To do now" (window open today or opening within 14 days; a deadline or essential
+  step ending within 14 days is marked "Due soon"), then the phases, documents, done, and what
+  doesn't apply. Each step shows timing, why it is on the list, what to do and bring, notes, and a
+  neutral label "Based on N sources · last checked DATE" (N = publishers) with the sources and
+  review notes behind it. Conflicts and estimated dates get a calm note.
+- **Already here**: a step whose window has passed is never shown as overdue. It asks "Did you do
+  this?": yes = done (dated the window's last day), no = "You may have missed this" with what to
+  do now and who to ask, not sure = stays open with a note.
+- **Print** opens the steps and hides the buttons. **Clear my data** removes everything stored.
+
 ## Commands
 
 ```
@@ -81,6 +98,9 @@ npm run demo -- --fixture minimal           # synthetic test content, where rule
 npm run demo -- --list                      # personas; options: --today YYYY-MM-DD, --verbose
 npm run check-links                         # check source links; dead ones fail npm run validate
 npm run fetch-rendered -- <url>             # render a JavaScript page into .fetch-cache/ (gitignored)
+npm run dev                                 # web app at http://localhost:5173 (Vite)
+npm run build && npm run preview            # static build in dist/, served locally
+npm run ui-smoke                            # build + headless browser check of the main flows
 ```
 
 `npm run demo` prints the phases, tasks in order with their windows, why each task is on the

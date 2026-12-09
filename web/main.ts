@@ -1,0 +1,244 @@
+// Browser entry: holds the state, saves it to localStorage, renders the screens from
+// src/app/render.ts and handles their buttons. Nothing is sent anywhere.
+
+import content from "virtual:content";
+import type { AnswerValue } from "../src/content/types";
+import { localToday } from "../src/app/format";
+import { nextQuestion, previousQuestion, readAnswer, type FormValues } from "../src/app/questions";
+import { renderChecklist, renderQuestion, renderStart, type QuestionView } from "../src/app/render";
+import {
+  emptyState,
+  markDone,
+  markNotDone,
+  parseState,
+  serializeState,
+  setAnswer,
+  setReview,
+  STORAGE_KEY,
+  type AppState,
+} from "../src/app/state";
+
+const today = localToday();
+const app = document.getElementById("app")!;
+
+type Screen = { name: "start" } | { name: "question"; id: string; view: QuestionView } | { name: "checklist" };
+
+function load(): AppState {
+  try {
+    return parseState(localStorage.getItem(STORAGE_KEY), content, today);
+  } catch {
+    return emptyState(); // storage blocked or unreadable: start fresh, nothing is lost elsewhere
+  }
+}
+
+function save(): void {
+  try {
+    localStorage.setItem(STORAGE_KEY, serializeState(state));
+  } catch {
+    // Storage blocked (e.g. private mode): the app still works for this visit.
+  }
+}
+
+let state = load();
+let screen: Screen = state.finished ? { name: "checklist" } : { name: "start" };
+
+// ------------------------------------------------------------------ rendering
+
+/** Keeps open <details> open across a re-render of the same screen. */
+function detailsKey(d: HTMLDetailsElement): string {
+  const owner = d.closest("li[id], section");
+  return `${owner?.id || owner?.className || ""}/${d.className}`;
+}
+
+function render(opts: { newScreen: boolean; focus?: string } = { newScreen: true }): void {
+  const open = new Set([...app.querySelectorAll("details[open]")].map((d) => detailsKey(d as HTMLDetailsElement)));
+  const scroll = window.scrollY;
+  const markup =
+    screen.name === "start"
+      ? renderStart(state)
+      : screen.name === "question"
+        ? renderQuestion(content, state, today, content.questions.find((q) => q.id === (screen as { id: string }).id)!, screen.view)
+        : renderChecklist(content, state, today);
+  app.innerHTML = markup.value;
+  if (opts.newScreen) {
+    window.scrollTo(0, 0);
+    (app.querySelector("h1") as HTMLElement | null)?.focus();
+    document.title = screen.name === "checklist" ? "Your checklist · Aliyah Navigator" : "Aliyah Navigator";
+  } else {
+    for (const d of app.querySelectorAll("details")) if (open.has(detailsKey(d as HTMLDetailsElement))) (d as HTMLDetailsElement).open = true;
+    window.scrollTo(0, scroll);
+    if (opts.focus) (app.querySelector(opts.focus) as HTMLElement | null)?.focus();
+  }
+}
+
+function go(next: Screen): void {
+  screen = next;
+  if (next.name === "question") state = { ...state, currentQuestion: next.id };
+  save();
+  render();
+}
+
+// ------------------------------------------------------------------ questions
+
+const currentForm = () => app.querySelector<HTMLFormElement>("#question-form");
+const questionById = (id: string) => content.questions.find((q) => q.id === id)!;
+
+function draftFor(id: string): string[] {
+  const a = state.answers[id];
+  return Array.isArray(a) ? (a as (number | null)[]).map((y) => (y === null ? "" : String(y))) : [];
+}
+
+function showQuestion(id: string): void {
+  go({ name: "question", id, view: questionById(id).type === "year_list" ? { draftList: draftFor(id) } : {} });
+}
+
+function formValues(form: HTMLFormElement): FormValues {
+  const fd = new FormData(form);
+  return { get: (n) => (fd.get(n) as string | null) ?? null, getAll: (n) => fd.getAll(n) as string[] };
+}
+
+function afterAnswer(currentId: string, value: AnswerValue): void {
+  state = setAnswer(state, currentId, value);
+  const next = nextQuestion(content.questions, state.answers, today, currentId);
+  if (next) showQuestion(next.id);
+  else {
+    state = { ...state, finished: true, currentQuestion: null };
+    go({ name: "checklist" });
+  }
+}
+
+function submitQuestion(form: HTMLFormElement): void {
+  const q = questionById(form.dataset.q!);
+  const r = readAnswer(q, formValues(form), today);
+  if (!r.ok) {
+    const draftList = q.type === "year_list" ? formValues(form).getAll("y") : undefined;
+    screen = { name: "question", id: q.id, view: { error: r.message, ...(draftList ? { draftList } : {}) } };
+    render({ newScreen: false, focus: "#question-form input" });
+    return;
+  }
+  afterAnswer(q.id, r.value);
+}
+
+// ------------------------------------------------------------------ events
+
+app.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const form = e.target as HTMLFormElement;
+  if (form.id === "question-form") submitQuestion(form);
+});
+
+app.addEventListener("change", (e) => {
+  const el = e.target as HTMLInputElement;
+  // Multi-choice: an exclusive option ("None") clears the others, and the reverse.
+  if (el.type === "checkbox" && el.name === "v" && el.checked) {
+    const boxes = [...(el.form?.querySelectorAll<HTMLInputElement>('input[name="v"]') ?? [])];
+    for (const b of boxes) if (b !== el && (el.hasAttribute("data-exclusive") || b.hasAttribute("data-exclusive"))) b.checked = false;
+  }
+  // A date question: typing a date clears "not decided yet", and the reverse.
+  if (el.name === "unknown" && el.checked) {
+    const d = el.form?.querySelector<HTMLInputElement>('input[name="v"]');
+    if (d) d.value = "";
+  }
+  if (el.type === "date" && el.value) {
+    const u = el.form?.querySelector<HTMLInputElement>('input[name="unknown"]');
+    if (u) u.checked = false;
+  }
+  if (el.dataset.action === "toggle-done") {
+    const id = el.dataset.id!;
+    state = el.checked ? markDone(state, id, today) : markNotDone(state, id);
+    save();
+    render({ newScreen: false });
+  }
+});
+
+app.addEventListener("click", (e) => {
+  const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("button[data-action]");
+  if (!btn) return;
+  const { action, id } = btn.dataset;
+  switch (action) {
+    case "start": {
+      const first = state.currentQuestion ?? nextQuestion(content.questions, state.answers, today, null)?.id;
+      if (first) showQuestion(first);
+      return;
+    }
+    case "edit-answers": {
+      const first = nextQuestion(content.questions, state.answers, today, null);
+      if (first) showQuestion(first.id);
+      return;
+    }
+    case "goto-question":
+      showQuestion(btn.dataset.q!);
+      return;
+    case "show-checklist":
+      go({ name: "checklist" });
+      return;
+    case "print":
+      window.print();
+      return;
+    case "clear":
+      if (window.confirm("Clear all your answers and progress from this browser? This can't be undone.")) {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch {
+          // nothing stored
+        }
+        // Not go(): that would save the empty state again; nothing may stay stored.
+        state = emptyState();
+        screen = { name: "start" };
+        render();
+      }
+      return;
+    case "back": {
+      const form = currentForm()!;
+      const q = questionById(form.dataset.q!);
+      const r = readAnswer(q, formValues(form), today);
+      if (r.ok) state = setAnswer(state, q.id, r.value); // keep what was typed, if it is valid
+      const prev = previousQuestion(content.questions, state.answers, today, q.id);
+      if (prev) showQuestion(prev.id);
+      return;
+    }
+    case "skip": {
+      const form = currentForm()!;
+      afterAnswer(form.dataset.q!, null);
+      return;
+    }
+    case "add-entry":
+    case "remove-entry": {
+      const form = currentForm()!;
+      const draftList = formValues(form).getAll("y");
+      if (action === "add-entry") draftList.push("");
+      else draftList.splice(Number(btn.dataset.index), 1);
+      screen = { name: "question", id: form.dataset.q!, view: { draftList } };
+      render({ newScreen: false, focus: action === "add-entry" ? 'input[name="y"]:last-of-type' : "[data-action=add-entry]" });
+      if (action === "add-entry") [...app.querySelectorAll<HTMLInputElement>('input[name="y"]')].pop()?.focus();
+      return;
+    }
+    case "review-yes":
+      state = markDone(state, id!, btn.dataset.date!);
+      break;
+    case "review-no":
+      state = setReview(state, id!, "no");
+      break;
+    case "review-not-sure":
+      state = setReview(state, id!, "not_sure");
+      break;
+    default:
+      return;
+  }
+  save();
+  render({ newScreen: false });
+});
+
+// Print: open the steps and the done list so the printout has them, then restore. The source
+// lists stay closed (their one-line label is printed).
+let closedForPrint: HTMLDetailsElement[] = [];
+window.addEventListener("beforeprint", () => {
+  closedForPrint = [...app.querySelectorAll<HTMLDetailsElement>("details.more:not([open]), .done-list details:not([open])")];
+  for (const d of closedForPrint) d.open = true;
+});
+window.addEventListener("afterprint", () => {
+  for (const d of closedForPrint) d.open = false;
+  closedForPrint = [];
+});
+
+render();

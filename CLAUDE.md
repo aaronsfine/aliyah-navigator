@@ -79,11 +79,11 @@
    "Already here" mode: for a task whose window has passed, ask "Did you do this?" (yes / no /
    not sure) instead of showing OVERDUE. Yes marks it done; no turns it into a "you may have
    missed this" item with what to do now; not sure keeps it open. Only tasks that still
-   matter now appear as urgent.
+   matter now appear as urgent. Done, awaiting review (`web/`, `src/app/`, `npm run ui-smoke`).
 4. M4: polish and trust. ICS export, "last verified" display, disclaimer, accessibility, mobile, Hebrew/RTL.
 5. M5: content tooling. Authoring guide, staleness report, optional spreadsheet → YAML import.
-- C1: real content. Done, reviewed. C1.1 and C1.2 (review changes; C1.2 applies the gov.il
-  pages read in a browser, `docs/research/gov-il-pass-1.md`): done. Sourced tasks and documents, docs/sources.md,
+- C1: real content. Done, reviewed. C1.1, C1.2 and C1.3 (review changes; C1.2 and C1.3 apply the
+  gov.il pages read in a browser, `docs/research/gov-il-pass-1.md` and `gov-il-pass-2.md`): done. Sourced tasks and documents, docs/sources.md,
   docs/content-inventory.md, docs/content-conflicts.md, docs/gov-il-pages.md, docs/content-audit.md.
 
 ## Commands
@@ -95,6 +95,8 @@ npm run validate         # content validator (errors fail; unverified content wa
 npm run demo -- --list   # checklist for a persona or your own answers; see README
 npm run check-links      # dead / blocked source links -> docs/link-check.json (read by validate)
 npm run fetch-rendered -- <url>   # render a JavaScript page headless into .fetch-cache/
+npm run dev              # the web app (Vite dev server); npm run build -> dist/, npm run preview
+npm run ui-smoke         # build, then drive the app in headless Chromium (fixed clock)
 ```
 
 ## Layout
@@ -103,6 +105,9 @@ npm run fetch-rendered -- <url>   # render a JavaScript page headless into .fetc
 - `src/content/` types, content validator, rule checker, answer validator.
 - `src/engine/` rule evaluation (applies / might apply), scheduling, checklist, explanations.
 - `scripts/` CLIs (`validate-content.ts`, `demo.ts`). `personas/` demo answer sets for `content/`.
+- `src/app/` the web app's pure parts: stored state, "already here" plan, questionnaire, renderer
+  (HTML strings, escaped by the `html` template tag). `web/` the browser entry (`main.ts`), page and styles.
+  `vite.config.ts` bundles validated `content/` at build time: the app makes no network requests.
 - `tests/` unit tests; `tests/engine/fixture-content.ts` is the synthetic engine fixture.
 
 ## Engine rules that are easy to break
@@ -113,3 +118,13 @@ npm run fetch-rendered -- <url>   # render a JavaScript page headless into .fetc
 - The engine is pure: `today` is an input; nothing reads the clock or does I/O.
 - A `birthday` task becomes several items (`<task>@<year>`, `<task>@unknown`) after selection;
   item ids are not always content task ids (completion is keyed by item id).
+
+## Web app rules that are easy to break
+
+- Everything rendered goes through the `html` template tag (it escapes by default); use `raw()`
+  only for constants.
+- Nothing may leave the browser: no fetch, no outside fonts or scripts (the page's CSP blocks them;
+  `npm run ui-smoke` fails on any request to another origin). Answers live only in localStorage.
+- "Clear my data" must not save again afterwards. Stored state is re-checked against the content
+  on every load (`parseState`); never trust it.
+- A passed window is never shown as overdue (see `src/app/plan.ts`); every item is in one section.
