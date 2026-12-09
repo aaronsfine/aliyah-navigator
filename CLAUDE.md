@@ -6,6 +6,8 @@
   milestone is its own commit, made before the next milestone starts. Exception: content
   milestones (C1, ...) commit once for tooling and then once per content area (ID documents,
   health, tax, customs, ...), and still stop for review only when the whole milestone is done.
+  Commit finished work right away so nothing exists only in a session: each topic's
+  `docs/research/` notes as soon as its research is done, each area's YAML as soon as it's written.
 - **Stop for review.** After each milestone (or round of review changes): `npm test`,
   `npm run typecheck` and `npm run validate` all pass; commit on `master`; then stop and wait
   for review. Do not start the next milestone until asked. Never push; there is no remote.
