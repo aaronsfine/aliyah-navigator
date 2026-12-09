@@ -1,0 +1,47 @@
+# From health.md health_bring_medications (F1-F2). Shown to everyone as advice: no health-data
+# question (docs/research/questions.md, has_ongoing_medical_needs not adopted).
+id: health_bring_medications
+title:
+  en: "Before your flight: bring your medication and a medical summary"
+category: health
+summary:
+  en: "If you take regular medication or have an ongoing condition, bring a supply of your medication and a summary of your medical history, so you are covered until you are set up with your new fund and doctor."
+steps:
+  - en: "Bring a three-month supply of any medication you take regularly, or as much as your current health plan lets you get."
+  - en: "Ask your doctor for a medical summary to give to your new family doctor in Israel."
+  - en: "Don't pack cannabis or cannabis-based products or medication: they can't be brought into Israel, whatever the reason."
+applies_if: { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+priority: optional
+timing:
+  # Our reading of "before the flight": the month before arrival (no source gives a number).
+  anchor: arrival
+  offset_days: { from: -30, to: 0 }
+  hard_deadline: false
+requires: []
+documents: []
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: nbn_kupot_cholim
+    url: "https://www.nbn.org.il/life-in-israel/healthcare-in-israel/kupot-cholim/kupot-cholim/"
+    title: "Kupot Cholim"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-05-09
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [nbn_kupot_cholim]
+  timing: [nbn_kupot_cholim]
+  steps: [nbn_kupot_cholim]
+notes_for_review:
+  - fact: steps
+    issue: "single source (NBN); the Ministry of Health rules on bringing medicine for personal use (gov.il) could not be fetched and should be supplied before publishing"
+    values:
+      - { value: "bring a three-month supply (or what your plan allows) and a medical summary", source: nbn_kupot_cholim }
+      - { value: "cannabis-based products and medication can't be brought into Israel", source: nbn_kupot_cholim }
+  - fact: timing
+    issue: "no source gives a number of days: the 30 days before arrival is our reading of 'before the flight'"
+  - fact: applies_if
+    issue: "single source (NBN); shown to everyone as advice instead of asking a health-data question"

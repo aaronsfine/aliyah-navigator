@@ -1,0 +1,151 @@
+# From health.md health_activate_membership (F1-F6). Per-fund details (what to bring, how the
+# card arrives) are recorded per fund in notes_if, not as conflicts (owner decision).
+id: health_activate_membership
+title:
+  en: "Collect your health fund card and choose a family doctor"
+category: health
+summary:
+  en: "Registering picks your fund; joining is completed at a branch of that fund. Go there soon after you register to get a membership card for each family member and choose a family doctor."
+steps:
+  - en: "Go to a branch of the fund you chose and bring your copy of the registration form (from the airport, the Ministry of Aliyah office or the post office) or the printed online confirmation, plus your Teudat Oleh or Teudat Zakaut."
+  - en: "Complete joining there. You get a magnetic membership card, one for each family member."
+  - en: "While you are there you can also sign up for the fund's supplementary insurance (shaban) and long-term-care insurance, if you want them."
+  - en: "Choose a family doctor: online, in the fund's app, by phone or at the clinic."
+applies_if: { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+priority: important
+timing:
+  # NBN: go to the fund 5-7 days after registering (single source).
+  anchor: task:health_register_fund
+  offset_days: { from: 5, to: 7 }
+  hard_deadline: false
+requires: [health_register_fund]
+documents: [doc_health_fund_registration_form, doc_teudat_oleh]
+where:
+  office:
+    en: "A branch of the health fund you chose"
+  appointment_required: false
+notes_if:
+  - when: true
+    text:
+      en: "Don't put this step off. Sources disagree on when your cover starts: Kol Zchut says you count as insured only once you have been to the fund and received the card; Meuhedet says membership starts on the day you register; Maccabi says your rights start on registration and are backdated to your aliyah date. Until you have the card, don't assume you are covered."
+  - when: { "==": [{ "var": "health_fund" }, "maccabi"] }
+    text:
+      en: "Maccabi asks you to bring your Teudat Zehut and Teudat Oleh (one Teudat Oleh for each family member). It suggests a first visit to your family doctor in your first weeks; you can choose the doctor online, in the app, by phone at *3555 or at the clinic."
+  - when: { "==": [{ "var": "health_fund" }, "clalit"] }
+    text:
+      en: "Clalit says it posts the membership card to you within 3 weeks of joining."
+  - when: { "==": [{ "var": "health_fund" }, "leumit"] }
+    text:
+      en: "Leumit's English guide for olim says the membership card arrives by post."
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: kz_health_fund_registration
+    url: "https://www.kolzchut.org.il/he/%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%9C%D7%A7%D7%95%D7%A4%D7%AA_%D7%97%D7%95%D7%9C%D7%99%D7%9D"
+    title: "רישום לקופת חולים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-03-02
+    fetched: 2026-12-09
+  - id: kz_health_insurance
+    url: "https://www.kolzchut.org.il/he/%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA"
+    title: "ביטוח בריאות"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-03-02
+    fetched: 2026-12-09
+  - id: kz_switching_funds
+    url: "https://www.kolzchut.org.il/he/%D7%9E%D7%A2%D7%91%D7%A8_%D7%91%D7%99%D7%9F_%D7%A7%D7%95%D7%A4%D7%95%D7%AA_%D7%97%D7%95%D7%9C%D7%99%D7%9D"
+    title: "מעבר בין קופות חולים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-11-17
+    fetched: 2026-12-09
+  - id: btl_switching_funds
+    url: "https://www.btl.gov.il/insurance/health_insurance/rishumkupot/pages/maaverkupot.aspx"
+    title: "מעבר בין קופות חולים וביטול מעבר"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: nbn_first_steps
+    url: "https://www.nbn.org.il/your-first-steps-after-making-aliyah/"
+    title: "Your First Steps After Making Aliyah"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-11-16
+    fetched: 2026-12-09
+  - id: maccabi_olim
+    url: "https://www.maccabi4u.co.il/contact-us/join_maccabi/new_immigrants/"
+    title: "עולים חדשים"
+    publisher: maccabi
+    kind: organization
+    language: he
+    last_updated: 2026-05-18
+    fetched: 2026-12-09
+  - id: meuhedet_rights
+    url: "https://www.meuhedet.co.il/%D7%9E%D7%99%D7%93%D7%A2-%D7%9C%D7%9C%D7%A7%D7%95%D7%97/%D7%96%D7%9B%D7%90%D7%95%D7%AA-%D7%9E%D7%AA%D7%95%D7%A7%D7%A3-%D7%97%D7%95%D7%A7%D7%99%D7%9D/%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA-%D7%AA%D7%95%D7%A9%D7%91-%D7%9C%D7%A4%D7%99-%D7%97%D7%95%D7%A7-%D7%94%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA/"
+    title: "זכויות תושב לפי חוק הבריאות"
+    publisher: meuhedet
+    kind: organization
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: clalit_mushlam_faq
+    url: "https://mushlam.clalit.co.il/he/about_clalit_mushlam/Pages/information.aspx"
+    title: "שאלות ותשובות (כללית מושלם)"
+    publisher: clalit
+    kind: organization
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: leumit_primer
+    url: "https://www.leumit.co.il/en/leumit-general/new-oleh-primer-guide/"
+    title: "New Oleh Primer Guide"
+    publisher: leumit
+    kind: organization
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [kz_health_fund_registration, kz_health_insurance, nbn_first_steps]
+  timing: [nbn_first_steps]
+  # Card at the branch, shaban / long-term care (health F1); family doctor (F5, Maccabi only).
+  steps: [kz_health_fund_registration, kz_health_insurance, kz_switching_funds, nbn_first_steps, maccabi_olim]
+  documents: [nbn_first_steps, kz_health_insurance, maccabi_olim]
+  where: [kz_health_fund_registration, kz_health_insurance, nbn_first_steps]
+  notes_if: [kz_health_insurance, meuhedet_rights, maccabi_olim, btl_switching_funds, clalit_mushlam_faq, leumit_primer]
+notes_for_review:
+  - fact: timing
+    issue: "single source: 5-7 days after registering is NBN only"
+    values:
+      - { value: "go to the fund 5-7 days after registering", source: nbn_first_steps }
+  - fact: notes_if
+    issue: "sources disagree on when an oleh's cover starts (health.md C1); no law text fetched settles it. BTL says an oleh's first registration takes effect immediately, which supports 'from registration'."
+    values:
+      - { value: "insured only after going to the fund and receiving the magnetic card", source: kz_health_insurance }
+      - { value: "membership starts on the registration date (page possibly old)", source: meuhedet_rights }
+      - { value: "rights start on registration and are backdated to the aliyah date", source: maccabi_olim }
+      - { value: "an oleh's first registration takes effect immediately", source: btl_switching_funds }
+  - fact: steps
+    issue: "single source: choosing a family doctor (and how) is from Maccabi's page only"
+    values:
+      - { value: "choose a family doctor online, in the app, by phone or at the clinic", source: maccabi_olim }
+  - fact: where
+    issue: "single source: no appointment needed is NBN only"
+    values:
+      - { value: "no appointment needed at the fund branch", source: nbn_first_steps }
+  - fact: applies_if
+    issue: "no law text or Hebrew official page describes the branch visit; Kol Zchut and NBN only"
+  - fact: notes_if
+    issue: "per-fund details rest on each fund's own page (per-fund rules, not conflicts): Maccabi documents and doctor advice; Clalit's 3-week card mailing is stated in its supplementary-plan FAQ; Leumit's mailing is from its English primer only"
+    values:
+      - { value: "bring Teudat Zehut and Teudat Oleh", source: maccabi_olim }
+      - { value: "card mailed within 3 weeks of joining", source: clalit_mushlam_faq }
+      - { value: "card arrives by mail", source: leumit_primer }

@@ -1,0 +1,158 @@
+# From health.md health_supplementary_insurance (F1-F5). Owner decision: each fund's oleh waiver
+# rule is recorded separately (notes_if per health_fund), not as a conflict. The window shown to
+# everyone is the earliest one: join within 90 days. Returning residents are out of scope.
+id: health_supplementary_insurance
+title:
+  en: "Decide on supplementary health insurance (shaban) while the oleh waiver applies"
+category: health
+summary:
+  en: "Supplementary insurance (shaban) is an optional paid plan on top of the basic basket. Its plans have waiting periods for some services, but most funds waive them for olim who join early. How early depends on your fund, so decide in your first 90 days to keep every option open."
+steps:
+  - en: "Decide whether you want your fund's supplementary insurance. It is optional: without it you keep all your rights to the basic basket."
+  - en: "Any member can join their fund's plan: there is no medical screening and the fund can't refuse you."
+  - en: "Know what you would wait for: supplementary plans have waiting periods for some services (never more than 24 months). Joining early as an oleh can waive them; see your fund's rule below."
+  - en: "Join online, by phone or at a branch of your fund. The day you sign counts as the day you joined, and the fund must confirm your joining within 30 days."
+applies_if: { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+priority: optional
+timing:
+  # Earliest per-fund window: NBN "within 90 days of arrival"; Meuhedet 90 days after joining
+  # the fund. Clalit and Maccabi allow a year (notes_if).
+  anchor: arrival
+  offset_days: { from: 0, to: 90 }
+  hard_deadline: false
+requires: [health_register_fund]
+documents: []
+where:
+  office:
+    en: "Your health fund: online, by phone or at a branch"
+cost:
+  en: "Paid. Oleh benefits don't cover it; the price depends on the plan and your age group."
+notes_if:
+  - when: true
+    text:
+      en: "The 90-day window shown here is the earliest of the funds' rules (and the one Nefesh B'Nefesh gives in general). Your own fund may allow longer; check its rule below or ask the fund."
+  - when: { "==": [{ "var": "health_fund" }, "clalit"] }
+    text:
+      en: "Clalit: if you join Clalit Mushlam within a year of your aliyah, there are no waiting periods. Email your Teudat Oleh to Clalit so the waiver is recorded. Without the waiver, waiting periods range from 3 months to 2 years depending on the service."
+  - when: { "==": [{ "var": "health_fund" }, "maccabi"] }
+    text:
+      en: "Maccabi: joining Maccabi Sheli or Maccabi Zahav in your first year after aliyah waives the waiting periods completely."
+  - when: { "==": [{ "var": "health_fund" }, "meuhedet"] }
+    text:
+      en: "Meuhedet (Meuhedet Si plan rules, August 2026): you have no waiting periods if you joined Meuhedet within a year of first becoming an oleh and joined the plan no later than 90 days after joining Meuhedet."
+  - when: { "==": [{ "var": "health_fund" }, "leumit"] }
+    text:
+      en: "Leumit: its Gold/Silver plan rules (November 2025) list no waiver for olim, but its English page for Ramat Beit Shemesh says new olim who sign up within a month get the first 3 months of Gold or Silver free. Ask Leumit which applies to you."
+  - when: { "in": [{ "var": "aliyah_basis" }, ["ezrach_oleh", "katin_chozer"]] }
+    text:
+      en: "The funds describe the waiver for olim. Ask your fund whether it also applies to you as an ezrach oleh or katin chozer."
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: kz_supplementary
+    url: "https://www.kolzchut.org.il/he/%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_%D7%A0%D7%95%D7%A1%D7%A4%D7%99%D7%9D_(%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9E%D7%A9%D7%9C%D7%99%D7%9D)"
+    title: "שירותי בריאות נוספים (ביטוח משלים)"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-03-02
+    fetched: 2026-12-09
+  - id: clalit_mushlam_faq
+    url: "https://mushlam.clalit.co.il/he/about_clalit_mushlam/Pages/information.aspx"
+    title: "שאלות ותשובות (כללית מושלם)"
+    publisher: clalit
+    kind: organization
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: maccabi_olim
+    url: "https://www.maccabi4u.co.il/contact-us/join_maccabi/new_immigrants/"
+    title: "עולים חדשים"
+    publisher: maccabi
+    kind: organization
+    language: he
+    last_updated: 2026-05-18
+    fetched: 2026-12-09
+  - id: meuhedet_si_rules
+    url: "https://www.meuhedet.co.il/media/8362/%D7%A9%D7%99%D7%90-%D7%90%D7%95%D7%92%D7%95%D7%A1%D7%98-2026.pdf"
+    title: "תקנון מאוחדת שיא, אוגוסט 2026"
+    publisher: meuhedet
+    kind: organization
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: leumit_gold_silver_rules
+    url: "https://www.leumit.co.il/media/lbahr5ri/%D7%97%D7%95%D7%91%D7%A8%D7%AA-%D7%9C%D7%90%D7%95%D7%9E%D7%99%D7%AA-%D7%96%D7%94%D7%91-%D7%95%D7%9B%D7%A1%D7%A3-91125.pdf"
+    title: "לאומית כסף/זהב - הסכם לשירותי בריאות נוספים, נובמבר 2025"
+    publisher: leumit
+    kind: organization
+    language: he
+    last_updated: null
+    fetched: 2026-12-09
+  - id: leumit_ramat_beit_shemesh
+    url: "https://www.leumit.co.il/en/ramat-beit-shemesh/"
+    title: "Leumit Ramat Beit Shemesh"
+    publisher: leumit
+    kind: organization
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+  - id: nbn_kupot_cholim
+    url: "https://www.nbn.org.il/life-in-israel/healthcare-in-israel/kupot-cholim/kupot-cholim/"
+    title: "Kupot Cholim"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-05-09
+    fetched: 2026-12-09
+  - id: nbn_first_steps
+    url: "https://www.nbn.org.il/your-first-steps-after-making-aliyah/"
+    title: "Your First Steps After Making Aliyah"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-11-16
+    fetched: 2026-12-09
+fact_sources:
+  # Any member may join, no screening, basic rights unaffected (health F1).
+  applies_if: [kz_supplementary, clalit_mushlam_faq, nbn_kupot_cholim]
+  # Earliest waiver window (health F3): NBN 90 days from arrival; Meuhedet 90 days from joining the fund.
+  timing: [nbn_kupot_cholim, nbn_first_steps, meuhedet_si_rules]
+  steps: [kz_supplementary, clalit_mushlam_faq, nbn_kupot_cholim]
+  cost: [nbn_first_steps, kz_supplementary, nbn_kupot_cholim]
+  where: [kz_supplementary, clalit_mushlam_faq]
+  notes_if: [nbn_kupot_cholim, nbn_first_steps, clalit_mushlam_faq, maccabi_olim, meuhedet_si_rules, leumit_gold_silver_rules, leumit_ramat_beit_shemesh]
+notes_for_review:
+  - fact: notes_if
+    issue: "per-fund oleh waiver rules (not a conflict, owner decision): each rests on that fund's own page only"
+    values:
+      - { value: "Clalit Mushlam: no waiting periods if joined within 1 year of aliyah; email the Teudat Oleh", source: clalit_mushlam_faq }
+      - { value: "Maccabi Sheli / Zahav: full waiver if joined in the first year after aliyah", source: maccabi_olim }
+      - { value: "Meuhedet Si: joined the fund within 1 year of first becoming an oleh and the plan within 90 days of joining the fund", source: meuhedet_si_rules }
+      - { value: "Leumit Gold/Silver: no oleh waiver listed", source: leumit_gold_silver_rules }
+  - fact: notes_if
+    issue: "Leumit's own pages disagree: its plan rules list no oleh waiver; its English Ramat Beit Shemesh page offers new olim the first 3 months of Gold/Silver free if they sign up within a month"
+    values:
+      - { value: "no oleh waiver in the November 2025 rules", source: leumit_gold_silver_rules }
+      - { value: "first 3 months free for new olim who sign up within a month", source: leumit_ramat_beit_shemesh }
+  - fact: notes_if
+    issue: "Meuhedet: only the Si plan rules were read; the Adif plan rules (September 2026 PDF) were not fetched, and the July 2026 Adif PDF is 404"
+  - fact: notes_if
+    issue: "unclear whether ezrach oleh and katin chozer get the oleh waiver: the funds speak of olim only"
+  - fact: timing
+    issue: "the 90-day window is the earliest per-fund rule plus NBN's general advice (no law text or Hebrew official page)"
+    values:
+      - { value: "within 90 days of arrival", source: nbn_kupot_cholim }
+      - { value: "within 90 days of arrival", source: nbn_first_steps }
+      - { value: "within 90 days of joining the fund", source: meuhedet_si_rules }
+  - fact: applies_if
+    issue: "no law text or Hebrew official page fetched (Kol Zchut, Clalit, NBN only)"
+  - fact: steps
+    issue: "no law text or Hebrew official page fetched; the 30-day confirmation and sign-date rule are Kol Zchut only"
+    values:
+      - { value: "fund confirms within 30 days; the sign date is the joining date", source: kz_supplementary }
+  - fact: cost
+    issue: "no law text or Hebrew official page fetched (NBN, Kol Zchut only)"
+  - fact: where
+    issue: "no law text or Hebrew official page fetched (Kol Zchut, Clalit only)"
