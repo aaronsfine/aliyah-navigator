@@ -93,10 +93,6 @@ notes_for_review:
     values:
       - { value: "form 101 with the Teudat Oleh at the start of work and each tax year", source: kz_credit_points }
       - { value: "refund up to 6 years back", source: kz_credit_points }
-  - fact: documents
-    issue: "single source: form 101 and the Teudat Oleh as the documents for the points (Kol Zchut only)"
-    values:
-      - { value: "form 101 + Teudat Oleh", source: kz_credit_points }
   - fact: applies_if
     issue: "ezrach oleh: unclear (leans excluded on the text of sec. 35(d)); no fetched page names EO. Included with a 'check' note pending the gov.il immigrant guide, tax chapter"
     values:

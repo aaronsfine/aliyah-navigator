@@ -61,7 +61,7 @@ function windowText(i: ChecklistItem): string {
   const w = i.window;
   const parts: string[] = [];
   if (w?.fromDay != null && w.toDay != null) parts.push(`day ${w.fromDay} to ${w.toDay}`);
-  if (w?.fromDate && w.toDate) parts.push(`${w.fromDate} → ${w.toDate}`);
+  if (w?.fromDate && w.toDate) parts.push(`${i.dateEstimate ? "ESTIMATED " : ""}${w.fromDate} → ${w.toDate}`);
   if (i.unplaced) parts.push(UNPLACED_TEXT[i.unplaced]);
   const flags = [
     i.hardDeadline === true ? "HARD DEADLINE" : i.hardDeadline === null ? "deadline type TODO" : "recommended timing",
@@ -102,6 +102,7 @@ export function renderChecklist(
       const tag = `${i.status === "applies" ? "APPLIES" : "MIGHT APPLY"} · ${i.verification}`;
       out.push(`  ${n}. [${tag}] ${i.task.id}${i.task.title.en === i.task.id ? "" : ` — ${i.task.title.en}`}`);
       out.push(`     priority: ${i.task.priority} · ${windowText(i)}`);
+      if (i.dateEstimate) out.push(`     dates: ${i.dateEstimate.en}`);
       if (i.after.length) out.push(`     after: ${i.after.join(", ")}`);
       for (const line of explainItem(i, ex)) out.push(`     why: ${line}`);
       for (const note of i.notes) out.push(`     note${note.status === "maybe" ? " (might apply)" : ""}: ${note.text.en}`);

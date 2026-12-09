@@ -144,9 +144,5 @@ notes_for_review:
       - { value: "non-working wife/partner of an insured resident, or man married to an insured man, exempt", source: kz_ni_not_working }
   - fact: applies_if
     issue: "the 18+ duty is Kol Zchut + NBN only (no law or Hebrew official page in the notes for this exact point)"
-  - fact: steps
-    issue: "the payment booklet within about 3 weeks is Kol Zchut only"
-    values:
-      - { value: "booklet mailed in about 3 weeks; quarterly payment", source: kz_ni_not_working }
   - fact: cost
     issue: "NIS 266 (143 + 123) is a 2026 figure and changes yearly; reduced rates for students and yeshiva students were not researched"

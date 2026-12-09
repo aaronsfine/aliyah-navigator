@@ -130,8 +130,6 @@ notes_for_review:
       - { value: "62 and beyond", source: nbn_bituach_leumi }
   - fact: applies_if
     issue: "no source says whether ezrach oleh and katin chozer count as first becoming resident after the age limit (katin chozer were residents as children); included pending review"
-  - fact: steps
-    issue: "the supporting-document list (payslips, employer confirmation, rental contract, interest statements, child's studies) is Kol Zchut only"
   - fact: timing
     issue: "the 0-30 day window is our reading of 'claim as soon as eligible'; the no-back-pay rule itself is BTL + Kol Zchut"
   - fact: notes_if

@@ -199,6 +199,10 @@
             }
           ],
           "description": "true = legal deadline; false = recommended timing."
+        },
+        "estimate": {
+          "$ref": "common.schema.json#/definitions/localized",
+          "description": "Set when the dates are an estimate (e.g. last year's dates repeated): what they are based on. Shown with the window."
         }
       },
       "if": {

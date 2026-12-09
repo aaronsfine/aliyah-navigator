@@ -145,8 +145,6 @@ notes_for_review:
     values:
       - { value: "olim under 65; pre-retirement group women 55-60, men 60-65", source: kz_dmei_kiyum_under_65 }
       - { value: "retirement age: men 67, women by birth date", source: nbn_sal_klita_calculator }
-  - fact: documents
-    issue: "the document list is Kol Zchut only"
   - fact: notes_if
     issue: "the spouse-income exclusion, the birth rule and the ulpan extension are NBN only; the single-parent group and the crisis grant are Kol Zchut only; 'eligible from the start without a basket' is the booklet only"
   - fact: amounts

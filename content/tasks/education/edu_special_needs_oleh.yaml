@@ -51,10 +51,6 @@ fact_sources:
 notes_for_review:
   - fact: applies_if
     issue: "single source (MoE 2025/26 olim circular). Katin chozer included as our reading of the circular's ezrach oleh definition; not stated by any source"
-  - fact: steps
-    issue: "single source (MoE 2025/26 olim circular)"
-  - fact: documents
-    issue: "single source (MoE 2025/26 olim circular): Hebrew or English, other languages with notarised translation"
   - fact: where
     issue: "single source (MoE 2025/26 olim circular)"
   - fact: notes_if

@@ -33,11 +33,17 @@
   are often incomplete, outdated or broken: read the Hebrew version first and note gaps.
 - **Verification levels** (`verification` on tasks and documents):
   - `unverified`: default.
-  - `source_checked`: every fact the item has (applies_if, timing, steps, documents, cost,
-    where, notes_if; for documents: how_to_obtain, apostille_needed, translation_needed) is
-    listed in `fact_sources` with sources from at least two different publishers that agree,
-    at least one of them law/regulation/procedure text or a Hebrew official page. Two pages
-    from one organization count as one source. No TODO, no `notes_for_review`.
+  - `source_checked`: every fact the item has is listed in `fact_sources` and confirmed:
+    - **Hard facts** (eligibility, thresholds, deadlines, amounts, fees, offices: applies_if,
+      timing, cost, where, notes_if; for documents: how_to_obtain, apostille_needed,
+      translation_needed) need sources from at least two different publishers that agree, at
+      least one of them law/regulation/procedure text or a Hebrew official page. Two pages from
+      one organization count as one source.
+    - **Soft facts** (steps, documents to bring) may instead rest on one source that is law
+      text, a Hebrew official page or a Hebrew Kol Zchut page. A step that states a hard fact
+      (a fee, a deadline, an office) needs the hard-fact rule for that part: move it to cost,
+      timing or where, or keep the item unverified with a note.
+    - No TODO, no `notes_for_review`.
   - `human_verified`: set only by the content owner. Never set it.
 - **One source, or sources that disagree:** leave the item `unverified` and list each problem
   fact in `notes_for_review` with the conflicting values and their sources.

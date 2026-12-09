@@ -74,10 +74,6 @@ fact_sources:
 notes_for_review:
   - fact: timing
     issue: "the 30-day duty after first entry (s.5) is in the law only; Kol Zchut confirms the 30 days for later changes. Law text wins, so this is not a conflict, but there is only one publisher for the first-registration deadline."
-  - fact: steps
-    issue: "single source: the ways to report (my.gov.il, self-service stations, bureau with MR5, post) are Kol Zchut only; the law backs only the in-person cases (s.19C(b)). PIBA procedure 2.13.0001 (2025-12-20) and form MR5 could not be fetched."
-  - fact: documents
-    issue: "single source (Kol Zchut)"
   - fact: where
     issue: "single source (Kol Zchut): no appointment needed at the bureau"
   - fact: notes_if

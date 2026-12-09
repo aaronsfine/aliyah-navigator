@@ -56,7 +56,5 @@ notes_for_review:
     issue: "single source (Kol Zchut). The source counts the 10 years from aliyah (the oleh-status date); we count from the arrival date, which differs for people who got status in Israel"
     values:
       - { value: "up to 10 years from aliyah", source: kz_employment_center }
-  - fact: steps
-    issue: "single publisher (Kol Zchut, two pages)"
   - fact: where
     issue: "single source; the list of centres (gov.il) is unfetchable"

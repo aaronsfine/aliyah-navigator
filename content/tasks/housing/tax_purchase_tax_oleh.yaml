@@ -92,8 +92,6 @@ notes_for_review:
       - { value: "since 15.08.2024 also an apartment the oleh won't live in, if it is their single residence", source: nbn_purchase_tax }
   - fact: applies_if
     issue: "ezrach oleh and katin chozer: no source addresses them; on the text of regs. 12(a)/12A(a) they are excluded (tax.md E6, leans excluded). Included with a 'check' note pending the gov.il form 2973 page"
-  - fact: steps
-    issue: "single source (Kol Zchut): form 2973, the population-registry extract and the marriage certificate; gov.il service page real-estate-2973b and its PDF unfetchable (archive copy is a 403). The spouse and refund rules are also in regs. 12(c),(d), 12A(b),(d)"
   - fact: where
     issue: "single source (Kol Zchut)"
   - fact: cost

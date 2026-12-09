@@ -100,8 +100,6 @@ notes_for_review:
       - { value: "extension if represented by a certified accountant", source: nbn_taxation_general }
   - fact: steps
     issue: "missing: annual return form numbers (1301 / 1214 appeared only in a search snippet, not on a fetched page)"
-  - fact: documents
-    issue: "single source (Kol Zchut)"
   - fact: timing
     issue: "our placement: the checklist shows only the first return (for the arrival year), due 30 April of the next year; later years repeat. Those who must file online have until 31 May (the earlier date is shown)."
     values:

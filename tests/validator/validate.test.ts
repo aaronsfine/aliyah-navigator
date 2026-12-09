@@ -369,6 +369,34 @@ describe("verification", () => {
     );
   });
 
+  it("source_checked: steps and documents may rest on one law, Hebrew official or Hebrew Kol Zchut source", () => {
+    const hard = { applies_if: ["gov_he", "org"], timing: ["gov_he", "org"] };
+    const kzEn = src("kz_en", { kind: "kol_zchut", language: "en", publisher: "kol_zchut" });
+    const withSoft = (ids: string[]) =>
+      checked({ sources: [heOfficial, enOfficial, law, org, kz, kzEn], documents: ["d1"], fact_sources: { ...hard, steps: ids, documents: ids } });
+    expect(errs(withSoft(["kz"]))).toEqual([]);
+    expect(errs(withSoft(["gov_he"]))).toEqual([]);
+    expect(errs(withSoft(["law"]))).toEqual([]);
+    // Not enough alone: an organization, an English official page, English Kol Zchut.
+    for (const id of ["org", "gov_en", "kz_en"]) {
+      expect(errs(withSoft([id])), id).toContain(
+        'source_checked: "steps" needs sources from 2+ different publishers (has 1: ' +
+          `${id === "org" ? "nbn" : id === "gov_en" ? "gov" : "kol_zchut"}), or one law text, Hebrew official or Hebrew Kol Zchut source`,
+      );
+    }
+  });
+
+  it("source_checked: hard facts still need 2+ publishers, even with a Hebrew official or Kol Zchut source", () => {
+    for (const fact of ["applies_if", "timing"]) {
+      for (const id of ["gov_he", "kz", "law"]) {
+        const e = errs(checked({ sources: [heOfficial, law, org, kz], fact_sources: { ...allFacts(["gov_he", "org"]), [fact]: [id] } }));
+        expect(e.join("\n"), `${fact} ${id}`).toMatch(new RegExp(`"${fact}" needs sources from 2\\+ different publishers`));
+      }
+    }
+    const e = errs(checked({ cost: { en: "Free" }, sources: [heOfficial, org], fact_sources: { ...allFacts(["gov_he", "org"]), cost: ["gov_he"] } }));
+    expect(e).toContain('source_checked: "cost" needs sources from 2+ different publishers (has 1: gov)');
+  });
+
   it("source_checked: no TODOs and no open review notes", () => {
     expect(errs(checked({ cost: { en: "TODO: cost" }, fact_sources: { ...allFacts(["gov_he", "org"]), cost: ["gov_he", "org"] } }))).toContain(
       "source_checked but 1 TODO placeholder(s) remain",

@@ -57,8 +57,10 @@ Archive copies: `url` is the web.archive.org snapshot, `archived_from` the origi
 `applies_if`, `timing`, `steps`, `documents` (if any), `cost` (if present), `where` (if present),
 `notes_if` (if present). For documents: `how_to_obtain`, `apostille_needed`, `translation_needed`.
 
-- `verification: source_checked` only if **every** fact has sources from 2+ publishers that
-  agree, one of them `law` or a Hebrew `official` page, and nothing is TODO.
+- `verification: source_checked` only if every **hard** fact (applies_if, timing, cost, where,
+  notes_if; all document facts) has sources from 2+ publishers that agree, one of them `law` or
+  a Hebrew `official` page; every **soft** fact (steps, documents) has that or one `law`,
+  Hebrew `official` or Hebrew `kol_zchut` source; and nothing is TODO or open for review.
 - Otherwise `verification: unverified`, and each problem fact goes in `notes_for_review`:
 
 ```yaml

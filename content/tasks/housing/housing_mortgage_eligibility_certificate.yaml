@@ -101,7 +101,5 @@ notes_for_review:
     values:
       - { value: "15 years from the day of aliyah", source: kz_mortgage_olim }
       - { value: "loan secured within 15 years of the teudat oleh (ma'amad oleh) date", source: nbn_mortgage }
-  - fact: documents
-    issue: "single source (Kol Zchut) for the document list"
   - fact: notes_if
     issue: "single publisher: one-year validity is Kol Zchut only (two Kol Zchut pages); the points are Kol Zchut only and the loan amounts, rate and terms are NBN only; the veteran-Israeli partner rule is Kol Zchut + NBN"

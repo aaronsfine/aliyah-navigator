@@ -4,17 +4,17 @@
 # optional and its text says whom it is for. Ages from birth_year only, measured on arrival.
 id: army_religious_exemption_women
 title:
-  en: "Women: request an exemption from IDF service on religious grounds (if it applies to you)"
+  en: "Women: the religious exemption from IDF service (information)"
 category: army
 summary:
-  en: "The Defence Service Law exempts a woman from service if she declares that religious conviction prevents her from serving and that she keeps a religious way of life as the law defines it. If this applies to you, start soon after aliyah: the exemption takes a few months, and you should have it well before you would enlist. If it doesn't apply to you, skip this task."
+  en: "The Defence Service Law exempts a woman from service if she declares that religious conviction prevents her from serving and that she keeps a religious way of life as the law defines it. This item explains how that exemption works; it is shown to every woman who may be called up, because the app does not ask about religious observance, and it is not a recommendation either way. If you are eligible and decide to request it, note that it takes a few months and should be in place well before an enlistment date. Otherwise, skip this item."
 steps:
-  - en: "Check the conditions in the law: you declare in writing, before a judge or a dayan of a rabbinical court, that your religious conviction prevents you from serving, that you keep kosher at home and outside, and that you do not travel on Shabbat. If any of these stops being true within 24 months, you must tell the IDF at once."
+  - en: "The conditions in the law: you declare in writing, before a judge or a dayan of a rabbinical court, that your religious conviction prevents you from serving, that you keep kosher at home and outside, and that you do not travel on Shabbat. If any of these stops being true within 24 months, you must tell the IDF at once."
   - en: "You can start once you have a Teudat Zehut (the temporary one from the airport is enough). If you already hold an Israeli passport, NBN says you may apply before aliyah."
   - en: "Go to a Rabbanut office (religious council or rabbinical court). Say that you do not wish to serve for religious reasons; there may be a short talk with a rabbi. You receive a signed declaration (hatzharah)."
   - en: "Hand the declaration in at an IDF recruitment office. The IDF may invite you to an interview, and may refuse the declaration if it doubts that you live a religious life."
   - en: "The exemption letter (ptor) comes by post. NBN says processing takes 2 to 3 months. Aim to have it at least 90 days before your enlistment date, or you may be drafted. If it hasn't arrived by the date of your first IDF notice (tzav rishon), you must still attend."
-  - en: "Keep the exemption letter: you need it to start sherut leumi (national service)."
+  - en: "If you later choose sherut leumi (national service), you will need the exemption letter to start it."
   - en: "The law also has a separate exemption for a woman who shows that reasons of conscience or a religious family way of life prevent her from serving, with an appeal to a committee. We found no source that explains how to apply for it."
 applies_if:
   and:

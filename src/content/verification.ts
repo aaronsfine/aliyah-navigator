@@ -2,9 +2,13 @@
 //
 // Levels:
 //   unverified      default. Allowed with TODOs, single-source facts or open review notes.
-//   source_checked  every fact present is confirmed by sources from at least two different
-//                   publishers, at least one of them law text or a Hebrew official page;
-//                   no TODO, no open review notes.
+//   source_checked  every hard fact present (eligibility, thresholds, deadlines, amounts,
+//                   fees, offices: applies_if, timing, cost, where, notes_if; for documents
+//                   all three facts) is confirmed by sources from at least two different
+//                   publishers, at least one of them law text or a Hebrew official page.
+//                   Soft facts (steps, documents to bring) may instead rest on one source that
+//                   is law text, a Hebrew official page or a Hebrew Kol Zchut page.
+//                   No TODO, no open review notes.
 //   human_verified  set only by the content owner (verified_by + last_verified).
 //
 // A web.archive.org copy counts only if its snapshot (last_updated) is within
@@ -18,6 +22,13 @@ export const MIN_PUBLISHERS = 2;
 
 export const TASK_FACTS = ["applies_if", "timing", "steps", "documents", "cost", "where", "notes_if"] as const;
 export const DOCUMENT_FACTS = ["how_to_obtain", "apostille_needed", "translation_needed"] as const;
+
+/**
+ * Facts that may rest on a single source (see SOFT_FACT_SOURCE). Everything else is a hard
+ * fact: notes_if and a document's how_to_obtain stay hard because they often carry deadlines,
+ * amounts, fees or offices.
+ */
+export const SOFT_FACTS: ReadonlySet<string> = new Set(["steps", "documents"]);
 
 export interface VerificationOptions {
   /** URLs the link checker found dead (docs/link-check.json). */
@@ -35,6 +46,11 @@ export function isArchiveUrl(url: string): boolean {
 /** A Hebrew official page, or law / regulation / procedure text. */
 export function isAuthoritative(s: Source): boolean {
   return s.kind === "law" || (s.kind === "official" && s.language === "he");
+}
+
+/** Enough on its own for a soft fact: law text, a Hebrew official page or a Hebrew Kol Zchut page. */
+export function isSoftFactSource(s: Source): boolean {
+  return isAuthoritative(s) || (s.kind === "kol_zchut" && s.language === "he");
 }
 
 function daysBetween(a: string, b: string): number {
@@ -126,10 +142,12 @@ export function checkItemVerification(
         .map((id) => byId.get(id))
         .filter((s): s is Source => !!s && archiveIsRecent(s) && !dead.has(s.url));
       const publishers = new Set(usable.map((s) => s.publisher));
+      if (SOFT_FACTS.has(fact) && usable.some(isSoftFactSource)) continue;
       if (publishers.size < MIN_PUBLISHERS) {
         err(
           `source_checked: "${fact}" needs sources from ${MIN_PUBLISHERS}+ different publishers ` +
-            `(has ${publishers.size}${publishers.size ? `: ${[...publishers].join(", ")}` : ""})`,
+            `(has ${publishers.size}${publishers.size ? `: ${[...publishers].join(", ")}` : ""})` +
+            (SOFT_FACTS.has(fact) ? `, or one law text, Hebrew official or Hebrew Kol Zchut source` : ""),
         );
       }
       if (!usable.some(isAuthoritative)) {

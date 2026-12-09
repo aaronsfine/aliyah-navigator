@@ -92,8 +92,6 @@ notes_for_review:
     issue: "no source gives a time; part can be started online before aliyah. The -365 to 365 day window is our placement"
   - fact: steps
     issue: "most steps come from Ministry of Education documents only (one publisher); NBN confirms the outline. NBN also says a teacher may start without a licence but must get it during the first year, which the Ministry of Education text doesn't say. The 2017 booklet is stale (contacts, degree-evaluation address, no MoIA route)"
-  - fact: documents
-    issue: "single publisher (Ministry of Education)"
   - fact: notes_if
     issue: "translation conflict (C1), shown as a note to ask; the extra-hours rule is from the 2026-27 Ministry of Education page only (the 2017 booklet splits it 8 hours elementary, 6 high school: stale); the seniority translation rule is Ministry of Education only"
     values:

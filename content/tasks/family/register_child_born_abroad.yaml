@@ -95,10 +95,6 @@ notes_for_review:
     issue: "unclear whether EO parents are covered: NBN says children of an EO born abroad are generally olim, not citizens (consistent with Citizenship Law s.4(a)(2), which does not list citizenship by birth abroad as a qualifying parent's citizenship). EO is kept in the rule with a note telling the user to check. The MoIA definitions page could not be fetched."
     values:
       - { value: "children of an EO born abroad are generally ordinary olim", source: nbn_ezrach_oleh }
-  - fact: steps
-    issue: "single source (Kol Zchut): both parents attend; documents and translation rule. The gov.il consular-registration service page could not be fetched."
-  - fact: documents
-    issue: "single source (Kol Zchut): parents' passports or Teudot Zehut, hospital birth confirmation, authenticated birth certificate, translation unless in Hebrew, English or Arabic"
   - fact: cost
     issue: "single source (Kol Zchut): free"
     values:

@@ -71,8 +71,6 @@ notes_for_review:
       - { value: "when the self-employed work begins", source: kz_btl_self_employed_file }
   - fact: steps
     issue: "single source: form 6101, the advance-payment booklet and the automatic opening with an osek patur file are Kol Zchut only (only 'not insured for unemployment' is confirmed by Bituach Leumi)"
-  - fact: documents
-    issue: "single source (Kol Zchut) for using form 6101"
   - fact: where
     issue: "single source (Kol Zchut)"
   - fact: cost

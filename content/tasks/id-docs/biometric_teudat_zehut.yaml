@@ -106,8 +106,6 @@ notes_for_review:
   - fact: timing
     issue: "no law text or Hebrew official source: the 3-month deadline (validity of the temporary card) rests on Kol Zchut and NBN; procedure 2.18.0002 (first TZ for new olim) was not fetched. '3 months' is written as 90 days."
   - fact: steps
-    issue: "no law text or Hebrew official source (Kol Zchut and NBN only); the gov.il biometric-ID service page could not be fetched"
-  - fact: steps
     issue: "sources disagree on how the card is delivered; Kol Zchut is used (more recent and consistent)"
     values:
       - { value: "courier to the registered address, handed over with a code", source: kz_tz_issue }
@@ -116,8 +114,6 @@ notes_for_review:
     issue: "single source: 10-year validity with or without stored fingerprints"
     values:
       - { value: "10 years", source: kz_tz_issue }
-  - fact: documents
-    issue: "no law text or Hebrew official source; Kol Zchut and NBN differ in detail (not in conflict)"
   - fact: where
     issue: "no law text or Hebrew official source (Kol Zchut and NBN only)"
   - fact: cost

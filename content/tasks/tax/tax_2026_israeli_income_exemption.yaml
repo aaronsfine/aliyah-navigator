@@ -131,10 +131,6 @@ notes_for_review:
     issue: "single source: the in-year caps (NIS 300,000 / 500,000) and the days-in-Israel test come from circular 07/2026 only"
     values:
       - { value: "NIS 300,000 / NIS 500,000 a year in-year cap", source: tax_circular_07_2026 }
-  - fact: documents
-    issue: "single source: the documents for form 116ע come from circular 07/2026 only; the form itself was not seen"
-    values:
-      - { value: "Teudat Oleh, payslips/income statements, simulator printout from the border crossing record", source: tax_circular_07_2026 }
   - fact: timing
     issue: "our reading: no source gives a number of days. The circular lets you claim during the year, so the task is placed in the first month after arrival (when salary or business income starts)"
   - fact: notes_if

@@ -18,8 +18,9 @@ Key task fields:
 | `applies_if` | [JSON Logic](https://jsonlogic.com) rule over answers (`{"var": "<question_id>"}`). Skipped answers are `null`. |
 | `timing.anchor` | `arrival`, `fixed_date` (+ `timing.fixed_date`: a date, or a date relative to arrival such as `{ month_day: "04-30", years_ahead: 1 }` = 30 April of the year after arrival), or `task:<id>` (timed from another task). |
 | `timing.offset_days` | `{from, to}` signed day window relative to the anchor. **Negative = before** (e.g. pre-arrival tasks). |
+| `timing.estimate` | Optional text, set when the dates are an estimate (e.g. last year's season repeated). The window is then shown as estimated, with this text. |
 | `requires` | Ordering-only prerequisites (no timing implied). |
-| `verification` | `unverified`, `source_checked` (every fact confirmed by 2+ publishers, one of them law text or a Hebrew official page) or `human_verified` (content owner only, with `verified_by` + `last_verified`). Rules in CLAUDE.md. |
+| `verification` | `unverified`, `source_checked` (hard facts confirmed by 2+ publishers, one of them law text or a Hebrew official page; steps and documents to bring may rest on one law, Hebrew official or Hebrew Kol Zchut source) or `human_verified` (content owner only, with `verified_by` + `last_verified`). Rules in CLAUDE.md. |
 | `sources`, `fact_sources`, `notes_for_review` | Sources with publisher, kind, language, dates; which sources back each fact; open problems (single source, conflicts). |
 
 Documents have `how_to_obtain`, `apostille_needed` and `translation_needed` (true / false, or

@@ -24,9 +24,9 @@ applies_if:
     # 17: olim who arrive at 17 or younger are drafted like Israeli-born teens (NBN S6); the
     # inventory row starts at 17.
     - { ">=": [{ "var": "age" }, 17] }
-    # Under 40: the Defence Service Law s.36A ends all security service at 40 (non-officers);
-    # above that there is nothing to volunteer for. Our bound for "older olim who want to
-    # volunteer" (IDF S2/S4: 28+ case by case; Shivat Zion S13: Olim Al Bet from 26).
+    # Under 40: NOT an IDF figure (no IDF page sets an upper age; see notes_for_review). Our
+    # bound, from the Defence Service Law s.36A, which ends all security service at 40
+    # (non-officers). IDF S2/S4: 28+ case by case; Shivat Zion S13: Olim Al Bet from 26.
     - { "<": [{ "var": "age" }, 40] }
 age_on: arrival
 priority: important
@@ -123,7 +123,7 @@ notes_for_review:
   - fact: notes_if
     issue: "single source: 32 months for arrivals at 17 or younger (NBN); Olim Al Bet (Shivat Zion); the bnei mehagrim year-of-stay detail is IDF and NBN"
   - fact: applies_if
-    issue: "our reading: ages are from birth year and measured on the aliyah date; the IDF's age of arrival can be earlier (C4). The lower bound 17 follows the inventory; the upper bound (under 40) is our choice from law s.36A."
+    issue: "our reading: ages are from birth year and measured on the aliyah date; the IDF's age of arrival can be earlier (C4). The lower bound 17 follows the inventory. The upper bound (arrival before age 40) is NOT from the IDF: no fetched IDF page sets an upper age (the IDF only says requests from 28 and over are decided case by case). It is our choice, based on law s.36A, which ends all security service at 40 for non-officers. Needs the IDF's (Meitav's) rule for older olim."
   - fact: timing
     issue: "our reading: no source gives a deadline; NBN advises checking early. The 0-30 day window is ours."
   - fact: where

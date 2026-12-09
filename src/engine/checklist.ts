@@ -61,6 +61,8 @@ export interface ChecklistItem extends AgeReference {
   unplaced?: UnplacedReason;
   /** null while the content still has a TODO here. */
   hardDeadline: boolean | null;
+  /** The window's dates are an estimate (e.g. last year's dates); what they are based on. */
+  dateEstimate?: Localized;
   completedOn: string | null;
   /** The window has closed and the task is not checked off. */
   overdue: boolean;
@@ -186,6 +188,7 @@ export function buildChecklist(content: EngineContent, input: ChecklistInput): C
       window: p.window,
       ...(p.unplaced ? { unplaced: p.unplaced } : {}),
       hardDeadline: typeof task.timing.hard_deadline === "boolean" ? task.timing.hard_deadline : null,
+      ...(task.timing.estimate ? { dateEstimate: task.timing.estimate } : {}),
       completedOn,
       overdue: !completedOn && p.window?.toDate != null && p.window.toDate < today,
       notes,

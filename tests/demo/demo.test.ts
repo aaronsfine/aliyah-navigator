@@ -37,6 +37,12 @@ describe("npm run demo", () => {
     expect(retiree).toMatch(/- status_a_only\n\s+why not: rule: status is "status_a"\n\s+why not: your answers: status: B/);
   });
 
+  it("marks estimated dates (last year's school registration season) as estimated", () => {
+    const { out } = runDemo(["family"], TODAY);
+    expect(out).toMatch(/edu_register_next_year — .*\n\s+priority: important · day -?\d+ to -?\d+, ESTIMATED \d{4}-01-19 → \d{4}-02-08/);
+    expect(out).toMatch(/\n\s+dates: Last year's dates, verify for this year\./);
+  });
+
   it("every repository persona runs", () => {
     for (const f of readdirSync(join(root, "personas")).filter((x) => x.endsWith(".json"))) {
       const r = runDemo([f.slice(0, -5)], TODAY);

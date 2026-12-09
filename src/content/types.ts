@@ -92,6 +92,11 @@ export interface Timing {
   /** Signed day offsets from the anchor; negative = before it. */
   offset_days: { from: number | Todo; to: number | Todo };
   hard_deadline: boolean | Todo;
+  /**
+   * Set when the dates are an estimate, not this year's real dates (e.g. last year's season
+   * repeated): says what they are based on. The window is then shown as estimated.
+   */
+  estimate?: Localized;
 }
 
 export type AgeBase = "arrival" | "today" | "window_start";
