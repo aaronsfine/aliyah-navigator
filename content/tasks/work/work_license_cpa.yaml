@@ -75,6 +75,9 @@ notes_for_review:
   - fact: timing
     issue: "missing: no source gives a time; the 0-365 day window is our placement"
   - fact: steps
+    resolved: true
+    rule: law_wins
+    shown_in: steps
     issue: "internship length (conflict C7): the law requires at least 2 years in Israel or abroad (experience abroad can count); the Ministry of Aliyah says the Council sets 6 months to 2 years; NBN says 6 months for every accountant. The law is shown first, with the Ministry's range"
     values:
       - { value: "at least 2 years' internship, in Israel or abroad", source: cpa_law }

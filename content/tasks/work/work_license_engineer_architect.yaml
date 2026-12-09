@@ -7,7 +7,7 @@ category: work
 summary: { en: "Engineers and architects first register with the Registrar of Engineers and Architects, and can later get a licence after years of registration and experience. Your degree must be from a foreign academic institution recognised by the minister." }
 steps:
   - { en: "Register: you need a recognised degree (at least 4 years for engineering, 5 for architecture). Send the registrar's questionnaire, a notarised copy of your diploma, your ID or oleh certificate and the fee. Transcripts are recommended." }
-  - { en: "For a licence you need 3 years of registration and 36 months of experience (internship). Up to 2 years of experience abroad can count, but at least 1 full year must be in Israel." }
+  - { en: "For a licence you need 3 years of registration and 36 months of experience (internship). Up to 2 years of experience abroad can count, but at least 1 full year must be in Israel. (An older NBN page says experience abroad counts only if you apply within a year of aliyah; the registrar's procedure has no such limit.)" }
   - { en: "Structural civil engineering, architecture, landscape architecture and chemical engineering also need a licensing exam." }
 applies_if:
   and:
@@ -86,10 +86,15 @@ notes_for_review:
   - fact: timing
     issue: "missing: no source gives a time to register; the 0-365 day window is our placement"
   - fact: steps
-    issue: "sources disagree on foreign experience (conflict C6); the registrar's procedure is shown, and the Ministry of Aliyah page agrees (up to 2 years abroad). The exam list is from the procedure only (the Ministry of Aliyah page speaks of exams for licensing without listing the fields). The degree lengths (4 / 5 years) are the Ministry of Aliyah page only. The registration documents are from a 2023 NBN page (stale) plus the procedure (ID and documents for licensing)"
+    resolved: true
+    rule: law_wins
+    shown_in: steps
+    issue: "sources disagree on foreign experience (conflict C6); the registrar's procedure is shown, and the Ministry of Aliyah page agrees (up to 2 years abroad); NBN's 2023 page adds a one-year-from-aliyah condition"
     values:
       - { value: "up to 2 years abroad count if 1 year is done in Israel; no aliyah-date window", source: registrar_licensing_procedure }
       - { value: "36 months of internship; up to 2 years abroad can be recognised", source: gov_aliyah_regulated_professions }
       - { value: "experience abroad counts only if the licence application is made within one year of aliyah", source: nbn_civil_engineering }
   - fact: documents
     issue: "the document list is from a 2023 NBN page (stale); the gov.il registration service page is unfetchable"
+  - fact: steps
+    issue: "single source: the exam list is from the registrar's procedure only (the Ministry of Aliyah page speaks of exams for licensing without listing the fields); the degree lengths (4 / 5 years) are the Ministry of Aliyah page only; the registration documents are from a 2023 NBN page (stale) plus the procedure"

@@ -6,7 +6,7 @@ title: { en: "Qualify for the Israel Bar" }
 category: work
 summary: { en: "To practise law in Israel you must be admitted to the Israel Bar. With a foreign law degree or licence you pass exams in Israeli law (Dinei Yisrael) and legal Hebrew and do an internship; experienced lawyers can get a shorter internship and may be exempt from the final bar exam." }
 steps:
-  - { en: "Check that your legal education counts: either your foreign institution is recognised by an official appointed by the Minister of Justice (recognition of foreign law degrees has moved to the Ministry of Justice), or you are licensed abroad and have practised for at least 2 years." }
+  - { en: "Check that your legal education counts: either your foreign institution is recognised by an official appointed by the Minister of Justice (recognition of foreign law degrees has moved to the Ministry of Justice; older Bar and NBN pages still name the Hebrew University), or you are licensed abroad and have practised for at least 2 years." }
   - { en: "Open a file with the Israel Bar." }
   - { en: "Sit the Dinei Yisrael exams, held twice a year: new olim take 9 exams, legal Hebrew and 8 law subjects. Passing 6 of the 8 in Hebrew exempts you from legal Hebrew. With less than 2 years' practice abroad, pass legal Hebrew and 6 of the 8 law exams before you start your internship. With 2 or more years, pass legal Hebrew first and the rest during the internship." }
   - { en: "Do the internship: 12 months. The Bar may shorten it for practice abroad, to no less than 6 months: the Bar Association Law allows this from 2 years of practice; the Ministry of Aliyah's page (citing the 2024 amendment) says from 4 years. Ask the Bar which applies to you." }
@@ -95,6 +95,9 @@ fact_sources:
   notes_if: [bar_association_law, gov_aliyah_regulated_professions, nbn_lawyer, kz_bar_exam_adjustments, bar_exam_adjustments]
 notes_for_review:
   - fact: applies_if
+    resolved: true
+    rule: law_wins
+    shown_in: steps
     issue: "sources disagree on who recognises a foreign law degree (conflict C4); the law (2024 amendment) is shown, and the Ministry of Aliyah page agrees that recognition moved to the Ministry of Justice. The Bar's procedure and NBN are outdated on this. The Justice Ministry service page (foreign_degrees) is unfetchable"
     values:
       - { value: "an official appointed by the Minister of Justice, with an appeals committee (s.25(2), 25F)", source: bar_association_law }
@@ -102,6 +105,9 @@ notes_for_review:
       - { value: "the Hebrew University's foreign-degree unit", source: bar_olim_file_procedure }
       - { value: "recognised by the Hebrew University law faculty", source: nbn_lawyer }
   - fact: steps
+    resolved: true
+    rule: law_wins
+    shown_in: steps
     issue: "sources disagree (WORK-10): how much practice abroad lets the Bar shorten the internship. The law text is shown first; both are given, with advice to ask"
     values:
       - { value: "2+ years of practice abroad; not under 6 months (s.35, revision 2026-08-25)", source: bar_association_law }
@@ -111,6 +117,9 @@ notes_for_review:
   - fact: notes_if
     issue: "single source: the 7-year exemption from the bar exams and registration as a foreign lawyer are the Ministry of Aliyah page only"
   - fact: notes_if
+    resolved: true
+    rule: law_wins
+    shown_in: notes_if
     issue: "conflict C5 on the final-exam exemption: the law and the Ministry of Aliyah apply the 10-year condition (the Ministry's wording covers both the 5-year and 7-year groups); NBN gives no condition"
     values:
       - { value: "5+ years as lawyer or judge, or 7+ years recognised practice; internship within 10 years of aliyah (at least for the last group)", source: bar_association_law }
