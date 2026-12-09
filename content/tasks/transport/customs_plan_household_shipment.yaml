@@ -1,0 +1,80 @@
+# Source notes: docs/research/customs.md, customs_plan_household_shipment (F1-F9).
+# Owner decision: customs tasks stay unverified; no law, procedure or Hebrew official page could
+# be read (customs procedure 10 and the Tax Authority's guide for immigrants are unfetchable).
+id: customs_plan_household_shipment
+title: { en: "Plan your lift before you move" }
+category: transport
+summary:
+  en: "As an oleh you can ship household goods to Israel without customs, purchase tax or VAT, in up to 3 shipments within 3 years of aliyah. Plan the shipment (the lift) a few months before you move so it fits the rules and arrives when you do."
+steps:
+  - en: "About 2-3 months before your move, ask several shippers for quotes. For a move in June-August, start before Passover."
+  - en: "Ask for door-to-door quotes that include all the Israeli port fees, not port-to-port quotes."
+  - en: "A small load can travel in a shared (consolidated) container, still under your own name. Sharing a lift with another person is illegal."
+  - en: "Shipments may come from any country, not only the one you are leaving."
+  - en: "By sea, more than one full container counts as two shipments, unless both parts come on the same ship and are cleared together."
+  - en: "If you load a container yourself, make a packing list by piece that matches the number of pieces loaded."
+  - en: "Time your arrival: for a full container, be in Israel at least 3-4 days before its earliest possible arrival date; for a consolidated shipment, no later than 2 weeks after its earliest arrival date. Expect it at the end of the shipper's window."
+applies_if:
+  and:
+    - { "==": [{ var: shipping }, household_goods] }
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+priority: important
+timing:
+  anchor: arrival
+  # "Ask for quotes about 2-3 months before the move" (NBN shipping guide), written as 90 to 60 days before arrival.
+  offset_days: { from: -90, to: -60 }
+  hard_deadline: false
+requires: []
+documents: []
+cost:
+  en: "A shipping company's estimate on NBN's site: about USD 7,500-18,000 for a family's shipment, and marine insurance of about 2.5-3% of the declared value. Freight and insurance are not covered by the oleh exemption."
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: nbn_customs_benefits
+    url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/understanding-customs-benefits/"
+    title: "Understanding Your Customs Benefits"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-03-12
+    fetched: 2026-12-09
+  - id: nbn_shipping_guide
+    url: "https://www.nbn.org.il/making-aliyah/the-aliyah-process/shipping-appliances/shipping-guide/"
+    title: "Shipping Guide"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2025-04-28
+    fetched: 2026-12-09
+  - id: easy_aliyah_customs
+    url: "https://www.easyaliyah.com/aliyah-benefits-customs-benefits"
+    title: "Customs Benefits"
+    publisher: easy_aliyah
+    kind: organization
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+  - id: shivat_zion_customs
+    url: "https://shivatzion-support.freshdesk.com/en/support/solutions/articles/501000348712-aliyah-customs-benefits"
+    title: "Aliyah Customs Benefits"
+    publisher: shivat_zion
+    kind: organization
+    language: en
+    last_updated: 2026-03-31
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [nbn_customs_benefits, easy_aliyah_customs, shivat_zion_customs]
+  timing: [nbn_shipping_guide]
+  steps: [nbn_shipping_guide, nbn_customs_benefits]
+  cost: [nbn_shipping_guide]
+notes_for_review:
+  - fact: applies_if
+    issue: "no law or official source: the exemption (3 shipments in 3 years) and who it covers rest on NBN, Easy Aliyah and Shivat Zion only. Customs procedure 10, the Customs tariff/exemptions order (Nevo forbids crawling) and the Tax Authority's guide for immigrants on gov.il could not be read. Owner decision: customs tasks stay unverified"
+  - fact: timing
+    issue: "single source: the 2-3 months is advice from a shipping company's guest post on NBN (NBN disclaims it; dated 2025-04-28); the window is written as 90 to 60 days before arrival"
+  - fact: steps
+    issue: "single publisher (NBN): the shipping advice comes from the shipper's guest post; the any-country and two-container rules from NBN's customs page"
+  - fact: cost
+    issue: "single source: shipping-company estimates in a guest post"

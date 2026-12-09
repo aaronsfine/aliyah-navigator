@@ -1,0 +1,93 @@
+# Source notes: docs/research/customs.md, customs_buy_car_with_oleh_benefit (F1-F9), plus the
+# licence condition from customs_prepare_vehicle_import F7. Conflict C2 (electric-car tax).
+# Owner decision: customs tasks stay unverified; no law, procedure or Hebrew official page could be read.
+id: customs_buy_car_with_oleh_benefit
+title: { en: "Buy a new car in Israel with the oleh tax reduction (optional)" }
+category: transport
+summary:
+  en: "Within 3 years of aliyah you can buy a new car in Israel at a reduced purchase tax. The car must have arrived in Israel and cleared customs by the end of the 3 years. For 4 years after the purchase only you and your spouse may drive it, and selling it early means repaying the tax saved."
+steps:
+  - en: "The benefit needs a foreign driving licence issued at least 3 months before you entered Israel, and an Israeli licence from converting it. In your first year you may buy before converting, if you convert within that year; otherwise the tax reduction must be repaid."
+  - en: "The benefit is only for a new car, or for buying from another oleh who still has the benefit (\"passport to passport\"). Buying a used car from someone who is not an oleh does not use the benefit."
+  - en: "Choose a dealer and give them your documents. The dealer sends them to customs, and the car is released with the reduction in about 10 days to 3 weeks. Buying is not enough: the car must have arrived and cleared customs within your 3 years."
+  - en: "The dealer keeps your original foreign licence, so keep a copy."
+  - en: "For 4 years from the purchase only you and your spouse may drive the car. A child living at the same address can get permission from customs to drive it, valid for one year and renewable: apply at a customs office with a written request, the child's licence and Teudat Zehut, your own written request and the car's licence."
+  - en: "If you sell within 4 years, you repay the reduction. You can pay early with the Tax Authority's online form or by email, and the restriction is then lifted. Selling to another oleh who still has the benefit avoids repayment: go to a customs office together; a new 4-year period starts for the buyer."
+applies_if:
+  and:
+    - { "==": [{ var: car_plan }, buy_new_in_israel] }
+    - { "==": [{ var: has_foreign_license }, true] }
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+priority: optional
+timing:
+  anchor: arrival
+  # Within 3 years of aliyah, car arrived and cleared by then (NBN, Shivat Zion), written as 1095 days.
+  offset_days: { from: 0, to: 1095 }
+  hard_deadline: true
+requires: [customs_check_file_open]
+documents: [doc_teudat_oleh, doc_teudat_zehut_sefach, doc_foreign_driving_license_history]
+cost:
+  en: "Olim pay purchase tax of 50% of the car's value, for any engine size or country of origin (others pay 83%), plus 18% VAT on the value and the tax. Selling within 4 years means repaying the reduction, unless you sell to another oleh with the benefit."
+notes_if:
+  - when: true
+    text:
+      en: "Fully electric cars: NBN's newer page on buying a car (November 2026) says the electric-car benefit is now capped at NIS 22,000, so the oleh 50% rate may save more depending on the car. NBN's older import page (December 2025) says the general tax on electric cars is 48% from January 2026, so an electric-car buyer won't use the oleh benefit. Ask the dealer to compare both."
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: nbn_buying_vehicle
+    url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/buying-a-vehicle-in-israel/"
+    title: "Buying a Vehicle in Israel"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-11-25
+    fetched: 2026-12-09
+  - id: nbn_car_customs_benefits
+    url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/customs-benefits-for-a-car-purchased-or-imported/"
+    title: "Customs Benefits for a Car Purchased or Imported"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+  - id: nbn_importing_vehicle
+    url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/importing-a-vehicle/"
+    title: "Importing a Vehicle"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2025-12-30
+    fetched: 2026-12-09
+  - id: shivat_zion_new_car
+    url: "https://shivatzion-support.freshdesk.com/en/support/solutions/articles/501000348787-buying-a-new-car-with-olim-benefits"
+    title: "Buying a New Car with Olim Benefits"
+    publisher: shivat_zion
+    kind: organization
+    language: en
+    last_updated: 2026-05-18
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [nbn_buying_vehicle, nbn_car_customs_benefits, shivat_zion_new_car]
+  timing: [nbn_buying_vehicle, nbn_car_customs_benefits, shivat_zion_new_car]
+  steps: [nbn_buying_vehicle, nbn_car_customs_benefits, shivat_zion_new_car]
+  documents: [nbn_buying_vehicle, shivat_zion_new_car]
+  cost: [nbn_buying_vehicle, shivat_zion_new_car]
+  notes_if: [nbn_buying_vehicle, nbn_importing_vehicle]
+notes_for_review:
+  - fact: applies_if
+    issue: "no law or official source: eligibility, the 3-month licence condition and the new-car / passport-to-passport rule rest on NBN and Shivat Zion only; the Tax Authority's guide for immigrants and its tax-difference service on gov.il are unfetchable. Owner decision: customs tasks stay unverified"
+  - fact: timing
+    issue: "no law or official source for the 3-year limit (NBN and Shivat Zion only)"
+  - fact: steps
+    issue: "no law or official source for the dealer procedure, the 4-year restriction, the child's driving permit and early repayment (NBN and Shivat Zion only); the online early-payment form (govforms CarTaxCompletion) was not fetched"
+  - fact: documents
+    issue: "no law or official source for the documents the dealer needs (NBN and Shivat Zion only)"
+  - fact: cost
+    issue: "no official confirmation of the 50% / 83% rates; rates like these change yearly"
+  - fact: notes_if
+    issue: "NBN's pages disagree on whether an electric-car buyer gains from the oleh rate (conflict C2); Shivat Zion gives no rate"
+    values:
+      - { value: "EV benefit capped at NIS 22,000, so the oleh 50% rate may save more", source: nbn_buying_vehicle }
+      - { value: "general EV tax 48% from January 2026, so an EV buyer will not use the oleh benefit", source: nbn_importing_vehicle }

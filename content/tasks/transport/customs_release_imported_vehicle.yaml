@@ -1,0 +1,99 @@
+# Source notes: docs/research/customs.md, customs_release_imported_vehicle (F1-F5), merged with
+# docs/research/transport.md, transport_imported_car_licensing (F1-F5) (docs/content-inventory.md,
+# Reconciliations): both rest on the same NBN page. Conflict C2 (electric-car tax).
+# Owner decision: customs tasks stay unverified; no law, procedure or Hebrew official page could be read.
+id: customs_release_imported_vehicle
+title: { en: "Release, inspect and register your imported car" }
+category: transport
+summary:
+  en: "An imported car must be released to you within 3 years of aliyah. A customs agent releases it, you pay the reduced oleh tax, and the Ministry of Transport then checks the car against Israeli standards. A temporary registration lets you drive it meanwhile."
+steps:
+  - en: "Before release, customs needs the service letter from the manufacturer's official importer in Israel (or a licensed garage expert in that make) saying it can service the car and supply original parts."
+  - en: "A customs agent releases the car from customs. All documents must be in your name, and you need valid Israeli and foreign driving licences."
+  - en: "To drive before the standards check, get a temporary vehicle registration from the Ministry of Transport. Bring your driving licence, the customs release letter and your Teudat Zehut. It is usually valid for 3 months."
+  - en: "After release, the Ministry of Transport's personal-import division invites you to a standardization check, which compares the car with its documents and with Israeli standards. The invitation should come within 2 weeks, but the check can take up to 2 months. It is done only in Haifa and Holon."
+  - en: "Bring to the check: the invitation letter, your Teudat Zehut, your driving licence, the temporary vehicle registration, the customs release letter and a bank-stamped receipt for the check fee."
+  - en: "For 4 years only you and your spouse may drive the car. The restriction must be lifted before you sell the car or let others drive it; it ends by itself after 4 years."
+applies_if:
+  and:
+    - { "==": [{ var: car_plan }, import_car] }
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+priority: critical
+timing:
+  anchor: arrival
+  # The car must be released to you within 3 years of aliyah (NBN), written as 1095 days;
+  # extensions in customs_extend_eligibility.
+  offset_days: { from: 0, to: 1095 }
+  hard_deadline: true
+requires: [customs_prepare_vehicle_import, customs_check_file_open]
+documents: [doc_vehicle_import_documents, doc_teudat_oleh, doc_teudat_zehut_sefach, doc_foreign_driving_license_history]
+where:
+  office: { en: "Customs (through a customs agent) for the release; the Ministry of Transport for the temporary registration; the standardization check only at the Haifa or Holon office." }
+cost:
+  en: "Olim pay purchase tax of 50% of the car's value (others pay 83%), plus 18% VAT on the value and the tax. The customs appraiser sets the value from the world-market price, reduced by a set amount for each month of the car's age; an appeal can take weeks. You also pay for shipping, insurance, the customs agent and the standardization check fee."
+notes_if:
+  - when: true
+    text:
+      en: "Electric cars: NBN's import page (December 2025) says the general tax on electric cars is 48% from January 2026, so an electric-car importer would not use the oleh benefit. NBN's newer page on buying a car (November 2026) says the electric-car benefit is now capped at NIS 22,000, so the oleh rate may save more. Check the current rate with customs."
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: nbn_importing_vehicle
+    url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/importing-a-vehicle/"
+    title: "Importing a Vehicle"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2025-12-30
+    fetched: 2026-12-09
+  - id: nbn_car_customs_benefits
+    url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/customs-benefits-for-a-car-purchased-or-imported/"
+    title: "Customs Benefits for a Car Purchased or Imported"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+  - id: nbn_buying_vehicle
+    url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/buying-a-vehicle-in-israel/"
+    title: "Buying a Vehicle in Israel"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-11-25
+    fetched: 2026-12-09
+  - id: shivat_zion_new_car
+    url: "https://shivatzion-support.freshdesk.com/en/support/solutions/articles/501000348787-buying-a-new-car-with-olim-benefits"
+    title: "Buying a New Car with Olim Benefits"
+    publisher: shivat_zion
+    kind: organization
+    language: en
+    last_updated: 2026-05-18
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [nbn_importing_vehicle]
+  timing: [nbn_car_customs_benefits, nbn_importing_vehicle, nbn_buying_vehicle]
+  steps: [nbn_importing_vehicle, nbn_buying_vehicle, shivat_zion_new_car]
+  documents: [nbn_importing_vehicle]
+  where: [nbn_importing_vehicle]
+  cost: [nbn_importing_vehicle, nbn_buying_vehicle, shivat_zion_new_car]
+  notes_if: [nbn_importing_vehicle, nbn_buying_vehicle]
+notes_for_review:
+  - fact: timing
+    issue: "single publisher (NBN, three pages) for the 3-year release limit; no law or official source (the Tax Authority's personal car import guide on gov.il is unfetchable). Owner decision: customs tasks stay unverified"
+  - fact: steps
+    issue: "single source: the service letter, temporary registration, standardization check (2 weeks / 2 months, Haifa and Holon) and the documents for the check come from one NBN page (dated 2025-12-30); the gov.il personal vehicle import service is unfetchable. Only the 4-year restriction has a second publisher (Shivat Zion, for bought cars; NBN counts it from import, Shivat Zion from purchase)"
+  - fact: applies_if
+    issue: "single source (NBN) for who may import a car"
+  - fact: documents
+    issue: "single source (NBN) for the release documents"
+  - fact: where
+    issue: "single source (NBN); its Ministry of Transport contact details look old"
+  - fact: cost
+    issue: "no official confirmation of the 50% / 83% rates (they change, so they need an official check); the 50% rate for imports is NBN only, Shivat Zion gives it for bought cars"
+  - fact: notes_if
+    issue: "NBN's two pages disagree on whether an electric-car importer gains from the oleh rate (conflict C2); the buying page is newer"
+    values:
+      - { value: "general EV tax 48% from January 2026, so an EV importer won't use the oleh benefit", source: nbn_importing_vehicle }
+      - { value: "EV benefit capped at NIS 22,000, so the oleh 50% rate may save more", source: nbn_buying_vehicle }

@@ -1,0 +1,90 @@
+# Source notes: docs/research/customs.md, customs_prepare_vehicle_import (F1-F8).
+# Owner decision: customs tasks stay unverified; no law, procedure or Hebrew official page could be read.
+id: customs_prepare_vehicle_import
+title: { en: "Before aliyah, check whether your car can be imported" }
+category: transport
+summary:
+  en: "Each oleh may import one car or motorcycle with a reduced tax. Before you ship it, check that the model may be imported, that it meets the standards, and that a service letter and clear title are ready; customs will not release it without them."
+steps:
+  - en: "One vehicle per oleh: a passenger car (class M1/M2, up to 3,500 kg) or a motorcycle."
+  - en: "A car of any age can be imported if an Israeli garage gives a service letter. A motorcycle only if it was made no more than 24 months, or more than 30 years, before you arrive."
+  - en: "Check that the model is approved for import to Israel. Ask the manufacturer's official importer in Israel (or, if there is none, a licensed garage expert in that make) for a letter saying it can service the car and supply original parts. Customs requires this letter before release."
+  - en: "Check the standards: a European car needs a Certificate of Conformity; a US or Canadian car needs its Certificate of Title and a full CARFAX report. A US car also needs its speedometer in kilometres and its signals adjusted to the European standard. Cars listed as salvage or total loss cannot be imported."
+  - en: "Make sure your title is clear. A leased car or disputed ownership delays the shipment, possibly with the whole container."
+  - en: "The car can travel in the same container as your household goods but is cleared separately. Don't pack goods inside the car."
+  - en: "Decide how to import: through a vehicle importer (costs more, less effort) or by yourself (you handle shipping, insurance, taxes and a lot of paperwork)."
+  - en: "The car benefit needs a foreign driving licence that was valid at least 3 months before aliyah, and an Israeli licence from converting it (see the licence-conversion task)."
+applies_if:
+  and:
+    - { "==": [{ var: car_plan }, import_car] }
+    # NBN also names former A/1 holders, who are olim here (status_in_israel).
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+priority: important
+timing:
+  anchor: arrival
+  offset_days: { from: "TODO: how long before aliyah to start the checks (no fetched source gives a number of days)", to: 0 }
+  hard_deadline: false
+requires: []
+documents: [doc_vehicle_import_documents, doc_foreign_driving_license_history]
+notes_if:
+  - when: { "==": [{ var: has_foreign_license }, false] }
+    text:
+      en: "Without a foreign driving licence that was valid at least 3 months before aliyah, NBN and Shivat Zion say you don't qualify for the oleh car benefit."
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: nbn_importing_vehicle
+    url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/importing-a-vehicle/"
+    title: "Importing a Vehicle"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2025-12-30
+    fetched: 2026-12-09
+  - id: nbn_shipping_guide
+    url: "https://www.nbn.org.il/making-aliyah/the-aliyah-process/shipping-appliances/shipping-guide/"
+    title: "Shipping Guide"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2025-04-28
+    fetched: 2026-12-09
+  - id: nbn_car_customs_benefits
+    url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/customs-benefits-for-a-car-purchased-or-imported/"
+    title: "Customs Benefits for a Car Purchased or Imported"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+  - id: nbn_buying_vehicle
+    url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/buying-a-vehicle-in-israel/"
+    title: "Buying a Vehicle in Israel"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-11-25
+    fetched: 2026-12-09
+  - id: shivat_zion_new_car
+    url: "https://shivatzion-support.freshdesk.com/en/support/solutions/articles/501000348787-buying-a-new-car-with-olim-benefits"
+    title: "Buying a New Car with Olim Benefits"
+    publisher: shivat_zion
+    kind: organization
+    language: en
+    last_updated: 2026-05-18
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [nbn_importing_vehicle]
+  steps: [nbn_importing_vehicle, nbn_shipping_guide, nbn_car_customs_benefits, nbn_buying_vehicle, shivat_zion_new_car]
+  documents: [nbn_importing_vehicle]
+  notes_if: [nbn_car_customs_benefits, nbn_importing_vehicle, nbn_buying_vehicle, shivat_zion_new_car]
+notes_for_review:
+  - fact: applies_if
+    issue: "single source (NBN) for who may import a car and the one-vehicle limit; no law or official source (the Tax Authority's personal car import guide and the Ministry of Transport standards unit pages on gov.il are unfetchable). Owner decision: customs tasks stay unverified"
+  - fact: steps
+    issue: "single source (NBN) for vehicle age, model approval, service letter, standards, title, container and import route; only the licence condition has a second publisher (Shivat Zion)"
+  - fact: timing
+    issue: "no fetched source says how long before aliyah to start; left as TODO"
+  - fact: documents
+    issue: "single source (NBN) for the import papers"

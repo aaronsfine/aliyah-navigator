@@ -1,0 +1,88 @@
+# Source notes: docs/research/customs.md, customs_extend_eligibility (F1-F4).
+# Owner decision: customs tasks stay unverified; no law, procedure or Hebrew official page could be read.
+id: customs_extend_eligibility
+title: { en: "Extend your customs eligibility (army, study, 6+ months abroad) (optional)" }
+category: transport
+summary:
+  en: "Your 3-year window for oleh customs benefits can be extended if army service, academic study or a long stay abroad cuts into it. The same grounds extend the car benefit. Only needed if one of these applies to you."
+steps:
+  - en: "Army service in your first 3 years freezes the benefit period for the time you served. Send customs an army confirmation of how long you served (a discharge certificate is enough if it shows the dates)."
+  - en: "If you start studies at a recognized institution of higher education within 18 months of aliyah, in a programme of up to 5 years (law and medicine have exceptions), the benefit lasts until one year after your studies end. This extension is not frozen or carried over. Send customs a confirmation that you are a regular student, with the dates."
+  - en: "If you are abroad for 6 months in a row within your first 3 years, the time you had left is extended after you return. Apply through the Tax Authority's online service for extending new immigrants' customs eligibility on gov.il."
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - or:
+        - { "==": [{ var: shipping }, household_goods] }
+        - { in: [{ var: car_plan }, [import_car, buy_new_in_israel]] }
+priority: optional
+timing:
+  anchor: arrival
+  # The extensions apply to the 3-year benefit period (NBN), written as 1095 days. No source gives
+  # a deadline for asking; this is the window in which the grounds arise.
+  offset_days: { from: 0, to: 1095 }
+  hard_deadline: false
+requires: [customs_check_file_open]
+documents: []
+notes_if:
+  - when: { "==": [{ var: aliyah_basis }, katin_chozer] }
+    text:
+      en: "Katin chozer: NBN says the extension for 6 months abroad does not apply to you. The army and study extensions do."
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: nbn_customs_benefits
+    url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/understanding-customs-benefits/"
+    title: "Understanding Your Customs Benefits"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-03-12
+    fetched: 2026-12-09
+  - id: nbn_importing_vehicle
+    url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/importing-a-vehicle/"
+    title: "Importing a Vehicle"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2025-12-30
+    fetched: 2026-12-09
+  - id: nbn_car_customs_benefits
+    url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/customs-benefits-for-a-car-purchased-or-imported/"
+    title: "Customs Benefits for a Car Purchased or Imported"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+  - id: easy_aliyah_customs
+    url: "https://www.easyaliyah.com/aliyah-benefits-customs-benefits"
+    title: "Customs Benefits"
+    publisher: easy_aliyah
+    kind: organization
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+  - id: shivat_zion_customs
+    url: "https://shivatzion-support.freshdesk.com/en/support/solutions/articles/501000348712-aliyah-customs-benefits"
+    title: "Aliyah Customs Benefits"
+    publisher: shivat_zion
+    kind: organization
+    language: en
+    last_updated: 2026-03-31
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [nbn_customs_benefits, easy_aliyah_customs, shivat_zion_customs]
+  timing: [nbn_customs_benefits]
+  steps: [nbn_customs_benefits, nbn_importing_vehicle, nbn_car_customs_benefits]
+  notes_if: [nbn_customs_benefits]
+notes_for_review:
+  - fact: applies_if
+    issue: "no law or official source for who has customs benefits (NBN, Easy Aliyah, Shivat Zion only). Owner decision: customs tasks stay unverified"
+  - fact: steps
+    issue: "single publisher (NBN) for all three extension grounds and for the car benefit; the gov.il extension service (customs-extension-entitlement-newimmigrants) and the Tax Authority's guide for immigrants are unfetchable"
+  - fact: timing
+    issue: "single source; no source gives a deadline for asking for an extension, so the window is the 3-year benefit period (our reading)"
+  - fact: notes_if
+    issue: "single source: the katin chozer exclusion from the 6-months-abroad extension is NBN only"
