@@ -1,0 +1,94 @@
+# Source notes: docs/research/army.md, army_sherut_leumi_option (F1-F6).
+# Optional route for young olim who are exempt from the IDF or not called up.
+# Ages from birth_year only, measured on the day the checklist is built (start of service:
+# questions.md age table).
+id: army_sherut_leumi_option
+title:
+  en: "Consider sherut leumi (national service) instead (optional)"
+category: army
+summary:
+  en: "If you are exempt from the IDF or not called up, you can volunteer for sherut leumi (national-civic service) instead, usually from age 17 to 24. Service lasts at least a year and usually starts in early September, and you can apply all year round."
+steps:
+  - en: "Check that you can volunteer: people exempt from the IDF, or not called up, can volunteer from 17 (under 18 with a parent's written consent) up to 24, or up to 27 for graduates of special education and people with mental-health conditions. You must be a citizen or permanent resident, or entitled to oleh status, and your status must allow a stay of at least 12 months; the service is in Israel."
+  - en: "If you are a woman using the religious-grounds exemption from the IDF, get your exemption letter (ptor) first: you need it before you start."
+  - en: "Apply online through the government's national-service application on gov.il and choose one or more recognised volunteer organisations. You can edit the form up to 5 times. The organisations then screen you and offer placements. You can also contact a recognised organisation directly."
+  - en: "Plan for at least one year of service. Most placements start at the beginning of September, but other start dates are possible."
+  - en: "Sherut leumi is a choice: women who don't serve in the IDF are not required to do it instead."
+applies_if:
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    # Ages 17-24 (Kol Zchut S15; NBN S10). The 27 limit for special groups is in the text only.
+    - { ">=": [{ "var": "age" }, 17] }
+    - { "<=": [{ "var": "age" }, 24] }
+age_on: today
+priority: optional
+timing:
+  anchor: arrival
+  # Kol Zchut S15: applications are open all year; service usually starts in early September.
+  # No source ties this to arrival: the first-year window is our reading.
+  offset_days: { from: 0, to: 365 }
+  hard_deadline: false
+requires: []
+documents: [doc_religious_exemption_declaration]
+verification: unverified
+verified_by: null
+last_verified: null
+notes_for_review:
+  - fact: steps
+    issue: "single source: the application steps, the 5 edits, the citizenship / 12-month condition and the minimum one-year term are Kol Zchut only; the gov.il application (registration_for_national_service) and the national-service guide are unfetchable. 'Women are not required to do sherut leumi' is NBN only."
+  - fact: timing
+    issue: "our reading: no source gives a window relative to arrival; the September start is Kol Zchut only"
+  - fact: documents
+    issue: "single publisher: the ptor before sherut leumi is NBN only (two NBN pages)"
+  - fact: applies_if
+    issue: "no official source: ages 17-24 agree in Kol Zchut and NBN, but there is no law text or Hebrew official page; ages from birth year only"
+sources:
+  - id: kz_national_service
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%AA%D7%A0%D7%93%D7%91%D7%95%D7%AA_%D7%9C%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%90%D7%96%D7%A8%D7%97%D7%99"
+    title: "התנדבות לשירות לאומי-אזרחי (הליך)"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-07-07
+    fetched: 2026-12-09
+  - id: nbn_sherut_leumi
+    url: "https://www.nbn.org.il/sherut-leumi/sherut-leumi-national-service/"
+    title: "Sherut Leumi: National Service"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2025-12-02
+    fetched: 2026-12-09
+  - id: nbn_religious_exemption
+    url: "https://www.nbn.org.il/sherut-leumi/idf-exemption-for-religious-reasons/"
+    title: "IDF Ptor (Exemption) for Religious Reasons"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-07-02
+    fetched: 2026-12-09
+  - id: nbn_length_of_service
+    url: "https://www.nbn.org.il/nbnlsp/army-service-length-of-service-for-men-and-women/"
+    title: "Length of Service for Olim"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-07-13
+    fetched: 2026-12-09
+  - id: nbn_bnei_mehagrim
+    url: "https://www.nbn.org.il/nbnlsp/information-ben-mehagrim/"
+    title: "Length of Service for Bnei Mehagrim"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-01-21
+    fetched: 2026-12-09
+fact_sources:
+  # F1, F2.
+  applies_if: [kz_national_service, nbn_sherut_leumi]
+  # F3.
+  timing: [kz_national_service]
+  # F1-F6.
+  steps: [kz_national_service, nbn_sherut_leumi, nbn_religious_exemption, nbn_length_of_service, nbn_bnei_mehagrim]
+  # F5.
+  documents: [nbn_religious_exemption, nbn_sherut_leumi]

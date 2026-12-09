@@ -1,0 +1,123 @@
+# Source notes: docs/research/army.md, army_lone_soldier_recognition (F1-F6). Per
+# docs/content-inventory.md "Reconciliations", this is the one lone-soldier task (IDF recognition,
+# then the Ministry of Aliyah grant); aliyah-ministry.md has no grant task, and its lone-soldier
+# rent-aid fact (F4) is a note in housing_rent_assistance_olim, not here.
+# Ages from birth_year only, measured on arrival (questions.md age table: parents_in_israel is
+# asked under 28 at arrival).
+id: army_lone_soldier_recognition
+title:
+  en: "Lone soldiers: get recognised, then claim the Ministry of Aliyah grant"
+category: army
+summary:
+  en: "If you serve in the IDF (or do sherut leumi) and your parents don't live in Israel, you can be recognised as a lone soldier. Tell the IDF at your first interview. Once you serve, and if you enlist within 5 years of aliyah, the Ministry of Aliyah also pays a monthly lone-soldier grant on top of the IDF's own."
+steps:
+  - en: "Before you enlist, tell the recruitment office at your first interview that you are a lone soldier. The welfare officer (ת\"ש) will have you fill in form 7304. The approval is sent to your home, and when you enlist you get a lone-soldier card."
+  - en: "If you are already serving, ask for recognition through your unit (form 62)."
+  - en: "You don't need supporting documents if you made aliyah alone or your parents left Israel."
+  - en: "Claim the Ministry of Aliyah grant at a Ministry of Aliyah branch once you serve. You qualify if, on the day you enlist (or start sherut leumi), less than 5 years have passed since your aliyah (10 years for olim from Ethiopia), and you have your own oleh certificate, or your parents are abroad and you serve, or you are an oleh, katin chozer or ezrach oleh recognised by the IDF as a lone soldier."
+  - en: "Bring your Teudat Oleh, a bank-account confirmation, your lone-soldier approval and proof of regular service with your expected release date (renewed every six months)."
+  - en: "The grant equals 100% of a private's basic pay (150% for olim from Ethiopia) and comes on top of the IDF's monthly lone-soldier grant. Renew your eligibility each year at the Ministry of Aliyah; it lasts until the end of your service. Sherut leumi volunteers are checked and paid automatically."
+applies_if:
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    - { "==": [{ "var": "parents_in_israel" }, "no"] }
+    # 17-27 at arrival: drafted from 17 like Israeli teens (NBN S6), sherut leumi from 17
+    # (Kol Zchut S15), volunteers up to 27 (IDF S2); parents_in_israel is asked under 28.
+    - { ">=": [{ "var": "age" }, 17] }
+    - { "<=": [{ "var": "age" }, 27] }
+age_on: arrival
+priority: important
+timing:
+  anchor: arrival
+  # Recognition at the first interview (tzav rishon, from about 6 months: law s.20(a)(2), NBN
+  # S8); the grant needs enlistment within 5 years of aliyah (Kol Zchut S17). 182 to 1826 days
+  # (5 years) is our reading.
+  offset_days: { from: 182, to: 1826 }
+  hard_deadline: false
+requires: []
+documents: [doc_teudat_oleh]
+where:
+  office:
+    en: "Recognition: the IDF recruitment office at your first interview, or your unit's welfare officer once you serve. Grant: a Ministry of Aliyah branch (call centre 03-9733333)."
+verification: unverified
+verified_by: null
+last_verified: null
+notes_for_review:
+  - fact: steps
+    issue: "single source: recognition steps and forms (Kol Zchut S16), grant conditions, amount, documents and renewal (Kol Zchut S17). The gov.il Ministry of Aliyah lone-soldier page (olim_soldiers_lonely_soldiers) is unfetchable."
+  - fact: applies_if
+    issue: "single source for the grant conditions (Kol Zchut); the age range 17-27 is our reading from the draft, volunteer and sherut leumi ages; ages from birth year on the aliyah date"
+  - fact: timing
+    issue: "our reading: no source gives a window; the 5-year limit is on the enlistment day (Kol Zchut only)"
+  - fact: documents
+    issue: "single source (Kol Zchut)"
+  - fact: where
+    issue: "single source (Kol Zchut)"
+sources:
+  - id: kz_lone_soldier_recognition
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%92%D7%A9%D7%AA_%D7%91%D7%A7%D7%A9%D7%94_%D7%9C%D7%94%D7%9B%D7%A8%D7%94_%D7%9B%D7%97%D7%99%D7%99%D7%9C_%D7%91%D7%95%D7%93%D7%93"
+    title: "הגשת בקשה להכרה כחייל בודד (הליך)"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-03-02
+    fetched: 2026-12-09
+  - id: kz_lone_soldier_grant
+    url: "https://www.kolzchut.org.il/he/%D7%9E%D7%A2%D7%A0%D7%A7_%D7%9E%D7%98%D7%A2%D7%9D_%D7%9E%D7%A9%D7%A8%D7%93_%D7%94%D7%A2%D7%9C%D7%99%D7%99%D7%94_%D7%95%D7%94%D7%A7%D7%9C%D7%99%D7%98%D7%94_%D7%9C%D7%97%D7%99%D7%99%D7%9C_%D7%91%D7%95%D7%93%D7%93_%D7%90%D7%95_%D7%9E%D7%AA%D7%A0%D7%93%D7%91_%D7%91%D7%95%D7%93%D7%93_%D7%91%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%90%D7%96%D7%A8%D7%97%D7%99"
+    title: "מענק מטעם משרד העלייה והקליטה לחייל בודד או מתנדב בודד בשירות לאומי-אזרחי (זכות)"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-10-26
+    fetched: 2026-12-09
+  - id: kz_national_service
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%AA%D7%A0%D7%93%D7%91%D7%95%D7%AA_%D7%9C%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%90%D7%96%D7%A8%D7%97%D7%99"
+    title: "התנדבות לשירות לאומי-אזרחי (הליך)"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-07-07
+    fetched: 2026-12-09
+  - id: idf_olim_service_length
+    url: "https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/%D7%A8%D7%90%D7%A9%D7%99/%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%99%D7%99%D7%97%D7%95%D7%93%D7%99/%D7%9E%D7%A9%D7%9A-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%A2%D7%95%D7%9C%D7%99%D7%9D-%D7%97%D7%93%D7%A9%D7%99%D7%9D/"
+    title: "משך שירות עולים חדשים"
+    publisher: idf
+    kind: official
+    language: he
+    last_updated: 2023-11-14
+    fetched: 2026-12-09
+    translation_url: "https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/english/exclusive-service/the-duration-of-a-new-immigrants-military-service/"
+  - id: nbn_length_of_service
+    url: "https://www.nbn.org.il/nbnlsp/army-service-length-of-service-for-men-and-women/"
+    title: "Length of Service for Olim"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-07-13
+    fetched: 2026-12-09
+  - id: law_defence_service
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%91%D7%98%D7%97%D7%95%D7%9F"
+    title: "חוק שירות בטחון [נוסח משולב], התשמ\"ו-1986"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-09-27
+    fetched: 2026-12-09
+  - id: nbn_tzav_rishon
+    url: "https://www.nbn.org.il/nbnlsp/joining-the-israeli-army-tzav-rishon-first-notice-and-drafting/"
+    title: "Tzav Rishon (First Notice) and IDF Draft"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2023-03-30
+    fetched: 2026-12-09
+fact_sources:
+  # F3 (grant conditions); ages from IDF S2, NBN S6, Kol Zchut S15.
+  applies_if: [kz_lone_soldier_grant, kz_lone_soldier_recognition, idf_olim_service_length, nbn_length_of_service, kz_national_service]
+  timing: [kz_lone_soldier_recognition, kz_lone_soldier_grant, law_defence_service, nbn_tzav_rishon]
+  # F1-F5.
+  steps: [kz_lone_soldier_recognition, kz_lone_soldier_grant]
+  # F4.
+  documents: [kz_lone_soldier_grant]
+  # F1, F6.
+  where: [kz_lone_soldier_recognition, kz_lone_soldier_grant]

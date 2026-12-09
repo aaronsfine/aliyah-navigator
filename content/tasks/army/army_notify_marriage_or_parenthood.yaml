@@ -1,0 +1,129 @@
+# Source notes: docs/research/army.md, army_notify_marriage_or_parenthood (F1-F4).
+# For people who would otherwise be drafted (age of arrival 18-21) but are married women,
+# mothers, or married with children. Pregnancy is not asked; the text covers it.
+# Ages from birth_year only, measured on arrival (questions.md age table).
+id: army_notify_marriage_or_parenthood
+title:
+  en: "Married women, pregnant women and parents: tell the IDF"
+category: army
+summary:
+  en: "Under the law and the IDF's policy, married women are not drafted, mothers and pregnant women are exempt once they tell the IDF, and married people with children are not drafted (they may volunteer for 24 months). Your family status counts on the day you would enlist, so tell the IDF about a marriage, pregnancy or child, including one that comes after aliyah but before enlistment."
+steps:
+  - en: "Check where you stand: under the Defence Service Law a married woman is exempt from regular service, and a mother or a pregnant woman is exempt once she tells the IDF and gives the evidence the regulations require. Under the IDF's policy for olim who arrive aged 18 to 21, married women are not drafted, and married men and women with children are not drafted but may volunteer for 24 months."
+  - en: "Remember that the IDF looks at your family status on the day you would enlist. If you marry, become pregnant or have a child after aliyah, the rules for you change."
+  - en: "TODO: how to tell the IDF and what evidence to give (for example a marriage certificate, a child's birth record or a medical letter for pregnancy). No source we read explains this. NBN calls the married women's exemption automatic, which may mean your Population Registry status is enough; this is not confirmed."
+applies_if:
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    # Drafted age of arrival 18-21 (IDF S2, S4).
+    - { ">=": [{ "var": "age" }, 18] }
+    - { "<=": [{ "var": "age" }, 21] }
+    - or:
+        # Married women: law s.39(a); IDF S2.
+        - and:
+            - { "==": [{ "var": "sex" }, "female"] }
+            - { "==": [{ "var": "marital_status" }, "married"] }
+        # Mothers: law s.39(b).
+        - and:
+            - { "==": [{ "var": "sex" }, "female"] }
+            - { "some": [{ "var": "children" }, true] }
+        # Married with children (men and women): IDF S2, S3, S4.
+        - and:
+            - { "==": [{ "var": "marital_status" }, "married"] }
+            - { "some": [{ "var": "children" }, true] }
+age_on: arrival
+priority: important
+timing:
+  anchor: arrival
+  # When the tzav rishon comes (6-12 months after aliyah: law s.20(a)(2), NBN S8) or when the
+  # family status changes. The 182-365 day window is our reading.
+  offset_days: { from: 182, to: 365 }
+  hard_deadline: false
+requires: []
+documents: []
+where:
+  office:
+    en: "TODO: where to tell the IDF (probably the recruitment office or the personal area on mitgaisim.idf.il; no source confirms it)"
+verification: unverified
+verified_by: null
+last_verified: null
+notes_for_review:
+  - fact: steps
+    issue: "unknown: how to notify and what evidence to give: no fetched source (TODO)"
+  - fact: where
+    issue: "unknown: no source (TODO); gov.il military_service topic page unfetchable"
+  - fact: timing
+    issue: "our reading: no source gives a time; the window follows the tzav rishon timing"
+  - fact: steps
+    issue: "sources differ: the IDF English page calls married parents 'exempt', the table says they may volunteer for 24 months; Shivat Zion says a married woman aged 18-21 can volunteer for 24 months (single source)"
+    values:
+      - { value: "married men and women with a child are exempt", source: idf_olim_service_length_en }
+      - { value: "married with children: not drafted, may volunteer 24 months", source: idf_olim_service_length }
+      - { value: "married woman 18-21 may volunteer 24 months", source: shivat_zion_idf_service }
+  - fact: applies_if
+    issue: "our reading: ages from birth year on the aliyah date; pregnancy is not asked"
+sources:
+  - id: law_defence_service
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%91%D7%98%D7%97%D7%95%D7%9F"
+    title: "חוק שירות בטחון [נוסח משולב], התשמ\"ו-1986"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-09-27
+    fetched: 2026-12-09
+  - id: idf_olim_service_length
+    url: "https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/%D7%A8%D7%90%D7%A9%D7%99/%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%99%D7%99%D7%97%D7%95%D7%93%D7%99/%D7%9E%D7%A9%D7%9A-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%A2%D7%95%D7%9C%D7%99%D7%9D-%D7%97%D7%93%D7%A9%D7%99%D7%9D/"
+    title: "משך שירות עולים חדשים"
+    publisher: idf
+    kind: official
+    language: he
+    last_updated: 2023-11-14
+    fetched: 2026-12-09
+    translation_url: "https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/english/exclusive-service/the-duration-of-a-new-immigrants-military-service/"
+  - id: idf_olim_service_length_en
+    url: "https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/english/exclusive-service/the-duration-of-a-new-immigrants-military-service/"
+    title: "The Duration of a New Immigrant's Military Service"
+    publisher: idf
+    kind: official
+    language: en
+    last_updated: 2023-11-14
+    fetched: 2026-12-09
+    translation_url: "https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/%D7%A8%D7%90%D7%A9%D7%99/%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%99%D7%99%D7%97%D7%95%D7%93%D7%99/%D7%9E%D7%A9%D7%9A-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%A2%D7%95%D7%9C%D7%99%D7%9D-%D7%97%D7%93%D7%A9%D7%99%D7%9D/"
+  - id: idf_bnei_mehagrim
+    url: "https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/%D7%A8%D7%90%D7%A9%D7%99/%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%99%D7%99%D7%97%D7%95%D7%93%D7%99/%D7%91%D7%A0%D7%99-%D7%9E%D7%94%D7%92%D7%A8%D7%99%D7%9D-%D7%95%D7%91%D7%A0%D7%99-%D7%A9%D7%9C%D7%99%D7%97%D7%99%D7%9D/"
+    title: "בני מהגרים ובני שליחים"
+    publisher: idf
+    kind: official
+    language: he
+    last_updated: 2025-07-01
+    fetched: 2026-12-09
+  - id: nbn_length_of_service
+    url: "https://www.nbn.org.il/nbnlsp/army-service-length-of-service-for-men-and-women/"
+    title: "Length of Service for Olim"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-07-13
+    fetched: 2026-12-09
+  - id: nbn_tzav_rishon
+    url: "https://www.nbn.org.il/nbnlsp/joining-the-israeli-army-tzav-rishon-first-notice-and-drafting/"
+    title: "Tzav Rishon (First Notice) and IDF Draft"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2023-03-30
+    fetched: 2026-12-09
+  - id: shivat_zion_idf_service
+    url: "https://shivatzion-support.freshdesk.com/en/support/solutions/articles/501000363245-idf-service-for-olim"
+    title: "IDF Service For Olim"
+    publisher: shivat_zion
+    kind: organization
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+fact_sources:
+  # F1 (law s.39(a)-(b)), F2 (IDF S2-S4, NBN S6, Shivat Zion S11).
+  applies_if: [law_defence_service, idf_olim_service_length, idf_olim_service_length_en, idf_bnei_mehagrim, nbn_length_of_service, shivat_zion_idf_service]
+  timing: [law_defence_service, nbn_tzav_rishon]
+  # F1, F2; family status on enlistment day (army_check_service_obligation F2: IDF S2, NBN S6).
+  steps: [law_defence_service, idf_olim_service_length, nbn_length_of_service]

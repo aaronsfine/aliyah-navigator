@@ -1,0 +1,215 @@
+# Source notes: docs/research/army.md, army_check_service_obligation (F1-F11) and
+# army_volunteer_older_olim (F1-F3, folded in as notes; docs/content-inventory.md "Not built").
+# Conflicts C1-C4 and C7 (army.md "Conflicts") are in notes_for_review. What the user sees follows
+# the IDF's official pages and the Defence Service Law; NBN / Shivat Zion values are in the notes.
+# Ages: from birth_year only, measured on arrival as an approximation of the IDF's "age of
+# arrival" (questions.md age table); borderline birth years show "might apply" (no birth-month
+# question, by owner decision).
+id: army_check_service_obligation
+title:
+  en: "Find out whether you must serve in the IDF, and for how long"
+category: army
+summary:
+  en: "Whether you are drafted into the IDF, and for how long, depends on your sex, your age of arrival and your family status on the day you would enlist. Under the IDF's current policy, olim who arrive aged 18 to 21 without children are drafted, olim aged 22 to 27 may volunteer, and from 28 a request to volunteer is decided case by case. Married women are not drafted. Work out where you stand early, ideally before you arrive."
+steps:
+  - en: "Work out your age of arrival. It is usually your age when you made aliyah, but an earlier long stay in Israel (for example a year-long programme, or staying on after a visit) can make it earlier. The IDF's English page and NBN describe different tests for this, so check your case with the IDF (see below)."
+  - en: "If you spent time in Israel before aliyah, ask the Population and Immigration Authority for the record of your entries to and exits from Israel, and keep it for your conversation with the IDF."
+  - en: "Look up your case in the IDF's table for olim (the IDF recruitment site, mitgaisim.idf.il, page on the length of service for new immigrants). It goes by sex, age of arrival and family status, and family status counts on the day you enlist, not the day of aliyah: if you marry or have a child before you enlist, the answer can change."
+  - en: "If you are thinking of a combat role or another role listed in the regulations, expect a condition of extra service: the IDF says olim in these roles sign on for 24 more months of regular service, and elite units may need longer."
+  - en: "Know the legal limits: the Defence Service Law lets the IDF call up men aged 18 to 29 and women aged 18 to 26, and it sets 20 months for men and 18 months for women who came as olim after turning 27. The IDF's current policy for olim is much narrower than the law. Under the law, ages are counted by the Hebrew calendar, using the birth date in the Population Registry."
+  - en: "If anything is unclear (your age of arrival, your length of service, volunteering), ask the IDF's Meitav unit (phone 1111) or Nefesh B'Nefesh's lone-soldier staff."
+applies_if:
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    # 17: olim who arrive at 17 or younger are drafted like Israeli-born teens (NBN S6); the
+    # inventory row starts at 17.
+    - { ">=": [{ "var": "age" }, 17] }
+    # Under 40: the Defence Service Law s.36A ends all security service at 40 (non-officers);
+    # above that there is nothing to volunteer for. Our bound for "older olim who want to
+    # volunteer" (IDF S2/S4: 28+ case by case; Shivat Zion S13: Olim Al Bet from 26).
+    - { "<": [{ "var": "age" }, 40] }
+age_on: arrival
+priority: important
+timing:
+  anchor: arrival
+  # NBN S6: best checked early, since an earlier stay can move the age of arrival. No source
+  # gives a number of days: the 30-day window from arrival is our reading.
+  offset_days: { from: 0, to: 30 }
+  hard_deadline: false
+requires: []
+documents: [doc_border_crossing_record]
+where:
+  office:
+    en: "The IDF's Meitav unit (phone 1111), or Nefesh B'Nefesh's lone-soldier staff"
+  online_url: "https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/%D7%A8%D7%90%D7%A9%D7%99/%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%99%D7%99%D7%97%D7%95%D7%93%D7%99/%D7%9E%D7%A9%D7%9A-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%A2%D7%95%D7%9C%D7%99%D7%9D-%D7%97%D7%93%D7%A9%D7%99%D7%9D/"
+notes_if:
+  # IDF table for arrivals from 1 June 2020 (S2, S4; S3 in English).
+  - when:
+      and:
+        - { "==": [{ "var": "sex" }, "male"] }
+        - { ">=": [{ "var": "age" }, 18] }
+        - { "<=": [{ "var": "age" }, 19] }
+    text:
+      en: "IDF policy for men who arrive aged 18 or 19: if you are single, or married without children, you are drafted for 32 months. If you are married with a child, you are not drafted but may volunteer for 24 months."
+  - when:
+      and:
+        - { "==": [{ "var": "sex" }, "male"] }
+        - { ">=": [{ "var": "age" }, 20] }
+        - { "<=": [{ "var": "age" }, 21] }
+    text:
+      en: "IDF policy for men who arrive aged 20 or 21: if you are single, or married without children, you are drafted for 24 months. If you are married with a child, you are not drafted but may volunteer for 24 months."
+  - when:
+      and:
+        - { "==": [{ "var": "sex" }, "female"] }
+        - { ">=": [{ "var": "age" }, 18] }
+        - { "<=": [{ "var": "age" }, 21] }
+    text:
+      en: "IDF policy for women who arrive aged 18 to 21: if you are single, you are drafted for 24 months. Married women are not drafted. The law also exempts mothers and pregnant women once they tell the IDF. Women who keep a religious way of life can ask for an exemption on religious grounds."
+  - when:
+      and:
+        - { ">=": [{ "var": "age" }, 22] }
+        - { "<=": [{ "var": "age" }, 27] }
+    text:
+      en: "If you arrive aged 22 to 27, you are not drafted, but you may volunteer. The IDF says for at least 18 months; NBN says 18 months in a non-combat role and 24 months in combat. To volunteer, contact the IDF's overseas recruitment (Meitav)."
+  - when: { ">=": [{ "var": "age" }, 28] }
+    text:
+      en: "If you arrive aged 28 or over, you are not drafted. The IDF says it looks at each request to volunteer individually; NBN and Shivat Zion say people of this age cannot volunteer. Ask Meitav (1111) if you want to serve."
+  - when: { ">=": [{ "var": "age" }, 26] }
+    text:
+      en: "Olim aged 26 and over who arrived above draft age can apply for 'Olim Al Bet' (also called Shlav Bet), a reserves track: medical and security screening, a short basic training, then a place in a reserve unit (Shivat Zion; we found no IDF page on it)."
+  - when: { "<=": [{ "var": "age" }, 17] }
+    text:
+      en: "If you arrive at 17 or younger, you are drafted like Israeli-born teens. NBN says olim who arrive at this age serve 32 months, whatever their family status."
+  - when: { "in": [{ "var": "aliyah_basis" }, ["ezrach_oleh", "katin_chozer"]] }
+    text:
+      en: "Israeli citizens born abroad, or who left Israel with their parents before 16 ('bnei mehagrim'), keep their non-draft status only while they spend no more than 120 days a year in Israel (their parents no more than 180), with one longer 'year of stay' allowed. Once you come to live in Israel, or go over these limits, the draft obligation starts."
+verification: unverified
+verified_by: null
+last_verified: null
+notes_for_review:
+  - fact: applies_if
+    issue: "law vs IDF policy (C7): the law allows call-up of men to 29 and women to 26 (20 / 18 months for olim who arrive after 27); the IDF policy drafts only arrivals aged 18-21. No fetched page names the order (law s.36) behind the policy. The task shows the policy as practice and the law as the outer limit."
+    values:
+      - { value: "call-up of men 18-29, women 18-26; olim after 27: men 20 months, women 18", source: law_defence_service }
+      - { value: "drafted only if age of arrival 18-21; 22-27 may volunteer", source: idf_olim_service_length }
+  - fact: applies_if
+    issue: "sources disagree (C1): which arrivals the current table covers"
+    values:
+      - { value: "table for arrivals from 2020-06-01; a different table for May 2015 to May 2020", source: idf_bnei_mehagrim }
+      - { value: "one table for arrivals from 2015-06-01", source: nbn_length_of_service }
+  - fact: notes_if
+    issue: "sources disagree (C2): length of volunteer service at arrival age 22-27"
+    values:
+      - { value: "at least 18 months", source: idf_olim_service_length }
+      - { value: "18 months non-combat, 24 months combat", source: nbn_length_of_service }
+  - fact: notes_if
+    issue: "sources disagree (C3): arrival aged 28+"
+    values:
+      - { value: "a request to volunteer is decided case by case", source: idf_olim_service_length }
+      - { value: "exempt and not eligible to volunteer", source: nbn_length_of_service }
+      - { value: "not eligible to volunteer", source: shivat_zion_idf_service }
+  - fact: steps
+    issue: "sources disagree (C4): how age of arrival is set; the IDF Hebrew page states no rule"
+    values:
+      - { value: "counts from a stay of more than 4 months in a row (short breaks allowed) or 180 days in total", source: idf_olim_service_length_en }
+      - { value: "from the aliyah date if under 120 days in a calendar year; reset after 12 months away (one Masa year) or 24 months away (non-programme year); under IDF review", source: nbn_length_of_service }
+  - fact: steps
+    issue: "sources disagree (F3): combat and section 16A roles"
+    values:
+      - { value: "24 months of additional regular service as a placement condition; elite units longer", source: idf_olim_service_length }
+      - { value: "single women in combat serve a full 32 months; some roles need full service or longer", source: nbn_length_of_service }
+  - fact: steps
+    issue: "single source: entries-and-exits record (NBN only; the Population Authority service page was not read); Hebrew-calendar ages (law only)"
+  - fact: notes_if
+    issue: "single source: 32 months for arrivals at 17 or younger (NBN); Olim Al Bet (Shivat Zion); the bnei mehagrim year-of-stay detail is IDF and NBN"
+  - fact: applies_if
+    issue: "our reading: ages are from birth year and measured on the aliyah date; the IDF's age of arrival can be earlier (C4). The lower bound 17 follows the inventory; the upper bound (under 40) is our choice from law s.36A."
+  - fact: timing
+    issue: "our reading: no source gives a deadline; NBN advises checking early. The 0-30 day window is ours."
+  - fact: where
+    issue: "single publisher: Meitav 1111 and NBN staff are NBN only"
+sources:
+  - id: law_defence_service
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%91%D7%98%D7%97%D7%95%D7%9F"
+    title: "חוק שירות בטחון [נוסח משולב], התשמ\"ו-1986"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-09-27
+    fetched: 2026-12-09
+  - id: idf_olim_service_length
+    url: "https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/%D7%A8%D7%90%D7%A9%D7%99/%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%99%D7%99%D7%97%D7%95%D7%93%D7%99/%D7%9E%D7%A9%D7%9A-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%A2%D7%95%D7%9C%D7%99%D7%9D-%D7%97%D7%93%D7%A9%D7%99%D7%9D/"
+    title: "משך שירות עולים חדשים"
+    publisher: idf
+    kind: official
+    language: he
+    last_updated: 2023-11-14
+    fetched: 2026-12-09
+    translation_url: "https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/english/exclusive-service/the-duration-of-a-new-immigrants-military-service/"
+  - id: idf_olim_service_length_en
+    url: "https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/english/exclusive-service/the-duration-of-a-new-immigrants-military-service/"
+    title: "The Duration of a New Immigrant's Military Service"
+    publisher: idf
+    kind: official
+    language: en
+    last_updated: 2023-11-14
+    fetched: 2026-12-09
+    translation_url: "https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/%D7%A8%D7%90%D7%A9%D7%99/%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%99%D7%99%D7%97%D7%95%D7%93%D7%99/%D7%9E%D7%A9%D7%9A-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%A2%D7%95%D7%9C%D7%99%D7%9D-%D7%97%D7%93%D7%A9%D7%99%D7%9D/"
+  - id: idf_bnei_mehagrim
+    url: "https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/%D7%A8%D7%90%D7%A9%D7%99/%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%99%D7%99%D7%97%D7%95%D7%93%D7%99/%D7%91%D7%A0%D7%99-%D7%9E%D7%94%D7%92%D7%A8%D7%99%D7%9D-%D7%95%D7%91%D7%A0%D7%99-%D7%A9%D7%9C%D7%99%D7%97%D7%99%D7%9D/"
+    title: "בני מהגרים ובני שליחים"
+    publisher: idf
+    kind: official
+    language: he
+    last_updated: 2025-07-01
+    fetched: 2026-12-09
+  - id: nbn_length_of_service
+    url: "https://www.nbn.org.il/nbnlsp/army-service-length-of-service-for-men-and-women/"
+    title: "Length of Service for Olim"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-07-13
+    fetched: 2026-12-09
+  - id: nbn_bnei_mehagrim
+    url: "https://www.nbn.org.il/nbnlsp/information-ben-mehagrim/"
+    title: "Length of Service for Bnei Mehagrim"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-01-21
+    fetched: 2026-12-09
+  - id: nbn_tzav_rishon
+    url: "https://www.nbn.org.il/nbnlsp/joining-the-israeli-army-tzav-rishon-first-notice-and-drafting/"
+    title: "Tzav Rishon (First Notice) and IDF Draft"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2023-03-30
+    fetched: 2026-12-09
+  - id: shivat_zion_idf_service
+    url: "https://shivatzion-support.freshdesk.com/en/support/solutions/articles/501000363245-idf-service-for-olim"
+    title: "IDF Service For Olim"
+    publisher: shivat_zion
+    kind: organization
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+  - id: shivat_zion_reserves
+    url: "https://shivatzion-support.freshdesk.com/en/support/solutions/articles/501000371385-idf-reserve-service-for-older-olim"
+    title: "IDF Reserve Service for Older Olim"
+    publisher: shivat_zion
+    kind: organization
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+fact_sources:
+  # F1, F2, F4, F6, F9 (army.md); law s.36A for the upper bound.
+  applies_if: [idf_olim_service_length, idf_olim_service_length_en, idf_bnei_mehagrim, law_defence_service, nbn_length_of_service, nbn_bnei_mehagrim, shivat_zion_idf_service]
+  timing: [nbn_length_of_service]
+  # F2, F3, F4, F5, F7, F8, F10.
+  steps: [idf_olim_service_length, idf_olim_service_length_en, law_defence_service, nbn_length_of_service, nbn_tzav_rishon]
+  documents: [nbn_length_of_service, nbn_bnei_mehagrim]
+  where: [nbn_length_of_service, nbn_tzav_rishon]
+  # F1, F6, F9; army_volunteer_older_olim F1-F3; law s.39 (mothers, pregnant women).
+  notes_if: [idf_olim_service_length, idf_olim_service_length_en, idf_bnei_mehagrim, law_defence_service, nbn_length_of_service, nbn_bnei_mehagrim, shivat_zion_idf_service, shivat_zion_reserves]

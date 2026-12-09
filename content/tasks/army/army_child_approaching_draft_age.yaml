@@ -1,0 +1,71 @@
+# Source notes: docs/research/army.md, army_child_approaching_draft_age (F1-F5).
+# For parents whose children, olim with them, reach draft age in Israel. Children who arrive at 18
+# or older get their own checklist. Children's ages from their birth year, measured on the day the
+# checklist is built (questions.md age table: "the child's age now").
+id: army_child_approaching_draft_age
+title:
+  en: "Your child is reaching draft age: what to expect"
+category: army
+summary:
+  en: "Children who come with you as olim are treated like Israeli-born teens for the army. From 16 and a half they are designated for service and can be called to register and for medical checks, and once they turn 18 the IDF can call them up. Prepare your child for the first IDF notice (tzav rishon)."
+steps:
+  - en: "From 16 and a half, an Israeli citizen or resident is designated for security service: your child may be called to register and to have medical checks."
+  - en: "Anyone who is an Israeli citizen or resident at 18 can be called up for regular service within 24 months of turning 18. NBN says olim who arrived at 17 or younger serve 32 months, whatever their family status."
+  - en: "From 17, with the written consent of a parent, a young person can ask to enlist early."
+  - en: "When the first IDF notice (tzav rishon) comes, the preparation is the same as for adult olim: the medical questionnaire, the personal area on the IDF recruitment site (mitgaisim.idf.il) and the documents to bring. See the IDF's guide to preparing for the tzav rishon."
+applies_if:
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    # 16 and a half: designated for service (law ss.1, 3); under 18 (children who arrive at 18+
+    # get their own checklist). From birth year only, so 16 stands for 16 1/2.
+    - { "some": [{ "var": "children_ages" }, { "and": [{ ">=": [{ "var": "" }, 16] }, { "<": [{ "var": "" }, 18] }] }] }
+age_on: today
+priority: important
+timing:
+  anchor: arrival
+  offset_days: { from: "TODO: when a teen living in Israel gets the tzav rishon (no fetched source gives the age)", to: "TODO: as from" }
+  hard_deadline: false
+requires: []
+documents: []
+verification: unverified
+verified_by: null
+last_verified: null
+notes_for_review:
+  - fact: timing
+    issue: "unknown: when Israeli teens get the tzav rishon; no IDF or Kol Zchut page fetched (TODO)"
+  - fact: steps
+    issue: "single source: 32 months for olim who arrived at 17 or younger (NBN only; by context men). The law gives the regular lengths to anyone called up at 18-26, which fits."
+    values:
+      - { value: "32 months whatever the family status", source: nbn_length_of_service }
+  - fact: applies_if
+    issue: "our reading: 16 1/2 is approximated as 16 from the birth year; borderline years show 'might apply'"
+sources:
+  - id: law_defence_service
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%91%D7%98%D7%97%D7%95%D7%9F"
+    title: "חוק שירות בטחון [נוסח משולב], התשמ\"ו-1986"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-09-27
+    fetched: 2026-12-09
+  - id: nbn_length_of_service
+    url: "https://www.nbn.org.il/nbnlsp/army-service-length-of-service-for-men-and-women/"
+    title: "Length of Service for Olim"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-07-13
+    fetched: 2026-12-09
+  - id: idf_tzav_rishon_prep
+    url: "https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/%D7%9B%D7%AA%D7%91%D7%95%D7%AA-%D7%A6%D7%99%D7%A8-%D7%94%D7%96%D7%9E%D7%9F/%D7%A6%D7%95-%D7%A8%D7%90%D7%A9%D7%95%D7%9F/%D7%90%D7%99%D7%9A-%D7%9C%D7%94%D7%AA%D7%9B%D7%95%D7%A0%D7%9F-%D7%9C%D7%A6%D7%95-%D7%94%D7%A8%D7%90%D7%A9%D7%95%D7%9F/"
+    title: "איך להתכונן לצו הראשון"
+    publisher: idf
+    kind: official
+    language: he
+    last_updated: 2021-11-01
+    fetched: 2026-12-09
+fact_sources:
+  # F1, F2 (law ss.1, 3, 20(a)(1)); F3 (NBN).
+  applies_if: [law_defence_service, nbn_length_of_service]
+  # F1-F4 (law ss.1, 3, 14, 20; NBN), F5 (IDF S5 for the tzav rishon steps).
+  steps: [law_defence_service, nbn_length_of_service, idf_tzav_rishon_prep]

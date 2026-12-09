@@ -1,0 +1,178 @@
+# Source notes: docs/research/army.md, army_tzav_rishon_after_aliyah (F1-F13); conflict C5.
+# Applies to olim drafted under the IDF policy (age of arrival 18-21, not married women, no
+# children) and to volunteers aged 22-27 (docs/content-inventory.md). Ages from birth_year only,
+# measured on arrival (questions.md age table); borderline years show "might apply".
+id: army_tzav_rishon_after_aliyah
+title:
+  en: "Answer your first IDF notice (tzav rishon)"
+category: army
+summary:
+  en: "If you are drafted, or volunteer, the IDF sends you a first notice (tzav rishon) inviting you to a recruitment office for interviews, tests and a medical check. The law does not allow a call-up in your first 6 months as a citizen or resident (unless you agree), and the IDF plans for olim to enlist about a year after they arrive. Prepare the medical questionnaire and your documents before the appointment."
+steps:
+  - en: "Keep the address on your Teudat Zehut up to date with the Population Authority: the notice is posted to that address. It also appears in your personal area on the IDF recruitment site (mitgaisim.idf.il), and may come by SMS and email."
+  - en: "When the notice arrives, note the date and time of your appointment and the personal code it gives you. Log in to your personal area with the code: fill in the data-verification questionnaire and upload medical documents and diagnoses. Later you will see your results there."
+  - en: "Fill in the first part of the medical questionnaire and have your family doctor fill in the rest (height, weight, blood pressure and pulse). It is valid for 3 months. Send it back signed as early as you can: NBN says within 14 days of receiving the notice, and the IDF says about two weeks before your appointment at the latest."
+  - en: "Recommended before the appointment: a urine test (valid 6 months) and an eye test through your health fund, a specialist's summary for any chronic condition, and uploading any learning or psychological assessments and ADHD prescriptions through the site."
+  - en: "On the day, bring the notice (on paper or on your phone), a valid ID (Teudat Zehut, Israeli passport, Israeli driving licence or Teudat Oleh), your parents' personal details, your foreign passport if you have one, and the signed medical questionnaire."
+  - en: "At the recruitment office you go through a data check and an interview (your Hebrew is assessed), psychotechnical tests (offered in English, Spanish, French and Russian), and a medical exam that sets your medical profile. NBN says a Hebrew score of 7 or more means you skip the Michve Alon Hebrew course, and that you can appeal your medical profile within 30 days with medical documents."
+  - en: "If you want to enlist before the usual one-year settling-in period, contact the IDF's overseas recruitment (Meitav) or Nefesh B'Nefesh's lone-soldier staff."
+  - en: "If your parents do not live in Israel, say at your first interview that you are a lone soldier (see the lone-soldier task)."
+applies_if:
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    - or:
+        # Drafted: age of arrival 18-21; married women are not drafted; married people with
+        # children are not drafted (IDF S2, S4; law s.39(a)). Mothers: law s.39(b).
+        - and:
+            - { ">=": [{ "var": "age" }, 18] }
+            - { "<=": [{ "var": "age" }, 21] }
+            - { "!": { "and": [{ "==": [{ "var": "sex" }, "female"] }, { "==": [{ "var": "marital_status" }, "married"] }] } }
+            - { "!": { "some": [{ "var": "children" }, true] } }
+        # Volunteers: age of arrival 22-27 (IDF S2, S3, S4).
+        - and:
+            - { ">=": [{ "var": "age" }, 22] }
+            - { "<=": [{ "var": "age" }, 27] }
+age_on: arrival
+priority: important
+timing:
+  anchor: arrival
+  # Law s.20(a)(2): no call-up in the first 6 months after becoming a citizen or resident after
+  # 18 (without consent); NBN S8: the notice comes 6-12 months after aliyah; IDF S2: enlistment
+  # after a year. The 182-365 day window for the notice is our reading of these.
+  offset_days: { from: 182, to: 365 }
+  hard_deadline: false
+requires: []
+documents: [doc_tzav_rishon_medical_questionnaire, doc_teudat_zehut_sefach]
+where:
+  office:
+    en: "The regional IDF recruitment office (lishkat giyus) nearest the address on your Teudat Zehut; the notice gives the date and time. Questions: 03-738-8888 or *3529 (NBN), or Meitav, 1111."
+  online_url: "https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/%D7%9B%D7%AA%D7%91%D7%95%D7%AA-%D7%A6%D7%99%D7%A8-%D7%94%D7%96%D7%9E%D7%9F/%D7%A6%D7%95-%D7%A8%D7%90%D7%A9%D7%95%D7%9F/%D7%90%D7%99%D7%9A-%D7%9C%D7%94%D7%AA%D7%9B%D7%95%D7%A0%D7%9F-%D7%9C%D7%A6%D7%95-%D7%94%D7%A8%D7%90%D7%A9%D7%95%D7%9F/"
+  appointment_required: true
+cost:
+  en: "NBN says travel to the appointment is free with a Rav-Kav if you upload the travel document in your personal area 48 hours before. TODO: whether the appointment itself has any fee (no source states it)."
+notes_if:
+  - when: { "in": [{ "var": "aliyah_basis" }, ["ezrach_oleh", "katin_chozer"]] }
+    text:
+      en: "As an ezrach oleh or katin chozer you don't need to go to a recruitment office straight after aliyah: the Ministry of Aliyah reports your arrival to the IDF, which decides whether you must serve (NBN)."
+  - when:
+      and:
+        - { ">=": [{ "var": "age" }, 22] }
+        - { "<=": [{ "var": "age" }, 27] }
+    text:
+      en: "At your age of arrival you are not drafted: this task applies only if you choose to volunteer."
+verification: unverified
+verified_by: null
+last_verified: null
+notes_for_review:
+  - fact: timing
+    issue: "our reading: no source gives a day count for the notice. The 182-365 day window combines the law (not before 6 months), NBN (notice 6-12 months after aliyah) and the IDF (enlistment after a year). NBN's newer page says the notice comes about 9 months after the Teudat Zehut is issued (single source)."
+    values:
+      - { value: "no call-up in the first 6 months; within 24 months", source: law_defence_service }
+      - { value: "notice 6-12 months after aliyah; enlistment 12-24 months after", source: nbn_tzav_rishon }
+      - { value: "notice about 9 months after the Teudat Zehut", source: nbn_length_of_service }
+      - { value: "enlistment after a year from first arrival", source: idf_olim_service_length }
+  - fact: steps
+    issue: "sources differ (C5): when to return the medical questionnaire; the step tells the user to meet both"
+    values:
+      - { value: "about two weeks before the appointment", source: idf_tzav_rishon_prep }
+      - { value: "within 14 days of receiving the notice", source: nbn_tzav_rishon }
+  - fact: steps
+    issue: "single source: notice by SMS / email and to the Teudat Zehut address (NBN); Hebrew score 7 and Michve Alon, test languages, 30-day profile appeal (NBN); early enlistment contacts (NBN, Shivat Zion)"
+  - fact: notes_if
+    issue: "single source: ezrach oleh / katin chozer reported to the IDF by the Ministry of Aliyah (NBN only)"
+  - fact: cost
+    issue: "single source (NBN) for free travel; appointment fee unknown (TODO)"
+  - fact: where
+    issue: "phone numbers 03-738-8888 / *3529 are NBN only; Meitav 1111 is NBN only"
+  - fact: applies_if
+    issue: "our reading: ages from birth year on the aliyah date, not the IDF's age of arrival; pregnancy is not asked (covered by army_notify_marriage_or_parenthood text)"
+sources:
+  - id: law_defence_service
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%91%D7%98%D7%97%D7%95%D7%9F"
+    title: "חוק שירות בטחון [נוסח משולב], התשמ\"ו-1986"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-09-27
+    fetched: 2026-12-09
+  - id: idf_olim_service_length
+    url: "https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/%D7%A8%D7%90%D7%A9%D7%99/%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%99%D7%99%D7%97%D7%95%D7%93%D7%99/%D7%9E%D7%A9%D7%9A-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%A2%D7%95%D7%9C%D7%99%D7%9D-%D7%97%D7%93%D7%A9%D7%99%D7%9D/"
+    title: "משך שירות עולים חדשים"
+    publisher: idf
+    kind: official
+    language: he
+    last_updated: 2023-11-14
+    fetched: 2026-12-09
+    translation_url: "https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/english/exclusive-service/the-duration-of-a-new-immigrants-military-service/"
+  - id: idf_olim_service_length_en
+    url: "https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/english/exclusive-service/the-duration-of-a-new-immigrants-military-service/"
+    title: "The Duration of a New Immigrant's Military Service"
+    publisher: idf
+    kind: official
+    language: en
+    last_updated: 2023-11-14
+    fetched: 2026-12-09
+    translation_url: "https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/%D7%A8%D7%90%D7%A9%D7%99/%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%99%D7%99%D7%97%D7%95%D7%93%D7%99/%D7%9E%D7%A9%D7%9A-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%A2%D7%95%D7%9C%D7%99%D7%9D-%D7%97%D7%93%D7%A9%D7%99%D7%9D/"
+  - id: idf_bnei_mehagrim
+    url: "https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/%D7%A8%D7%90%D7%A9%D7%99/%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%99%D7%99%D7%97%D7%95%D7%93%D7%99/%D7%91%D7%A0%D7%99-%D7%9E%D7%94%D7%92%D7%A8%D7%99%D7%9D-%D7%95%D7%91%D7%A0%D7%99-%D7%A9%D7%9C%D7%99%D7%97%D7%99%D7%9D/"
+    title: "בני מהגרים ובני שליחים"
+    publisher: idf
+    kind: official
+    language: he
+    last_updated: 2025-07-01
+    fetched: 2026-12-09
+  - id: idf_tzav_rishon_prep
+    url: "https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/%D7%9B%D7%AA%D7%91%D7%95%D7%AA-%D7%A6%D7%99%D7%A8-%D7%94%D7%96%D7%9E%D7%9F/%D7%A6%D7%95-%D7%A8%D7%90%D7%A9%D7%95%D7%9F/%D7%90%D7%99%D7%9A-%D7%9C%D7%94%D7%AA%D7%9B%D7%95%D7%A0%D7%9F-%D7%9C%D7%A6%D7%95-%D7%94%D7%A8%D7%90%D7%A9%D7%95%D7%9F/"
+    title: "איך להתכונן לצו הראשון"
+    publisher: idf
+    kind: official
+    language: he
+    last_updated: 2021-11-01
+    fetched: 2026-12-09
+  - id: nbn_length_of_service
+    url: "https://www.nbn.org.il/nbnlsp/army-service-length-of-service-for-men-and-women/"
+    title: "Length of Service for Olim"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-07-13
+    fetched: 2026-12-09
+  - id: nbn_tzav_rishon
+    url: "https://www.nbn.org.il/nbnlsp/joining-the-israeli-army-tzav-rishon-first-notice-and-drafting/"
+    title: "Tzav Rishon (First Notice) and IDF Draft"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2023-03-30
+    fetched: 2026-12-09
+  - id: shivat_zion_idf_service
+    url: "https://shivatzion-support.freshdesk.com/en/support/solutions/articles/501000363245-idf-service-for-olim"
+    title: "IDF Service For Olim"
+    publisher: shivat_zion
+    kind: organization
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+  - id: shivat_zion_first_notice
+    url: "https://shivatzion-support.freshdesk.com/en/support/solutions/articles/501000348791-idf-first-draft-notice"
+    title: "IDF First Draft Notice"
+    publisher: shivat_zion
+    kind: organization
+    language: en
+    last_updated: null
+    fetched: 2026-12-09
+fact_sources:
+  # Who is drafted / may volunteer (army_check_service_obligation F1, F2; law s.39).
+  applies_if: [idf_olim_service_length, idf_olim_service_length_en, idf_bnei_mehagrim, law_defence_service, nbn_length_of_service, shivat_zion_idf_service]
+  # F1, F2, F3.
+  timing: [law_defence_service, idf_olim_service_length, idf_olim_service_length_en, nbn_tzav_rishon, nbn_length_of_service, shivat_zion_idf_service]
+  # F4, F6, F7, F8, F9, F11.
+  steps: [idf_tzav_rishon_prep, nbn_tzav_rishon, nbn_length_of_service, shivat_zion_first_notice, shivat_zion_idf_service]
+  # F10.
+  documents: [idf_tzav_rishon_prep, nbn_tzav_rishon]
+  # F13 (office from the notice: IDF S5, NBN S6, S8).
+  where: [idf_tzav_rishon_prep, nbn_length_of_service, nbn_tzav_rishon]
+  # F12.
+  cost: [nbn_tzav_rishon]
+  # F5 (EO/KC); volunteers 22-27 (army_check_service_obligation F1).
+  notes_if: [nbn_tzav_rishon, idf_olim_service_length, nbn_length_of_service]

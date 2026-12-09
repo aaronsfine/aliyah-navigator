@@ -1,0 +1,122 @@
+# Source notes: docs/research/army.md, army_religious_exemption_women (F1-F8); conflict C6.
+# Shown to women who would be drafted (age of arrival 18-21, not married: IDF S2, S4; law s.39(a)).
+# The app never asks about religious observance (army.md "Questions needed"), so this task is
+# optional and its text says whom it is for. Ages from birth_year only, measured on arrival.
+id: army_religious_exemption_women
+title:
+  en: "Women: request an exemption from IDF service on religious grounds (if it applies to you)"
+category: army
+summary:
+  en: "The Defence Service Law exempts a woman from service if she declares that religious conviction prevents her from serving and that she keeps a religious way of life as the law defines it. If this applies to you, start soon after aliyah: the exemption takes a few months, and you should have it well before you would enlist. If it doesn't apply to you, skip this task."
+steps:
+  - en: "Check the conditions in the law: you declare in writing, before a judge or a dayan of a rabbinical court, that your religious conviction prevents you from serving, that you keep kosher at home and outside, and that you do not travel on Shabbat. If any of these stops being true within 24 months, you must tell the IDF at once."
+  - en: "You can start once you have a Teudat Zehut (the temporary one from the airport is enough). If you already hold an Israeli passport, NBN says you may apply before aliyah."
+  - en: "Go to a Rabbanut office (religious council or rabbinical court). Say that you do not wish to serve for religious reasons; there may be a short talk with a rabbi. You receive a signed declaration (hatzharah)."
+  - en: "Hand the declaration in at an IDF recruitment office. The IDF may invite you to an interview, and may refuse the declaration if it doubts that you live a religious life."
+  - en: "The exemption letter (ptor) comes by post. NBN says processing takes 2 to 3 months. Aim to have it at least 90 days before your enlistment date, or you may be drafted. If it hasn't arrived by the date of your first IDF notice (tzav rishon), you must still attend."
+  - en: "Keep the exemption letter: you need it to start sherut leumi (national service)."
+  - en: "The law also has a separate exemption for a woman who shows that reasons of conscience or a religious family way of life prevent her from serving, with an appeal to a committee. We found no source that explains how to apply for it."
+applies_if:
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    - { "==": [{ "var": "sex" }, "female"] }
+    # Women drafted under the IDF policy: age of arrival 18-21 (IDF S2, S4); married women are
+    # not drafted (IDF S2; law s.39(a)).
+    - { ">=": [{ "var": "age" }, 18] }
+    - { "<=": [{ "var": "age" }, 21] }
+    - { "in": [{ "var": "marital_status" }, ["partner_not_married", "no_partner"]] }
+age_on: arrival
+priority: optional
+timing:
+  anchor: arrival
+  # NBN S9, S10: 2-3 months' processing; have it before the tzav rishon and at least 90 days
+  # before enlistment. The tzav rishon comes from 6 months (law s.20(a)(2); NBN S8). The
+  # 0-182 day window is our reading of these.
+  offset_days: { from: 0, to: 182 }
+  hard_deadline: false
+requires: []
+documents: [doc_religious_exemption_declaration, doc_temporary_teudat_zehut]
+where:
+  office:
+    en: "A Rabbanut office (open 08:30-13:30, according to NBN) for the declaration, then an IDF recruitment office to hand it in. Check the status of your request on the IDF approvals portal (ishurim.prat.idf.il) or with Meitav, 1111."
+cost:
+  en: "A Rabbanut processing fee of 65 NIS (NBN, July 2026; an older NBN page says 45 NIS), paid only by Israeli credit or debit card, or online in advance."
+verification: unverified
+verified_by: null
+last_verified: null
+notes_for_review:
+  - fact: cost
+    issue: "sources disagree (C6, same publisher): the newer figure is shown; confirm on the gov.il Rabbanut payment page (unfetchable)"
+    values:
+      - { value: "65 NIS", source: nbn_religious_exemption }
+      - { value: "45 NIS", source: nbn_sherut_leumi }
+  - fact: steps
+    issue: "single publisher: the Rabbanut steps, the interview / refusal, the processing time and the passport-holder route are NBN only. The law says the declaration is made before a judge or a rabbinical-court dayan; NBN says 'Rabbanut'. The 1978 exemption regulations were not fetched."
+  - fact: timing
+    issue: "our reading: NBN only (2-3 months' processing; at least 90 days before enlistment). The 0-182 day window is ours."
+  - fact: documents
+    issue: "single source: the temporary Teudat Zehut is needed to start (NBN)"
+  - fact: where
+    issue: "single source: Rabbanut hours, the approvals portal and Meitav (NBN); gov.il branch list unfetchable"
+  - fact: applies_if
+    issue: "observance is not asked, so the task is shown as optional to all unmarried women in the age range; ages from birth year on the aliyah date"
+sources:
+  - id: law_defence_service
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%91%D7%98%D7%97%D7%95%D7%9F"
+    title: "חוק שירות בטחון [נוסח משולב], התשמ\"ו-1986"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-09-27
+    fetched: 2026-12-09
+  - id: idf_olim_service_length
+    url: "https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/%D7%A8%D7%90%D7%A9%D7%99/%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%99%D7%99%D7%97%D7%95%D7%93%D7%99/%D7%9E%D7%A9%D7%9A-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%A2%D7%95%D7%9C%D7%99%D7%9D-%D7%97%D7%93%D7%A9%D7%99%D7%9D/"
+    title: "משך שירות עולים חדשים"
+    publisher: idf
+    kind: official
+    language: he
+    last_updated: 2023-11-14
+    fetched: 2026-12-09
+    translation_url: "https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/english/exclusive-service/the-duration-of-a-new-immigrants-military-service/"
+  - id: idf_bnei_mehagrim
+    url: "https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/%D7%A8%D7%90%D7%A9%D7%99/%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%99%D7%99%D7%97%D7%95%D7%93%D7%99/%D7%91%D7%A0%D7%99-%D7%9E%D7%94%D7%92%D7%A8%D7%99%D7%9D-%D7%95%D7%91%D7%A0%D7%99-%D7%A9%D7%9C%D7%99%D7%97%D7%99%D7%9D/"
+    title: "בני מהגרים ובני שליחים"
+    publisher: idf
+    kind: official
+    language: he
+    last_updated: 2025-07-01
+    fetched: 2026-12-09
+  - id: nbn_tzav_rishon
+    url: "https://www.nbn.org.il/nbnlsp/joining-the-israeli-army-tzav-rishon-first-notice-and-drafting/"
+    title: "Tzav Rishon (First Notice) and IDF Draft"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2023-03-30
+    fetched: 2026-12-09
+  - id: nbn_religious_exemption
+    url: "https://www.nbn.org.il/sherut-leumi/idf-exemption-for-religious-reasons/"
+    title: "IDF Ptor (Exemption) for Religious Reasons"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-07-02
+    fetched: 2026-12-09
+  - id: nbn_sherut_leumi
+    url: "https://www.nbn.org.il/sherut-leumi/sherut-leumi-national-service/"
+    title: "Sherut Leumi: National Service"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2025-12-02
+    fetched: 2026-12-09
+fact_sources:
+  # Women 18-21 drafted, married women not (IDF S2, S4; law s.39(a)); the exemption (law s.40).
+  applies_if: [idf_olim_service_length, idf_bnei_mehagrim, law_defence_service, nbn_religious_exemption]
+  # F4; law s.20(a)(2) and NBN S8 for the earliest tzav rishon.
+  timing: [nbn_religious_exemption, nbn_sherut_leumi, law_defence_service, nbn_tzav_rishon]
+  # F1, F2 (law), F3, F4, F5, F8 (NBN).
+  steps: [law_defence_service, nbn_religious_exemption, nbn_sherut_leumi]
+  documents: [law_defence_service, nbn_religious_exemption, nbn_sherut_leumi]
+  where: [nbn_religious_exemption]
+  cost: [nbn_religious_exemption, nbn_sherut_leumi]
