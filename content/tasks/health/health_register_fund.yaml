@@ -41,9 +41,16 @@ notes_if:
   - when: { "some": [{ "var": "children_ages" }, { "<": [{ "var": "" }, 18] }] }
     text:
       en: "Children under 18 are not registered on their own: they are registered together with a parent. Bituach Leumi assigns a child to the fund of the parent who receives the child allowance."
-verification: source_checked
+verification: unverified
 verified_by: null
 last_verified: null
+notes_for_review:
+  - fact: notes_if
+    issue: "sources disagree (law wins): for people who received oleh status in Israel, the 90 days count from the status date (law, BTL) or from arrival (Kol Zchut). The note follows the law."
+    values:
+      - { value: "90 days from the day oleh status was received", source: nhi_law }
+      - { value: "90 days from the day oleh status was received", source: btl_registration_olim }
+      - { value: "90 days from arrival in Israel", source: kz_health_fund_registration }
 sources:
   - id: btl_olim_health_registration
     url: "https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/rishum.aspx"
