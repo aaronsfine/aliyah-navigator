@@ -13,12 +13,18 @@ applies_if:
     - { in: [self_employed, { var: work_situation }] }
 priority: critical
 timing:
-  anchor: arrival
-  offset_days: { from: 0, to: "TODO: 30 April (31 May) of the year after each tax year; the engine cannot express a yearly calendar date" }
+  # Income Tax Ordinance sec. 132 and NBN: the return for a tax year is due by 30 April of the next
+  # year (31 May for those who must file online). The checklist shows the first return, for the
+  # arrival year, with the earlier date; the window opens on 1 January of the filing year.
+  anchor: fixed_date
+  fixed_date: { month_day: "04-30", years_ahead: 1 }
+  offset_days: { from: -119, to: 0 }
   hard_deadline: true
 requires: [tax_open_business_file]
 documents: [doc_teudat_oleh]
 notes_if:
+  - when: { in: [self_employed, { var: work_situation }] }
+    text: { en: "The date shown is for your first return (for the year you arrived). A return is due every year by 30 April of the following year; if you must file online, the deadline is 31 May (Income Tax Ordinance sec. 132; NBN)." }
   - when:
       and:
         - { ">=": [{ var: arrival_date }, "2025-11-05"] }
@@ -97,7 +103,10 @@ notes_for_review:
   - fact: documents
     issue: "single source (Kol Zchut)"
   - fact: timing
-    issue: "the due date is yearly (30 April / 31 May of the next year, sec. 132) and the engine cannot place it, so the window end is TODO"
+    issue: "our placement: the checklist shows only the first return (for the arrival year), due 30 April of the next year; later years repeat. Those who must file online have until 31 May (the earlier date is shown)."
+    values:
+      - { value: "30 April of the following year", source: income_tax_ordinance }
+      - { value: "30 April of the following year", source: nbn_taxation_general }
   - fact: notes_if
     issue: "sources disagree on claiming the 2026 exemption during the year (conflict C2): circular 07/2026 allows lower advances on form 116ע; Kol Zchut says only after the year. The circular is followed"
     values:
