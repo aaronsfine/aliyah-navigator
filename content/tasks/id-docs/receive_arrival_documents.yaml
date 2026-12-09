@@ -6,7 +6,7 @@ summary:
   en: "When you land, the Ministry of Aliyah and Integration and the Population Authority give you your first Israeli documents. Check that you leave the airport with all of them."
 steps:
   - en: "At the Ministry of Aliyah and Integration desk at the airport, collect your Teudat Oleh (the booklet that shows your oleh benefits)."
-  - en: "Collect your temporary Teudat Zehut with its address appendix (sefach). It is valid for 3 months; you must apply for your biometric Teudat Zehut before it runs out."
+  - en: "Collect your temporary Teudat Zehut with its address appendix (sefach). It is valid for 3 months (the Population Authority; the Ministry of Aliyah's older 2023 guide says 9 months); you must apply for your biometric Teudat Zehut before it runs out."
   - en: "Collect the health-fund (kupat cholim) registration form, the form for your future Israeli bank account, and your first absorption basket (sal klita) payment if you are eligible for it."
   - en: "If you arrived with a group and did not get a temporary Teudat Zehut at the airport, book an appointment at a Population and Immigration Authority bureau to get it and to register for your biometric card."
 applies_if:
@@ -32,6 +32,26 @@ verification: unverified
 verified_by: null
 last_verified: null
 sources:
+  - id: gov_population_biometric_id
+    # Read in a browser by a separate session at the owner's request (docs/research/gov-il-pass-2.md).
+    url: "https://www.gov.il/he/service/biometric_smart_id_request"
+    title: "Biometric ID card: first card for olim, and first card at 16 (Population and Immigration Authority, Hebrew)"
+    publisher: gov_population
+    kind: official
+    language: he
+    last_updated: 2025-04-10
+    fetched: 2026-12-09
+  - id: moia_guide_new_immigrant_2023
+    # 9th edition (2023). The content owner downloaded the PDF from gov.il in his own browser and a
+    # separate session read it at his request (docs/research/gov-il-pass-3.md). Older than most
+    # sources: used only where newer sources agree; where it disagrees, the newer source wins.
+    url: "https://www.gov.il/BlobFolder/generalpage/information_olim_tuota/he/guide-for-the-new-immigrant-HE.PDF"
+    title: "Guide for the New Immigrant, 9th edition, 2023 (Ministry of Aliyah and Integration, Hebrew)"
+    publisher: gov_aliyah
+    kind: official
+    language: he
+    last_updated: 2023-11-08
+    fetched: 2026-12-09
   - id: kz_tz_issue
     url: "https://www.kolzchut.org.il/he/%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%95%D7%97%D7%99%D7%93%D7%95%D7%A9_%D7%A9%D7%9C_%D7%AA%D7%A2%D7%95%D7%93%D7%AA_%D7%96%D7%94%D7%95%D7%AA"
     title: "הוצאה וחידוש של תעודת זהות"
@@ -75,16 +95,11 @@ sources:
 fact_sources:
   applies_if: [nbn_first_steps, nbn_glossary, kz_tz_issue]
   timing: [nbn_first_steps, kz_tz_issue]
-  steps: [nbn_first_steps, nbn_teudat_zehut, kz_tz_issue]
-  documents: [nbn_first_steps, nbn_glossary, kz_tz_issue]
-  where: [nbn_first_steps, nbn_glossary]
+  steps: [nbn_first_steps, nbn_teudat_zehut, kz_tz_issue, moia_guide_new_immigrant_2023, gov_population_biometric_id]
+  documents: [nbn_first_steps, nbn_glossary, kz_tz_issue, moia_guide_new_immigrant_2023]
+  where: [nbn_first_steps, nbn_glossary, moia_guide_new_immigrant_2023]
   notes_if: [nbn_first_steps, nbn_glossary, nbn_kc_guide]
 notes_for_review:
-  - fact: steps
-    issue: "single source: the list of airport documents (Teudat Oleh, health-fund form, bank form, first sal klita payment) is NBN only; Kol Zchut confirms only the 3-month temporary Teudat Zehut and the bureau appointment for group arrivals. The MoIA guidebooks (gov.il PDFs) could not be fetched."
-    values:
-      - { value: "Teudat Oleh, temporary TZ valid 3 months, health-fund form, first sal klita payment, bank-account form", source: nbn_first_steps }
-      - { value: "temporary TZ valid 3 months for olim registered at the airport", source: kz_tz_issue }
   - fact: applies_if
     issue: "single source: the differences for ezrach oleh and katin chozer (Teudat Zakaut, no temporary TZ at the airport) are NBN only; the MoIA definitions page could not be fetched"
   - fact: notes_if
@@ -92,7 +107,13 @@ notes_for_review:
     values:
       - { value: "EO/KC get a Teudat Zakaut and no temporary TZ at the airport", source: nbn_first_steps }
       - { value: "KC on NBN group/charter flights do get a temporary TZ", source: nbn_kc_guide }
-  - fact: where
-    issue: "single source: Ministry of Aliyah desk at the airport (NBN only)"
   - fact: timing
     issue: "the window (day 0) is our reading of 'on arrival'; no source gives a number of days"
+  - fact: steps
+    resolved: true
+    rule: newer_wins
+    shown_in: steps
+    issue: "ID-10, how long the temporary Teudat Zehut is valid: 3 months (Population Authority service page, 2025-04-10; Kol Zchut) vs 9 months (Ministry of Aliyah guide, 2023). The newer page is followed"
+    values:
+      - { value: "3 months", source: gov_population_biometric_id }
+      - { value: "9 months", source: moia_guide_new_immigrant_2023 }

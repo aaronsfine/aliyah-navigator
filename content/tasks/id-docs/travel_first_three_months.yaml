@@ -100,6 +100,9 @@ fact_sources:
   notes_if: [piba_procedure_3_3_0001, kz_passport_olim, ja_aliyah_en, ja_aliyah_he, nbn_passport, nbn_first_steps]
 notes_for_review:
   - fact: timing
+    resolved: true
+    rule: law_wins
+    shown_in: notes_if
     issue: "sources disagree on how long an oleh may travel on the foreign passport; the earliest limit (3 months, written as 90 days) is shown, with the later dates in notes_if"
     values:
       - { value: "Israeli document needed after 3 months; exit approval reusable until 110 days from aliyah", source: piba_procedure_3_3_0001 }

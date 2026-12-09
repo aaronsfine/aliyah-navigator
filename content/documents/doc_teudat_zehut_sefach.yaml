@@ -2,7 +2,7 @@ id: doc_teudat_zehut_sefach
 title:
   en: "Biometric Teudat Zehut with address appendix (sefach)"
 how_to_obtain:
-  en: "Everyone living in Israel aged 16 or over must hold a Teudat Zehut; under 16 it is optional, with a parent's consent. Olim registered at the airport get a temporary card valid for 3 months and apply for the biometric card during that time. Book an appointment at any Population and Immigration Authority bureau (online through GoVisit or by phone at *3450). Each person attends in person; a driving licence is not accepted as ID there. Your photo and two fingerprints are taken; keeping your fingerprints in the database is optional (Kol Zchut). Your first card is free; replacing a lost, stolen or damaged card costs 145 NIS (2026). The card is valid for 10 years (Kol Zchut). It is delivered to your registered address and handed over against the delivery code given at the bureau (the Population Authority says by Israel Post registered mail, or the nearest post office if no one is home); it arrives activated. The sefach is the appendix that shows your address and your children. After you report a change of address you get a new one within 5 business days, and it can also be downloaded from the Population Authority website."
+  en: "Everyone living in Israel aged 16 or over must hold a Teudat Zehut; under 16 it is optional, with a parent's consent. Olim registered at the airport get a temporary card valid for 3 months and apply for the biometric card during that time. Book an appointment at any Population and Immigration Authority bureau (online through GoVisit or by phone at *3450). Each person attends in person; a driving licence is not accepted as ID there. Your photo and two fingerprints are taken; keeping your fingerprints in the database is optional (Kol Zchut). Your first card is free; replacing a lost, stolen or damaged card costs 145 NIS (2026). The card is valid for 10 years (Kol Zchut). It is delivered to your registered address and handed over against the delivery code given at the bureau (the Population Authority says by Israel Post registered mail, or the nearest post office if no one is home); it arrives activated. NBN's page also mentions collecting it at a bureau. The sefach is the appendix that shows your address and your children. After you report a change of address you get a new one within 5 business days, and it can also be downloaded from the Population Authority website."
 apostille_needed: not_applicable
 translation_needed: not_applicable
 verification: unverified
@@ -87,10 +87,13 @@ fact_sources:
   how_to_obtain: [gov_population_biometric_id, gov_population_fees, law_population_registry, kz_tz_get, kz_tz_issue, kz_address_change, kz_kindergarten_registration, nbn_teudat_zehut, nbn_first_steps]
 notes_for_review:
   - fact: how_to_obtain
+    resolved: true
+    rule: newer_wins
+    shown_in: how_to_obtain
     issue: "sources disagree on delivery: NBN's page also says pickup at a bureau; the Population Authority and Kol Zchut (delivery to the address with a code) are shown"
     values:
-      - { value: "Israel Post registered mail to the address, with a delivery code", source: gov_population_biometric_id }
       - { value: "courier to the registered address, handed over with a code", source: kz_tz_issue }
+      - { value: "Israel Post registered mail to the address, with a delivery code", source: gov_population_biometric_id }
       - { value: "courier in 7-10 business days, but elsewhere on the same page pickup at a bureau within 10 business days", source: nbn_teudat_zehut }
   - fact: how_to_obtain
     issue: "single source: 10-year validity and optional fingerprint storage (Kol Zchut only)"

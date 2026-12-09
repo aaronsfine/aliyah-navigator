@@ -2,13 +2,24 @@ id: doc_temporary_teudat_zehut
 title:
   en: "Temporary Teudat Zehut (from the airport)"
 how_to_obtain:
-  en: "Olim who are registered at the airport get a temporary Teudat Zehut there, with an address appendix (sefach). There is no charge for it. It is valid for 3 months, and you must apply for your biometric Teudat Zehut before it runs out. If you arrived in a group and did not get one at the airport, book an appointment at a Population and Immigration Authority bureau to get it. According to NBN, ezrach oleh, katin chozer and former A-1 holders do not get one at the airport, except katin chozer on NBN group or charter flights."
+  en: "Olim who are registered at the airport get a temporary Teudat Zehut there, with an address appendix (sefach). There is no charge for it. It is valid for 3 months (the Population Authority; the Ministry of Aliyah's older 2023 guide says 9 months), and you must apply for your biometric Teudat Zehut before it runs out. If you arrived in a group and did not get one at the airport, book an appointment at a Population and Immigration Authority bureau to get it. According to NBN, ezrach oleh, katin chozer and former A-1 holders do not get one at the airport, except katin chozer on NBN group or charter flights."
 apostille_needed: not_applicable
 translation_needed: not_applicable
 verification: unverified
 verified_by: null
 last_verified: null
 sources:
+  - id: moia_guide_new_immigrant_2023
+    # 9th edition (2023). The content owner downloaded the PDF from gov.il in his own browser and a
+    # separate session read it at his request (docs/research/gov-il-pass-3.md). Older than most
+    # sources: used only where newer sources agree; where it disagrees, the newer source wins.
+    url: "https://www.gov.il/BlobFolder/generalpage/information_olim_tuota/he/guide-for-the-new-immigrant-HE.PDF"
+    title: "Guide for the New Immigrant, 9th edition, 2023 (Ministry of Aliyah and Integration, Hebrew)"
+    publisher: gov_aliyah
+    kind: official
+    language: he
+    last_updated: 2023-11-08
+    fetched: 2026-12-09
   - id: gov_population_biometric_id
     # Read in a browser by a separate session at the owner's request (docs/research/gov-il-pass-2.md).
     url: "https://www.gov.il/he/service/biometric_smart_id_request"
@@ -51,9 +62,17 @@ sources:
     last_updated: 2026-11-16
     fetched: 2026-12-09
 fact_sources:
-  how_to_obtain: [gov_population_biometric_id, kz_tz_issue, nbn_teudat_zehut, nbn_first_steps, nbn_glossary]
+  how_to_obtain: [gov_population_biometric_id, kz_tz_issue, nbn_teudat_zehut, nbn_first_steps, nbn_glossary, moia_guide_new_immigrant_2023]
 notes_for_review:
   - fact: how_to_obtain
     issue: "single source: who does not get one at the airport (ezrach oleh, katin chozer, former A-1) is NBN only"
     values:
       - { value: "no temporary Teudat Zehut at the airport for ezrach oleh, katin chozer and former A-1", source: nbn_first_steps }
+  - fact: how_to_obtain
+    resolved: true
+    rule: newer_wins
+    shown_in: how_to_obtain
+    issue: "ID-10, how long the temporary Teudat Zehut is valid: 3 months (Population Authority service page, 2025-04-10; Kol Zchut) vs 9 months (Ministry of Aliyah guide, 2023). The newer page is followed"
+    values:
+      - { value: "3 months", source: gov_population_biometric_id }
+      - { value: "9 months", source: moia_guide_new_immigrant_2023 }

@@ -4,7 +4,9 @@ title:
 how_to_obtain:
   en: "Bring the original birth certificate, showing the names of both your parents. You are asked for it when you make aliyah, including from within Israel, and at your biometric Teudat Zehut appointment. Foreign documents need an apostille (or authentication by the Israeli mission); the Population Authority says birth certificates from former Soviet Union countries issued up to 1998 need none. Whether you need a translation depends on the procedure: for a status change in Israel the Population Authority asks for a notarized translation unless the document is in Hebrew or Arabic; to register a child born abroad, Kol Zchut says you need the child's original, authenticated certificate, with a translation unless it is in Hebrew, English or Arabic."
 apostille_needed: true
-translation_needed: "TODO: depends on the procedure: status change in Israel needs a notarized translation unless Hebrew or Arabic (Population Authority); registering a child born abroad, not if English (Kol Zchut); aliyah through the Jewish Agency, not stated"
+translation_needed: depends
+translation_condition:
+  en: "For a status change in Israel, the Population Authority asks for a notarized translation unless the certificate is in Hebrew or Arabic. For registering a child born abroad, Kol Zchut says English is accepted too. No source we read says what the Jewish Agency asks for when you make aliyah from abroad: ask the Jewish Agency."
 verification: unverified
 verified_by: null
 last_verified: null
@@ -80,9 +82,10 @@ sources:
 fact_sources:
   how_to_obtain: [gov_population_status_change, gov_population_biometric_id, nbn_a1, ja_aliyah_en, ja_aliyah_he, kz_tz_issue, nbn_teudat_zehut, kz_child_born_abroad]
   apostille_needed: [gov_population_status_change, nbn_a1, ja_aliyah_en, ja_aliyah_he, nbn_teudat_zehut]
+  translation_needed: [gov_population_status_change, kz_child_born_abroad]
 notes_for_review:
   - fact: translation_needed
-    issue: "sources differ by procedure: notarized translation unless Hebrew or Arabic for a status change in Israel; English accepted for registering a child born abroad; nothing stated for aliyah through the Jewish Agency"
+    issue: "the condition differs by procedure and each rests on one publisher: a notarized translation unless Hebrew or Arabic for a status change in Israel (Population Authority); English also accepted for registering a child born abroad (Kol Zchut); nothing stated for aliyah through the Jewish Agency"
     values:
       - { value: "notarized translation unless in Hebrew or Arabic (status change)", source: gov_population_status_change }
       - { value: "translation needed unless in Hebrew, English or Arabic (child born abroad)", source: kz_child_born_abroad }

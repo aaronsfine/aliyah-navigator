@@ -6,7 +6,7 @@ category: id-docs
 summary:
   en: "From one year after aliyah you can apply for an Israeli passport instead of a teudat maavar. Which document you get, and for how long, depends on how much of the time since aliyah you spent in Israel."
 steps:
-  - en: "Between 1 and 5 years after aliyah: if you were in Israel for at least 60% of the time since aliyah, you get a 5-year passport; otherwise a 5-year teudat maavar. If that test is not met but you were in Israel for 60% of the year before you apply, you get a 5-year passport, and your presence is checked again later."
+  - en: "Between 1 and 5 years after aliyah: if you were in Israel for at least 60% of the time since aliyah, you get a 5-year passport; otherwise a 5-year teudat maavar. If that test is not met but you were in Israel for 60% of the year before you apply, you get a 5-year passport, and your presence is checked again later. NBN describes it differently (a 1-year passport after a full year in Israel, with the 60% counted over the first year); the Population Authority's procedure is followed here."
   - en: "After 5 years: if you were in Israel for 36 of the last 60 months, you get a 10-year passport with no further checks. Otherwise you get a 5-year teudat maavar, or a 5-year passport if you were in Israel for 60% of the last year."
   - en: "If you made aliyah with your spouse and minor children, they live in Israel as Israeli citizens, and you work abroad, you can get a 5-year passport."
   - en: "You may choose a teudat maavar instead of a passport."
@@ -87,12 +87,18 @@ fact_sources:
   cost: [gov_population_fees, kz_biometric_passport]
 notes_for_review:
   - fact: steps
+    resolved: true
+    rule: law_wins
+    shown_in: steps
     issue: "sources disagree on the passport for an oleh who does not meet the 60% test (conflict C3); the procedure is used"
     values:
       - { value: "5-year passport if in Israel 60% of the year before applying, re-checked later", source: piba_procedure_3_3_0001 }
       - { value: "same as the procedure", source: kz_passport_olim }
       - { value: "1-year passport after a full consecutive year", source: nbn_passport }
   - fact: steps
+    resolved: true
+    rule: law_wins
+    shown_in: steps
     issue: "sources disagree on the basis of the 60% test (conflict C4); the procedure is used"
     values:
       - { value: "60% of the time from aliyah to the application", source: piba_procedure_3_3_0001 }

@@ -11,7 +11,7 @@ summary:
 steps:
   - en: "Book an appointment at any Population and Immigration Authority bureau, online through GoVisit or by phone at *3450."
   - en: "Your child must go in person (a first-degree relative may apply instead only if your child is ill or disabled). If no parent comes, they bring the original Teudat Zehut of a parent in which they are listed, or their own valid Israeli passport."
-  - en: "A parent's consent is not needed for the card itself. It is needed only if your child's fingerprints are to be stored in the biometric database: then a parent comes and signs form MR39 with your child. Without storage, the fingerprints are kept only on the card's chip."
+  - en: "A parent's consent is not needed for the card itself. It is needed only if your child's fingerprints are to be stored in the biometric database: then a parent comes and signs form MR39 with your child. Without storage, the fingerprints are kept only on the card's chip. (NBN says a parent always comes with a 16- or 17-year-old, and both if the parents are not married; the Population Authority's procedure and Kol Zchut don't require that.)"
   - en: "At the bureau your child fills in the application (form MR41) and form MR42; a first card cannot be requested at a self-service station. Their photo and fingerprints are taken there."
   - en: "The card is delivered to your registered address and handed over in person against the delivery code given at the bureau (the Population Authority says by Israel Post registered mail, or the nearest post office if no one is home). At delivery your child shows a parent's Teudat Zehut with the sefach that lists them. The card arrives activated."
 applies_if:
@@ -121,8 +121,13 @@ notes_for_review:
   - fact: timing
     issue: "no source gives a deadline for a minor's first card (law s.24, the ID validity regulations, procedure 2.18.0001, Kol Zchut and NBN are all silent); the 0-90 day window borrows the 3-month validity of the adult temporary card (Kol Zchut, NBN). A 16- or 17-year-old arriving as an oleh may be in the new-oleh flow (temporary card at the airport, procedure 2.18.0002), which was not fetched."
   - fact: steps
-    issue: "the procedure used (2.18.0001) is the 2021 version from an open-data mirror; its validity rule is already outdated (C8). The gov.il service page (gov-il pass 2) agrees on attendance and documents but does not mention fingerprint storage or forms MR39/MR41/MR42. C7 is resolved by it (the minor attends; a parent only for fingerprint storage), with Kol Zchut (2026) in agreement; NBN's 'one parent always, both if not married' is not followed."
+    resolved: true
+    rule: law_wins
+    shown_in: steps
+    issue: "C7, who attends a minor's first card: the Population Authority procedure 2.18.0001 (the minor attends; a parent only for fingerprint storage) is followed, with Kol Zchut (2026) agreeing; NBN's 'one parent always, both if not married' is not followed"
     values:
       - { value: "the minor attends; a parent comes only to consent to fingerprint storage", source: piba_procedure_first_tz }
       - { value: "a parent must come if the fingerprints are to be stored", source: kz_tz_issue }
       - { value: "one parent always attends with a 16-17-year-old; both if the parents are not married", source: nbn_teudat_zehut }
+  - fact: steps
+    issue: "the procedure used (2.18.0001) is the 2021 version from an open-data mirror; its validity rule is already outdated (C8). The gov.il service page (gov-il pass 2) agrees on attendance and documents but does not mention fingerprint storage or forms MR39/MR41/MR42"

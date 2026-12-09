@@ -4,7 +4,9 @@ title:
 how_to_obtain:
   en: "This is evidence that you are Jewish, or that you are the child, grandchild or spouse of a Jew, or the spouse of a Jew's child or grandchild, as the Law of Return defines it. If you make aliyah from abroad, you give it to the Jewish Agency; if you are already in Israel, you file directly with the Population and Immigration Authority, with the original documents. The Population Authority also asks for it at your first biometric Teudat Zehut appointment. Foreign documents need an apostille (or authentication by the Israeli mission). For a status change in Israel the Population Authority also asks for a notarized translation unless a document is in Hebrew or Arabic."
 apostille_needed: true
-translation_needed: "TODO: depends on the procedure: status change in Israel needs a notarized translation unless Hebrew or Arabic (Population Authority, single publisher); aliyah through the Jewish Agency, not stated"
+translation_needed: depends
+translation_condition:
+  en: "For a status change in Israel, the Population Authority asks for a notarized translation unless a document is in Hebrew or Arabic. No source we read says what the Jewish Agency asks for when you make aliyah from abroad: ask the Jewish Agency."
 verification: unverified
 verified_by: null
 last_verified: null
@@ -73,6 +75,7 @@ sources:
 fact_sources:
   how_to_obtain: [gov_population_status_change, gov_population_biometric_id, law_return, ja_aliyah_he, ja_aliyah_en, nbn_a1, kz_tz_issue]
   apostille_needed: [gov_population_status_change, nbn_a1, ja_aliyah_en]
+  translation_needed: [gov_population_status_change]
 notes_for_review:
   - fact: how_to_obtain
     issue: "missing: which documents count as proof is not listed in any fetched source (the Population Authority page says only 'original documents proving eligibility')"
@@ -81,3 +84,5 @@ notes_for_review:
     values:
       - { value: "child, grandchild, spouse, spouse of child or grandchild (s.4A)", source: law_return }
       - { value: "adds widows and widowers", source: ja_aliyah_en }
+  - fact: translation_needed
+    issue: "single publisher: the status-change rule (notarized translation unless Hebrew or Arabic) is the Population Authority only; what the Jewish Agency asks for when making aliyah from abroad is not stated in any fetched source"

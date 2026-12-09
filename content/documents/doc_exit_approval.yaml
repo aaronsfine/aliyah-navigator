@@ -2,7 +2,7 @@ id: doc_exit_approval
 title:
   en: "Exit approval (ishur yetzia) for travelling on your foreign passport"
 how_to_obtain:
-  en: "In your first 3 months after aliyah you may leave Israel on your foreign passport with an exit approval. Get it at a Population and Immigration Authority bureau (NBN says no appointment is needed at your local bureau), or have it approved by border control. The approval can be used again until 110 days after your aliyah. After 3 months you must travel on an Israeli document such as a teudat maavar. NBN reports a temporary relief that lets Israeli citizens without a valid Israeli passport travel on a valid foreign passport without an exit approval, but gives two different end dates (30 September 2026 and 31 December 2026); check with the Population Authority before you rely on it."
+  en: "In your first 3 months after aliyah you may leave Israel on your foreign passport with an exit approval. Get it at a Population and Immigration Authority bureau (NBN says no appointment is needed at your local bureau), or have it approved by border control. The approval can be used again until 110 days after your aliyah (NBN gives up to 120 days). After 3 months you must travel on an Israeli document such as a teudat maavar. NBN reports a temporary relief that lets Israeli citizens without a valid Israeli passport travel on a valid foreign passport without an exit approval, but gives two different end dates (30 September 2026 and 31 December 2026); check with the Population Authority before you rely on it."
 apostille_needed: not_applicable
 translation_needed: not_applicable
 verification: unverified
@@ -69,6 +69,9 @@ notes_for_review:
       - { value: "through 2026-12-31 (one paragraph) and through 2026-09-30 (another paragraph)", source: nbn_passport }
       - { value: "through 2026-09-30", source: nbn_first_steps }
   - fact: how_to_obtain
+    resolved: true
+    rule: law_wins
+    shown_in: how_to_obtain
     issue: "sources disagree on the window; the procedure is used (3 months, approval valid to day 110)"
     values:
       - { value: "approval valid until 110 days from aliyah; Israeli document needed after 3 months", source: piba_procedure_3_3_0001 }
