@@ -38,6 +38,9 @@ fact_sources:
   how_to_obtain: [tax_circular_07_2026, kz_olim_income_exemption, tax_olim_sheet]
 notes_for_review:
   - fact: how_to_obtain
+    resolved: true
+    rule: law_wins
+    shown_in: how_to_obtain
     issue: "sources disagree: whether the exemption can be claimed during the year"
     values:
       - { value: "during the year on form 116ע (tax coordination or lower advances), or in the annual return", source: tax_circular_07_2026 }

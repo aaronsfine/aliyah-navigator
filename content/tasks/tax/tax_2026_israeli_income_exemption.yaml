@@ -6,7 +6,7 @@ category: tax
 summary: { en: "A temporary law exempts olim who first became Israeli residents between 5 November 2025 and 10 February 2027 from income tax on their Israeli salary or business income for 2026-2030, up to yearly caps. The dates are a condition on when you arrived, not a deadline for doing anything. You can claim the exemption during the year on form 116ע, or after the year ends." }
 steps:
   - { en: "Check that you qualify: you first became an Israeli resident (moved your centre of life to Israel) between 5 November 2025 and 10 February 2027, and you have income from salary or from a business. Passive income such as interest, dividends, rent or capital gains is not covered." }
-  - { en: "To get the exemption during the year, file form 116ע with your assessing office (pkid shuma): as an employee to ask for tax coordination (tiyum mas), or as a self-employed person to ask for lower advance payments. Attach your Teudat Oleh, payslips or income statements from all your employers and payers, and a printout from the Tax Authority's days-in-Israel simulator, which you fill in from your Population Authority record of entries and exits." }
+  - { en: "To get the exemption during the year, file form 116ע with your assessing office (pkid shuma): as an employee to ask for tax coordination (tiyum mas), or as a self-employed person to ask for lower advance payments. Attach your Teudat Oleh, payslips or income statements from all your employers and payers, and a printout from the Tax Authority's days-in-Israel simulator, which you fill in from your Population Authority record of entries and exits. Kol Zchut says instead that the exemption can only be claimed after the tax year; the Tax Authority's circular allows it during the year." }
   - { en: "The amount you can get through the year is limited: NIS 300,000 a year if you are not registered as someone who must file a return, NIS 500,000 if you are (both reduced for the part of 2026 you were not resident). Claim anything above that in your annual return." }
   - { en: "If you don't claim during the year, or for whatever is left, claim the exemption in your annual tax return or in a refund request after the tax year ends. The part for income from a relative can only be claimed in the annual return." }
   - { en: "To use the in-year route you must pass a test of days spent in Israel in earlier years. If you don't, you can still claim in the annual return by showing that your centre of life moved to Israel during the qualifying period." }
@@ -140,6 +140,9 @@ fact_sources:
   notes_if: [olim_encouragement_law_2026, gov_tax_extension_notice, gov_tax_olim_guide, gov_aliyah_tax_reform, tax_circular_07_2026, kz_olim_income_exemption, tax_olim_sheet, nbn_tax_update_2026]
 notes_for_review:
   - fact: steps
+    resolved: true
+    rule: law_wins
+    shown_in: steps
     issue: "sources disagree on how to claim (conflict C2). The circular (the Tax Authority's own procedure) is followed"
     values:
       - { value: "during the year on form 116ע (tax coordination / lower advances), or in the annual return", source: tax_circular_07_2026 }
