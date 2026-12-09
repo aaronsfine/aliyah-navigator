@@ -1,6 +1,6 @@
 id: regulated_profession
 order: 10
-text: { en: "Do you work in a profession that needs an Israeli licence? Select all that apply." }
+text: { en: "Do you work in a profession that needs an Israeli license? Select all that apply." }
 help: { en: "Optional." }
 type: multi
 required: false

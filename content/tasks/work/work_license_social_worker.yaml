@@ -3,10 +3,10 @@
 id: work_license_social_worker
 title: { en: "Register as a social worker" }
 category: work
-summary: { en: "You may not work as a social worker in Israel until you are listed in the Register of Social Workers. A foreign social work degree counts if the minister recognises the institution and the degree, or if your foreign diploma lets you work or register as a social worker in that country." }
+summary: { en: "You may not work as a social worker in Israel until you are listed in the Register of Social Workers. A foreign social work degree counts if the minister recognizes the institution and the degree, or if your foreign diploma lets you work or register as a social worker in that country." }
 steps:
-  - { en: "Fill in the application and the consent for a criminal-record check." }
-  - { en: "Prepare your ID with its addendum (or your passport with your visa), proof of about 850 hours of fieldwork, a copy of your diploma notarised in Israel, and your transcripts. English documents need no translation." }
+  - { en: "Fill out the application and the consent for a criminal-record check." }
+  - { en: "Prepare your ID with its addendum (or your passport with your visa), proof of about 850 hours of fieldwork, a copy of your diploma notarized in Israel, and your transcripts. English documents need no translation." }
   - { en: "Expect about 2 to 4 weeks for well-known universities and about 4 months for others." }
 applies_if:
   and:

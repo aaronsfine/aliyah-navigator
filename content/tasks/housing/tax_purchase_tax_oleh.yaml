@@ -34,12 +34,17 @@ cost:
 notes_if:
   - when: true
     text: { en: "Compulsory army or national service is not counted in the 7 years. For an apartment still being built, your aliyah can be up to 3 years after the purchase if you received your aliyah approval within a year of it." }
-  - when: true
+  - source_note: true
+    when: true
     text: { en: "Sources disagree on whether you must live in the home: Kol Zchut says the oleh rate is for a home you will live in, while an NBN guest article says that since 15 August 2024 it can also be an apartment you won't live in, as long as it is your only one. Ask the Real Estate Taxation office before you rely on either." }
-  - when: { "in": [{ "var": "aliyah_basis" }, ["ezrach_oleh", "katin_chozer"]] }
+  - source_note: true
+    when: { "in": [{ "var": "aliyah_basis" }, ["ezrach_oleh", "katin_chozer"]] }
     text: { en: "For purchase tax, the regulations define an oleh by an oleh visa, an oleh certificate or an A/1 visa, and no source says whether an ezrach oleh or katin chozer qualifies. Check with the Real Estate Taxation office before you count on the reduced rate." }
   - when: true
     text: { en: "Some people on a second stay in Israel also count as olim here, if their first stay was on an A/1 visa for regular army service, study or as a visiting lecturer or expert and they did not use the benefit then." }
+# Dates in the text that are meant to be in the past (a rule's start, a page's update date, a
+# cohort cut-off, last year's season); npm run validate warns about any other past date.
+historical_dates: ["15 August 2024"]
 verification: unverified
 verified_by: null
 last_verified: null

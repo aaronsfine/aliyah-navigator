@@ -24,17 +24,42 @@ export function localToday(now: Date = new Date()): string {
   return `${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}`;
 }
 
-/** "in 3 days", "today", "5 days ago". */
+/** Day counts above this are shown as a rough span or a month ("about 3 months", "Jan 2037"). */
+export const EXACT_DAYS_UP_TO = 60;
+
+/** "Jan 2037". */
+export function formatMonth(iso: string): string {
+  const [y, m] = iso.split("-").map(Number);
+  return `${MONTHS[m! - 1]} ${y}`;
+}
+
+/** A length of time: "12 days" up to EXACT_DAYS_UP_TO, then "about 3 months", "about 1 year", "about 10 years". */
+export function roughSpan(days: number): string {
+  const d = Math.abs(days);
+  if (d <= EXACT_DAYS_UP_TO) return `${d} day${d === 1 ? "" : "s"}`;
+  const months = Math.max(2, Math.round(d / 30.4375));
+  if (months === 12) return "about 1 year";
+  if (months < 24) return `about ${months} months`;
+  return `about ${Math.round(d / 365.25)} years`;
+}
+
+/** "today", "in 3 days", "5 days ago"; beyond EXACT_DAYS_UP_TO: "in about 10 years", "about 3 years ago". */
 export function relativeDays(today: string, date: string): string {
   const n = daysBetween(today, date);
   if (n === 0) return "today";
   if (n === 1) return "tomorrow";
   if (n === -1) return "yesterday";
-  return n > 0 ? `in ${n} days` : `${-n} days ago`;
+  return n > 0 ? `in ${roughSpan(n)}` : `${roughSpan(n)} ago`;
+}
+
+/** When a window ends: "in 12 days" up to EXACT_DAYS_UP_TO days ahead, otherwise the month ("Jan 2037"). */
+export function endsText(today: string, date: string): string {
+  return Math.abs(daysBetween(today, date)) <= EXACT_DAYS_UP_TO ? relativeDays(today, date) : formatMonth(date);
 }
 
 function dayText(day: number): string {
   if (day === 0) return "the day you arrive";
+  if (Math.abs(day) > EXACT_DAYS_UP_TO) return `${roughSpan(day)} ${day > 0 ? "after" : "before"} arrival`;
   return day > 0 ? `day ${day} after arrival` : `${-day} day${day === -1 ? "" : "s"} before arrival`;
 }
 
@@ -59,14 +84,17 @@ export function timingText(i: ChecklistItem): TimingText {
   let when: string;
   if (w?.fromDate && w.toDate) when = formatRange(w.fromDate, w.toDate);
   else if (w?.fromDay != null && w.toDay != null) {
+    const rough = Math.abs(w.fromDay) > EXACT_DAYS_UP_TO || Math.abs(w.toDay) > EXACT_DAYS_UP_TO;
     when =
       w.fromDay === w.toDay
         ? dayText(w.fromDay)
-        : w.toDay < 0
-          ? `${-w.fromDay} to ${-w.toDay} days before arrival`
-          : w.fromDay >= 0
-            ? `day ${w.fromDay} to day ${w.toDay} after arrival`
-            : `from ${dayText(w.fromDay)} to ${dayText(w.toDay)}`;
+        : rough
+          ? `from ${dayText(w.fromDay)} to ${dayText(w.toDay)}`
+          : w.toDay < 0
+            ? `${-w.fromDay} to ${-w.toDay} days before arrival`
+            : w.fromDay >= 0
+              ? `day ${w.fromDay} to day ${w.toDay} after arrival`
+              : `from ${dayText(w.fromDay)} to ${dayText(w.toDay)}`;
   } else when = UNPLACED_TEXT[i.unplaced ?? "timing_todo"]!;
   const kind = i.hardDeadline === true ? "Deadline" : i.hardDeadline === false ? "Suggested time" : "Timing not confirmed";
   return { when, kind, estimated: Boolean(i.dateEstimate && w?.fromDate) };

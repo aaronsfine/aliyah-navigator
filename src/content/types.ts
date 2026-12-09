@@ -160,11 +160,18 @@ export interface Task extends Verification {
     appointment_required?: boolean | Todo;
   };
   cost?: Localized;
-  notes_if?: { when: JsonLogicRule; text: Localized }[];
+  /** source_note: about the sources (a disagreement, a gap); shown under "Source notes". */
+  notes_if?: { when: JsonLogicRule; text: Localized; source_note?: boolean }[];
+  /** The first rule that certainly holds sets the priority (e.g. optional when not drafted). */
+  priority_if?: { when: JsonLogicRule; priority: "critical" | "important" | "optional" }[];
+  /** Dates in the text that are meant to be in the past (see common.schema.json). */
+  historical_dates?: string[];
 }
 
 export interface ContentDocument extends Verification {
   id: string;
+  /** Dates in the text that are meant to be in the past (see common.schema.json). */
+  historical_dates?: string[];
   title: Localized;
   how_to_obtain: Localized;
   /** not_applicable: e.g. an Israeli-issued document; the fact then needs no source. */

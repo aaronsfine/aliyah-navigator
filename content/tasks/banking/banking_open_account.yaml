@@ -9,7 +9,7 @@ steps:
   - { en: "Book an appointment at a bank branch; many banks ask for one." }
   - { en: "Bring your Teudat Zehut or your Teudat Oleh. By law a Teudat Oleh is accepted as ID at the bank for 30 days from the day it was issued (the Ministry of Aliyah's 2023 guide mentions 90 days under a temporary order; the current order says 30)." }
   - { en: "Sign the bank's tax-residency and anti-money-laundering declarations. The bank will ask about your occupation, where your money comes from and what you will use the account for." }
-  - { en: "Put some money (cash or a cheque) into the account so that it is active: the Ministry of Aliyah cannot pay into an inactive account." }
+  - { en: "Put some money (cash or a check) into the account so that it is active: the Ministry of Aliyah cannot pay into an inactive account." }
   - { en: "Ask the bank to stamp your Note of Future Bank Account and keep it for your Ministry of Aliyah appointment." }
   - { en: "If you already have an Israeli account, update it with your ID number and your Teudat Oleh or Teudat Zakaut instead of opening a new one." }
   - { en: "Ask about the bank's olim package and its fixed-price fee tracks before you sign." }
@@ -39,7 +39,7 @@ notes_if:
   - when: { "==": [{ "var": "us_person" }, "yes"] }
     text: { en: "US citizens: the bank will ask for your Social Security number and a W-9 form, because Israeli banks report US account holders. Israeli accounts may also mean you have to file an FBAR in the US; this is US tax law, so ask a US tax adviser." }
   - when: true
-    text: { en: "A bank must let any resident open a current account that stays in credit unless it has a reasonable reason to refuse. It must give you a written decision with reasons within 10 business days and may ask only for documents relevant to that decision. Complaints go to the bank's public-enquiries unit." }
+    text: { en: "A bank must let any resident open a current account that stays in credit unless it has a reasonable reason to refuse. It must give you a written decision with reasons within 10 business days and may ask only for documents relevant to that decision. Complaints go to the bank's public-inquiries unit." }
   - when: true
     text: { en: "Banks' olim terms differ: Bank Leumi, for example, opens accounts only after aliyah and asks for proof of your foreign citizenship. Compare banks and ask what happens to the fees when the olim package ends." }
 verification: unverified

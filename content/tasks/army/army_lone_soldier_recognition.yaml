@@ -6,15 +6,15 @@
 # asked under 28 at arrival).
 id: army_lone_soldier_recognition
 title:
-  en: "Lone soldiers: get recognised, then claim the Ministry of Aliyah grant"
+  en: "Lone soldiers: get recognized, then claim the Ministry of Aliyah grant"
 category: army
 summary:
-  en: "If you serve in the IDF (or do sherut leumi) and your parents don't live in Israel, you can be recognised as a lone soldier. Tell the IDF at your first interview. Once you serve, and if you enlist within 5 years of aliyah, the Ministry of Aliyah also pays a monthly lone-soldier grant on top of the IDF's own."
+  en: "If you serve in the IDF (or do sherut leumi) and your parents don't live in Israel, you can be recognized as a lone soldier. Tell the IDF at your first interview. Once you serve, and if you enlist within 5 years of aliyah, the Ministry of Aliyah also pays a monthly lone-soldier grant on top of the IDF's own."
 steps:
-  - en: "Before you enlist, tell the recruitment office at your first interview that you are a lone soldier. The welfare officer (ת\"ש) will have you fill in form 7304. The approval is sent to your home, and when you enlist you get a lone-soldier card."
+  - en: "Before you enlist, tell the recruitment office at your first interview that you are a lone soldier. The welfare officer (ת\"ש) will have you fill out form 7304. The approval is sent to your home, and when you enlist you get a lone-soldier card."
   - en: "If you are already serving, ask for recognition through your unit (form 62)."
   - en: "You don't need supporting documents if you made aliyah alone or your parents left Israel."
-  - en: "Claim the Ministry of Aliyah grant at a Ministry of Aliyah branch once you serve. You qualify if, on the day you enlist (or start sherut leumi), less than 5 years have passed since your aliyah (10 years for olim from Ethiopia), and you have your own oleh certificate, or your parents are abroad and you serve, or you are an oleh, katin chozer or ezrach oleh recognised by the IDF as a lone soldier."
+  - en: "Claim the Ministry of Aliyah grant at a Ministry of Aliyah branch once you serve. You qualify if, on the day you enlist (or start sherut leumi), less than 5 years have passed since your aliyah (10 years for olim from Ethiopia), and you have your own oleh certificate, or your parents are abroad and you serve, or you are an oleh, katin chozer or ezrach oleh recognized by the IDF as a lone soldier."
   - en: "Bring your Teudat Oleh, a bank-account confirmation, your lone-soldier approval and proof of regular service with your expected release date (renewed every six months)."
   - en: "The grant equals 100% of a private's basic pay (150% for olim from Ethiopia) and comes on top of the IDF's monthly lone-soldier grant. Renew your eligibility each year at the Ministry of Aliyah; it lasts until the end of your service. Sherut leumi volunteers are checked and paid automatically."
 applies_if:
@@ -27,6 +27,12 @@ applies_if:
     - { "<=": [{ "var": "age" }, 27] }
 age_on: arrival
 priority: important
+# B1: optional when the age of arrival means you are not drafted. Under the IDF policy shown in
+# army_check_service_obligation (owner decision C1.2, ARMY-9), arrivals aged 22-27 are not drafted
+# and may volunteer (IDF S2, S3, S4). Presentation only: no new fact.
+priority_if:
+  - when: { ">=": [{ "var": "age" }, 22] }
+    priority: optional
 timing:
   anchor: arrival
   # Recognition at the first interview (tzav rishon, from about 6 months: law s.20(a)(2), NBN
@@ -38,7 +44,7 @@ requires: []
 documents: [doc_teudat_oleh]
 where:
   office:
-    en: "Recognition: the IDF recruitment office at your first interview, or your unit's welfare officer once you serve. Grant: a Ministry of Aliyah branch (call centre 03-9733333)."
+    en: "Recognition: the IDF recruitment office at your first interview, or your unit's welfare officer once you serve. Grant: a Ministry of Aliyah branch (call center 03-9733333)."
 verification: unverified
 verified_by: null
 last_verified: null

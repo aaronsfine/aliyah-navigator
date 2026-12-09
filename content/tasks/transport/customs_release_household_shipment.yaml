@@ -11,12 +11,12 @@ steps:
   - en: "Use the exemption within the period, in at most 3 shipments. Sea, air and postal imports all count as shipments; a postal package with household items counts as one of the 3."
   - en: "A postal package holding only clothes and shoes does not count as a shipment and is tax-free if it arrives from 30 days before to 3 months after the day you receive your status."
   - en: "Luggage you bring on the flight you arrive on with an aliyah visa does not count as a shipment and is exempt. Items worth over USD 200 each, or above the green-channel amounts, must go through the red channel with a declaration."
-  - en: "What is exempt: household goods for your own use, such as books, clothes, linens, kitchenware, pictures, decorations and personal items, and household furniture. Up to 3 televisions and 3 personal computers per family. One item of each other type of electrical or electronic appliance, and of each main furniture item. 5 mobile phones per family; carpets for up to a quarter of the home's floor area; air conditioners, fans and heaters in proportion to the number of rooms."
+  - en: "What is exempt: household goods for your own use, such as books, clothes, linens, kitchenware, pictures, decorations and personal items, and household furniture. Up to 3 televisions and 3 personal computers per family. One item of each other type of electrical or electronic appliance, and of each main furniture item. 5 cell phones per family; carpets for up to a quarter of the home's floor area; air conditioners, fans and heaters in proportion to the number of rooms."
   - en: "Your customs approval also lets you buy Israeli-made air conditioners without VAT: up to 2 per family, or one mini-central unit."
   - en: "Not covered: equipment for permanent installation, such as plumbing, building materials, flooring and wall coverings."
   - en: "Hand tools for your profession worth up to USD 1,650 in total are tax-free. Machinery for a business, up to USD 36,000 (FOB), needs the customs director's approval and a bank guarantee for the taxes."
   - en: "The goods must be imported in your name, for your own use in Israel, and kept for at least 6 years from their release; you may not pass them to others before then."
-  - en: "Some goods need approval from the responsible ministry before import, for example more than 5 mobile phones (Ministry of Communications) or an electric scooter (Ministry of Transport approval and a Standards Institute standard). Check before you ship."
+  - en: "Some goods need approval from the responsible ministry before import, for example more than 5 cell phones (Ministry of Communications) or an electric scooter (Ministry of Transport approval and a Standards Institute standard). Check before you ship."
   - en: "Release a sea or air shipment yourself or through a customs agent who holds a valid power of attorney from you. NBN's shipping guide suggests letting the shipper's Israeli customs clearer handle it, with your paperwork ready before the container arrives."
   - en: "Postal package: when the post office tells you it has arrived, email the customs exemption request form with copies of your Teudat Oleh and your Teudat Zehut with its sefach to the customs address NBN gives. Collect the package after customs confirms, about a week later. This works only once your customs file is open."
   - en: "Courier (UPS, FedEx, DHL): before sending, ask the courier whether you can clear the package yourself with your oleh benefit; you may need to go to Ben Gurion Airport. If the courier pays the tax for you, you usually can't get it back."
@@ -42,7 +42,8 @@ notes_if:
   - when: true
     text:
       en: "Your rights depend on your status, age and family status on the day you received oleh status."
-  - when: { "==": [{ var: shipping }, household_goods] }
+  - source_note: true
+    when: { "==": [{ var: shipping }, household_goods] }
     text:
       en: "Household goods carried in your luggage on a later trip within the 3 years: Shivat Zion says they are not taxed and don't count as a shipment if you declare them in the red channel. The Tax Authority guide we read covers only the luggage on your aliyah flight."
 verification: unverified
@@ -99,7 +100,7 @@ fact_sources:
   notes_if: [gov_tax_customs_guide, nbn_customs_benefits, shivat_zion_customs]
 notes_for_review:
   - fact: steps
-    issue: "single source: 5 mobile phones, carpets and air conditioners in proportion to rooms (imported), ministry approvals, the postal-package procedure and couriers are NBN only; the Tax Authority guide's list of conditional items (chapters 9-11) was not read. Conflict C1 is resolved by the Tax Authority guide (3 TVs and 3 PCs per family, updated 21.10.2026), agreeing with NBN's customs page and Shivat Zion; NBN's 2025 shipping guide and Easy Aliyah (2) are outdated"
+    issue: "single source: 5 cell phones, carpets and air conditioners in proportion to rooms (imported), ministry approvals, the postal-package procedure and couriers are NBN only; the Tax Authority guide's list of conditional items (chapters 9-11) was not read. Conflict C1 is resolved by the Tax Authority guide (3 TVs and 3 PCs per family, updated 21.10.2026), agreeing with NBN's customs page and Shivat Zion; NBN's 2025 shipping guide and Easy Aliyah (2) are outdated"
     values:
       - { value: "up to 3 TVs and 3 personal computers per family", source: gov_tax_customs_guide }
       - { value: "3 computers, 3 TVs", source: nbn_customs_benefits }

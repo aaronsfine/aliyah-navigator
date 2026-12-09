@@ -7,7 +7,7 @@ summary: { en: "If a licensing authority tells you that you must sit an Israeli 
 steps:
   - { en: "First get confirmation from your licensing authority that you are entitled to sit its exam. The prep course accepts you only with that confirmation." }
   - { en: "Ask the employment coordinator at your local Ministry of Aliyah branch for a referral, and ask about help with living costs and travel during the course." }
-  - { en: "For dentistry, you get a voucher for a theory or practical prep course at a recognised provider; you can also ask for it online in your personal area." }
+  - { en: "For dentistry, you get a voucher for a theory or practical prep course at a recognized provider; you can also ask for it online in your personal area." }
   - { en: "You must be at least 17 when you apply and have been at least 15 when you received your status." }
 # Age: 17+ when applying, 15+ when status was received (MoIA procedure 6.116 s.5.1, work S7).
 # Measured now (questions.md age thresholds table); the 15+ rule is in the text.
@@ -36,7 +36,7 @@ where:
 cost: { en: "Medicine and pharmacy courses are free. CPA and law courses: the first sub-course is free, then NIS 2 per study hour. Dentistry: a voucher for up to NIS 7,000, and no more than 80% of the course cost." }
 notes_if:
   - when: true
-    text: { en: "Courses exist for general medicine, CPA, pharmacy, Israeli law (Dinei Yisrael), veterinary medicine and dentistry. Medicine and pharmacy courses run twice a year for about 6 months in a hospital; in medicine, a score of 70 or more in the course's internal exam adds 10 points to your government exam score. CPA and law courses run twice a year in the Tel Aviv area and open only if enough people enrol." }
+    text: { en: "Courses exist for general medicine, CPA, pharmacy, Israeli law (Dinei Yisrael), veterinary medicine and dentistry. Medicine and pharmacy courses run twice a year for about 6 months in a hospital; in medicine, a score of 70 or more in the course's internal exam adds 10 points to your government exam score. CPA and law courses run twice a year in the Tel Aviv area and open only if enough people enroll." }
   - when: true
     text: { en: "NBN also says the ministry refunds a licensing-exam fee of up to NIS 500 within 10 years of aliyah (two exams if you didn't take a ministry prep course), and the full cost of the Dinei Yisrael exams. Ask your branch." }
 verification: unverified

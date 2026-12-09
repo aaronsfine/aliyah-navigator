@@ -1,9 +1,9 @@
 # Facts from docs/research/work.md (work_license_cpa F1-F4). Conflict C7 (internship length).
 # C1.3: docs/research/gov-il-pass-2.md (S11, Ministry of Aliyah regulated-professions page, 2026-10-19).
 id: work_license_cpa
-title: { en: "Get an Israeli CPA licence" }
+title: { en: "Get an Israeli CPA license" }
 category: work
-summary: { en: "To work as a certified public accountant in Israel you need a licence from the CPA Council. The law requires you to be an adult, to pass the Council's exams (or be exempted from them) and to complete an internship of at least 2 years, in Israel or abroad." }
+summary: { en: "To work as a certified public accountant in Israel you need a license from the CPA Council. The law requires you to be an adult, to pass the Council's exams (or be exempted from them) and to complete an internship of at least 2 years, in Israel or abroad." }
 steps:
   - { en: "Open a file with the CPA Council." }
   - { en: "Ask for exemptions from exams, based on your studies and experience abroad. With 2 or more years of practice abroad, the Ministry of Aliyah says you are exempt from all exams except four: business law, corporate and commercial law, tax A and tax B." }

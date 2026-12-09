@@ -4,9 +4,9 @@ id: edu_daycare_subsidy_olim
 title: { en: "Apply for the daycare subsidy as olim" }
 category: family
 summary:
-  en: "If your young child goes to a recognised daycare (maon) or family daycare (mishpachton), you can ask the state to pay part of the fees. For up to 2 years from aliyah, oleh parents can get the subsidy at grade 3 without an income test if both parents are in ulpan at least 24 hours a week or registered as job seekers. The subsidy request is a required part of registering your child, even if you don't want a subsidy."
+  en: "If your young child goes to a recognized daycare (maon) or family daycare (mishpachton), you can ask the state to pay part of the fees. For up to 2 years from aliyah, oleh parents can get the subsidy at grade 3 without an income test if both parents are in ulpan at least 24 hours a week or registered as job seekers. The subsidy request is a required part of registering your child, even if you don't want a subsidy."
 steps:
-  - en: "Choose a recognised daycare or family daycare (one with a Ministry of Labor symbol) that your child attends at least 5 days a week until 16:00."
+  - en: "Choose a recognized daycare or family daycare (one with a Ministry of Labor symbol) that your child attends at least 5 days a week until 16:00."
   - en: "Register your child online with the Parents Employment Encouragement Division, then submit the online subsidy request for each child (you log in with the government national login)."
   - en: "Your oleh status is taken from Bituach Leumi's data. If it is missing, attach your Teudat Oleh to the request."
   - en: "As olim you get grade 3 whatever your income; if the income test would give you a better grade, you can ask for it instead."
@@ -35,7 +35,10 @@ cost: { en: "The subsidy is roughly 400 to 2,500 NIS a month, depending on your 
 notes_if:
   - when: true
     text:
-      en: "Only children under 2 years and 9 months on 1 September qualify. Registration for the regular season runs once a year (for 2026/27 it was 15 February to 8 March 2026); check the dates for your year. If your child starts in the middle of a month, that month is subsidised only if they start by the 15th. From 2026/27 there is no subsidy if a parent has not settled their status with the army (for example, someone declared a draft evader). Parents who don't meet the oleh conditions are judged by the regular income-based rules."
+      en: "Only children under 2 years and 9 months on 1 September qualify. Registration for the regular season runs once a year (for 2026/27 it was 15 February to 8 March 2026); check the dates for your year. If your child starts in the middle of a month, that month is subsidized only if they start by the 15th. From 2026/27 there is no subsidy if a parent has not settled their status with the army (for example, someone declared a draft evader). Parents who don't meet the oleh conditions are judged by the regular income-based rules."
+# Dates in the text that are meant to be in the past (a rule's start, a page's update date, a
+# cohort cut-off, last year's season); npm run validate warns about any other past date.
+historical_dates: ["8 March 2026"]
 verification: unverified
 verified_by: null
 last_verified: null

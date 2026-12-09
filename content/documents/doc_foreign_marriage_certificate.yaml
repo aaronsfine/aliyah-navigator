@@ -42,6 +42,6 @@ notes_for_review:
   - fact: how_to_obtain
     issue: "audit 2026-12-09: verification by an Israeli consulate when no apostille is issued is only on kz_marriage_abroad (which says an Israeli embassy); piba_procedure_2_11_0001 says only that the document must be authenticated as required (pointing to procedure 1.3.0001) and nbn_personal_status does not mention it"
   - fact: how_to_obtain
-    issue: "audit 2026-12-09: a short English certificate may be accepted without translation is only on kz_marriage_abroad; piba_procedure_2_11_0001 s.3.5 requires a notarised Hebrew translation (Arabic excepted) and nbn_personal_status does not mention translation"
+    issue: "audit 2026-12-09: a short English certificate may be accepted without translation is only on kz_marriage_abroad; piba_procedure_2_11_0001 s.3.5 requires a notarized Hebrew translation (Arabic excepted) and nbn_personal_status does not mention translation"
   - fact: apostille_needed
     issue: "audit 2026-12-09: apostille is confirmed by kz_marriage_abroad and nbn_personal_status, but neither is law text or a Hebrew official page; piba_procedure_2_11_0001 says authenticated as required without naming the apostille"

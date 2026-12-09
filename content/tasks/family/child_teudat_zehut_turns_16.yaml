@@ -40,7 +40,7 @@ where:
 cost: { en: "The first card is free." }
 notes_if:
   - when: true
-    text: { en: "From 16 your child must carry the card and show it when asked by the police or other officials; not getting a card is an offence under the Population Registry Law." }
+    text: { en: "From 16 your child must carry the card and show it when asked by the police or other officials; not getting a card is an offense under the Population Registry Law." }
 verification: unverified
 verified_by: null
 last_verified: null
@@ -142,7 +142,7 @@ notes_for_review:
   - fact: timing
     issue: "our placement: the duty starts on the 16th birthday and no source gives a period to apply in (law s.24, ID validity regulations, procedure, Kol Zchut, NBN all silent). The window is the whole calendar year the child turns 16 because only birth years are asked; a birth month or date question would allow a window from the birthday."
   - fact: notes_if
-    issue: "single publisher: the duty to carry the card from 16 and the offence for not getting one come from two laws only (Population Registry Law s.35(b)(5); law on holding and showing an ID s.2, s.4), both Knesset; no official or Kol Zchut page restates them."
+    issue: "single publisher: the duty to carry the card from 16 and the offense for not getting one come from two laws only (Population Registry Law s.35(b)(5); law on holding and showing an ID s.2, s.4), both Knesset; no official or Kol Zchut page restates them."
   - fact: steps
     resolved: true
     rule: law_wins

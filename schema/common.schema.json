@@ -221,6 +221,15 @@
           ]
         }
       }
+    },
+    "historicalDates": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 4
+      },
+      "description": "Dates in this item's text that are meant to be in the past, written as they appear (e.g. \"1 January 2026\", \"November 2026\"): a rule's start, a page's update date, a cohort cut-off. npm run validate warns about any other date earlier than today."
     }
   }
 }

@@ -1,12 +1,12 @@
 # Facts from docs/research/work.md (work_license_allied_health F1-F3). Mostly single source: the
 # Ministry of Health guide pages are unfetchable, so per-profession details stay TODO.
 id: work_license_allied_health
-title: { en: "Get a licence for another health profession (OT, physiotherapy, speech therapy, dietetics, pharmacy, dentistry)" }
+title: { en: "Get a license for another health profession (OT, physiotherapy, speech therapy, dietetics, pharmacy, dentistry)" }
 category: work
-summary: { en: "Dentists, pharmacists and paramedical professionals such as occupational therapists, physiotherapists, speech therapists and dietitians need a licence from the Ministry of Health to work in Israel." }
+summary: { en: "Dentists, pharmacists and paramedical professionals such as occupational therapists, physiotherapists, speech therapists and dietitians need a license from the Ministry of Health to work in Israel." }
 steps:
   - { en: "Occupational therapy, physiotherapy, speech therapy and dietetics: your education must be approved and your internship completed. Then you sit a licensing exam, held twice a year (100 multiple-choice questions, pass mark 60; in Hebrew, English or Spanish). You must be in Israel for the exam; you can take it as a tourist with an affidavit signed before an Israeli lawyer." }
-  - { en: "Pharmacy and dentistry: you sit the government licensing exams. The Ministry of Aliyah runs or funds prep courses for them (see the prep-course task); for dentistry there is a list of recognised prep-course providers." }
+  - { en: "Pharmacy and dentistry: you sit the government licensing exams. The Ministry of Aliyah runs or funds prep courses for them (see the prep-course task); for dentistry there is a list of recognized prep-course providers." }
   - { en: "TODO: how to open a licensing file for each of these professions, the documents and the fees (Ministry of Health guide pages unfetchable)" }
 applies_if:
   and:

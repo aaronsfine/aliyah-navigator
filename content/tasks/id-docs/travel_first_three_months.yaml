@@ -1,6 +1,6 @@
 # Source notes: docs/research/status-ids.md, travel_first_three_months (F1-F5), conflicts C1, C2.
 id: travel_first_three_months
-title: { en: "Travelling in your first 3 months: exit approval for your foreign passport" }
+title: { en: "Traveling in your first 3 months: exit approval for your foreign passport" }
 category: id-docs
 summary:
   en: "Israeli citizens must leave and enter Israel on an Israeli document. In your first 3 months after aliyah you may instead travel on your foreign passport with an exit approval. Only needed if you leave Israel in that period."
@@ -22,12 +22,17 @@ where:
   office: { en: "A Population and Immigration Authority bureau, or border control when you leave" }
   appointment_required: false
 notes_if:
-  - when: true
+  - source_note: true
+    when: true
     text:
-      en: "The limit may be later than shown. We show 3 months, as given by the Population Authority's procedure 3.3.0001, Kol Zchut and the Jewish Agency; the procedure also lets the exit approval be reused until 110 days after aliyah. NBN gives 120 days. Check with the Population Authority before travelling near the end of this period."
-  - when: true
+      en: "The limit may be later than shown. We show 3 months, as given by the Population Authority's procedure 3.3.0001, Kol Zchut and the Jewish Agency; the procedure also lets the exit approval be reused until 110 days after aliyah. NBN gives 120 days. Check with the Population Authority before traveling near the end of this period."
+  - source_note: true
+    when: true
     text:
-      en: "NBN reports a temporary relief that lets Israeli citizens without a valid Israeli passport travel on a valid foreign passport without an exit approval, but gives two end dates (30 September 2026 and 31 December 2026). No official page confirming it was found; check with the Population Authority before relying on it."
+      en: "NBN has reported a temporary relief that let Israeli citizens without a valid Israeli passport travel on a valid foreign passport without an exit approval. It gives two end dates, 30 September 2026 and 31 December 2026: the earlier one has passed, and no official page confirming the relief was found. Plan on needing the exit approval, and check with the Population Authority before you travel without one."
+# Dates in the text that are meant to be in the past (a rule's start, a page's update date, a
+# cohort cut-off, last year's season); npm run validate warns about any other past date.
+historical_dates: ["30 September 2026"]
 verification: unverified
 verified_by: null
 last_verified: null

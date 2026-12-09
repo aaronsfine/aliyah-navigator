@@ -2,6 +2,7 @@
 // Pure function over an in-memory bundle so it can be unit-tested; the CLI in
 // scripts/validate-content.ts loads files from disk and prints the result.
 
+import { pastDateProblems } from "./past-dates";
 import { dateInPeriod } from "../engine/dates";
 import Ajv, { type ValidateFunction } from "ajv";
 import addFormats from "ajv-formats";
@@ -38,6 +39,8 @@ export interface ValidationResult {
     /** Count per verification level. */
     taskLevels: Record<VerificationLevel, number>;
     documentLevels: Record<VerificationLevel, number>;
+    /** Dates in the text before opts.today that are not listed as historical (0 without today). */
+    pastDates: number;
   };
 }
 
@@ -204,9 +207,14 @@ export function validateContent(bundle: ContentBundle, opts: VerificationOptions
     (t.notes_if ?? []).forEach((n, i) => {
       for (const p of checkRule(n.when, qById)) err("task", file, t.id, `notes_if[${i}].when ${p.path}: ${p.message}`);
     });
+    (t.priority_if ?? []).forEach((n, i) => {
+      for (const p of checkRule(n.when, qById)) err("task", file, t.id, `priority_if[${i}].when ${p.path}: ${p.message}`);
+      if (n.priority === t.priority) err("task", file, t.id, `priority_if[${i}] sets the priority the task already has (${t.priority})`);
+    });
 
-    if (t.age_on !== undefined && !usesAge(t.applies_if, vars) && !(t.notes_if ?? []).some((n) => usesAge(n.when, vars))) {
-      err("task", file, t.id, `age_on has no effect: neither applies_if nor notes_if uses an age variable`);
+    const rules = [t.applies_if, ...(t.notes_if ?? []).map((n) => n.when), ...(t.priority_if ?? []).map((n) => n.when)];
+    if (t.age_on !== undefined && !rules.some((r) => usesAge(r, vars))) {
+      err("task", file, t.id, `age_on has no effect: neither applies_if, notes_if nor priority_if uses an age variable`);
     }
     const fd = t.timing?.fixed_date;
     if (fd !== undefined && typeof fd === "object") {
@@ -274,6 +282,19 @@ export function validateContent(bundle: ContentBundle, opts: VerificationOptions
   tasks.forEach(({ file, data }) => checkVerification("task", file, data));
   documents.forEach(({ file, data }) => checkVerification("document", file, data));
 
+  // 5. Dates in the text that have passed (only when today is given: the result depends on it).
+  let pastDates = 0;
+  if (opts.today) {
+    for (const [kind, list] of [["task", tasks], ["document", documents]] as const) {
+      for (const { file, data } of list) {
+        for (const p of pastDateProblems(data, opts.today)) {
+          pastDates++;
+          warn(kind, file, data.id, `past date: ${p.message}`);
+        }
+      }
+    }
+  }
+
   if (bundle.questions.length === 0) err("content", undefined, undefined, "no questions found");
   const arrival = qById.get(ARRIVAL_QUESTION_ID);
   if (questions.length && (!arrival || arrival.type !== "date")) {
@@ -291,6 +312,7 @@ export function validateContent(bundle: ContentBundle, opts: VerificationOptions
       unverifiedDocuments: documentLevels.unverified,
       taskLevels,
       documentLevels,
+      pastDates,
     },
   };
 }

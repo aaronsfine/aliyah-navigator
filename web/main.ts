@@ -9,6 +9,7 @@ import { renderAbout, renderChecklist, renderQuestion, renderStart, type Questio
 import { cleanSite } from "../src/app/site";
 import {
   emptyState,
+  markAllDone,
   markDone,
   markNotDone,
   parseState,
@@ -225,6 +226,15 @@ app.addEventListener("click", (e) => {
     case "review-yes":
       state = markDone(state, id!, btn.dataset.date!);
       break;
+    case "review-all-yes": {
+      // Every unanswered "Did you do this?" step, each dated like its own "Yes" button.
+      const items = [...app.querySelectorAll<HTMLButtonElement>('section[aria-labelledby="sec-review"] [data-action="review-yes"]')].map(
+        (b) => ({ id: b.dataset.id!, date: b.dataset.date! }),
+      );
+      if (!items.length || !window.confirm(`Mark all ${items.length} steps as done? You can uncheck any of them later.`)) return;
+      state = markAllDone(state, items);
+      break;
+    }
     case "review-no":
       state = setReview(state, id!, "no");
       break;

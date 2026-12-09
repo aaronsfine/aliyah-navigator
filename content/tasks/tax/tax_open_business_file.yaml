@@ -21,7 +21,7 @@ timing:
 requires: []
 documents: []
 where:
-  office: { en: "Israel Tax Authority, online; information centre *4954" }
+  office: { en: "Israel Tax Authority, online; information center *4954" }
 cost: { en: "TODO: registration fee, if any (no fetched source gives one)" }
 notes_if:
   - when: true
@@ -84,7 +84,7 @@ notes_for_review:
       - { value: "one online application; files opened automatically; details passed to BTL", source: kz_osek_patur }
       - { value: "register with VAT, then income tax, then Bituach Leumi", source: nbn_taxation_general }
   - fact: steps
-    issue: "single source: the yearly turnover declaration by 31 January (postponed to 30.04.2026 for 2025) and form 4440 are Kol Zchut only; NBN also mentions a cancelled cheque from a business account (left out)"
+    issue: "single source: the yearly turnover declaration by 31 January (postponed to 30.04.2026 for 2025) and form 4440 are Kol Zchut only; NBN also mentions a canceled check from a business account (left out)"
     values:
       - { value: "turnover declaration by 31 January", source: kz_osek_patur }
   - fact: where

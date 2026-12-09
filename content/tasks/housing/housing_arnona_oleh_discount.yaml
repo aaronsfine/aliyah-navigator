@@ -6,12 +6,12 @@ id: housing_arnona_oleh_discount
 title: { en: "Ask your municipality for the oleh arnona discount" }
 category: housing
 summary:
-  en: "Municipalities may give olim a discount on arnona for 12 months, chosen within the first 24 months after you were registered as an oleh. It is not automatic: once you are the registered arnona payer, send the municipality its discount form with your documents. Each municipality sets its own rate, up to 90% on the first 100 square metres of your home."
+  en: "Municipalities may give olim a discount on arnona for 12 months, chosen within the first 24 months after you were registered as an oleh. It is not automatic: once you are the registered arnona payer, send the municipality its discount form with your documents. Each municipality sets its own rate, up to 90% on the first 100 square meters of your home."
 steps:
   - { en: "First make sure you are registered as the arnona payer (holder) for your home." }
   - { en: "Get your municipality's arnona discount request form (some municipalities, such as Tel Aviv-Yafo, let you apply online), fill it in and sign it." }
   - { en: "Send it with your documents to the municipality's arnona department." }
-  - { en: "Keep paying the rest of the year's arnona on time: if it is not paid in full by 31 December the discount is cancelled. Paying by standing order avoids this." }
+  - { en: "Keep paying the rest of the year's arnona on time: if it is not paid in full by 31 December the discount is canceled. Paying by standing order avoids this." }
 # Arnona Discount Regulations 1993 reg. 2(6)(a) (oleh under the Law of Return) and 2(6)(b)
 # (ezrach oleh certificate); Kol Zchut; NBN; Tel Aviv-Yafo. Katin chozer is not covered (NBN
 # arnona page and timetable; the regulation lists only the two groups).
@@ -31,12 +31,13 @@ documents: [doc_teudat_zehut_sefach, doc_teudat_oleh, doc_lease_or_purchase_cont
 where:
   office: { en: "Your municipality's arnona (collection) department." }
 cost:
-  en: "This is a discount, not a fee. The national rules allow up to 90% off, on the first 100 square metres of a residential apartment, for 12 months; each municipality decides its own rate. You get one discount only (the largest, if you qualify for several), on one home, prorated if you hold the home for part of the year."
+  en: "This is a discount, not a fee. The national rules allow up to 90% off, on the first 100 square meters of a residential apartment, for 12 months; each municipality decides its own rate. You get one discount only (the largest, if you qualify for several), on one home, prorated if you hold the home for part of the year."
 notes_if:
-  - when: true
+  - source_note: true
+    when: true
     text: { en: "Apply as early as you can. Sources disagree on late requests: Kol Zchut says some municipalities may give the discount retroactively under their own rules, while Nefesh B'Nefesh says it is not retroactive and must be completed by the end of your second year after aliyah. Each municipality sets its own deadline for requests, so ask yours." }
   - when: true
-    text: { en: "Tel Aviv-Yafo gives olim 50% off on up to 100 square metres, for up to 12 months within 2 years (rate in force since 1 July 2024). You can apply online, by post or fax with the PDF form, or by appointment. If someone applies for you, they also need your power of attorney and your ID." }
+    text: { en: "Tel Aviv-Yafo gives olim 50% off on up to 100 square meters, for up to 12 months within 2 years (rate in force since 1 July 2024). You can apply online, by mail or fax with the PDF form, or by appointment. If someone applies for you, they also need your power of attorney and your ID." }
   - when: true
     text: { en: "TODO: Jerusalem's oleh arnona rate, form and deadline (jerusalem.muni.il could not be read)." }
   - when: true
@@ -49,6 +50,9 @@ notes_if:
     text: { en: "The 24 months count from the day you were registered as an oleh in the population registry, not from when you entered Israel (NBN and the Jewish Agency say 2 years after aliyah, which is usually the same day)." }
   - when: { "==": [{ "var": "aliyah_basis" }, "ezrach_oleh"] }
     text: { en: "As an ezrach oleh, you qualify with your Ministry of Aliyah ezrach oleh certificate; the 24 months count from the date your status takes effect as written on it." }
+# Dates in the text that are meant to be in the past (a rule's start, a page's update date, a
+# cohort cut-off, last year's season); npm run validate warns about any other past date.
+historical_dates: ["1 July 2024"]
 verification: unverified
 verified_by: null
 last_verified: null

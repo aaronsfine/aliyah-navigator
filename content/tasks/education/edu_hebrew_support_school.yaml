@@ -9,10 +9,10 @@ summary:
   en: "New oleh pupils are entitled to Hebrew lessons as a second language at school, at least 6 hours a week, plus other help such as an education fee (sal klita) paid through the school and adjusted national tests. Most of this should happen automatically, but only if the school has recorded your child correctly as an oleh. Check with the school once your child starts."
 steps:
   - { en: "Once your child starts, ask the school whether they are recorded as a new oleh pupil and are getting Hebrew-as-a-second-language hours. Allocation is automatic for olim who are correctly recorded." }
-  - { en: "Check what your child should get: at least 6 hours of Hebrew a week, in fixed lessons with a trained teacher, and a personal work plan given to you and your child at the start of the year. The Hebrew hours must not replace lessons such as physical education, art or maths." }
+  - { en: "Check what your child should get: at least 6 hours of Hebrew a week, in fixed lessons with a trained teacher, and a personal work plan given to you and your child at the start of the year. The Hebrew hours must not replace lessons such as physical education, art or math." }
   - { en: "If your child is an ezrach oleh pupil (born abroad to an Israeli parent), the hours are not automatic: the district olim instructor of the Ministry of Education must update the school's records, so ask the school to arrange it." }
-  - { en: "Expect some delay: Nefesh B'Nefesh says the Hebrew hours often start only after the autumn holidays, and the number of hours depends on the municipality and the size of the school. Some municipalities also run a city ulpan for children." }
-  - { en: "When your child's eligibility for the hours ends, ask the school about follow-on programmes (for example Yael, 6 weekly hours for grades 1 to 6 in groups of at least 5, for olim who arrived from 1 January 2019)." }
+  - { en: "Expect some delay: Nefesh B'Nefesh says the Hebrew hours often start only after the fall holidays, and the number of hours depends on the municipality and the size of the school. Some municipalities also run a city ulpan for children." }
+  - { en: "When your child's eligibility for the hours ends, ask the school about follow-on programs (for example Yael, 6 weekly hours for grades 1 to 6 in groups of at least 5, for olim who arrived from 1 January 2019)." }
   - { en: "If the school doesn't sort it out, contact the Ministry of Education's Olim Pupils Division (073-3931543) or the ministry's public line (*6552)." }
 # Ages: compulsory education ages 3-17 (Compulsory Education Law ss.1, 11; Kol Zchut), counted by
 # 31 December of the school year (school year from 1 September: closest sourced reference, see
@@ -47,6 +47,9 @@ notes_if:
     text: { en: "National Meitzav tests: oleh pupils who have been in Israel between 1 and 3 years on 1 January of the test year may take the tests in an adapted setting, with the principal's approval, and their scores are left out of the class averages." }
   - when: true
     text: { en: "Bagrut (matriculation) exams: pupils who were born abroad and made aliyah get accommodations for 10 years from aliyah or until age 23, whichever is later (12 years or age 25 for olim from Ethiopia). They include 25% extra time, special question papers in core subjects, spelling errors not counted, questions read aloud, a bilingual dictionary and bonus points, at three levels set by the grade the pupil started in Israel. They apply automatically once the Examinations Division has the pupil recorded as an oleh; complaints go to the Olim Pupils Division." }
+# Dates in the text that are meant to be in the past (a rule's start, a page's update date, a
+# cohort cut-off, last year's season); npm run validate warns about any other past date.
+historical_dates: ["1 January 2019", "1 January 2025", "1 January 2024", "1 January 2021", "31 December 2023"]
 verification: unverified
 verified_by: null
 last_verified: null
@@ -167,7 +170,7 @@ notes_for_review:
   - fact: applies_if
     issue: "katin chozer pupils are included as our reading of the circular's ezrach oleh definition (born abroad to an Israeli parent, otherwise eligible under the Law of Return); not stated by any source. Aliyah-date windows are not in the rule (they change every year), so pupils past the window also see this task"
   - fact: steps
-    issue: "the ezrach oleh system update by the district instructor is MoE circulars only (one publisher); the autumn-holiday delay and city ulpan are NBN 2022 only; the Yael programme is the circular and Kol Zchut"
+    issue: "the ezrach oleh system update by the district instructor is MoE circulars only (one publisher); the fall-holiday delay and city ulpan are NBN 2022 only; the Yael program is the circular and Kol Zchut"
   - fact: documents
     issue: "Teudat Oleh is asked for Hebrew help by Tel Aviv-Yafo's English page only"
   - fact: notes_if

@@ -26,7 +26,8 @@ describe("persona fixtures", () => {
     expect(maybes(c)).toEqual({});
     expect(phases(c)).toEqual({
       before_arrival: ["prep_docs"],
-      first_week: ["register", "bank", "employee", "health_fund", "status_a_only"],
+      first_week: ["register"],
+      first_month: ["bank", "employee", "health_fund", "status_a_only"],
       later: ["later_review"],
     });
     expect(c.warnings).toEqual([]);
@@ -41,9 +42,11 @@ describe("persona fixtures", () => {
     // The 2022 child is under the (test) threshold whatever the missing year is, so this is certain.
     expect(maybes(c)).toEqual({});
     expect(phases(c)).toEqual({
-      before_arrival: ["prep_docs", "shipping_goods", "partner_docs"],
-      first_week: ["register", "bank", "employee", "health_fund", "status_a_only"],
-      first_month: ["young_children", "any_children"],
+      before_arrival: ["prep_docs", "partner_docs"],
+      first_week: ["register"],
+      first_month: ["bank", "employee", "health_fund", "status_a_only"],
+      // Grouped by when they are due: shipping_goods opens 90 days before arrival but is due on day 60.
+      first_months: ["shipping_goods", "young_children", "any_children"],
       later: ["later_review"],
     });
     const shipping = c.items.find((i) => i.task.id === "shipping_goods")!;
@@ -81,7 +84,8 @@ describe("persona fixtures", () => {
     expect(c.ageReferenceDate).toBe(TODAY);
     expect(phases(c)).toEqual({
       before_arrival: ["prep_docs"],
-      first_week: ["register", "self_employed", "bank", "health_fund", "status_a_only"],
+      first_week: ["register"],
+      first_month: ["self_employed", "bank", "health_fund", "status_a_only"],
       later: ["later_review"],
       unplaced: ["annual_report"],
     });

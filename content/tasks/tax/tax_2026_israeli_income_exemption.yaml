@@ -5,11 +5,11 @@ title: { en: "Claim the 2026-2030 exemption on Israeli salary or business income
 category: tax
 summary: { en: "A temporary law exempts olim who first became Israeli residents between 5 November 2025 and 10 February 2027 from income tax on their Israeli salary or business income for 2026-2030, up to yearly caps. The dates are a condition on when you arrived, not a deadline for doing anything. You can claim the exemption during the year on form 116ע, or after the year ends." }
 steps:
-  - { en: "Check that you qualify: you first became an Israeli resident (moved your centre of life to Israel) between 5 November 2025 and 10 February 2027, and you have income from salary or from a business. Passive income such as interest, dividends, rent or capital gains is not covered." }
-  - { en: "To get the exemption during the year, file form 116ע with your assessing office (pkid shuma): as an employee to ask for tax coordination (tiyum mas), or as a self-employed person to ask for lower advance payments. Attach your Teudat Oleh, payslips or income statements from all your employers and payers, and a printout from the Tax Authority's days-in-Israel simulator, which you fill in from your Population Authority record of entries and exits. Kol Zchut says instead that the exemption can only be claimed after the tax year; the Tax Authority's circular allows it during the year." }
+  - { en: "Check that you qualify: you first became an Israeli resident (moved your center of life to Israel) between 5 November 2025 and 10 February 2027, and you have income from salary or from a business. Passive income such as interest, dividends, rent or capital gains is not covered." }
+  - { en: "To get the exemption during the year, file form 116ע with your assessing office (pkid shuma): as an employee to ask for tax coordination (tiyum mas), or as a self-employed person to ask for lower advance payments. Attach your Teudat Oleh, payslips or income statements from all your employers and payers, and a printout from the Tax Authority's days-in-Israel simulator, which you fill out from your Population Authority record of entries and exits. Kol Zchut says instead that the exemption can only be claimed after the tax year; the Tax Authority's circular allows it during the year." }
   - { en: "The amount you can get through the year is limited: NIS 300,000 a year if you are not registered as someone who must file a return, NIS 500,000 if you are (both reduced for the part of 2026 you were not resident). Claim anything above that in your annual return." }
   - { en: "If you don't claim during the year, or for whatever is left, claim the exemption in your annual tax return or in a refund request after the tax year ends. The part for income from a relative can only be claimed in the annual return." }
-  - { en: "To use the in-year route you must pass a test of days spent in Israel in earlier years. If you don't, you can still claim in the annual return by showing that your centre of life moved to Israel during the qualifying period." }
+  - { en: "To use the in-year route you must pass a test of days spent in Israel in earlier years. If you don't, you can still claim in the annual return by showing that your center of life moved to Israel during the qualifying period." }
 # Who: "oleh" as defined in the 2026 law sec. 1 (incl. anyone entitled to an absorption basket,
 # so ezrach oleh; katin chozer unclear) who first became resident from 5.11.2025 (sec. 2(a))
 # up to 10.02.2027: the law's 31.12.2026 was extended under Basic Law: The Knesset s.38 (Tax
@@ -33,7 +33,8 @@ documents: [doc_tax_form_116ain, doc_teudat_oleh, doc_border_crossing_record]
 where:
   office: { en: "Your assessing office (pkid shuma) at the Tax Authority" }
 notes_if:
-  - when: true
+  - source_note: true
+    when: true
     text: { en: "The law first set the end of the arrival window at 31 December 2026. A Tax Authority notice of 28 October 2026 extended it to 10 February 2027, under section 38 of Basic Law: The Knesset; the Tax Authority's olim guide (updated November 2026) gives the same window." }
   - when: { ">": [{ var: arrival_date }, "2026-12-31"] }
     text: { en: "You arrive between 1 January and 10 February 2027, so the caps for 2027-2030 apply to you." }
@@ -45,6 +46,9 @@ notes_if:
     text: { en: "The exemption does not by itself cancel a duty to file an annual return that you have for other reasons (for example self-employment, a foreign employer or income above the threshold). You may also give up the exemption, fully or partly. Choosing an acclimatization year does not change the date you count as having become resident for this exemption." }
   - when: { "==": [{ var: aliyah_basis }, katin_chozer] }
     text: { en: "As a katin chozer you may not count as a first-time resident, which this exemption requires; if you were abroad 10 or more years in a row you may qualify as a veteran returning resident instead, which needs a returning-resident certificate from the Ministry of Aliyah. Check with the Tax Authority." }
+# Dates in the text that are meant to be in the past (a rule's start, a page's update date, a
+# cohort cut-off, last year's season); npm run validate warns about any other past date.
+historical_dates: ["5 November 2025", "28 October 2026", "November 2026"]
 verification: unverified
 verified_by: null
 last_verified: null
@@ -160,6 +164,6 @@ notes_for_review:
   - fact: applies_if
     issue: "katin chozer unclear: may be an 'oleh' via the basket but may not be a first-time resident; veteran-returning-resident route needs a MoIA certificate. Whether a Teudat Zakaut is accepted on form 116ע is not stated. gov-il pass 1: the Tax Authority olim guide and the Ministry of Aliyah reform Q&A both say 'a new oleh who became an Israeli resident for the first time' and name neither ezrach oleh nor katin chozer for this benefit, so it is still open (owner decision: keep this note)"
   - fact: applies_if
-    issue: "the rule uses the arrival date; the circular says the date that counts is when the person actually moved their centre of life to Israel, which may differ for people who got status inside Israel"
+    issue: "the rule uses the arrival date; the circular says the date that counts is when the person actually moved their center of life to Israel, which may differ for people who got status inside Israel"
     values:
-      - { value: "date of actually moving the centre of life, not MoIA recognition", source: tax_circular_07_2026 }
+      - { value: "date of actually moving the center of life, not MoIA recognition", source: tax_circular_07_2026 }

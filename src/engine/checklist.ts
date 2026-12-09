@@ -13,6 +13,8 @@ import {
   PHASES,
   placeTasks,
   prerequisites,
+  PRIORITY_RANK,
+  UNKNOWN_PRIORITY_RANK,
   type Phase,
   type UnplacedReason,
   type Window,
@@ -34,6 +36,8 @@ export interface ChecklistInput {
 export interface ChecklistNote {
   text: Localized;
   status: "applies" | "maybe";
+  /** About the sources (a disagreement, a gap): shown under "Source notes". */
+  sourceNote?: true;
 }
 
 /** Which date a task's ages were computed on, and whether a fallback was needed. */
@@ -209,6 +213,17 @@ export function buildChecklist(content: EngineContent, input: ChecklistInput): C
     }
   }
 
+  // 1c. Priority: the first priority_if rule that certainly holds replaces the task's priority
+  //     (e.g. "optional" for ages that are not drafted). A rule that only might hold leaves it.
+  for (const [id, task] of [...selected]) {
+    for (const pi of task.priority_if ?? []) {
+      if (evaluateRule(pi.when, contextOn(ageRefs.get(id)!.ageReferenceDate)).result === "yes") {
+        selected.set(id, { ...task, priority: pi.priority });
+        break;
+      }
+    }
+  }
+
   // 2. Timing and order.
   const placements = placeTasks({ selected, arrivalDate, completed });
   const order = orderTasks(selected, placements);
@@ -222,7 +237,7 @@ export function buildChecklist(content: EngineContent, input: ChecklistInput): C
     const notes: ChecklistNote[] = [];
     for (const n of task.notes_if ?? []) {
       const nr = evaluateRule(n.when, contextOn(ageRefs.get(id)!.ageReferenceDate));
-      if (nr.result !== "no") notes.push({ text: n.text, status: toStatus(nr) });
+      if (nr.result !== "no") notes.push({ text: n.text, status: toStatus(nr), ...(n.source_note ? { sourceNote: true as const } : {}) });
     }
     return {
       task,
@@ -231,7 +246,7 @@ export function buildChecklist(content: EngineContent, input: ChecklistInput): C
       status: toStatus(r),
       ...(r.reason ? { maybeReason: r.reason } : {}),
       uncertainQuestions: r.uncertain,
-      phase: phaseOf(p),
+      phase: phaseOf(p, task.priority),
       window: p.window,
       ...(p.unplaced ? { unplaced: p.unplaced } : {}),
       hardDeadline: typeof task.timing.hard_deadline === "boolean" ? task.timing.hard_deadline : null,
@@ -245,9 +260,13 @@ export function buildChecklist(content: EngineContent, input: ChecklistInput): C
 
   // 4. Groups, documents, warnings.
   const phaseIndex = (ph: Phase) => PHASES.findIndex((x) => x.id === ph);
-  const groups = PHASES.map((ph) => ({ phase: ph.id as Phase, items: items.filter((i) => i.phase === ph.id) })).filter(
-    (g) => g.items.length,
-  );
+  // "Open for a year or more" lists essential steps first (stable: otherwise checklist order),
+  // even where a prerequisite chain put one later: nothing in it is urgent.
+  const rank = (i: ChecklistItem) => PRIORITY_RANK[i.task.priority] ?? UNKNOWN_PRIORITY_RANK;
+  const groups = PHASES.map((ph) => {
+    const inPhase = items.filter((i) => i.phase === ph.id);
+    return { phase: ph.id as Phase, items: ph.id === "long_running" ? [...inPhase].sort((a, b) => rank(a) - rank(b)) : inPhase };
+  }).filter((g) => g.items.length);
 
   const docs = new Map<string, string[]>();
   for (const i of items) for (const d of i.task.documents) docs.set(d, [...(docs.get(d) ?? []), i.task.id]);

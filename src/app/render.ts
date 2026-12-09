@@ -7,7 +7,7 @@ import { referencedQuestionIds, ruleVars } from "../content/jsonlogic-check";
 import type { ContentDocument, Question, Task } from "../content/types";
 import { buildChecklist, describeAnswer, type Checklist, type ChecklistItem, type Phase } from "../engine";
 import { extLink, html, type Html } from "./html";
-import { formatDate, relativeDays, timingText } from "./format";
+import { endsText, formatDate, relativeDays, timingText } from "./format";
 import { planChecklist, type PlannedItem } from "./plan";
 import { canSkip, visibleQuestions } from "./questions";
 import type { AppState } from "./state";
@@ -147,7 +147,8 @@ export function renderQuestion(content: AppContent, state: AppState, today: stri
 const PHASE_TITLES: Record<Phase, string> = {
   before_arrival: "Before you arrive",
   first_week: "First week after arrival",
-  first_month: "First month (days 7 to 30)",
+  first_month: "First month",
+  long_running: "Open for a year or more",
   first_months: "Months 2 to 6",
   later: "Later (after 6 months)",
   unplaced: "Not yet scheduled",
@@ -275,6 +276,12 @@ function itemCard(p: PlannedItem, ctx: Ctx): Html {
     p.urgent ? "Due soon" : null,
   ].filter(Boolean) as string[];
   const showCheckbox = !(p.passed && p.review === null);
+  // The instructions come first; notes about the sources (disagreements, gaps) go in the
+  // collapsed "Source notes". A timing disagreement keeps a short visible pointer (CLAUDE.md:
+  // a deadline conflict needs a visible note that the date may differ).
+  const plainNotes = i.notes.filter((n) => !n.sourceNote);
+  const sourceNotes = i.notes.filter((n) => n.sourceNote);
+  const noteLine = (n: (typeof i.notes)[number]) => html`<li>${n.status === "maybe" ? html`<em>If this applies to you:</em> ` : null}${n.text.en}</li>`;
   return html`<li class="item${p.urgent ? " urgent" : ""}${i.completedOn ? " done" : ""}" id="item-${t.id}">
     <div class="item-head">
       ${showCheckbox
@@ -285,16 +292,13 @@ function itemCard(p: PlannedItem, ctx: Ctx): Html {
     </div>
     ${tags.length ? html`<p class="tags">${tags.map((x) => html`<span class="tag">${x}</span>`)}</p>` : null}
     <p class="when"><strong>${timing.kind}:</strong> ${timing.when}${timing.estimated ? " (estimated)" : ""}
-      ${i.window?.toDate && !i.completedOn && !p.passed ? html`<span class="meta">· ends ${relativeDays(ctx.today, i.window.toDate)}</span>` : null}
+      ${i.window?.toDate && !i.completedOn && !p.passed ? html`<span class="meta">· ends ${endsText(ctx.today, i.window.toDate)}</span>` : null}
       ${i.completedOn ? html`<span class="meta">· done ${formatDate(i.completedOn)}</span>` : null}</p>
+    ${v.timingDiffers && !i.completedOn ? html`<p class="calm-note">Sources differ on this date; see Source notes.</p>` : null}
     ${timing.estimated ? html`<p class="calm-note">Estimated dates: ${i.dateEstimate!.en}</p>` : null}
     <p class="summary">${t.summary.en}</p>
     ${reviewBox(p, ctx.today)}
     ${maybeNote(i, ctx)}
-    ${i.notes.length
-      ? html`<ul class="notes">${i.notes.map((n) => html`<li>${n.status === "maybe" ? html`<em>If this applies to you:</em> ` : null}${n.text.en}</li>`)}</ul>`
-      : null}
-    ${v.hasConflict ? html`<p class="calm-note">Sources differ on some details of this step. Where they do, both are given; see the review notes under the sources.</p>` : null}
     <details class="more">
       <summary>What to do${docs.length ? " and what to bring" : ""}</summary>
       <ol class="steps">${t.steps.map((s) => html`<li>${s.en}</li>`)}</ol>
@@ -306,16 +310,25 @@ function itemCard(p: PlannedItem, ctx: Ctx): Html {
       ${i.after.length ? html`<h4>Do this after</h4><ul>${i.after.map((id) => html`<li><a href="#item-${id}">${ctx.titleOf(id)}</a></li>`)}</ul>` : null}
       <h4>Why this is on your list</h4>${whyLines(i, ctx)}
     </details>
+    ${plainNotes.length ? html`<ul class="notes">${plainNotes.map(noteLine)}</ul>` : null}
+    ${sourceNotes.length || v.hasConflict
+      ? html`<details class="source-notes">
+          <summary>Source notes</summary>
+          ${v.hasConflict ? html`<p class="calm-note">Sources differ on some details of this step. Where they do, both are given; see the review notes under the sources.</p>` : null}
+          ${sourceNotes.length ? html`<ul class="notes">${sourceNotes.map(noteLine)}</ul>` : null}
+        </details>`
+      : null}
     ${verificationDetails(t, ctx)}
     ${reportLink(ctx, "step", ctx.content.tasks.find((c) => c.id === t.id.split("@")[0]) ?? t)}
   </li>`;
 }
 
-function section(id: string, title: string, intro: string | null, items: PlannedItem[], ctx: Ctx): Html | null {
+function section(id: string, title: string, intro: string | null, items: PlannedItem[], ctx: Ctx, actions: Html | null = null): Html | null {
   if (!items.length) return null;
   return html`<section class="phase" aria-labelledby="${id}">
     <h2 id="${id}">${title} <span class="count">(${items.length})</span></h2>
     ${intro ? html`<p class="intro">${intro}</p>` : null}
+    ${actions}
     <ul class="items">${items.map((p) => itemCard(p, ctx))}</ul></section>`;
 }
 
@@ -372,7 +385,17 @@ export function renderChecklist(content: AppContent, state: AppState, today: str
           <button type="button" class="danger" data-action="clear">Clear my data</button>
         </div>
       </header>
-      ${section("sec-review", "Did you already do these?", "The usual time for these has passed. Tell us whether you did them, so your list shows only what still matters.", plan.review, ctx)}
+      ${section(
+        "sec-review",
+        "Did you already do these?",
+        "The usual time for these has passed. Tell us whether you did them, so your list shows only what still matters.",
+        plan.review,
+        ctx,
+        plan.review.length > 1
+          ? html`<div class="buttons no-print"><button type="button" data-action="review-all-yes">I did all of these: mark all ${plan.review.length} as done</button></div>
+              <p class="meta no-print">Or answer each step below. You can uncheck any of them later.</p>`
+          : null,
+      )}
       ${section("sec-missed", "You may have missed these", "Each one says what to do now.", plan.missed, ctx)}
       ${section("sec-now", "To do now", "Open now, or opening in the next two weeks. Anything with a deadline in the next two weeks comes first.", plan.now, ctx)}
       ${plan.groups.map((g) => section(`sec-${g.phase}`, PHASE_TITLES[g.phase], null, g.items, ctx))}

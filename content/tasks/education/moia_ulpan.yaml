@@ -7,7 +7,7 @@ id: moia_ulpan
 title: { en: "Register for a free ulpan, as early as you can" }
 category: education
 summary:
-  en: "New olim aged 17 and over can study Hebrew for free in an ulpan run by the Ministry of Aliyah and Integration with the Ministry of Education and the Jewish Agency. Under a temporary order you can start up to 10 years after aliyah (the base rule is 18 months), but help with living costs is only for those who start in their first year, so start as early as you can, ideally right after your first meeting with your absorption counsellor."
+  en: "New olim aged 17 and over can study Hebrew for free in an ulpan run by the Ministry of Aliyah and Integration with the Ministry of Education and the Jewish Agency. Under a temporary order you can start up to 10 years after aliyah (the base rule is 18 months), but help with living costs is only for those who start in their first year, so start as early as you can, ideally right after your first meeting with your absorption counselor."
 steps:
   - { en: "Get a referral to an ulpan from the Ministry of Aliyah coordinator at your local branch, or request it in the ministry's online personal area. Ulpans are run by the Ministry of Education's adult-education department, funded with the Ministry of Aliyah and the Jewish Agency." }
   - { en: "Choose a course: a morning ulpan usually runs 5 days a week for about 5 months, 420 to 450 hours; evening courses also exist (Kol Zchut and NBN: up to 10 months, 3 days a week)." }
@@ -32,7 +32,7 @@ timing:
 requires: [moia_open_file]
 documents: []
 where:
-  office: { en: "Your absorption counsellor at the local Ministry of Aliyah and Integration branch, or the ministry's online personal area." }
+  office: { en: "Your absorption counselor at the local Ministry of Aliyah and Integration branch, or the ministry's online personal area." }
 cost:
   en: "Tuition is free (this help is given once). Travel costs are part of the absorption basket; others may get travel costs if the ulpan is outside their town (Kol Zchut)."
 notes_if:
@@ -44,6 +44,9 @@ notes_if:
     text: { en: "Under the 18-month base rule, people receiving income support (havtachat hachnasa) from Bituach Leumi have 24 months instead of 18 (Kol Zchut). You can also ask the branch for an extension because of pregnancy and birth, childcare, a move, family distress or illness." }
   - when: true
     text: { en: "While you study in a morning ulpan 5 days a week, you can get Bituach Leumi income support without reporting to the employment bureau. Keep proof that you attend the ulpan." }
+# Dates in the text that are meant to be in the past (a rule's start, a page's update date, a
+# cohort cut-off, last year's season); npm run validate warns about any other past date.
+historical_dates: ["October 2026"]
 verification: unverified
 verified_by: null
 last_verified: null

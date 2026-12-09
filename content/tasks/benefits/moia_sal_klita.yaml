@@ -37,9 +37,10 @@ notes_if:
   - when: { "==": [{ "var": "status_in_israel" }, true] }
     text: { en: "If you received oleh status inside Israel, there is no airport payment and the basket does not start by itself. The first payment is a bank deposit arranged at your branch. The basket must be received within one year of getting your status, so apply at the branch early, or you lose it." }
   - when: true
-    text: { en: "If you lived in Israel before your aliyah, check with your absorption counsellor whether you qualify. The basket is for people who spent at most 24 months in Israel (in a row or in total) in the 3 years before getting status; time in MASA programmes and in the army or national service does not count. Under the ministry's procedure, people who lived in Israel for longer periods in the 7 years before status get less help or none." }
-  - when: { "==": [{ "var": "aliyah_basis" }, "katin_chozer"] }
-    text: { en: "Katin chozer: the 24-month rule does not apply to you. The Ministry of Aliyah booklet allows up to 4 months in Israel per calendar year before status; NBN instead says you must have spent less than one year in Israel before aliyah. Ask your absorption counsellor." }
+    text: { en: "If you lived in Israel before your aliyah, check with your absorption counselor whether you qualify. The basket is for people who spent at most 24 months in Israel (in a row or in total) in the 3 years before getting status; time in MASA programs and in the army or national service does not count. Under the ministry's procedure, people who lived in Israel for longer periods in the 7 years before status get less help or none." }
+  - source_note: true
+    when: { "==": [{ "var": "aliyah_basis" }, "katin_chozer"] }
+    text: { en: "Katin chozer: the 24-month rule does not apply to you. The Ministry of Aliyah booklet allows up to 4 months in Israel per calendar year before status; NBN instead says you must have spent less than one year in Israel before aliyah. Ask your absorption counselor." }
   - when: true
     text: { en: "Leaving Israel stops the payments. They start again only if you come back within the first year after aliyah; if you don't come back within 12 months, you lose the rest. The Ministry of Aliyah booklet and Kol Zchut say to go to your branch with your passport showing the entry stamp, and to expect about 14 days' wait; NBN says the payments restart by themselves 14 days after you return. NBN also advises telling Bituach Leumi before any trip abroad of a month or more." }
   - when: true
@@ -52,6 +53,9 @@ notes_if:
     text: { en: "NBN says a baby born after aliyah while the payments are still running can be added for the remaining payments, but not for earlier ones." }
   - when: { ">=": [{ "var": "age" }, 57] }
     text: { en: "If you are within 5 years of retirement age (67 for men; 62 to 65 for women, depending on birth date), the basket is paid at a higher pre-retirement rate. NBN says it is recalculated automatically. You can receive the basket and a Bituach Leumi pension together, but claim the pension promptly: it is not paid for earlier months." }
+# Dates in the text that are meant to be in the past (a rule's start, a page's update date, a
+# cohort cut-off, last year's season); npm run validate warns about any other past date.
+historical_dates: ["5 November 2026"]
 verification: unverified
 verified_by: null
 last_verified: null

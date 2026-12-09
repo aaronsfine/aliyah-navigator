@@ -8,7 +8,7 @@ import { loadContent } from "../../scripts/lib/load-content";
 import type { ContentDocument, Question, Task, Verification } from "../../src/content/types";
 import { buildChecklist } from "../../src/engine";
 import { escapeHtml, extLink, html, safeUrl } from "../../src/app/html";
-import { formatDate, formatRange, localToday, relativeDays, timingText } from "../../src/app/format";
+import { endsText, formatDate, formatRange, localToday, relativeDays, roughSpan, timingText } from "../../src/app/format";
 import { verificationView } from "../../src/app/verification";
 import { emptyState, markDone, markNotDone, parseState, serializeState, setReview, STATE_VERSION } from "../../src/app/state";
 import { planChecklist } from "../../src/app/plan";
@@ -68,7 +68,33 @@ describe("format", () => {
     const tz = c.items.find((i) => i.task.id === "biometric_teudat_zehut")!;
     expect(timingText(tz)).toEqual({ when: "1 Mar – 30 May 2027", kind: "Deadline", estimated: false });
     const undated = buildChecklist(repo, { answers: { arrival_date: null, aliyah_basis: "oleh" }, today: TODAY });
-    expect(timingText(undated.items.find((i) => i.task.id === "biometric_teudat_zehut")!).when).toBe("day 0 to day 90 after arrival");
+    expect(timingText(undated.items.find((i) => i.task.id === "biometric_teudat_zehut")!).when).toBe(
+      "from the day you arrive to about 3 months after arrival",
+    );
+    expect(timingText(undated.items.find((i) => i.task.id === "housing_arnona_register_payer")!).when).toBe("day 0 to day 30 after arrival");
+  });
+
+  it("shows times over 60 days as a month or a rough span (B1)", () => {
+    expect(relativeDays("2026-12-09", "2027-02-07")).toBe("in 60 days");
+    expect(relativeDays("2026-12-09", "2027-02-08")).toBe("in about 2 months");
+    expect(relativeDays("2026-12-09", "2027-12-09")).toBe("in about 1 year");
+    expect(relativeDays("2026-12-09", "2028-06-09")).toBe("in about 18 months");
+    expect(relativeDays("2026-12-09", "2036-12-09")).toBe("in about 10 years");
+    expect(relativeDays("2026-12-09", "2023-07-01")).toBe("about 3 years ago");
+    expect(endsText("2026-12-09", "2026-12-21")).toBe("in 12 days");
+    expect(endsText("2026-12-09", "2037-01-15")).toBe("Jan 2037");
+    expect(roughSpan(61)).toBe("about 2 months");
+    // The arrival line and the "ends" note on the checklist.
+    const state = { ...emptyState(), answers: { arrival_date: "2026-11-25", aliyah_basis: "oleh" as const, birth_year: 1990 }, finished: true };
+    const out = renderChecklist(repo, state, TODAY).value;
+    expect(out).toContain("Arrival: 25 Nov 2026 (14 days ago)");
+    expect(out).toMatch(/· ends (Nov|Dec) 2036/); // the ulpan's 10-year window
+    // Times the app computes (not facts quoted in the content, like "within 90 days of aliyah").
+    const computed = [...out.matchAll(/<p class="when">([\s\S]*?)<\/p>/g)].map((m) => m[1]!).join("\n");
+    expect(computed).toContain("· ends");
+    expect(computed).not.toMatch(/\b(6[1-9]|[7-9]\d|\d{3,}) days\b/);
+    const old = renderChecklist(repo, { ...state, answers: { ...state.answers, arrival_date: "2023-07-01" } }, TODAY).value;
+    expect(old).toContain("Arrival: 1 Jul 2023 (about 3 years ago)");
   });
 });
 
@@ -189,7 +215,7 @@ describe("settled conflicts and translation conditions", () => {
     // TRANSPORT-3: the office list was chosen by the content owner.
     expect(out).toContain("Owner decision.");
     expect(out).toContain("Translation: depends");
-    expect(out).toContain("<strong>Translation:</strong> Only if the licence is not in English");
+    expect(out).toContain("<strong>Translation:</strong> Only if the license is not in English");
   });
 });
 

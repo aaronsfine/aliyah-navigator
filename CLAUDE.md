@@ -64,9 +64,17 @@
   only a pointer to a change; confirm it in law text or an official page.
 - **Deadline conflicts: be conservative.** When sources disagree on a deadline, show the
   earliest date as the deadline, with a visible note that it may be later (giving the later
-  date) and links to both sources. The item stays `unverified` with the conflict in
+  date) and links to both sources. Since B1 the note itself can be a `source_note` (collapsed
+  under "Source notes"); the step's date line then shows "Sources differ on this date; see
+  Source notes", which is the visible part. The item stays `unverified` with the conflict in
   `notes_for_review` and `docs/content-conflicts.md`, unless law text settles it (`law_wins`);
   "newer wins" never settles a deadline (the validator rejects it on a hard deadline's timing).
+- **Dates that pass:** `npm run validate` warns about any date in the reader-facing text that is
+  earlier than today. Update the text, or list the date in the item's `historical_dates` if it
+  is meant to be in the past (a rule's start, a page's update date). Never list a date whose
+  passing makes the text wrong.
+- **Spelling:** American English in everything the reader sees (content and app). Source titles
+  and publisher names stay as the pages write them.
 - **Links:** run `npm run check-links` before marking anything `source_checked`. Never use a
   dead link as a source (the validator rejects it); find a working page. Log dead links in
   `docs/sources.md`.
@@ -96,6 +104,10 @@
    `.github/workflows/deploy.yml`: validate, typecheck, test, ui-smoke, build; "Report a problem
    with this step" links to a pre-filled GitHub issue; About page at `#about`). Still to do:
    ICS export, accessibility, mobile, Hebrew/RTL.
+- B1: beta polish before sharing. Done, awaiting review: phases by when a step is due (and "Open
+  for a year or more"), rough spans over 60 days, "mark all as done", `priority_if` (army steps
+  optional when not drafted), collapsed Source notes (`source_note`), past-date check
+  (`historical_dates`), question 1 wording, American spelling, ui-smoke at a phone size.
 5. M5: content tooling. Authoring guide, staleness report, optional spreadsheet → YAML import.
 - C1: real content. Done, reviewed. C1.1, C1.2 and C1.3 (review changes; C1.2 and C1.3 apply the
   gov.il pages read in a browser, `docs/research/gov-il-pass-1.md` and `gov-il-pass-2.md`): done.
@@ -133,6 +145,9 @@ npm run ui-smoke         # build, then drive the app in headless Chromium (fixed
   Unknown answers are expanded to their possible values in `src/engine/rules.ts`.
 - Candidate counts are computed before candidates are built; keep it that way (bounded evaluation).
 - The engine is pure: `today` is an input; nothing reads the clock or does I/O.
+- Phases go by when a step is due (its window's last day), not when it opens; a window of 365+
+  days goes in `long_running`; an essential step opening on arrival and due by day 90 goes in
+  `first_month` at the latest (`phaseOf` in `src/engine/schedule.ts`). Approved by the owner in B1.
 - A `birthday` task becomes several items (`<task>@<year>`, `<task>@unknown`) after selection;
   item ids are not always content task ids (completion is keyed by item id).
 

@@ -18,10 +18,11 @@ describe("npm run demo", () => {
     expect(out).toContain("11 tasks (11 apply, 0 might apply), 6 don't apply.");
     const order = [...out.matchAll(/^\s+\d+\. \[[A-Z ]+ · \w+\] (\w+)/gm)].map((m) => m[1]);
     expect(order).toEqual([
-      "prep_docs", "shipping_goods", "partner_docs", "register", "bank", "employee", "health_fund",
-      "status_a_only", "young_children", "any_children", "later_review",
+      "prep_docs", "partner_docs", "register", "bank", "employee", "health_fund", "status_a_only",
+      "shipping_goods", "young_children", "any_children", "later_review",
     ]);
     expect(out).toMatch(/BEFORE YOU ARRIVE\n\s+1\. \[APPLIES · unverified\] prep_docs\n\s+priority: critical · day -60 to -14, 2026-12-31 → 2027-02-15/);
+    expect(out).toMatch(/MONTHS 2–6 \(due by day 182\)\n\s+\d+\. \[APPLIES · unverified\] shipping_goods/);
     expect(out).toContain("why: rule: has_partner is yes");
     expect(out).toContain("why: rule: any of children_ages has it < 6");
     expect(out).toContain("why: ages on the arrival date, 2027-03-01");

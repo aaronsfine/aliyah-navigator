@@ -13,7 +13,7 @@ category: army
 summary:
   en: "Under the IDF's policy for olim, people who arrive aged 18 to 21 are drafted unless their family status exempts them. How long you serve depends on your sex, your age of arrival and your family status on the day you would enlist. Married women are not drafted, and neither are people who are married with children. Work out where you stand early, ideally before you arrive."
 steps:
-  - en: "Work out your age of arrival. It is usually your age when you made aliyah, but an earlier long stay in Israel (for example a year-long programme, or staying on after a visit) can make it earlier. The IDF's English page and NBN describe different tests for this, so check your case with the IDF (see below)."
+  - en: "Work out your age of arrival. It is usually your age when you made aliyah, but an earlier long stay in Israel (for example a year-long program, or staying on after a visit) can make it earlier. The IDF's English page and NBN describe different tests for this, so check your case with the IDF (see below)."
   - en: "If you spent time in Israel before aliyah, ask the Population and Immigration Authority for the record of your entries to and exits from Israel, and keep it for your conversation with the IDF."
   - en: "Look up your case in the IDF's table for olim (the IDF recruitment site, mitgaisim.idf.il, page on the length of service for new immigrants). It goes by sex, age of arrival and family status, and family status counts on the day you enlist, not the day of aliyah: if you marry or have a child before you enlist, the answer can change."
   - en: "If you are thinking of a combat role or another role listed in the regulations, expect a condition of extra service: the IDF says olim in these roles sign on for 24 more months of regular service, and elite units may need longer."
@@ -167,7 +167,7 @@ notes_for_review:
     issue: "sources disagree (C4): how age of arrival is set; the IDF Hebrew page states no rule"
     values:
       - { value: "counts from a stay of more than 4 months in a row (short breaks allowed) or 180 days in total", source: idf_olim_service_length_en }
-      - { value: "from the aliyah date if under 120 days in a calendar year; reset after 12 months away (one Masa year) or 24 months away (non-programme year); under IDF review", source: nbn_length_of_service }
+      - { value: "from the aliyah date if under 120 days in a calendar year; reset after 12 months away (one Masa year) or 24 months away (non-program year); under IDF review", source: nbn_length_of_service }
   - fact: steps
     issue: "sources disagree (F3): combat and section 16A roles"
     values:

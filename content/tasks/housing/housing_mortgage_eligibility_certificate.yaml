@@ -34,7 +34,8 @@ where:
 notes_if:
   - when: { "<": [{ "var": "age" }, 21] }
     text: { en: "Single applicants qualify only from age 21. Families, including single parents, qualify at any age." }
-  - when: { "in": [{ "var": "aliyah_basis" }, ["ezrach_oleh", "katin_chozer"]] }
+  - source_note: true
+    when: { "in": [{ "var": "aliyah_basis" }, ["ezrach_oleh", "katin_chozer"]] }
     text: { en: "The sources describe this benefit for olim holding a Teudat Oleh and do not say whether an ezrach oleh or katin chozer qualifies. Ask the mortgage bank or the Ministry of Construction and Housing before you rely on it." }
   - when: true
     text: { en: "The certificate is usually valid for one year and can be renewed, always within the 15 years." }

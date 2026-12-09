@@ -25,6 +25,9 @@ where:
   office: { en: "Population and Immigration Authority bureau, by appointment (GoVisit)" }
   appointment_required: true
 cost: { en: "Population Authority fee table (as of 1 January 2026): NIS 110 paid online from November to February, NIS 145 paid online from March to October, NIS 165 at the bureau; the same for children. The Authority's teudat maavar service page gives lower figures (NIS 105, 135 and 155) with no date; the dated fee table is shown. Soldiers and national-service volunteers pay half." }
+# Dates in the text that are meant to be in the past (a rule's start, a page's update date, a
+# cohort cut-off, last year's season); npm run validate warns about any other past date.
+historical_dates: ["1 January 2026"]
 verification: unverified
 verified_by: null
 last_verified: null

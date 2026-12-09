@@ -2,9 +2,12 @@ id: doc_foreign_degree_verified_copies
 title:
   en: "Foreign diplomas and transcripts (certified copies)"
 how_to_obtain:
-  en: "Get your diplomas and transcripts from each institution that gave you credits. Transcripts should list your courses with hours or credits (the Ministry of Health also wants course descriptions). How the copies must be certified depends on the authority. For degree evaluation by the Ministry of Aliyah: a copy certified as true by an Israeli lawyer, or free of charge by a Ministry of Aliyah absorption adviser; if you started university after August 2000, also your high-school diploma. For the Ministry of Health (doctors, nurses, psychologists): a copy notarised abroad with an apostille on the notary's signature, a copy notarised by an Israeli notary, or a copy verified by an Israeli consulate; don't send originals. For the Israel Bar: originals, or copies certified by an Israeli lawyer or consulate. For social workers: a copy notarised in Israel. For engineers and architects: a notarised copy. For the CPA Council: the original, a copy certified by an Israeli lawyer, or a copy notarised abroad and authenticated by the Israeli consul. Translation rules also differ: the Israel Bar wants a Hebrew translation by a notary unless the document is in English; social workers and psychologists need none for English; the Ministry of Education wants a Hebrew translation signed by an Israeli notary for teachers. For degree evaluation and Ministry of Health files the sources disagree, so check with the authority."
+  en: "Get your diplomas and transcripts from each institution that gave you credits. Transcripts should list your courses with hours or credits (the Ministry of Health also wants course descriptions). How the copies must be certified depends on the authority. For degree evaluation by the Ministry of Aliyah: a copy certified as true by an Israeli lawyer, or free of charge by a Ministry of Aliyah absorption adviser; if you started university after August 2000, also your high-school diploma. For the Ministry of Health (doctors, nurses, psychologists): a copy notarized abroad with an apostille on the notary's signature, a copy notarized by an Israeli notary, or a copy verified by an Israeli consulate; don't send originals. For the Israel Bar: originals, or copies certified by an Israeli lawyer or consulate. For social workers: a copy notarized in Israel. For engineers and architects: a notarized copy. For the CPA Council: the original, a copy certified by an Israeli lawyer, or a copy notarized abroad and authenticated by the Israeli consul. Translation rules also differ: the Israel Bar wants a Hebrew translation by a notary unless the document is in English; social workers and psychologists need none for English; the Ministry of Education wants a Hebrew translation signed by an Israeli notary for teachers. For degree evaluation and Ministry of Health files the sources disagree, so check with the authority."
 apostille_needed: "TODO: depends on the authority; only the Ministry of Health route mentions an apostille, as one of three ways to certify a copy"
 translation_needed: "TODO: depends on the authority, and sources disagree for degree evaluation and for Ministry of Health files"
+# Dates in the text that are meant to be in the past (a rule's start, a page's update date, a
+# cohort cut-off, last year's season); npm run validate warns about any other past date.
+historical_dates: ["August 2000"]
 verification: unverified
 verified_by: null
 last_verified: null
@@ -114,12 +117,12 @@ notes_for_review:
     issue: "sources disagree: translation for degree evaluation (content conflict C1 in work.md)"
     values:
       - { value: "no translation for English, Arabic, Ukrainian or Russian documents", source: nbn_degree_recognition }
-      - { value: "no notarised translation for English, Russian or Ukrainian", source: knesset_committee_2025_01_20 }
+      - { value: "no notarized translation for English, Russian or Ukrainian", source: knesset_committee_2025_01_20 }
       - { value: "Hebrew translation signed by an Israeli notary required", source: moe_olim_teachers }
   - fact: translation_needed
     issue: "sources disagree: translation for Ministry of Health files (content conflict C2 in work.md)"
     values:
-      - { value: "documents not in Hebrew or English translated into Hebrew and notarised", source: nbn_imap_licensing }
+      - { value: "documents not in Hebrew or English translated into Hebrew and notarized", source: nbn_imap_licensing }
       - { value: "documents not in Hebrew or Arabic translated into Hebrew by a qualified translator", source: nbn_nursing_checklist }
       - { value: "documents not in Hebrew or Arabic translated into Hebrew by a qualified translator", source: nbn_physicians_exam }
   - fact: how_to_obtain

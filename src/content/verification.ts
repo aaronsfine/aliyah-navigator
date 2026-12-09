@@ -36,6 +36,8 @@ export const SOFT_FACTS: ReadonlySet<string> = new Set(["steps", "documents"]);
 export interface VerificationOptions {
   /** URLs the link checker found dead (docs/link-check.json). */
   deadUrls?: Set<string>;
+  /** Today (YYYY-MM-DD): dates in the text before it are warned about (see past-dates.ts). */
+  today?: string;
 }
 
 export function isArchiveUrl(url: string): boolean {

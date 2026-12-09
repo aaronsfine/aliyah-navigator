@@ -25,18 +25,42 @@ describe("windows", () => {
     const c = build([task("pre", { timing: at(-60, -14) }), task("post", { timing: at(3, 10) })], { status: "status_a" });
     expect(c.arrivalDate).toBeNull();
     expect(item(c, "pre")).toMatchObject({ phase: "before_arrival", window: { fromDay: -60, toDay: -14, fromDate: null, toDate: null } });
-    expect(item(c, "post")).toMatchObject({ phase: "first_week", window: { fromDay: 3, toDay: 10, fromDate: null, toDate: null } });
+    expect(item(c, "post")).toMatchObject({ phase: "first_month", window: { fromDay: 3, toDay: 10, fromDate: null, toDate: null } });
   });
 
-  it("a window crossing arrival is grouped by when it opens", () => {
-    expect(item(build([task("t", { timing: at(-10, 10) })]), "t").phase).toBe("before_arrival");
+  it("a window crossing arrival is grouped by when it is due (its last day)", () => {
+    expect(item(build([task("t", { timing: at(-10, 10) })]), "t").phase).toBe("first_month");
   });
 
   it.each([
-    [0, "first_week"], [6, "first_week"], [7, "first_month"], [30, "first_month"],
-    [31, "first_months"], [182, "first_months"], [183, "later"], [-1, "before_arrival"],
-  ])("phase boundary: opens on day %d -> %s", (day, phase) => {
-    expect(item(build([task("t", { timing: at(day, day + 5) })]), "t").phase).toBe(phase);
+    [-1, "before_arrival"], [0, "first_week"], [7, "first_week"], [8, "first_month"], [30, "first_month"],
+    [31, "first_months"], [182, "first_months"], [183, "later"],
+  ])("phase boundary: due on day %d -> %s", (day, phase) => {
+    expect(item(build([task("t", { timing: at(day - 5, day) })]), "t").phase).toBe(phase);
+  });
+
+  it("a window of a year or more goes in long_running, whatever its priority", () => {
+    expect(item(build([task("t", { timing: at(0, 364) })]), "t").phase).toBe("later");
+    expect(item(build([task("t", { timing: at(0, 365) })]), "t").phase).toBe("long_running");
+    expect(item(build([task("t", { timing: at(-365, 2555), priority: "critical" })]), "t").phase).toBe("long_running");
+  });
+
+  it.each([
+    ["critical", 0, 90, "first_month"],
+    ["critical", 0, 91, "first_months"],
+    ["critical", 0, 7, "first_week"],
+    ["critical", 1, 60, "first_months"],
+    ["important", 0, 90, "first_months"],
+  ])("an essential step opening on arrival and due by day 90 goes in first_month: %s %d-%d -> %s", (priority, from, to, phase) => {
+    expect(item(build([task("t", { timing: at(from, to), priority: priority as Task["priority"] })]), "t").phase).toBe(phase);
+  });
+
+  it("long_running items keep the usual order: essential first", () => {
+    const c = build([
+      task("opt", { timing: at(0, 3652), priority: "optional" }),
+      task("crit", { timing: at(0, 1095), priority: "critical" }),
+    ]);
+    expect(c.groups.find((g) => g.phase === "long_running")!.items.map((i) => i.task.id)).toEqual(["crit", "opt"]);
   });
 
   it("windows across month ends and leap days", () => {
@@ -47,7 +71,7 @@ describe("windows", () => {
   it("fixed dates: placed relative to arrival when it is known", () => {
     const fixed = task("f", { timing: { anchor: "fixed_date", fixed_date: "2027-04-30", ...at(-30, 0) } });
     expect(item(build([fixed]), "f")).toMatchObject({
-      phase: "first_month",
+      phase: "first_months",
       window: { fromDate: "2027-03-31", toDate: "2027-04-30", fromDay: 30, toDay: 60 },
     });
     expect(item(build([fixed], { status: "status_a" }), "f")).toMatchObject({ phase: "unplaced", unplaced: "no_arrival_date" });

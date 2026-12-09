@@ -5,6 +5,9 @@ how_to_obtain:
   en: "In your first year after aliyah you are not entitled to an Israeli passport; the Israeli travel document you can get is a teudat maavar (a laissez-passer issued instead of a passport), valid for 5 years and not extendable. From 3 months after aliyah you must travel on an Israeli document. NBN advises applying 90 days or 3 full months after aliyah, whichever is longer, and not booking earlier. Book an appointment with the Population and Immigration Authority (GoVisit) and pay the fee (paying online is cheaper; the fee table as of 1 January 2026 gives NIS 110-165 depending on season and channel, while the service page gives NIS 105-155). Each person attends in person, children with their parents. Bring your Teudat Zehut. It is sent through the HFD delivery company within 6 weeks (NBN: to a pickup point near your registered address)."
 apostille_needed: not_applicable
 translation_needed: not_applicable
+# Dates in the text that are meant to be in the past (a rule's start, a page's update date, a
+# cohort cut-off, last year's season); npm run validate warns about any other past date.
+historical_dates: ["1 January 2026"]
 verification: unverified
 verified_by: null
 last_verified: null

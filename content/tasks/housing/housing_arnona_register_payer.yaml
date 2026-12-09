@@ -30,7 +30,7 @@ where:
   office: { en: "Your municipality's arnona department (online or at the municipal office)." }
 notes_if:
   - when: true
-    text: { en: "Tel Aviv-Yafo: you can report the change of holder online on the municipality's holders service, or send the printed change-of-holder form by fax or post; the service centre is at Ibn Gvirol 69 (phone *3013). It asks for a full signed lease of at least one year, or for buyers the signed purchase contract and ID copies; a tenant who is not Israeli updates in person with an ID or passport. If the old holder left and nobody new was reported, the owner is treated as the holder. You can ask to move a discount or standing order from your previous address in the same request." }
+    text: { en: "Tel Aviv-Yafo: you can report the change of holder online on the municipality's holders service, or send the printed change-of-holder form by fax or post; the service center is at Ibn Gvirol 69 (phone *3013). It asks for a full signed lease of at least one year, or for buyers the signed purchase contract and ID copies; a tenant who is not Israeli updates in person with an ID or passport. If the old holder left and nobody new was reported, the owner is treated as the holder. You can ask to move a discount or standing order from your previous address in the same request." }
   - when: true
     text: { en: "Putting the account in your name when you move in also protects you from being charged for a previous tenant's arnona debt." }
   - when: true

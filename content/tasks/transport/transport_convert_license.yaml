@@ -7,22 +7,22 @@
 # by the Ministry's list of offices that don't convert (owner decision). Reg. 567א was re-read on
 # 2026-12-09 and says what C1 recorded, so the law is still shown for TRANSPORT-1 and TRANSPORT-2.
 id: transport_convert_license
-title: { en: "Convert your foreign driving licence (you can drive on it for 1 year)" }
+title: { en: "Convert your foreign driving license (you can drive on it for 1 year)" }
 category: transport
 summary:
-  en: "You may drive in Israel on a valid foreign licence for one year from the day you enter Israel. After that you need an Israeli licence. You can convert a valid foreign licence that was issued before aliyah within 5 years of aliyah; how many tests you take depends on how long you held a full licence before aliyah."
+  en: "You may drive in Israel on a valid foreign license for one year from the day you enter Israel. After that you need an Israeli license. You can convert a valid foreign license that was issued before aliyah within 5 years of aliyah; how many tests you take depends on how long you held a full license before aliyah."
 steps:
-  - en: "Before aliyah if you can, get an official record from the authority that issued your licence (for example a US state DMV) showing when your full licence was first issued. It proves how many years you held a full licence. You don't need it if the licence itself shows 5 years or more."
-  - en: "Fill in the online licence application, one for each licence class (an application stays valid for 3 years). It replaced the paper green form (tofes yarok). Give your details, the licence class and a medical self-declaration; a doctor's letter is needed only for questions you answer \"yes\". An SMS tells you the next step."
-  - en: "Go to a photo station approved by the licensing authority (NBN names the Issta and Femi-Premium stations) for your photo, which is free. The Transport Regulations exempt you from the eye test if you held a full licence for 5 years or more and are converting to class B, A, A1, A2 or 1; the Ministry of Transport's page describes a paid eye test at the station for everyone, so the station may still charge you for it. Everyone else has the eye test there."
-  - en: "Full licence for 5 years or more right before aliyah, converting to class B, A, A1, A2 or 1: no tests."
-  - en: "Full licence for 2 to 5 years: a practical test only (a short control test, mivchan shlita, not the full driving test). Book it through a driving school or instructor and pay the test fee. You don't need driving lessons while your foreign licence is valid. NBN says you can ignore the automatic SMS that invites you to the theory test."
-  - en: "Full licence for less than 2 years: you take the theory test and the practical test, and you count as a new driver. The theory test can be taken in Hebrew, Arabic, Russian, Amharic, English, French or Spanish."
+  - en: "Before aliyah if you can, get an official record from the authority that issued your license (for example a US state DMV) showing when your full license was first issued. It proves how many years you held a full license. You don't need it if the license itself shows 5 years or more."
+  - en: "Fill out the online license application, one for each license class (an application stays valid for 3 years). It replaced the paper green form (tofes yarok). Give your details, the license class and a medical self-declaration; a doctor's letter is needed only for questions you answer \"yes\". An SMS tells you the next step."
+  - en: "Go to a photo station approved by the licensing authority (NBN names the Issta and Femi-Premium stations) for your photo, which is free. The Transport Regulations exempt you from the eye test if you held a full license for 5 years or more and are converting to class B, A, A1, A2 or 1; the Ministry of Transport's page describes a paid eye test at the station for everyone, so the station may still charge you for it. Everyone else has the eye test there."
+  - en: "Full license for 5 years or more right before aliyah, converting to class B, A, A1, A2 or 1: no tests."
+  - en: "Full license for 2 to 5 years: a practical test only (a short control test, mivchan shlita, not the full driving test). Book it through a driving school or instructor and pay the test fee. You don't need driving lessons while your foreign license is valid. NBN says you can ignore the automatic SMS that invites you to the theory test."
+  - en: "Full license for less than 2 years: you take the theory test and the practical test, and you count as a new driver. The theory test can be taken in Hebrew, Arabic, Russian, Amharic, English, French or Spanish."
   - en: "If you fail the practical test twice, you must also pass the theory test (Kol Zchut: and then the full driving test, like any learner)."
   - en: "Heavy and professional classes (C1, C, C+E, D1, D) never qualify for the no-test route. C1 needs the control test and a medical check; C, C+E, D1 and D need a medical check and the driving exams, and public-transport classes also need an approved course. Minimum ages: 19 for C, 20 for C+E, 21 for D1."
-  - en: "If you take the control test in an automatic car, NBN says your licence is limited to automatic cars."
-  - en: "Book an appointment through GoVisit at a licensing office (Misrad HaRishui; see where below) and go in person with your original documents. You get a temporary licence."
-  - en: "Make sure your address is up to date with the Population and Immigration Authority, then pay the licence fee: your temporary licence is not valid until it is paid. The permanent licence is mailed to your address in the Population Registry. NBN says the temporary licence lasts 6 months and the card comes within 2-3 months."
+  - en: "If you take the control test in an automatic car, NBN says your license is limited to automatic cars."
+  - en: "Book an appointment through GoVisit at a licensing office (Misrad HaRishui; see where below) and go in person with your original documents. You get a temporary license."
+  - en: "Make sure your address is up to date with the Population and Immigration Authority, then pay the license fee: your temporary license is not valid until it is paid. The permanent license is mailed to your address in the Population Registry. NBN says the temporary license lasts 6 months and the card comes within 2-3 months."
 applies_if:
   and:
     - { "==": [{ var: has_foreign_license }, true] }
@@ -42,14 +42,14 @@ timing:
 requires: []
 documents: [doc_teudat_oleh, doc_teudat_zehut_sefach, doc_foreign_driving_license_history]
 where:
-  office: { en: "Any Ministry of Transport licensing office (Misrad HaRishui) except Beit She'an, Safed, Yokneam, Daliyat al-Karmel, Kiryat Arba, Ariel, Ofakim and Rahat. Book through GoVisit (Ministry of Transport, conversion of a foreign licence for new immigrants)." }
+  office: { en: "Any Ministry of Transport licensing office (Misrad HaRishui) except Beit She'an, Safed, Yokneam, Daliyat al-Karmel, Kiryat Arba, Ariel, Ofakim and Rahat. Book through GoVisit (Ministry of Transport, conversion of a foreign license for new immigrants)." }
   appointment_required: true
 cost:
-  en: "Transport Regulations fee table, amounts from 1 April 2026: the licence fee depends on how long it is valid, for example NIS 269 for 5 years, NIS 517 for 10 years and NIS 602 for more than 10 years (NBN: the cost depends on your age). Control test NIS 80 each time; full driving test NIS 165 (NBN gives NIS 152, an older figure); theory test NIS 57. A driving instructor's car for a test costs at most NIS 229 (Kol Zchut, 2026). The photo is free; the optician sets the eye-test price (NBN: about NIS 50-80). Pay online, at self-service machines, at the post office or by phone on *5678."
+  en: "Transport Regulations fee table, amounts from 1 April 2026: the license fee depends on how long it is valid, for example NIS 269 for 5 years, NIS 517 for 10 years and NIS 602 for more than 10 years (NBN: the cost depends on your age). Control test NIS 80 each time; full driving test NIS 165 (NBN gives NIS 152, an older figure); theory test NIS 57. A driving instructor's car for a test costs at most NIS 229 (Kol Zchut, 2026). The photo is free; the optician sets the eye-test price (NBN: about NIS 50-80). Pay online, at self-service machines, at the post office or by phone on *5678."
 notes_if:
   - when: true
     text:
-      en: "The 1-year limit is for driving on your foreign licence; you can still convert it within 5 years of the status date on your Teudat Oleh. After 5 years you must pass the theory test and the practical test whatever your experience. The same applies if you received a printed confirmation instead of a Teudat Oleh (because of a long stay in Israel before aliyah)."
+      en: "The 1-year limit is for driving on your foreign license; you can still convert it within 5 years of the status date on your Teudat Oleh. After 5 years you must pass the theory test and the practical test whatever your experience. The same applies if you received a printed confirmation instead of a Teudat Oleh (because of a long stay in Israel before aliyah)."
   - when: true
     text:
       en: "Count the year from your entry, not from a later trip. The Transport Regulations (reg. 567א) count one year from the latest entry that followed at least 14 days in a row abroad, for a resident who lived abroad for a year in a row in the 2 years before; the Ministry of Transport's and the Tax Authority's pages and NBN say only an absence of 6 months in a row restarts it. The regulations do not name olim directly, so don't rely on a restart: convert within your first year."
@@ -59,6 +59,9 @@ notes_if:
   - when: { ">=": [{ var: age }, 75] }
     text:
       en: "Aged 75 or over: you also need a medical form signed by a doctor (NBN: by a doctor and an optometrist)."
+# Dates in the text that are meant to be in the past (a rule's start, a page's update date, a
+# cohort cut-off, last year's season); npm run validate warns about any other past date.
+historical_dates: ["1 April 2026"]
 verification: unverified
 verified_by: null
 last_verified: null
@@ -158,7 +161,7 @@ notes_for_review:
     resolved: true
     rule: law_wins
     shown_in: notes_if
-    issue: "sources disagree on what restarts the 1-year period of driving on a foreign licence (TRANSPORT-1). Reg. 567א was re-read on 2026-12-09 (Wikisource transcription, last amended 2018) and says what C1 recorded; two official pages and NBN give the 6-month rule instead. Law wins: the regulation is shown in notes_if, and no restart is promised"
+    issue: "sources disagree on what restarts the 1-year period of driving on a foreign license (TRANSPORT-1). Reg. 567א was re-read on 2026-12-09 (Wikisource transcription, last amended 2018) and says what C1 recorded; two official pages and NBN give the 6-month rule instead. Law wins: the regulation is shown in notes_if, and no restart is promised"
     values:
       - { value: "one year from the latest entry preceded by 14 consecutive days abroad, for a resident abroad 1+ continuous year in the 2 years before (reg. 567א); 3 consecutive months for non-residents (reg. 567(b))", source: regs_transport }
       - { value: "one year from the last entry after at least 6 consecutive months abroad", source: gov_transport_convert_license }
@@ -170,14 +173,14 @@ notes_for_review:
     resolved: true
     rule: law_wins
     shown_in: steps
-    issue: "sources disagree on the eye test for holders of a full licence for 5+ years (TRANSPORT-2); the regulation's exemption is shown, with a note that the station may still charge"
+    issue: "sources disagree on the eye test for holders of a full license for 5+ years (TRANSPORT-2); the regulation's exemption is shown, with a note that the station may still charge"
     values:
       - { value: "exempt for classes 1, A, A1, A2, B (reg. 216(ג1)(1))", source: regs_transport }
       - { value: "a paid eye test at the photo station, no exemption mentioned", source: gov_transport_convert_license }
       - { value: "an eye test is needed", source: nbn_license_conversion }
       - { value: "an eye test may be needed", source: kz_license_conversion }
   - fact: steps
-    issue: "single publisher: ignoring the theory-test SMS, the automatic-only restriction, the 6-month temporary licence and the 2-3 month card delivery are NBN only"
+    issue: "single publisher: ignoring the theory-test SMS, the automatic-only restriction, the 6-month temporary license and the 2-3 month card delivery are NBN only"
   - fact: cost
     resolved: true
     rule: law_wins
@@ -201,4 +204,4 @@ notes_for_review:
     values:
       - { value: "5 years from the date on the Teudat Oleh / Zakaut / recognition letter; no conversion after 5+ years living in Israel before aliyah", source: nbn_license_conversion }
   - fact: cost
-    issue: "no source says which licence-fee period an oleh pays; the eye-test price is NBN only"
+    issue: "no source says which license-fee period an oleh pays; the eye-test price is NBN only"

@@ -9,10 +9,10 @@ summary:
   en: "An imported car must be imported within 3 years of aliyah to get the oleh rate. A customs agent releases it, you pay the reduced oleh tax, and the Ministry of Transport then checks the car against Israeli standards. A temporary registration lets you drive it meanwhile."
 steps:
   - en: "Before release, customs needs the service letter from the manufacturer's official importer in Israel (or a licensed garage expert in that make) saying it can service the car and supply original parts."
-  - en: "The car is released by you or by a customs agent with a valid power of attorney. All documents must be in your name, and you need valid Israeli and foreign driving licences."
-  - en: "To drive before the standards check, get a temporary vehicle registration from the Ministry of Transport. Bring your driving licence, the customs release letter and your Teudat Zehut. It is usually valid for 3 months."
+  - en: "The car is released by you or by a customs agent with a valid power of attorney. All documents must be in your name, and you need valid Israeli and foreign driving licenses."
+  - en: "To drive before the standards check, get a temporary vehicle registration from the Ministry of Transport. Bring your driving license, the customs release letter and your Teudat Zehut. It is usually valid for 3 months."
   - en: "After release, the Ministry of Transport's personal-import division invites you to a standardization check, which compares the car with its documents and with Israeli standards. The invitation should come within 2 weeks, but the check can take up to 2 months. It is done only in Haifa and Holon."
-  - en: "Bring to the check: the invitation letter, your Teudat Zehut, your driving licence, the temporary vehicle registration, the customs release letter and a bank-stamped receipt for the check fee."
+  - en: "Bring to the check: the invitation letter, your Teudat Zehut, your driving license, the temporary vehicle registration, the customs release letter and a bank-stamped receipt for the check fee."
   - en: "Only you and your spouse may drive the car. You may sell it only after 4 years of use in Israel; if you are abroad for more than 12 months in those 4 years, the missing time must be made up. Selling earlier to someone without the benefit is possible only 1 year after release and after paying the rest of the tax. Selling to another oleh with the benefit starts a new 4-year period for them."
 applies_if:
   and:
@@ -32,12 +32,16 @@ where:
 cost:
   en: "Olim pay no purchase tax on the car, but pay 50% customs duty plus VAT: about 77% of the car's value in total (NBN describes the same total as a 50% purchase tax plus VAT). For cars made from 2007, a green-tax adjustment by pollution grade lowers or raises the tax. You also pay for shipping, insurance, the customs agent and the standardization check fee."
 notes_if:
-  - when: true
+  - source_note: true
+    when: true
     text:
       en: "Electric cars: the general purchase tax on electric cars is reduced under a temporary order, which the Tax Authority extended to 10 February 2027. Whether that rate or the oleh rate is cheaper for your car is not settled in our sources: NBN's import page (December 2025) says an electric-car importer would not use the oleh benefit, while its newer page on buying a car (November 2026) says the electric-car benefit is capped at NIS 22,000, so the oleh rate may save more. Ask customs."
   - when: { "==": [{ var: marital_status }, married] }
     text:
       en: "A married couple gets one car between them at the oleh rate."
+# Dates in the text that are meant to be in the past (a rule's start, a page's update date, a
+# cohort cut-off, last year's season); npm run validate warns about any other past date.
+historical_dates: ["December 2025", "November 2026"]
 verification: unverified
 verified_by: null
 last_verified: null

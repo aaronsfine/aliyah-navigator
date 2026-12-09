@@ -8,7 +8,7 @@ summary:
   en: "Water and sewage are billed by your municipality or by a separate local water corporation, usually every two to three months. When you move in, put the water account in your name and make sure the corporation knows how many people live in the home: without that, you are billed at the most expensive rate, for two people."
 steps:
   - { en: "Read the water meter on the day you move in and write the reading down." }
-  - { en: "Find out which body bills water where you live (the municipality or a water corporation) and fill in its new-tenant form." }
+  - { en: "Find out which body bills water where you live (the municipality or a water corporation) and fill out its new-tenant form." }
   - { en: "Send the form with the meter reading and your lease." }
   - { en: "Report the number of people living in the home to the water corporation, usually online, with proof that you live there (the corporation may ask for 3 months of proof). In most places the corporation takes the number from the population registry, so updating your address there may be enough; check your bill." }
 # The v1 statuses (not_covered selects nothing); applies to whoever moves into a home (NBN).

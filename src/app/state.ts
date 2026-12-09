@@ -92,6 +92,11 @@ export function markDone(s: AppState, itemId: string, date: string): AppState {
   return { ...s, completed: { ...s.completed, [itemId]: date }, review };
 }
 
+/** "Yes" for several passed tasks at once; each is dated as given (its window's last day). */
+export function markAllDone(s: AppState, items: { id: string; date: string }[]): AppState {
+  return items.reduce((acc, i) => markDone(acc, i.id, i.date), s);
+}
+
 /** Unchecking returns a passed task to "Did you do this?". */
 export function markNotDone(s: AppState, itemId: string): AppState {
   const { [itemId]: _, ...completed } = s.completed;

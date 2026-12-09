@@ -86,6 +86,10 @@ details { margin-top: 0.5rem; }
 summary { cursor: pointer; color: var(--accent); }
 summary h2 { display: inline; }
 details.verification summary { color: var(--muted); font-size: 0.9rem; }
+/* B1: notes about the sources, collapsed under the instructions. */
+details.source-notes { margin: 0.4rem 0; }
+details.source-notes summary { color: var(--muted); font-size: 0.9rem; cursor: pointer; }
+details.source-notes .notes, details.source-notes .calm-note { font-size: 0.95rem; }
 .verification-body { font-size: 0.9rem; border-left: 3px solid var(--line); padding-left: 0.75rem; margin-top: 0.5rem; }
 .sources li, .review-notes li { margin-bottom: 0.4rem; }
 .review-notes .settled { color: var(--muted, #555); font-style: italic; }

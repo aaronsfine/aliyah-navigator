@@ -1,12 +1,12 @@
 # Facts from docs/research/work.md (work_license_physician F1-F7). Conflict C2 (translation).
 id: work_license_physician
-title: { en: "Get an Israeli medical licence" }
+title: { en: "Get an Israeli medical license" }
 category: work
-summary: { en: "To practise medicine in Israel you need a licence from the Ministry of Health. You need recognised medical studies, good character, basic Hebrew, Israeli citizenship or permanent residence, and to pass the licensing exam unless you are exempt. You can open your file before aliyah; the permanent licence is issued after aliyah." }
+summary: { en: "To practice medicine in Israel you need a license from the Ministry of Health. You need recognized medical studies, good character, basic Hebrew, Israeli citizenship or permanent residence, and to pass the licensing exam unless you are exempt. You can open your file before aliyah; the permanent license is issued after aliyah." }
 steps:
-  - { en: "Check that your studies count: your university and diploma must be recognised and you must have completed a recognised internship (staj). If you graduated without a foreign internship and want to do staj in Israel, passing USMLE Step 1 and Step 2 CK counts as the pre-staj exam." }
+  - { en: "Check that your studies count: your university and diploma must be recognized and you must have completed a recognized internship (staj). If you graduated without a foreign internship and want to do staj in Israel, passing USMLE Step 1 and Step 2 CK counts as the pre-staj exam." }
   - { en: "Check whether you are exempt from the licensing exam: for example with an approved specialist title, with 10 years of clinical practice plus 6 months of supervised work in Israel and a positive evaluation, or with USMLE Step 1 and Step 2 CK. If you sit the Israeli exam and fail, you lose the exemption." }
-  - { en: "Open a file with the Ministry of Health licensing division through its online professional-status portal, fill in the health-professions questionnaire, and send certified copies of your documents by registered mail or in person. Don't send originals." }
+  - { en: "Open a file with the Ministry of Health licensing division through its online professional-status portal, fill out the health-professions questionnaire, and send certified copies of your documents by registered mail or in person. Don't send originals." }
   - { en: "Ask your foreign medical board to send your certificate of good standing directly to the Ministry of Health." }
   - { en: "Translation rules for documents not in Hebrew differ between sources, so check with the Ministry of Health before translating." }
   - { en: "While your application is processed, the ministry may give you a temporary permit for up to a year, which can be renewed." }
@@ -96,11 +96,11 @@ fact_sources:
   notes_if: [physicians_ordinance, nbn_limited_permits]
 notes_for_review:
   - fact: timing
-    issue: "no source gives a time; NBN/IMAP says the file can be opened before aliyah and the permanent licence comes after it. The -365 to 365 day window is our placement"
+    issue: "no source gives a time; NBN/IMAP says the file can be opened before aliyah and the permanent license comes after it. The -365 to 365 day window is our placement"
   - fact: steps
     issue: "the file-opening steps (portal, questionnaire, registered mail, good standing sent directly) are NBN/IMAP only (Ministry of Health licensing pages unfetchable); only the temporary permit and the exam rules are also in law. Translation: sources disagree (conflict C2), so the step says to check"
     values:
-      - { value: "documents not in Hebrew or English must be translated into Hebrew and notarised", source: nbn_imap_licensing }
+      - { value: "documents not in Hebrew or English must be translated into Hebrew and notarized", source: nbn_imap_licensing }
       - { value: "documents not in Hebrew or Arabic must be translated into Hebrew by a qualified translator (Ministry of Health questionnaire)", source: nbn_nursing_checklist }
       - { value: "same as the questionnaire (not in Hebrew or Arabic)", source: nbn_physicians_exam }
   - fact: documents

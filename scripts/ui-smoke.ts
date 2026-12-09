@@ -1,7 +1,9 @@
 // CLI: npm run ui-smoke
 // Builds the web app, serves dist/ locally and drives it in headless Chromium: questionnaire
 // (Skip, an exclusive option, children), "already here" review (yes / no / not sure), progress
-// kept across a reload, "Report a problem" links, the About page, print view, and "Clear my data". Fails if the page requests anything
+// kept across a reload, "Report a problem" links, the About page, print view, and "Clear my data".
+// B1: grouping by due date, rough spans, Source notes collapsed, "mark all as done", question 1.
+// The whole flow runs twice: at a desktop size and at a phone size (390x844). Fails if the page requests anything
 // from another origin or logs an error. The browser clock is fixed, so results don't depend on
 // the real date. Answers are synthetic.
 
@@ -12,10 +14,15 @@ const TODAY = new Date("2026-12-09T10:00:00");
 const ARRIVAL = "2026-09-01"; // three months before TODAY: early windows have passed
 
 const failures: string[] = [];
+let size = "";
 const check = (ok: boolean, what: string) => {
-  console.log(`${ok ? "ok  " : "FAIL"} ${what}`);
-  if (!ok) failures.push(what);
+  console.log(`${ok ? "ok  " : "FAIL"} [${size}] ${what}`);
+  if (!ok) failures.push(`[${size}] ${what}`);
 };
+const VIEWPORTS = [
+  { name: "desktop", width: 900, height: 1200 },
+  { name: "phone", width: 390, height: 844 },
+];
 
 // Report links need a repository; a synthetic one unless the caller set the real one (CI).
 process.env.SITE_REPO ||= "example-owner/aliyah-navigator";
@@ -28,7 +35,22 @@ const origin = new URL(url).origin;
 
 const browser = await chromium.launch();
 try {
-  const page = await browser.newPage({ viewport: { width: 900, height: 1200 } });
+  for (const vp of VIEWPORTS) {
+    size = `${vp.name} ${vp.width}x${vp.height}`;
+    await flow(vp);
+  }
+} finally {
+  await browser.close();
+  await new Promise<void>((resolve) => server.httpServer.close(() => resolve()));
+}
+
+console.log(failures.length ? `\nFAILED: ${failures.length} check(s)` : "\nUI smoke test passed.");
+process.exit(failures.length ? 1 : 0);
+
+async function flow(vp: { width: number; height: number }): Promise<void> {
+  // A new page is a new browser context: nothing stored from the other run.
+  const page = await browser.newPage({ viewport: { width: vp.width, height: vp.height } });
+  const fitsWidth = () => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
   await page.clock.setFixedTime(TODAY);
   const foreign: string[] = [];
   const errors: string[] = [];
@@ -52,6 +74,8 @@ try {
     const qid = await form.getAttribute("data-q");
     const submit = () => page.click("#question-form button[type=submit]");
     if (qid === "arrival_date") {
+      check((await page.locator("#question-form").textContent())!.includes("When did you arrive, or when do you plan to?"), "question 1 reads right for people already here");
+      check(await fitsWidth(), "a question fits the screen width");
       await page.click("#question-form button[type=submit]"); // nothing entered: an error, no crash
       check(await page.locator(".error").isVisible(), "a required question explains what is missing");
       await page.fill("input[type=date]", ARRIVAL);
@@ -84,6 +108,16 @@ try {
   const body = () => page.textContent("body").then((t) => t ?? "");
   check(!/overdue/i.test(await body()), "no OVERDUE anywhere");
   check(/Based on \d+ sources? · last checked/.test(await body()), "verification shown as a neutral label");
+  check(await fitsWidth(), "the checklist fits the screen width");
+  check((await body()).includes("Arrival: 1 Sep 2026 (about 3 months ago)"), "times over 60 days are shown as a rough span");
+  // Grouped by when steps are due: the 10-year ulpan window is in its own section, not "To do now".
+  check((await page.locator("section[aria-labelledby=sec-long_running] #item-moia_ulpan").count()) === 1, "a 10-year window is under Open for a year or more");
+  const ulpanWhen = (await page.locator("#item-moia_ulpan p.when").textContent()) ?? "";
+  check(/ends [A-Z][a-z]{2} \d{4}/.test(ulpanWhen) && !/\d{3,} days/.test(ulpanWhen), "a far end date is shown as a month");
+  // Source notes start closed; the instructions come before them.
+  const notes = page.locator("details.source-notes");
+  check((await notes.count()) > 0 && (await page.locator("details.source-notes[open]").count()) === 0, "Source notes are collapsed");
+  check(!(await notes.first().locator("ul.notes, p.calm-note").first().isVisible()), "source disagreements are hidden until opened");
 
   const review = page.locator("section[aria-labelledby=sec-review] li.item");
   const ids: string[] = [];
@@ -96,6 +130,15 @@ try {
   check((await page.locator(`section[aria-labelledby=sec-missed] [id="${ids[1]}"]`).count()) === 1, "no moves it to You may have missed these");
   check((await page.locator(`[id="${ids[1]}"]`).textContent())!.includes("What to do now"), "a missed item says what to do now");
   check((await page.locator(`[id="${ids[2]}"] .review-box.unsure`).count()) === 1, "not sure keeps it open with a note");
+
+  // Mark all the remaining passed steps as done at once (confirm is accepted by the dialog handler).
+  const left = await review.count();
+  const doneBefore = await page.locator("section.done-list li.item").count();
+  check(left > 1 && (await page.locator("[data-action=review-all-yes]").isVisible()), `one button marks all passed steps done (${left} left)`);
+  await page.click("[data-action=review-all-yes]");
+  check((await page.locator("section[aria-labelledby=sec-review]").count()) === 0, "after Mark all, nothing is left to ask about");
+  check((await page.locator("section.done-list li.item").count()) === doneBefore + left, "every one of them is in Done");
+  check((await page.locator(`section[aria-labelledby=sec-missed] [id="${ids[1]}"]`).count()) === 1, "answers given one by one are kept");
 
   // Report links are plain links to GitHub, never followed here (that would leave the site).
   const reports = await page.locator("p.report a").evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
@@ -131,10 +174,5 @@ try {
 
   check(foreign.length === 0, `no requests to other sites${foreign.length ? `: ${foreign.join(", ")}` : ""}`);
   check(errors.length === 0, `no errors in the page${errors.length ? `: ${errors.join("; ")}` : ""}`);
-} finally {
-  await browser.close();
-  await new Promise<void>((resolve) => server.httpServer.close(() => resolve()));
+  await page.close();
 }
-
-console.log(failures.length ? `\nFAILED: ${failures.length} check(s)` : "\nUI smoke test passed.");
-process.exit(failures.length ? 1 : 0);

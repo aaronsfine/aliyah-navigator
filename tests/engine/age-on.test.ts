@@ -74,8 +74,8 @@ describe("age_on", () => {
     add({ ...task("bad_value"), applies_if: under18, age_on: "birthday" });
     const errs = validateContent(b).errors.map((e) => `${e.id}: ${e.message}`);
     expect(errs.filter((e) => e.startsWith("ok"))).toEqual([]);
-    expect(errs).toContain("useless: age_on has no effect: neither applies_if nor notes_if uses an age variable");
-    expect(errs).toContain("by_year_only: age_on has no effect: neither applies_if nor notes_if uses an age variable");
+    expect(errs).toContain("useless: age_on has no effect: neither applies_if, notes_if nor priority_if uses an age variable");
+    expect(errs).toContain("by_year_only: age_on has no effect: neither applies_if, notes_if nor priority_if uses an age variable");
     expect(errs.join("\n")).toMatch(/bad_value: schema: \/age_on must be equal to one of the allowed values/);
   });
 });

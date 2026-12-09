@@ -111,6 +111,9 @@
       },
       "type": "object",
       "description": "Fact name -> ids of sources confirming it. Needed for every fact the item has before it can be source_checked."
+    },
+    "historical_dates": {
+      "$ref": "common.schema.json#/definitions/historicalDates"
     }
   },
   "if": {

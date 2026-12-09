@@ -7,7 +7,7 @@ summary:
   en: "Bituach Leumi pays child allowance for each child under 18 from your aliyah date. It normally starts by itself, using the details the Ministry of Aliyah passes on. If nothing has been paid 2 months after aliyah, file a claim. Claims are paid back only 12 months, so don't wait."
 steps:
   - en: "About 2 months after aliyah, check your bank account (or your Bituach Leumi personal area) for child allowance payments."
-  - en: "If nothing has arrived, fill in form 5025 (personal child-allowance claim) and send it to the children's department at your nearest Bituach Leumi branch, or upload it through Bituach Leumi's online document service."
+  - en: "If nothing has arrived, fill out form 5025 (personal child-allowance claim) and send it to the children's department at your nearest Bituach Leumi branch, or upload it through Bituach Leumi's online document service."
   - en: "Make sure the bank account Bituach Leumi has is in the mother's name or a joint account: when both parents live with the children, the allowance is paid to the mother."
 applies_if:
   and:
@@ -31,7 +31,7 @@ where:
 notes_if:
   - when: { "==": [{ "var": "status_in_israel" }, true] }
     text:
-      en: "If you became olim after you were already in Israel, the allowance does not start by itself: you must file a claim. It is paid from your arrival date if Bituach Leumi recognises you as residents from then."
+      en: "If you became olim after you were already in Israel, the allowance does not start by itself: you must file a claim. It is paid from your arrival date if Bituach Leumi recognizes you as residents from then."
   - when: true
     text:
       en: "The allowance stops from the 4th month a child spends abroad (with some exceptions), so tell Bituach Leumi before long trips. Bituach Leumi also opens a savings account for each child who gets the allowance and pays a monthly amount into it; you can choose to add to it from the allowance. A child who makes aliyah without parents is also entitled from aliyah, through a separate claim form at a branch."

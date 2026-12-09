@@ -8,6 +8,6 @@ sensitive: false
 options:
   - { value: renting, label: { en: "Renting a home" } }
   - { value: own_home, label: { en: "In a home I own or am buying" } }
-  - { value: absorption_center, label: { en: "In an absorption centre" } }
+  - { value: absorption_center, label: { en: "In an absorption center" } }
   - { value: with_family_or_other, label: { en: "With family, or somewhere else" } }
   - { value: unsure, label: { en: "Not sure yet" }, unknown: true }

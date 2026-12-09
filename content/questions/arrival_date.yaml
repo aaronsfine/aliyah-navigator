@@ -1,7 +1,7 @@
 id: arrival_date
 order: 1
-text: { en: "When do you arrive (or plan to arrive) in Israel?" }
-help: { en: "Your aliyah date. Used to put dates on your checklist. You can change it later. If you received oleh status while already in Israel, use the date you received it." }
+text: { en: "When did you arrive, or when do you plan to?" }
+help: { en: "Your aliyah date, past or future. Used to put dates on your checklist. You can change it later. If you received oleh status while already in Israel, use the date you received it." }
 type: date
 required: true
 sensitive: false

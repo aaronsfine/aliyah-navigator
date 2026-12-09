@@ -26,12 +26,16 @@ documents: []
 where:
   office: { en: "Israel Tax Authority: your assessing office (pkid shuma), or the online annual return" }
 notes_if:
-  - when: true
+  - source_note: true
+    when: true
     text: { en: "The Tax Authority's olim guide, the Ministry of Aliyah and Nefesh B'Nefesh all say olim resident from 2026 must report their foreign income and assets. The general filing regulations (the triggers in the steps above) exempt some residents with small foreign assets from filing a return; no source says whether that exemption helps olim. Confirm with a tax professional before deciding that you don't need to file." }
   - when: true
     text: { en: "The NIS 2,086,000 threshold is the figure for 2023-2026 and may change." }
   - when: { "==": [{ var: aliyah_basis }, katin_chozer] }
     text: { en: "As a katin chozer you lived in Israel as a child, so you may not count as a first-time resident. If you were a non-resident for 10 or more years in a row you may count as a veteran returning resident, with the same 10-year exemption and the same reporting change; with less time abroad you may get neither. Check with the Tax Authority or a tax professional." }
+# Dates in the text that are meant to be in the past (a rule's start, a page's update date, a
+# cohort cut-off, last year's season); npm run validate warns about any other past date.
+historical_dates: ["1 January 2026", "31 December 2025"]
 verification: unverified
 verified_by: null
 last_verified: null

@@ -7,10 +7,10 @@ id: moia_student_authority
 title: { en: "Apply to the Student Authority for tuition funding (incl. Mechinat Olim)" }
 category: education
 summary:
-  en: "The Student Authority (run by the Ministry of Aliyah and Integration with the Jewish Agency) can pay up to the full standard tuition for olim, children of olim, ezrach oleh and katin chozer at a recognised institution. You must start studying within 36 months of receiving your status (army and national service don't count), and before age 27 for a first degree, pre-academic programme (mechina) or certificate, or before 30 for a master's degree or retraining. Apply online every academic year."
+  en: "The Student Authority (run by the Ministry of Aliyah and Integration with the Jewish Agency) can pay up to the full standard tuition for olim, children of olim, ezrach oleh and katin chozer at a recognized institution. You must start studying within 36 months of receiving your status (army and national service don't count), and before age 27 for a first degree, pre-academic program (mechina) or certificate, or before 30 for a master's degree or retraining. Apply online every academic year."
 steps:
   - { en: "If you can, open a preliminary account with the Student Authority before aliyah (Nefesh B'Nefesh recommends it). Funding counts only from your aliyah date." }
-  - { en: "Get accepted to an institution and programme the Student Authority recognises. You must live in Israel throughout your studies." }
+  - { en: "Get accepted to an institution and program the Student Authority recognizes. You must live in Israel throughout your studies." }
   - { en: "Apply online every academic year. Kol Zchut gives these deadlines: new students for semester A by 10 November, continuing students by 1 October, semester B by 1 April, summer semester by 15 August." }
   - { en: "Do the required social-community service (shachak) for each year of funding." }
   - { en: "If you are liable for army service and study before enlisting, you need a deferral approval from the end of your first year of studies." }
@@ -37,18 +37,18 @@ documents: [doc_foreign_degree_verified_copies]
 where:
   office: { en: "The Student Authority (Ministry of Aliyah and Integration with the Jewish Agency), through its regional units." }
 cost:
-  en: "Up to 100% of the standard tuition for each year of the programme's standard length, plus one extra year for required supplementary courses, and up to 4,500 NIS for Hebrew or English language studies. Registration fees, the psychometric and other entrance exams, and repeated courses are not covered."
+  en: "Up to 100% of the standard tuition for each year of the program's standard length, plus one extra year for required supplementary courses, and up to 4,500 NIS for Hebrew or English language studies. Registration fees, the psychometric and other entrance exams, and repeated courses are not covered."
 notes_if:
   - when: { ">=": [{ "var": "age" }, 27] }
     text: { en: "From age 27 only a master's degree or retraining can be funded (before age 30). Nefesh B'Nefesh says turning the age limit after you have started does not matter." }
   - when: true
-    text: { en: "The 36 months do not include army service (including up to 1 year of career service), national service or hesder yeshiva (up to 4 years); Nefesh B'Nefesh says Masa programmes are not counted either. Graduates of Naale who became olim must start within 12 months of finishing the programme, and within 36 months of the later of their status change or the end of the programme." }
+    text: { en: "The 36 months do not include army service (including up to 1 year of career service), national service or hesder yeshiva (up to 4 years); Nefesh B'Nefesh says Masa programs are not counted either. Graduates of Naale who became olim must start within 12 months of finishing the program, and within 36 months of the later of their status change or the end of the program." }
   - when: true
     text: { en: "Bring your acceptance letter, your previous education certificates (original high-school diploma and transcripts), and confirmation of army or national service, or of a deferral or exemption. Continuing students also need a transcript with an average of 60 or more." }
   - when: true
-    text: { en: "Academic conditions: for a first degree you need an Israeli bagrut, a recognised foreign high-school diploma or a recognised Israeli mechina certificate; for a master's degree, a recognised first degree. At the Open University without a bagrut, funding starts only after 18 credits. Exceptions: academics in a pre-academic (TAKA) programme up to 32, and a special academic aliyah programme up to 35." }
+    text: { en: "Academic conditions: for a first degree you need an Israeli bagrut, a recognized foreign high-school diploma or a recognized Israeli mechina certificate; for a master's degree, a recognized first degree. At the Open University without a bagrut, funding starts only after 18 credits. Exceptions: academics in a pre-academic (TAKA) program up to 32, and a special academic aliyah program up to 35." }
   - when: true
-    text: { en: "Mechinat Olim: if your school diploma is not equivalent to a bagrut, the Student Authority can fund a pre-academic programme for olim and then your first degree. Nefesh B'Nefesh says you need Hebrew at about ulpan bet level, must start before your 27th birthday and within 3 years of aliyah, and that the programmes start with a compulsory summer ulpan. Some foreign diplomas are treated as equivalent (for example certain combinations of UK A-levels, Canadian or US exams), and English-language programmes may admit on SAT, ACT or psychometric scores: check with the institution first." }
+    text: { en: "Mechinat Olim: if your school diploma is not equivalent to a bagrut, the Student Authority can fund a pre-academic program for olim and then your first degree. Nefesh B'Nefesh says you need Hebrew at about ulpan bet level, must start before your 27th birthday and within 3 years of aliyah, and that the programs start with a compulsory summer ulpan. Some foreign diplomas are treated as equivalent (for example certain combinations of UK A-levels, Canadian or US exams), and English-language programs may admit on SAT, ACT or psychometric scores: check with the institution first." }
   - when: true
     text: { en: "Psychometric exam: many universities require it. It is offered in Hebrew, Arabic, Russian, French and a combined English version, but not in every language on every date or in every area. If you take it in a language other than Hebrew, you also take a Hebrew proficiency test (YAEL). Register with your Israeli ID number (or the number on your Teudat Oleh) and bring your original ID or passport. Scores are valid for at least 7 years." }
 verification: unverified
@@ -121,7 +121,7 @@ fact_sources:
   notes_if: [kz_student_tuition, nbn_student_authority, nbn_mechina, nite_psychometric, nite_hebrew_tests]
 notes_for_review:
   - fact: applies_if
-    issue: "no law or Hebrew official source (gov.il Student Authority pages unfetchable); statuses and age limits agree in Kol Zchut and NBN. The age is measured when studies start; 'today' is an approximation. The rule's upper bound (under 30) leaves out the TAKA-academic (32) and special academic aliyah programme (35) exceptions, which are Kol Zchut only"
+    issue: "no law or Hebrew official source (gov.il Student Authority pages unfetchable); statuses and age limits agree in Kol Zchut and NBN. The age is measured when studies start; 'today' is an approximation. The rule's upper bound (under 30) leaves out the TAKA-academic (32) and special academic aliyah program (35) exceptions, which are Kol Zchut only"
   - fact: timing
     issue: "no law or Hebrew official source for the 36-month window (Kol Zchut and NBN agree). The Masa exclusion and 'funding counts only from the aliyah date' are NBN only"
   - fact: steps

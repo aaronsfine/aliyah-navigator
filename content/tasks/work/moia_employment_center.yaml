@@ -1,11 +1,11 @@
 # Facts from docs/research/aliyah-ministry.md (moia_employment_center F1-F3).
 id: moia_employment_center
-title: { en: "Get employment counselling at a Ministry of Aliyah employment centre (optional)" }
+title: { en: "Get employment counseling at a Ministry of Aliyah employment center (optional)" }
 category: work
-summary: { en: "For up to 10 years after aliyah, the Ministry of Aliyah and Integration runs employment centres for olim, especially academics and professionals who are not working in their field, work part-time or are under-employed." }
+summary: { en: "For up to 10 years after aliyah, the Ministry of Aliyah and Integration runs employment centers for olim, especially academics and professionals who are not working in their field, work part-time or are under-employed." }
 steps:
-  - { en: "Contact your nearest Ministry of Aliyah employment centre. The centres are run by contractors the ministry chooses by tender." }
-  - { en: "You start with an assessment by an occupational psychologist. After that the centre can offer career counselling, occupational Hebrew, a job-search workshop, professional retraining that the ministry helps pay for, and help finding a job." }
+  - { en: "Contact your nearest Ministry of Aliyah employment center. The centers are run by contractors the ministry chooses by tender." }
+  - { en: "You start with an assessment by an occupational psychologist. After that the center can offer career counseling, occupational Hebrew, a job-search workshop, professional retraining that the ministry helps pay for, and help finding a job." }
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
@@ -21,7 +21,7 @@ timing:
 requires: []
 documents: []
 where:
-  office: { en: "Your nearest Ministry of Aliyah and Integration employment centre (the list is on the ministry's gov.il pages)" }
+  office: { en: "Your nearest Ministry of Aliyah and Integration employment center (the list is on the ministry's gov.il pages)" }
 verification: unverified
 verified_by: null
 last_verified: null
@@ -49,7 +49,7 @@ fact_sources:
   where: [kz_employment_center]
 notes_for_review:
   - fact: applies_if
-    issue: "single source (Kol Zchut); the gov.il employment-centre pages are unfetchable. Which work situations qualify (not working in one's field, part-time, under-employed) is mapped to employee or not working by us. No source says whether ezrach oleh and katin chozer are included; they are included here as olim under MoIA rules"
+    issue: "single source (Kol Zchut); the gov.il employment-center pages are unfetchable. Which work situations qualify (not working in one's field, part-time, under-employed) is mapped to employee or not working by us. No source says whether ezrach oleh and katin chozer are included; they are included here as olim under MoIA rules"
     values:
       - { value: "olim up to 10 years from aliyah who are not working in their field, part-time or under-employed", source: kz_employment_center }
   - fact: timing
@@ -57,4 +57,4 @@ notes_for_review:
     values:
       - { value: "up to 10 years from aliyah", source: kz_employment_center }
   - fact: where
-    issue: "single source; the list of centres (gov.il) is unfetchable"
+    issue: "single source; the list of centers (gov.il) is unfetchable"

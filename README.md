@@ -66,8 +66,13 @@ fetched sources (see CLAUDE.md); the evidence is in `docs/research/`, the task l
   completion date once checked off. `fixed_date` gives dates. TODO timing → "unplaced".
 - **Order**: prerequisites (`requires` + `task:` anchors) first, then priority (TODO last), then window
   start, then id. Cycles throw `DependencyCycleError`.
-- **Phases** (by window start, days from arrival): before arrival (< 0), first week (0–6), first month
-  (7–30), months 2–6 (31–182), later (183+), unplaced. These are display groupings, not legal deadlines.
+- **Phases** (B1: by when a step is due, i.e. its window's last day, in days from arrival): before
+  arrival (< 0), first week (by day 7), first month (by day 30), months 2–6 (by day 182), later,
+  "open for a year or more" (any window of 365+ days, essential steps first), unplaced. An
+  essential step that opens on arrival and is due by day 90 goes in the first month at the latest:
+  it should be done right away. These are display groupings, not legal deadlines.
+- **Priority** can depend on answers: `priority_if` (the first rule that certainly holds sets it;
+  e.g. the army steps are optional for arrivals aged 22+, who are not drafted).
 
 ## Web app (`web/`, `src/app/`)
 
@@ -76,14 +81,19 @@ validated and bundled at build time (`vite.config.ts`), so the built `dist/` wor
 
 - **Questionnaire**: one question at a time, Back / Skip (optional questions only) / Next; questions
   hidden by `show_if` are skipped. Personal questions say so. Invalid input explains itself.
-- **Checklist**: "To do now" (window open today or opening within 14 days; a deadline or essential
-  step ending within 14 days is marked "Due soon"), then the phases, documents, done, and what
-  doesn't apply. Each step shows timing, why it is on the list, what to do and bring, notes, and a
-  neutral label "Based on N sources · last checked DATE" (N = publishers) with the sources and
-  review notes behind it. Conflicts and estimated dates get a calm note.
+- **Checklist**: "To do now" (window open today or opening within 14 days, except windows of a
+  year or more that don't end within 60 days; a deadline or essential step ending within 14 days
+  is marked "Due soon"), then the phases, documents, done, and what doesn't apply. Each step shows
+  its timing (times over 60 days as a month or a rough span: "ends Jan 2037", "about 3 years
+  ago"), the summary, what to do and bring, its notes, then a collapsed "Source notes" (notes
+  marked `source_note` and the "Sources differ" line; a date the sources disagree on keeps a short
+  visible pointer), and a neutral label "Based on N sources · last checked DATE" (N = publishers;
+  DATE = the newest `fetched` date of that step's own sources) with the sources and review notes
+  behind it.
 - **Already here**: a step whose window has passed is never shown as overdue. It asks "Did you do
   this?": yes = done (dated the window's last day), no = "You may have missed this" with what to
-  do now and who to ask, not sure = stays open with a note.
+  do now and who to ask, not sure = stays open with a note. "I did all of these" marks every
+  unanswered one done at once (each dated as its own Yes would be).
 - **Print** opens the steps and hides the buttons. **Clear my data** removes everything stored.
 - **Report a problem with this step** (on every step and document): a plain link to GitHub's
   new-issue page with the step's title, id, verification label and the site version filled in.

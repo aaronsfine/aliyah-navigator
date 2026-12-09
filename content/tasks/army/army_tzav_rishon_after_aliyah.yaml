@@ -10,10 +10,10 @@ summary:
   en: "If you are drafted, or volunteer, the IDF sends you a first notice (tzav rishon) inviting you to a recruitment office for interviews, tests and a medical check. The law does not allow a call-up in your first 6 months as a citizen or resident (unless you agree), and the IDF plans for olim to enlist about a year after they arrive. Prepare the medical questionnaire and your documents before the appointment."
 steps:
   - en: "Keep the address on your Teudat Zehut up to date with the Population Authority: the notice is posted to that address. It also appears in your personal area on the IDF recruitment site (mitgaisim.idf.il), and may come by SMS and email."
-  - en: "When the notice arrives, note the date and time of your appointment and the personal code it gives you. Log in to your personal area with the code: fill in the data-verification questionnaire and upload medical documents and diagnoses. Later you will see your results there."
-  - en: "Fill in the first part of the medical questionnaire and have your family doctor fill in the rest (height, weight, blood pressure and pulse). It is valid for 3 months. Send it back signed as early as you can: NBN says within 14 days of receiving the notice, and the IDF says about two weeks before your appointment at the latest."
+  - en: "When the notice arrives, note the date and time of your appointment and the personal code it gives you. Log in to your personal area with the code: fill out the data-verification questionnaire and upload medical documents and diagnoses. Later you will see your results there."
+  - en: "Fill out the first part of the medical questionnaire and have your family doctor fill out the rest (height, weight, blood pressure and pulse). It is valid for 3 months. Send it back signed as early as you can: NBN says within 14 days of receiving the notice, and the IDF says about two weeks before your appointment at the latest."
   - en: "Recommended before the appointment: a urine test (valid 6 months) and an eye test through your health fund, a specialist's summary for any chronic condition, and uploading any learning or psychological assessments and ADHD prescriptions through the site."
-  - en: "On the day, bring the notice (on paper or on your phone), a valid ID (Teudat Zehut, Israeli passport, Israeli driving licence or Teudat Oleh), your parents' personal details, your foreign passport if you have one, and the signed medical questionnaire."
+  - en: "On the day, bring the notice (on paper or on your phone), a valid ID (Teudat Zehut, Israeli passport, Israeli driving license or Teudat Oleh), your parents' personal details, your foreign passport if you have one, and the signed medical questionnaire."
   - en: "At the recruitment office you go through a data check and an interview (your Hebrew is assessed), psychotechnical tests (offered in English, Spanish, French and Russian), and a medical exam that sets your medical profile. NBN says a Hebrew score of 7 or more means you skip the Michve Alon Hebrew course, and that you can appeal your medical profile within 30 days with medical documents."
   - en: "If you want to enlist before the usual one-year settling-in period, contact the IDF's overseas recruitment (Meitav) or Nefesh B'Nefesh's lone-soldier staff."
   - en: "If your parents do not live in Israel, say at your first interview that you are a lone soldier (see the lone-soldier task)."
@@ -34,6 +34,12 @@ applies_if:
             - { "<=": [{ "var": "age" }, 27] }
 age_on: arrival
 priority: important
+# B1: optional when the age of arrival means you are not drafted. Under the IDF policy shown in
+# army_check_service_obligation (owner decision C1.2, ARMY-9), arrivals aged 22-27 are not drafted
+# and may volunteer (IDF S2, S3, S4). Presentation only: no new fact.
+priority_if:
+  - when: { ">=": [{ "var": "age" }, 22] }
+    priority: optional
 timing:
   anchor: arrival
   # Law s.20(a)(2): no call-up in the first 6 months after becoming a citizen or resident after

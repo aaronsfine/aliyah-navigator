@@ -21,12 +21,14 @@ import { FIXTURE_TODAY, fixturePersonas } from "../tests/personas/fixture-person
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const personasDir = join(root, "personas");
 
+// Phases go by when a step is due (its window's last day); see PHASES in src/engine/schedule.ts.
 const PHASE_TITLES: Record<string, string> = {
   before_arrival: "BEFORE YOU ARRIVE",
-  first_week: "FIRST WEEK (days 0–6)",
-  first_month: "FIRST MONTH (days 7–30)",
-  first_months: "MONTHS 2–6 (days 31–182)",
-  later: "LATER (day 183+)",
+  first_week: "FIRST WEEK (due by day 7)",
+  first_month: "FIRST MONTH (due by day 30, or essential and due by day 90)",
+  first_months: "MONTHS 2–6 (due by day 182)",
+  later: "LATER (due after day 182)",
+  long_running: "OPEN FOR A YEAR OR MORE",
   unplaced: "NOT YET SCHEDULED",
 };
 

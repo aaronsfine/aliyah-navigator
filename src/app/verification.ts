@@ -18,6 +18,8 @@ export interface VerificationView {
   notes: NoteForReview[];
   /** Some review note records sources that disagree. */
   hasConflict: boolean;
+  /** Sources disagree on the timing (the date shown is the earliest unless a rule settled it). */
+  timingDiffers: boolean;
 }
 
 const LEVEL_TEXT: Record<Verification["verification"], string> = {
@@ -52,6 +54,7 @@ export function verificationView(v: Verification): VerificationView {
     sources: [...v.sources].sort((a, b) => a.publisher.localeCompare(b.publisher) || a.title.localeCompare(b.title)),
     notes,
     hasConflict: notes.some((n) => CONFLICT_RE.test(n.issue)),
+    timingDiffers: notes.some((n) => n.fact === "timing" && CONFLICT_RE.test(n.issue)),
   };
 }
 

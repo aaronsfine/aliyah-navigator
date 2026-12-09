@@ -9,7 +9,7 @@ steps:
   - { en: "Have copies certified as true to the original, by an Israeli lawyer or free of charge by a Ministry of Aliyah absorption adviser." }
   - { en: "Translation rules are unclear (sources disagree, see the note), so check with the ministry before paying for translations." }
   - { en: "Apply online: through your personal area on the Ministry of Aliyah website, or, for the Ministry of Education, through its own online system on its students portal. If you are a public-sector candidate on the Ministry of Education route, your employer or HR department also sends a confirmation through a gov.il form." }
-  - { en: "Ministry of Education route: if your request is rejected, you can appeal online within 45 days, with your reasons and documents. Missing documents must be supplied within 30 days; the decision is due within 90 days (it can be extended) and is final, after which only the Labour Court remains." }
+  - { en: "Ministry of Education route: if your request is rejected, you can appeal online within 45 days, with your reasons and documents. Missing documents must be supplied within 30 days; the decision is due within 90 days (it can be extended) and is final, after which only the Labor Court remains." }
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
@@ -30,7 +30,10 @@ notes_if:
   - when: { "<": [{ var: arrival_date }, "2025-01-01"] }
     text: { en: "Your aliyah was before 2025, so you apply to the Ministry of Education. In January 2025 the ministry reported a large backlog and long waits, so expect it to take a while." }
   - when: true
-    text: { en: "The Ministry of Health does not recognise online degrees in medical or paramedical fields, and the Ministry of Education treats professional doctorates (such as DPT or OTD) as master's degrees." }
+    text: { en: "The Ministry of Health does not recognize online degrees in medical or paramedical fields, and the Ministry of Education treats professional doctorates (such as DPT or OTD) as master's degrees." }
+# Dates in the text that are meant to be in the past (a rule's start, a page's update date, a
+# cohort cut-off, last year's season); npm run validate warns about any other past date.
+historical_dates: ["1 January 2025", "August 2000", "January 2025"]
 verification: unverified
 verified_by: null
 last_verified: null
@@ -107,7 +110,7 @@ notes_for_review:
     issue: "sources disagree on translation (conflict C1); the step tells the user to check. The appeal rules (45 days, 30 days, 90 days) come from the Ministry of Education procedure only. The MoIA service page (documents, fees) is unfetchable"
     values:
       - { value: "no translation for English, Arabic, Ukrainian or Russian documents (Ministry of Education route)", source: nbn_degree_recognition }
-      - { value: "no notarised translation needed for English, Russian or Ukrainian (Ministry of Education official, Jan 2025)", source: knesset_joint_committee_2025_01_20 }
+      - { value: "no notarized translation needed for English, Russian or Ukrainian (Ministry of Education official, Jan 2025)", source: knesset_joint_committee_2025_01_20 }
       - { value: "Hebrew translation signed by an Israeli notary required", source: moe_olim_teachers }
   - fact: documents
     issue: "the high-school diploma rule and one transcript per institution are NBN only; certification by an Israeli lawyer or a MoIA adviser is NBN plus a Ministry of Education official's statement in a Knesset protocol"

@@ -91,8 +91,10 @@ notes_for_review:
 
 ## Deadline conflicts
 
-Show the earliest date as the deadline. Put a visible note (in `notes_if`/summary text the user
-sees) that it may have been extended to the later date, and list both sources. Keep the item
+Show the earliest date as the deadline. Put a note (in `notes_if`/summary text the user
+sees) that it may have been extended to the later date, and list both sources. A `notes_if`
+note about the sources can be marked `source_note: true` (B1): it then shows under the collapsed
+"Source notes", and the step's date line says "Sources differ on this date; see Source notes". Keep the item
 unverified with the conflict in `notes_for_review` (open), unless law text settles it.
 
 ## Writing the task
@@ -112,3 +114,12 @@ unverified with the conflict in `notes_for_review` (open), unless law text settl
 - One task per real step someone has to take. Benefits that arrive automatically become a
   task only if the person must check, claim, or provide something.
 - File: `content/tasks/<category>/<id>.yaml`, file name = id.
+- `notes_if` text that is mainly about the sources (they disagree, one is older, none says
+  whether a group qualifies) gets `source_note: true`. A note that gives a rule and merely names
+  its source stays a plain note.
+- A date in the text that is meant to be in the past (a rule's start, a page's update date, a
+  cohort cut-off, last year's season) goes in `historical_dates`, written as in the text.
+  `npm run validate` warns about every other past date: when one passes, update the text.
+- `priority_if` changes the priority for some answers (B1); presentation only, so no new fact.
+- American spelling (license, center, counselor, program, recognized). Source titles stay as
+  published.

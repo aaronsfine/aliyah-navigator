@@ -25,7 +25,8 @@ where:
     en: "A branch of the health fund you chose"
   appointment_required: false
 notes_if:
-  - when: true
+  - source_note: true
+    when: true
     text:
       en: "Don't put this step off. Sources disagree on when your cover starts: Kol Zchut says you count as insured only once you have been to the fund and received the card; Meuhedet says membership starts on the day you register; Maccabi says your rights start on registration and are backdated to your aliyah date. Until you have the card, don't assume you are covered."
   - when: { "==": [{ "var": "health_fund" }, "maccabi"] }
@@ -36,7 +37,7 @@ notes_if:
       en: "Clalit says it posts the membership card to you within 3 weeks of joining."
   - when: { "==": [{ "var": "health_fund" }, "leumit"] }
     text:
-      en: "Leumit's English guide for olim says the membership card arrives by post."
+      en: "Leumit's English guide for olim says the membership card arrives by mail."
 verification: unverified
 verified_by: null
 last_verified: null

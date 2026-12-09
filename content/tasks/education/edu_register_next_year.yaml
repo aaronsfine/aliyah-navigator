@@ -12,7 +12,7 @@ steps:
   - { en: "Check your local authority's registration dates and places for the season. Each authority sets at least 6 registration days within the national period, 2 of them with afternoon hours." }
   - { en: "Register online if the authority already has your family on record; otherwise register in person at the education department." }
   - { en: "Choose the stream (state or state-religious). Placement follows the authority's registration zones, with priority to the nearest kindergarten or school." }
-  - { en: "You are told the placement before the summer holiday. If you disagree, you can ask the authority to change it." }
+  - { en: "You are told the placement before the summer vacation. If you disagree, you can ask the authority to change it." }
   - { en: "If you miss the season, the authority sends you a written notice to register within 7 days; if you still don't, it places your child in the nearest kindergarten." }
 # Ages: Compulsory Education Law s.1 and s.11 (age reached before 31 December of the school
 # year); Kol Zchut S1, S2 and the MoE registration circular S13 (birth-year cohorts). Kindergarten
@@ -53,13 +53,16 @@ notes_if:
   - when: true
     text: { en: "If you arrive after this year's season has ended, register your child directly with the local authority's education department (see the task on registering within 30 days of aliyah)." }
   - when: true
-    text: { en: "To keep a child aged 3 to 5 at home or in an unrecognised private kindergarten, you need an exemption from the Compulsory Education Law." }
+    text: { en: "To keep a child aged 3 to 5 at home or in an unrecognized private kindergarten, you need an exemption from the Compulsory Education Law." }
   - when: true
     text: { en: "Middle school (grade 7) and high school (grade 10) registration is separate: according to Kol Zchut it starts about a week before Passover in the year before, on days set by each local authority." }
   - when: true
     text: { en: "Tel Aviv-Yafo: its English pages say kindergarten and grade 1 registration is in January to February (another page says January to March), placements are announced in June and appeal answers come in June to July. Kindergarten registration must be repeated each year." }
   - when: true
     text: { en: "TODO: Jerusalem's registration dates and process (jerusalem.muni.il could not be read)." }
+# Dates in the text that are meant to be in the past (a rule's start, a page's update date, a
+# cohort cut-off, last year's season); npm run validate warns about any other past date.
+historical_dates: ["8 February 2026"]
 verification: unverified
 verified_by: null
 last_verified: null

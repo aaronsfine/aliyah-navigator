@@ -25,7 +25,7 @@ timing:
 requires: []
 documents: [doc_teudat_oleh, doc_note_of_future_bank_account]
 where:
-  office: { en: "Your local Ministry of Aliyah and Integration branch. Information centre: *2994 or 03-9733333, Sunday to Thursday 8:30-16:00, in Hebrew, Russian, English, French, Spanish, Portuguese and Amharic." }
+  office: { en: "Your local Ministry of Aliyah and Integration branch. Information center: *2994 or 03-9733333, Sunday to Thursday 8:30-16:00, in Hebrew, Russian, English, French, Spanish, Portuguese and Amharic." }
   appointment_required: true
 notes_if:
   - when: { "==": [{ "var": "status_in_israel" }, true] }

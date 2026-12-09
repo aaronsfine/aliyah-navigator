@@ -9,7 +9,7 @@ steps:
   - { en: "The payments must go into a pension fund that pays a monthly pension (a kitzba fund)." }
   - { en: "Each tax year, pay in at least 4.45% of the part of your income up to half the national average wage, and 12.55% of the part between half and the full average wage. Nothing is required on income above the average wage." }
   - { en: "If you are also an employee, the amounts paid into a pension for you as an employee (your share and your employer's) are subtracted from what you must pay." }
-  - { en: "Pay by 31 December of the tax year. Late payments don't count back towards your pension rights for that year." }
+  - { en: "Pay by 31 December of the tax year. Late payments don't count back toward your pension rights for that year." }
 # Age: 21+ at the end of the tax year (Economic Efficiency Law 2017-2018 ch. B ss.2-4, banking S6;
 # Kol Zchut S7). The upper limit (early-retirement age) and the 55+ rule are in the text only.
 age_on: { base: today, month_day: "12-31" }
@@ -60,7 +60,7 @@ fact_sources:
   notes_if: [economic_efficiency_law_2017, kz_self_employed_pension]
 notes_for_review:
   - fact: steps
-    issue: "audit 2026-12-09: late payments not counting towards that year's rights is in the law (economic_efficiency_law_2017 s.3(d)) but not on kz_self_employed_pension; only one publisher"
+    issue: "audit 2026-12-09: late payments not counting toward that year's rights is in the law (economic_efficiency_law_2017 s.3(d)) but not on kz_self_employed_pension; only one publisher"
   - fact: notes_if
     issue: "audit 2026-12-09: warning by registered post, the 12-times-minimum-wage income threshold and indexing on 1 January are in the law (s.6, s.8) only; kz_self_employed_pension gives a fixed 2026 threshold (NIS 77,326.2) with no link to the minimum wage, does not say how the warning is sent, and says only that the fine is updated yearly"
   - fact: notes_if

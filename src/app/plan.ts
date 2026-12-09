@@ -3,15 +3,23 @@
 //   yes      -> done (stored as completed on the window's last day);
 //   no       -> "You may have missed this", with what to do now;
 //   not sure -> stays open in its phase, with a calm note.
+// "To do now" holds steps open today (or opening within URGENT_DAYS), except steps open for a
+// year or more that don't end within LONG_ENDING_SOON_DAYS: those stay in their own section.
 // Only tasks whose window is open now (or opens within URGENT_DAYS) can be urgent.
 // Every item appears in exactly one section.
 
 import type { Checklist, ChecklistItem, Phase } from "../engine";
 import { daysBetween } from "../engine/dates";
+import { LONG_WINDOW_DAYS } from "../engine/schedule";
 import type { AppState, ReviewAnswer } from "./state";
 
 /** A deadline or critical task due within this many days is marked urgent. A display choice, not a real-world rule. */
 export const URGENT_DAYS = 14;
+/**
+ * A step open for a year or more is in "To do now" only when it ends within this many days;
+ * otherwise it stays in "Open for a year or more". A display choice, not a real-world rule.
+ */
+export const LONG_ENDING_SOON_DAYS = 60;
 
 export interface PlannedItem {
   item: ChecklistItem;
@@ -41,7 +49,13 @@ export function planChecklist(c: Checklist, state: Pick<AppState, "review">, tod
       const w = item.window;
       const passed = !item.completedOn && w?.toDate != null && w.toDate < today;
       const review = passed ? (state.review[item.task.id] ?? null) : null;
-      const current = !passed && w?.fromDate != null && w.toDate != null && daysBetween(today, w.fromDate) <= URGENT_DAYS;
+      const long = w?.fromDay != null && w.toDay != null && w.toDay - w.fromDay >= LONG_WINDOW_DAYS;
+      const current =
+        !passed &&
+        w?.fromDate != null &&
+        w.toDate != null &&
+        daysBetween(today, w.fromDate) <= URGENT_DAYS &&
+        (!long || daysBetween(today, w.toDate) <= LONG_ENDING_SOON_DAYS);
       const urgent =
         current &&
         !item.completedOn &&

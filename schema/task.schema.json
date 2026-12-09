@@ -127,10 +127,20 @@
         "birthday": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["question", "age"],
+          "required": [
+            "question",
+            "age"
+          ],
           "properties": {
-            "question": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
-            "age": { "type": "integer", "minimum": 0, "maximum": 120 }
+            "question": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "age": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 120
+            }
           }
         },
         "fixed_date": {
@@ -216,14 +226,46 @@
       },
       "allOf": [
         {
-          "if": { "properties": { "anchor": { "const": "fixed_date" } } },
-          "then": { "required": ["fixed_date"] },
-          "else": { "not": { "required": ["fixed_date"] } }
+          "if": {
+            "properties": {
+              "anchor": {
+                "const": "fixed_date"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "fixed_date"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "fixed_date"
+              ]
+            }
+          }
         },
         {
-          "if": { "properties": { "anchor": { "const": "birthday" } } },
-          "then": { "required": ["birthday"] },
-          "else": { "not": { "required": ["birthday"] } }
+          "if": {
+            "properties": {
+              "anchor": {
+                "const": "birthday"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "birthday"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "birthday"
+              ]
+            }
+          }
         }
       ]
     },
@@ -290,6 +332,10 @@
           },
           "text": {
             "$ref": "common.schema.json#/definitions/localized"
+          },
+          "source_note": {
+            "type": "boolean",
+            "description": "true: the note is about the sources (a disagreement, a gap, an older figure). The app shows it under the collapsed \"Source notes\", after the instructions."
           }
         }
       }
@@ -348,6 +394,34 @@
       },
       "type": "object",
       "description": "Fact name -> ids of sources confirming it. Needed for every fact the item has before it can be source_checked."
+    },
+    "priority_if": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Overrides priority for some answers: the first rule that certainly holds sets the priority (one that only might hold leaves it). Uses the same age_on as applies_if.",
+      "items": {
+        "type": "object",
+        "required": [
+          "when",
+          "priority"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "when": {
+            "$ref": "common.schema.json#/definitions/jsonLogic"
+          },
+          "priority": {
+            "enum": [
+              "critical",
+              "important",
+              "optional"
+            ]
+          }
+        }
+      }
+    },
+    "historical_dates": {
+      "$ref": "common.schema.json#/definitions/historicalDates"
     }
   }
 }

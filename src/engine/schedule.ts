@@ -5,18 +5,29 @@ import type { Task } from "../content/types";
 import { addDays, dateInPeriod, daysBetween } from "./dates";
 
 /**
- * Checklist phases, by the day the task's window opens (relative to arrival).
+ * Checklist phases, by when a task is due (B1): a window shorter than LONG_WINDOW_DAYS goes in
+ * the phase that holds its last day (relative to arrival); a window of LONG_WINDOW_DAYS or more
+ * goes in "long_running". One exception: an essential (critical) task that opens on arrival day
+ * and closes by day ESSENTIAL_EARLY_DAYS goes in first_month at the latest, because it should be
+ * done right away even though the deadline is later.
  * These are display groupings chosen for the product, not real-world deadlines.
  */
 export const PHASES = [
-  { id: "before_arrival", fromDay: -Infinity, toDay: -1 },
-  { id: "first_week", fromDay: 0, toDay: 6 },
-  { id: "first_month", fromDay: 7, toDay: 30 },
-  { id: "first_months", fromDay: 31, toDay: 182 },
-  { id: "later", fromDay: 183, toDay: Infinity },
+  { id: "before_arrival", lastDay: -1 },
+  { id: "first_week", lastDay: 7 },
+  { id: "first_month", lastDay: 30 },
+  { id: "first_months", lastDay: 182 },
+  { id: "later", lastDay: Infinity },
+  // Open for a year or more: no rush (essential ones first, by the usual order).
+  { id: "long_running", lastDay: NaN },
   // Window cannot be placed relative to arrival (see UnplacedReason).
-  { id: "unplaced", fromDay: NaN, toDay: NaN },
+  { id: "unplaced", lastDay: NaN },
 ] as const;
+
+/** A window this long (days from first to last) or longer goes in "long_running". */
+export const LONG_WINDOW_DAYS = 365;
+/** An essential task opening on arrival and closing by this day goes in first_month at the latest. */
+export const ESSENTIAL_EARLY_DAYS = 90;
 
 export type Phase = (typeof PHASES)[number]["id"];
 
@@ -144,10 +155,12 @@ export function placeTasks(ctx: ScheduleContext): Map<string, Placement> {
   return out;
 }
 
-export function phaseOf(p: Placement): Phase {
-  if (p.unplaced || !p.window || p.window.fromDay === null) return "unplaced";
-  const day = p.window.fromDay;
-  return PHASES.find((ph) => day >= ph.fromDay && day <= ph.toDay)!.id;
+export function phaseOf(p: Placement, priority?: string): Phase {
+  const w = p.window;
+  if (p.unplaced || !w || w.fromDay === null || w.toDay === null) return "unplaced";
+  if (w.toDay - w.fromDay >= LONG_WINDOW_DAYS) return "long_running";
+  const last = priority === "critical" && w.fromDay === 0 && w.toDay <= ESSENTIAL_EARLY_DAYS ? Math.min(w.toDay, 30) : w.toDay;
+  return PHASES.find((ph) => last <= ph.lastDay)!.id;
 }
 
 /** Prerequisites of a task that are on the checklist: its `requires` plus its timing anchor. */

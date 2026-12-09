@@ -5,7 +5,7 @@ title: { en: "Claim your oleh tax credit points from your employer (form 101)" }
 category: tax
 summary: { en: "As an oleh you get extra income tax credit points on top of the points every resident gets, for 54 months from aliyah (42 months if you arrived before 2022). As an employee you get them through your employer by handing in form 101 with your Teudat Oleh." }
 steps:
-  - { en: "When you start a job, fill in form 101 (the employee tax card) and give it to your employer with a copy of your Teudat Oleh. Do it again at the start of every tax year." }
+  - { en: "When you start a job, fill out form 101 (the employee tax card) and give it to your employer with a copy of your Teudat Oleh. Do it again at the start of every tax year." }
   - { en: "The credit period runs without a break from your aliyah date, including months in which you have no income, and months you don't use are lost when it ends. If you only work part of a tax year, you can still use that whole year's points against the salary you earn in the months you work." }
   - { en: "If a tax year ends and your employer did not give you the points, ask the Tax Authority for an income tax refund, online or at your local assessing office (pkid shuma). You can claim up to 6 years back." }
 # Who: "oleh" under Income Tax Ordinance sec. 35(d), plus the 1977 rules (minors who left Israel
@@ -24,7 +24,7 @@ timing:
 requires: []
 documents: [doc_tax_form_101, doc_teudat_oleh]
 where:
-  office: { en: "Your employer (form 101). For refunds: the Tax Authority online or your local assessing office (pkid shuma); Tax Authority call centre *4954." }
+  office: { en: "Your employer (form 101). For refunds: the Tax Authority online or your local assessing office (pkid shuma); Tax Authority call center *4954." }
 notes_if:
   - when: { "<": [{ var: arrival_date }, "2022-01-01"] }
     text: { en: "You arrived before 2022, so your credit period is 42 months, not 54." }

@@ -25,6 +25,9 @@ where:
   office: { en: "Population and Immigration Authority bureau, by appointment (GoVisit)" }
   appointment_required: true
 cost: { en: "Population Authority fee table (as of 1 January 2026), first adult passport or renewal: 185 NIS paid online from November to February, 290 NIS paid online from March to October, 315 NIS at the bureau. Under 18: 110, 145 and 165 NIS. Payment by credit card only." }
+# Dates in the text that are meant to be in the past (a rule's start, a page's update date, a
+# cohort cut-off, last year's season); npm run validate warns about any other past date.
+historical_dates: ["1 January 2026"]
 verification: unverified
 verified_by: null
 last_verified: null

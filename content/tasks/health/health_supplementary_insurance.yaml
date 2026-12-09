@@ -28,7 +28,8 @@ where:
 cost:
   en: "Paid. Oleh benefits don't cover it; the price depends on the plan and your age group."
 notes_if:
-  - when: true
+  - source_note: true
+    when: true
     text:
       en: "The 90-day window shown here is the earliest of the funds' rules (and the one Nefesh B'Nefesh gives in general). Your own fund may allow longer; check its rule below or ask the fund."
   - when: { "==": [{ "var": "health_fund" }, "clalit"] }
@@ -40,12 +41,16 @@ notes_if:
   - when: { "==": [{ "var": "health_fund" }, "meuhedet"] }
     text:
       en: "Meuhedet (Meuhedet Si plan rules, August 2026): you have no waiting periods if you joined Meuhedet within a year of first becoming an oleh and joined the plan no later than 90 days after joining Meuhedet."
-  - when: { "==": [{ "var": "health_fund" }, "leumit"] }
+  - source_note: true
+    when: { "==": [{ "var": "health_fund" }, "leumit"] }
     text:
       en: "Leumit: its Gold/Silver plan rules (November 2025) list no waiver for olim, but its English page for Ramat Beit Shemesh says new olim who sign up within a month get the first 3 months of Gold or Silver free. Ask Leumit which applies to you."
   - when: { "in": [{ "var": "aliyah_basis" }, ["ezrach_oleh", "katin_chozer"]] }
     text:
       en: "The funds describe the waiver for olim. Ask your fund whether it also applies to you as an ezrach oleh or katin chozer."
+# Dates in the text that are meant to be in the past (a rule's start, a page's update date, a
+# cohort cut-off, last year's season); npm run validate warns about any other past date.
+historical_dates: ["August 2026", "November 2025"]
 verification: unverified
 verified_by: null
 last_verified: null
