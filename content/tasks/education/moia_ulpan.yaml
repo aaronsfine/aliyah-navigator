@@ -1,17 +1,18 @@
 # Written from docs/research/aliyah-ministry.md (moia_ulpan F1-F7). See docs/content-inventory.md.
-# No law or Hebrew official source: ulpan procedure 12.191 and the gov.il ulpan pages could not be
-# fetched (aliyah-ministry "Unfetchable"), so the task stays unverified.
+# C1.3: docs/research/gov-il-pass-2.md (S8: moia_ulpan F1-F4). Deadline conflict (MOIA-9): the
+# Ministry of Aliyah page covers tuition up to 10 years from aliyah; Kol Zchut and NBN give 18
+# months. The earliest (18 months) is shown as the deadline, with a note giving the later date.
 id: moia_ulpan
 title: { en: "Register for a free ulpan within 18 months" }
 category: education
 summary:
   en: "New olim aged 17 and over can study Hebrew for free in an ulpan run by the Ministry of Aliyah and Integration with the Ministry of Education and the Jewish Agency. You must use this right within 18 months of aliyah, so register early, ideally at your first meeting with your absorption counsellor."
 steps:
-  - { en: "Ask your absorption counsellor at your local Ministry of Aliyah and Integration branch to register you, or register through the ministry's online personal area." }
-  - { en: "Choose a course: a morning ulpan runs about 5 months, 5 days a week; an evening ulpan runs up to 10 months, 3 days a week. The basic level (ulpan aleph) is about 420 to 450 hours." }
+  - { en: "Get a referral to an ulpan from the Ministry of Aliyah coordinator at your local branch, or request it in the ministry's online personal area. Ulpans are run by the Ministry of Education's adult-education department, funded with the Ministry of Aliyah and the Jewish Agency." }
+  - { en: "Choose a course: a morning ulpan usually runs 5 days a week for about 5 months, 420 to 450 hours; evening courses also exist (Kol Zchut and NBN: up to 10 months, 3 days a week)." }
   - { en: "Expect the ulpan to be near the address on your Teudat Zehut. A class opens only when enough students sign up; otherwise you are referred to an ulpan in another area." }
   - { en: "Take the final exam: passing it gives you seniority in government and public-sector jobs equal to the months you studied." }
-# Kol Zchut S3 and NBN S24: olim from age 17. The sources don't say on which date; age at aliyah is
+# Ministry of Aliyah ulpan page, Kol Zchut S3 and NBN S24: olim from age 17. The sources don't say on which date; age at aliyah is
 # our reading (docs/research/questions.md age table). Ezrach oleh and katin chozer are included
 # because the sources speak of "new olim" without saying whether they are covered (see notes).
 applies_if:
@@ -21,8 +22,8 @@ applies_if:
 age_on: arrival
 priority: critical
 # Kol Zchut S3, NBN S24: the right lasts 18 months from aliyah (24 for NII income-support
-# recipients; see notes_if). After that the right is lost, hence hard_deadline. 547 days = 18 months
-# (earliest reading).
+# recipients; see notes_if). The Ministry of Aliyah page says tuition is covered up to 10 years from
+# aliyah (MOIA-9): the earliest date is the deadline, with a note. 547 days = 18 months.
 timing:
   anchor: arrival
   offset_days: { from: 0, to: 547 }
@@ -32,8 +33,12 @@ documents: []
 where:
   office: { en: "Your absorption counsellor at the local Ministry of Aliyah and Integration branch, or the ministry's online personal area." }
 cost:
-  en: "Free. If you receive the absorption basket, travel to the ulpan is covered by it; others may get travel costs if the ulpan is outside their town."
+  en: "Tuition is free (this help is given once). Travel costs are part of the absorption basket; others may get travel costs if the ulpan is outside their town (Kol Zchut)."
 notes_if:
+  - when: true
+    text: { en: "Deadline: Kol Zchut and NBN say the right lasts 18 months from aliyah, so that is shown here. The Ministry of Aliyah's ulpan page (updated October 2026) says tuition is covered for up to 10 years from aliyah, but if you start after your first year you get the tuition exemption only, with no help with living costs. Start within your first year if you can." }
+  - when: true
+    text: { en: "Living costs while you study: in your first half-year the absorption basket; in your second half-year, income support while you study. If your ulpan is extended for reasons outside your control, you can get up to 2 more months of income support, provided you started within 2 months of getting status and within your first year." }
   - when: true
     text: { en: "If you receive income support (havtachat hachnasa) from Bituach Leumi, you have 24 months instead of 18. You can also ask the branch for an extension because of pregnancy and birth, childcare, a move, family distress or illness." }
   - when: true
@@ -42,6 +47,15 @@ verification: unverified
 verified_by: null
 last_verified: null
 sources:
+  - id: gov_aliyah_ulpan
+    # Read in a browser by a separate session at the owner's request (docs/research/gov-il-pass-2.md).
+    url: "https://www.gov.il/he/pages/ulpan_main"
+    title: "Hebrew study in ulpan (Ministry of Aliyah, Hebrew)"
+    publisher: gov_aliyah
+    kind: official
+    language: he
+    last_updated: 2026-10-20
+    fetched: 2026-12-09
   - id: kz_ulpan
     url: "https://www.kolzchut.org.il/he/%D7%9E%D7%99%D7%9E%D7%95%D7%9F_%D7%9C%D7%99%D7%9E%D7%95%D7%93%D7%99_%D7%94%D7%A9%D7%A4%D7%94_%D7%94%D7%A2%D7%91%D7%A8%D7%99%D7%AA_%D7%91%D7%90%D7%95%D7%9C%D7%A4%D7%9F_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D"
     title: "מימון לימודי השפה העברית באולפן לעולים חדשים"
@@ -92,25 +106,24 @@ sources:
     fetched: 2026-12-09
     archived_from: "https://www.gov.il/BlobFolder/generalpage/firststeps_guides_tuota/he/SAL_KLITA_eng_WEB.pdf"
 fact_sources:
-  applies_if: [kz_ulpan, nbn_rights_benefits]
-  timing: [kz_ulpan, nbn_rights_benefits]
-  steps: [kz_ulpan, nbn_ulpan, nbn_rights_benefits, nbn_first_steps]
-  where: [kz_ulpan, nbn_rights_benefits]
-  cost: [kz_ulpan, nbn_rights_benefits, moia_basket_booklet]
-  notes_if: [kz_ulpan, nbn_rights_benefits, kz_nii_ulpan_exemption]
+  applies_if: [gov_aliyah_ulpan, kz_ulpan, nbn_rights_benefits]
+  timing: [kz_ulpan, nbn_rights_benefits, gov_aliyah_ulpan]
+  steps: [gov_aliyah_ulpan, kz_ulpan, nbn_ulpan, nbn_rights_benefits, nbn_first_steps]
+  where: [gov_aliyah_ulpan, kz_ulpan, nbn_rights_benefits]
+  cost: [gov_aliyah_ulpan, kz_ulpan, nbn_rights_benefits, moia_basket_booklet]
+  notes_if: [gov_aliyah_ulpan, kz_ulpan, nbn_rights_benefits, kz_nii_ulpan_exemption]
 notes_for_review:
   - fact: timing
-    issue: "no law or Hebrew official source for the 18-month window (Kol Zchut and NBN agree); ulpan procedure 12.191 and gov.il ulpan pages unfetchable"
+    issue: "deadline conflict (MOIA-9): 18 months from aliyah (Kol Zchut, NBN) vs tuition covered up to 10 years from aliyah, tuition only after the first year (Ministry of Aliyah page, 2026-10-20). The earliest is shown as the deadline, with a visible note giving the later date"
     values:
       - { value: "18 months from aliyah", source: kz_ulpan }
       - { value: "18 months from aliyah", source: nbn_rights_benefits }
+      - { value: "tuition covered up to 10 years from aliyah; after the first year, tuition only", source: gov_aliyah_ulpan }
   - fact: applies_if
-    issue: "no law or Hebrew official source for the age 17 threshold (Kol Zchut and NBN agree); the date the age is measured on is not stated (age at aliyah is our reading). Whether ezrach oleh and katin chozer are covered is not stated by the sources: included"
+    issue: "our reading: the date the age of 17 is measured on is not stated (age at aliyah is used). Whether ezrach oleh and katin chozer are covered is not stated by the sources: included"
   - fact: steps
-    issue: "no law or Hebrew official source. The location by Teudat Zehut address is NBN only; the seniority months after the final exam are Kol Zchut only"
-  - fact: where
-    issue: "no law or Hebrew official source (Kol Zchut and NBN)"
+    issue: "single source: the location by Teudat Zehut address is NBN only; the seniority months after the final exam are Kol Zchut only"
   - fact: cost
-    issue: "no Hebrew official source: free (Kol Zchut, NBN); travel in the basket from the ministry's English booklet (archive copy) and Kol Zchut"
+    issue: "single source: travel costs for those outside the basket are Kol Zchut only"
   - fact: notes_if
-    issue: "the 24-month window for income-support recipients and the extension reasons are Kol Zchut only (NBN omits them); the employment-bureau exemption is Kol Zchut only"
+    issue: "the 24-month window for income-support recipients and the extension reasons are Kol Zchut only (NBN omits them); the employment-bureau exemption is Kol Zchut only; the living-cost and 2-month extension rules are the Ministry of Aliyah page only"

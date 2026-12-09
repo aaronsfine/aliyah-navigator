@@ -1,26 +1,27 @@
 # Written from docs/research/aliyah-ministry.md (housing_rent_assistance_olim F1-F8);
 # housing-municipal.md defers to it. See docs/content-inventory.md ("Reconciliations": one task,
-# category housing; lone-soldier rent aid is a note here). Housing Ministry procedure 08/04 and the
-# gov.il rent-aid pages could not be read.
+# category housing; lone-soldier rent aid is a note here). C1.3: docs/research/gov-il-pass-2.md
+# (S10: housing_rent_assistance_olim F1-F4; the Housing Ministry page, intro and chapter 3, status
+# from 1 March 2024). Procedure 08/04 and the chapters for earlier arrivals and seniors were not read.
 id: housing_rent_assistance_olim
 title: { en: "Make sure rent assistance starts after the absorption basket" }
 category: housing
 summary:
   en: "If you rent and own no home, the Ministry of Construction and Housing pays olim a monthly rent allowance once the absorption basket ends. It normally starts by itself from your seventh month in Israel. Check that it arrives, and act if your case is one where it is not automatic."
 steps:
-  - { en: "Around your seventh month after aliyah, check your bank account for the first rent-assistance payment." }
-  - { en: "If your marital status changed since aliyah, or you are married to an Israeli or a veteran oleh, the allowance is not automatic: open a file at a rent-assistance company to get an eligibility certificate (teudat zakaut). NBN says this costs NIS 30 in cash and can be paid up to 3 months back." }
+  - { en: "You don't apply: it is paid automatically into the bank account your absorption basket was paid into. Around your seventh month after aliyah, check that the first payment arrives." }
+  - { en: "NBN says it is not automatic if your marital status changed since aliyah, or you are married to an Israeli or a veteran oleh: then you open a file at a rent-assistance company to get an eligibility certificate (teudat zakaut). NBN says this costs NIS 30 in cash and can be paid up to 3 months back." }
   - { en: "If you are leaving an absorption centre, send the confirmation that you left." }
-  - { en: "If you change bank accounts, report the new account to the Ministry of Construction and Housing directly." }
-# Oleh, ezrach oleh and katin chozer with a valid certificate who rent (Kol Zchut, NBN rental and
-# rights pages). Not in public housing or an absorption centre: housing_situation = renting.
+  - { en: "To change the bank account, send the Ministry of Construction and Housing its form with proof of the new account. Couples need a joint account." }
+# Oleh, ezrach oleh and katin chozer with a Teudat Oleh who rent: Housing Ministry page (S10), Kol
+# Zchut, NBN. Not in public housing, sheltered housing or a hostel: housing_situation = renting.
 applies_if:
   and:
     - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
     - { "==": [{ "var": "housing_situation" }, "renting"] }
 priority: important
-# Month 7 for arrivals from 1 March 2024 (month 8 for earlier arrivals): Kol Zchut, NBN. The
-# 180-240 day window (start of month 7 to end of month 8) is our reading (see notes_for_review).
+# From the 7th month after status, for 24 months (status from 1 March 2024): Housing Ministry page,
+# Kol Zchut, NBN. The 180-240 day window (start of month 7 to end of month 8) is our reading.
 timing:
   anchor: arrival
   offset_days: { from: 180, to: 240 }
@@ -28,24 +29,35 @@ timing:
 requires: []
 documents: []
 where:
-  office: { en: "Ministry of Construction and Housing. Kol Zchut gives the rent-assistance hotline *2310; NBN gives the ministry's hotline *5442." }
+  office: { en: "Ministry of Construction and Housing. Its page gives the service line *8583 (extension 3); Kol Zchut gives *2310 and NBN *5442." }
 notes_if:
   - when: true
-    text: { en: "How long it lasts: for arrivals from 1 March 2024, Kol Zchut and NBN's rights page say until month 30 after aliyah; NBN's rental-assistance page says up to four years. Plan on month 30 and ask the ministry. Arrivals up to 29 February 2024 started in month 8 and mostly get it until the end of year 5 (year 6 for single parents)." }
+    text: { en: "How long it lasts: for status from 1 March 2024, from the 7th month after you got status, for 24 months (until month 30). Arrivals up to 29 February 2024 started in month 8 and mostly get it until the end of year 5 (year 6 for single parents)." }
   - when: true
-    text: { en: "You qualify only if you own no home (NBN: none owned in the 10 years before aliyah), live where the aid is given, and are not in public housing, an absorption centre, or getting rent aid from the Ministry of Defence. You do not get it while you are receiving the absorption basket." }
+    text: { en: "You qualify only if your absorption basket payments have finished, you have a Teudat Oleh, you have no apartment of your own (NBN: none owned in the 10 years before aliyah), and you are not in public housing, sheltered housing, a hostel or an absorption centre, or getting rent aid from the Ministry of Defence. You must live in Israel permanently: no more than 60 days abroad a year (72 days and 4 trips for seniors)." }
   - when: true
-    text: { en: "Amounts for arrivals from 1 March 2024 (NBN): NIS 363 a month for a single person, 659 for a couple and 739 for a single parent; in priority areas, the Negev and the Galilee, 973, 1,341 and 1,500. Kol Zchut says it is never more than 95% of your rent." }
+    text: { en: "Amounts for status from 1 March 2024, in NIS a month, base / with the supplement for the Negev, the Galilee and national priority areas (by the address in your Teudat Zehut; both spouses must be registered there): single 363 / 973; couple 659 / 1,341; single parent 739 / 1,500; an oleh married to a non-oleh, with no children or only Israel-born children, 363 / 973. Some groups get 10% more (for example Holocaust survivors with a war disability, people with up to 49% disability, WWII veterans, Chernobyl liquidators). Kol Zchut says it is never more than 95% of your rent." }
   - when: true
-    text: { en: "If you go abroad for 2 months or more, payments stop until you tell the Ministry of Construction and Housing you are back; the months you miss are not added at the end." }
+    text: { en: "NBN says that if you go abroad for 2 months or more, payments stop until you tell the Ministry of Construction and Housing you are back; the months you miss are not added at the end." }
   - when: true
-    text: { en: "Soldiers and Sherut Leumi volunteers (arrivals from 1 March 2024) get NIS 500 a month, lone soldiers 750; lone soldiers keep it after release for as long as they served. If you enlist within 30 months, the aid continues during service for up to 36 months." }
+    text: { en: "If you are drafted within 30 months of getting status, you get NIS 500 a month during service (750 for lone soldiers and soldiers receiving family payments), and after release extra months equal to the full months you served, up to 36. NBN gives the same rates for Sherut Leumi volunteers." }
+  - when: true
+    text: { en: "After 6 months, people receiving income support, with a disability of 75% or more, or with low earnings can ask a housing registration company whether they qualify for higher aid." }
   - when: true
     text: { en: "Olim who arrived at retirement age get it if they live on an old-age pension with income supplement (or are Nazi victims with up to 49% disability), even when living with first-degree family; it continues without end for those on Bituach Leumi allowances who are defined as without housing." }
 verification: unverified
 verified_by: null
 last_verified: null
 sources:
+  - id: gov_housing_rent_aid
+    # Read in a browser by a separate session at the owner's request (docs/research/gov-il-pass-2.md).
+    url: "https://www.gov.il/he/pages/olim-rental-assistance"
+    title: "Rent assistance for olim: introduction and chapter 3, status from 1 March 2024 (Ministry of Housing, Hebrew)"
+    publisher: gov_housing
+    kind: official
+    language: he
+    last_updated: 2026-10-12
+    fetched: 2026-12-09
   - id: kz_rent_assistance_olim
     url: "https://www.kolzchut.org.il/he/%D7%A1%D7%99%D7%95%D7%A2_%D7%91%D7%A9%D7%9B%D7%A8_%D7%93%D7%99%D7%A8%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D"
     title: "סיוע בשכר דירה לעולים"
@@ -71,25 +83,23 @@ sources:
     last_updated: 2026-03-25
     fetched: 2026-12-09
 fact_sources:
-  applies_if: [kz_rent_assistance_olim, nbn_rental_assistance]
-  timing: [kz_rent_assistance_olim, nbn_rental_assistance, nbn_rights_benefits]
-  steps: [kz_rent_assistance_olim, nbn_rental_assistance]
-  where: [kz_rent_assistance_olim, nbn_rental_assistance]
-  notes_if: [kz_rent_assistance_olim, nbn_rental_assistance, nbn_rights_benefits]
+  applies_if: [gov_housing_rent_aid, kz_rent_assistance_olim, nbn_rental_assistance]
+  timing: [gov_housing_rent_aid, kz_rent_assistance_olim, nbn_rental_assistance, nbn_rights_benefits]
+  steps: [gov_housing_rent_aid, kz_rent_assistance_olim, nbn_rental_assistance]
+  where: [gov_housing_rent_aid, kz_rent_assistance_olim, nbn_rental_assistance]
+  notes_if: [gov_housing_rent_aid, kz_rent_assistance_olim, nbn_rental_assistance, nbn_rights_benefits]
 notes_for_review:
-  - fact: notes_if
-    issue: "sources disagree on duration for arrivals from 1 March 2024; month 30 (earliest, two pages agree) is shown, with the later value in the note"
-    values:
-      - { value: "until month 30 after aliyah", source: kz_rent_assistance_olim }
-      - { value: "until month 30 after aliyah", source: nbn_rights_benefits }
-      - { value: "eligibility up to four years", source: nbn_rental_assistance }
-  - fact: notes_if
-    issue: "single source: the amounts are NBN only (Housing Ministry procedure 08/04 and the gov.il rent-aid tables unfetchable); the 2-month travel suspension is NBN only"
-  - fact: steps
-    issue: "the NIS 30 fee and 3-month retroactivity of the eligibility certificate are NBN only"
-  - fact: timing
-    issue: "the 180-240 day window (start of month 7 to end of month 8) is our reading of 'from month 7'; no law or official source read (procedure 08/04 unfetchable)"
-  - fact: applies_if
-    issue: "no law or Hebrew official source (gov.il olim_rental_aid / rental_assistance_to_olim pages unfetchable); the 10-year no-home rule is NBN only"
   - fact: where
-    issue: "two different hotlines, each from one source (*2310 Kol Zchut, *5442 NBN)"
+    issue: "sources disagree: three different service lines"
+    values:
+      - { value: "*8583 extension 3", source: gov_housing_rent_aid }
+      - { value: "*2310", source: kz_rent_assistance_olim }
+      - { value: "*5442", source: nbn_rental_assistance }
+  - fact: steps
+    issue: "single source: the cases where it is not automatic, the NIS 30 eligibility-certificate fee and its 3-month retroactivity are NBN only (the Housing Ministry page says it is paid automatically)"
+  - fact: notes_if
+    issue: "single source: the 10-year no-home rule and the 2-month travel suspension are NBN only; the 95% cap is Kol Zchut only; the retirement-age track is Kol Zchut only (the Housing Ministry's chapter for seniors was not read)"
+  - fact: notes_if
+    issue: "single publisher: the 10% addition, the higher-aid route after 6 months and the residence limits (60 / 72 days) are on the Housing Ministry page only"
+  - fact: timing
+    issue: "the 180-240 day window (start of month 7 to end of month 8) is our reading of 'from month 7'"

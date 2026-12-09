@@ -1,6 +1,8 @@
 # Facts from docs/research/aliyah-ministry.md (moia_dmei_kiyum F1-F12). btl_unemployment_eligibility
 # (bituach-leumi) is folded in as a note (inventory). Amounts are left out: the only figures are
 # Kol Zchut's 2021 amounts and NBN's undated chart, which disagree (notes_for_review).
+# C1.3: docs/research/gov-il-pass-2.md S9 (the 'nitmachim' track for olim unable to work; the
+# general dmei kiyum tables page was not read).
 id: moia_dmei_kiyum
 title: { en: "Apply for income support (dmei kiyum) for months 7-12 if you are not working" }
 category: benefits
@@ -39,9 +41,11 @@ notes_if:
   - when: true
     text: { en: "It is not paid to people at retirement age, to students in academic programmes, or (according to NBN) to people whose spouse earns more than the minimum wage. It is paid only in your first year." }
   - when: { ">=": [{ "var": "age" }, 55] }
-    text: { en: "Kol Zchut describes a pre-retirement group (women 55-60, men 60-65) who can get it if neither spouse works or is in a course, they get no help from entrepreneur funds, and they have no car unless they receive Bituach Leumi's mobility allowance." }
+    text: { en: "There is a pre-retirement group (women 55-60, men 60-65). Kol Zchut says they can get it if neither spouse works or is in a course, they get no help from entrepreneur funds, and they have no car unless they receive Bituach Leumi's mobility allowance." }
   - when: true
-    text: { en: "Single parents (from 18 to retirement age, youngest child up to 7 living with them) have their own group with its own conditions; ask your counsellor. NBN says women who give birth in the first year can receive it from month 7 or from the birth, whichever is later, until month 12, and olim still in their first ulpan when the second year starts may have it extended while they attend." }
+    text: { en: "Olim who can't work for particular personal reasons can get it as 'nitmachim' for up to 6 months, in months 7-12, after the absorption basket or ulpan income support ends; each group has its own list of documents. The Ministry of Aliyah's groups: single parents (aged 18-60, youngest child under 7); pregnant women from week 13, or on bed rest; the pre-retirement group; people who are ill or in hospital; people who are blind or disabled; and people caring for a family member. Apply through your absorption counsellor." }
+  - when: true
+    text: { en: "Single parents (Kol Zchut: from 18 to retirement age, youngest child up to 7 living with them; the Ministry of Aliyah: 18-60, youngest child under 7) have their own group with its own conditions; ask your counsellor. NBN says women who give birth in the first year can receive it from month 7 or from the birth, whichever is later, until month 12, and olim still in their first ulpan when the second year starts may have it extended while they attend." }
   - when: true
     text: { en: "If you do not receive an absorption basket, you may be eligible from the start rather than from month 7. Ask your counsellor." }
   - when: true
@@ -52,6 +56,15 @@ verification: unverified
 verified_by: null
 last_verified: null
 sources:
+  - id: gov_aliyah_nitmachim
+    # Read in a browser by a separate session at the owner's request (docs/research/gov-il-pass-2.md).
+    url: "https://www.gov.il/he/pages/income_insurance_needy"
+    title: "Income support for olim unable to work ('nitmachim') (Ministry of Aliyah, Hebrew)"
+    publisher: gov_aliyah
+    kind: official
+    language: he
+    last_updated: 2026-06-11
+    fetched: 2026-12-09
   - id: kz_dmei_kiyum_under_65
     url: "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%94%D7%91%D7%98%D7%97%D7%AA_%D7%A7%D7%99%D7%95%D7%9D_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%9E%D7%AA%D7%97%D7%AA_%D7%9C%D7%92%D7%99%D7%9C_65"
     title: "תשלום הבטחת קיום לעולים מתחת לגיל 65"
@@ -127,11 +140,11 @@ sources:
     fetched: 2026-12-09
 fact_sources:
   applies_if: [kz_dmei_kiyum_under_65, kz_sal_klita, moia_absorption_basket_booklet, nbn_unemployment_new_olim, nbn_sal_klita_calculator]
-  timing: [kz_sal_klita, moia_absorption_basket_booklet, nbn_unemployment_new_olim, kz_dmei_kiyum_under_65, kz_dmei_kiyum_single_parent]
-  steps: [moia_absorption_basket_booklet, nbn_unemployment_new_olim, kz_dmei_kiyum_under_65, kz_dmei_kiyum_single_parent]
+  timing: [gov_aliyah_nitmachim, kz_sal_klita, moia_absorption_basket_booklet, nbn_unemployment_new_olim, kz_dmei_kiyum_under_65, kz_dmei_kiyum_single_parent]
+  steps: [gov_aliyah_nitmachim, moia_absorption_basket_booklet, nbn_unemployment_new_olim, kz_dmei_kiyum_under_65, kz_dmei_kiyum_single_parent]
   documents: [kz_dmei_kiyum_under_65, kz_dmei_kiyum_single_parent]
-  where: [moia_absorption_basket_booklet, nbn_unemployment_new_olim, kz_dmei_kiyum_under_65]
-  notes_if: [kz_dmei_kiyum_under_65, kz_dmei_kiyum_single_parent, kz_sal_klita, kz_unemployment, moia_absorption_basket_booklet, nbn_unemployment_new_olim, btl_unemployment_eligibility, national_insurance_law]
+  where: [gov_aliyah_nitmachim, moia_absorption_basket_booklet, nbn_unemployment_new_olim, kz_dmei_kiyum_under_65]
+  notes_if: [gov_aliyah_nitmachim, kz_dmei_kiyum_under_65, kz_dmei_kiyum_single_parent, kz_sal_klita, kz_unemployment, moia_absorption_basket_booklet, nbn_unemployment_new_olim, btl_unemployment_eligibility, national_insurance_law]
 notes_for_review:
   - fact: timing
     issue: "deadline conflict on retroactive payment; the earliest date (apply in month 7) is shown with a note"
@@ -146,7 +159,12 @@ notes_for_review:
       - { value: "olim under 65; pre-retirement group women 55-60, men 60-65", source: kz_dmei_kiyum_under_65 }
       - { value: "retirement age: men 67, women by birth date", source: nbn_sal_klita_calculator }
   - fact: notes_if
-    issue: "the spouse-income exclusion, the birth rule and the ulpan extension are NBN only; the single-parent group and the crisis grant are Kol Zchut only; 'eligible from the start without a basket' is the booklet only"
+    issue: "the spouse-income exclusion, the birth rule and the ulpan extension are NBN only; 'eligible from the start without a basket' is the booklet only. The nitmachim groups are the Ministry of Aliyah page only (the crisis grant and pre-retirement ages agree with Kol Zchut)"
+  - fact: notes_if
+    issue: "sources disagree on the single-parent group's ages"
+    values:
+      - { value: "18-60, youngest child under 7", source: gov_aliyah_nitmachim }
+      - { value: "18 to retirement age, youngest child up to 7", source: kz_dmei_kiyum_single_parent }
   - fact: amounts
     issue: "amounts are left out: Kol Zchut's figures are from 2021 and NBN's chart is undated; they disagree. The gov.il tables (income_insurance_needy_tables) are unfetchable"
     values:
