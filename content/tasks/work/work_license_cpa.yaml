@@ -1,13 +1,14 @@
 # Facts from docs/research/work.md (work_license_cpa F1-F4). Conflict C7 (internship length).
+# C1.3: docs/research/gov-il-pass-2.md (S11, Ministry of Aliyah regulated-professions page, 2026-10-19).
 id: work_license_cpa
 title: { en: "Get an Israeli CPA licence" }
 category: work
 summary: { en: "To work as a certified public accountant in Israel you need a licence from the CPA Council. The law requires you to be an adult, to pass the Council's exams (or be exempted from them) and to complete an internship of at least 2 years, in Israel or abroad." }
 steps:
   - { en: "Open a file with the CPA Council." }
-  - { en: "Ask for exemptions from exams, based on your studies and experience abroad." }
+  - { en: "Ask for exemptions from exams, based on your studies and experience abroad. With 2 or more years of practice abroad, the Ministry of Aliyah says you are exempt from all exams except four: business law, corporate and commercial law, tax A and tax B." }
   - { en: "Register for and sit the exams you were not exempted from." }
-  - { en: "Complete the internship. The law requires at least 2 years, in Israel or abroad; ask the Council how much of your experience abroad counts." }
+  - { en: "Complete the internship. The law requires at least 2 years, in Israel or abroad; the Ministry of Aliyah says the Council sets olim an internship of 6 months to 2 years. Ask the Council how much of your experience abroad counts." }
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
@@ -25,11 +26,20 @@ where:
 cost: { en: "Exam exemption requests cost NIS 105 each, up to NIS 735 in total; CPAs with 2 years' experience don't pay this fee." }
 notes_if:
   - when: true
-    text: { en: "Eligible olim can sit the Council's exams under adjusted conditions; the Ministry of Aliyah also runs a prep course for them (see the prep-course task)." }
+    text: { en: "Eligible olim can sit the Council's exams under adjusted conditions: within 10 years of aliyah, if Hebrew is not your mother tongue, you get 45 extra minutes for each part of an exam. The Ministry of Aliyah also runs a prep course (see the prep-course task)." }
 verification: unverified
 verified_by: null
 last_verified: null
 sources:
+  - id: gov_aliyah_regulated_professions
+    # Read in a browser by a separate session at the owner's request (docs/research/gov-il-pass-2.md).
+    url: "https://www.gov.il/he/pages/regulated_professions"
+    title: "Regulated professions for olim (Ministry of Aliyah, Hebrew)"
+    publisher: gov_aliyah
+    kind: official
+    language: he
+    last_updated: 2026-10-19
+    fetched: 2026-12-09
   - id: cpa_law
     url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A8%D7%95%D7%90%D7%99_%D7%97%D7%A9%D7%91%D7%95%D7%9F"
     title: "CPA Law 1955, secs. 2A, 4"
@@ -55,19 +65,20 @@ sources:
     last_updated: 2025-08-14
     fetched: 2026-12-09
 fact_sources:
-  applies_if: [cpa_law, nbn_accounting]
-  steps: [nbn_accounting, kz_prep_cpa, cpa_law]
+  applies_if: [cpa_law, gov_aliyah_regulated_professions, nbn_accounting]
+  steps: [gov_aliyah_regulated_professions, nbn_accounting, kz_prep_cpa, cpa_law]
   documents: [nbn_accounting]
-  where: [nbn_accounting, kz_prep_cpa]
+  where: [gov_aliyah_regulated_professions, nbn_accounting, kz_prep_cpa]
   cost: [nbn_accounting]
-  notes_if: [kz_prep_cpa]
+  notes_if: [gov_aliyah_regulated_professions, kz_prep_cpa]
 notes_for_review:
   - fact: timing
     issue: "missing: no source gives a time; the 0-365 day window is our placement"
   - fact: steps
-    issue: "internship length (conflict C7): the law requires at least 2 years in Israel or abroad; NBN says every accountant needs a 6-month internship regardless of experience, and quotes an interviewee saying normally 24 months, reducible to 6 for experienced olim. The 6-month figure has no official source; the law is shown. The CPA Council exam-registration page (gov.il) is unfetchable"
+    issue: "internship length (conflict C7): the law requires at least 2 years in Israel or abroad (experience abroad can count); the Ministry of Aliyah says the Council sets 6 months to 2 years; NBN says 6 months for every accountant. The law is shown first, with the Ministry's range"
     values:
       - { value: "at least 2 years' internship, in Israel or abroad", source: cpa_law }
+      - { value: "internship of 6 months to 2 years, as the Council decides", source: gov_aliyah_regulated_professions }
       - { value: "6-month internship for every accountant; normally 24 months, reducible to 6", source: nbn_accounting }
   - fact: documents
     issue: "single source (NBN)"
@@ -75,5 +86,7 @@ notes_for_review:
     issue: "single source (NBN)"
     values:
       - { value: "NIS 105 per exemption request, max NIS 735", source: nbn_accounting }
+  - fact: steps
+    issue: "single source: the four remaining exams with 2+ years of practice are the Ministry of Aliyah page only"
   - fact: notes_if
-    issue: "single source (Kol Zchut)"
+    issue: "single source: the 45 extra minutes are the Ministry of Aliyah page only; the prep course is Kol Zchut only"

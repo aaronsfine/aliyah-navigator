@@ -1,4 +1,5 @@
 # Facts from docs/research/work.md (work_license_psychologist F1-F4).
+# C1.3: docs/research/gov-il-pass-2.md (S11, Ministry of Aliyah regulated-professions page, 2026-10-19).
 id: work_license_psychologist
 title: { en: "Register as a psychologist" }
 category: work
@@ -7,6 +8,7 @@ steps:
   - { en: "Check your degree: you need an MA or higher in psychology. If the committee finds your foreign MA slightly short, it can set extra studies, which you must finish within 3 years." }
   - { en: "Prepare the Ministry of Health questionnaire, your ID (your passport before aliyah), passport photos, your BA and MA or PhD diplomas, detailed transcripts with hours or credits, course syllabi and a CV. If your doctorate is in psychology, add a confirmation that it was done in a school of psychology." }
   - { en: "Ask your licensing board abroad to send a certificate of good standing directly to the Ministry of Health." }
+  - { en: "Apply to the Psychologists' Council at the Ministry of Health. Its licensing unit checks your degree itself, so you can apply even before a degree-equivalence decision comes through." }
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
@@ -19,6 +21,8 @@ timing:
   hard_deadline: false
 requires: []
 documents: [doc_foreign_degree_verified_copies, doc_foreign_license_good_standing]
+where:
+  office: { en: "Ministry of Health: the Psychologists' Council (licensing unit)" }
 notes_if:
   - when: true
     text: { en: "Only a specialist psychologist may give psychotherapy. With a foreign BA only, you may work only under supervision." }
@@ -26,6 +30,15 @@ verification: unverified
 verified_by: null
 last_verified: null
 sources:
+  - id: gov_aliyah_regulated_professions
+    # Read in a browser by a separate session at the owner's request (docs/research/gov-il-pass-2.md).
+    url: "https://www.gov.il/he/pages/regulated_professions"
+    title: "Regulated professions for olim (Ministry of Aliyah, Hebrew)"
+    publisher: gov_aliyah
+    kind: official
+    language: he
+    last_updated: 2026-10-19
+    fetched: 2026-12-09
   - id: psychologists_law
     url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A4%D7%A1%D7%99%D7%9B%D7%95%D7%9C%D7%95%D7%92%D7%99%D7%9D"
     title: "Psychologists Law 1977, secs. 2, 9, 15"
@@ -45,8 +58,9 @@ sources:
 fact_sources:
   applies_if: [psychologists_law, nbn_psychology_licensing]
   timing: [nbn_psychology_licensing]
-  steps: [psychologists_law, nbn_psychology_licensing]
+  steps: [psychologists_law, gov_aliyah_regulated_professions, nbn_psychology_licensing]
   documents: [nbn_psychology_licensing]
+  where: [gov_aliyah_regulated_professions, nbn_psychology_licensing]
   notes_if: [psychologists_law]
 notes_for_review:
   - fact: timing
