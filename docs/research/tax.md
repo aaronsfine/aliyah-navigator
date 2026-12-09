@@ -202,6 +202,114 @@ Other:
 - Returning residents with 6+ years abroad get a 5-year exemption on some non-business foreign income (S8 sec. 14(c), S12).
 - Credit points under sec. 35 cover returning residents only if they returned between 16.05.2010 and 30.09.2012 (S8 sec. 35(d)).
 
+## Ezrach oleh and katin chozer for tax purposes
+
+Fetched 2026-12-09 (follow-up question). S1-S4, S8, S10, S12, S14 and S15 were fetched again for
+this question. S11 was fetched with one plain request to gov.il, as the content owner approved; no
+other gov.il request was made. Status definitions as in status-ids.md F6 (EO: Israeli
+citizen born abroad to an Israeli parent, not yet living in Israel) and F7 (KC: Israeli citizen who
+left Israel with a parent before 14 and usually returns after 17).
+
+Two kinds of test appear in the tax rules, and they treat EO and KC differently:
+- Benefits tied to the label **"oleh"** (credit points, purchase tax, and partly the 2026 law). The
+  definitions rely on an oleh visa or certificate under the Law of Return, which EO and KC do not
+  hold: they are already citizens and get a Teudat Zakaut, not a Teudat Oleh (status-ids.md
+  receive_arrival_documents F2). They are covered only through an extra category.
+- Benefits tied to **"became an Israeli resident for the first time"** or **"veteran returning
+  resident"** (10-year foreign-income exemption, acclimatization year, foreign-currency deposit).
+  These do not mention oleh status at all. Whether they apply depends on the person's residence
+  history, not their MOIA status.
+
+No Kol Zchut page is about EO or KC as such. The sitemap has no page titled אזרח עולה or קטין
+חוזר, and both guessed URLs return 404. The Kol Zchut tax pages (S1-S4) name neither status. The
+Tax Authority sheet (S12) and circular 07/2026 (S11) name neither status either. NBN's EO and KC
+guides (S27, S28) say nothing about tax.
+
+- E1 [applies_if] **Credit points (sec. 35).** KC: **included, if they were abroad 5 years or more.**
+  Under rules the Finance Minister made under sec. 35, a person who left Israel as a minor (under
+  18) and came back after at least 5 years counts as an oleh for the sec. 35(a)-(b) credit points.
+  The same rules let the soldier or student leave regular army service and post-secondary study out
+  of the period. This confirms the army/study exclusion in tax_credit_points_employee F3, which so
+  far rested on Kol Zchut alone. The rules still say "42 months" (not updated for the 54-month
+  period). | sources: S24 (rules 1-3), S8 (sec. 35(c)-(e) gives the power to make these rules)
+  - Caveats: the rules' test (left under 18, 5+ years abroad) is not the same as the MOIA KC test
+    (left under 14). A KC who was abroad less than 5 years falls outside it. Sec. 35(c) gives the
+    credit only the first time someone becomes an oleh. Law only: no official or Kol Zchut page
+    applies these rules to KC, so this is single-publisher.
+- E2 [applies_if] **Credit points (sec. 35).** EO: **unclear (leans excluded on the text).** The
+  sec. 35(d) definition covers holders of an oleh visa or certificate, people entitled to one who
+  hold an A/1 visa, returning residents of 2010-2012, and classes the Finance Minister adds. The
+  1977 rules add people who lived in Israel before (rule 2). An EO who never lived in Israel fits
+  none of these, and I found no designation by the Finance Minister that covers EO. | sources: S8
+  (sec. 35(d)), S24. Search results show a CPA firm's blog saying EO get the same points as olim.
+  It was not used (rule 4), so it is only a pointer. Would settle it: the Ministry of Aliyah immigrant
+  guide, tax chapter (https://www.gov.il/he/pages/immigrant-guide-1?chapterIndex=4; NBN links the
+  English version as chapterIndex=5, S26).
+- E3 [applies_if] **10-year foreign-income exemption (sec. 14(a)) and the 2026 reporting change.**
+  The test is "became an Israeli resident for the first time" or "veteran returning resident" (10+
+  consecutive years as a non-resident). Oleh status is not part of it. | sources: S8 (sec. 14(a)), S12
+  (says "new olim or veteran returning residents abroad over 10 years")
+  - EO who never lived in Israel: **included** on the text, as a first-time resident (my reading of
+    S8; no official page names EO).
+  - KC: **unclear.** A KC lived in Israel as a child, so is probably not a "first-time" resident. A
+    KC who was a non-resident for 10+ consecutive years would instead be a veteran returning
+    resident, with the same 10-year exemption (S8 sec. 14(a)); a KC with less time abroad may get
+    neither. Whether a child living in Israel with their family counted as an Israeli resident is my
+    reading of the residence definition; no fetched page says it. NBN also warns, in general terms,
+    that earlier long stays in Israel may limit this benefit (S26). Would settle it: the same gov.il
+    immigrant-guide tax chapter, or a Tax Authority ruling.
+- E4 [applies_if] **Acclimatization year (sec. 14(b)).** Same test as E3: first-time resident or
+  veteran returning resident. EO: **included** (same reading as E3). KC: **unclear**, and possible
+  only as a veteran returning resident. | sources: S8 (sec. 14(b)(1)). Would settle it:
+  https://www.gov.il/he/service/application_for_year_of_acclimatization (unfetchable).
+- E5 [applies_if] **2026-2030 Israeli-income exemption.** The 2026 law defines "oleh" more widely
+  than sec. 35. It includes anyone in a class entitled to an absorption basket under sec. 2 of the
+  Absorption Basket Law, 1994, unless their citizenship was revoked. That sec. 2 leaves who is
+  entitled to the minister's regulations or, until there are any, the ministry's procedures. Kol
+  Zchut says the basket conditions apply to EO and KC as well, by MOIA's definitions. NBN adds that a
+  KC gets the basket only if they spent under a year in Israel before aliyah. Circular 07/2026 also
+  requires both conditions: the person is an "oleh" under that definition **and** became a resident
+  for the first time between 5.11.2025 and the end of the window (or is a veteran returning resident
+  holding a MOIA returning-resident certificate). The date that counts is when the person actually
+  moved their centre of life to Israel, not the date of MOIA recognition. | sources: S10 (secs. 1,
+  2(a)), S11 (para. 4), S25 (sec. 2), S23, S26
+  - EO (basket-eligible, first time resident): **included.** This is law plus Kol Zchut plus NBN, by
+    inference; no page names EO for this benefit.
+  - KC: **unclear.** A KC may be an "oleh" under the basket route, but the law's oleh track also
+    needs a first-time resident (see E3). A KC with 10+ years abroad may instead qualify as a veteran
+    returning resident, which needs a MOIA returning-resident certificate (S10 sec. 1, S11). Whether
+    a KC's Teudat Zakaut is accepted on form 116ע in place of the teudat oleh / returning-resident
+    certificate (S11 para. 10) is not stated. Would settle it:
+    https://www.gov.il/he/service/tax-relief-new-immigrants and
+    https://www.gov.il/he/pages/tax-reform-for-new-olim (both unfetchable).
+- E6 [applies_if] **Purchase tax (regs. 12, 12א).** EO and KC: **excluded on the text, not
+  confirmed.** For purchase tax, "oleh" means someone who entered after 28.2.1963 holding an oleh
+  visa, an oleh certificate, or an A/1 visa. The Finance Minister may add classes. The one designation
+  printed with the regulations covers only certain people on a second stay whose first stay was
+  on A/1. Reg. 12א (homes) uses the same definition. Neither EO nor KC holds one of those documents.
+  Kol Zchut's purchase-tax page (S4) says only "olim" and does not address them. | sources: S14
+  (regs. 12(a), 12א(a)), S4. Would settle it: https://www.gov.il/he/service/real-estate-2973b
+  (form 2973, unfetchable) or a published designation by the Finance Minister that I did not find.
+- E7 [applies_if] **Foreign-currency deposit (form 2402).** The order covers only someone who
+  became an Israeli resident for the first time. EO: **included** (same reading as E3). KC:
+  **probably excluded** from this order, because a KC was a resident before. Wikisource lists a
+  separate 2003 order for returning residents, which I did not fetch (returning residents are out of
+  scope). | sources: S15 (secs. 2(1), 2(3)-(4)), S8 (note under sec. 14 listing both orders). Would
+  settle it: a Tax Authority or bank page on form 2402 eligibility (none found).
+- Agreement: E1 is law only (rules plus ordinance). E2 has no source that includes EO. E3, E4 and
+  E7 are law text only; how EO and KC fit is my reading, not stated anywhere. E5 combines law,
+  circular, Kol Zchut and NBN, but the EO/KC result is by inference. E6 is regulation plus Kol
+  Zchut, both silent on EO/KC.
+- Problems: no official page that names EO or KC for any tax benefit could be fetched. Everything
+  above should stay `unverified`. For each benefit, content should either restrict the rule to
+  `aliyah_basis` = oleh, or show EO/KC a "may apply: check with the Tax Authority" note. Exception:
+  KC with 5+ years abroad for credit points (E1) has direct law support, but only from one
+  publisher. Proposed rule-sketch effect, pending review:
+  `tax_credit_points_employee` might apply for KC (show the 5-year condition) and is unclear for EO.
+  `tax_foreign_income_reporting`, `tax_acclimatization_year`, `tax_fx_deposit_declaration`
+  apply to EO and are unclear for KC. `tax_2026_israeli_income_exemption` applies to EO and is
+  unclear for KC. `tax_purchase_tax_oleh` is unclear for both (leans excluded).
+
 ## Sources
 - S1: https://www.kolzchut.org.il/he/נקודות_זיכוי_ממס_הכנסה_לעולה_חדש | נקודות זיכוי ממס הכנסה לעולה חדש | publisher: kol_zchut | kind: kol_zchut | lang: he | last_updated: 2026-05-08 | fetched: 2026-12-09 | translation: none (English removed, see S7) | notes: cites Income Tax Ordinance sec. 35; its exemption-window date (31.12.2026) is stale
 - S2: https://www.kolzchut.org.il/he/פטור_ממס_הכנסה_לעולים_חדשים_ולתושבים_חוזרים_ותיקים | פטור ממס הכנסה לעולים חדשים ולתושבים חוזרים ותיקים | publisher: kol_zchut | kind: kol_zchut | lang: he | last_updated: 2026-11-09 | fetched: 2026-12-09 | translation: none | notes: cites the 2026 temporary law and the Tax Authority notice of 28.10.2026
@@ -225,3 +333,9 @@ Other:
 - S20: https://www.nbn.org.il/life-in-israel/employment/employee-rights-and-benefits/understanding-israeli-salary-stubs/ | Understanding Israeli Salary Stubs | publisher: nbn | kind: organization | lang: en | last_updated: 2026-05-12 | fetched: 2026-12-09 | translation: none | notes: point value given for 2024 (stale)
 - S21: https://www.easyaliyah.com/blog/major-tax-changes-for-olim-beginning-january-2026 | Major Tax Changes for Olim Beginning January 2026 | publisher: easy_aliyah | kind: organization | lang: en | last_updated: 2025-05-11 | fetched: 2026-12-09 | translation: none | notes: blog written before the change took effect; claims (form 150; all post-2026 olim file returns) go beyond the law text
 - S22: https://www.kolzchut.org.il/he/עולים | עולים (portal) | publisher: kol_zchut | kind: kol_zchut | lang: he | last_updated: not checked | fetched: 2026-12-09 | translation: none | notes: used only to find the pages above
+- S23: https://www.kolzchut.org.il/he/סל_קליטה | סל קליטה | publisher: kol_zchut | kind: kol_zchut | lang: he | last_updated: 2026-10-21 | fetched: 2026-12-09 | translation: none | notes: says the basket conditions apply also to ezrach oleh and katin chozer, per MOIA definitions (EO/KC section)
+- S24: https://he.wikisource.org/wiki/כללי_מס_הכנסה_(זיכוי_לעולים_במקרים_מיוחדים) | כללי מס הכנסה (זיכוי לעולים במקרים מיוחדים), תשל"ח-1977 (ק"ת תשל"ח 84) | publisher: gov_tax | kind: law | lang: he | last_updated: 2025-05-13 (page edit) | fetched: 2026-12-09 | translation: none | notes: rules under sec. 35; rule 2(3) (left as a minor, back after 5+ years) and rule 3 (army/study); text still says 42 months (EO/KC section)
+- S25: https://he.wikisource.org/wiki/חוק_סל_קליטה | חוק סל הקליטה, התשנ"ה-1994 (served as חוק_סל_הקליטה) | publisher: knesset | kind: law | lang: he | last_updated: 2022-02-16 (page edit) | fetched: 2026-12-09 | translation: none | notes: sec. 2 leaves eligibility to regulations / ministry procedures (EO/KC section)
+- S26: https://www.nbn.org.il/aliyah-rights-and-benefits/ | Aliyah Rights and Benefits | publisher: nbn | kind: organization | lang: en | last_updated: 2026-03-25 | fetched: 2026-12-09 | translation: none | notes: KC basket condition (under 1 year in Israel before aliyah); links the gov.il immigrant guide tax chapter; point value "as of January 2024" (stale) (EO/KC section)
+- S27: https://www.nbn.org.il/making-aliyah/the-aliyah-process/making-aliyah-as-an-ezrach-oleh/ | Making Aliyah as an Ezrach Oleh | publisher: nbn | kind: organization | lang: en | last_updated: 2026-07-12 | fetched: 2026-12-09 | translation: none | notes: no tax content (checked for the EO/KC section)
+- S28: https://www.nbn.org.il/making-aliyah/the-aliyah-process/making-aliyah-as-a-katin-chozer/ | Making Aliyah as a Katin Chozer | publisher: nbn | kind: organization | lang: en | last_updated: 2026-06-30 | fetched: 2026-12-09 | translation: none | notes: no tax content (checked for the EO/KC section); NBN's post-aliyah KC guide (2024-07-31) also has none
