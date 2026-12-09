@@ -44,8 +44,25 @@ export function collectUrls(bundle: ContentBundle, markdown = ""): { content: Se
     }
   }
   const docs = new Set<string>();
-  for (const m of markdown.matchAll(/https?:\/\/[^\s<>()"'`\]|]+/g)) docs.add(m[0].replace(/[.,;:]+$/, ""));
+  for (const m of markdown.matchAll(/https?:\/\/[^\s<>"`\]|]+/g)) docs.add(trimUrl(m[0]));
   return { content, docs };
+}
+
+/**
+ * A URL found in prose may carry trailing punctuation, a closing quote or the ")" of a markdown
+ * link. Parentheses and apostrophes inside a URL (Wikisource and Kol Zchut titles, e.g. the
+ * geresh in ואוצ'רים) are kept; parentheses only when balanced.
+ */
+export function trimUrl(url: string): string {
+  let u = url;
+  for (;;) {
+    const before = u;
+    u = u.replace(/[.,;:']+$/, "");
+    const open = (u.match(/\(/g) ?? []).length;
+    const close = (u.match(/\)/g) ?? []).length;
+    if (u.endsWith(")") && close > open) u = u.slice(0, -1);
+    if (u === before) return u;
+  }
 }
 
 interface RobotsRules {

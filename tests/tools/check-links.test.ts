@@ -60,6 +60,14 @@ describe("collectUrls", () => {
     expect([...content]).toEqual(["https://a.example/he", "https://a.example/en", "https://web.archive.org/web/2026/https://b.example/"]);
     expect([...docs]).toEqual(["https://c.example/page", "https://d.example/x", "https://e.example/y"]);
   });
+
+  it("keeps balanced parentheses inside urls (Wikisource / Kol Zchut titles)", () => {
+    const law = "https://he.example/wiki/Rules_(Service)_(Fees)";
+    const geresh = "https://kz.example/he/Vouchers_(Vouch'ers)_for_olim";
+    const md = `<${law}> and [law](${law}), also (see ${law}). and [p](https://x.example/a_(b)). <${geresh}> 'https://q.example/z'`;
+    const { docs } = collectUrls({ questions: [], documents: [], tasks: [] }, md);
+    expect([...docs]).toEqual([law, "https://x.example/a_(b)", geresh, "https://q.example/z"]);
+  });
 });
 
 describe("checkUrl / checkAll (mocked fetch)", () => {

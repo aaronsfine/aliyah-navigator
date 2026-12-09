@@ -2,6 +2,16 @@
   "checked_on": "2026-12-09",
   "results": [
     {
+      "url": "http://haotzarsheli.mof.gov.il/Documents/english.pdf",
+      "status": "error",
+      "detail": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "http://www.molsa.gov.il/CommunityInfo/SocialWorkersRegistration/Pages/SocialWorkersAbroadInstitutes.aspx",
+      "status": "error",
+      "detail": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
       "url": "https://apps.education.gov.il/Mankal/Hodaa.aspx?siduri=331",
       "status": "ok",
       "code": 200
@@ -20,6 +30,26 @@
       "url": "https://apps.education.gov.il/Mankal/horaa.aspx?siduri=83",
       "status": "ok",
       "code": 200
+    },
+    {
+      "url": "https://archive.jewishagency.org/aliyah-benefits/program/8246",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://archive.jewishagency.org/first-steps/program/5146",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://archive.jewishagency.org/now-youre-here/program/8591",
+      "status": "dead",
+      "code": 404
+    },
+    {
+      "url": "https://archive.jewishagency.org/now-youre-here/program/8756",
+      "status": "dead",
+      "code": 404
     },
     {
       "url": "https://fs.knesset.gov.il/25/Committees/25_ptv_5513832.doc",
@@ -62,6 +92,12 @@
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%94%D7%AA%D7%99%D7%99%D7%A2%D7%9C%D7%95%D7%AA_%D7%94%D7%9B%D7%9C%D7%9B%D7%9C%D7%99%D7%AA_(%D7%AA%D7%99%D7%A7%D7%95%D7%A0%D7%99_%D7%97%D7%A7%D7%99%D7%A7%D7%94_%D7%9C%D7%94%D7%A9%D7%92%D7%AA_%D7%99%D7%A2%D7%93%D7%99_%D7%94%D7%AA%D7%A7%D7%A6%D7%99%D7%91_%D7%9C%D7%A9%D7%A0%D7%95%D7%AA_%D7%94%D7%AA%D7%A7%D7%A6%D7%99%D7%91_2017_%D7%95-2018)",
+      "status": "blocked",
+      "code": 200,
+      "detail": "bot challenge page"
+    },
+    {
+      "url": "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%97%D7%96%D7%A7%D7%AA_%D7%AA%D7%A2%D7%95%D7%93%D7%AA_%D7%96%D7%94%D7%95%D7%AA_%D7%95%D7%94%D7%A6%D7%92%D7%AA%D7%94",
       "status": "blocked",
       "code": 200,
       "detail": "bot challenge page"
@@ -205,6 +241,12 @@
       "detail": "bot challenge page"
     },
     {
+      "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%9E%D7%A8%D7%A9%D7%9D_%D7%94%D7%90%D7%95%D7%9B%D7%9C%D7%95%D7%A1%D7%99%D7%9F_(%D7%AA%D7%A7%D7%95%D7%A4%D7%AA_%D7%AA%D7%95%D7%A7%D7%A4%D7%9F_%D7%95%D7%A4%D7%A7%D7%99%D7%A2%D7%AA_%D7%AA%D7%95%D7%A7%D7%A4%D7%9F_%D7%A9%D7%9C_%D7%AA%D7%A2%D7%95%D7%93%D7%95%D7%AA_%D7%96%D7%94%D7%95%D7%AA)",
+      "status": "blocked",
+      "code": 200,
+      "detail": "bot challenge page"
+    },
+    {
       "url": "https://meyda.education.gov.il/files/MinhalPedagogy/amchi/rishumganeytaspah.pdf",
       "status": "ok",
       "code": 200
@@ -281,8 +323,8 @@
     },
     {
       "url": "https://web.archive.org/web/20251030190433id_/https://www.gov.il/BlobFolder/generalpage/procedures_draft_1/he/tkufa0100108.pdf",
-      "status": "error",
-      "detail": "UND_ERR_CONNECT_TIMEOUT"
+      "status": "blocked",
+      "code": 429
     },
     {
       "url": "https://web.archive.org/web/20260316203854id_/https://www.gov.il/BlobFolder/policy/procedure_changes_to_personal_status_married_divorced_widowed/he/2.11.0001.pdf",
@@ -301,8 +343,8 @@
     },
     {
       "url": "https://web.archive.org/web/20261102125541id_/https://www.gov.il/BlobFolder/generalpage/new-immigrants-france-081026/he/IncomeTax_new-immigrants-hebrew-081026.pdf",
-      "status": "error",
-      "detail": "UND_ERR_CONNECT_TIMEOUT"
+      "status": "blocked",
+      "code": 429
     },
     {
       "url": "https://www.boi.org.il/information/bank-paymnts/guide/fees_guide/",
@@ -457,7 +499,32 @@
       "code": 200
     },
     {
+      "url": "https://www.gov.il/BlobFolder/generalpage/employment_draft/he/358.pdf",
+      "status": "dead",
+      "code": 404
+    },
+    {
       "url": "https://www.gov.il/BlobFolder/generalpage/employment_draft/he/61161full.pdf",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.gov.il/BlobFolder/generalpage/firststeps_guides_tuota/he/SAL_KLITA_eng_WEB.pdf",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.gov.il/BlobFolder/generalpage/new-immigrants-france-081026/he/IncomeTax_new-immigrants-english-081026.pdf",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.gov.il/BlobFolder/generalpage/new-immigrants-france-081026/he/IncomeTax_new-immigrants-hebrew-081026.pdf",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.gov.il/BlobFolder/generalpage/procedures_draft_1/he/tkufa0100108.pdf",
       "status": "ok",
       "code": 200
     },
@@ -477,6 +544,21 @@
       "code": 200
     },
     {
+      "url": "https://www.gov.il/BlobFolder/policy/piba_policy_127/he/3.3.0001.pdf",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.gov.il/BlobFolder/policy/procedure_changes_to_personal_status_married_divorced_widowed/he/2.11.0001.pdf",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.gov.il/BlobFolder/service/biometric_smart_id_request/he/id_request_form_240118_0.pdf",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://www.gov.il/BlobFolder/service/tax-relief-new-immigrants/he/IncomeTax_hozer-7-2026-acc.pdf",
       "status": "ok",
       "code": 200
@@ -485,6 +567,16 @@
       "url": "https://www.gov.il/BlobFolder/servicequestionnaire/architects-licensing/ar/licensing-procedure.pdf",
       "status": "ok",
       "code": 200
+    },
+    {
+      "url": "https://www.gov.il/he/departments/policies/first_id_procedure",
+      "status": "blocked",
+      "code": 403
+    },
+    {
+      "url": "https://www.health.gov.il/English/Services/MedicalAndHealthProfessions/nursing/study/Pages/temporary_permit.aspx",
+      "status": "error",
+      "code": 502
     },
     {
       "url": "https://www.imap.org.il/licensing-process/",
@@ -1178,6 +1270,11 @@
       "code": 200
     },
     {
+      "url": "https://www.nbn.org.il/making-aliyah/the-aliyah-process/benefits-affected-by-previous-stays-in-israel/",
+      "status": "error",
+      "code": 500
+    },
+    {
       "url": "https://www.nbn.org.il/making-aliyah/the-aliyah-process/making-aliyah-as-a-former-a-1-visa-holder/",
       "status": "ok",
       "code": 200
@@ -1259,6 +1356,11 @@
     },
     {
       "url": "https://www.nite.org.il/two-domain-psychometric-entrance-test/registration-procedures/",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.odata.org.il/dataset/af5291a3-98aa-4649-ace2-2e4109485d8f/resource/8e10e53e-1c11-4e0e-8349-eb76c3c0e6a2/download/2.18.0001.pdf",
       "status": "ok",
       "code": 200
     },

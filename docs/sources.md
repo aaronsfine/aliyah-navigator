@@ -1318,14 +1318,23 @@ Guessed Kol Zchut and Wikisource titles that returned 404 (e.g. acclimatization 
 business, self-employed BTL registration, new driver, personal car import for olim, amendment 272)
 were guesses, not dead links, and are not listed.
 
-### Link check (`npm run check-links`, 2026-12-09, final run)
+### Link check (`npm run check-links`, 2026-12-09, C1.1 run)
 
-253 content source links: 211 ok, 1 dead, 35 bot-challenge pages (not dead), 5 connection
-errors (not dead), 1 skipped by robots.txt. Full results: `docs/link-check.json`.
+273 links (all 256 content source links, plus the links in this file): 221 ok, 4 dead, 40
+bot-challenge pages (not dead), 7 connection errors (not dead), 1 skipped by robots.txt. No
+content source is dead (`npm run validate` checks this). Full results: `docs/link-check.json`.
 
-| URL | Result | What it was used for |
+C1.1 fixed the checker's link extraction from this file: it cut URLs at "(" and at an
+apostrophe, so Wikisource and Kol Zchut URLs with parentheses or a geresh were checked
+truncated and reported as dead. Earlier runs counted only content links for that reason.
+
+| URL | Result | Notes |
 |---|---|---|
 | https://www.btl.gov.il/English%20Homepage/Benefits/Unemployment%20Insurance/Pages/Conditionsofeligibility.aspx | 404 | Only the English counterpart (`translation_url`) of a live Hebrew BTL page; removed from btl_income_support_after_first_year, moia_dmei_kiyum, btl_open_self_employed_file |
+| archive.jewishagency.org program pages 8591 and 8756 | 404 | Not used (see Dead links) |
+| https://www.gov.il/BlobFolder/generalpage/employment_draft/he/358.pdf | 404 | Not used (see Dead links) |
 | boi.org.il fees guide, reducing account costs, directive 422 PDF | Connection failed from the checker | Banking sources; read during research |
-| Two web.archive.org snapshots of gov.il PDFs | Connection timeout | Archive copies; read during research |
-| he.wikisource.org law pages (most of the 35 blocked) | Bot-challenge page for the checker's client | Law text; read during research through a web fetcher. Not dead. |
+| nbn.org.il benefits-affected-by-previous-stays page; health.gov.il English nursing temporary-permit page | 500 / 502 on this run | Listed here only, not content sources |
+| molsa.gov.il social-workers page; haotzarsheli.mof.gov.il English PDF | Connection timeout | Listed here only, not content sources |
+| he.wikisource.org law pages (most of the 40 blocked) | Bot-challenge page for the checker's client | Law text; read during research through a web fetcher. Not dead. |
+| israelbar.org.il article page | Disallowed by robots.txt for the checker | Not fetched by the checker |
