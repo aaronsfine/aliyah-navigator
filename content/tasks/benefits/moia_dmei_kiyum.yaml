@@ -161,6 +161,9 @@ notes_for_review:
   - fact: notes_if
     issue: "the spouse-income exclusion, the birth rule and the ulpan extension are NBN only; 'eligible from the start without a basket' is the booklet only. The nitmachim groups are the Ministry of Aliyah page only (the crisis grant and pre-retirement ages agree with Kol Zchut)"
   - fact: notes_if
+    resolved: true
+    rule: newer_wins
+    shown_in: notes_if
     issue: "sources disagree on the single-parent group's ages"
     values:
       - { value: "18-60, youngest child under 7", source: gov_aliyah_nitmachim }

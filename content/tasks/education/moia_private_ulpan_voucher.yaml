@@ -42,6 +42,17 @@ verification: unverified
 verified_by: null
 last_verified: null
 sources:
+  - id: moia_guide_new_immigrant_2023
+    # 9th edition (2023). The content owner downloaded the PDF from gov.il in his own browser and a
+    # separate session read it at his request (docs/research/gov-il-pass-3.md). Older than most
+    # sources: used only where newer sources agree; where it disagrees, the newer source wins.
+    url: "https://www.gov.il/BlobFolder/generalpage/information_olim_tuota/he/guide-for-the-new-immigrant-HE.PDF"
+    title: "Guide for the New Immigrant, 9th edition, 2023 (Ministry of Aliyah and Integration, Hebrew)"
+    publisher: gov_aliyah
+    kind: official
+    language: he
+    last_updated: 2023-11-08
+    fetched: 2026-12-09
   - id: kz_ulpan
     url: "https://www.kolzchut.org.il/he/%D7%9E%D7%99%D7%9E%D7%95%D7%9F_%D7%9C%D7%99%D7%9E%D7%95%D7%93%D7%99_%D7%94%D7%A9%D7%A4%D7%94_%D7%94%D7%A2%D7%91%D7%A8%D7%99%D7%AA_%D7%91%D7%90%D7%95%D7%9C%D7%A4%D7%9F_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D"
     title: "מימון לימודי השפה העברית באולפן לעולים חדשים"
@@ -59,12 +70,12 @@ sources:
     last_updated: 2025-10-28
     fetched: 2026-12-09
 fact_sources:
-  applies_if: [kz_ulpan, nbn_ulpan]
-  timing: [kz_ulpan, nbn_ulpan]
-  steps: [kz_ulpan, nbn_ulpan]
+  applies_if: [kz_ulpan, nbn_ulpan, moia_guide_new_immigrant_2023]
+  timing: [kz_ulpan, nbn_ulpan, moia_guide_new_immigrant_2023]
+  steps: [kz_ulpan, nbn_ulpan, moia_guide_new_immigrant_2023]
   where: [kz_ulpan]
   cost: [kz_ulpan, nbn_ulpan]
-  notes_if: [kz_ulpan, nbn_ulpan]
+  notes_if: [kz_ulpan, nbn_ulpan, moia_guide_new_immigrant_2023]
 notes_for_review:
   - fact: steps
     issue: "sources disagree on reimbursement: Kol Zchut 3 payments (40/30/30) tied to attendance and the final exam, claimed within a year of finishing; NBN 2 instalments. NBN is newer; no official text fetched"
@@ -81,9 +92,8 @@ notes_for_review:
     values:
       - { value: "before, after or instead of ulpan aleph; up to 6 (8) months; minimum 320/260/150 hours by group size", source: kz_ulpan }
       - { value: "usually 200 hours, up to 6 months, up to 12 students; first 2 years only after a public ulpan", source: nbn_ulpan }
+      - { value: "before, after or instead of ulpan aleph (2023)", source: moia_guide_new_immigrant_2023 }
   - fact: applies_if
-    issue: "no law or Hebrew official source (gov.il heb_studies page and ulpan procedures unfetchable). Whether ezrach oleh and katin chozer are covered is not stated: included. Age at aliyah is our reading"
-  - fact: timing
-    issue: "no law or Hebrew official source for the 10-year window (15 for olim from Ethiopia, Yemen, Bnei Menashe)"
+    issue: "whether ezrach oleh and katin chozer are covered is not stated: included. (Age 17 on the day of aliyah, the 10-year window and approval before registering are in the Ministry of Aliyah's Hebrew guide, 2023, as well as Kol Zchut and NBN.)"
   - fact: where
     issue: "single source (Kol Zchut)"

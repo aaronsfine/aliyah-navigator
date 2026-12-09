@@ -32,7 +32,7 @@ where:
   office: { en: "Ministry of Construction and Housing. Its page gives the service line *8583 (extension 3); Kol Zchut gives *2310 and NBN *5442." }
 notes_if:
   - when: true
-    text: { en: "How long it lasts: for status from 1 March 2024, from the 7th month after you got status, for 24 months (until month 30). Arrivals up to 29 February 2024 started in month 8 and mostly get it until the end of year 5 (year 6 for single parents)." }
+    text: { en: "How long it lasts: for status from 1 March 2024, from the 7th month after you got status, for 24 months (until month 30); an older NBN page says up to four years. Arrivals up to 29 February 2024 started in month 8 and mostly get it until the end of year 5 (year 6 for single parents)." }
   - when: true
     text: { en: "You qualify only if your absorption basket payments have finished, you have a Teudat Oleh, you have no apartment of your own (NBN: none owned in the 10 years before aliyah), and you are not in public housing, sheltered housing, a hostel or an absorption centre, or getting rent aid from the Ministry of Defence. You must live in Israel permanently: no more than 60 days abroad a year (72 days and 4 trips for seniors)." }
   - when: true
@@ -49,6 +49,17 @@ verification: unverified
 verified_by: null
 last_verified: null
 sources:
+  - id: moia_guide_new_immigrant_2023
+    # 9th edition (2023). The content owner downloaded the PDF from gov.il in his own browser and a
+    # separate session read it at his request (docs/research/gov-il-pass-3.md). Older than most
+    # sources: used only where newer sources agree; where it disagrees, the newer source wins.
+    url: "https://www.gov.il/BlobFolder/generalpage/information_olim_tuota/he/guide-for-the-new-immigrant-HE.PDF"
+    title: "Guide for the New Immigrant, 9th edition, 2023 (Ministry of Aliyah and Integration, Hebrew)"
+    publisher: gov_aliyah
+    kind: official
+    language: he
+    last_updated: 2023-11-08
+    fetched: 2026-12-09
   - id: gov_housing_rent_aid
     # Read in a browser by a separate session at the owner's request (docs/research/gov-il-pass-2.md).
     url: "https://www.gov.il/he/pages/olim-rental-assistance"
@@ -87,9 +98,12 @@ fact_sources:
   timing: [gov_housing_rent_aid, kz_rent_assistance_olim, nbn_rental_assistance, nbn_rights_benefits]
   steps: [gov_housing_rent_aid, kz_rent_assistance_olim, nbn_rental_assistance]
   where: [gov_housing_rent_aid, kz_rent_assistance_olim, nbn_rental_assistance]
-  notes_if: [gov_housing_rent_aid, kz_rent_assistance_olim, nbn_rental_assistance, nbn_rights_benefits]
+  notes_if: [gov_housing_rent_aid, kz_rent_assistance_olim, nbn_rental_assistance, nbn_rights_benefits, moia_guide_new_immigrant_2023]
 notes_for_review:
   - fact: where
+    resolved: true
+    rule: newer_wins
+    shown_in: where
     issue: "sources disagree: three different service lines"
     values:
       - { value: "*8583 extension 3", source: gov_housing_rent_aid }
@@ -100,6 +114,14 @@ notes_for_review:
   - fact: notes_if
     issue: "single source: the 10-year no-home rule and the 2-month travel suspension are NBN only; the 95% cap is Kol Zchut only; the retirement-age track is Kol Zchut only (the Housing Ministry's chapter for seniors was not read)"
   - fact: notes_if
-    issue: "single publisher: the 10% addition, the higher-aid route after 6 months and the residence limits (60 / 72 days) are on the Housing Ministry page only"
+    issue: "single publisher: the 10% addition, the 6-month wait and the 75% disability group for higher aid, and the residence limits (60 / 72 days) are on the Housing Ministry page only (the higher-aid route itself, through a housing registration company, is also in the Ministry of Aliyah's Hebrew guide, 2023)"
   - fact: timing
     issue: "the 180-240 day window (start of month 7 to end of month 8) is our reading of 'from month 7'"
+  - fact: notes_if
+    resolved: true
+    rule: newer_wins
+    shown_in: notes_if
+    issue: "MOIA-5, how long rent aid lasts for status from 1 March 2024: the Housing Ministry page (2026), Kol Zchut and NBN's rights page give month 7 for 24 months (to month 30); NBN's rent-aid page (2025) says up to four years and is outdated"
+    values:
+      - { value: "from the 7th month after status, for 24 months", source: gov_housing_rent_aid }
+      - { value: "up to four years", source: nbn_rental_assistance }

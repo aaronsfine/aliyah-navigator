@@ -36,7 +36,7 @@ cost:
   en: "Tuition is free (this help is given once). Travel costs are part of the absorption basket; others may get travel costs if the ulpan is outside their town (Kol Zchut)."
 notes_if:
   - when: true
-    text: { en: "Deadline: Kol Zchut and NBN say the right lasts 18 months from aliyah, so that is shown here. The Ministry of Aliyah's ulpan page (updated October 2026) says tuition is covered for up to 10 years from aliyah, but if you start after your first year you get the tuition exemption only, with no help with living costs. Start within your first year if you can." }
+    text: { en: "Deadline: Kol Zchut and NBN say the right lasts 18 months from aliyah, so that is shown here. The Ministry of Aliyah's 2023 guide explains that 18 months is the base rule and a temporary order extends it to 10 years. The Ministry of Aliyah's ulpan page (updated October 2026) says tuition is covered for up to 10 years from aliyah, but if you start after your first year you get the tuition exemption only, with no help with living costs. Start within your first year if you can." }
   - when: true
     text: { en: "Living costs while you study: in your first half-year the absorption basket; in your second half-year, income support while you study. If your ulpan is extended for reasons outside your control, you can get up to 2 more months of income support, provided you started within 2 months of getting status and within your first year." }
   - when: true
@@ -47,6 +47,17 @@ verification: unverified
 verified_by: null
 last_verified: null
 sources:
+  - id: moia_guide_new_immigrant_2023
+    # 9th edition (2023). The content owner downloaded the PDF from gov.il in his own browser and a
+    # separate session read it at his request (docs/research/gov-il-pass-3.md). Older than most
+    # sources: used only where newer sources agree; where it disagrees, the newer source wins.
+    url: "https://www.gov.il/BlobFolder/generalpage/information_olim_tuota/he/guide-for-the-new-immigrant-HE.PDF"
+    title: "Guide for the New Immigrant, 9th edition, 2023 (Ministry of Aliyah and Integration, Hebrew)"
+    publisher: gov_aliyah
+    kind: official
+    language: he
+    last_updated: 2023-11-08
+    fetched: 2026-12-09
   - id: gov_aliyah_ulpan
     # Read in a browser by a separate session at the owner's request (docs/research/gov-il-pass-2.md).
     url: "https://www.gov.il/he/pages/ulpan_main"
@@ -107,18 +118,19 @@ sources:
     archived_from: "https://www.gov.il/BlobFolder/generalpage/firststeps_guides_tuota/he/SAL_KLITA_eng_WEB.pdf"
 fact_sources:
   applies_if: [gov_aliyah_ulpan, kz_ulpan, nbn_rights_benefits]
-  timing: [kz_ulpan, nbn_rights_benefits, gov_aliyah_ulpan]
+  timing: [kz_ulpan, nbn_rights_benefits, gov_aliyah_ulpan, moia_guide_new_immigrant_2023]
   steps: [gov_aliyah_ulpan, kz_ulpan, nbn_ulpan, nbn_rights_benefits, nbn_first_steps]
   where: [gov_aliyah_ulpan, kz_ulpan, nbn_rights_benefits]
   cost: [gov_aliyah_ulpan, kz_ulpan, nbn_rights_benefits, moia_basket_booklet]
   notes_if: [gov_aliyah_ulpan, kz_ulpan, nbn_rights_benefits, kz_nii_ulpan_exemption]
 notes_for_review:
   - fact: timing
-    issue: "deadline conflict (MOIA-10): 18 months from aliyah (Kol Zchut, NBN) vs tuition covered up to 10 years from aliyah, tuition only after the first year (Ministry of Aliyah page, 2026-10-20). The earliest is shown as the deadline, with a visible note giving the later date"
+    issue: "deadline conflict (MOIA-10): 18 months from aliyah (Kol Zchut, NBN) vs tuition covered up to 10 years from aliyah, tuition only after the first year (Ministry of Aliyah page, 2026-10-20). The Ministry's 2023 guide calls 18 months the base rule, extended to 10 years by a temporary order (same publisher). No law text fetched; the earliest is shown as the deadline, with a visible note giving the later date"
     values:
       - { value: "18 months from aliyah", source: kz_ulpan }
       - { value: "18 months from aliyah", source: nbn_rights_benefits }
       - { value: "tuition covered up to 10 years from aliyah; after the first year, tuition only", source: gov_aliyah_ulpan }
+      - { value: "18 months in the base rule, extended to 10 years by a temporary order", source: moia_guide_new_immigrant_2023 }
   - fact: applies_if
     issue: "our reading: the date the age of 17 is measured on is not stated (age at aliyah is used). Whether ezrach oleh and katin chozer are covered is not stated by the sources: included"
   - fact: steps

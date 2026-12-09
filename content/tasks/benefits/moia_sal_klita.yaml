@@ -45,7 +45,7 @@ notes_if:
   - when: true
     text: { en: "The basket includes help with rent for your first 6 months, so there is no separate rent payment in that period." }
   - when: true
-    text: { en: "2026 amounts (Ministry of Aliyah, updated 5 November 2026), in NIS: a single person gets 21,694 in total (1,250 at the airport, 1,544 into the bank, then 6 payments of 3,150); a single parent 35,071 (2,300, then 1,631, then 6 x 5,190); a couple 41,359 (2,500, then 4,023, then 6 x 5,806). Added for each child: 12,831 for a child aged 0-4, 8,521 for 4-18, and 11,039 for a son or daughter aged 18-21; families of 6 or more get 5,918 more. Within 5 years of retirement age the totals are 26,785 (single), 41,196 (single parent) and 50,888 (couple); at retirement age, 22,779, 28,086 and 34,263." }
+    text: { en: "2026 amounts (Ministry of Aliyah, updated 5 November 2026), in NIS: a single person gets 21,694 in total (1,250 at the airport, 1,544 into the bank, then 6 payments of 3,150); a single parent 35,071 (2,300, then 1,631, then 6 x 5,190); a couple 41,359 (2,500, then 4,023, then 6 x 5,806). Added for each child: 12,831 for a child aged 0-4, 8,521 for 4-18, and 11,039 for a son or daughter aged 18-21; families of 6 or more get 5,918 more. Within 5 years of retirement age the totals are 26,785 (single), 41,196 (single parent) and 50,888 (couple); at retirement age, 22,779, 28,086 and 34,263. NBN's 2026 calculator gives 11,300 for a son or daughter aged 18-21 and counts children as 4-17." }
   - when: { "in": [{ "var": "marital_status" }, ["married", "partner_not_married"]] }
     text: { en: "Couples: according to NBN, an oleh married to an ezrach oleh or katin chozer gets the couple rate. If your spouse is a returning resident, you get the family rate only if you have children born abroad, otherwise the single rate. If one spouse arrives first, that spouse gets the single rate plus the children, and the difference is paid when the rest of the family arrives." }
   - when: true
@@ -153,10 +153,13 @@ notes_for_review:
       - { value: "must be received within one year of oleh status", source: gov_aliyah_absorption_basket }
       - { value: "apply at the branch within one year of getting oleh status", source: moia_absorption_basket_booklet }
   - fact: notes_if
+    resolved: true
+    rule: newer_wins
+    shown_in: notes_if
     issue: "sources disagree on restarting payments after a trip abroad. The official booklet and Kol Zchut are followed; NBN is shown as the other view"
     values:
-      - { value: "visit the branch with the passport entry stamp; about 14 days' wait", source: moia_absorption_basket_booklet }
       - { value: "visit the branch with the passport entry stamp; about 14 days' wait", source: kz_sal_klita }
+      - { value: "visit the branch with the passport entry stamp; about 14 days' wait", source: moia_absorption_basket_booklet }
       - { value: "restarts automatically 14 days after return", source: nbn_rights_benefits }
   - fact: notes_if
     issue: "sources disagree on the katin chozer prior-stay rule (the booklet is older but official; procedure 1.001 also mentions a 4-month yearly allowance, but its snapshot is more than 12 months old)"
@@ -176,11 +179,17 @@ notes_for_review:
   - fact: steps
     issue: "payment days (1st-15th) are NBN only and the holiday advance is Kol Zchut only. The booklet counts the airport payment plus 6 monthly payments as 7 payments"
   - fact: steps
+    resolved: true
+    rule: newer_wins
+    shown_in: steps
     issue: "sources differ on the airport payment: a loaded card (Ministry of Aliyah page, 2026-11-05) vs part cash, part bank transfer (its booklet, archived 2026-10-08, with 2024 figures). The newer page is shown first"
     values:
       - { value: "first payment at the airport on a loaded card", source: gov_aliyah_absorption_basket }
       - { value: "part in cash at the airport, the rest by bank transfer", source: moia_absorption_basket_booklet }
   - fact: notes_if
+    resolved: true
+    rule: newer_wins
+    shown_in: notes_if
     issue: "sources disagree (MOIA-3/4, amounts): the official 2026 table and NBN's 2026 table agree on the single, couple, single-parent and 0-4 / 4-18 child amounts, but differ on the 18-21 amount and the age band; the official table (newest) is shown"
     values:
       - { value: "son or daughter 18-21: 11,039; child band 4-18", source: gov_aliyah_absorption_basket }

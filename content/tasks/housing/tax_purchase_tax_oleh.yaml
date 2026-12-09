@@ -44,6 +44,17 @@ verification: unverified
 verified_by: null
 last_verified: null
 sources:
+  - id: moia_guide_new_immigrant_2023
+    # 9th edition (2023). The content owner downloaded the PDF from gov.il in his own browser and a
+    # separate session read it at his request (docs/research/gov-il-pass-3.md). Older than most
+    # sources: used only where newer sources agree; where it disagrees, the newer source wins.
+    url: "https://www.gov.il/BlobFolder/generalpage/information_olim_tuota/he/guide-for-the-new-immigrant-HE.PDF"
+    title: "Guide for the New Immigrant, 9th edition, 2023 (Ministry of Aliyah and Integration, Hebrew)"
+    publisher: gov_aliyah
+    kind: official
+    language: he
+    last_updated: 2023-11-08
+    fetched: 2026-12-09
   - id: law_purchase_tax_regs
     url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%9E%D7%99%D7%A1%D7%95%D7%99_%D7%9E%D7%A7%D7%A8%D7%A7%D7%A2%D7%99%D7%9F_(%D7%A9%D7%91%D7%97_%D7%95%D7%A8%D7%9B%D7%99%D7%A9%D7%94)_(%D7%9E%D7%A1_%D7%A8%D7%9B%D7%99%D7%A9%D7%94)"
     title: "תקנות מיסוי מקרקעין (שבח ורכישה) (מס רכישה)"
@@ -79,9 +90,9 @@ sources:
     fetched: 2026-12-09
 fact_sources:
   applies_if: [law_purchase_tax_regs, kz_purchase_tax_olim]
-  timing: [law_purchase_tax_regs, kz_purchase_tax_olim, tax_olim_sheet_he, nbn_purchase_tax]
+  timing: [law_purchase_tax_regs, kz_purchase_tax_olim, tax_olim_sheet_he, nbn_purchase_tax, moia_guide_new_immigrant_2023]
   steps: [kz_purchase_tax_olim, law_purchase_tax_regs]
-  where: [kz_purchase_tax_olim]
+  where: [kz_purchase_tax_olim, moia_guide_new_immigrant_2023]
   cost: [kz_purchase_tax_olim, tax_olim_sheet_he, law_purchase_tax_regs, nbn_purchase_tax]
   notes_if: [law_purchase_tax_regs, kz_purchase_tax_olim, nbn_purchase_tax]
 notes_for_review:
@@ -92,8 +103,6 @@ notes_for_review:
       - { value: "since 15.08.2024 also an apartment the oleh won't live in, if it is their single residence", source: nbn_purchase_tax }
   - fact: applies_if
     issue: "ezrach oleh and katin chozer: no source addresses them; on the text of regs. 12(a)/12A(a) they are excluded (tax.md E6, leans excluded). Included with a 'check' note pending the gov.il form 2973 page"
-  - fact: where
-    issue: "single source (Kol Zchut)"
   - fact: cost
     issue: "figures may go stale: thresholds are indexed every 16 January; residential amounts are in sec. 9(c1c) of the law (not fetched), stated 'for 2026' (Tax Authority) and 'valid to 15.01.2028' (Kol Zchut); business threshold stated for 2024-2027 in the regulation. Kol Zchut's war-time extension of single-apartment timelines (purchases 28.02.2024-30.05.2026) may be out of date"
     values:

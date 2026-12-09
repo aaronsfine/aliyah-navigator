@@ -46,6 +46,17 @@ verification: unverified
 verified_by: null
 last_verified: null
 sources:
+  - id: moia_guide_new_immigrant_2023
+    # 9th edition (2023). The content owner downloaded the PDF from gov.il in his own browser and a
+    # separate session read it at his request (docs/research/gov-il-pass-3.md). Older than most
+    # sources: used only where newer sources agree; where it disagrees, the newer source wins.
+    url: "https://www.gov.il/BlobFolder/generalpage/information_olim_tuota/he/guide-for-the-new-immigrant-HE.PDF"
+    title: "Guide for the New Immigrant, 9th edition, 2023 (Ministry of Aliyah and Integration, Hebrew)"
+    publisher: gov_aliyah
+    kind: official
+    language: he
+    last_updated: 2023-11-08
+    fetched: 2026-12-09
   - id: kz_mortgage_olim
     url: "https://www.kolzchut.org.il/he/%D7%A1%D7%99%D7%95%D7%A2_%D7%91%D7%A8%D7%9B%D7%99%D7%A9%D7%AA_%D7%93%D7%99%D7%A8%D7%94_(%D7%9E%D7%A9%D7%9B%D7%A0%D7%AA%D7%90)_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D"
     title: "סיוע ברכישת דירה (משכנתא) לעולים"
@@ -87,19 +98,19 @@ sources:
     last_updated: 2024-10-10
     fetched: 2026-12-09
 fact_sources:
-  applies_if: [kz_mortgage_olim, kz_homeless_definition, nbn_mortgage]
+  applies_if: [kz_mortgage_olim, kz_homeless_definition, nbn_mortgage, moia_guide_new_immigrant_2023]
   timing: [kz_mortgage_olim, nbn_mortgage, nbn_benefits_timetable]
-  steps: [kz_mortgage_olim, kz_homeless_definition, kz_housing_eligibility_certificate, nbn_mortgage]
+  steps: [kz_mortgage_olim, kz_homeless_definition, kz_housing_eligibility_certificate, nbn_mortgage, moia_guide_new_immigrant_2023]
   documents: [kz_mortgage_olim]
-  where: [kz_mortgage_olim, kz_housing_eligibility_certificate, nbn_mortgage]
-  notes_if: [kz_mortgage_olim, kz_housing_eligibility_certificate, nbn_mortgage]
+  where: [kz_mortgage_olim, kz_housing_eligibility_certificate, nbn_mortgage, moia_guide_new_immigrant_2023]
+  notes_if: [kz_mortgage_olim, kz_housing_eligibility_certificate, nbn_mortgage, moia_guide_new_immigrant_2023]
 notes_for_review:
   - fact: applies_if
-    issue: "no law, procedure or Hebrew official source (gov.il mortgage guide and calculator unfetchable; Housing Ministry procedure 08/01 snapshot older than 12 months; Knesset research PDF text not extractable). Ezrach oleh and katin chozer not addressed by any source: included with a 'check' note"
+    issue: "no law or procedure text (gov.il mortgage guide and calculator unfetchable; Housing Ministry procedure 08/01 snapshot older than 12 months); the Ministry of Aliyah's Hebrew guide (2023) confirms the benefit for olim without an apartment who hold an eligibility certificate. Ezrach oleh and katin chozer are not addressed by any source: included with a 'check' note"
   - fact: timing
     issue: "start of the 15 years is worded differently; usually the same day, not logged as a conflict"
     values:
       - { value: "15 years from the day of aliyah", source: kz_mortgage_olim }
       - { value: "loan secured within 15 years of the teudat oleh (ma'amad oleh) date", source: nbn_mortgage }
   - fact: notes_if
-    issue: "single publisher: one-year validity is Kol Zchut only (two Kol Zchut pages); the points are Kol Zchut only and the loan amounts, rate and terms are NBN only; the veteran-Israeli partner rule is Kol Zchut + NBN"
+    issue: "single publisher: one-year validity is Kol Zchut only (two Kol Zchut pages); the loan amounts, rate and terms are NBN only; the veteran-Israeli partner rule is Kol Zchut + NBN (the points are also in the Ministry of Aliyah's Hebrew guide, 2023)"

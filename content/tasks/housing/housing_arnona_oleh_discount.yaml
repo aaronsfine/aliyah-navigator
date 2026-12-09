@@ -46,13 +46,24 @@ notes_if:
   - when: true
     text: { en: "Olim who depend on others' help and receive the Bituach Leumi special oleh benefit or oleh nursing benefit can get up to 80% off on the whole apartment instead. Ask Bituach Leumi for a certificate and send it with the request." }
   - when: { "==": [{ "var": "status_in_israel" }, true] }
-    text: { en: "The 24 months count from the day you were registered as an oleh in the population registry, not from when you entered Israel." }
+    text: { en: "The 24 months count from the day you were registered as an oleh in the population registry, not from when you entered Israel (NBN and the Jewish Agency say 2 years after aliyah, which is usually the same day)." }
   - when: { "==": [{ "var": "aliyah_basis" }, "ezrach_oleh"] }
     text: { en: "As an ezrach oleh, you qualify with your Ministry of Aliyah ezrach oleh certificate; the 24 months count from the date your status takes effect as written on it." }
 verification: unverified
 verified_by: null
 last_verified: null
 sources:
+  - id: moia_guide_new_immigrant_2023
+    # 9th edition (2023). The content owner downloaded the PDF from gov.il in his own browser and a
+    # separate session read it at his request (docs/research/gov-il-pass-3.md). Older than most
+    # sources: used only where newer sources agree; where it disagrees, the newer source wins.
+    url: "https://www.gov.il/BlobFolder/generalpage/information_olim_tuota/he/guide-for-the-new-immigrant-HE.PDF"
+    title: "Guide for the New Immigrant, 9th edition, 2023 (Ministry of Aliyah and Integration, Hebrew)"
+    publisher: gov_aliyah
+    kind: official
+    language: he
+    last_updated: 2023-11-08
+    fetched: 2026-12-09
   - id: law_arnona_discount_regs
     url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A1%D7%93%D7%A8%D7%99%D7%9D_%D7%91%D7%9E%D7%A9%D7%A7_%D7%94%D7%9E%D7%93%D7%99%D7%A0%D7%94_(%D7%94%D7%A0%D7%97%D7%94_%D7%9E%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94)"
     title: "תקנות הסדרים במשק המדינה (הנחה מארנונה), התשנ\"ג-1993"
@@ -119,12 +130,12 @@ sources:
     last_updated: null
     fetched: 2026-12-09
 fact_sources:
-  applies_if: [law_arnona_discount_regs, kz_arnona_olim, ta_arnona_olim, nbn_arnona, nbn_benefits_timetable]
-  timing: [law_arnona_discount_regs, kz_arnona_olim, ta_arnona_olim, nbn_arnona, nbn_benefits_timetable, ja_arnona]
+  applies_if: [law_arnona_discount_regs, kz_arnona_olim, ta_arnona_olim, nbn_arnona, nbn_benefits_timetable, moia_guide_new_immigrant_2023]
+  timing: [law_arnona_discount_regs, kz_arnona_olim, ta_arnona_olim, nbn_arnona, nbn_benefits_timetable, ja_arnona, moia_guide_new_immigrant_2023]
   steps: [law_arnona_discount_regs, kz_arnona_olim, ta_arnona_discounts, ta_arnona_olim, nbn_arnona]
   documents: [kz_arnona_olim, ta_arnona_olim, nbn_arnona]
-  where: [law_arnona_discount_regs, kz_arnona_olim, ta_arnona_discounts, ta_arnona_olim]
-  cost: [law_arnona_discount_regs, kz_arnona_olim, nbn_arnona, ja_arnona, ta_arnona_discounts]
+  where: [law_arnona_discount_regs, kz_arnona_olim, ta_arnona_discounts, ta_arnona_olim, moia_guide_new_immigrant_2023]
+  cost: [law_arnona_discount_regs, kz_arnona_olim, nbn_arnona, ja_arnona, ta_arnona_discounts, moia_guide_new_immigrant_2023]
   notes_if: [law_arnona_discount_regs, kz_arnona_olim, ta_arnona_discounts, ta_arnona_olim, ta_new_residents_en, nbn_arnona]
 notes_for_review:
   - fact: notes_if
@@ -135,11 +146,12 @@ notes_for_review:
   - fact: notes_if
     issue: "Jerusalem's rate, form and deadline are TODO: jerusalem.muni.il answered with a bot challenge and has no archive snapshot since 2025. The Tel Aviv-Yafo 50% rate is from the municipality's own pages only (per municipality, not a conflict)"
   - fact: timing
+    resolved: true
+    rule: law_wins
+    shown_in: notes_if
     issue: "start of the 24 months is worded differently: registration as an oleh in the population registry (law, Kol Zchut) vs 'after aliyah' (NBN, Jewish Agency). Usually the same day for a Law of Return oleh; the law wording is used, with a note for status received in Israel"
     values:
       - { value: "from registration as an oleh (or the ezrach oleh status date)", source: law_arnona_discount_regs }
       - { value: "expires 2 years after aliyah", source: nbn_benefits_timetable }
-  - fact: applies_if
-    issue: "katin chozer exclusion is stated only by NBN (arnona page and timetable); the regulation excludes it by omission only"
   - fact: notes_if
     issue: "shared-apartment split is Tel Aviv-Yafo and NBN only (no law text read); the 80% variant is law and Kol Zchut"
