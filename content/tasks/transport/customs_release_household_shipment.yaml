@@ -1,24 +1,25 @@
 # Source notes: docs/research/customs.md, customs_release_household_shipment (F1-F13) and
-# customs_plan_household_shipment F2 (spouses). Conflict C1 (computers and TVs per family).
+# customs_plan_household_shipment F2 (spouses); docs/research/gov-il-pass-1.md (customs), the Tax
+# Authority customs guide, which settles conflict C1 (3 TVs and 3 computers per family).
 # F14 (VAT on mailed medication) belongs to health and is left out.
-# Owner decision: customs tasks stay unverified; no law, procedure or Hebrew official page could be read.
 id: customs_release_household_shipment
 title: { en: "Release your shipment with the oleh exemption (3 shipments in 3 years)" }
 category: transport
 summary:
-  en: "Household goods you import within 3 years of aliyah, in up to 3 shipments by sea, air or post, are free of customs, purchase tax and VAT. Some items are limited, and port fees, storage and inspection are not covered."
+  en: "Household goods you import from the day you receive oleh status until 3 years after aliyah, in at most 3 shipments by sea, air or post, are free of customs, purchase tax and VAT (or taxed at a reduced rate). Some items are limited, and port fees, storage and inspection are not covered."
 steps:
-  - en: "Use the exemption within 3 years of aliyah, in at most 3 shipments. Sea, air and postal imports all count as shipments; a postal package with household items counts as one of the 3."
-  - en: "A postal package holding only clothes and shoes does not count as a shipment and is tax-free if it arrives within 30 days before your entry, on the day you enter, or within 3 months after."
-  - en: "Household goods you carry in your own luggage on a trip within the 3 years are not taxed and do not count as a shipment, but declare them in the red lane at the airport."
-  - en: "What is exempt: books, clothes, linens, kitchenware, pictures, decorations, media and personal items; household furniture; one of each kind of appliance or electronic device for home use (not office or production equipment); 5 mobile phones per family; carpets for up to a quarter of the home's floor area; air conditioners, fans and heaters in proportion to the number of rooms."
-  - en: "Computers and televisions: the sources disagree on how many are tax-free (2 or 3 per family). Check the Tax Authority's guide for immigrants before you ship a third one."
+  - en: "Use the exemption within the period, in at most 3 shipments. Sea, air and postal imports all count as shipments; a postal package with household items counts as one of the 3."
+  - en: "A postal package holding only clothes and shoes does not count as a shipment and is tax-free if it arrives from 30 days before to 3 months after the day you receive your status."
+  - en: "Luggage you bring on the flight you arrive on with an aliyah visa does not count as a shipment and is exempt. Items worth over USD 200 each, or above the green-channel amounts, must go through the red channel with a declaration."
+  - en: "What is exempt: household goods for your own use, such as books, clothes, linens, kitchenware, pictures, decorations and personal items, and household furniture. Up to 3 televisions and 3 personal computers per family. One item of each other type of electrical or electronic appliance, and of each main furniture item. 5 mobile phones per family; carpets for up to a quarter of the home's floor area; air conditioners, fans and heaters in proportion to the number of rooms."
+  - en: "Your customs approval also lets you buy Israeli-made air conditioners without VAT: up to 2 per family, or one mini-central unit."
   - en: "Not covered: equipment for permanent installation, such as plumbing, building materials, flooring and wall coverings."
-  - en: "Hand tools for your profession, of a kind carried by hand, worth up to USD 1,650 in total, are tax-free during the eligibility period."
+  - en: "Hand tools for your profession worth up to USD 1,650 in total are tax-free. Machinery for a business, up to USD 36,000 (FOB), needs the customs director's approval and a bank guarantee for the taxes."
+  - en: "The goods must be imported in your name, for your own use in Israel, and kept for at least 6 years from their release; you may not pass them to others before then."
   - en: "Some goods need approval from the responsible ministry before import, for example more than 5 mobile phones (Ministry of Communications) or an electric scooter (Ministry of Transport approval and a Standards Institute standard). Check before you ship."
+  - en: "Release a sea or air shipment yourself or through a customs agent who holds a valid power of attorney from you. NBN's shipping guide suggests letting the shipper's Israeli customs clearer handle it, with your paperwork ready before the container arrives."
   - en: "Postal package: when the post office tells you it has arrived, email the customs exemption request form with copies of your Teudat Oleh and your Teudat Zehut with its sefach to the customs address NBN gives. Collect the package after customs confirms, about a week later. This works only once your customs file is open."
   - en: "Courier (UPS, FedEx, DHL): before sending, ask the courier whether you can clear the package yourself with your oleh benefit; you may need to go to Ben Gurion Airport. If the courier pays the tax for you, you usually can't get it back."
-  - en: "TODO: how to release a sea or air lift yourself or through a customs agent (no fetched source describes it; NBN's shipping guide suggests the shipper's Israeli customs clearer handles it, with your paperwork ready before the container arrives)."
 applies_if:
   and:
     - { "==": [{ var: shipping }, household_goods] }
@@ -26,7 +27,8 @@ applies_if:
 priority: critical
 timing:
   anchor: arrival
-  # 3 years from aliyah (NBN, Shivat Zion, Easy Aliyah), written as 1095 days; extensions in customs_extend_eligibility.
+  # From receiving status until 3 years from aliyah (Tax Authority guide; NBN, Shivat Zion, Easy
+  # Aliyah), written as 1095 days; extensions in customs_extend_eligibility.
   offset_days: { from: 0, to: 1095 }
   hard_deadline: true
 requires: [customs_check_file_open]
@@ -36,14 +38,26 @@ cost:
 notes_if:
   - when: { "==": [{ var: marital_status }, married] }
     text:
-      en: "If you and your spouse have different statuses, NBN says the family gets the benefits of the spouse with the higher entitlement, and what one of you uses reduces what is left for both."
+      en: "Spouses may use the rights of either spouse, whichever are broader; customs checks the other spouse's passport. If you received your statuses at different times, you share 3 shipments in total. An item type with a limited quantity that one of you used before the marriage is not exempt again until 6 years after that release."
   - when: true
     text:
-      en: "Tax-free computers and TVs per family: NBN's customs page and Shivat Zion say 3 computers and 3 TVs; NBN's shipping guide says 3 computers are allowed but only 2 are tax-free; Easy Aliyah says 2 computers and 2 TVs, with a third computer allowed but fully taxed. The Tax Authority's guide could not be checked."
+      en: "Your rights depend on your status, age and family status on the day you received oleh status."
+  - when: { "==": [{ var: shipping }, household_goods] }
+    text:
+      en: "Household goods carried in your luggage on a later trip within the 3 years: Shivat Zion says they are not taxed and don't count as a shipment if you declare them in the red channel. The Tax Authority guide we read covers only the luggage on your aliyah flight."
 verification: unverified
 verified_by: null
 last_verified: null
 sources:
+  # Read in a browser by a separate session at the owner's request (docs/research/gov-il-pass-1.md).
+  - id: gov_tax_customs_guide
+    url: "https://www.gov.il/he/pages/guide-for-immigrants-and-foreign-residents"
+    title: "Import-tax guide for new olim (Israel Tax Authority, Hebrew)"
+    publisher: gov_tax
+    kind: official
+    language: he
+    last_updated: 2026-10-21
+    fetched: 2026-12-09
   - id: nbn_customs_benefits
     url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/understanding-customs-benefits/"
     title: "Understanding Your Customs Benefits"
@@ -77,27 +91,24 @@ sources:
     last_updated: 2026-03-31
     fetched: 2026-12-09
 fact_sources:
-  applies_if: [nbn_customs_benefits, easy_aliyah_customs, shivat_zion_customs]
-  timing: [nbn_customs_benefits, easy_aliyah_customs, shivat_zion_customs]
-  steps: [nbn_customs_benefits, nbn_shipping_guide, easy_aliyah_customs, shivat_zion_customs]
+  applies_if: [gov_tax_customs_guide, nbn_customs_benefits, easy_aliyah_customs, shivat_zion_customs]
+  timing: [gov_tax_customs_guide, nbn_customs_benefits, easy_aliyah_customs, shivat_zion_customs]
+  steps: [gov_tax_customs_guide, nbn_customs_benefits, nbn_shipping_guide, easy_aliyah_customs, shivat_zion_customs]
   documents: [nbn_customs_benefits]
   cost: [nbn_shipping_guide]
-  notes_if: [nbn_customs_benefits, nbn_shipping_guide, easy_aliyah_customs, shivat_zion_customs]
+  notes_if: [gov_tax_customs_guide, nbn_customs_benefits, shivat_zion_customs]
 notes_for_review:
-  - fact: timing
-    issue: "no law or official source for the 3 shipments / 3 years rule or the item list (NBN, Easy Aliyah, Shivat Zion only); customs procedure 10, the Customs tariff/exemptions order and the Tax Authority's guide for immigrants are unfetchable. NBN's shipping guide itself warns the Tax Authority's item list may not be up to date. Owner decision: customs tasks stay unverified"
   - fact: steps
-    issue: "sources disagree on tax-free computers and TVs per family (conflict C1); no number is stated as fact, the values are in notes_if"
+    issue: "single source: 5 mobile phones, carpets and air conditioners in proportion to rooms (imported), ministry approvals, the postal-package procedure and couriers are NBN only; the Tax Authority guide's list of conditional items (chapters 9-11) was not read. Conflict C1 is resolved by the Tax Authority guide (3 TVs and 3 PCs per family, updated 21.10.2026), agreeing with NBN's customs page and Shivat Zion; NBN's 2025 shipping guide and Easy Aliyah (2) are outdated"
     values:
+      - { value: "up to 3 TVs and 3 personal computers per family", source: gov_tax_customs_guide }
       - { value: "3 computers, 3 TVs", source: nbn_customs_benefits }
-      - { value: "3 computers allowed, only 2 tax-free; more than 3 need Communications Ministry approval", source: nbn_shipping_guide }
-      - { value: "2 computers (a third fully taxed), 2 TVs", source: easy_aliyah_customs }
       - { value: "3 TVs, 3 computers", source: shivat_zion_customs }
-  - fact: steps
-    issue: "single source: luggage in the red lane, the installed-equipment exclusion and the USD 1,650 tools allowance are Shivat Zion only; ministry approvals, the postal-package procedure and couriers are NBN only. Release procedure for a sea/air lift is TODO"
+      - { value: "3 computers allowed, only 2 tax-free (2025, outdated)", source: nbn_shipping_guide }
+      - { value: "2 computers (a third fully taxed), 2 TVs (outdated)", source: easy_aliyah_customs }
   - fact: documents
     issue: "single source: the postal exemption request with copies of the Teudat Oleh and Teudat Zehut is NBN only; no fetched source names the documents customs needs for a lift (bill of lading, inventory list)"
   - fact: cost
     issue: "single source: port storage and fee figures are a shipping company's estimates in a guest post on NBN; its inspection figures also disagree with each other (about NIS 5,500-6,000 vs up to NIS 4,500 / 7,500 by container size, conflict C4), so no inspection figure is shown"
   - fact: notes_if
-    issue: "single source: the different-status spouses rule is NBN only"
+    issue: "single source: luggage on later trips is Shivat Zion only (the Tax Authority guide covers only the aliyah flight)"

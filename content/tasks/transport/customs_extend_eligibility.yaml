@@ -1,14 +1,15 @@
-# Source notes: docs/research/customs.md, customs_extend_eligibility (F1-F4).
-# Owner decision: customs tasks stay unverified; no law, procedure or Hebrew official page could be read.
+# Source notes: docs/research/customs.md, customs_extend_eligibility (F1-F4), and
+# docs/research/gov-il-pass-1.md (customs: period, extensions), the Tax Authority customs guide.
 id: customs_extend_eligibility
 title: { en: "Extend your customs eligibility (army, study, 6+ months abroad) (optional)" }
 category: transport
 summary:
-  en: "Your 3-year window for oleh customs benefits can be extended if army service, academic study or a long stay abroad cuts into it. The same grounds extend the car benefit. Only needed if one of these applies to you."
+  en: "Your oleh customs benefits last from the day you receive oleh status until 3 years after aliyah. The period can be extended if army or national service, academic study or a long stay abroad cuts into it. Only needed if one of these applies to you."
 steps:
-  - en: "Army service in your first 3 years freezes the benefit period for the time you served. Send customs an army confirmation of how long you served (a discharge certificate is enough if it shows the dates)."
-  - en: "If you start studies at a recognized institution of higher education within 18 months of aliyah, in a programme of up to 5 years (law and medicine have exceptions), the benefit lasts until one year after your studies end. This extension is not frozen or carried over. Send customs a confirmation that you are a regular student, with the dates."
-  - en: "If you are abroad for 6 months in a row within your first 3 years, the time you had left is extended after you return. Apply through the Tax Authority's online service for extending new immigrants' customs eligibility on gov.il."
+  - en: "Regular army service or national service during the period is not counted, so the period is extended by that time (career army service is not included). NBN says to send customs a confirmation of how long you served; a discharge certificate is enough if it shows the dates."
+  - en: "If you start higher education as a regular student within 18 months of entering Israel, and study continuously for up to 5 years (longer for medicine and law), the benefit lasts until one year after your studies end. Leaving Israel after your studies does not freeze it. NBN says to send customs a confirmation that you are a regular student, with the dates."
+  - en: "If you are abroad for 6 months or more in a row, that time is not counted. Ask for this with the Tax Authority's online form; no visit or documents are needed. This can extend the period up to 6 years from aliyah, and longer in some cases."
+  - en: "For special cases (for example goods that arrived before you received your status, or special circumstances after the 3 years), you can write to the customs exceptions committee by email."
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
@@ -18,20 +19,31 @@ applies_if:
 priority: optional
 timing:
   anchor: arrival
-  # The extensions apply to the 3-year benefit period (NBN), written as 1095 days. No source gives
-  # a deadline for asking; this is the window in which the grounds arise.
+  # The benefit period is 3 years from aliyah (Tax Authority guide; NBN), written as 1095 days.
+  # No source gives a deadline for asking; this is the window in which the grounds arise.
   offset_days: { from: 0, to: 1095 }
   hard_deadline: false
 requires: [customs_check_file_open]
 documents: []
+where:
+  office: { en: "Customs: the Tax Authority's online form (time abroad), or by email" }
 notes_if:
   - when: { "==": [{ var: aliyah_basis }, katin_chozer] }
     text:
-      en: "Katin chozer: NBN says the extension for 6 months abroad does not apply to you. The army and study extensions do."
+      en: "Katin chozer: the extension for 6 months abroad does not apply to you. The army, national service and study extensions do."
 verification: unverified
 verified_by: null
 last_verified: null
 sources:
+  # Read in a browser by a separate session at the owner's request (docs/research/gov-il-pass-1.md).
+  - id: gov_tax_customs_guide
+    url: "https://www.gov.il/he/pages/guide-for-immigrants-and-foreign-residents"
+    title: "Import-tax guide for new olim (Israel Tax Authority, Hebrew)"
+    publisher: gov_tax
+    kind: official
+    language: he
+    last_updated: 2026-10-21
+    fetched: 2026-12-09
   - id: nbn_customs_benefits
     url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/understanding-customs-benefits/"
     title: "Understanding Your Customs Benefits"
@@ -73,16 +85,15 @@ sources:
     last_updated: 2026-03-31
     fetched: 2026-12-09
 fact_sources:
-  applies_if: [nbn_customs_benefits, easy_aliyah_customs, shivat_zion_customs]
-  timing: [nbn_customs_benefits]
-  steps: [nbn_customs_benefits, nbn_importing_vehicle, nbn_car_customs_benefits]
-  notes_if: [nbn_customs_benefits]
+  applies_if: [gov_tax_customs_guide, nbn_customs_benefits, easy_aliyah_customs, shivat_zion_customs]
+  timing: [gov_tax_customs_guide, nbn_customs_benefits]
+  steps: [gov_tax_customs_guide, nbn_customs_benefits, nbn_importing_vehicle, nbn_car_customs_benefits]
+  where: [gov_tax_customs_guide]
+  notes_if: [gov_tax_customs_guide, nbn_customs_benefits]
 notes_for_review:
-  - fact: applies_if
-    issue: "no law or official source for who has customs benefits (NBN, Easy Aliyah, Shivat Zion only). Owner decision: customs tasks stay unverified"
-  - fact: steps
-    issue: "single publisher (NBN) for all three extension grounds and for the car benefit; the gov.il extension service (customs-extension-entitlement-newimmigrants) and the Tax Authority's guide for immigrants are unfetchable"
   - fact: timing
-    issue: "single source; no source gives a deadline for asking for an extension, so the window is the 3-year benefit period (our reading)"
-  - fact: notes_if
-    issue: "single source: the katin chozer exclusion from the 6-months-abroad extension is NBN only"
+    issue: "our reading: no source gives a deadline for asking for an extension, so the window is the 3-year benefit period"
+  - fact: steps
+    issue: "single publisher: the army and student confirmations to send customs are NBN only; the Tax Authority guide gives the grounds but not the documents for them"
+  - fact: where
+    issue: "single source: online form and email (Tax Authority guide only)"

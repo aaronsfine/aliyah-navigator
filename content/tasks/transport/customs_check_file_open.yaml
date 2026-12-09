@@ -1,15 +1,18 @@
-# Source notes: docs/research/customs.md, customs_check_file_open (F1-F4).
-# Owner decision: customs tasks stay unverified; no law, procedure or Hebrew official page could be read.
+# Source notes: docs/research/customs.md, customs_check_file_open (F1-F4), and
+# docs/research/gov-il-pass-1.md (customs: file, eligibility), the Tax Authority customs guide.
 id: customs_check_file_open
 title: { en: "Check that customs opened your oleh file" }
 category: transport
 summary:
-  en: "Customs opens a file for you automatically a few days after aliyah. Your oleh customs benefits (for a shipment, a postal package, or importing or buying a car) work only once that file exists, so make sure it is open before you need it."
+  en: "The Ministry of Aliyah sends your details to customs electronically, and customs opens your oleh file automatically. Your oleh customs benefits (for a shipment, a postal package, or importing or buying a car) work only once that file exists, so make sure it is open before you need it."
 steps:
-  - en: "Customs should open your oleh file on its own within 3 days of aliyah."
-  - en: "Before you clear a shipment or a postal package, or import or buy a car, make sure the file is open. If it has not been opened, go to a customs office that serves olim and open it there."
+  - en: "Customs should open your oleh file on its own after aliyah, from the details the Ministry of Aliyah sends."
+  - en: "Before you clear a shipment or a postal package, or import or buy a car, make sure the file is open."
+  - en: "If it was not opened (for example because of an error, or because you received your status in Israel after a long stay and have only a printed confirmation), open it with a customs officer or by email. Show your Ministry of Aliyah certificate (Teudat Oleh, or the certificate an ezrach oleh or katin chozer receives) and a foreign passport with the aliyah visa, or an Israeli passport."
 applies_if:
   and:
+    # Olim under the Law of Return, ezrach oleh and katin chozer with a Ministry of Aliyah
+    # certificate (Tax Authority customs guide; NBN, Easy Aliyah, Shivat Zion).
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
     - or:
         - { "==": [{ var: shipping }, household_goods] }
@@ -17,19 +20,28 @@ applies_if:
 priority: important
 timing:
   anchor: arrival
-  # The file opens within 3 days of aliyah (NBN). The end of the window (day 14) is our reading;
-  # no source gives one.
+  # The file opens automatically (Tax Authority guide); within 3 days of aliyah (NBN). The end of
+  # the window (day 14) is our reading; no source gives one.
   offset_days: { from: 3, to: 14 }
   hard_deadline: false
 requires: []
-documents: []
+documents: [doc_teudat_oleh]
 where:
-  office: { en: "A customs office that serves olim: Jerusalem, Rishon LeZion, Haifa, Ashdod, Be'er Sheva, Ben Gurion Airport (Lod) or Eilat port. NBN's customs page lists addresses and phone numbers." }
+  office: { en: "A customs office that serves olim, or customs by email. NBN lists the offices: Jerusalem, Rishon LeZion, Haifa, Ashdod, Be'er Sheva, Ben Gurion Airport (Lod) and Eilat port, with addresses and phone numbers." }
   online_url: "TODO: the Tax Authority's online service to check eligibility for import-tax benefits on gov.il (known only from a search result; page unfetchable)"
 verification: unverified
 verified_by: null
 last_verified: null
 sources:
+  # Read in a browser by a separate session at the owner's request (docs/research/gov-il-pass-1.md).
+  - id: gov_tax_customs_guide
+    url: "https://www.gov.il/he/pages/guide-for-immigrants-and-foreign-residents"
+    title: "Import-tax guide for new olim (Israel Tax Authority, Hebrew)"
+    publisher: gov_tax
+    kind: official
+    language: he
+    last_updated: 2026-10-21
+    fetched: 2026-12-09
   - id: nbn_customs_benefits
     url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/understanding-customs-benefits/"
     title: "Understanding Your Customs Benefits"
@@ -55,18 +67,16 @@ sources:
     last_updated: 2026-03-31
     fetched: 2026-12-09
 fact_sources:
-  applies_if: [nbn_customs_benefits, easy_aliyah_customs, shivat_zion_customs]
-  timing: [nbn_customs_benefits]
-  steps: [nbn_customs_benefits]
-  where: [nbn_customs_benefits]
+  applies_if: [gov_tax_customs_guide, nbn_customs_benefits, easy_aliyah_customs, shivat_zion_customs]
+  timing: [gov_tax_customs_guide, nbn_customs_benefits]
+  steps: [gov_tax_customs_guide, nbn_customs_benefits]
+  documents: [gov_tax_customs_guide]
+  where: [gov_tax_customs_guide, nbn_customs_benefits]
 notes_for_review:
-  - fact: applies_if
-    issue: "no law or official source for who has customs benefits (NBN, Easy Aliyah, Shivat Zion only); the Tax Authority's guide for immigrants on gov.il is unfetchable. Owner decision: customs tasks stay unverified"
   - fact: timing
-    issue: "single source: the file opening within 3 days is NBN only (a Jewish Agency page on opening a customs file is dead); the end of the window (day 14) is our reading"
+    issue: "the file opens automatically (Tax Authority guide); 'within 3 days' is NBN only, and the end of the window (day 14) is our reading"
     values:
+      - { value: "opened automatically from MoIA data", source: gov_tax_customs_guide }
       - { value: "opened automatically within 3 days of aliyah", source: nbn_customs_benefits }
-  - fact: steps
-    issue: "single source (NBN); no fetched source says how to check that the file exists other than going to an office"
   - fact: where
-    issue: "single source: NBN's office list (dated 2026-03-12); the online eligibility-check URL is a TODO (gov.il page unfetchable)"
+    issue: "the office list is NBN only (dated 2026-03-12; the Tax Authority guide says 'a customs officer or by email'); the online eligibility-check URL is a TODO (gov.il service page not read)"

@@ -1,12 +1,13 @@
-# Source notes: docs/research/customs.md, customs_plan_household_shipment (F1-F9).
-# Owner decision: customs tasks stay unverified; no law, procedure or Hebrew official page could
-# be read (customs procedure 10 and the Tax Authority's guide for immigrants are unfetchable).
+# Source notes: docs/research/customs.md, customs_plan_household_shipment (F1-F9), and
+# docs/research/gov-il-pass-1.md (customs: shipments, goods), the Tax Authority customs guide.
 id: customs_plan_household_shipment
 title: { en: "Plan your lift before you move" }
 category: transport
 summary:
-  en: "As an oleh you can ship household goods to Israel without customs, purchase tax or VAT, in up to 3 shipments within 3 years of aliyah. Plan the shipment (the lift) a few months before you move so it fits the rules and arrives when you do."
+  en: "As an oleh you can bring household goods to Israel free of customs, purchase tax and VAT (or at reduced tax), in at most 3 shipments, from the day you receive oleh status until 3 years after aliyah. Plan the shipment (the lift) a few months before you move so it fits the rules and arrives when you do."
 steps:
+  - en: "Count your shipments: at most 3 in total, whether by post, container or any other way. A postal parcel of only clothes and shoes that arrives from 30 days before to 3 months after you receive your status doesn't count, and neither does luggage you bring on the flight you arrive on with an aliyah visa."
+  - en: "The goods must be for your own use in Israel, imported in your name, and kept for at least 6 years: you may not pass them to others before then."
   - en: "About 2-3 months before your move, ask several shippers for quotes. For a move in June-August, start before Passover."
   - en: "Ask for door-to-door quotes that include all the Israeli port fees, not port-to-port quotes."
   - en: "A small load can travel in a shared (consolidated) container, still under your own name. Sharing a lift with another person is illegal."
@@ -32,6 +33,15 @@ verification: unverified
 verified_by: null
 last_verified: null
 sources:
+  # Read in a browser by a separate session at the owner's request (docs/research/gov-il-pass-1.md).
+  - id: gov_tax_customs_guide
+    url: "https://www.gov.il/he/pages/guide-for-immigrants-and-foreign-residents"
+    title: "Import-tax guide for new olim (Israel Tax Authority, Hebrew)"
+    publisher: gov_tax
+    kind: official
+    language: he
+    last_updated: 2026-10-21
+    fetched: 2026-12-09
   - id: nbn_customs_benefits
     url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/understanding-customs-benefits/"
     title: "Understanding Your Customs Benefits"
@@ -65,16 +75,14 @@ sources:
     last_updated: 2026-03-31
     fetched: 2026-12-09
 fact_sources:
-  applies_if: [nbn_customs_benefits, easy_aliyah_customs, shivat_zion_customs]
+  applies_if: [gov_tax_customs_guide, nbn_customs_benefits, easy_aliyah_customs, shivat_zion_customs]
   timing: [nbn_shipping_guide]
-  steps: [nbn_shipping_guide, nbn_customs_benefits]
+  steps: [gov_tax_customs_guide, nbn_shipping_guide, nbn_customs_benefits]
   cost: [nbn_shipping_guide]
 notes_for_review:
-  - fact: applies_if
-    issue: "no law or official source: the exemption (3 shipments in 3 years) and who it covers rest on NBN, Easy Aliyah and Shivat Zion only. Customs procedure 10, the Customs tariff/exemptions order (Nevo forbids crawling) and the Tax Authority's guide for immigrants on gov.il could not be read. Owner decision: customs tasks stay unverified"
   - fact: timing
     issue: "single source: the 2-3 months is advice from a shipping company's guest post on NBN (NBN disclaims it; dated 2025-04-28); the window is written as 90 to 60 days before arrival"
   - fact: steps
-    issue: "single publisher (NBN): the shipping advice comes from the shipper's guest post; the any-country and two-container rules from NBN's customs page"
+    issue: "single publisher (NBN): the shipping advice comes from the shipper's guest post; the any-country and two-container rules from NBN's customs page. The shipment count, the 6-year rule and the parcel and luggage exceptions are from the Tax Authority guide"
   - fact: cost
     issue: "single source: shipping-company estimates in a guest post"
