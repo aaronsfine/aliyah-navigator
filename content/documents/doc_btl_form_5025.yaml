@@ -5,7 +5,7 @@ how_to_obtain:
   en: "Child allowance for olim normally starts automatically, using the Ministry of Aliyah's data. If no payment has arrived 2 months after aliyah, fill in form 5025 (a personal claim for child allowance) and give it to the children's department at your nearest Bituach Leumi branch, or send it with Bituach Leumi's online send-documents service."
 apostille_needed: not_applicable
 translation_needed: not_applicable
-verification: source_checked
+verification: unverified
 verified_by: null
 last_verified: null
 sources:
@@ -45,3 +45,8 @@ sources:
     fetched: 2026-12-09
 fact_sources:
   how_to_obtain: [btl_olim_children, btl_olim_children_en, kz_child_allowance, nbn_benefits_timetable]
+notes_for_review:
+  - fact: how_to_obtain
+    issue: "audit 2026-12-09: payment based on Ministry of Aliyah data is only on btl pages (btl_olim_children, btl_olim_children_en; one publisher); nbn_benefits_timetable says only that payment is automatic, kz_child_allowance says automatic payment is based on hospital data"
+  - fact: how_to_obtain
+    issue: "audit 2026-12-09: handing the form to the children's department of the nearest branch is only on btl pages; nbn_benefits_timetable mentions only the website and kz_child_allowance does not say where to submit"

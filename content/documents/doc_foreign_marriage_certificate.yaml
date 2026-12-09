@@ -5,7 +5,7 @@ how_to_obtain:
   en: "Bring the original marriage certificate issued by the civil authority where you married. It needs an apostille, or, if the country does not issue apostilles, verification by an Israeli consulate. If it is not in Hebrew or Arabic, also bring a Hebrew translation certified by a notary; a short certificate in English may be accepted without one."
 apostille_needed: true
 translation_needed: true
-verification: source_checked
+verification: unverified
 verified_by: null
 last_verified: null
 sources:
@@ -38,3 +38,10 @@ fact_sources:
   how_to_obtain: [piba_procedure_2_11_0001, kz_marriage_abroad, nbn_personal_status]
   apostille_needed: [piba_procedure_2_11_0001, kz_marriage_abroad, nbn_personal_status]
   translation_needed: [piba_procedure_2_11_0001, kz_marriage_abroad]
+notes_for_review:
+  - fact: how_to_obtain
+    issue: "audit 2026-12-09: verification by an Israeli consulate when no apostille is issued is only on kz_marriage_abroad (which says an Israeli embassy); piba_procedure_2_11_0001 says only that the document must be authenticated as required (pointing to procedure 1.3.0001) and nbn_personal_status does not mention it"
+  - fact: how_to_obtain
+    issue: "audit 2026-12-09: a short English certificate may be accepted without translation is only on kz_marriage_abroad; piba_procedure_2_11_0001 s.3.5 requires a notarised Hebrew translation (Arabic excepted) and nbn_personal_status does not mention translation"
+  - fact: apostille_needed
+    issue: "audit 2026-12-09: apostille is confirmed by kz_marriage_abroad and nbn_personal_status, but neither is law text or a Hebrew official page; piba_procedure_2_11_0001 says authenticated as required without naming the apostille"

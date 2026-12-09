@@ -33,7 +33,7 @@ notes_if:
     text: { en: "The duty does not apply for a tax year if, at the end of that year, you have reached early-retirement age or have been registered with VAT for less than 6 months since you first registered. So if you open your business from July onward, your first deadline is 31 December of the following year. It also never applies to anyone who was 55 or older when the law took effect. Osek patur and osek murshe are treated the same." }
   - when: true
     text: { en: "If you don't pay and your income is above 12 times the minimum wage, you get a warning by registered post. Paying the shortfall within 90 days avoids the fine; otherwise the fine is NIS 500, indexed every 1 January." }
-verification: source_checked
+verification: unverified
 verified_by: null
 last_verified: null
 sources:
@@ -58,3 +58,10 @@ fact_sources:
   timing: [economic_efficiency_law_2017, kz_self_employed_pension]
   steps: [economic_efficiency_law_2017, kz_self_employed_pension]
   notes_if: [economic_efficiency_law_2017, kz_self_employed_pension]
+notes_for_review:
+  - fact: steps
+    issue: "audit 2026-12-09: late payments not counting towards that year's rights is in the law (economic_efficiency_law_2017 s.3(d)) but not on kz_self_employed_pension; only one publisher"
+  - fact: notes_if
+    issue: "audit 2026-12-09: warning by registered post, the 12-times-minimum-wage income threshold and indexing on 1 January are in the law (s.6, s.8) only; kz_self_employed_pension gives a fixed 2026 threshold (NIS 77,326.2) with no link to the minimum wage, does not say how the warning is sent, and says only that the fine is updated yearly"
+  - fact: notes_if
+    issue: "audit 2026-12-09: exemption at early-retirement age is in the law (s.4(1)(b)) without the age; kz_self_employed_pension says the duty applies up to age 60 and does not use the term early-retirement age; not confirmed in the same terms by two publishers"

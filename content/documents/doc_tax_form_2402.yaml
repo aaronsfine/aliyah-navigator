@@ -5,7 +5,7 @@ how_to_obtain:
   en: "If you put money you held abroad before aliyah into a foreign-currency fixed deposit at an Israeli bank, the interest can be tax-free. To claim this, give the bank where you open the deposit form 2402, your declaration as an oleh, within 14 days of first opening the deposit."
 apostille_needed: not_applicable
 translation_needed: not_applicable
-verification: source_checked
+verification: unverified
 verified_by: null
 last_verified: null
 sources:
@@ -27,3 +27,6 @@ sources:
     fetched: 2026-12-09
 fact_sources:
   how_to_obtain: [order_fx_deposit, kz_olim_tax_benefits]
+notes_for_review:
+  - fact: how_to_obtain
+    issue: "audit 2026-12-09: that form 2402 is given to the bank is only on kz_olim_tax_benefits; order_fx_deposit s.2(4) requires the declaration on form 2402 within 14 days but does not say to whom it is made"

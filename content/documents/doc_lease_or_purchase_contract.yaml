@@ -5,7 +5,7 @@ how_to_obtain:
   en: "Your signed lease from the landlord, or your signed purchase contract if you bought the home. You need it to register as the arnona payer, to ask for the oleh arnona discount, and to register your children for school as proof of address. Tel Aviv-Yafo asks for a full lease of at least one year that shows both parties, the address and the period, with signatures (for school registration it also accepts a lease starting within 3 months); buyers bring the signed purchase contract and copies of their ID. NBN also says the lease must be for at least 12 months. The rules of other municipalities were not checked."
 apostille_needed: not_applicable
 translation_needed: not_applicable
-verification: source_checked
+verification: unverified
 verified_by: null
 last_verified: null
 sources:
@@ -59,3 +59,8 @@ sources:
     fetched: 2026-12-09
 fact_sources:
   how_to_obtain: [ta_arnona_switching, ta_education_forms, nbn_arnona, nbn_school_registration, kz_kindergarten_registration, kz_school_registration]
+notes_for_review:
+  - fact: how_to_obtain
+    issue: "audit 2026-12-09: needed to ask for the oleh arnona discount is only on nbn_arnona; ta_arnona_switching does not mention an olim discount and no other source says it"
+  - fact: how_to_obtain
+    issue: "audit 2026-12-09: Tel Aviv details (lease shows both parties, address, period and signatures; buyers bring purchase contract and ID copies; school accepts a lease starting within 3 months) are only on tel_aviv_muni pages (ta_arnona_switching, ta_education_forms); one publisher. The 12-month minimum is confirmed by nbn_arnona and nbn_school_registration"
