@@ -28,9 +28,30 @@ use the computed age(s), e.g. `{">=": [{"var": "age"}, 30]}` or
 `{"some": [{"var": "children_ages"}, {"<": [{"var": ""}, 5]}]}`. Thresholds live in the rules.
 Answers are checked by `validateAnswers` (`src/content/answers.ts`).
 
+**Skipped answers in rules.** Write rules for real answers only. Don't test for `null`, use
+`missing`, or compare with a "Not sure" option (`unknown: true`); the validator rejects all three.
+The engine tries every possible value of an unknown answer: if the rule's result depends on it,
+the task is listed as **might apply**. A rule with a `TODO` in it also shows as might apply.
+
 Facts not yet filled in are written as strings starting with `TODO`. The current tasks are
 placeholders (`example_*`) that exercise the schema shapes only; they contain no real-world facts.
 Age thresholds and the immigration status categories (`aliyah_basis`) are `TODO` placeholders.
+
+## Engine (`src/engine`)
+
+`buildChecklist({questions, tasks}, {answers, today, completed?})` → ordered, grouped checklist. No UI, no I/O.
+
+- **Selection**: `applies_if` is evaluated three ways (applies / might apply / not applicable), see above.
+  Unknown inputs are: skipped answers, "Not sure", a child without a birth year, and the age from a birth
+  year (one of two ages unless the reference date is 31 Dec). Ages are computed on the arrival date,
+  or today if it isn't known. A skipped children answer is tried with 0–4 children.
+- **Timing**: `arrival` offsets give days relative to arrival (dates too, once arrival is known).
+  `task:<id>` opens with that task's window and closes `to` days after it closes, or counts from its
+  completion date once checked off. `fixed_date` gives dates. TODO timing → "unplaced".
+- **Order**: prerequisites (`requires` + `task:` anchors) first, then priority (TODO last), then window
+  start, then id. Cycles throw `DependencyCycleError`.
+- **Phases** (by window start, days from arrival): before arrival (< 0), first week (0–6), first month
+  (7–30), months 2–6 (31–182), later (183+), unplaced. These are display groupings, not legal deadlines.
 
 ## Commands
 

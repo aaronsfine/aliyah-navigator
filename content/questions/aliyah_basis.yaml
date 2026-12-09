@@ -12,4 +12,4 @@ options:
   - { value: todo_status_1, label: { en: "TODO: status category from an official source" } }
   - { value: todo_status_2, label: { en: "TODO: status category from an official source" } }
   - { value: todo_status_3, label: { en: "TODO: status category from an official source" } }
-  - { value: unsure, label: { en: "Not sure" } }
+  - { value: unsure, label: { en: "Not sure" }, unknown: true }

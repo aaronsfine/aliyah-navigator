@@ -210,11 +210,10 @@ describe("JSON Logic rules", () => {
     const rules = [
       { "==": [{ var: "status" }, "a"] },
       { "==": [{ var: "has_partner" }, true] },
-      { "==": [{ var: "has_partner" }, null] },
       { in: ["small", { var: "kids" }] },
       { in: [{ var: "status" }, ["a", "b"]] },
       { some: [{ var: "kids" }, { in: [{ var: "" }, ["small", "big"]] }] },
-      { and: [{ "!": { var: "has_partner" } }, { or: [{ "==": [{ var: "status" }, "b"] }, { missing: ["kids"] }] }] },
+      { and: [{ "!": { var: "has_partner" } }, { or: [{ "==": [{ var: "status" }, "b"] }, { in: ["big", { var: "kids" }] }] }] },
     ];
     for (const rule of rules) expect(checkRule(rule, qmap), JSON.stringify(rule)).toEqual([]);
   });
@@ -230,7 +229,11 @@ describe("JSON Logic rules", () => {
       [{ eval: ["x"] }, /unknown or disallowed JSON Logic operator "eval"/],
       [{ log: "x" }, /disallowed/],
       [{ and: [true], or: [false] }, /exactly one operator/],
-      [{ missing: ["nobody"] }, /"nobody" in missing/],
+      [{ missing: ["kids"] }, /"missing" tests for skipped answers; the engine handles/],
+      [{ missing_some: [1, ["kids"]] }, /"missing_some" tests for skipped answers/],
+      [{ "==": [{ var: "has_partner" }, null] }, /compares with null to test for a skipped answer/],
+      [{ "!=": [null, { var: "status" }] }, /compares with null/],
+      [{ in: [{ var: "status" }, ["a", null]] }, /compares with null/],
       [{ var: "" }, /empty var outside an iteration/],
     ];
     for (const [rule, re] of cases) {
@@ -506,5 +509,44 @@ describe("questions with TODO placeholders", () => {
     const r = validateContent(b);
     expect(r.errors).toEqual([]);
     expect(r.warnings.map((w) => `${w.id}:${w.message}`)).toContain("st:1 TODO placeholder");
+  });
+});
+
+describe("'not sure' options and skipped answers", () => {
+  const withUnsure = q({
+    id: "basis", order: 20, type: "single", required: true,
+    options: [{ value: "x", label: { en: "X" } }, { value: "unsure", label: { en: "Not sure" }, unknown: true }],
+  });
+
+  it("rules cannot test for a 'not sure' option", () => {
+    const qmap = new Map([...questions, withUnsure].map((x) => [x.id, x]));
+    expect(checkRule({ "==": [{ var: "basis" }, "x"] }, qmap)).toEqual([]);
+    expect(checkRule({ "==": [{ var: "basis" }, "unsure"] }, qmap).map((p) => p.message).join("\n")).toMatch(
+      /"unsure" in question "basis" means "I don't know"; the engine handles/,
+    );
+  });
+
+  it("'unknown' is only for single questions, at most one, not every option", () => {
+    const b = bundle([]);
+    b.questions.push({
+      file: "questions/m.yaml",
+      data: q({ id: "m", order: 20, type: "multi", options: [{ value: "a", label: { en: "a" }, unknown: true }, { value: "b", label: { en: "b" } }] }),
+    });
+    b.questions.push({
+      file: "questions/s.yaml",
+      data: q({ id: "s", order: 21, type: "single", options: [{ value: "a", label: { en: "a" }, unknown: true }, { value: "b", label: { en: "b" }, unknown: true }] }),
+    });
+    const all = messages(validateContent(b)).join("\n");
+    expect(all).toMatch(/"unknown" is only meaningful on single questions/);
+    expect(all).toMatch(/only one option can be "unknown"/);
+    expect(all).toMatch(/every option is "unknown"/);
+  });
+});
+
+describe("arrival date question", () => {
+  it("is required, as a date question", () => {
+    const missing = bundle([]);
+    missing.questions = missing.questions.filter((f) => (f.data as Question).id !== "arrival_date");
+    expect(messages(validateContent(missing))).toContain('a date question with id "arrival_date" is required (timing.anchor "arrival" uses it)');
   });
 });

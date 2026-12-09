@@ -7,13 +7,19 @@ import type { Question } from "./types";
 
 /** Operators supported by json-logic-js that content may use. `log` is excluded on purpose. */
 export const ALLOWED_OPERATORS = new Set([
-  "var", "missing", "missing_some",
+  "var",
   "if", "?:", "==", "===", "!=", "!==", "!", "!!", "or", "and",
   ">", ">=", "<", "<=",
   "max", "min", "+", "-", "*", "/", "%",
   "map", "filter", "reduce", "all", "none", "some",
   "merge", "in", "cat", "substr",
 ]);
+
+/** Operators that test whether an answer is missing. The engine handles skipped answers itself. */
+const SKIP_TEST_OPS = new Set(["missing", "missing_some"]);
+const SKIP_HANDLED =
+  "the engine handles skipped and 'not sure' answers itself (it tries every possible answer and marks the task 'might apply'); " +
+  "write the rule for real answers only";
 
 const ITERATION_OPS = new Set(["map", "filter", "reduce", "all", "none", "some"]);
 const EQUALITY_OPS = new Set(["==", "===", "!=", "!=="]);
@@ -178,7 +184,10 @@ function describe(k: ValueKind): string {
 }
 
 function checkLiteralAgainst(k: ValueKind, literal: unknown, path: string, ctx: Ctx) {
-  if (literal === null) return; // comparing to null = "skipped/unanswered" check
+  if (literal === null) {
+    ctx.problems.push({ path, message: `compares with null to test for a skipped answer; ${SKIP_HANDLED}` });
+    return;
+  }
   if (isTodo(literal)) return; // placeholder for a value the content owner fills in
   switch (k.kind) {
     case "boolean":
@@ -193,6 +202,8 @@ function checkLiteralAgainst(k: ValueKind, literal: unknown, path: string, ctx: 
           path,
           message: `${JSON.stringify(literal)} is not an option of question "${k.q.id}" (options: ${values.join(", ")})`,
         });
+      } else if (k.q.options?.find((o) => o.value === literal)?.unknown) {
+        ctx.problems.push({ path, message: `"${literal}" in question "${k.q.id}" means "I don't know"; ${SKIP_HANDLED}` });
       }
       return;
     }
@@ -305,6 +316,10 @@ function walk(node: unknown, path: string, ctx: Ctx) {
   }
   const op = keys[0];
   const p = `${path}.${op}`;
+  if (SKIP_TEST_OPS.has(op)) {
+    ctx.problems.push({ path, message: `"${op}" tests for skipped answers; ${SKIP_HANDLED}` });
+    return;
+  }
   if (!ALLOWED_OPERATORS.has(op)) {
     ctx.problems.push({ path, message: `unknown or disallowed JSON Logic operator "${op}"` });
     return;
@@ -313,18 +328,6 @@ function walk(node: unknown, path: string, ctx: Ctx) {
   const args = Array.isArray(raw) ? raw : [raw];
 
   if (op === "var") return checkVar(node, path, ctx);
-
-  if (op === "missing" || op === "missing_some") {
-    const names = op === "missing_some" ? args[1] : args;
-    if (Array.isArray(names)) {
-      names.forEach((n) => {
-        if (typeof n === "string" && !ctx.vars.has(n.split(".")[0])) {
-          ctx.problems.push({ path: p, message: `"${n}" in ${op} does not refer to a known question id` });
-        }
-      });
-    }
-    return;
-  }
 
   if (ITERATION_OPS.has(op)) {
     walk(args[0], `${p}[0]`, ctx);

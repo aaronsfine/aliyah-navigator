@@ -22,6 +22,8 @@ export interface QuestionOption {
   value: string;
   label: Localized;
   exclusive?: boolean;
+  /** Single only: choosing this means "I don't know" (e.g. "Not sure"). Rules cannot test for it. */
+  unknown?: boolean;
 }
 
 export type QuestionType = "single" | "multi" | "boolean" | "date" | "year" | "year_list";

@@ -8,8 +8,11 @@ import commonSchema from "../../schema/common.schema.json";
 import questionSchema from "../../schema/question.schema.json";
 import taskSchema from "../../schema/task.schema.json";
 import documentSchema from "../../schema/document.schema.json";
+import { ARRIVAL_QUESTION_ID } from "./constants";
 import { checkRule, referencedQuestionIds, ruleVars } from "./jsonlogic-check";
 import type { ContentBundle, ContentDocument, ContentFile, Question, Task } from "./types";
+
+export { ARRIVAL_QUESTION_ID };
 
 export type IssueLevel = "error" | "warning";
 
@@ -179,6 +182,10 @@ export function validateContent(bundle: ContentBundle): ValidationResult {
     }
     const exclusive = q.options?.filter((o) => o.exclusive) ?? [];
     if (exclusive.length && q.type !== "multi") err("question", file, q.id, `"exclusive" is only meaningful on multi questions`);
+    const unknownOpts = q.options?.filter((o) => o.unknown) ?? [];
+    if (unknownOpts.length && q.type !== "single") err("question", file, q.id, `"unknown" is only meaningful on single questions`);
+    if (unknownOpts.length > 1) err("question", file, q.id, `only one option can be "unknown"`);
+    if (unknownOpts.length && unknownOpts.length === (q.options?.length ?? 0)) err("question", file, q.id, `every option is "unknown"`);
     const values = q.options?.map((o) => o.value) ?? [];
     const dupes = values.filter((val, i) => values.indexOf(val) !== i);
     if (dupes.length) err("question", file, q.id, `duplicate option values: ${[...new Set(dupes)].join(", ")}`);
@@ -241,6 +248,10 @@ export function validateContent(bundle: ContentBundle): ValidationResult {
   documents.forEach(({ file, data }) => checkVerification("document", file, data));
 
   if (bundle.questions.length === 0) err("content", undefined, undefined, "no questions found");
+  const arrival = qById.get(ARRIVAL_QUESTION_ID);
+  if (questions.length && (!arrival || arrival.type !== "date")) {
+    err("content", undefined, undefined, `a date question with id "${ARRIVAL_QUESTION_ID}" is required (timing.anchor "arrival" uses it)`);
+  }
 
   return {
     errors: issues.filter((i) => i.level === "error"),

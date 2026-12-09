@@ -40,6 +40,10 @@
           "exclusive": {
             "type": "boolean",
             "description": "Multi only: selecting this clears the others (e.g. 'none')."
+          },
+          "unknown": {
+            "type": "boolean",
+            "description": "Single only: choosing this means 'I don't know' (e.g. 'Not sure'). The engine treats the answer as unknown and tasks that depend on it 'might apply'. Rules cannot test for this option."
           }
         }
       }
