@@ -49,18 +49,11 @@ try {
 console.log(failures.length ? `\nFAILED: ${failures.length} check(s)` : "\nUI smoke test passed.");
 process.exit(failures.length ? 1 : 0);
 
-/**
- * axe-core (WCAG 2.0-2.2 A and AA rules) on the current screen, in light and in dark mode. The app
- * has no dark theme yet, so dark mode shows the same light page; the dark runs guard a future one.
- */
+/** axe-core (WCAG 2.0-2.2 A and AA rules) on the current screen. The site has no dark theme (owner, 2026-12-10). */
 async function axe(page: Page, where: string): Promise<void> {
-  for (const scheme of ["light", "dark"] as const) {
-    await page.emulateMedia({ colorScheme: scheme });
-    const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"]).analyze();
-    const found = r.violations.map((v) => `${v.id} (${v.nodes.length}: ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(" | ")})`);
-    check(found.length === 0, `axe finds no problems on ${where}, ${scheme} mode${found.length ? `: ${found.join("; ")}` : ""}`);
-  }
-  await page.emulateMedia({ colorScheme: "light" });
+  const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"]).analyze();
+  const found = r.violations.map((v) => `${v.id} (${v.nodes.length}: ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(" | ")})`);
+  check(found.length === 0, `axe finds no problems on ${where}${found.length ? `: ${found.join("; ")}` : ""}`);
 }
 
 /** WCAG contrast ratio of the first match's text color against its nearest opaque background. */
@@ -161,14 +154,10 @@ async function flow(vp: { width: number; height: number }): Promise<void> {
   check(!/TODO/.test(await body()), "no TODO anywhere on the page");
   await axe(page, "the checklist");
   // The verification label and the Source notes summary are small muted text: check them directly.
-  for (const scheme of ["light", "dark"] as const) {
-    await page.emulateMedia({ colorScheme: scheme });
-    for (const sel of ["details.verification > summary", "details.source-notes > summary"]) {
-      const ratio = await contrastOf(page, sel);
-      check(ratio >= 4.5, `${sel} has text contrast of at least 4.5:1 in ${scheme} mode (${ratio.toFixed(2)})`);
-    }
+  for (const sel of ["details.verification > summary", "details.source-notes > summary"]) {
+    const ratio = await contrastOf(page, sel);
+    check(ratio >= 4.5, `${sel} has text contrast of at least 4.5:1 (${ratio.toFixed(2)})`);
   }
-  await page.emulateMedia({ colorScheme: "light" });
   await notes.first().locator("summary").click();
   await axe(page, "the checklist with Source notes open");
   await notes.first().locator("summary").click();
@@ -429,6 +418,74 @@ async function keyboardFlow(vp: { width: number; height: number }): Promise<void
   }
   await tabTo("section.done-list > details > summary", "Shift+Tab"); // close it again
   await press("Enter");
+
+  // A change that empties a whole section: focus goes to the heading of the next section that is
+  // still there (or the previous one), the page does not move, and the next Tab goes on from there.
+  const placeOfFocus = () =>
+    page.evaluate(() => {
+      const keyOf = (x: Element) => x.getAttribute("aria-labelledby") || x.className;
+      const secs = [...document.querySelectorAll("section.checklist > section")];
+      const own = document.activeElement?.closest("section.checklist > section");
+      const i = own ? secs.indexOf(own) : -1;
+      return { own: own ? keyOf(own) : "", order: [...secs.slice(i + 1), ...secs.slice(0, Math.max(i, 0)).reverse()].map(keyOf) };
+    });
+  const emptiesSection = async (what: string, key: string) => {
+    const before = await placeOfFocus();
+    const y = await page.evaluate(() => window.scrollY);
+    await page.keyboard.press(key);
+    await page.waitForTimeout(50);
+    const after = await page.evaluate((b) => {
+      const keyOf = (x: Element) => x.getAttribute("aria-labelledby") || x.className;
+      const secs = [...document.querySelectorAll("section.checklist > section")];
+      const a = document.activeElement;
+      const sec = a?.closest("section.checklist > section");
+      return {
+        ownGone: !secs.some((x) => keyOf(x) === b.own),
+        expected: b.order.find((k) => secs.some((x) => keyOf(x) === k)) ?? "",
+        sec: sec ? keyOf(sec) : "",
+        onHeading: !!a && (a.tagName === "H2" || (a.tagName === "SUMMARY" && !!a.querySelector("h2"))),
+        label: a ? `${a.tagName} "${(a.textContent ?? "").trim().slice(0, 40)}"` : "nothing",
+      };
+    }, before);
+    const moved = (await page.evaluate(() => window.scrollY)) - y;
+    check(after.ownGone, `keyboard: ${what} empties its section (${before.own})`);
+    check(
+      after.onHeading && after.sec === after.expected && Math.abs(moved) < vp.height / 2,
+      `keyboard: after ${what}, focus is on the heading of the next section still there and the page stays (${before.own} -> ${after.sec}, expected ${after.expected}, on ${after.label}, moved ${moved}px)`,
+    );
+    const landed = await focused(); // also records it as the last focus for the Tab-order check
+    if (landed && !landed.ring) problems.add(`no visible focus ring on ${landed.label} after ${what}`);
+    if (landed?.ring && landed.contrast < 3) problems.add(`focus ring contrast ${landed.contrast.toFixed(2)} on ${landed.label} after ${what}`);
+    const next = await press("Tab");
+    check(!!next?.after, `keyboard: the next Tab after ${what} goes forward (${next?.label ?? "nothing"})`);
+  };
+  const reviewCount = await page.locator("section[aria-labelledby=sec-review] li.item").count();
+  check(reviewCount > 1, `keyboard: there are several steps to review for "Mark all" (${reviewCount})`);
+  // "Mark all" is near the top of a long page: start from the page heading and Tab forward.
+  await page.locator("h1").focus();
+  await page.evaluate(() => ((window as unknown as { __lastFocus?: Element }).__lastFocus = document.activeElement ?? undefined));
+  if (reviewCount > 1 && (await tabTo("[data-action=review-all-yes]"))) await emptiesSection('"Mark all"', "Enter");
+
+  // The only step left in a section: mark the others done with the mouse, then the last by keyboard.
+  const smallest = await page.evaluate(() => {
+    const secs = [...document.querySelectorAll("section.phase")].filter((x) => x.getAttribute("aria-labelledby") !== "sec-review");
+    const counts = secs.map((x) => [x.getAttribute("aria-labelledby") ?? "", x.querySelectorAll("input[data-action=toggle-done]:not(:checked)").length] as const).filter(([, n]) => n > 0);
+    counts.sort((a, b) => a[1] - b[1]);
+    return counts[0]?.[0] ?? "";
+  });
+  const boxes = (sel: string) => page.locator(sel);
+  const inSmallest = `section[aria-labelledby="${smallest}"] input[data-action=toggle-done]:not(:checked)`;
+  while ((await boxes(inSmallest).count()) > 1) await boxes(inSmallest).first().click();
+  await boxes(inSmallest).first().focus();
+  await emptiesSection("marking done the only step in a section", "Space");
+
+  // The last step in an open Done list: uncheck the others with the mouse, then the last by keyboard.
+  const doneOpen = () => page.locator("section.done-list > details").evaluate((d) => (d as HTMLDetailsElement).open);
+  if (!(await doneOpen())) await page.locator("section.done-list > details > summary").click();
+  const inDone = "section.done-list input[data-action=toggle-done]:checked";
+  while ((await boxes(inDone).count()) > 1) await boxes(inDone).first().click();
+  await boxes(inDone).first().focus();
+  await emptiesSection("unchecking the last step in an open Done list", "Space");
 
   // Source notes open with Enter.
   await tabTo("details.source-notes > summary");

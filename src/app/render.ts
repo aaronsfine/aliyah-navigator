@@ -341,7 +341,7 @@ function itemCard(p: PlannedItem, ctx: Ctx): Html {
 function section(id: string, title: string, intro: string | null, items: PlannedItem[], ctx: Ctx, actions: Html | null = null): Html | null {
   if (!items.length) return null;
   return html`<section class="phase" aria-labelledby="${id}">
-    <h2 id="${id}">${title} <span class="count">(${items.length})</span></h2>
+    <h2 id="${id}" tabindex="-1">${title} <span class="count">(${items.length})</span></h2>
     ${intro ? html`<p class="intro">${intro}</p>` : null}
     ${actions}
     <ul class="items">${items.map((p) => itemCard(p, ctx))}</ul></section>`;
@@ -353,7 +353,7 @@ function documentsSection(ctx: Ctx): Html | null {
   const flag = (v: boolean | string, yes: string, no: string, what: string) =>
     v === true || v === "yes" ? yes : v === false || v === "no" ? no : v === "not_applicable" ? null : v === "depends" ? `${what}: depends` : `${what}: not confirmed yet`;
   return html`<section class="documents" aria-labelledby="documents-title">
-    <h2 id="documents-title">Documents <span class="count">(${list.length})</span></h2>
+    <h2 id="documents-title" tabindex="-1">Documents <span class="count">(${list.length})</span></h2>
     <ul class="items">${list.map(({ doc, taskIds }) => {
       const d = doc!;
       const flags = [

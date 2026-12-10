@@ -33,7 +33,12 @@ Read this first at the start of every session and after every compaction.
 
 Owner decisions of 2026-12-10 recorded in `docs/blockers.md` (Resolved). New items A1.1 and C3 in
 `docs/backlog.md`. Work on `auto/run-2`, not `auto/run-1` (CLAUDE.md still names run 1).
+- A1.1 done (A1 now done): focus moves to the next section's heading when a change empties a
+  section; ui-smoke checks it; dark-mode passes dropped (no dark theme). Reviewer lows left: the
+  previous-section fallback is not exercised by ui-smoke; "page stays" allows half a screen.
 
 ## Next step
 
-On `auto/run-2`: A1.1 (focus to the next section's heading when a section empties), then C3.
+On `auto/run-2`: finish C3. Research notes committed (`7127f06`); draft notes on
+`work_teaching_license` (English license, kindergarten), sources.md, inventory and check-links are
+done but uncommitted at the time of writing: run the checks and the reviewer, then commit.

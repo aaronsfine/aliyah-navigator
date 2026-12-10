@@ -93,6 +93,9 @@ interface StepPlace {
   nextId: string | null;
   prevId: string | null;
   section: string | null;
+  /** The checklist sections after and before the step's own section, nearest first. */
+  after: string[];
+  before: string[];
 }
 
 const sectionKey = (el: Element | null | undefined): string | null => {
@@ -100,17 +103,40 @@ const sectionKey = (el: Element | null | undefined): string | null => {
   return sec ? sec.getAttribute("aria-labelledby") || sec.className || null : null;
 };
 
+/** The checklist's top-level sections, in reading order. */
+const topSections = (): HTMLElement[] => [...app.querySelectorAll<HTMLElement>("section.checklist > section")];
+
 function stepPlace(from: Element): StepPlace {
   const li = from.closest<HTMLElement>("li.item");
   const sib = (x: Element | null | undefined) => (x?.classList.contains("item") ? (x as HTMLElement).id : null);
-  return { liId: li?.id || null, nextId: sib(li?.nextElementSibling), prevId: sib(li?.previousElementSibling), section: sectionKey(li) };
+  const keys = topSections().map((sec) => sectionKey(sec.firstElementChild ?? sec));
+  const own = sectionKey(li ?? from);
+  const i = own ? keys.indexOf(own) : -1;
+  const valid = (k: string | null): k is string => k !== null;
+  return {
+    liId: li?.id || null,
+    nextId: sib(li?.nextElementSibling),
+    prevId: sib(li?.previousElementSibling),
+    section: own,
+    after: i < 0 ? [] : keys.slice(i + 1).filter(valid),
+    before: i < 0 ? [] : keys.slice(0, i).reverse().filter(valid),
+  };
+}
+
+/** A section's heading as a focus target: its summary when the heading is in one, else the h2. */
+function sectionHeading(key: string): HTMLElement | null {
+  const sec = topSections().find((x) => sectionKey(x.firstElementChild ?? x) === key);
+  const h2 = sec?.querySelector<HTMLElement>("h2");
+  return h2?.closest<HTMLElement>("summary") ?? (h2?.hasAttribute("tabindex") ? h2 : null);
 }
 
 /**
  * Where focus goes after a step changed in place, without moving the page: the step itself if it
  * is still in the same section; otherwise the step that took its place in that list, or the one
- * before it; otherwise the page heading. A step that moved (into the Done list, or back out of
- * it) may now be far away, so focus never follows it. render() keeps the scroll position, and
+ * before it; otherwise the heading of its section if that is still there; otherwise (the section
+ * emptied) the heading of the next section, or of the previous one; otherwise the page heading.
+ * A step that moved (into the Done list, or back out of it) may now be far away, so focus never
+ * follows it. render() keeps the scroll position, and
  * preventScroll keeps focus from moving the page.
  */
 function keepFocus(place: StepPlace): void {
@@ -118,7 +144,10 @@ function keepFocus(place: StepPlace): void {
     const el = liId ? stepControl(liId) : null;
     return el && !el.closest("details:not([open])") && sectionKey(el) === place.section ? el : null;
   };
-  const target = inPlace(place.liId) ?? inPlace(place.nextId) ?? inPlace(place.prevId) ?? app.querySelector<HTMLElement>("h1");
+  const heading = [place.section, ...place.after, ...place.before]
+    .map((k) => (k ? sectionHeading(k) : null))
+    .find((h) => h);
+  const target = inPlace(place.liId) ?? inPlace(place.nextId) ?? inPlace(place.prevId) ?? heading ?? app.querySelector<HTMLElement>("h1");
   target?.focus({ preventScroll: true });
 }
 

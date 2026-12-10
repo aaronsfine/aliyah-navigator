@@ -43,7 +43,7 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
      logged in `docs/blockers.md` and the property marked `.skip` with a link to the entry).
    - `npm test` stays under two minutes on this machine.
 
-3. [blocked] **A1: accessibility**
+3. [x] **A1: accessibility** (finished by A1.1)
    - `@axe-core/playwright` (or `axe-core` injected) runs in `npm run ui-smoke` on the
      questionnaire, the checklist, an opened step with Source notes, and the About page, at both
      widths; any violation fails the run.
@@ -85,7 +85,7 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
 
 ## Run 2 (owner decisions of 2026-12-10)
 
-7. [ ] **A1.1: focus after a change that empties a section** (A1's blocker; owner: apply the
+7. [x] **A1.1: focus after a change that empties a section** (A1's blocker; owner: apply the
    suggested fix; no dark theme)
    - Before re-rendering, record the section after the step's section. When the step's section
      is gone, focus that next section's heading (`h2` with `tabindex="-1"` and a visible focus

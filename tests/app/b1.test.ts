@@ -77,7 +77,7 @@ describe("grouping by when a step is due", () => {
   it("shows the long section with Essential steps first", () => {
     const state = { ...emptyState(), answers: persona("family").answers, finished: true };
     const out = renderChecklist(repo, state, TODAY).value;
-    expect(out).toContain('<h2 id="sec-long_running">Open for a year or more');
+    expect(out).toContain('<h2 id="sec-long_running" tabindex="-1">Open for a year or more');
     const c = buildChecklist(repo, { answers: persona("family").answers, today: TODAY });
     const long = c.groups.find((g) => g.phase === "long_running")!.items.map((i) => i.task.priority);
     expect(long.indexOf("critical")).toBe(0);
