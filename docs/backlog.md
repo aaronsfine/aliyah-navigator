@@ -9,7 +9,7 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
 
 ## Items
 
-1. [ ] **P1: persona UI checks** (proposed; first because the reviewer uses it)
+1. [x] **P1: persona UI checks** (proposed; first because the reviewer uses it)
    - `npm run ui-personas` builds the app, seeds each `personas/*.json` answer set (through the
      questionnaire or stored state that `parseState` accepts), and opens the checklist in
      headless Chromium at 390x844 and 1280x900 with a fixed clock.
