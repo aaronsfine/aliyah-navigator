@@ -1,0 +1,163 @@
+# R1 draft (2026-12-10). Facts and sources: docs/research/r1/dentist.md (F1-F17).
+id: work_license_dentist
+title: { en: "Get an Israeli dentistry license" }
+category: work
+summary: { en: "To practice dentistry in Israel you need a license from the Ministry of Health. You need recognized dentistry studies, good character, Israeli citizenship or residence, and to pass the two-part licensing exam, unless you practiced abroad for at least 5 of the last 7 years and are exempt." }
+steps:
+  - { en: "Check that your studies count: you need to have completed dentistry studies at a university-level dental school abroad that the Ministry of Health recognizes, with a diploma it recognizes. Nefesh B'Nefesh says the ministry does not accept online degrees." }
+  - { en: "Check whether you are exempt from the licensing exam. You are, if you practiced clinical dentistry abroad lawfully, under a valid license, for at least 5 of the 7 years before you ask for the exemption. You can ask to be exempted from the written part, the practical part or both." }
+  - { en: "To prove that practice, send letters from employers with your start and end dates, plus pay slips or proof of tax paid in your name; if you worked in a dental clinic and clinics there need a license, the clinic's license for those years; and your work-book record if your country keeps one. The ministry may ask for more. Nefesh B'Nefesh adds proof that your license was registered without a break for those 5 years, and, if you worked privately, a signed letter from your accountant." }
+  - { en: "If you already sat the Israeli exam and failed, the exemption regulations still allow an exemption from both parts once you have practiced 5 more years since your last exam, and from the written part if you passed the practical part. (Nefesh B'Nefesh says a failed exam rules the exemption out; the regulations are followed here.)" }
+  - { en: "Open a file with the Ministry of Health licensing division: fill out the health-professions questionnaire (it asks for an Israeli address and phone number, which can be a friend's or relative's) and send copies of your documents. Don't send originals. Ask your licensing board to send the certificate of good standing directly to the ministry." }
+  - { en: "If you are not exempt, register for the licensing exam through the ministry's online portal at least 30 days before the exam date; Nefesh B'Nefesh suggests starting 3 to 4 months ahead. If you have no portal access, ask the Ministry of Health call center (*5400). You can sit the exam before aliyah, as a tourist; Nefesh B'Nefesh says to send the ministry's affidavit form for that." }
+  - { en: "The exam is held twice a year and has two parts: a written theory exam (Nefesh B'Nefesh: multiple choice, about 4 hours) and a practical exam (diagnosis, a treatment plan and hands-on tasks, on patients or dental mannequins). You need 60% in each part, and you must pass the written part before the practical one. The written exam is in Hebrew, or in another language when enough candidates ask for it; Nefesh B'Nefesh says you can take it in English." }
+  - { en: "If you fail a part, you can sit it again. After three failures in a row in the same part, you must first finish a recognized prep course with a score of at least 60. A prep-course score of 60 or more also counts as a protective grade for that part, as long as you score at least 50 in the exam. The Ministry of Aliyah helps pay for a prep course (see the prep-course task)." }
+  - { en: "If you think you failed unfairly, you can appeal in writing to the Ministry of Health's director general within 30 days of the result." }
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - { in: [dentist, { var: regulated_profession }] }
+priority: important
+timing:
+  anchor: arrival
+  # You can open the file and sit the exam before aliyah (NBN); the license needs citizenship or
+  # residence (ordinance sec. 6(a)(4)). No source gives a time: the window is our placement.
+  offset_days: { from: -365, to: 365 }
+  hard_deadline: false
+requires: []
+documents: [doc_foreign_degree_verified_copies, doc_foreign_license_good_standing, doc_professional_experience_letters]
+where:
+  office: { en: "Ministry of Health, licensing division (Division of Medical Professions), 39 Yirmiyahu St., Jerusalem; call center *5400" }
+cost: { en: "Fees set in the health fees regulations (amounts as of March 2026; they change each March): NIS 414 for the written exam and NIS 848 for the practical exam, each time you sit them; NIS 520 for the license; NIS 473 for a temporary permit and each renewal. Nefesh B'Nefesh says exam fees are paid at a Postal Bank branch." }
+notes_if:
+  - when: true
+    text: { en: "You get the license only as an Israeli citizen or with a permanent or temporary residence permit (Nefesh B'Nefesh: oleh status or an A1 visa). The ministry must decide on a license request within 6 months, and you can object to its decision within 30 days." }
+  - when: true
+    text: { en: "Until the licensing process is finished, the ministry can give you a temporary permit for up to 6 months at a time, which it can renew. Nefesh B'Nefesh says that after you pass the exam and make aliyah you first get a temporary license, and the permanent license comes after a full year of work in Israel with it; ask the ministry." }
+  - when: true
+    text: { en: "Specialists: you can ask the Dental Scientific Council to recognize your specialty only after you have an Israeli license. The Ministry of Aliyah refunds up to NIS 500 of a licensing-exam fee within 10 years of aliyah (Nefesh B'Nefesh); ask your branch." }
+historical_dates: ["March 2026"]
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: dentists_ordinance
+    url: "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%A8%D7%95%D7%A4%D7%90%D7%99_%D7%94%D7%A9%D7%99%D7%A0%D7%99%D7%99%D7%9D"
+    title: "Dentists Ordinance [New Version] 1979, secs. 6, 20-22A"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-03-09
+    fetched: 2026-12-10
+  - id: dentists_exam_regs
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%A8%D7%95%D7%A4%D7%90%D7%99_%D7%94%D7%A9%D7%99%D7%A0%D7%99%D7%99%D7%9D_(%D7%91%D7%97%D7%99%D7%A0%D7%AA_%D7%A8%D7%99%D7%A9%D7%95%D7%99)"
+    title: "Dentists Regulations (licensing exam) 1992"
+    publisher: gov_health
+    kind: law
+    language: he
+    last_updated: 2025-05-13
+    fetched: 2026-12-10
+  - id: dentists_exam_exemption_regs
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%A8%D7%95%D7%A4%D7%90%D7%99_%D7%94%D7%A9%D7%99%D7%A0%D7%99%D7%99%D7%9D_(%D7%AA%D7%A0%D7%90%D7%99%D7%9D_%D7%9C%D7%9E%D7%AA%D7%9F_%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%97%D7%95%D7%91%D7%AA_%D7%91%D7%97%D7%99%D7%A0%D7%94)"
+    title: "Dentists Regulations (conditions for exemption from the exam) 2016"
+    publisher: gov_health
+    kind: law
+    language: he
+    last_updated: 2025-05-13
+    fetched: 2026-12-10
+  - id: health_fees_regs
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA"
+    title: "Health Fees Regulations 1989, second schedule items 9-10"
+    publisher: gov_health
+    kind: law
+    language: he
+    last_updated: 2026-08-12
+    fetched: 2026-12-10
+  - id: moh_tourist_statement
+    url: "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/professions-licensing-files-tourist-statement/he/subjects_medical-professions-licensing_files_tourist-statement.pdf"
+    title: "Ministry of Health, medical professions licensing: affidavit for exam candidates staying as tourists"
+    publisher: gov_health
+    kind: official
+    language: he
+    last_updated: 2024-06-17
+    fetched: 2026-12-10
+  - id: gov_aliyah_regulated_professions
+    # Read in a browser by the content owner (docs/research/gov-il-pass-4.md).
+    url: "https://www.gov.il/he/pages/regulated_professions"
+    title: "Regulated professions for olim (Ministry of Aliyah, Hebrew)"
+    publisher: gov_aliyah
+    kind: official
+    language: he
+    last_updated: 2026-10-19
+    fetched: 2026-12-10
+  - id: nbn_dentists
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/dentists-2/"
+    title: "Dentists"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-07-01
+    fetched: 2026-12-10
+  - id: nbn_dentists_licensing_process
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/licensing-process/"
+    title: "Licensing Process (dentists)"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2025-10-19
+    fetched: 2026-12-10
+  - id: nbn_dentists_checklist
+    url: "https://www.nbn.org.il/wp-content/uploads/2025/06/Document-Checklist_Dentists.pdf"
+    title: "Required Documents - Dentistry (NBN checklist)"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2025-06-17
+    fetched: 2026-12-10
+  - id: kz_prep_dentistry
+    url: "https://www.kolzchut.org.il/he/%D7%A7%D7%95%D7%A8%D7%A1_%D7%94%D7%9B%D7%A0%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%9C%D7%A7%D7%A8%D7%90%D7%AA_%D7%91%D7%97%D7%99%D7%A0%D7%AA_%D7%94%D7%A8%D7%99%D7%A9%D7%95%D7%99_%D7%94%D7%9E%D7%9E%D7%A9%D7%9C%D7%AA%D7%99%D7%AA_%D7%91%D7%A8%D7%A4%D7%95%D7%90%D7%AA_%D7%A9%D7%99%D7%A0%D7%99%D7%99%D7%9D"
+    title: "קורס הכנה לעולים לקראת בחינת הרישוי הממשלתית ברפואת שיניים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-08-13
+    fetched: 2026-12-10
+fact_sources:
+  applies_if: [dentists_ordinance, gov_aliyah_regulated_professions, nbn_dentists, kz_prep_dentistry]
+  timing: [dentists_ordinance, nbn_dentists, nbn_dentists_licensing_process]
+  steps: [dentists_ordinance, dentists_exam_regs, dentists_exam_exemption_regs, nbn_dentists, nbn_dentists_licensing_process, nbn_dentists_checklist, kz_prep_dentistry]
+  documents: [dentists_exam_exemption_regs, nbn_dentists, nbn_dentists_licensing_process, nbn_dentists_checklist]
+  where: [nbn_dentists_checklist, moh_tourist_statement, kz_prep_dentistry, nbn_dentists]
+  cost: [health_fees_regs, nbn_dentists]
+  notes_if: [dentists_ordinance, nbn_dentists, nbn_dentists_licensing_process]
+notes_for_review:
+  - fact: notes_if
+    issue: "R1 review: the physio, OT and speech drafts show the Ministry of Health tourist affidavit's rules (return it 30 days before the exam; a tourist's pass counts for 3 years without citizenship or residence). The affidavit may cover every government licensing exam, but its Hebrew text could not be extracted for this task, so the rule is not shown here. Re-read the affidavit and add it if it covers this exam"
+  - fact: timing
+    issue: "no source gives a time. Sitting the exam before aliyah is NBN only (both NBN pages); the license needing citizenship or residence is law (ordinance sec. 6(a)(4)). The -365 to 365 day window is our placement"
+  - fact: steps
+    resolved: true
+    rule: law_wins
+    shown_in: steps
+    issue: "exemption after a failed exam: the exemption regulations (reg. 4) bar an exemption for anyone who failed, except an exemption from both parts after 5 years of practice since the last exam, or from the written part after passing the practical. NBN says a failed exam makes you ineligible. The regulation is shown and NBN's line is named in the step"
+    values:
+      - { value: "exemption still possible after 5 more years of practice since the last exam (both parts), or from the written part after passing the practical", source: dentists_exam_exemption_regs }
+      - { value: "a dentist who failed an Israeli licensing exam is automatically ineligible for the exemption", source: nbn_dentists }
+  - fact: steps
+    issue: "single publisher (NBN) for: file opening (questionnaire with Israeli address and phone, copies not originals, good standing sent by the board), portal registration and *5400, starting 3-4 months ahead, the tourist affidavit, exam length and format, English, no online degrees. Law text backs the 5-of-7-year exemption and its proofs, 30 days before the exam, two exam stages, twice a year, 60% pass mark, retake and prep-course rules, the 30-day appeal. Ministry of Health licensing pages (gov.il) answer 403"
+  - fact: steps
+    issue: "timing of the practical part: the exam regulations (reg. 13(d)) say a candidate who passed the written part is examined in the practical part within 30 days of being told the result; NBN says the practical is about a month later and can be taken at a later session. Not settled; the steps leave the timing out"
+    values:
+      - { value: "practical within 30 days of notice of passing the written part", source: dentists_exam_regs }
+      - { value: "about a month after the written part, or at a later session", source: nbn_dentists_licensing_process }
+  - fact: documents
+    issue: "the document list (diploma, transcript, license, good standing, work history, accountant letter, continuous-registration proof) is NBN only; the exemption regulations (reg. 3) give the proofs of practice abroad. Ways to certify copies (apostille, Israeli notary, consulate) are NBN only"
+  - fact: where
+    issue: "the Jerusalem address rests on the NBN checklist and on the English footer of a Ministry of Health form (the tourist affidavit, PDF dated 2024-06-17; its Hebrew body text could not be extracted). Kol Zchut names the licensing division but no address. Two publishers agree, but the Ministry of Health form was read only in its footer"
+  - fact: cost
+    issue: "single publisher: the amounts are from the health fees regulations (Wikisource marks them as updated to March 2026); NBN gives no amounts, only the Postal Bank. The gov.il exam-fee payment page (payment_for_an_examination_in_dentistry) answers 403"
+  - fact: notes_if
+    issue: "single source per claim: the 6-month decision time, 30-day objection and 6-month renewable temporary permit are law only (ordinance secs. 21, 22, 22A); the one-year temporary license before the permanent one, the A1 visa, specialty recognition only after licensing, and the NIS 500 exam-fee refund are NBN only"
+    values:
+      - { value: "temporary permit for up to 6 months, renewable, until licensing is complete", source: dentists_ordinance }
+      - { value: "temporary license after passing and aliyah; permanent license after a full year of work with it", source: nbn_dentists }

@@ -1,0 +1,167 @@
+# R1 draft (2026-12-10): facts from docs/research/r1/speech-therapist.md (F1-F14). Unverified: several
+# steps rest on NBN/IMAP only, the fees on the fee regulations only, and the window is our placement.
+id: work_license_speech_therapist
+title: { en: "Get an Israeli license as a speech therapist" }
+category: work
+summary: { en: "To work as a speech therapist (communication clinician) in Israel you need a certificate from the Ministry of Health. You need a recognized degree, a supervised internship or a year of licensed work abroad, a pass in the licensing exam, basic Hebrew, and Israeli citizenship or residence. You can sit the exam before aliyah as a tourist; the certificate itself comes after aliyah." }
+steps:
+  - { en: "Check that your studies count: the ministry must recognize your degree in communication disorders. The Israeli license covers both speech-language and hearing; if your foreign degree (BA or MA) covers only speech-language disorders or only hearing disorders, the ministry can give you a license limited to that field. Degrees studied online are not accepted." }
+  - { en: "Internship: you need 1,000 supervised hours for the full license, or 750 hours for speech-language only or hearing only. You don't need the internship if you hold a license abroad and have worked in the profession for at least a year at a place the ministry recognizes; send proof of that work instead." }
+  - { en: "Prove basic Hebrew. Speech therapists need this for the license, unlike most other health professions. Any one of these counts: passing the licensing exam in Hebrew; a Hebrew bagrut passed in Israel; a YAEL test score of 110 or more; an Israeli degree studied mostly in Hebrew; an ulpan of the Ministry of Education (or under its supervision) at level Gimel or higher, with its final test passed; or the Hebrew preparatory course for medical and paramedical professions (Ministry of Education with the Ministry of Aliyah), with its test passed." }
+  - { en: "Apply in writing to sit the licensing exam at least 60 days before the exam date, and ask by the same date if you want it in a language other than Hebrew. The exam is held twice a year. It is a written multiple-choice exam, the pass mark is 60%, and it can be taken in Hebrew, Arabic, English, French, Russian or Spanish." }
+  - { en: "To sit the exam before aliyah, as a tourist, sign the Ministry of Health's tourist affidavit and return it at least 30 days before the exam. Nefesh B'Nefesh says it must be signed before an Israeli lawyer." }
+  - { en: "If you made aliyah within the last 7 years, bring your oleh certificate (teudat oleh) to the exam to get extra time." }
+  - { en: "If you studied only speech-language (not hearing), add a letter of explanation to your exam application saying so; your transcripts should show it. The application form has no place to choose." }
+  - { en: "Send your documents and the health-professions questionnaire to the Ministry of Health licensing division by registered mail. Give an Israeli address and phone number (a friend's or relative's is fine). Ask your licensing board abroad to send your good-standing letter directly to the ministry." }
+  - { en: "Copies must be verified: an apostille on a notarized copy, an Israeli notary, or a verified copy at an Israeli consulate. Send the verified copy and a plain photocopy, and keep your originals. Documents the issuing body sends straight to the ministry need no verification." }
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - { in: [speech_therapist, { var: regulated_profession }] }
+priority: important
+timing:
+  anchor: arrival
+  # The exam can be taken as a tourist before aliyah (Ministry of Health affidavit, NBN); the certificate
+  # needs citizenship or residence (law sec. 8). No source gives a time: the window is our placement.
+  offset_days: { from: -365, to: 365 }
+  hard_deadline: false
+requires: []
+documents: [doc_foreign_degree_verified_copies, doc_foreign_license_good_standing, doc_professional_experience_letters]
+where:
+  office: { en: "Ministry of Health, licensing division for medical professions, 39 Yirmiyahu St., Jerusalem (mail: P.O.B. 1176, Jerusalem 9101002). Call center *5400, or +972-8-6241010 from abroad." }
+cost: { en: "The exam fee is NIS 422 and the fee for a license application is NIS 417 (amounts as of March 2026; they change once a year with the consumer price index)." }
+notes_if:
+  - when: true
+    text: { en: "If you pass the exam as a tourist, the pass counts for 3 years. If you don't have Israeli citizenship or residence by then, you must sit the exam again." }
+historical_dates: ["March 2026"]
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: health_professions_law
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A1%D7%93%D7%A8%D7%AA_%D7%94%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%95%D7%AA_%D7%94%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA"
+    title: "Regulation of Health Professions Law 2008, secs. 8, 10, 11, 48 and first schedule item 3"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-03-09
+    fetched: 2026-12-10
+  - id: hp_exam_procedures_regs
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A1%D7%93%D7%A8%D7%AA_%D7%94%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%95%D7%AA_%D7%94%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_(%D7%A1%D7%93%D7%A8%D7%99_%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%AA)"
+    title: "Regulation of Health Professions Regulations (exam procedures) 2009, regs. 2-5, 10, 13"
+    publisher: gov_health
+    kind: law
+    language: he
+    last_updated: 2025-09-29
+    fetched: 2026-12-10
+  - id: hp_practical_training_regs
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A1%D7%93%D7%A8%D7%AA_%D7%94%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%95%D7%AA_%D7%94%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_(%D7%94%D7%9B%D7%A9%D7%A8%D7%94_%D7%9E%D7%A2%D7%A9%D7%99%D7%AA)"
+    title: "Regulation of Health Professions Regulations (practical training) 2009, regs. 2 and 7"
+    publisher: gov_health
+    kind: law
+    language: he
+    last_updated: 2025-07-28
+    fetched: 2026-12-10
+  - id: health_fees_regs
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA"
+    title: "Health Fees Regulations 1989, reg. 2 and second schedule item 25"
+    publisher: gov_health
+    kind: law
+    language: he
+    last_updated: 2026-08-12
+    fetched: 2026-12-10
+  - id: moh_tourist_statement
+    url: "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/professions-licensing-files-tourist-statement/he/subjects_medical-professions-licensing_files_tourist-statement.pdf"
+    title: "בקשה לגשת לבחינות הרישוי הממשלתיות במעמד תייר - תצהיר"
+    publisher: gov_health
+    kind: official
+    language: he
+    last_updated: 2020-11-15
+    fetched: 2026-12-10
+  - id: moe_therapist_olim
+    url: "https://meyda.education.gov.il/files/special/lows/therapist-olim.pdf"
+    title: "קליטת מטפלים עולים ממקצועות הבריאות וטיפול באמצעות אומנויות במערכת החינוך - דף מידע"
+    publisher: gov_education
+    kind: official
+    language: he
+    last_updated: 2024-10-30
+    fetched: 2026-12-10
+  - id: nbn_allied_main
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/allied-health-professions/therapy/therapy_main/"
+    title: "Occupational & Physical Therapy / Speech & Audiology / Nutrition"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-12-07
+    fetched: 2026-12-10
+  - id: nbn_allied_health_license
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/allied-health-professions/therapy/obtaining-license/"
+    title: "Obtaining a License (OT, PT, speech, dietitian)"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-02-23
+    fetched: 2026-12-10
+  - id: nbn_allied_docs
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/allied-health-professions/ot-required-docs/"
+    title: "Required Documents"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2025-07-16
+    fetched: 2026-12-10
+  - id: nbn_allied_hebrew
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/allied-health-professions/therapy/hebrew/"
+    title: "Hebrew Knowledge"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: null
+    fetched: 2026-12-10
+  - id: nbn_imap_speech_checklist
+    url: "https://www.imap.org.il/wp-content/uploads/2026/11/Document_Checklist_Speech_Therapy_and_Audiology_LETTER_compressed-1.pdf"
+    title: "Required documents: Speech Therapy and Audiology (IMAP checklist)"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-11-29
+    fetched: 2026-12-10
+fact_sources:
+  applies_if: [health_professions_law, moe_therapist_olim, nbn_allied_main]
+  timing: [health_professions_law, moh_tourist_statement, nbn_allied_health_license]
+  steps: [health_professions_law, hp_practical_training_regs, hp_exam_procedures_regs, moh_tourist_statement, nbn_allied_health_license, nbn_allied_docs, nbn_allied_hebrew, nbn_imap_speech_checklist, moe_therapist_olim]
+  documents: [health_professions_law, nbn_allied_docs, nbn_imap_speech_checklist]
+  where: [moh_tourist_statement, nbn_allied_main, nbn_imap_speech_checklist]
+  cost: [health_fees_regs]
+  notes_if: [moh_tourist_statement]
+# R1 (2026-12-10): applies_if meets the two-publisher rule (law + Ministry of Education + NBN). The notes
+# below say what is still missing; details in docs/research/r1/speech-therapist.md.
+notes_for_review:
+  - fact: timing
+    issue: "taking the exam before aliyah as a tourist rests on the Ministry of Health affidavit and NBN; the certificate needs citizenship or residence (law sec. 8(2)). No source gives a time to start: the -365 to 365 day window is our placement"
+  - fact: steps
+    issue: "degree, limited license (sec. 48), internship hours and the work-abroad exemption, Hebrew proof, exam dates, format, pass mark and languages, and the tourist affidavit rest on law, regulation or Ministry of Health text. These rest on NBN/IMAP only: no online degrees, the Israeli lawyer signing the tourist affidavit (the ministry's form doesn't say), extra exam time for olim within 7 years, the letter of explanation for speech-language-only applicants, registered mail and an Israeli address, and the ways to verify copies (Ministry of Health licensing pages on gov.il answer 403)"
+  - fact: steps
+    resolved: true
+    rule: law_wins
+    shown_in: steps
+    issue: "exam languages differ: NBN lists Hebrew, English and Spanish (others may be available); the exam-procedure regulations list six; the regulations are shown"
+    values:
+      - { value: "Hebrew, Arabic, English, French, Russian or Spanish", source: hp_exam_procedures_regs }
+      - { value: "Hebrew, English or Spanish; other languages may be available", source: nbn_allied_health_license }
+  - fact: steps
+    resolved: true
+    rule: law_wins
+    shown_in: steps
+    issue: "accepted Hebrew proofs differ: NBN adds score thresholds (bagrut average 60, ulpan Gimel final test 70+) and says the ulpan is one approved by the Ministry of Aliyah, and leaves out a degree studied mostly in Hebrew; the regulation's list is shown"
+    values:
+      - { value: "exam in Hebrew; Hebrew bagrut in Israel; YAEL 110+; Israeli degree mostly in Hebrew; Ministry of Education ulpan level Gimel+ with its test; Hebrew preparatory course for medical and paramedical professions with its test", source: hp_exam_procedures_regs }
+      - { value: "exam in Hebrew; Hebrew bagrut average 60; ulpan Gimel at a Ministry of Aliyah approved ulpan, 70+; YAEL 110+; Ministry of Aliyah advanced Hebrew course", source: nbn_allied_hebrew }
+  - fact: documents
+    issue: "the law (sec. 10(b)) only says to attach documents proving the conditions; the list (degree, transcripts, internship or work proof, license, good standing sent directly, questionnaire, Hebrew proof) is NBN/IMAP only"
+  - fact: where
+    issue: "address and *5400 agree (Ministry of Health affidavit form and NBN/IMAP); the number from abroad (+972-8-6241010) is NBN only"
+  - fact: cost
+    issue: "single publisher: the fee regulations (exam 422 NIS, application 417 NIS) as consolidated on Wikisource; the amounts are indexed every year, so check that the Wikisource text includes the latest notice. No Ministry of Health fee page could be fetched (gov.il answers 403)"
+  - fact: notes_if
+    issue: "single source: the 3-year validity of a tourist's pass is in the Ministry of Health affidavit only (dated 2020-11-15 on the form; file modified 2024-06-17); NBN mentions the affidavit but not the 3 years"

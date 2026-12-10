@@ -1,0 +1,189 @@
+# Facts from docs/research/r1/physiotherapist.md (F1-F16). Conflicts K1 (exam languages, law wins)
+# and K2 (exam review deadline, open).
+id: work_license_physiotherapist
+title: { en: "Get an Israeli physiotherapy license" }
+category: work
+summary: { en: "To work as a physiotherapist in Israel you need a professional certificate from the Ministry of Health. You need a recognized physiotherapy degree, 960 hours of practical training (or a year of licensed work abroad), and a pass in the government exam. You can sit the exam before aliyah; the certificate is issued to Israeli citizens and residents." }
+steps:
+  - { en: "Check that your degree counts: a first degree in physiotherapy, or a foreign master's degree in physiotherapy that the Ministry of Health recognizes as equal to one. The ministry compares your studies with Israeli programs and can ask you to complete more courses, training or exams first." }
+  - { en: "Practical training: physiotherapy needs 960 hours of supervised practical training. If you are licensed in the country where you worked and have at least one year of work experience there, you don't need it: send proof of your work, your license and a letter of good standing instead of a training certificate." }
+  - { en: "Open a licensing file with the Ministry of Health's medical professions licensing division: fill out its health-professions questionnaire and send certified copies of your documents (Nefesh B'Nefesh says by registered mail). Keep your originals. Ask the ministry's call center (*5400) which documents need a translation." }
+  - { en: "Apply for the government physiotherapy exam on the ministry's form at least 60 days before the exam. The exam is written and multiple choice, it is held twice a year, and the pass mark is 60%. It covers assessment and treatment of musculoskeletal, neurological and heart-lung problems, measurement and diagnostic tools, clinical reasoning, treatment planning, and patients of all ages." }
+  - { en: "You can take the exam in Hebrew, Arabic, English, French, Russian or Spanish. Ask for a language other than Hebrew, or for extra time, in writing at least 60 days before the exam." }
+  - { en: "You can sit the exam before aliyah, as a tourist: sign the ministry's tourist affidavit and return it at least 30 days before the exam (Nefesh B'Nefesh says it must be signed before an Israeli lawyer). A pass taken this way counts for 3 years; if you don't have Israeli citizenship or residence by then, you must pass the exam again." }
+  - { en: "If you fail with a score of 50 to 59, you can see your exam and appeal. Ask to see it within 7 days of the results text message, then send your appeal within 10 days of seeing the exam. If you fail, you can retake the exam at a later sitting." }
+  - { en: "After you pass, the ministry issues your physiotherapist certificate once you are an Israeli citizen or resident. Only certificate holders may use the title physiotherapist in Israel." }
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - { in: [physiotherapist, { var: regulated_profession }] }
+priority: important
+timing:
+  anchor: arrival
+  # The exam can be taken as a tourist and a file can be opened before aliyah (passport instead of
+  # Teudat Zehut, NBN); the certificate needs citizenship or residence (law sec. 8). No source gives a
+  # time. Window is our placement.
+  offset_days: { from: -365, to: 365 }
+  hard_deadline: false
+requires: []
+documents: [doc_foreign_degree_verified_copies, doc_foreign_license_good_standing, doc_professional_experience_letters]
+cost: { en: "The exam fee is NIS 422 for each sitting and the certificate application fee is NIS 417 (amounts as of March 2026; they are updated every March)." }
+where:
+  office: { en: "Ministry of Health, medical professions licensing division, 39 Yirmiyahu St., Jerusalem (call center *5400)" }
+notes_if:
+  - when: true
+    text: { en: "Unlike speech therapists, physiotherapists don't have to prove knowledge of Hebrew to get the certificate." }
+  - when: true
+    source_note: true
+    text: { en: "The Ministry of Health's sources differ on how long you have to ask to see a failed exam: its appeal procedure says 7 days from the results text message, its exam regulations say 14 days from the results notice. We show 7 days, the earlier date, to be safe." }
+historical_dates: ["March 2026"]
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_health_professions
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A1%D7%93%D7%A8%D7%AA_%D7%94%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%95%D7%AA_%D7%94%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA"
+    title: "Regulation of Health Professions Law 2008, secs. 4, 8, 11 and first and third schedules"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-03-09
+    fetched: 2026-12-10
+  - id: regs_practical_training
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A1%D7%93%D7%A8%D7%AA_%D7%94%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%95%D7%AA_%D7%94%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_(%D7%94%D7%9B%D7%A9%D7%A8%D7%94_%D7%9E%D7%A2%D7%A9%D7%99%D7%AA)"
+    title: "Regulation of Health Professions Regulations (practical training) 2009, regs. 2 and 7"
+    publisher: gov_health
+    kind: law
+    language: he
+    last_updated: 2025-07-28
+    fetched: 2026-12-10
+  - id: regs_exam_procedures
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A1%D7%93%D7%A8%D7%AA_%D7%94%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%95%D7%AA_%D7%94%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_(%D7%A1%D7%93%D7%A8%D7%99_%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%AA)"
+    title: "Regulation of Health Professions Regulations (exam procedures) 2009"
+    publisher: gov_health
+    kind: law
+    language: he
+    last_updated: 2025-09-29
+    fetched: 2026-12-10
+  - id: regs_exam_subjects
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A1%D7%93%D7%A8%D7%AA_%D7%94%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%95%D7%AA_%D7%94%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_(%D7%A0%D7%95%D7%A9%D7%90%D7%99_%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%AA)"
+    title: "Regulation of Health Professions Regulations (exam subjects) 2009, reg. 3"
+    publisher: gov_health
+    kind: law
+    language: he
+    last_updated: 2025-07-17
+    fetched: 2026-12-10
+  - id: regs_health_professions_fees
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A1%D7%93%D7%A8%D7%AA_%D7%94%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%95%D7%AA_%D7%94%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_(%D7%90%D7%92%D7%A8%D7%95%D7%AA)"
+    title: "Regulation of Health Professions Regulations (fees) 2017"
+    publisher: gov_health
+    kind: law
+    language: he
+    last_updated: 2025-05-13
+    fetched: 2026-12-10
+  - id: health_fees_regs
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA"
+    title: "Health Fees Regulations 1989, reg. 2 and second schedule item 25"
+    publisher: gov_health
+    kind: law
+    language: he
+    last_updated: 2026-08-12
+    fetched: 2026-12-10
+  - id: moh_tourist_affidavit
+    url: "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/professions-licensing-files-tourist-statement/he/subjects_medical-professions-licensing_files_tourist-statement.pdf"
+    title: "בקשה לגשת לבחינות הרישוי הממשלתיות במעמד תייר - תצהיר"
+    publisher: gov_health
+    kind: official
+    language: he
+    last_updated: 2020-11-15
+    fetched: 2026-12-10
+  - id: moh_exam_appeal_procedure
+    url: "https://www.gov.il/BlobFolder/policy/arar/he/subjects_medical-professions-licensing_files_arar_100822.pdf"
+    title: "נוהל הגשת ערר על תוצאות הבחינה הממשלתית"
+    publisher: gov_health
+    kind: law
+    language: he
+    last_updated: 2019-09-03
+    fetched: 2026-12-10
+  - id: moh_physio_exam_form
+    url: "https://www.nbn.org.il/wp-content/uploads/2023/11/subjects_medical-professions-licensing_forms_a2624_bakasha_phis.doc"
+    title: "בקשה להבחן בבחינה הממשלתית בפיזיותרפיה (Ministry of Health form, copy hosted by NBN)"
+    publisher: gov_health
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-10
+  - id: nbn_allied_health_license
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/allied-health-professions/therapy/obtaining-license/"
+    title: "Obtaining a License"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-02-23
+    fetched: 2026-12-10
+  - id: nbn_allied_required_docs
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/allied-health-professions/therapy/ot-required-docs/"
+    title: "Required Documents"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2025-07-16
+    fetched: 2026-12-10
+  - id: nbn_therapy_main
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/allied-health-professions/therapy_main/"
+    title: "Occupational & Physical Therapy / Speech & Audiology / Nutrition"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-12-07
+    fetched: 2026-12-10
+  - id: moe_therapist_olim
+    url: "https://meyda.education.gov.il/files/special/lows/therapist-olim.pdf"
+    title: "קליטת מטפלים עולים ממקצועות הבריאות וטיפול באמצעות אומנויות במערכת החינוך"
+    publisher: gov_education
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-10
+  - id: knesset_mmm_paramedical
+    url: "https://fs.knesset.gov.il/globaldocs/MMM/ab06615d-2f41-ec11-813b-00155d0824dc/2_ab06615d-2f41-ec11-813b-00155d0824dc_11_19535.pdf"
+    title: "דרישות ההשכלה לעיסוק במקצועות פארה-רפואיים במדינות שונות (Knesset Research and Information Center)"
+    publisher: knesset
+    kind: official
+    language: he
+    last_updated: 2022-11-08
+    fetched: 2026-12-10
+fact_sources:
+  applies_if: [law_health_professions, knesset_mmm_paramedical, moe_therapist_olim, nbn_allied_health_license]
+  timing: [law_health_professions, moh_tourist_affidavit, nbn_allied_health_license, nbn_allied_required_docs, moe_therapist_olim]
+  steps: [law_health_professions, regs_practical_training, regs_exam_procedures, regs_exam_subjects, moh_tourist_affidavit, moh_exam_appeal_procedure, moh_physio_exam_form, nbn_allied_health_license, nbn_allied_required_docs, nbn_therapy_main]
+  documents: [nbn_allied_required_docs]
+  cost: [regs_health_professions_fees, health_fees_regs]
+  where: [moh_tourist_affidavit, moh_exam_appeal_procedure, moh_physio_exam_form, nbn_therapy_main]
+  notes_if: [law_health_professions, regs_exam_procedures, moh_exam_appeal_procedure]
+# R1 (2026-12-10): applies_if and where meet the two-publisher rule. The notes below say
+# what is still missing; details in docs/research/r1/physiotherapist.md.
+notes_for_review:
+  - fact: timing
+    issue: "no source gives a time. Before aliyah: the tourist exam (Ministry affidavit + NBN) and NBN's note that a pre-aliyah applicant sends a passport copy; after aliyah: the certificate needs citizenship or residence (law sec. 8). The -365 to 365 day window is our placement"
+  - fact: steps
+    resolved: true
+    rule: law_wins
+    shown_in: steps
+    issue: "K1, exam languages: the exam-procedure regulations (reg. 4(a)) and the Ministry's physiotherapy exam form list six languages; NBN says the exam is currently offered in three, others may be available. The law text is followed"
+    values:
+      - { value: "Hebrew, Arabic, English, French, Russian or Spanish", source: regs_exam_procedures }
+      - { value: "currently Hebrew, English and Spanish; other languages may be available", source: nbn_allied_health_license }
+  - fact: steps
+    issue: "K2, deadline to ask to see a failed exam before appealing: the Ministry's appeal procedure (2019) says within 7 days of the results text message; the regulations (reg. 16A(b)) say within 14 days of the results notice. Both Ministry of Health; the step shows the earlier date (conservative rule) and a source note gives the later one. Owner: the regulation is law text, so law_wins could settle it on 14 days; kept open because the two are different steps' wording (review registration vs review request) and both are the same publisher"
+    values:
+      - { value: "register for the review within 7 days of the results text message", source: moh_exam_appeal_procedure }
+      - { value: "request the review within 14 days of the results notice", source: regs_exam_procedures }
+  - fact: steps
+    issue: "single source parts: file opening (questionnaire, certified copies, registered mail, translations) is NBN only (Ministry guide pages unfetchable, gov.il 403); degree recognition and exam subjects rest on law text only; the tourist pass valid 3 years and the 30-day return are on the Ministry affidavit only, and the Israeli lawyer requirement is NBN only; the appeal steps are Ministry of Health only (regulations and procedure, one publisher)"
+  - fact: documents
+    issue: "single publisher: NBN's required-documents page (English, shared by OT, PT, speech and dietetics); no law, Hebrew official or Hebrew Kol Zchut page lists the documents. Translation rules for physiotherapy files not found"
+  - fact: cost
+    issue: "single publisher (Ministry of Health regulations, two texts). The amounts are those on Wikisource as of March 2026 and change every 1 March with the price index: recheck after 2027-03-01"
+    values:
+      - { value: "exam 422 NIS; certificate application 417 NIS", source: health_fees_regs }

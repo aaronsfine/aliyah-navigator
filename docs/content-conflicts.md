@@ -31,7 +31,7 @@ the reader, a short sentence was added naming it.
   (`btl_report_not_working`, `btl_health_exemption_extension`), BTL-2, HEALTH-1, TAX-2
   (`tax_2026_israeli_income_exemption`, `tax_annual_return_self_employed`, `doc_tax_form_116ain`),
   TRANSPORT-1, TRANSPORT-2, TRANSPORT-4, EDU-1 (`edu_register_children_school`,
-  `edu_register_next_year`), EDU-2, HOUSING-2, WORK-3 (two notes), WORK-4, WORK-5, WORK-6, WORK-7, WORK-14, WORK-16, WORK-17 (V1),
+  `edu_register_next_year`), EDU-2, HOUSING-2, WORK-3 (two notes), WORK-4, WORK-5, WORK-6, WORK-7, WORK-14, WORK-16, WORK-17 (V1), WORK-19, WORK-20, WORK-21 (R1),
   BANK-1 (`banking_open_account`, `doc_teudat_oleh`).
 - Newer wins: ID-6 (`biometric_teudat_zehut`, `doc_teudat_zehut_sefach`), ID-10
   (`receive_arrival_documents`, `doc_temporary_teudat_zehut`), MOIA-1, MOIA-3/4, MOIA-5, MOIA-11,
@@ -46,7 +46,7 @@ the reader, a short sentence was added naming it.
   decision): ID-2, ID-5 (a legal reading, not a rule), ID-9 (undated page), MOIA-2, MOIA-6 to
   MOIA-10, BTL-3, BTL-4, HEALTH-2 to HEALTH-6, TAX-3, TAX-4, CUSTOMS-1 to CUSTOMS-6, TRANSPORT-3
   (single publisher), EDU-3, ARMY-1 to ARMY-7, ARMY-9 (owner decision, not a rule), HOUSING-1,
-  WORK-2, WORK-8, WORK-9, WORK-18 (WORK-1 settled by owner decision in T2).
+  WORK-2, WORK-8, WORK-9, WORK-18, WORK-22, WORK-23, WORK-24 (WORK-1 settled by owner decision in T2).
 
 Per owner decision, differences between health funds, municipalities or banks are not conflicts;
 they are in the last section. The ids in each entry ("Affects") are task and document ids in
@@ -788,6 +788,51 @@ the same day. Affects `housing_arnona_oleh_discount`, `housing_mortgage_eligibil
   questionnaire in the NBN nursing checklist say documents not in Hebrew or Arabic are translated
   by a qualified translator in Israel; the NBN nursing page says Hebrew or English if the originals
   are in English. Still open: no Ministry of Health text could be read.
+
+### WORK-19. Health licensing exams: languages [R1]
+- Values: Hebrew, Arabic, English, French, Russian or Spanish (Health Professions exam-procedure
+  regulations, 2025-09-29; the Ministry of Health physiotherapy exam form) vs Hebrew, English or
+  Spanish, others may be available (NBN, 2026-02-23).
+- Shown: the regulations' six languages. Settled `law_wins`.
+- Affects: `work_license_physiotherapist`, `work_license_occupational_therapist`,
+  `work_license_speech_therapist`, `work_license_allied_health` (open note there).
+
+### WORK-20. Speech therapists: proofs of Hebrew [R1]
+- Values: six proofs in the exam-procedure regulations (incl. a degree studied mostly in Hebrew;
+  a Ministry of Education ulpan at level Gimel) vs NBN's list with score cut-offs (bagrut 60, ulpan
+  Gimel 70), a "Ministry of Aliyah approved" ulpan and no Hebrew-degree route.
+- Shown: the regulations. Settled `law_wins`.
+- Affects: `work_license_speech_therapist`.
+
+### WORK-21. Dentists: exemption after a failed exam [R1]
+- Values: after failing you can still be exempted (from both parts after 5 more years of practice
+  since the last exam, or from the written part if you passed the practical) (dentists'
+  exemption regulations reg. 4(b), 2025-05-13) vs a failed exam makes you ineligible (NBN, both
+  dentist pages).
+- Shown: the regulation, naming NBN's line. Settled `law_wins`.
+- Affects: `work_license_dentist`.
+
+### WORK-22. Dentists: when the practical part is held [R1]
+- Values: within 30 days of being told you passed the written part (exam regulations reg. 13(d))
+  vs about a month later, or at a later session (NBN).
+- Shown: left out of the reader text. Open in `notes_for_review`.
+- Affects: `work_license_dentist`.
+
+### WORK-23. Pharmacists: where the license application goes [R1]
+- Values: through the district physician where you live (Pharmacists Regulations reg. 2(3)) vs
+  the Ministry of Health licensing division in Jerusalem (NBN, the IMAP checklist, the Ministry of
+  Health exam request form).
+- Shown: the licensing division. Not settled: the regulation looks out of date, but the ministry's
+  form covers only the exam request. Open; owner decision in `docs/blockers.md`.
+- Affects: `work_license_pharmacist`.
+
+### WORK-24. Physiotherapists: deadline to ask to see a failed exam [R1]
+- Values: within 7 days of the results text message (Ministry of Health appeal procedure, 2019)
+  vs within 14 days of the results notice (exam-procedure regulations reg. 16A(b)).
+- Shown: 7 days (the earlier date, per the deadline rule), with 14 days in a source note. Open:
+  the procedure text is kind law too, so law does not settle it; owner decision in
+  `docs/blockers.md`.
+- Affects: `work_license_physiotherapist`, `work_license_occupational_therapist` (same exam regulations and procedure; R1 review).
 
 ## Per-organization differences (not conflicts)
 

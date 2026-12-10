@@ -62,12 +62,22 @@
       "code": 200
     },
     {
+      "url": "https://fs.knesset.gov.il/25/Committees/25_ptv_5828441.doc",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://fs.knesset.gov.il/25/Committees/25_ptv_5926699.doc",
       "status": "ok",
       "code": 200
     },
     {
       "url": "https://fs.knesset.gov.il/25/law/25_lsr_4303082.pdf",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://fs.knesset.gov.il/globaldocs/MMM/ab06615d-2f41-ec11-813b-00155d0824dc/2_ab06615d-2f41-ec11-813b-00155d0824dc_11_19535.pdf",
       "status": "ok",
       "code": 200
     },
@@ -103,6 +113,11 @@
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%9E%D7%94%D7%A0%D7%93%D7%A1%D7%99%D7%9D_%D7%95%D7%94%D7%90%D7%93%D7%A8%D7%99%D7%9B%D7%9C%D7%99%D7%9D",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A1%D7%93%D7%A8%D7%AA_%D7%94%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%95%D7%AA_%D7%94%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA",
       "status": "ok",
       "code": 200
     },
@@ -172,7 +187,17 @@
       "code": 200
     },
     {
+      "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%94%D7%A8%D7%95%D7%A7%D7%97%D7%99%D7%9D",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%A8%D7%95%D7%A4%D7%90%D7%99_%D7%94%D7%A9%D7%99%D7%A0%D7%99%D7%99%D7%9D",
       "status": "ok",
       "code": 200
     },
@@ -183,6 +208,11 @@
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%A6%D7%95_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_(%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%9E%D7%A1_%D7%A2%D7%9C_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_%D7%9E%D7%A8%D7%99%D7%91%D7%99%D7%AA_%D7%A2%D7%9C_%D7%A4%D7%99%D7%A7%D7%93%D7%95%D7%9F_%D7%91%D7%9E%D7%98%D7%91%D7%A2_%D7%97%D7%95%D7%A5)",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA",
       "status": "ok",
       "code": 200
     },
@@ -212,12 +242,47 @@
       "code": 200
     },
     {
+      "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A1%D7%93%D7%A8%D7%AA_%D7%94%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%95%D7%AA_%D7%94%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_(%D7%90%D7%92%D7%A8%D7%95%D7%AA)",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A1%D7%93%D7%A8%D7%AA_%D7%94%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%95%D7%AA_%D7%94%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_(%D7%94%D7%9B%D7%A9%D7%A8%D7%94_%D7%9E%D7%A2%D7%A9%D7%99%D7%AA)",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A1%D7%93%D7%A8%D7%AA_%D7%94%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%95%D7%AA_%D7%94%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_(%D7%A0%D7%95%D7%A9%D7%90%D7%99_%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%AA)",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A1%D7%93%D7%A8%D7%AA_%D7%94%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%95%D7%AA_%D7%94%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_(%D7%A1%D7%93%D7%A8%D7%99_%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%AA)",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A2%D7%95%D7%91%D7%93%D7%99%D7%9D_%D7%94%D7%A1%D7%95%D7%A6%D7%99%D7%90%D7%9C%D7%99%D7%99%D7%9D_(%D7%9B%D7%9C%D7%9C%D7%99%D7%9D_%D7%91%D7%93%D7%91%D7%A8_%D7%93%D7%A8%D7%9B%D7%99_%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%91%D7%A4%D7%A0%D7%A7%D7%A1_%D7%94%D7%A2%D7%95%D7%91%D7%93%D7%99%D7%9D_%D7%94%D7%A1%D7%95%D7%A6%D7%99%D7%90%D7%9C%D7%99%D7%99%D7%9D)",
       "status": "ok",
       "code": 200
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A8%D7%95%D7%A4%D7%90%D7%99%D7%9D_(%D7%AA%D7%A0%D7%90%D7%99%D7%9D_%D7%9C%D7%9E%D7%AA%D7%9F_%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%97%D7%95%D7%91%D7%AA_%D7%91%D7%97%D7%99%D7%A0%D7%94)",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A8%D7%95%D7%A7%D7%97%D7%99%D7%9D",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A8%D7%95%D7%A7%D7%97%D7%99%D7%9D_(%D7%91%D7%97%D7%99%D7%A0%D7%AA_%D7%A8%D7%99%D7%A9%D7%95%D7%99)",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A8%D7%95%D7%A7%D7%97%D7%99%D7%9D_(%D7%AA%D7%A0%D7%90%D7%99%D7%9D_%D7%9C%D7%9E%D7%AA%D7%9F_%D7%A8%D7%99%D7%A9%D7%99%D7%95%D7%9F)",
       "status": "ok",
       "code": 200
     },
@@ -257,7 +322,22 @@
       "code": 200
     },
     {
+      "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%A8%D7%95%D7%A4%D7%90%D7%99_%D7%94%D7%A9%D7%99%D7%A0%D7%99%D7%99%D7%9D_(%D7%91%D7%97%D7%99%D7%A0%D7%AA_%D7%A8%D7%99%D7%A9%D7%95%D7%99)",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%A8%D7%95%D7%A4%D7%90%D7%99_%D7%94%D7%A9%D7%99%D7%A0%D7%99%D7%99%D7%9D_(%D7%AA%D7%A0%D7%90%D7%99%D7%9D_%D7%9C%D7%9E%D7%AA%D7%9F_%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%97%D7%95%D7%91%D7%AA_%D7%91%D7%97%D7%99%D7%A0%D7%94)",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://meyda.education.gov.il/files/MinhalPedagogy/amchi/rishumganeytaspah.pdf",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://meyda.education.gov.il/files/PortalOvdeyHoraa/POH/Education/health_license_request.pdf",
       "status": "ok",
       "code": 200
     },
@@ -273,6 +353,11 @@
     },
     {
       "url": "https://meyda.education.gov.il/files/PortalTalmidim/appeal-proc-div-evaluation-deg.pdf",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://meyda.education.gov.il/files/special/lows/therapist-olim.pdf",
       "status": "ok",
       "code": 200
     },
@@ -522,6 +607,16 @@
       "code": 200
     },
     {
+      "url": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/professions-licensing-files-a2626_bakasha_rok/he/subjects_medical-professions-licensing_forms_a2626_bakasha_rok.doc",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/professions-licensing-files-tourist-statement/he/subjects_medical-professions-licensing_files_tourist-statement.pdf",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://www.gov.il/BlobFolder/generalpage/educationalrequirementsarchitects/he/prof-licensure_fromregistrationtolicensing.pdf",
       "status": "ok",
       "code": 200
@@ -582,6 +677,11 @@
       "code": 200
     },
     {
+      "url": "https://www.gov.il/BlobFolder/policy/arar/he/subjects_medical-professions-licensing_files_arar_100822.pdf",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://www.gov.il/BlobFolder/policy/nd251-2026/he/files_circulars_nd_nd251-2026.pdf",
       "status": "ok",
       "code": 200
@@ -593,6 +693,11 @@
     },
     {
       "url": "https://www.gov.il/BlobFolder/policy/procedure_changes_to_personal_status_married_divorced_widowed/he/2.11.0001.pdf",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.gov.il/BlobFolder/reports/moh-services-2026/he/files_publications_units_freedom_of_information_moh-services-2026.pdf",
       "status": "ok",
       "code": 200
     },
@@ -687,6 +792,11 @@
       "code": 403
     },
     {
+      "url": "https://www.gov.il/he/service/registration-of-social-workers-new",
+      "status": "blocked",
+      "code": 403
+    },
+    {
       "url": "https://www.gov.il/he/service/request_for_israeli_biometric_travel_document",
       "status": "blocked",
       "code": 403
@@ -717,7 +827,22 @@
       "code": 200
     },
     {
+      "url": "https://www.imap.org.il/wp-content/uploads/2025/11/Document-Checklist_Occupational-Therapy-19-11-25.pdf",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.imap.org.il/wp-content/uploads/2026/05/Document-Checklist_Pharmacy-DIGITAL.pdf",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://www.imap.org.il/wp-content/uploads/2026/05/Document-Checklist_Physicians_Digital.pdf",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.imap.org.il/wp-content/uploads/2026/11/Document_Checklist_Speech_Therapy_and_Audiology_LETTER_compressed-1.pdf",
       "status": "ok",
       "code": 200
     },
@@ -1235,7 +1360,37 @@
       "code": 200
     },
     {
+      "url": "https://www.nbn.org.il/life-in-israel/employment/professions-index/allied-health-professions/ot-required-docs/",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.nbn.org.il/life-in-israel/employment/professions-index/allied-health-professions/therapy_main/",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.nbn.org.il/life-in-israel/employment/professions-index/allied-health-professions/therapy/",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.nbn.org.il/life-in-israel/employment/professions-index/allied-health-professions/therapy/hebrew/",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://www.nbn.org.il/life-in-israel/employment/professions-index/allied-health-professions/therapy/obtaining-license/",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.nbn.org.il/life-in-israel/employment/professions-index/allied-health-professions/therapy/ot-required-docs/",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.nbn.org.il/life-in-israel/employment/professions-index/allied-health-professions/therapy/therapy_main/",
       "status": "ok",
       "code": 200
     },
@@ -1255,12 +1410,37 @@
       "code": 200
     },
     {
+      "url": "https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/dentists-2/",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/licensing-exam/",
       "status": "ok",
       "code": 200
     },
     {
+      "url": "https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/licensing-process/",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/nurse/",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/pharmacy/hebrew-knowledge-pharma/",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/pharmacy/licensing-exam-pharma/",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/pharmacy/licensing-process-pharma/",
       "status": "ok",
       "code": 200
     },
@@ -1495,19 +1675,29 @@
       "code": 200
     },
     {
+      "url": "https://www.nbn.org.il/wp-content/uploads/2023/11/subjects_medical-professions-licensing_forms_a2624_bakasha_phis.doc",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.nbn.org.il/wp-content/uploads/2025/06/Document-Checklist_Dentists.pdf",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://www.nbn.org.il/your-first-steps-after-making-aliyah/",
       "status": "ok",
       "code": 200
     },
     {
       "url": "https://www.nite.org.il/other-tests/hebrew-proficiency-tests/",
-      "status": "ok",
-      "code": 200
+      "status": "error",
+      "detail": "timeout"
     },
     {
       "url": "https://www.nite.org.il/two-domain-psychometric-entrance-test/registration-procedures/",
-      "status": "ok",
-      "code": 200
+      "status": "error",
+      "detail": "timeout"
     },
     {
       "url": "https://www.odata.org.il/dataset/af5291a3-98aa-4649-ace2-2e4109485d8f/resource/8e10e53e-1c11-4e0e-8349-eb76c3c0e6a2/download/2.18.0001.pdf",

@@ -19,9 +19,9 @@ How to read the tables:
   stated; if the writer keeps that detail, the task is `unverified`.
 - **Questions** lists the question ids the rules need (existing or proposed).
 
-Totals: **85 tasks** (all `unverified` in `npm run validate` on 2026-12-10) and **32 documents**
+Totals: **90 tasks** (all `unverified` in `npm run validate` on 2026-12-10) and **32 documents**
 (2 `source_checked`, 30 `unverified`). The C1 plan expected 80 tasks and 31 documents; C2 added
-one task and one document; Q1 added `work_license_general`.
+one task and one document; Q1 added `work_license_general`; R1 added five health-licensing tasks.
 
 ## Reconciliations (duplicates across notes)
 
@@ -143,6 +143,11 @@ one task and one document; Q1 added `work_license_general`.
 | `work_teaching_license` | Get an Israeli teaching licence | Olim teachers | work: work_teaching_license | gov_education, nbn, shivat_zion, knesset | unverified (C2: Shivat Zion added; WORK-11 open; C3: English-license and kindergarten notes, single source each): most steps from Ministry of Education documents only (one publisher); translation conflict (C1); 2017 booklet stale | regulated_profession |
 | `work_teacher_seniority_recognition` | Have your teaching years abroad counted for your salary | Olim teachers | teacher-licensing: F11 | gov_education, nbn, knesset | unverified (C2 draft): steps, certificate rules and timing from the Ministry of Education only; translation conflict C1 | regulated_profession |
 | `work_license_general` | Find out how to get your Israeli professional license | Olim in a licensed profession with no task of its own | gov-il-pass-4 (owner's browser read) | gov_aliyah, kol_zchut | unverified (Q1 draft): licensing bodies from one publisher; no document list (ask the licensing body) | regulated_profession |
+| `work_license_dentist` | Get an Israeli dentistry license | Olim who choose dentist | r1/dentist.md | knesset, gov_health, gov_aliyah, nbn, kol_zchut | unverified (R1 draft): placement window; single-publisher facts behind gov.il 403s | regulated_profession |
+| `work_license_pharmacist` | Get an Israeli pharmacist license | Olim who choose pharmacist | r1/pharmacist.md | knesset, gov_health, gov_aliyah, nbn, kol_zchut | unverified (R1 draft): placement window; single-publisher facts behind gov.il 403s | regulated_profession |
+| `work_license_physiotherapist` | Get an Israeli physiotherapy license | Olim who choose physiotherapist | r1/physiotherapist.md | knesset, gov_health, gov_education, nbn | unverified (R1 draft): placement window; single-publisher facts behind gov.il 403s | regulated_profession |
+| `work_license_occupational_therapist` | Get an Israeli occupational therapy certificate | Olim who choose occupational therapist | r1/occupational-therapist.md | knesset, gov_health, gov_education, nbn | unverified (R1 draft): placement window; single-publisher facts behind gov.il 403s | regulated_profession |
+| `work_license_speech_therapist` | Get an Israeli license as a speech therapist | Olim who choose speech therapist | r1/speech-therapist.md | knesset, gov_health, gov_education, nbn | unverified (R1 draft): placement window; single-publisher facts behind gov.il 403s | regulated_profession |
 
 ### family
 

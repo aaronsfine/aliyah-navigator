@@ -1,0 +1,177 @@
+# R1 draft (2026-12-10). Facts and conflicts: docs/research/r1/pharmacist.md (F1-F15, P1-P4).
+id: work_license_pharmacist
+title: { en: "Get an Israeli pharmacist license" }
+category: work
+summary: { en: "To work as a pharmacist in Israel you need a license from the Ministry of Health. If you hold a valid license abroad and have worked as a pharmacist there in recent years, you sit only a short exam on Israeli pharmacy law instead of the full licensing exam. Either way, you then work in an Israeli pharmacy under supervision before you get the permanent license." }
+steps:
+  - { en: "Check that your studies count: you need at least three academic years of pharmacy at a recognized university or school and a recognized diploma, plus a high-school matriculation certificate or a recognized equivalent. The license itself is given to Israeli citizens and permanent residents." }
+  - { en: "Check whether you can skip the full licensing exam. You can if you hold a valid license or certificate to practice pharmacy abroad, you worked as a pharmacist there legally for at least 3 of the 4 years before you apply, and you have never failed the Israeli licensing exam. You then sit only the exam on Israeli pharmacy law and work one year in Israel under supervision. If you worked abroad for 2 to 3 of the last 3 years, the supervised work is 2 years." }
+  - { en: "Supervised work counts only in a pharmacy the Ministry of Health approved in advance, full time (at least 124 hours a month), with a licensed pharmacist who has at least 5 years of Israeli experience, is not your relative, is present while you work, and recommends you at the end. A one-year requirement can be spread over up to 18 months, a two-year requirement over up to 3 years." }
+  - { en: "If you don't qualify, sit the full licensing exam. It is a written exam held twice a year on pharmaceutical sciences, pharmacy law, basic sciences, disease processes and drug therapy, and pharmacology; the pass mark is 60%. Ask to sit it at least 60 days before the exam date. You can choose Hebrew, Arabic, English, Spanish, French or Russian; ask for a translated exam at least 60 days ahead. Results come within 45 days; with a score of 50 to 59 you can appeal within 10 days of viewing your exam. After you pass, you work a year under supervision on a temporary license before the permanent one." }
+  - { en: "Open your file: send the health-professions questionnaire (English is fine; add your name in Hebrew letters and an Israeli address and phone number), the request to sit the exam (mark the pharmacy-law box if you qualify for the short route), a copy of your ID or passport, and certified copies of your diploma, transcript with course descriptions, dates of studies, a letter that your studies were in person, your internship or work record, your valid license and proof of your work history. Send each as a certified copy plus a plain photocopy, by registered mail. Keep your originals." }
+  - { en: "Copies can be certified in three ways: notarized abroad with an apostille, by an Israeli notary, or by an Israeli consulate. Ask your licensing board abroad to send your certificate of good standing directly to the Ministry of Health." }
+  - { en: "No source we read says which documents need a Hebrew translation, so ask the Ministry of Health licensing division before you translate anything." }
+  - { en: "For the permanent license the ministry needs an Israel Police certificate of your criminal record (or that you have none); if you don't send it, the licensing division asks the police itself." }
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - { in: [pharmacist, { var: regulated_profession }] }
+priority: important
+timing:
+  anchor: arrival
+  # The exam can be taken before aliyah or as a tourist (IMAP checklist, NBN); the license needs
+  # citizenship or permanent residence (Pharmacists Regulations reg. 2). No source gives a time:
+  # the -365 to 365 day window is our placement.
+  offset_days: { from: -365, to: 365 }
+  hard_deadline: false
+requires: []
+documents: [doc_foreign_degree_verified_copies, doc_foreign_license_good_standing, doc_professional_experience_letters]
+where:
+  office: { en: "Ministry of Health, medical professions licensing division, 39 Yirmiyahu St., Jerusalem (by registered mail)" }
+cost: { en: "License fee (amounts as of March 2026; they change each March): NIS 520 for the permanent license and NIS 477 for a temporary license or each renewal. Ask the Ministry of Health what the exam costs; the Ministry of Aliyah refunds part of it (see the prep-course step)." }
+notes_if:
+  - when: true
+    text: { en: "No Hebrew exam is required for the license, but you need working Hebrew: Ministry of Health officials and hospital pharmacies say pharmacists must talk with patients and read records in Hebrew, and internship approvals ask for it. Take ulpan; the Ministry of Aliyah sometimes runs a medical ulpan." }
+  - when: true
+    text: { en: "The Ministry of Aliyah runs a free prep course for the licensing exam, twice a year for about 6 months, for olim who arrived in the last 10 years and were told by the Ministry of Health to sit the exam (see the prep-course step)." }
+  - when: true
+    text: { en: "You can retake a failed exam, but the ministry may refuse after 10 failures or once 10 years have passed since you finished your studies." }
+historical_dates: ["March 2026"]
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: pharmacists_ordinance
+    url: "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%94%D7%A8%D7%95%D7%A7%D7%97%D7%99%D7%9D"
+    title: "Pharmacists Ordinance [New Version] 1981, secs. 2-5B"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-09-15
+    fetched: 2026-12-10
+  - id: pharmacists_regs
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A8%D7%95%D7%A7%D7%97%D7%99%D7%9D"
+    title: "Pharmacists Regulations, regs. 2-3"
+    publisher: gov_health
+    kind: law
+    language: he
+    last_updated: 2025-11-27
+    fetched: 2026-12-10
+  - id: pharmacists_exam_regs
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A8%D7%95%D7%A7%D7%97%D7%99%D7%9D_(%D7%91%D7%97%D7%99%D7%A0%D7%AA_%D7%A8%D7%99%D7%A9%D7%95%D7%99)"
+    title: "Pharmacists Regulations (licensing exam) 2013"
+    publisher: gov_health
+    kind: law
+    language: he
+    last_updated: 2025-05-13
+    fetched: 2026-12-10
+  - id: pharmacists_license_conditions_regs
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A8%D7%95%D7%A7%D7%97%D7%99%D7%9D_(%D7%AA%D7%A0%D7%90%D7%99%D7%9D_%D7%9C%D7%9E%D7%AA%D7%9F_%D7%A8%D7%99%D7%A9%D7%99%D7%95%D7%9F)"
+    title: "Pharmacists Regulations (conditions for a license) 2017"
+    publisher: gov_health
+    kind: law
+    language: he
+    last_updated: 2025-05-13
+    fetched: 2026-12-10
+  - id: health_fees_regs
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA"
+    title: "Health Fees Regulations 1989, second schedule item 7"
+    publisher: gov_health
+    kind: law
+    language: he
+    last_updated: 2026-08-12
+    fetched: 2026-12-10
+  - id: moh_exam_request_form
+    url: "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/professions-licensing-files-a2626_bakasha_rok/he/subjects_medical-professions-licensing_forms_a2626_bakasha_rok.doc"
+    title: "בקשה להבחן בבחינה הממשלתית ברוקחות"
+    publisher: gov_health
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-10
+  - id: knesset_aliyah_committee_2025_02_04
+    url: "https://fs.knesset.gov.il/25/Committees/25_ptv_5828441.doc"
+    title: "Aliyah, Absorption and Diaspora Committee, protocol 261: pharmacy licenses for new olim"
+    publisher: knesset
+    kind: official
+    language: he
+    last_updated: 2025-02-04
+    fetched: 2026-12-10
+  - id: gov_aliyah_regulated_professions
+    # Read in a browser by the owner on 2026-12-10 (docs/research/gov-il-pass-4.md).
+    url: "https://www.gov.il/he/pages/regulated_professions"
+    title: "Regulated professions for olim (Ministry of Aliyah, Hebrew)"
+    publisher: gov_aliyah
+    kind: official
+    language: he
+    last_updated: 2026-10-19
+    fetched: 2026-12-10
+  - id: nbn_pharmacy_licensing
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/pharmacy/licensing-process-pharma/"
+    title: "Licensing Process (Pharmacist)"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-12-07
+    fetched: 2026-12-10
+  - id: nbn_pharmacy_exam
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/pharmacy/licensing-exam-pharma/"
+    title: "Exception from the full Licensing Exam"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2025-08-25
+    fetched: 2026-12-10
+  - id: nbn_pharmacy_hebrew
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/pharmacy/hebrew-knowledge-pharma/"
+    title: "Hebrew Knowledge"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: null
+    fetched: 2026-12-10
+  - id: nbn_imap_pharmacy_checklist
+    url: "https://www.imap.org.il/wp-content/uploads/2026/05/Document-Checklist_Pharmacy-DIGITAL.pdf"
+    title: "Pharmacy required documents (IMAP checklist)"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-05-20
+    fetched: 2026-12-10
+  - id: kz_prep_pharmacy
+    url: "https://www.kolzchut.org.il/he/%D7%A7%D7%95%D7%A8%D7%A1_%D7%94%D7%9B%D7%A0%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%9C%D7%A7%D7%A8%D7%90%D7%AA_%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%AA_%D7%94%D7%A8%D7%99%D7%A9%D7%95%D7%99_%D7%94%D7%9E%D7%9E%D7%A9%D7%9C%D7%AA%D7%99%D7%95%D7%AA_%D7%91%D7%A8%D7%95%D7%A7%D7%97%D7%95%D7%AA"
+    title: "קורס הכנה לעולים לקראת בחינות הרישוי הממשלתיות ברוקחות"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-08-14
+    fetched: 2026-12-10
+fact_sources:
+  applies_if: [pharmacists_ordinance, pharmacists_regs, gov_aliyah_regulated_professions, nbn_pharmacy_licensing]
+  timing: [pharmacists_regs, nbn_imap_pharmacy_checklist, nbn_pharmacy_licensing]
+  steps: [pharmacists_ordinance, pharmacists_regs, pharmacists_license_conditions_regs, pharmacists_exam_regs, moh_exam_request_form, knesset_aliyah_committee_2025_02_04, nbn_pharmacy_licensing, nbn_pharmacy_exam, nbn_imap_pharmacy_checklist]
+  documents: [pharmacists_regs, pharmacists_license_conditions_regs, nbn_pharmacy_licensing, nbn_pharmacy_exam, nbn_imap_pharmacy_checklist]
+  where: [moh_exam_request_form, nbn_pharmacy_licensing, nbn_imap_pharmacy_checklist]
+  cost: [health_fees_regs, nbn_pharmacy_exam]
+  notes_if: [knesset_aliyah_committee_2025_02_04, nbn_pharmacy_hebrew, kz_prep_pharmacy, pharmacists_exam_regs]
+notes_for_review:
+  - fact: notes_if
+    issue: "R1 review: the physio, OT and speech drafts show the Ministry of Health tourist affidavit's rules (return it 30 days before the exam; a tourist's pass counts for 3 years without citizenship or residence). The affidavit may cover every government licensing exam, but its Hebrew text could not be extracted for this task, so the rule is not shown here. Re-read the affidavit and add it if it covers this exam"
+  - fact: timing
+    issue: "no source gives a time. The exam before aliyah or as a tourist is NBN/IMAP only (the Ministry of Health tourist affidavit PDF loaded but its Hebrew text could not be read); the license needs citizenship or permanent residence (Pharmacists Regulations reg. 2(2)). The -365 to 365 day window is our placement"
+  - fact: steps
+    issue: "the two routes, supervision rules and exam rules rest on law text (ordinance sec. 5A, conditions regulations 2017, exam regulations 2013) and agree with NBN. Single publisher or gaps: the file-opening details (two copies, the three certification options, in-person letter, Hebrew-letter name) and the police certificate are NBN/IMAP only; the temporary license plus a year of supervision after passing the full exam rests on a Ministry of Health official in the Knesset committee and NBN, not on law text read; no source gives a translation rule (the step says to ask); the Ministry of Health pharmacist guide on gov.il (licensing-medical-pharmacy) answers 403"
+  - fact: steps
+    issue: "the general Pharmacists Regulations (reg. 2(2)(a)) also require age 21; no other source mentions it and the 2002 Freedom of Occupation (age, residence) amending law was not read, so the age is left out of the text"
+  - fact: documents
+    issue: "degree copies and work-history proof rest on the regulations (reg. 2(3); conditions regs reg. 2) and NBN/IMAP; the good-standing letter sent directly by the board is NBN/IMAP only"
+  - fact: where
+    issue: "sources disagree (P1): the Ministry of Health exam request form, NBN and IMAP send everything to the licensing division in Jerusalem; the general Pharmacists Regulations reg. 2(3) say the license application goes through the district physician where you live. The regulation looks out of date, but the form only covers the exam request; owner to decide"
+    values:
+      - { value: "by registered mail to the Ministry of Health licensing division, 39 Yirmiyahu St., Jerusalem", source: nbn_pharmacy_licensing }
+      - { value: "exam request sent to the head of the licensing division, 39 Yirmiyahu St., P.O.B. 1176, Jerusalem", source: moh_exam_request_form }
+      - { value: "license application filed through the district physician of the applicant's area", source: pharmacists_regs }
+  - fact: cost
+    issue: "single publisher: license fees NIS 520 and NIS 477 are in the Health Fees Regulations only (amounts updated to March 2026; they change each year); the exam fee was not found. The Ministry of Aliyah exam-fee refund is NBN only (and in moia_licensing_exam_prep)"
+  - fact: notes_if
+    issue: "the Hebrew note rests on the Knesset committee protocol (chair: no Hebrew exam for a pharmacist license; Ministry of Health and hospital pharmacy officials on Hebrew in practice) and NBN; the law texts read list no Hebrew condition. The prep-course note is Kol Zchut only (as in moia_licensing_exam_prep). The retake limit is law text (exam regs reg. 11)"

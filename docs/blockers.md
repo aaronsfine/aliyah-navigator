@@ -47,6 +47,27 @@ decision. Each entry: the item, what blocks it, what was tried, what is needed.
   changed status in Israel. Decide whether to keep the arrival anchor with a note, or leave it
   open (it is an open note on `work_license_lawyer`).
 
+### R1: owner decisions from the health-licensing drafts
+
+The five R1 drafts (`work_license_dentist`, `_pharmacist`, `_physiotherapist`,
+`_occupational_therapist`, `_speech_therapist`) are unverified; notes in `docs/research/r1/`.
+Decisions that would change them:
+- **Fees.** The amounts (e.g. exam NIS 422, application NIS 417; dentists' exams NIS 414/848;
+  pharmacists' license NIS 520) rest on the Health Fees Regulations only and change every 1 March.
+  Shown now for dentists, pharmacists, physiotherapists and speech therapists; the OT draft leaves
+  them out. Show them everywhere (with the March update said), or nowhere?
+- **WORK-23 (pharmacists):** accept the Jerusalem licensing division as "where", though the
+  Pharmacists Regulations still name the district physician?
+- **WORK-24 (physiotherapists and occupational therapists):** the 7-day (procedure) or 14-day (regulations) deadline to ask to
+  see a failed exam. The step shows 7 days, per the deadline rule.
+- **Pharmacists' minimum age 21** is in the regulations only; it is left out of the reader text.
+- **NBN-only steps** (an Israeli lawyer signs the tourist affidavit; extra exam time for olim
+  within 7 years; no online degrees; dentists' permanent license after a year on a temporary one):
+  shown now with NBN named. Keep them?
+- **Schools:** the Ministry of Education has separate rules for therapists who work in schools
+  (courses, subsidized hours). A separate task, or leave it out?
+- The timing window (-365 to 365 days) is our placement, as in V1.
+
 ## Blocked items
 
 None.

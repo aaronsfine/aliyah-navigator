@@ -44,15 +44,15 @@ Sorted by priority. The licensing body is as L2 names it (L1 for the two 2023-on
 | Engineers (B.Sc./M.Sc.) and architects | Ministry of Labor | `engineer_or_architect` | full (`work_license_engineer_architect`) | 4 | 3 | 4 | 3.65 |
 | Lawyers | Israel Bar Association | `lawyer` | full (`work_license_lawyer`, exam prep) | 3 | 4 | 4 | 3.6 |
 | Psychologists | Ministry of Health | `psychologist` | full (`work_license_psychologist`) | 3 | 4 | 4 | 3.6 |
-| Physiotherapists | Ministry of Health | `allied_health` | partial (shared allied-health task) | 3 | 4 | 4 | 3.6 |
+| Physiotherapists | Ministry of Health | `physiotherapist` (Q1) | partial: own draft task (R1), unverified | 3 | 4 | 4 | 3.6 |
 | CPAs (CPA Council) | Ministry of Justice | `accountant` | full (`work_license_cpa`, exam prep) | 3 | 4 | 4 | 3.6 |
-| Occupational therapists | Ministry of Health | `allied_health` | partial (shared allied-health task) | 3 | 4 | 3 | 3.35 |
-| Speech therapists | Ministry of Health | `allied_health` | partial (shared allied-health task) | 3 | 4 | 3 | 3.35 |
-| Dentists | Ministry of Health | `dentist` | partial (shared allied-health task, exam prep) | 2 | 5 | 3 | 3.3 |
+| Occupational therapists | Ministry of Health | `occupational_therapist` (Q1) | partial: own draft task (R1), unverified | 3 | 4 | 3 | 3.35 |
+| Speech therapists | Ministry of Health | `speech_therapist` (Q1) | partial: own draft task (R1), unverified | 3 | 4 | 3 | 3.35 |
+| Dentists | Ministry of Health | `dentist` | partial: own draft task (R1), exam prep; unverified | 2 | 5 | 3 | 3.3 |
 | Practical engineers and technicians | Ministry of Labor | `other_regulated` | partial (document refund only) | 3 | 3 | 3 | 3.0 |
 | Social workers | Ministry of Welfare | `social_worker` | full (`work_license_social_worker`) | 3 | 3 | 3 | 3.0 |
 | Pension advisers, insurance agents and pension marketers | Ministry of Finance | `other_regulated` | partial (document refund only) | 2 | 4 | 3 | 2.95 |
-| Pharmacists | Ministry of Health | `pharmacist` | partial (shared allied-health task, exam prep) | 2 | 4 | 3 | 2.95 |
+| Pharmacists | Ministry of Health | `pharmacist` | partial: own draft task (R1), exam prep; unverified | 2 | 4 | 3 | 2.95 |
 | Electricians | Ministry of Labor | `other_regulated` | partial (document refund only) | 2 | 4 | 3 | 2.95 |
 | Investment advisers, investment marketers and portfolio managers | Ministry of Finance | `other_regulated` | partial (document refund only) | 2 | 4 | 2 | 2.7 |
 | Medical imaging (radiographers) | Ministry of Health | `allied_health` (our assumption) | partial (only the general Ministry of Health step and the document refund; not named in the shared task) | 2 | 4 | 2 | 2.7 |

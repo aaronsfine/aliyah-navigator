@@ -1317,6 +1317,156 @@ merged into the per-publisher lists above; the counts above are from before V1.
   official, he; last updated: 2026-03-14; fetched: 2026-12-10; archived from <https://www.gov.il/he/service/registration-of-social-workers-new>  
   Used by: `work_license_social_worker`
 
+### Added in R1 (2026-12-10)
+
+Sources added by the R1 research (dentists, pharmacists, physiotherapists, occupational and
+speech therapists; notes in `docs/research/r1/`). Not yet merged into the per-publisher lists.
+
+- **Dentists Ordinance [New Version] 1979, secs. 6, 20-22A** (`knesset`)  
+  <https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%A8%D7%95%D7%A4%D7%90%D7%99_%D7%94%D7%A9%D7%99%D7%A0%D7%99%D7%99%D7%9D>  
+  law, he; last updated: 2026-03-09; fetched: 2026-12-10  
+  Used by: `work_license_dentist`
+- **Dentists Regulations (licensing exam) 1992** (`gov_health`)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%A8%D7%95%D7%A4%D7%90%D7%99_%D7%94%D7%A9%D7%99%D7%A0%D7%99%D7%99%D7%9D_(%D7%91%D7%97%D7%99%D7%A0%D7%AA_%D7%A8%D7%99%D7%A9%D7%95%D7%99)>  
+  law, he; last updated: 2025-05-13; fetched: 2026-12-10  
+  Used by: `work_license_dentist`
+- **Dentists Regulations (conditions for exemption from the exam) 2016** (`gov_health`)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%A8%D7%95%D7%A4%D7%90%D7%99_%D7%94%D7%A9%D7%99%D7%A0%D7%99%D7%99%D7%9D_(%D7%AA%D7%A0%D7%90%D7%99%D7%9D_%D7%9C%D7%9E%D7%AA%D7%9F_%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%97%D7%95%D7%91%D7%AA_%D7%91%D7%97%D7%99%D7%A0%D7%94)>  
+  law, he; last updated: 2025-05-13; fetched: 2026-12-10  
+  Used by: `work_license_dentist`
+- **Health Fees Regulations 1989, second schedule items 9-10** (`gov_health`)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA>  
+  law, he; last updated: 2026-08-12; fetched: 2026-12-10  
+  Used by: `work_license_dentist`, `work_license_occupational_therapist`, `work_license_pharmacist`, `work_license_physiotherapist`, `work_license_speech_therapist`
+- **Ministry of Health, medical professions licensing: affidavit for exam candidates staying as tourists** (`gov_health`)  
+  <https://www.gov.il/BlobFolder/dynamiccollectorresultitem/professions-licensing-files-tourist-statement/he/subjects_medical-professions-licensing_files_tourist-statement.pdf>  
+  official, he; last updated: 2024-06-17; fetched: 2026-12-10  
+  Used by: `work_license_dentist`, `work_license_occupational_therapist`, `work_license_physiotherapist`, `work_license_speech_therapist`
+- **Dentists** (`nbn`)  
+  <https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/dentists-2/>  
+  organization, en; last updated: 2026-07-01; fetched: 2026-12-10  
+  Used by: `work_license_dentist`
+- **Licensing Process (dentists)** (`nbn`)  
+  <https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/licensing-process/>  
+  organization, en; last updated: 2025-10-19; fetched: 2026-12-10  
+  Used by: `work_license_dentist`
+- **Required Documents - Dentistry (NBN checklist)** (`nbn`)  
+  <https://www.nbn.org.il/wp-content/uploads/2025/06/Document-Checklist_Dentists.pdf>  
+  organization, en; last updated: 2025-06-17; fetched: 2026-12-10  
+  Used by: `work_license_dentist`
+- **Pharmacists Ordinance [New Version] 1981, secs. 2-5B** (`knesset`)  
+  <https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%94%D7%A8%D7%95%D7%A7%D7%97%D7%99%D7%9D>  
+  law, he; last updated: 2026-09-15; fetched: 2026-12-10  
+  Used by: `work_license_pharmacist`
+- **Pharmacists Regulations, regs. 2-3** (`gov_health`)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A8%D7%95%D7%A7%D7%97%D7%99%D7%9D>  
+  law, he; last updated: 2025-11-27; fetched: 2026-12-10  
+  Used by: `work_license_pharmacist`
+- **Pharmacists Regulations (licensing exam) 2013** (`gov_health`)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A8%D7%95%D7%A7%D7%97%D7%99%D7%9D_(%D7%91%D7%97%D7%99%D7%A0%D7%AA_%D7%A8%D7%99%D7%A9%D7%95%D7%99)>  
+  law, he; last updated: 2025-05-13; fetched: 2026-12-10  
+  Used by: `work_license_pharmacist`
+- **Pharmacists Regulations (conditions for a license) 2017** (`gov_health`)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A8%D7%95%D7%A7%D7%97%D7%99%D7%9D_(%D7%AA%D7%A0%D7%90%D7%99%D7%9D_%D7%9C%D7%9E%D7%AA%D7%9F_%D7%A8%D7%99%D7%A9%D7%99%D7%95%D7%9F)>  
+  law, he; last updated: 2025-05-13; fetched: 2026-12-10  
+  Used by: `work_license_pharmacist`
+- **בקשה להבחן בבחינה הממשלתית ברוקחות** (`gov_health`)  
+  <https://www.gov.il/BlobFolder/dynamiccollectorresultitem/professions-licensing-files-a2626_bakasha_rok/he/subjects_medical-professions-licensing_forms_a2626_bakasha_rok.doc>  
+  official, he; last updated: not shown; fetched: 2026-12-10  
+  Used by: `work_license_pharmacist`
+- **Aliyah, Absorption and Diaspora Committee, protocol 261: pharmacy licenses for new olim** (`knesset`)  
+  <https://fs.knesset.gov.il/25/Committees/25_ptv_5828441.doc>  
+  official, he; last updated: 2025-02-04; fetched: 2026-12-10  
+  Used by: `work_license_pharmacist`
+- **Licensing Process (Pharmacist)** (`nbn`)  
+  <https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/pharmacy/licensing-process-pharma/>  
+  organization, en; last updated: 2026-12-07; fetched: 2026-12-10  
+  Used by: `work_license_pharmacist`
+- **Exception from the full Licensing Exam** (`nbn`)  
+  <https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/pharmacy/licensing-exam-pharma/>  
+  organization, en; last updated: 2025-08-25; fetched: 2026-12-10  
+  Used by: `work_license_pharmacist`
+- **Hebrew Knowledge** (`nbn`)  
+  <https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/pharmacy/hebrew-knowledge-pharma/>  
+  organization, en; last updated: not shown; fetched: 2026-12-10  
+  Used by: `work_license_pharmacist`
+- **Pharmacy required documents (IMAP checklist)** (`nbn`)  
+  <https://www.imap.org.il/wp-content/uploads/2026/05/Document-Checklist_Pharmacy-DIGITAL.pdf>  
+  organization, en; last updated: 2026-05-20; fetched: 2026-12-10  
+  Used by: `work_license_pharmacist`
+- **Regulation of Health Professions Law 2008, secs. 4, 8, 11 and first and third schedules** (`knesset`)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A1%D7%93%D7%A8%D7%AA_%D7%94%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%95%D7%AA_%D7%94%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA>  
+  law, he; last updated: 2026-03-09; fetched: 2026-12-10  
+  Used by: `work_license_occupational_therapist`, `work_license_physiotherapist`, `work_license_speech_therapist`
+- **Regulation of Health Professions Regulations (practical training) 2009, regs. 2 and 7** (`gov_health`)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A1%D7%93%D7%A8%D7%AA_%D7%94%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%95%D7%AA_%D7%94%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_(%D7%94%D7%9B%D7%A9%D7%A8%D7%94_%D7%9E%D7%A2%D7%A9%D7%99%D7%AA)>  
+  law, he; last updated: 2025-07-28; fetched: 2026-12-10  
+  Used by: `work_license_occupational_therapist`, `work_license_physiotherapist`, `work_license_speech_therapist`
+- **Regulation of Health Professions Regulations (exam procedures) 2009** (`gov_health`)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A1%D7%93%D7%A8%D7%AA_%D7%94%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%95%D7%AA_%D7%94%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_(%D7%A1%D7%93%D7%A8%D7%99_%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%AA)>  
+  law, he; last updated: 2025-09-29; fetched: 2026-12-10  
+  Used by: `work_license_occupational_therapist`, `work_license_physiotherapist`, `work_license_speech_therapist`
+- **Regulation of Health Professions Regulations (exam subjects) 2009, reg. 3** (`gov_health`)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A1%D7%93%D7%A8%D7%AA_%D7%94%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%95%D7%AA_%D7%94%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_(%D7%A0%D7%95%D7%A9%D7%90%D7%99_%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%AA)>  
+  law, he; last updated: 2025-07-17; fetched: 2026-12-10  
+  Used by: `work_license_physiotherapist`
+- **Regulation of Health Professions Regulations (fees) 2017** (`gov_health`)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A1%D7%93%D7%A8%D7%AA_%D7%94%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%95%D7%AA_%D7%94%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_(%D7%90%D7%92%D7%A8%D7%95%D7%AA)>  
+  law, he; last updated: 2025-05-13; fetched: 2026-12-10  
+  Used by: `work_license_occupational_therapist`, `work_license_physiotherapist`
+- **נוהל הגשת ערר על תוצאות הבחינה הממשלתית** (`gov_health`)  
+  <https://www.gov.il/BlobFolder/policy/arar/he/subjects_medical-professions-licensing_files_arar_100822.pdf>  
+  law, he; last updated: 2019-09-03; fetched: 2026-12-10  
+  Used by: `work_license_physiotherapist`
+- **בקשה להבחן בבחינה הממשלתית בפיזיותרפיה (Ministry of Health form, copy hosted by NBN)** (`gov_health`)  
+  <https://www.nbn.org.il/wp-content/uploads/2023/11/subjects_medical-professions-licensing_forms_a2624_bakasha_phis.doc>  
+  official, he; last updated: not shown; fetched: 2026-12-10  
+  Used by: `work_license_physiotherapist`
+- **Required Documents** (`nbn`)  
+  <https://www.nbn.org.il/life-in-israel/employment/professions-index/allied-health-professions/therapy/ot-required-docs/>  
+  organization, en; last updated: 2025-07-16; fetched: 2026-12-10  
+  Used by: `work_license_occupational_therapist`, `work_license_physiotherapist`
+- **Occupational & Physical Therapy / Speech & Audiology / Nutrition** (`nbn`)  
+  <https://www.nbn.org.il/life-in-israel/employment/professions-index/allied-health-professions/therapy_main/>  
+  organization, en; last updated: 2026-12-07; fetched: 2026-12-10  
+  Used by: `work_license_physiotherapist`
+- **קליטת מטפלים עולים ממקצועות הבריאות וטיפול באמצעות אומנויות במערכת החינוך** (`gov_education`)  
+  <https://meyda.education.gov.il/files/special/lows/therapist-olim.pdf>  
+  official, he; last updated: not shown; fetched: 2026-12-10  
+  Used by: `work_license_occupational_therapist`, `work_license_physiotherapist`, `work_license_speech_therapist`
+- **דרישות ההשכלה לעיסוק במקצועות פארה-רפואיים במדינות שונות (Knesset Research and Information Center)** (`knesset`)  
+  <https://fs.knesset.gov.il/globaldocs/MMM/ab06615d-2f41-ec11-813b-00155d0824dc/2_ab06615d-2f41-ec11-813b-00155d0824dc_11_19535.pdf>  
+  official, he; last updated: 2022-11-08; fetched: 2026-12-10  
+  Used by: `work_license_physiotherapist`
+- **Ministry of Health services list 2026 (entry 7733, occupational therapy certificate)** (`gov_health`)  
+  <https://www.gov.il/BlobFolder/reports/moh-services-2026/he/files_publications_units_freedom_of_information_moh-services-2026.pdf>  
+  official, he; last updated: 2026-05-31; fetched: 2026-12-10  
+  Used by: `work_license_occupational_therapist`
+- **Occupational Therapy required documents (IMAP checklist)** (`nbn`)  
+  <https://www.imap.org.il/wp-content/uploads/2025/11/Document-Checklist_Occupational-Therapy-19-11-25.pdf>  
+  organization, en; last updated: 2025-11-19; fetched: 2026-12-10  
+  Used by: `work_license_occupational_therapist`
+- **בקשה להענקת רישיון קבוע לעובדי הוראה ממקצועות הבריאות וטיפול באמצעות אומנויות** (`gov_education`)  
+  <https://meyda.education.gov.il/files/PortalOvdeyHoraa/POH/Education/health_license_request.pdf>  
+  official, he; last updated: 2025-08-20; fetched: 2026-12-10  
+  Used by: `work_license_occupational_therapist`
+- **Occupational & Physical Therapy / Speech & Audiology / Nutrition** (`nbn`)  
+  <https://www.nbn.org.il/life-in-israel/employment/professions-index/allied-health-professions/therapy/therapy_main/>  
+  organization, en; last updated: 2026-12-07; fetched: 2026-12-10  
+  Used by: `work_license_speech_therapist`
+- **Required Documents** (`nbn`)  
+  <https://www.nbn.org.il/life-in-israel/employment/professions-index/allied-health-professions/ot-required-docs/>  
+  organization, en; last updated: 2025-07-16; fetched: 2026-12-10  
+  Used by: `work_license_speech_therapist`
+- **Hebrew Knowledge** (`nbn`)  
+  <https://www.nbn.org.il/life-in-israel/employment/professions-index/allied-health-professions/therapy/hebrew/>  
+  organization, en; last updated: not shown; fetched: 2026-12-10  
+  Used by: `work_license_speech_therapist`
+- **Required documents: Speech Therapy and Audiology (IMAP checklist)** (`nbn`)  
+  <https://www.imap.org.il/wp-content/uploads/2026/11/Document_Checklist_Speech_Therapy_and_Audiology_LETTER_compressed-1.pdf>  
+  organization, en; last updated: 2026-11-29; fetched: 2026-12-10  
+  Used by: `work_license_speech_therapist`
+
 ## Reliability notes
 
 From the "Hebrew vs English" sections of the notes files, plus the site-wide notes in
@@ -1479,6 +1629,16 @@ A/1 procedure, ARLI procedures 4.1.0001 and 4.1.0006.
 - PDFs that downloaded but have no extractable Hebrew text: the Bar's exam-adjustment guidelines
   (israelbar.biz, July 2026), `high-tech.macam.ac.il` seniority PDF, `meyda.education.gov.il`
   `ishurei_hasaka_tashav.pdf`, `olaw.org.il/takanot/takanot-12260.pdf`.
+
+### Unreadable in R1 (2026-12-10)
+
+- Ministry of Health licensing guides, 403 on plain fetch and `fetch-rendered`, archive copies only
+  403 captures: `/he/pages/licensing-medical-dentistry`, `licensing-medical-pharmacy`,
+  `licensing-medical-occupational-therapy`, `licensing-medical-speech-therapy` and the
+  physiotherapy guide (Hebrew and English). Also `/he/service/payment_for_an_examination_in_dentistry`.
+- gov.il BlobFolder PDFs that loaded but have no extractable Hebrew text: the tourist affidavit
+  (only the dated letterhead read), `dent_2016.pdf`, `dent_arar_Dentistry.pdf`, `dent_time.pdf`,
+  `syl_dent.pdf`, the 2015 pharmacy exam syllabus.
 
 ## Dead links
 

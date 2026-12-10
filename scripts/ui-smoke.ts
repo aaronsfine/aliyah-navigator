@@ -315,7 +315,8 @@ async function keyboardFlow(vp: { width: number; height: number }): Promise<void
   };
   /** Tab (or Shift+Tab) until the focused element matches `selector`. */
   const tabTo = async (selector: string, key = "Tab") => {
-    for (let i = 0; i < 400; i++) {
+    // 800: with the profession question skipped, every licensing step is listed as "might apply" (R1).
+    for (let i = 0; i < 800; i++) {
       await press(key);
       if (await page.evaluate((s) => document.activeElement?.matches(s) ?? false, selector)) return true;
     }
