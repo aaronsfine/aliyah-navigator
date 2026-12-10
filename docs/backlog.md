@@ -169,7 +169,7 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
    therapists, speech therapists (research and draft, as C2). **Report the token cost after R1 and
    stop before R2.**
 
-16. [ ] **R2: research batch B**: insurance and pension agents, real-estate brokers, tax advisers,
+16. [x] **R2: research batch B**: insurance and pension agents, real-estate brokers, tax advisers,
    investment advisers, dietitians.
 
 

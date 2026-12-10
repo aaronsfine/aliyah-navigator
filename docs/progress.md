@@ -72,3 +72,25 @@ Owner decisions of 2026-12-10 recorded in `docs/blockers.md` (Resolved). New ite
 Stopped before R2, as the owner asked: report R1's token cost and wait. R2 (research batch B:
 insurance and pension agents, real-estate brokers, tax advisers, investment advisers, dietitians)
 starts only when the owner says so.
+
+## Run 5 (branch `auto/run-5`, from `auto/run-4` at `aaecbb1`)
+
+The owner asked for `auto/run-5` from `master` after merging run 4. The merge had not landed after
+two hours of polling, so `auto/run-5` was branched from `auto/run-4`'s last commit (the same
+content the merge brings in). If `master` gets the merge, `auto/run-5` still merges cleanly on top.
+
+- R2 done: research notes `c1ec0d1` (`docs/research/r2/`), drafts `e6c6e93`. Five unverified tasks:
+  `work_license_insurance_pension_agent`, `_real_estate_broker`, `_tax_adviser`,
+  `_investment_adviser`, `_dietitian`. `work_license_general` and `work_license_allied_health`
+  narrowed. Reader names for the new publishers (`gov_finance`, `gov_capital_market`, `gov_isa`,
+  `gov_justice`, `gov_welfare`) with a test; same-publisher sources told apart by year in Source
+  notes. Persona `licensed_professions_2026`. Conflicts WORK-25 to WORK-31; owner questions under
+  "R2 decisions still open" in `docs/blockers.md` (including WORK-24 for dietitians: 7 days shown
+  until confirmed). Reviewer: 3 rounds, no high in round 3 (its medium and first low fixed too).
+- R2 token cost (subagent tokens): research 919,797, review 351,874; total 1,271,671.
+  - Research: insurance and pension agents 220,534; real-estate brokers 149,288; tax advisers
+    167,546; investment advisers 202,808; dietitians 179,621.
+  - Review: round 1 187,353; round 2 92,113; round 3 72,408.
+
+**Next step:** the backlog has no open items after R2. Wait for the owner: merge `auto/run-4` and
+`auto/run-5`, answer the R1 and R2 questions in `docs/blockers.md`, and add the next items.
