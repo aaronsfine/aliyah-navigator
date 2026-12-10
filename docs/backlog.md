@@ -153,7 +153,7 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
    Aliyah's regulated-professions page (2026-12-10, page updated 2026-10-19), recorded like the
    gov-il-pass files. Then mark C4 done.
 
-13. [ ] **Q1: the full profession list in the questionnaire**
+13. [x] **Q1: the full profession list in the questionnaire**
    - Replace `regulated_profession`'s options with the map's full list, grouped by licensing body,
      with a search box (keyboard and screen-reader usable; ui-smoke and axe cover it).
    - Every answer with no task of its own gets the general licensing and document-refund steps.
