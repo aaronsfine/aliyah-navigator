@@ -17,12 +17,15 @@ Read this first at the start of every session and after every compaction.
 - A1 (accessibility) blocked after 3 review rounds: commit `480e90d`. axe and keyboard checks in
   ui-smoke are in and pass; what's left (focus when a change empties a whole section) and the
   dark-theme question are in `docs/blockers.md`.
+- C2 (teacher licensing, research and draft) done: research `fea27ce`, content `1558bd5`. New draft
+  task `work_teacher_seniority_recognition`, document `doc_teaching_certificate_and_transcript`,
+  Shivat Zion added to `work_teaching_license`; scope questions for the owner in
+  `docs/blockers.md`. Reviewer: no high problems in round 2.
 
 ## Next step
 
-On `auto/run-1`: C2 (teacher licensing, research and draft only). Groundwork from this session:
-the Ministry of Education teachers page (school year 2026-27) and the Shivat Zion article
-"Conversion of a Foreign Teacher's License" (modified 31 Mar 2026) were read; the MoE PDF
-MitveMorimOlimAz.pdf is scanned images with no text layer (unreadable here). The existing task
-`work_teaching_license` already covers the core process. After C2: S1 (a draft of
-`scripts/lib/staleness.ts`, its CLI and tests is in the session scratchpad, not in git), then L1.
+On `auto/run-1`: S1 (staleness report). A draft of `scripts/lib/staleness.ts`, `scripts/staleness.ts`
+and `tests/tools/staleness.test.ts` was written in the session scratchpad; if it is gone, write it
+from the backlog criteria. Then L1 (link sweep): the 2026-12-10 `npm run check-links` found 4 dead
+links (docs only), 56 blocked (many he.wikisource.org pages now answer with a bot challenge) and
+8 errors.

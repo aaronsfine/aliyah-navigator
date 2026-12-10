@@ -56,7 +56,7 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
      of focus rings and the verification label).
    - Everything that fails is fixed, not skipped.
 
-4. [ ] **C2: teacher licensing (research and draft only)**
+4. [x] **C2: teacher licensing (research and draft only)**
    - Sources gathered under CLAUDE.md's rules (Hebrew official pages first, then Kol Zchut, then
      others; fetch ladder; no getting around bot protection). Paraphrased notes in
      `docs/research/teacher-licensing.md`, committed as soon as the research is done.
