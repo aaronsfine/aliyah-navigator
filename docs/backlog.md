@@ -165,7 +165,7 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
    raise each fact to `source_checked` where the sources allow under CLAUDE.md's rules; record what
    is still missing.
 
-15. [ ] **R1: research batch A**: dentists, pharmacists, physiotherapists, occupational
+15. [x] **R1: research batch A**: dentists, pharmacists, physiotherapists, occupational
    therapists, speech therapists (research and draft, as C2). **Report the token cost after R1 and
    stop before R2.**
 

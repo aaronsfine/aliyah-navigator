@@ -60,8 +60,15 @@ Owner decisions of 2026-12-10 recorded in `docs/blockers.md` (Resolved). New ite
 - V1 done: all nine licensing tasks stay unverified (placement timing windows; single-publisher
   facts behind gov.il 403s). Notes in `docs/research/verification/`; owner questions in blockers.md.
 
+- R1 done: draft tasks for dentists, pharmacists, physiotherapists, occupational and speech
+  therapists (unverified; notes in `docs/research/r1/`; owner decisions in blockers.md).
+  Token cost (subagent tokens as reported): research 1,120,816 (dentist 200,475; pharmacist
+  214,086; physiotherapist 243,368; occupational therapist 258,398; speech therapist 204,489),
+  review 219,128 (two rounds), total 1,339,944, plus the main session's own merging and checks
+  (not measured). The C4 estimate for a batch of five was about 1.05M-2.85M.
+
 ## Next step
 
-On `auto/run-4`: R1 (research batch A: dentists, pharmacists, physiotherapists, occupational
-therapists, speech therapists; research and draft as C2). Then report R1's token cost and stop
-before R2.
+Stopped before R2, as the owner asked: report R1's token cost and wait. R2 (research batch B:
+insurance and pension agents, real-estate brokers, tax advisers, investment advisers, dietitians)
+starts only when the owner says so.
