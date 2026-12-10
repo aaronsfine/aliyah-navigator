@@ -127,6 +127,25 @@ async function flow(vp: { width: number; height: number }): Promise<void> {
       check(!(await page.isChecked('input[value="employee"]')), "an exclusive option clears the others");
       await page.check('input[value="employee"]');
       await submit();
+    } else if (qid === "regulated_profession") {
+      // Q1: grouped by licensing body, with a search box. Checked, then skipped (no change to the list).
+      await axe(page, "the grouped profession question");
+      check((await page.locator("fieldset.option-group").count()) >= 10, "the profession question is grouped by licensing body");
+      await page.check('input[value="dentist"]');
+      await page.fill("input[data-filter=options]", "therap");
+      const visible = await page.locator("label.option:visible").allTextContents();
+      check(
+        visible.length >= 3 && visible.every((t) => /therap/i.test(t) || /Dentist|None of these/.test(t)),
+        `the search shows only matching professions, plus checked ones (${visible.map((t) => t.trim()).join(", ")})`,
+      );
+      check(/\d+ of \d+ match\./.test((await page.locator("#filter-count").textContent()) ?? ""), "the search says how many match");
+      check(await fitsWidth(), "the grouped question fits the screen width");
+      await page.press("input[data-filter=options]", "Enter");
+      check((await page.locator("#question-form").getAttribute("data-q")) === "regulated_profession", "Enter in the search box does not submit the question");
+      await page.fill("input[data-filter=options]", "");
+      check((await page.locator("label.option:visible").count()) === (await page.locator("label.option").count()), "clearing the search shows every profession again");
+      await page.click("[data-action=skip]");
+      skipped++;
     } else {
       await page.click("[data-action=skip]");
       skipped++;
@@ -351,6 +370,12 @@ async function keyboardFlow(vp: { width: number; height: number }): Promise<void
       await tabTo('input[value="employee"]');
       await press("Space");
       await tabTo("#question-form button[type=submit]");
+    } else if (qid === "regulated_profession") {
+      // The search box is reachable by keyboard and filters as you type.
+      await tabTo("input[data-filter=options]");
+      await page.keyboard.type("nurse");
+      check((await page.locator("label.option:visible").count()) < 5, "keyboard: typing in the search box filters the professions");
+      await tabTo("[data-action=skip]");
     } else {
       await tabTo("[data-action=skip]");
     }

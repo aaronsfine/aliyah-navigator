@@ -207,6 +207,42 @@ app.addEventListener("submit", (e) => {
   if (form.id === "question-form") submitQuestion(form);
 });
 
+/**
+ * The search box of a grouped question: hides options whose label doesn't contain the text
+ * (checked ones always stay), hides groups left empty, and says how many match.
+ */
+function filterOptions(input: HTMLInputElement): void {
+  const q = input.value.trim().toLowerCase();
+  const form = input.closest("form");
+  if (!form) return;
+  let shown = 0;
+  let total = 0;
+  for (const group of form.querySelectorAll<HTMLFieldSetElement>("fieldset.option-group")) {
+    let any = false;
+    for (const label of group.querySelectorAll<HTMLLabelElement>("label.option")) {
+      total++;
+      const box = label.querySelector("input");
+      const match = !q || (label.textContent ?? "").toLowerCase().includes(q) || !!box?.checked;
+      label.hidden = !match;
+      if (match) { shown++; any = true; }
+    }
+    group.hidden = !any;
+  }
+  const count = form.querySelector("#filter-count");
+  if (count) count.textContent = q ? `${shown} of ${total} match.` : "";
+}
+
+app.addEventListener("input", (e) => {
+  const el = e.target as HTMLElement;
+  if (el instanceof HTMLInputElement && el.dataset.filter === "options") filterOptions(el);
+});
+
+// Enter in the search box filters; it must not submit the question.
+app.addEventListener("keydown", (e) => {
+  const el = e.target as HTMLElement;
+  if (e.key === "Enter" && el instanceof HTMLInputElement && el.dataset.filter === "options") e.preventDefault();
+});
+
 app.addEventListener("change", (e) => {
   const el = e.target as HTMLInputElement;
   // Multi-choice: an exclusive option ("None") clears the others, and the reverse.

@@ -117,3 +117,9 @@ details.source-notes .notes, details.source-notes .calm-note { font-size: 0.95re
 .site-footer { margin-top: 2rem; padding-top: 0.8rem; border-top: 1px solid #dde1e5; color: var(--muted); font-size: 0.95rem; }
 .about h2 { margin-top: 1.6rem; }
 .about li { margin-bottom: 0.4rem; }
+
+/* Grouped options (the profession question): one fieldset per licensing body, and a search box. */
+fieldset.option-group { border: 0; margin: 0.75rem 0 0; padding: 0; }
+fieldset.option-group > legend { font-weight: 600; padding: 0; margin-bottom: 0.25rem; }
+.options.grouped .search input { width: 100%; max-width: 24rem; }
+.options.grouped [hidden] { display: none; }

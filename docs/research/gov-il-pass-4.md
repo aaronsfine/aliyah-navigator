@@ -43,3 +43,11 @@ not given.
   artists (professional classification committees) apart; this page does not list them. They stay
   in the map as "listed only in 2023".
 - Kol Zchut's examples (2026-07-27) are all on this page.
+
+## Second source: Kol Zchut on the ministry's site (Q1)
+
+Kol Zchut's page on the Ministry of Aliyah's licensing-information site (updated 2026-07-27,
+fetched 2026-12-09, `.fetch-cache/work/kz1.txt`): the ministry runs a site for people in regulated
+professions; clicking a profession opens an information page on the Israeli licensing process with
+links to the government units responsible; it is free and available in Hebrew, English, Russian,
+French and Spanish. Used for the steps and summary of `work_license_general`.

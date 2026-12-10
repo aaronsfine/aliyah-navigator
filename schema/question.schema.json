@@ -37,6 +37,10 @@
         "properties": {
           "value": { "$ref": "common.schema.json#/definitions/id" },
           "label": { "$ref": "common.schema.json#/definitions/localized" },
+          "group": {
+            "$ref": "common.schema.json#/definitions/localized",
+            "description": "Multi only: a heading the option is listed under (e.g. its licensing body). A question whose options have groups also gets a search box."
+          },
           "exclusive": {
             "type": "boolean",
             "description": "Multi only: selecting this clears the others (e.g. 'none')."

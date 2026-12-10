@@ -15,6 +15,10 @@ applies_if:
         - { in: [allied_health, { var: regulated_profession }] }
         - { in: [pharmacist, { var: regulated_profession }] }
         - { in: [dentist, { var: regulated_profession }] }
+        - { in: [physiotherapist, { var: regulated_profession }] }
+        - { in: [occupational_therapist, { var: regulated_profession }] }
+        - { in: [speech_therapist, { var: regulated_profession }] }
+        - { in: [dietitian, { var: regulated_profession }] }
 priority: important
 timing:
   anchor: arrival

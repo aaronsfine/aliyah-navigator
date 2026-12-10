@@ -81,11 +81,26 @@ function questionInputs(q: Question, state: AppState, today: string, view: Quest
       return html`<div class="options">${(q.options ?? []).map(
         (o) => html`<label class="option"><input type="radio" name="v" value="${o.value}" ${a === o.value ? html`checked` : null}> ${o.label.en}</label>`,
       )}</div>`;
-    case "multi":
-      return html`<div class="options">${(q.options ?? []).map(
-        (o) => html`<label class="option"><input type="checkbox" name="v" value="${o.value}" ${o.exclusive ? html`data-exclusive` : null}
-          ${Array.isArray(a) && (a as string[]).includes(o.value) ? html`checked` : null}> ${o.label.en}</label>`,
-      )}</div>`;
+    case "multi": {
+      const box = (o: NonNullable<Question["options"]>[number]) =>
+        html`<label class="option"><input type="checkbox" name="v" value="${o.value}" ${o.exclusive ? html`data-exclusive` : null}
+          ${Array.isArray(a) && (a as string[]).includes(o.value) ? html`checked` : null}> ${o.label.en}</label>`;
+      const options = q.options ?? [];
+      if (!options.some((o) => o.group)) return html`<div class="options">${options.map(box)}</div>`;
+      // Grouped (e.g. by licensing body), with a search box that hides what doesn't match (web/main.ts).
+      const groups: { name: string; items: typeof options }[] = [];
+      for (const o of options.filter((x) => x.group)) {
+        const g = groups.find((x) => x.name === o.group!.en);
+        if (g) g.items.push(o);
+        else groups.push({ name: o.group!.en, items: [o] });
+      }
+      return html`<div class="options grouped">
+        <label class="field search no-print">Search professions <input type="search" data-filter="options" autocomplete="off" aria-describedby="filter-count"></label>
+        <p class="meta" id="filter-count" aria-live="polite"></p>
+        ${groups.map((g) => html`<fieldset class="option-group"><legend>${g.name}</legend>${g.items.map(box)}</fieldset>`)}
+        ${options.filter((x) => !x.group).map(box)}
+      </div>`;
+    }
     case "boolean":
       return html`<div class="options">
         <label class="option"><input type="radio" name="v" value="true" ${a === true ? html`checked` : null}> Yes</label>

@@ -1,0 +1,108 @@
+# Q1: the general licensing step for every profession on the Ministry of Aliyah's list that has no
+# task of its own (docs/research/gov-il-pass-4.md, owner's browser read; Kol Zchut on the
+# ministry's site). Draft: unverified.
+id: work_license_general
+title: { en: "Find out how to get your Israeli professional license" }
+category: work
+summary: { en: "Your profession needs an Israeli license. The Ministry of Aliyah and Integration has a page for each licensed profession that explains the Israeli licensing process and links to the government unit responsible for it." }
+steps:
+  - { en: "Find your profession on the Ministry of Aliyah and Integration's regulated-professions page (on gov.il, in Hebrew, English, Russian, French and Spanish)." }
+  - { en: "Follow its page to the licensing body for your profession, and ask it which documents it needs and how to apply." }
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - or:
+        - { in: [investment_adviser, { var: regulated_profession }] }
+        - { in: [tax_adviser, { var: regulated_profession }] }
+        - { in: [insurance_pension_agent, { var: regulated_profession }] }
+        - { in: [paramedic, { var: regulated_profession }] }
+        - { in: [optometrist, { var: regulated_profession }] }
+        - { in: [orthoptist, { var: regulated_profession }] }
+        - { in: [clinical_geneticist, { var: regulated_profession }] }
+        - { in: [radiographer, { var: regulated_profession }] }
+        - { in: [medical_lab_worker, { var: regulated_profession }] }
+        - { in: [dental_technician, { var: regulated_profession }] }
+        - { in: [dental_assistant, { var: regulated_profession }] }
+        - { in: [medical_technician, { var: regulated_profession }] }
+        - { in: [chiropractor, { var: regulated_profession }] }
+        - { in: [podiatrist, { var: regulated_profession }] }
+        - { in: [physician_assistant, { var: regulated_profession }] }
+        - { in: [pharmacist_assistant, { var: regulated_profession }] }
+        - { in: [clinical_criminologist, { var: regulated_profession }] }
+        - { in: [hypnotist, { var: regulated_profession }] }
+        - { in: [veterinarian, { var: regulated_profession }] }
+        - { in: [practical_engineer, { var: regulated_profession }] }
+        - { in: [electrician, { var: regulated_profession }] }
+        - { in: [real_estate_broker, { var: regulated_profession }] }
+        - { in: [private_investigator, { var: regulated_profession }] }
+        - { in: [professional_driver, { var: regulated_profession }] }
+        - { in: [tour_guide, { var: regulated_profession }] }
+        - { in: [sports_coach, { var: regulated_profession }] }
+        - { in: [surveyor, { var: regulated_profession }] }
+        - { in: [other_regulated, { var: regulated_profession }] }
+priority: important
+timing:
+  anchor: arrival
+  # No source gives a time. Same placement as the other licensing tasks.
+  offset_days: { from: -365, to: 365 }
+  hard_deadline: false
+requires: []
+documents: []
+notes_if:
+  - when: { or: [{ in: [investment_adviser, { var: regulated_profession }] }, { in: [tax_adviser, { var: regulated_profession }] }, { in: [insurance_pension_agent, { var: regulated_profession }] }] }
+    text: { en: "For your profession, the licensing body named on the Ministry of Aliyah's page is the Ministry of Finance." }
+  - when: { or: [{ in: [paramedic, { var: regulated_profession }] }, { in: [optometrist, { var: regulated_profession }] }, { in: [orthoptist, { var: regulated_profession }] }, { in: [clinical_geneticist, { var: regulated_profession }] }, { in: [radiographer, { var: regulated_profession }] }, { in: [medical_lab_worker, { var: regulated_profession }] }, { in: [dental_technician, { var: regulated_profession }] }, { in: [dental_assistant, { var: regulated_profession }] }, { in: [medical_technician, { var: regulated_profession }] }, { in: [chiropractor, { var: regulated_profession }] }, { in: [podiatrist, { var: regulated_profession }] }, { in: [physician_assistant, { var: regulated_profession }] }, { in: [pharmacist_assistant, { var: regulated_profession }] }, { in: [clinical_criminologist, { var: regulated_profession }] }, { in: [hypnotist, { var: regulated_profession }] }] }
+    text: { en: "For your profession, the licensing body named on the Ministry of Aliyah's page is the Ministry of Health." }
+  - when: { or: [{ in: [veterinarian, { var: regulated_profession }] }] }
+    text: { en: "For your profession, the licensing body named on the Ministry of Aliyah's page is the Ministry of Agriculture." }
+  - when: { or: [{ in: [practical_engineer, { var: regulated_profession }] }, { in: [electrician, { var: regulated_profession }] }] }
+    text: { en: "For your profession, the licensing body named on the Ministry of Aliyah's page is the Ministry of Labor." }
+  - when: { or: [{ in: [real_estate_broker, { var: regulated_profession }] }, { in: [private_investigator, { var: regulated_profession }] }] }
+    text: { en: "For your profession, the licensing body named on the Ministry of Aliyah's page is the Ministry of Justice." }
+  - when: { or: [{ in: [professional_driver, { var: regulated_profession }] }] }
+    text: { en: "For your profession, the licensing body named on the Ministry of Aliyah's page is the Ministry of Transport." }
+  - when: { or: [{ in: [tour_guide, { var: regulated_profession }] }] }
+    text: { en: "For your profession, the licensing body named on the Ministry of Aliyah's page is the Ministry of Tourism." }
+  - when: { or: [{ in: [sports_coach, { var: regulated_profession }] }] }
+    text: { en: "For your profession, the licensing body named on the Ministry of Aliyah's page is the Ministry of Culture and Sport." }
+  - when: { or: [{ in: [surveyor, { var: regulated_profession }] }] }
+    text: { en: "For your profession, the licensing body named on the Ministry of Aliyah's page is the Survey of Israel (MAPI)." }
+where:
+  office: { en: "The licensing body for your profession (see the Ministry of Aliyah and Integration's regulated-professions page)" }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: gov_aliyah_regulated_professions
+    # Read in a browser by the owner on 2026-12-10 (docs/research/gov-il-pass-4.md).
+    url: "https://www.gov.il/he/pages/regulated_professions"
+    title: "Regulated professions for olim (Ministry of Aliyah, Hebrew)"
+    publisher: gov_aliyah
+    kind: official
+    language: he
+    last_updated: 2026-10-19
+    fetched: 2026-12-10
+  - id: kz_moia_licensing_site
+    url: "https://www.kolzchut.org.il/he/%D7%9E%D7%99%D7%93%D7%A2_%D7%9E%D7%A7%D7%95%D7%95%D7%9F_%D7%A2%D7%9C_%D7%94%D7%9C%D7%99%D7%9A_%D7%A7%D7%91%D7%9C%D7%AA_%D7%94%D7%A8%D7%99%D7%A9%D7%99%D7%95%D7%9F_%D7%9C%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%95%D7%AA_%D7%A9%D7%95%D7%A0%D7%99%D7%9D_%D7%91%D7%90%D7%AA%D7%A8_%D7%9E%D7%A9%D7%A8%D7%93_%D7%94%D7%A2%D7%9C%D7%99%D7%99%D7%94_%D7%95%D7%94%D7%A7%D7%9C%D7%99%D7%98%D7%94"
+    title: "מידע מקוון על הליך קבלת הרישיון לעיסוק במקצועות שונים באתר משרד העלייה והקליטה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-07-27
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [gov_aliyah_regulated_professions]
+  steps: [kz_moia_licensing_site, gov_aliyah_regulated_professions]
+  where: [gov_aliyah_regulated_professions, kz_moia_licensing_site]
+  notes_if: [gov_aliyah_regulated_professions]
+notes_for_review:
+  - fact: applies_if
+    issue: "Q1 owner decision: every profession on the list without a task of its own gets this step. The list is the owner's browser read of the ministry's page (one publisher)"
+  - fact: notes_if
+    issue: "the licensing bodies are from the owner's English reading of the ministry's page only (one publisher); the units inside each body are not named"
+  - fact: notes_if
+    issue: "the Ministry of Culture and Sport entry is labeled 'Sports coach or instructor' (the owner's reading); shown in translation as 'athletes', and the 2023 procedure writes 'ספורטאים'. Open question in docs/blockers.md (C4b): re-check the label and this note when the Hebrew is known"
+  - fact: steps
+    issue: "Kol Zchut's statements (a page per profession, links to the responsible units, five languages) are about the site it links to, https://www.gov.il/he/Departments/faq/regulated_professions; the step names the ministry's regulated-professions page in general, not a URL"
+  - fact: timing
+    issue: "no source gives a time; the -365 to 365 day window is our placement"

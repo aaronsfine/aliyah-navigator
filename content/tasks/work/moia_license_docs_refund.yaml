@@ -24,6 +24,36 @@ applies_if:
         - { in: [teacher, { var: regulated_profession }] }
         - { in: [veterinarian, { var: regulated_profession }] }
         - { in: [other_regulated, { var: regulated_profession }] }
+        - { in: [investment_adviser, { var: regulated_profession }] }
+        - { in: [tax_adviser, { var: regulated_profession }] }
+        - { in: [insurance_pension_agent, { var: regulated_profession }] }
+        - { in: [paramedic, { var: regulated_profession }] }
+        - { in: [physiotherapist, { var: regulated_profession }] }
+        - { in: [occupational_therapist, { var: regulated_profession }] }
+        - { in: [speech_therapist, { var: regulated_profession }] }
+        - { in: [dietitian, { var: regulated_profession }] }
+        - { in: [optometrist, { var: regulated_profession }] }
+        - { in: [orthoptist, { var: regulated_profession }] }
+        - { in: [clinical_geneticist, { var: regulated_profession }] }
+        - { in: [radiographer, { var: regulated_profession }] }
+        - { in: [medical_lab_worker, { var: regulated_profession }] }
+        - { in: [dental_technician, { var: regulated_profession }] }
+        - { in: [dental_assistant, { var: regulated_profession }] }
+        - { in: [medical_technician, { var: regulated_profession }] }
+        - { in: [chiropractor, { var: regulated_profession }] }
+        - { in: [podiatrist, { var: regulated_profession }] }
+        - { in: [physician_assistant, { var: regulated_profession }] }
+        - { in: [pharmacist_assistant, { var: regulated_profession }] }
+        - { in: [clinical_criminologist, { var: regulated_profession }] }
+        - { in: [hypnotist, { var: regulated_profession }] }
+        - { in: [practical_engineer, { var: regulated_profession }] }
+        - { in: [electrician, { var: regulated_profession }] }
+        - { in: [real_estate_broker, { var: regulated_profession }] }
+        - { in: [private_investigator, { var: regulated_profession }] }
+        - { in: [professional_driver, { var: regulated_profession }] }
+        - { in: [tour_guide, { var: regulated_profession }] }
+        - { in: [sports_coach, { var: regulated_profession }] }
+        - { in: [surveyor, { var: regulated_profession }] }
 priority: optional
 timing:
   anchor: arrival

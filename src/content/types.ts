@@ -57,6 +57,8 @@ export interface Verification {
 export interface QuestionOption {
   value: string;
   label: Localized;
+  /** Multi only: the heading the option is listed under; grouped questions get a search box. */
+  group?: Localized;
   exclusive?: boolean;
   /** Single only: choosing this means "I don't know" (e.g. "Not sure"). Rules cannot test for it. */
   unknown?: boolean;

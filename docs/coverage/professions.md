@@ -81,6 +81,12 @@ Sorted by priority. The licensing body is as L2 names it (L1 for the two 2023-on
 | Private investigators | Ministry of Justice | `other_regulated` | partial (document refund only) | 1 | 2 | 1 | 1.35 |
 | Sports: shown in translation as "athletes"; coaches and instructors per the owner (Hebrew not checked) | Ministry of Culture and Sport | `other_regulated` | partial (document refund only) | 1 | 1 | 1 | 1.0 |
 
+## After Q1
+
+Coverage above is as it was before Q1. Since Q1 every profession on the list is its own answer, and
+each one with no task of its own gets `work_license_general` (find the licensing body; the body is
+named for each answer) and the document refund.
+
 ## Research batches (owner decision, 2026-12-10)
 
 The owner kept the weights and set the batches (backlog items V1, R1, R2):

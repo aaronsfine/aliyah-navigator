@@ -1,22 +1,56 @@
+# Q1: the full list from the Ministry of Aliyah's regulated-professions page (owner's browser read,
+# docs/research/gov-il-pass-4.md), grouped by licensing body. Old values are all kept, so stored
+# answers still parse; allied_health is now "Another health profession". The sports label is the
+# owner's reading, pending the Hebrew check (docs/blockers.md, C4b).
 id: regulated_profession
 order: 10
 text: { en: "Do you work in a profession that needs an Israeli license? Select all that apply." }
-help: { en: "Optional." }
+help: { en: "Optional. Grouped by the body that licenses it in Israel; type to search." }
 type: multi
 required: false
 sensitive: false
 options:
-  - { value: physician, label: { en: "Physician" } }
-  - { value: dentist, label: { en: "Dentist" } }
-  - { value: pharmacist, label: { en: "Pharmacist" } }
-  - { value: nurse, label: { en: "Nurse" } }
-  - { value: allied_health, label: { en: "Other health profession (e.g. physiotherapy, occupational or speech therapy, dietitian)" } }
-  - { value: psychologist, label: { en: "Psychologist" } }
-  - { value: social_worker, label: { en: "Social worker" } }
-  - { value: lawyer, label: { en: "Lawyer" } }
-  - { value: accountant, label: { en: "Accountant (CPA)" } }
-  - { value: engineer_or_architect, label: { en: "Engineer or architect" } }
-  - { value: teacher, label: { en: "Teacher" } }
-  - { value: veterinarian, label: { en: "Veterinarian" } }
-  - { value: other_regulated, label: { en: "Another licensed profession" } }
+  - { value: lawyer, label: { en: "Lawyer" }, group: { en: "Israel Bar Association" } }
+  - { value: investment_adviser, label: { en: "Investment adviser, investment marketer or portfolio manager" }, group: { en: "Ministry of Finance" } }
+  - { value: tax_adviser, label: { en: "Tax adviser" }, group: { en: "Ministry of Finance" } }
+  - { value: insurance_pension_agent, label: { en: "Pension adviser, insurance agent or pension marketer" }, group: { en: "Ministry of Finance" } }
+  - { value: physician, label: { en: "Physician" }, group: { en: "Ministry of Health" } }
+  - { value: dentist, label: { en: "Dentist" }, group: { en: "Ministry of Health" } }
+  - { value: pharmacist, label: { en: "Pharmacist" }, group: { en: "Ministry of Health" } }
+  - { value: nurse, label: { en: "Nurse" }, group: { en: "Ministry of Health" } }
+  - { value: paramedic, label: { en: "Paramedic" }, group: { en: "Ministry of Health" } }
+  - { value: psychologist, label: { en: "Psychologist" }, group: { en: "Ministry of Health" } }
+  - { value: physiotherapist, label: { en: "Physiotherapist" }, group: { en: "Ministry of Health" } }
+  - { value: occupational_therapist, label: { en: "Occupational therapist" }, group: { en: "Ministry of Health" } }
+  - { value: speech_therapist, label: { en: "Speech therapist" }, group: { en: "Ministry of Health" } }
+  - { value: dietitian, label: { en: "Dietitian" }, group: { en: "Ministry of Health" } }
+  - { value: optometrist, label: { en: "Optometrist" }, group: { en: "Ministry of Health" } }
+  - { value: orthoptist, label: { en: "Orthoptist" }, group: { en: "Ministry of Health" } }
+  - { value: clinical_geneticist, label: { en: "Clinical genetics" }, group: { en: "Ministry of Health" } }
+  - { value: radiographer, label: { en: "Medical imaging (radiographer)" }, group: { en: "Ministry of Health" } }
+  - { value: medical_lab_worker, label: { en: "Medical laboratory worker" }, group: { en: "Ministry of Health" } }
+  - { value: dental_technician, label: { en: "Dental technician" }, group: { en: "Ministry of Health" } }
+  - { value: dental_assistant, label: { en: "Dental assistant" }, group: { en: "Ministry of Health" } }
+  - { value: medical_technician, label: { en: "Medical technician" }, group: { en: "Ministry of Health" } }
+  - { value: chiropractor, label: { en: "Chiropractor" }, group: { en: "Ministry of Health" } }
+  - { value: podiatrist, label: { en: "Podiatrist" }, group: { en: "Ministry of Health" } }
+  - { value: physician_assistant, label: { en: "Physician assistant" }, group: { en: "Ministry of Health" } }
+  - { value: pharmacist_assistant, label: { en: "Pharmacist assistant" }, group: { en: "Ministry of Health" } }
+  - { value: clinical_criminologist, label: { en: "Clinical criminologist" }, group: { en: "Ministry of Health" } }
+  - { value: hypnotist, label: { en: "Licensed hypnosis" }, group: { en: "Ministry of Health" } }
+  - { value: allied_health, label: { en: "Another health profession" }, group: { en: "Ministry of Health" } }
+  - { value: teacher, label: { en: "Teacher or kindergarten teacher" }, group: { en: "Ministry of Education" } }
+  - { value: veterinarian, label: { en: "Veterinarian" }, group: { en: "Ministry of Agriculture" } }
+  - { value: engineer_or_architect, label: { en: "Engineer or architect" }, group: { en: "Ministry of Labor" } }
+  - { value: practical_engineer, label: { en: "Practical engineer or technician" }, group: { en: "Ministry of Labor" } }
+  - { value: electrician, label: { en: "Electrician" }, group: { en: "Ministry of Labor" } }
+  - { value: accountant, label: { en: "Accountant (CPA)" }, group: { en: "Ministry of Justice" } }
+  - { value: real_estate_broker, label: { en: "Real-estate broker" }, group: { en: "Ministry of Justice" } }
+  - { value: private_investigator, label: { en: "Private investigator" }, group: { en: "Ministry of Justice" } }
+  - { value: professional_driver, label: { en: "Public or heavy vehicle driver" }, group: { en: "Ministry of Transport" } }
+  - { value: tour_guide, label: { en: "Tour guide" }, group: { en: "Ministry of Tourism" } }
+  - { value: social_worker, label: { en: "Social worker" }, group: { en: "Ministry of Welfare" } }
+  - { value: sports_coach, label: { en: "Sports coach or instructor" }, group: { en: "Ministry of Culture and Sport" } }
+  - { value: surveyor, label: { en: "Surveyor" }, group: { en: "Survey of Israel" } }
+  - { value: other_regulated, label: { en: "Another licensed profession" }, group: { en: "Not listed" } }
   - { value: none, label: { en: "None of these" }, exclusive: true }
