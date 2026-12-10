@@ -262,13 +262,13 @@ function truthy(rule: JsonLogicRule, data: Assignment): boolean {
  * Exact evaluation by trying every combination of candidate answers. Returns undefined,
  * without building anything, when there are more than MAX_COMBINATIONS combinations.
  */
-function enumerate(rule: JsonLogicRule, ctx: EvalContext): RuleResult | undefined {
+function enumerate(rule: JsonLogicRule, ctx: EvalContext): (RuleResult & { unbounded?: true }) | undefined {
   const thresholds = numericLiterals(rule);
   const refs = [...referencedQuestionIds(rule, ctx.vars)].filter((id) => ctx.questions.has(id)).sort();
   const plans = refs.map((id) => ({ id, plan: planFor(ctx.questions.get(id)!, thresholds, ctx) }));
   const uncertain = plans.filter((p) => p.plan.unbounded || p.plan.count > 1).map((p) => p.id);
 
-  if (plans.some((p) => p.plan.unbounded)) return { result: "maybe", reason: "unknown_answers", uncertain };
+  if (plans.some((p) => p.plan.unbounded)) return { result: "maybe", reason: "unknown_answers", uncertain, unbounded: true };
   const total = plans.reduce((n, p) => n * p.plan.count, 1);
   if (total > MAX_COMBINATIONS) return undefined;
 
@@ -330,12 +330,21 @@ export function evaluateRule(rule: JsonLogicRule | undefined, ctx: EvalContext):
   if (rule === false) return { result: "no", uncertain: [] };
 
   const todo = containsTodo(rule);
+  const c = connective(rule);
+  // An answer that can't be enumerated (a skipped date) makes the whole rule "maybe"; split at
+  // and / or / not first, so that a part already decided ("no" AND ...) still settles it.
+  let unboundedMaybe: RuleResult | undefined;
   if (!todo) {
     const exact = enumerate(rule, ctx);
-    if (exact) return exact;
+    if (exact?.unbounded && c) {
+      const { unbounded: _, ...maybe } = exact;
+      unboundedMaybe = maybe;
+    } else if (exact) {
+      const { unbounded: _, ...rest } = exact;
+      return rest;
+    }
   }
 
-  const c = connective(rule);
   if (!c) {
     if (todo) return { result: "maybe", reason: "placeholder", uncertain: [] };
     const uncertain = [...referencedQuestionIds(rule, ctx.vars)]
@@ -347,14 +356,14 @@ export function evaluateRule(rule: JsonLogicRule | undefined, ctx: EvalContext):
   const parts = c.args.map((a) => evaluateRule(a, ctx));
   if (c.op === "!" || c.op === "!!") {
     const p = parts[0] ?? { result: "no" as Tri, uncertain: [] };
-    if (p.result === "maybe") return p;
+    if (p.result === "maybe") return unboundedMaybe ?? p;
     const yes = (p.result === "yes") === (c.op === "!!");
     return { result: yes ? "yes" : "no", uncertain: [] };
   }
   const decisive: Tri = c.op === "and" ? "no" : "yes";
   if (parts.some((p) => p.result === decisive)) return { result: decisive, uncertain: [] };
   if (parts.every((p) => p.result !== "maybe")) return { result: c.op === "and" ? "yes" : "no", uncertain: [] };
-  return combineMaybes(parts);
+  return unboundedMaybe ?? combineMaybes(parts);
 }
 
 /**

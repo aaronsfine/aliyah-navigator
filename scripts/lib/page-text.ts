@@ -23,16 +23,14 @@ export function internalNames(ids: Iterable<string>, fields: Iterable<string>): 
   return [...new Set([...ids, ...fields])].filter((n) => n.includes("_")).sort();
 }
 
-const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-
 /** Problems in a page's text: TODO, a checklist item id (`task@2016`), or an internal name. */
 export function findInternalText(text: string, names: readonly string[]): string[] {
   const found: string[] = [];
   if (/\bTODO\b/.test(text)) found.push("TODO");
   const item = /[A-Za-z0-9_]+@(\d{4}|unknown)\b/.exec(text);
   if (item) found.push(`item id ${item[0]}`);
-  for (const n of names) {
-    if (new RegExp(`(?<![\\w@])${escape(n)}(?![\\w@])`).test(text)) found.push(`internal name ${n}`);
-  }
+  // A name counts only as a whole word: not inside a longer word or an email address.
+  const words = new Set(text.match(/[\w@]+/g) ?? []);
+  for (const n of names) if (words.has(n)) found.push(`internal name ${n}`);
   return found;
 }

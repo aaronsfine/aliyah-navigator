@@ -103,6 +103,16 @@ describe("skipped and 'not sure' answers", () => {
     expect(ev({ "<": [{ var: "arrival_date" }, "2027-06-01"] }, {})).toMatchObject({ result: "maybe", uncertain: ["arrival_date"] });
     expect(result({ "<": [{ var: "arrival_date" }, "2027-06-01"] }, { arrival_date: "2027-03-01" })).toBe("yes");
   });
+
+  it("a skipped date does not hide a part that is already decided", () => {
+    const early = { "<": [{ var: "arrival_date" }, "2027-06-01"] };
+    expect(result({ and: [statusA, early] }, { status: "status_b" })).toBe("no");
+    expect(result({ or: [statusA, early] }, { status: "status_a" })).toBe("yes");
+    expect(result({ "!": { and: [statusA, early] } }, { status: "status_b" })).toBe("yes");
+    // Still undecided: the whole rule's uncertainty is reported, as before.
+    expect(ev({ and: [statusA, early] }, { status: "status_a" })).toMatchObject({ result: "maybe", uncertain: ["arrival_date"] });
+    expect(ev({ and: [statusA, early] }, {})).toMatchObject({ result: "maybe", uncertain: ["arrival_date", "status"] });
+  });
 });
 
 describe("placeholders and hidden questions", () => {

@@ -373,7 +373,11 @@ function documentsSection(ctx: Ctx): Html | null {
 }
 
 export function renderChecklist(content: AppContent, state: AppState, today: string, site: SiteInfo = NO_SITE): Html {
-  const checklist = buildChecklist(content, { answers: state.answers, today, completed: state.completed });
+  return renderBuiltChecklist(content, buildChecklist(content, { answers: state.answers, today, completed: state.completed }), state, today, site);
+}
+
+/** renderChecklist for a checklist already built from the same state and today (tests reuse it). */
+export function renderBuiltChecklist(content: AppContent, checklist: Checklist, state: AppState, today: string, site: SiteInfo = NO_SITE): Html {
   const titles = new Map(checklist.items.map((i) => [i.task.id, i.task.title.en]));
   const ctx: Ctx = {
     content,
