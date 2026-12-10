@@ -55,8 +55,13 @@ Owner decisions of 2026-12-10 recorded in `docs/blockers.md` (Resolved). New ite
 - C4b done, so C4 is done: the map is complete against the Ministry of Aliyah page (owner's browser
   read, `docs/research/gov-il-pass-4.md`). Open: the sports entry's Hebrew name (blockers.md).
 
+- Q1 done: the profession question lists all 44 professions grouped by licensing body, with a
+  search box; `work_license_general` and the document refund cover every answer with no task.
+- V1 done: all nine licensing tasks stay unverified (placement timing windows; single-publisher
+  facts behind gov.il 403s). Notes in `docs/research/verification/`; owner questions in blockers.md.
+
 ## Next step
 
-On `auto/run-4`: Q1 (the profession question gets the map's full list grouped by licensing body,
-with a search box; answers with no task get the general licensing and document-refund steps; old
-stored answers keep working). Then V1, R1 (report its token cost and stop before R2).
+On `auto/run-4`: R1 (research batch A: dentists, pharmacists, physiotherapists, occupational
+therapists, speech therapists; research and draft as C2). Then report R1's token cost and stop
+before R2.
