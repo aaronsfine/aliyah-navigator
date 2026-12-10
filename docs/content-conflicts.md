@@ -714,6 +714,15 @@ the same day. Affects `housing_arnona_oleh_discount`, `housing_mortgage_eligibil
 - Shown: both, the law first, with advice to ask the Bar.
 - Affects: `work_license_lawyer`.
 
+### WORK-11. Incremental hours for schools that take on an oleh teacher [C2]
+- Values: up to 8 extra hours in the first two years, up to six years from aliyah (Ministry of
+  Education teachers page, titled for 2026-27, no date shown) vs 8 hours for elementary and middle
+  school and 6 for high school, up to six years from aliyah, no two-year limit (Shivat Zion,
+  updated 2026-03-31). The Shivat Zion figures match the 2017 Ministry booklet, already marked stale.
+- Shown: the Ministry of Education value (the existing note). Not settled: the page with a date
+  repeats old figures, and the ministry page has no date. Open in `notes_for_review`.
+- Affects: `work_teaching_license`.
+
 ## Per-organization differences (not conflicts)
 
 Per owner decision, each organization's own rule is recorded for that organization and no winner is

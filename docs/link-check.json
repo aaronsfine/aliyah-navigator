@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-09",
+  "checked_on": "2026-12-10",
   "results": [
     {
       "url": "http://haotzarsheli.mof.gov.il/Documents/english.pdf",
@@ -267,6 +267,11 @@
       "code": 200
     },
     {
+      "url": "https://meyda.education.gov.il/files/staj/MitveMorimOlimAz.pdf",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://mushlam.clalit.co.il/he/about_clalit_mushlam/Pages/information.aspx",
       "status": "ok",
       "code": 200
@@ -307,6 +312,11 @@
       "code": 200
     },
     {
+      "url": "https://shivatzion-support.freshdesk.com/en/support/solutions/articles/501000348826-conversion-of-a-foreign-teacher-s-license",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://shivatzion-support.freshdesk.com/en/support/solutions/articles/501000363245-idf-service-for-olim",
       "status": "ok",
       "code": 200
@@ -323,8 +333,8 @@
     },
     {
       "url": "https://web.archive.org/web/20251030190433id_/https://www.gov.il/BlobFolder/generalpage/procedures_draft_1/he/tkufa0100108.pdf",
-      "status": "blocked",
-      "code": 429
+      "status": "error",
+      "detail": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
       "url": "https://web.archive.org/web/20260316203854id_/https://www.gov.il/BlobFolder/policy/procedure_changes_to_personal_status_married_divorced_widowed/he/2.11.0001.pdf",
@@ -514,6 +524,11 @@
       "code": 200
     },
     {
+      "url": "https://www.gov.il/BlobFolder/generalpage/information_olim_tuota/he/guide-for-the-new-immigrant-HE.PDF",
+      "status": "blocked",
+      "code": 403
+    },
+    {
       "url": "https://www.gov.il/BlobFolder/generalpage/new-immigrants-france-081026/he/IncomeTax_new-immigrants-english-081026.pdf",
       "status": "ok",
       "code": 200
@@ -570,6 +585,86 @@
     },
     {
       "url": "https://www.gov.il/he/departments/policies/first_id_procedure",
+      "status": "blocked",
+      "code": 403
+    },
+    {
+      "url": "https://www.gov.il/he/pages/absorption_basket",
+      "status": "blocked",
+      "code": 403
+    },
+    {
+      "url": "https://www.gov.il/he/pages/change-of-status-to-oleh",
+      "status": "blocked",
+      "code": 403
+    },
+    {
+      "url": "https://www.gov.il/he/pages/eligibility_for_assistance_definitions",
+      "status": "blocked",
+      "code": 403
+    },
+    {
+      "url": "https://www.gov.il/he/pages/fees_and_payments",
+      "status": "blocked",
+      "code": 403
+    },
+    {
+      "url": "https://www.gov.il/he/pages/guide-for-immigrants-and-foreign-residents",
+      "status": "blocked",
+      "code": 403
+    },
+    {
+      "url": "https://www.gov.il/he/pages/immigrant-guide-1",
+      "status": "blocked",
+      "code": 403
+    },
+    {
+      "url": "https://www.gov.il/he/pages/income_insurance_needy",
+      "status": "blocked",
+      "code": 403
+    },
+    {
+      "url": "https://www.gov.il/he/pages/olim-rental-assistance",
+      "status": "blocked",
+      "code": 403
+    },
+    {
+      "url": "https://www.gov.il/he/pages/pa281026-1",
+      "status": "blocked",
+      "code": 403
+    },
+    {
+      "url": "https://www.gov.il/he/pages/regulated_professions",
+      "status": "blocked",
+      "code": 403
+    },
+    {
+      "url": "https://www.gov.il/he/pages/tax-reform-for-new-olim",
+      "status": "blocked",
+      "code": 403
+    },
+    {
+      "url": "https://www.gov.il/he/pages/ulpan_main",
+      "status": "blocked",
+      "code": 403
+    },
+    {
+      "url": "https://www.gov.il/he/service/biometric_smart_id_request",
+      "status": "blocked",
+      "code": 403
+    },
+    {
+      "url": "https://www.gov.il/he/service/convert_driving_license",
+      "status": "blocked",
+      "code": 403
+    },
+    {
+      "url": "https://www.gov.il/he/service/request_for_israeli_biometric_travel_document",
+      "status": "blocked",
+      "code": 403
+    },
+    {
+      "url": "https://www.gov.il/he/service/status_change_from_tourist_to_newcomer",
       "status": "blocked",
       "code": 403
     },

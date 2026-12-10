@@ -1,6 +1,7 @@
 # Facts from docs/research/work.md (work_teaching_license F1-F7). Conflict C1 (translation). The
 # 2017 English booklet (S6) is stale; the 2026-27 Hebrew Ministry of Education page (S2) wins.
 # C1.3: docs/research/gov-il-pass-2.md (S11, Ministry of Aliyah regulated-professions page, 2026-10-19).
+# C2: docs/research/teacher-licensing.md (Shivat Zion T2 agrees on F1-F6; conflict WORK-11 on incremental hours).
 id: work_teaching_license
 title: { en: "Get an Israeli teaching license" }
 category: work
@@ -21,7 +22,7 @@ timing:
   offset_days: { from: -365, to: 365 }
   hard_deadline: false
 requires: []
-documents: [doc_teudat_oleh, doc_foreign_degree_verified_copies, doc_professional_experience_letters]
+documents: [doc_teudat_oleh, doc_foreign_degree_verified_copies, doc_teaching_certificate_and_transcript, doc_professional_experience_letters]
 where:
   office: { en: "Ministry of Education: the district counselor for immigrant teachers" }
 notes_if:
@@ -30,9 +31,12 @@ notes_if:
   - when: true
     text: { en: "In the integration year you take a 120-hour Hebrew course unless you are exempt (for example with an Israeli bagrut, Hebrew courses at a recognized academic institution abroad, a pass at ulpan level Dalet, or a pass in the YAEL test)." }
   - when: true
-    text: { en: "Your teaching seniority abroad counts for your salary. The employer letters must show dates, hours and your role, and must be translated into Hebrew." }
+    text: { en: "Your teaching seniority abroad counts for your salary. The employer letters must show dates, hours and your role. Ask your district counselor whether they must be translated into Hebrew before you pay for translations." }
   - when: true
     text: { en: "To help a school take you on, it can get extra hours: up to 8 extra hours in your first two years, available up to 6 years from aliyah (exceptions are possible)." }
+  - source_note: true
+    when: true
+    text: { en: "Extra hours for the school: the Ministry of Education's teachers page says up to 8 extra hours in your first two years; another guide gives 8 hours for elementary and middle schools and 6 for high schools. Ask your district counselor which applies." }
   - source_note: true
     when: true
     text: { en: "Translation of degree and teaching documents: the Ministry of Education's teachers page asks for a Hebrew translation signed by an Israeli notary (with free help from the Ministry of Aliyah), but other sources say English documents need no translation. Ask the counselor before paying for translations." }
@@ -84,6 +88,14 @@ sources:
     language: en
     last_updated: 2026-02-02
     fetched: 2026-12-09
+  - id: shivat_zion_teacher_license
+    url: "https://shivatzion-support.freshdesk.com/en/support/solutions/articles/501000348826-conversion-of-a-foreign-teacher-s-license"
+    title: "Conversion of a Foreign Teacher's License"
+    publisher: shivat_zion
+    kind: organization
+    language: en
+    last_updated: 2026-03-31
+    fetched: 2026-12-10
   - id: knesset_joint_committee_2025_01_20
     url: "https://fs.knesset.gov.il/25/Committees/25_ptv_5926699.doc"
     title: "Joint State Control and Aliyah committees protocol, 2025-01-20"
@@ -93,12 +105,12 @@ sources:
     last_updated: 2025-01-20
     fetched: 2026-12-09
 fact_sources:
-  applies_if: [moe_olim_teachers, moe_teacher_booklet_2017, nbn_teaching]
+  applies_if: [moe_olim_teachers, moe_teacher_booklet_2017, nbn_teaching, shivat_zion_teacher_license]
   timing: [moe_olim_teachers, moe_teacher_booklet_2017]
-  steps: [gov_aliyah_regulated_professions, moe_olim_teachers, moe_teacher_booklet_2017, nbn_teaching]
-  documents: [moe_olim_teachers, moe_teacher_booklet_2017]
-  where: [moe_olim_teachers, moe_teacher_booklet_2017, nbn_teaching]
-  notes_if: [moe_olim_teachers, moe_teacher_booklet_2017, nbn_teaching, nbn_degree_recognition, knesset_joint_committee_2025_01_20]
+  steps: [gov_aliyah_regulated_professions, moe_olim_teachers, moe_teacher_booklet_2017, nbn_teaching, shivat_zion_teacher_license]
+  documents: [moe_olim_teachers, moe_teacher_booklet_2017, shivat_zion_teacher_license]
+  where: [moe_olim_teachers, moe_teacher_booklet_2017, nbn_teaching, shivat_zion_teacher_license]
+  notes_if: [moe_olim_teachers, moe_teacher_booklet_2017, nbn_teaching, nbn_degree_recognition, knesset_joint_committee_2025_01_20, shivat_zion_teacher_license]
 notes_for_review:
   - fact: applies_if
     issue: "the two Ministry of Education documents are one publisher; NBN agrees. Applies to all olim statuses (no source distinguishes them)"
@@ -114,3 +126,13 @@ notes_for_review:
       - { value: "no notarized translation for English, Russian or Ukrainian (Ministry of Education official)", source: knesset_joint_committee_2025_01_20 }
       - { value: "up to 8 hours in the first two years, up to 6 years from aliyah", source: moe_olim_teachers }
       - { value: "8 hours elementary, 6 high school", source: moe_teacher_booklet_2017 }
+  - fact: notes_if
+    issue: "sources disagree (WORK-11): the incremental-hours cap. The 2026-27 Ministry of Education page (no date shown) gives up to 8 hours in the first two years; Shivat Zion (updated 2026-03-31) gives 8 for elementary and middle school and 6 for high school, the same as the stale 2017 booklet. Not settled: the dated page repeats old figures"
+    values:
+      - { value: "up to 8 hours in the first two years, up to 6 years from aliyah", source: moe_olim_teachers }
+      - { value: "8 hours elementary and middle school, 6 high school, up to 6 years from aliyah", source: shivat_zion_teacher_license }
+  - fact: notes_if
+    issue: "wording differs on the ulpan exemption: passing the ulpan placement test at level Dalet (Ministry of Education) or having completed level Dalet (Shivat Zion)"
+    values:
+      - { value: "pass at level Dalet in the ulpan placement test", source: moe_olim_teachers }
+      - { value: "completed ulpan level Dalet", source: shivat_zion_teacher_license }

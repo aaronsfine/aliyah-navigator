@@ -19,8 +19,9 @@ How to read the tables:
   stated; if the writer keeps that detail, the task is `unverified`.
 - **Questions** lists the question ids the rules need (existing or proposed).
 
-Totals: **80 tasks** (6 expected `source_checked`, 74 `unverified`) and **31 documents**
-(1 expected `source_checked`, 30 `unverified`).
+Totals: **84 tasks** (all `unverified` in `npm run validate` on 2026-12-10) and **32 documents**
+(2 `source_checked`, 30 `unverified`). The C1 plan expected 80 tasks and 31 documents; C2 added
+one task and one document.
 
 ## Reconciliations (duplicates across notes)
 
@@ -139,7 +140,8 @@ Totals: **80 tasks** (6 expected `source_checked`, 74 `unverified`) and **31 doc
 | `work_license_lawyer` | Qualify for the Israel Bar | Olim with a foreign law degree or licence | work: work_license_lawyer | knesset, israel_bar, kol_zchut, nbn | unverified: internship shortening 2+ vs 4+ years (WORK-10); NBN differs on C4/C5 (the Ministry of Aliyah page agrees with the law) | regulated_profession |
 | `work_license_engineer_architect` | Register (and later license) as an engineer or architect | Olim with an engineering or architecture degree | work: work_license_engineer_architect | knesset, gov_labor, nbn | unverified: exam list from the registrar procedure only; documents from a 2023 NBN page | regulated_profession |
 | `work_license_cpa` | Get an Israeli CPA licence | Olim accountants | work: work_license_cpa | knesset, nbn, kol_zchut | unverified: internship length (C7, the Ministry of Aliyah gives 6 months to 2 years); fees NBN only | regulated_profession |
-| `work_teaching_license` | Get an Israeli teaching licence | Olim teachers | work: work_teaching_license | gov_education, nbn | unverified: most steps from Ministry of Education documents only (one publisher); translation conflict (C1); 2017 booklet stale | regulated_profession |
+| `work_teaching_license` | Get an Israeli teaching licence | Olim teachers | work: work_teaching_license | gov_education, nbn, shivat_zion, knesset | unverified (C2: Shivat Zion added; WORK-11 open): most steps from Ministry of Education documents only (one publisher); translation conflict (C1); 2017 booklet stale | regulated_profession |
+| `work_teacher_seniority_recognition` | Have your teaching years abroad counted for your salary | Olim teachers | teacher-licensing: F11 | gov_education, nbn, knesset | unverified (C2 draft): steps, certificate rules and timing from the Ministry of Education only; translation conflict C1 | regulated_profession |
 
 ### family
 
@@ -219,7 +221,8 @@ sources say; this is marked "n/a rule" below.
 | `doc_customs_postal_exemption_form` | Customs exemption request for a postal package | customs_release_household_shipment | customs | nbn | unverified: single source; form not fetched |
 | `doc_foreign_degree_verified_copies` | Foreign diplomas and transcripts, verified copies | work_degree_evaluation, work_license_*, moia_student_authority | work, education | nbn, gov_education, knesset, israel_bar | unverified: verification and translation rules differ per authority, mostly single source; translation conflicts C1, C2 |
 | `doc_foreign_license_good_standing` | Foreign professional licence and certificate of good standing | work_license_physician, nurse, psychologist, lawyer, cpa | work | nbn, israel_bar | unverified: "sent directly by the board" NBN only |
-| `doc_professional_experience_letters` | Employer letters proving professional experience | work_license_nurse, lawyer, cpa, engineer_architect, work_teaching_license | work | nbn, gov_health, gov_education | unverified: translation required only by MoE; per-authority rules single source |
+| `doc_professional_experience_letters` | Employer letters proving professional experience | work_license_nurse, lawyer, cpa, engineer_architect, work_teaching_license, work_teacher_seniority_recognition | work | nbn, gov_health, gov_education | unverified: translation required only by MoE; per-authority rules single source |
+| `doc_teaching_certificate_and_transcript` | Teaching certificate and the transcript of your teaching studies | work_teaching_license | teacher-licensing | gov_education, shivat_zion, nbn | unverified (C2 draft): translation conflict C1; apostille not stated; equivalence letter MoE only |
 | `doc_school_records_abroad` | School reports and grades from abroad | edu_register_children_school | education | tel_aviv_muni | unverified: Tel Aviv only; no apostille/translation rule found |
 | `doc_special_education_assessments` | Special-education assessments from abroad (Hebrew/English or notarised translation) | edu_special_needs_oleh | education | gov_education | unverified: single source |
 | `doc_tzav_rishon_medical_questionnaire` | Tzav rishon medical questionnaire (part 2 by your family doctor) | army_tzav_rishon_after_aliyah | army | idf, nbn | unverified: return timing (C5); n/a rule |

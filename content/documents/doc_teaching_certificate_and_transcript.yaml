@@ -1,0 +1,53 @@
+# C2: docs/research/teacher-licensing.md (F5, F7). Draft: unverified.
+id: doc_teaching_certificate_and_transcript
+title:
+  en: "Your teaching certificate and the transcript of your teaching studies"
+how_to_obtain:
+  en: "Get your teaching certificate or license, and an official signed transcript of your teaching studies, from the institution or authority that issued them. Bring the originals or certified copies. The Ministry of Education uses them, together with proof of your years of teaching and your degree equivalence letter, to decide whether your certificate is recognized in Israel."
+apostille_needed: "TODO: no fetched source says whether an apostille is needed"
+translation_needed: "TODO: sources disagree: the Ministry of Education and Shivat Zion say a Hebrew translation certified by an Israeli notary; other sources say English documents need none (conflict C1)"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: moe_olim_teachers
+    url: "https://poh.education.gov.il/administrative/teaching-entry/jobs-candidacy-teach/new-immigrants-teach/"
+    title: "קליטת עולים חדשים להוראה - תשפ\"ז"
+    publisher: gov_education
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-10
+  - id: shivat_zion_teacher_license
+    url: "https://shivatzion-support.freshdesk.com/en/support/solutions/articles/501000348826-conversion-of-a-foreign-teacher-s-license"
+    title: "Conversion of a Foreign Teacher's License"
+    publisher: shivat_zion
+    kind: organization
+    language: en
+    last_updated: 2026-03-31
+    fetched: 2026-12-10
+  - id: nbn_degree_recognition
+    url: "https://www.nbn.org.il/life-in-israel/employment/degrees-and-licensing/degree-recognition/"
+    title: "Degree Recognition"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-02-02
+    fetched: 2026-12-09
+fact_sources:
+  how_to_obtain: [moe_olim_teachers, shivat_zion_teacher_license]
+  translation_needed: [moe_olim_teachers, shivat_zion_teacher_license, nbn_degree_recognition]
+notes_for_review:
+  - fact: how_to_obtain
+    issue: "the degree equivalence letter in the list is from the Ministry of Education page only; Shivat Zion's list leaves it out"
+    values:
+      - { value: "certificate, signed transcript, proof of teaching years, degree equivalence letter", source: moe_olim_teachers }
+      - { value: "certificate, signed transcript, proof of teaching years", source: shivat_zion_teacher_license }
+  - fact: translation_needed
+    issue: "sources disagree (C1)"
+    values:
+      - { value: "Hebrew translation certified by an Israeli notary", source: moe_olim_teachers }
+      - { value: "Hebrew translation certified by an Israeli notary", source: shivat_zion_teacher_license }
+      - { value: "no translation needed for English documents", source: nbn_degree_recognition }
+  - fact: apostille_needed
+    issue: "no fetched source says"

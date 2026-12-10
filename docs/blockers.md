@@ -14,6 +14,21 @@ decision. Each entry: the item, what blocks it, what was tried, what is needed.
 - **Needed from the owner:** yes or no to a dark theme. If yes, the existing dark-mode checks in
   ui-smoke will cover it.
 
+### C2: scope of teacher licensing (draft leaves these out)
+
+- **What:** the C2 drafts (`work_teacher_seniority_recognition`,
+  `doc_teaching_certificate_and_transcript`, additions to `work_teaching_license`) cover school
+  teachers in general. The sources say nothing specific about kindergarten teachers or special
+  education. The Ministry of Education page links a Director-General's circular on English-teaching
+  licenses and mentions subject-specific supplements set by subject inspectors (not read).
+- **Tried:** the 2026-27 Ministry of Education teachers page, Shivat Zion's article, a search for
+  a Kol Zchut page (none found). The ministry's PDF outline is scanned images (unreadable here).
+- **Needed from the owner:** (1) are kindergarten and special-education teachers in scope, and
+  do they get their own steps? (2) should subject-specific rules (English teachers, subject
+  supplements) be covered? (3) should the integration year and the Hebrew exemption be their own
+  steps, or stay inside `work_teaching_license`? (4) `regulated_profession` has one `teacher`
+  option: split it (for example kindergarten / school) only if (1) says so.
+
 ## Blocked items
 
 ### A1: accessibility: focus after a change that empties a section

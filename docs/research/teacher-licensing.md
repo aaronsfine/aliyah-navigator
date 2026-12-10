@@ -53,8 +53,9 @@ What T1 says, with whether T2 agrees:
   complete one; a recognized degree that includes subject-teaching qualification counts as both.
   | T1, T2 agree (already F1/F4 in `work.md`).
 - **F7 Translation.** Originals or certified copies, with a Hebrew translation certified by an
-  Israeli notary; free translation help from the Ministry of Aliyah. Seniority letters must be in
-  Hebrew. | T1, T2 agree. Conflict C1 in `docs/content-conflicts.md` still stands (other sources
+  Israeli notary, for the degree and teaching-certificate documents; free translation help from
+  the Ministry of Aliyah for those. | T1, T2 agree. Seniority letters must be in Hebrew: T1 only
+  (corrected after the C2 review). Conflict C1 in `docs/content-conflicts.md` still stands (other sources
   say English documents need no translation).
 - **F8 Integration year.** A first-year teacher with at least a third of a position; mentor;
   30-hour workshop; formative and summative evaluation; 120-hour Hebrew course; limited
@@ -71,8 +72,11 @@ What T1 says, with whether T2 agrees:
   before you start work, through the ministry's online system. Employment certificates (originals
   or certified copies) must show the employer's logo, the date issued, a signature and stamp of
   an authorized signer, your name and ID number, exact start and end dates, the position size and
-  a detailed description of the job, and must be in Hebrew. | T1 (details); T2 (seniority abroad
-  counts; certificates must show weekly hours and dates); S45 (NBN: seniority counts for salary).
+  a detailed description of the job, and must be in Hebrew. T1's FAQ adds that seniority abroad
+  counts in Israel and that the certificates must state weekly hours and dates. | T1 only (main
+  text and FAQ); S45 (NBN: seniority counts for salary). T2 says nothing about seniority for
+  salary: it only lists proof of years of teaching among the certificate-recognition documents
+  (F5). Corrected after the C2 review.
 - **F12 Incremental hours.** The ministry supports a school or kindergarten that takes on an
   oleh teacher with extra hours, matched against hours the institution gives: up to 8 hours in the
   first two years, up to six years from aliyah, with exceptions; eligibility checked with the
@@ -88,7 +92,7 @@ What T1 says, with whether T2 agrees:
 
 - F12: T1 (no date shown, titled 2026-27) and T2 (updated 2026-03-31) disagree on the cap. T2 is
   newer by date shown but repeats the 2017 figures; T1 is titled for the current school year.
-  Not settled: recorded as an open note and in `docs/content-conflicts.md` (C12).
+  Not settled: recorded as an open note and in `docs/content-conflicts.md` (WORK-11).
 - F9: wording difference on ulpan level Dalet (placement-test pass vs completed level). Open note.
 - Contacts: T1 and T2 list different district counselors. Names and contact details are not used
   in content (they change often, and the steps say whom to ask).

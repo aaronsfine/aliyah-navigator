@@ -26,7 +26,7 @@ under several section titles in the YAML; the first title is shown here.
 | Israel Tax Authority | `gov_tax` | 10 |
 | Tel Aviv-Yafo municipality | `tel_aviv_muni` | 7 |
 | Bank of Israel | `boi` | 5 |
-| Shivat Zion | `shivat_zion` | 5 |
+| Shivat Zion | `shivat_zion` | 6 |
 | Ministry of Aliyah and Integration | `gov_aliyah` | 12 |
 | Ministry of Labor (incl. Registrar of Engineers and Architects) | `gov_labor` | 4 |
 | IDF | `idf` | 4 |
@@ -829,8 +829,8 @@ under several section titles in the YAML; the first title is shown here.
   Used by: `edu_hebrew_support_school`
 - **קליטת עולים חדשים להוראה - תשפ"ז**  
   <https://poh.education.gov.il/administrative/teaching-entry/jobs-candidacy-teach/new-immigrants-teach/>  
-  official, he; last updated: not shown; fetched: 2026-12-09  
-  Used by: `doc_foreign_degree_verified_copies`, `doc_professional_experience_letters`, `work_degree_evaluation`, `work_teaching_license`
+  official, he; last updated: not shown; fetched: 2026-12-09 (re-read 2026-12-10 for C2)  
+  Used by: `doc_foreign_degree_verified_copies`, `doc_professional_experience_letters`, `doc_teaching_certificate_and_transcript`, `work_degree_evaluation`, `work_teacher_seniority_recognition`, `work_teaching_license`
 - **קליטת תלמידים עולים חדשים ותושבים חוזרים**  
   <https://parents.education.gov.il/prhnet/gov-education/studies/newcomers-rights>  
   official, he; last updated: not shown; fetched: 2026-12-09  
@@ -943,8 +943,12 @@ under several section titles in the YAML; the first title is shown here.
   law, he; last updated: 2026-08-10; fetched: 2026-12-09  
   Used by: `banking_open_account`, `banking_transfer_funds_from_abroad`, `doc_source_of_funds_documents`, `doc_teudat_oleh`
 
-### Shivat Zion (`shivat_zion`, 5)
+### Shivat Zion (`shivat_zion`, 6)
 
+- **Conversion of a Foreign Teacher's License**  
+  <https://shivatzion-support.freshdesk.com/en/support/solutions/articles/501000348826-conversion-of-a-foreign-teacher-s-license>  
+  organization, en; last updated: 2026-03-31; fetched: 2026-12-10  
+  Used by: `doc_teaching_certificate_and_transcript`, `work_teaching_license`
 - **Aliyah Customs Benefits**  
   <https://shivatzion-support.freshdesk.com/en/support/solutions/articles/501000348712-aliyah-customs-benefits>  
   organization, en; last updated: 2026-03-31; fetched: 2026-12-09  
@@ -1369,6 +1373,7 @@ A/1 procedure, ARLI procedures 4.1.0001 and 4.1.0006.
 
 | Page | Problem | What it would have been used for |
 |---|---|---|
+| Ministry of Education PDF "MitveMorimOlimAz" (<https://meyda.education.gov.il/files/staj/MitveMorimOlimAz.pdf>), C2, 2026-12-10 | Loads, but it is scanned images with no text layer; no PDF text tool or OCR available | The ministry's own outline of the process for immigrant teachers (`work_teaching_license`, `work_teacher_seniority_recognition`, `doc_teaching_certificate_and_transcript`) |
 | jerusalem.muni.il (arnona, education registration, kindergartens) | Bot challenge (403); archive snapshots also 403 or none since 2025. Retried in B1.1 (2026-12-09): the Hebrew and English olim arnona pages (`/he|en/residents/property-tax-arnona/discounts/apartmentsdiscounts/newimmigrant/`) answered 403 to a headless render; the English page's newest archive snapshot is 2023-03-28 (over 12 months), the Hebrew page has none. NBN has no Jerusalem-specific arnona page (its general page gives only the national range). The Jerusalem lines were removed from the arnona and school-registration steps | Jerusalem's arnona rate, form and deadline; school and kindergarten registration |
 | call.gov.il (Ministry of Health info centre, item EL12165) | Connection failed | Ministry of Health page on olim registering with a health fund |
 | doar.israelpost.co.il health-funds page | 403 in plain and headless fetch | Post-office fee for health-fund registration |
