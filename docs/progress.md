@@ -40,7 +40,15 @@ Owner decisions of 2026-12-10 recorded in `docs/blockers.md` (Resolved). New ite
   source each, open notes); no `regulated_profession` split (no separate kindergarten route found);
   special education out of scope. Reviewer: no high problems in round 2.
 
+## Run 3 (branch `auto/run-3`, from `auto/run-2`)
+
+- P2 done: `personas/teacher_english_2023.json`, `expect_text` in ui-personas, persona snapshots.
+- C4 `[blocked]`: `docs/coverage/professions.md` committed (21 professions from procedure 6.116
+  appendix 2, the Ministry of Aliyah page as read in C1.3, and Kol Zchut; scores; a batch of 10;
+  2.1M to 5.7M tokens). The full official list needs the owner's browser read; questions in
+  `docs/blockers.md`. Reviewer round 1 high (pharmacists credited to a source that doesn't name
+  them) fixed, with the mediums and lows.
+
 ## Next step
 
-Run 2 is finished: every backlog item is done. Waiting for the owner to review `auto/run-2` and
-merge to `master`. Still open in `docs/blockers.md`: L1, procedure 1.001 (owner reading the live PDF).
+Waiting for the owner: review `auto/run-3`, answer the C4 questions in `docs/blockers.md`.

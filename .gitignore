@@ -1,6 +1,7 @@
 node_modules/
 dist/
 coverage/
+!/docs/coverage/
 *.log
 
 # Fetched page text (raw HTML, rendered text, PDFs) is never committed.

@@ -125,7 +125,7 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
    - Snapshot tests of every repository persona's checklist, with the teacher persona's notes
      checked in the rendered text.
 
-10. [ ] **C4: professions coverage map (no research)**
+10. [blocked] **C4: professions coverage map (no research)**
    - `docs/coverage/professions.md`: every regulated profession in Israel from official lists,
      with the licensing body, our current coverage (none / partial / full) and a priority score
      (how common among olim, how costly mistakes are, how often people ask), with the scoring
