@@ -30,6 +30,34 @@
   3. what they should see,
   4. one thing to try that would break it.
 
+## Unattended runs
+
+When working through `docs/backlog.md` without the user, these rules replace "Stop for review"
+and "Pushing" above. Every other rule in this file still applies.
+
+- **Start here.** At the start of a session, and after every compaction, read
+  `docs/progress.md` first, then `docs/backlog.md` and `docs/blockers.md`.
+- **Branch.** Work on `auto/run-1`, never on `master`. Never commit to, push to, or merge into
+  `master`: the user merges to `master`, which is what deploys. Never force-push.
+- **Per item, in backlog order:**
+  1. Build the item.
+  2. Run `npm test`, `npm run typecheck`, `npm run validate` and `npm run ui-smoke` so their
+     results show in the transcript. Fix failures before going on.
+  3. Run the `reviewer` subagent (`.claude/agents/reviewer.md`) on the item's changes.
+  4. Fix every high-severity problem, rerun the checks and the reviewer: at most 3 rounds. If
+     high-severity problems remain after round 3, treat the item as blocked.
+  5. Commit (one item per commit; content items commit per area as above) and push
+     `auto/run-1`.
+  6. Mark the item done in `docs/backlog.md`, update `docs/progress.md` (state and the exact
+     next step), and commit and push those too.
+- **Blocked items.** If an item can't be finished (a site returns 403 or is behind bot
+  protection, there is no source, it needs the user's decision, high-severity problems left
+  after 3 rounds), write it in `docs/blockers.md` (item, what blocks it, what was tried, what
+  is needed from the user), commit what is finished and safe, mark the item `[blocked]` in the
+  backlog, and move to the next item. Never guess a fact or a decision to get unblocked.
+- **Progress.** `docs/progress.md` always says the current state and the exact next step, so a
+  new session can pick up from it alone.
+
 ## Content and verification rules
 
 - **Facts only from fetched sources, with links. Never from memory.** Every fact in a task or
@@ -127,6 +155,10 @@ npm run ui-smoke         # build, then drive the app in headless Chromium (fixed
 
 ## Layout
 
+- `content/` YAML content (questions, tasks, documents), validated against `schema/`.
+- `src/content/` types, content validator, rule checker, answer validator.
+- `src/engine/` rule evaluation (applies / might apply), scheduling, checklist, explanations.
+- `scripts/` CLIs (`validate-content.ts`, `demo.ts`). `personas/` demo answer sets for `content/`.
 - `src/app/` the web app's pure parts: stored state, "already here" plan, questionnaire, renderer
   (HTML strings, escaped by the `html` template tag). `web/` the browser entry (`main.ts`), page and styles.
   `vite.config.ts` bundles validated `content/` at build time: the app makes no network requests.
