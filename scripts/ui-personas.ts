@@ -1,0 +1,141 @@
+// CLI: npm run ui-personas
+// Builds the web app, then opens the checklist for every personas/*.json answer set in headless
+// Chromium, at a phone size (390x844) and a desktop size (1280x900), with the browser clock fixed
+// at the persona's "today". Each persona is loaded as stored state that parseState accepts (the
+// script checks first that parseState keeps every answer). For each persona and size it fails on:
+// horizontal overflow (with every <details> opened), a page error, a request to another origin,
+// TODO or an internal id or schema field name in the page text, or an empty checklist.
+// Prints one ok/FAIL line per persona and size; exits non-zero on any failure.
+// Internal names are searched for only when they contain an underscore: one-word ids such as
+// `children` or `sex` are ordinary words in reader text. A persona file with no "today" uses the
+// fixed DEFAULT_TODAY below (unlike npm run demo, which uses the real date), so runs repeat.
+
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { build, preview } from "vite";
+import { chromium } from "playwright";
+import { loadContent } from "./lib/load-content";
+import { findInternalText, internalNames, schemaFieldNames } from "./lib/page-text";
+import { parseState, STATE_VERSION, STORAGE_KEY } from "../src/app/state";
+import type { Answers, ContentDocument, Question, Task } from "../src/content/types";
+
+const root = join(import.meta.dirname, "..");
+const VIEWPORTS = [
+  { name: "phone", width: 390, height: 844 },
+  { name: "desktop", width: 1280, height: 900 },
+];
+const DEFAULT_TODAY = "2026-12-09"; // for a persona file without "today"
+
+const { bundle } = loadContent(join(root, "content"));
+const content = {
+  questions: bundle.questions.map((f) => f.data as Question),
+  tasks: bundle.tasks.map((f) => f.data as Task),
+  documents: bundle.documents.map((f) => f.data as ContentDocument),
+};
+const ids = [...content.questions, ...content.tasks, ...content.documents].map((x) => x.id);
+const fields = new Set<string>();
+for (const f of readdirSync(join(root, "schema"))) schemaFieldNames(JSON.parse(readFileSync(join(root, "schema", f), "utf8")), fields);
+const names = internalNames(ids, fields);
+
+interface Persona {
+  name: string;
+  today: string;
+  answers: Answers;
+  completed: Record<string, string>;
+}
+const personas: Persona[] = readdirSync(join(root, "personas"))
+  .filter((f) => f.endsWith(".json"))
+  .sort()
+  .map((f) => {
+    const data = JSON.parse(readFileSync(join(root, "personas", f), "utf8"));
+    const wrapped = data && typeof data === "object" && "answers" in data;
+    return {
+      name: f.slice(0, -5),
+      today: (wrapped && data.today) || DEFAULT_TODAY,
+      answers: wrapped ? data.answers : data,
+      completed: (wrapped && data.completed) || {},
+    };
+  });
+
+let failures = 0;
+const line = (ok: boolean, label: string, why: string[]) => {
+  console.log(`${ok ? "ok  " : "FAIL"} ${label}${ok ? "" : `: ${why.join("; ")}`}`);
+  if (!ok) failures++;
+};
+
+process.env.SITE_REPO ||= "example-owner/aliyah-navigator"; // report links need a repository
+await build({ logLevel: "warn", configLoader: "runner" });
+const server = await preview({ preview: { port: 4189, strictPort: false }, logLevel: "warn", configLoader: "runner" });
+const url = server.resolvedUrls!.local[0]!;
+const origin = new URL(url).origin;
+const browser = await chromium.launch();
+
+try {
+  for (const p of personas) {
+    const stored = JSON.stringify({
+      version: STATE_VERSION,
+      answers: p.answers,
+      completed: p.completed,
+      review: {},
+      currentQuestion: null,
+      finished: true,
+    });
+    // The app drops answers that no longer fit the content; a persona must survive intact.
+    const kept = parseState(stored, content, p.today);
+    const given = Object.entries(p.answers).filter(([, v]) => v !== null && v !== undefined).map(([k]) => k);
+    const dropped = given.filter((k) => !(k in kept.answers));
+    for (const vp of VIEWPORTS) {
+      const label = `[${p.name} ${vp.width}x${vp.height}]`;
+      if (dropped.length) {
+        line(false, label, [`stored answers not accepted by parseState: ${dropped.join(", ")}`]);
+        continue;
+      }
+      line(...(await check(p, stored, vp)));
+    }
+  }
+} finally {
+  await browser.close();
+  await new Promise<void>((resolve) => server.httpServer.close(() => resolve()));
+}
+
+console.log(failures ? `\nFAILED: ${failures} persona check(s)` : `\nAll ${personas.length} personas pass at ${VIEWPORTS.length} sizes.`);
+process.exit(failures ? 1 : 0);
+
+async function check(p: Persona, stored: string, vp: { width: number; height: number }): Promise<[boolean, string, string[]]> {
+  const label = `[${p.name} ${vp.width}x${vp.height}]`;
+  const why: string[] = [];
+  const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
+  const page = await context.newPage();
+  await page.clock.setFixedTime(new Date(`${p.today}T10:00:00`));
+  const foreign: string[] = [];
+  const errors: string[] = [];
+  page.on("request", (r) => {
+    if (!r.url().startsWith(origin)) foreign.push(r.url());
+  });
+  page.on("pageerror", (e) => errors.push(String(e)));
+  page.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text());
+  });
+  await page.addInitScript(([key, value]) => localStorage.setItem(key, value), [STORAGE_KEY, stored] as const);
+  await page.goto(url);
+  try {
+    await page.waitForSelector(".checklist", { timeout: 5000 });
+  } catch {
+    why.push("the checklist did not open");
+  }
+  const items = await page.locator(".checklist li.item").count();
+  if (items === 0) why.push("empty checklist");
+  await page.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true)));
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  if (overflow > 1) why.push(`horizontal overflow of ${overflow}px`);
+  const text = await page.evaluate(() => {
+    const b = document.body.cloneNode(true) as HTMLElement;
+    b.querySelectorAll("script, style").forEach((e) => e.remove());
+    return b.textContent ?? "";
+  });
+  why.push(...findInternalText(text, names));
+  if (foreign.length) why.push(`requests to other sites: ${foreign.join(", ")}`);
+  if (errors.length) why.push(`page errors: ${errors.join("; ")}`);
+  await context.close();
+  return [why.length === 0, `${label} ${items} steps`, why];
+}

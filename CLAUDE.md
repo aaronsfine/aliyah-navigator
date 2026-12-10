@@ -151,6 +151,9 @@ npm run check-links      # dead / blocked source links -> docs/link-check.json (
 npm run fetch-rendered -- <url>   # render a JavaScript page headless into .fetch-cache/
 npm run dev              # the web app (Vite dev server); npm run build -> dist/, npm run preview
 npm run ui-smoke         # build, then drive the app in headless Chromium (fixed clock)
+npm run ui-personas      # build, open each personas/*.json checklist at 390x844 and 1280x900:
+                         # fails on overflow, page errors, other-origin requests, TODO or
+                         # internal ids/field names in the text, or an empty checklist
 ```
 
 ## Layout
