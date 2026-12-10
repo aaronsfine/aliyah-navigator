@@ -49,6 +49,14 @@ Owner decisions of 2026-12-10 recorded in `docs/blockers.md` (Resolved). New ite
   `docs/blockers.md`. Reviewer round 1 high (pharmacists credited to a source that doesn't name
   them) fixed, with the mediums and lows.
 
+## Run 4 (branch `auto/run-4`, from `auto/run-3`)
+
+- T2 done: teacher translation rule (owner decision: the Ministry of Education's page wins).
+- C4b done, so C4 is done: the map is complete against the Ministry of Aliyah page (owner's browser
+  read, `docs/research/gov-il-pass-4.md`). Open: the sports entry's Hebrew name (blockers.md).
+
 ## Next step
 
-Waiting for the owner: review `auto/run-3`, answer the C4 questions in `docs/blockers.md`.
+On `auto/run-4`: Q1 (the profession question gets the map's full list grouped by licensing body,
+with a search box; answers with no task get the general licensing and document-refund steps; old
+stored answers keep working). Then V1, R1 (report its token cost and stop before R2).

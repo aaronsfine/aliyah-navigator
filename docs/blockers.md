@@ -18,28 +18,15 @@ decision. Each entry: the item, what blocks it, what was tried, what is needed.
   (`https://www.gov.il/BlobFolder/generalpage/procedures_draft_1/he/tkufa0100108.pdf`) in a
   browser, or decide to drop the source.
 
-### C4: professions coverage map (`docs/coverage/professions.md`)
+### C4b: the sports entry on the regulated-professions page
 
-- **Status:** `[blocked]` in the backlog: the map is committed, but its first criterion (every
-  profession from official lists) needs the owner's browser read.
-- **What:** the map lists 21 professions from three sources. It is not complete: no readable
-  official page lists every licensed profession.
-- **Tried:** the Ministry of Aliyah's procedure 6.116 appendix 2 (read), its regulated-professions
-  page (403 to fetches, no archive copy; read in a browser in C1.3, so only its profession names are
-  known), the Ministry of Health's health-professions pages and the Registration and Licensing
-  Administration's page (403, no archive copy), Kol Zchut (examples only).
-- **Needed from the owner:**
-  1. Read <https://www.gov.il/he/pages/regulated_professions> (the map's L2; the FAQ form
-     <https://www.gov.il/he/Departments/faq/regulated_professions> should be the same list) in a browser (or save it
-     as a file) so the list can be completed, and the Ministry of Health and Registration and
-     Licensing Administration lists if possible.
-  2. Approve or change the score weights (0.40 common among olim, 0.35 cost of a mistake, 0.25
-     how often asked) and the 1-5 judgments.
-  3. Approve or change the first batch of 10, and the budget (estimated 2.1M to 5.7M tokens).
-  4. Professions with no option of their own (technicians, electricians, investment advisers,
-     real-estate brokers, tax advisers) would add `regulated_profession` options: yes or no.
-  5. Whether verification passes for the eight professions that already have draft tasks come
-     before or after the batch.
+- **What:** the Ministry of Aliyah's page (owner's browser read, 2026-12-10) shows a Ministry of
+  Culture and Sport entry, shown in translation as "athletes"; the owner reads it as sports coaches and
+  instructors and asked for the Hebrew to be checked. gov.il answers fetches with 403, so it could
+  not be checked here. Procedure 6.116 appendix 2 (2023) writes "ספורטאים" (athletes) under the
+  sports authority.
+- **Needed from the owner:** the Hebrew name on the page, or a choice of label. The map shows both names;
+  Q1 will use "Sports coach or instructor" until then.
 
 ## Blocked items
 
@@ -58,3 +45,7 @@ None.
   ministry's olim page describes none; NBN adds only the head-teacher degree), so
   `regulated_profession` keeps one `teacher` option, and the integration year and Hebrew exemption
   stay inside `work_teaching_license`. The kindergarten and English rules are notes there.
+- **C4: professions coverage map.** Owner (2026-12-10): the map was completed from the owner's
+  browser read of the Ministry of Aliyah page (C4b, `docs/research/gov-il-pass-4.md`); weights
+  kept; batches set (V1, R1, R2); the profession question gets the full list with a search box
+  (Q1).
