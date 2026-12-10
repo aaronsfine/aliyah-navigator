@@ -1,0 +1,164 @@
+# R2 draft (2026-12-10). Facts and sources: docs/research/r2/insurance-pension-agent.md (F1-F14).
+id: work_license_insurance_pension_agent
+title: { en: "Get an Israeli insurance agent, pension adviser or pension marketer license" }
+category: work
+summary: { en: "To act as an insurance agent, a pension adviser or a pension marketer in Israel you need a license from the Capital Market, Insurance and Savings Authority (Ministry of Finance). The law asks you to be an adult and an Israeli resident (or citizen), to pass the Authority's written exams and to complete a six-month internship with a licensed trainer, unless you qualify for an exemption." }
+steps:
+  - { en: "Decide which license you need. An insurance agent license covers one or more branches: pension insurance, general insurance (such as property, car and health) or marine insurance. A pension adviser license and a pension marketer license are separate; a pension marketer must be employed by an insurer or a pension fund manager. You can't hold a pension adviser license and an insurance agent license at the same time." }
+  - { en: "Check whether you are exempt from any exam. A degree in insurance or actuarial science, or a degree in economics, accounting or business administration with an insurance track (at least 50 academic hours of insurance courses), exempts you from the insurance fundamentals exam. A degree from abroad counts only if an Israeli university has recognized the institution for this purpose. Holders of one pension license don't need exams or an internship for another pension license." }
+  - { en: "Sit the basic exams first: the insurance fundamentals exam and the Israel Securities Authority's basic investment-advice exams (all of them except the securities law and ethics exam). Once you pass them, sit the final exams for your field: property and accident insurance for general insurance; marine insurance; or, for any pension license, the pension insurance exam and the Securities Authority's professional exam A. All exams are written." }
+  - { en: "Register for each exam with the Authority by the dates it sets, and attach proof that you paid the fee. The Authority sends you the date and place in writing. Nefesh B'Nefesh says the exams are in Hebrew and hard, and that most people take a prep course (in Hebrew) first, for example from the Association of Insurance Agents." }
+  - { en: "If you disagree with a grade, you can appeal to the Authority in writing, with your reasons and the appeal fee, within 30 days of the grades being published. The Authority decides within 45 days, and its decision is final." }
+  - { en: "After you pass the basic exams (or are exempted from them), find a trainer: a license holder in the same field for at least 3 years who employs you or works at the same company. Notify the Authority that you are starting, with the trainer's signed commitment form and the registration fee. Your internship counts only from the day all the documents reach the Authority." }
+  - { en: "Complete the internship: six months, at least 30 hours a week. The Authority's rules add at least 4 working days a week and 5 hours a day, at your trainer's workplace, paid at least the minimum wage with pay slips. You can't intern in more than one insurance branch at once, or in a pension field and general or marine insurance together. More than 14 days of absence pushes the end date back." }
+  - { en: "When the internship ends, your trainer gives the Authority a sworn statement and you can ask for a certificate that you finished. Then apply for the license on the Authority's form, with proof that you paid the license fee." }
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - { in: [insurance_pension_agent, { var: regulated_profession }] }
+priority: important
+timing:
+  anchor: arrival
+  # No source gives a time and there is no deadline. The license needs Israeli residence (agents) or
+  # citizenship or residence (pension licenses), and the internship is with a trainer in Israel:
+  # the window is our placement (a suggested time).
+  offset_days: { from: 0, to: 365 }
+  hard_deadline: false
+requires: []
+documents: []
+where:
+  office: { en: "Capital Market, Insurance and Savings Authority (Ministry of Finance), agents and advisers licensing department" }
+cost: { en: "Fees under the insurance fees regulations, which also apply to pension advisers and pension marketers (amounts as of January 2026; they are updated every January): NIS 248 for each basic exam and NIS 347 for each final exam, each time you sit it; NIS 393 to appeal a grade; NIS 1,062 for the license, plus an annual fee of NIS 1,062. Ask the Authority about the fees for an exemption request and for registering as an intern." }
+notes_if:
+  - when: true
+    text: { en: "You can get the license only once you live in Israel: an insurance agent license needs Israeli residence, and the pension licenses need Israeli citizenship or residence. A criminal record can stand in the way: a pension license needs no criminal conviction at all, and the Authority can refuse an insurance agent license after a conviction it considers relevant. During the internship, the Authority may give you an intern agent license for up to 3 years, which lets you broker insurance with your trainer's approval in advance." }
+  - when: true
+    text: { en: "The exemptions for experience count only work at an insurer or a pension fund manager (4 years in a row in the same field can exempt you from the fundamentals exam and from the internship; 8 years, 5 of them as an officer, from the internship and all exams). The rules say nothing about experience or a license from abroad; ask the Authority whether any easing for olim applies." }
+  - source_note: true
+    when: true
+    text: { en: "A draft of new fee regulations for pension advisers and pension marketers, published by the Authority in 2025, proposes different amounts (for example NIS 1,158 for a license and NIS 390 for each exam). We found no sign that it is in force; the amounts shown are from the regulations in force." }
+historical_dates: ["January 2026"]
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: insurance_law
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A4%D7%99%D7%A7%D7%95%D7%97_%D7%A2%D7%9C_%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D_%D7%A4%D7%99%D7%A0%D7%A0%D7%A1%D7%99%D7%99%D7%9D_(%D7%91%D7%99%D7%98%D7%95%D7%97)"
+    title: "Supervision of Financial Services (Insurance) Law 1981, secs. 1, 24-29"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-08-26
+    fetched: 2026-12-10
+  - id: pension_law
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A4%D7%99%D7%A7%D7%95%D7%97_%D7%A2%D7%9C_%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D_%D7%A4%D7%99%D7%A0%D7%A0%D7%A1%D7%99%D7%99%D7%9D_(%D7%99%D7%99%D7%A2%D7%95%D7%A5,_%D7%A9%D7%99%D7%95%D7%95%D7%A7_%D7%95%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA_%D7%A1%D7%9C%D7%99%D7%A7%D7%94_%D7%A4%D7%A0%D7%A1%D7%99%D7%95%D7%A0%D7%99%D7%99%D7%9D)"
+    title: "Supervision of Financial Services (Pension Advice, Marketing and Clearing System) Law 2005, secs. 2-8"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-07-27
+    fetched: 2026-12-10
+  - id: licensing_regs
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A4%D7%99%D7%A7%D7%95%D7%97_%D7%A2%D7%9C_%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D_%D7%A4%D7%99%D7%A0%D7%A0%D7%A1%D7%99%D7%99%D7%9D_(%D7%91%D7%99%D7%98%D7%95%D7%97)_(%D7%91%D7%A7%D7%A9%D7%94_%D7%9C%D7%A8%D7%99%D7%A9%D7%99%D7%95%D7%9F,_%D7%94%D7%9B%D7%A9%D7%A8%D7%94,_%D7%94%D7%AA%D7%9E%D7%97%D7%95%D7%AA_%D7%95%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%AA_%D7%A9%D7%9C_%D7%A1%D7%95%D7%9B%D7%A0%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97,_%D7%99%D7%95%D7%A2%D7%A6%D7%99%D7%9D_%D7%A4%D7%A0%D7%A1%D7%99%D7%95%D7%A0%D7%99%D7%99%D7%9D_%D7%95%D7%A1%D7%95%D7%9B%D7%A0%D7%99_%D7%A9%D7%99%D7%95%D7%95%D7%A7_%D7%A4%D7%A0%D7%A1%D7%99%D7%95%D7%A0%D7%99)"
+    title: "Supervision of Financial Services (Insurance) Regulations (license application, training, internship and exams of insurance agents, pension advisers and pension marketers) 2006"
+    publisher: gov_finance
+    kind: law
+    language: he
+    last_updated: 2025-08-18
+    fetched: 2026-12-10
+  - id: exemption_regs
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A4%D7%99%D7%A7%D7%95%D7%97_%D7%A2%D7%9C_%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D_%D7%A4%D7%99%D7%A0%D7%A0%D7%A1%D7%99%D7%99%D7%9D_(%D7%91%D7%99%D7%98%D7%95%D7%97)_(%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%97%D7%95%D7%91%D7%AA_%D7%94%D7%AA%D7%9E%D7%97%D7%95%D7%AA_%D7%90%D7%95_%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%AA_%D7%A9%D7%9C_%D7%A1%D7%95%D7%9B%D7%A0%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97,_%D7%99%D7%95%D7%A2%D7%A6%D7%99%D7%9D_%D7%A4%D7%A0%D7%A1%D7%99%D7%95%D7%A0%D7%99%D7%9D_%D7%95%D7%A1%D7%95%D7%9B%D7%A0%D7%99_%D7%A9%D7%99%D7%95%D7%95%D7%A7_%D7%A4%D7%A0%D7%A1%D7%99%D7%95%D7%A0%D7%99)"
+    title: "Supervision of Financial Services (Insurance) Regulations (exemption from internship or exams of insurance agents, pension advisers and pension marketers) 2006"
+    publisher: gov_finance
+    kind: law
+    language: he
+    last_updated: 2025-05-13
+    fetched: 2026-12-10
+  - id: insurance_fees_regs
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A4%D7%99%D7%A7%D7%95%D7%97_%D7%A2%D7%9C_%D7%A2%D7%A1%D7%A7%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97_(%D7%90%D7%92%D7%A8%D7%95%D7%AA)"
+    title: "Supervision of Insurance Business (Fees) Regulations 1984, regs. 3, 5-8 (amounts for 2026)"
+    publisher: gov_finance
+    kind: law
+    language: he
+    last_updated: 2025-12-31
+    fetched: 2026-12-10
+  - id: pension_fees_regs
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A4%D7%99%D7%A7%D7%95%D7%97_%D7%A2%D7%9C_%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D_%D7%A4%D7%99%D7%A0%D7%A0%D7%A1%D7%99%D7%99%D7%9D_(%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%99%D7%99%D7%A2%D7%95%D7%A5_%D7%A4%D7%A0%D7%A1%D7%99%D7%95%D7%A0%D7%99_%D7%95%D7%91%D7%A9%D7%99%D7%95%D7%95%D7%A7_%D7%A4%D7%A0%D7%A1%D7%99%D7%95%D7%A0%D7%99)_(%D7%90%D7%92%D7%A8%D7%95%D7%AA)"
+    title: "Supervision of Financial Services (Pension Advice and Pension Marketing) (Fees) Regulations 2006"
+    publisher: gov_finance
+    kind: law
+    language: he
+    last_updated: 2025-05-13
+    fetched: 2026-12-10
+  - id: cma_internship_circular
+    url: "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/notice-2022-10-1/he/Internship-2022-10-1-pdf.pdf"
+    title: "חוזר סוכנים ויועצים 2022-10-1: כללים בנוגע להתמחות נאותה"
+    publisher: gov_capital_market
+    kind: law
+    language: he
+    last_updated: 2022-01-04
+    fetched: 2026-12-10
+  - id: cma_regulation_plan_2026
+    url: "https://www.gov.il/BlobFolder/reports/report_0015/he/regulation_plan_26_1.pdf"
+    title: "תכנית אסדרה לשנת 2026, רשות שוק ההון, ביטוח וחיסכון (update 1)"
+    publisher: gov_capital_market
+    kind: official
+    language: he
+    last_updated: 2026-01-14
+    fetched: 2026-12-10
+  - id: cma_draft_fee_regs_2025
+    url: "https://www.gov.il/BlobFolder/legalinfo/regulation_0055/he/Fees_advisors_pdf.pdf"
+    title: "טיוטת תקנות הפיקוח על שירותים פיננסיים (ייעוץ, שיווק ומערכת סליקה פנסיוניים) (אגרות), התשפ\"ה-2025"
+    publisher: gov_capital_market
+    kind: official
+    language: he
+    last_updated: 2025-06-09
+    fetched: 2026-12-10
+  - id: gov_aliyah_regulated_professions
+    # Read in a browser by the content owner (docs/research/gov-il-pass-4.md).
+    url: "https://www.gov.il/he/pages/regulated_professions"
+    title: "Regulated professions for olim (Ministry of Aliyah, Hebrew)"
+    publisher: gov_aliyah
+    kind: official
+    language: he
+    last_updated: 2026-10-19
+    fetched: 2026-12-10
+  - id: nbn_insurance_agent
+    # No update date shown; page metadata gives publication 2021-07-26, interview dated 2020.
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/sales-marketing-admin/insurance-agent/"
+    title: "Insurance Agent"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: null
+    fetched: 2026-12-10
+fact_sources:
+  applies_if: [insurance_law, pension_law, gov_aliyah_regulated_professions, nbn_insurance_agent]
+  timing: [insurance_law, pension_law, licensing_regs]
+  steps: [insurance_law, pension_law, licensing_regs, exemption_regs, cma_internship_circular, nbn_insurance_agent]
+  where: [licensing_regs, cma_internship_circular, cma_regulation_plan_2026, gov_aliyah_regulated_professions, nbn_insurance_agent]
+  cost: [insurance_fees_regs, pension_fees_regs]
+  notes_if: [insurance_law, pension_law, exemption_regs, cma_regulation_plan_2026, cma_draft_fee_regs_2025]
+notes_for_review:
+  - fact: timing
+    issue: "no source gives a time; the window (arrival to one year) is our placement, a suggested time with no deadline. The law ties the license to residence (insurance law sec. 25(b)(1); pension law secs. 5(a)(2), 6(a)(3)); whether exams can be sat before aliyah is not stated anywhere read"
+  - fact: steps
+    issue: "law text backs the license types, exam structure, exemptions, registration, appeal, internship rules and the final application (insurance law secs. 25, 27, 28; pension law secs. 3, 5, 6; licensing regs 1-23; exemption regs 2-5); the 4-day / 5-hour / minimum-wage rules are from the Authority's 2022 circular. Hebrew-only exams, prep courses and the Association of Insurance Agents are NBN only (page undated, interview from 2020). The licensing regulations on Wikisource list amendments only up to 2009: later amendments, if any, were not found"
+  - fact: steps
+    issue: "publisher independence: the regulations (gov_finance, made by the Minister of Finance) and the circular and plan (gov_capital_market, the Commissioner) may count as one organization (the Authority sits in the Ministry of Finance). Even counted apart, no second publisher confirms the internship, exam and exemption details; NBN confirms only that Hebrew exams and a license are needed and that there are separate general and life/pension tests"
+  - fact: where
+    issue: "the department name (agents and advisers licensing) is from the 2026 regulatory plan; the Authority as licensing body is in the law, the regs' fourth schedule and the circular; the Ministry of Aliyah page names the Ministry of Finance; NBN names the insurance supervisor in the Ministry of Finance with a phone number (02-621-1444) from an undated 2020-21 page, not shown. No address shown: the circular's letterhead (Jerusalem, 2022) may be out of date. gov.il service page agents_licensing (registration and exam payment) returned a bot challenge"
+  - fact: cost
+    issue: "single publisher (gov_finance regulations, amounts marked by Wikisource as updated to 2026); no second publisher found"
+  - fact: cost
+    resolved: true
+    rule: law_wins
+    shown_in: notes_if
+    issue: "the regulations in force (shown in cost) vs the Authority's June 2025 draft (a source note, which says it is not in force). WORK-29. Also: the fees for an exemption request (exemption reg. 7) and intern registration (licensing reg. 17) are referred to the fee regulations, but the insurance fee regulations list no such amounts: gap. The Authority's June 2025 draft pension fee regulations would set new amounts for pension licenses (license NIS 1,158; exam NIS 390; appeal NIS 480; exemption requests NIS 325-1,001); not found in force (no Wikisource page)"
+    values:
+      - { value: "license NIS 1,062; basic exam NIS 248; final exam NIS 347; appeal NIS 393 (2026)", source: insurance_fees_regs }
+      - { value: "draft: license NIS 1,158; each exam NIS 390; appeal NIS 480", source: cma_draft_fee_regs_2025 }
+  - fact: notes_if
+    issue: "experience exemptions: exemption regs 2(4), 3, 4 require employment by a 'גוף מוסדי', which the insurance law (sec. 1) defines as an insurer or managing company; an insurer means one licensed under sec. 15. Our reading is that experience abroad does not count; no source says so outright. The olim easing (shorter internship, internship request before aliyah) is only a planned amendment in the Authority's 2026 regulatory plan. News (Feb 2025) reported a government decision that insurance agents and pension advisers could start the internship before passing exams; not confirmed in law or an official page, not shown"
+  - fact: applies_if
+    issue: "the regulated_profession value groups three licenses (insurance agent, pension adviser, pension marketer); the task covers all three. Licensing for corporate agents (sec. 26) is left out"

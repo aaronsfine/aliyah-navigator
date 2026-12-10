@@ -70,7 +70,7 @@ describe("npm run demo", () => {
 
   it("usage errors", () => {
     expect(runDemo([], TODAY)).toMatchObject({ code: 1, out: expect.stringContaining("usage:") });
-    expect(runDemo(["nobody"], TODAY).out).toMatch(/unknown persona "nobody". Available: couple_2023, family, minimal/);
+    expect(runDemo(["nobody"], TODAY).out).toMatch(/unknown persona "nobody". Available: couple_2023, family, licensed_professions_2026, minimal/);
     expect(runDemo(["family", "--today", "soon"], TODAY).out).toMatch(/--today must be YYYY-MM-DD/);
     expect(runDemo(["family", "--colour"], TODAY).out).toMatch(/unknown option --colour/);
     expect(runDemo(["--answers"], TODAY).out).toMatch(/--answers needs a file/);

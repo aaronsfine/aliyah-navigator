@@ -51,15 +51,15 @@ Sorted by priority. The licensing body is as L2 names it (L1 for the two 2023-on
 | Dentists | Ministry of Health | `dentist` | partial: own draft task (R1), exam prep; unverified | 2 | 5 | 3 | 3.3 |
 | Practical engineers and technicians | Ministry of Labor | `other_regulated` | partial (document refund only) | 3 | 3 | 3 | 3.0 |
 | Social workers | Ministry of Welfare | `social_worker` | full (`work_license_social_worker`) | 3 | 3 | 3 | 3.0 |
-| Pension advisers, insurance agents and pension marketers | Ministry of Finance | `other_regulated` | partial (document refund only) | 2 | 4 | 3 | 2.95 |
+| Pension advisers, insurance agents and pension marketers | Ministry of Finance | `insurance_pension_agent` | partial: own draft task (R2), document refund; unverified | 2 | 4 | 3 | 2.95 |
 | Pharmacists | Ministry of Health | `pharmacist` | partial: own draft task (R1), exam prep; unverified | 2 | 4 | 3 | 2.95 |
 | Electricians | Ministry of Labor | `other_regulated` | partial (document refund only) | 2 | 4 | 3 | 2.95 |
-| Investment advisers, investment marketers and portfolio managers | Ministry of Finance | `other_regulated` | partial (document refund only) | 2 | 4 | 2 | 2.7 |
+| Investment advisers, investment marketers and portfolio managers | Ministry of Finance | `investment_adviser` | partial: own draft task (R2), document refund; unverified | 2 | 4 | 2 | 2.7 |
 | Medical imaging (radiographers) | Ministry of Health | `allied_health` (our assumption) | partial (only the general Ministry of Health step and the document refund; not named in the shared task) | 2 | 4 | 2 | 2.7 |
-| Dietitians | Ministry of Health | `allied_health` | partial (shared allied-health task) | 2 | 3 | 3 | 2.6 |
-| Real-estate brokers (Registrar of Real Estate Brokers) | Ministry of Justice | `other_regulated` | partial (document refund only) | 2 | 3 | 3 | 2.6 |
+| Dietitians | Ministry of Health | `dietitian` | partial: own draft task (R2), document refund; unverified | 2 | 3 | 3 | 2.6 |
+| Real-estate brokers (Registrar of Real Estate Brokers) | Ministry of Justice | `real_estate_broker` | partial: own draft task (R2), document refund; unverified | 2 | 3 | 3 | 2.6 |
 | Public and heavy vehicle drivers | Ministry of Transport | `other_regulated` | partial (document refund only) | 2 | 3 | 3 | 2.6 |
-| Tax advisers | Ministry of Finance | `other_regulated` | partial (document refund only) | 2 | 3 | 2 | 2.35 |
+| Tax advisers | Ministry of Finance | `tax_adviser` | partial: own draft task (R2), document refund; unverified | 2 | 3 | 2 | 2.35 |
 | Optometrists | Ministry of Health | `allied_health` (our assumption) | partial (only the general Ministry of Health step and the document refund; not named in the shared task) | 2 | 3 | 2 | 2.35 |
 | Medical laboratory workers | Ministry of Health | `allied_health` (our assumption) | partial (only the general Ministry of Health step and the document refund; not named in the shared task) | 2 | 3 | 2 | 2.35 |
 | Dental technicians | Ministry of Health | `allied_health` (our assumption) | partial (only the general Ministry of Health step and the document refund; not named in the shared task) | 2 | 3 | 2 | 2.35 |
@@ -96,7 +96,8 @@ The owner kept the weights and set the batches (backlog items V1, R1, R2):
 - **R1, batch A:** dentists, pharmacists, physiotherapists, occupational therapists, speech
   therapists.
 - **R2, batch B:** insurance and pension agents, real-estate brokers, tax advisers, investment
-  advisers, dietitians. The token cost of R1 is reported before R2 starts.
+  advisers, dietitians. The token cost of R1 is reported before R2 starts. Done in R2 (drafts,
+  unverified).
 
 The questionnaire's profession question is to list every profession above, grouped by licensing
 body, with a search box; an answer with no task of its own gets the general licensing and

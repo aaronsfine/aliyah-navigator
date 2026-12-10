@@ -1,0 +1,198 @@
+# R2 draft (2026-12-10): facts from docs/research/r2/dietitian.md (F1-F16, conflicts R2-D1, R2-D2).
+# Unverified: several steps rest on NBN/IMAP only, the fees on the fee regulations only, the tourist
+# rules on the Ministry of Health affidavit only, and the window is our placement.
+id: work_license_dietitian
+title: { en: "Get an Israeli license as a dietitian or nutritionist" }
+category: work
+summary: { en: "In Israel the titles dietitian and nutritionist are protected: you need the Ministry of Health's dietitian-nutritionist certificate to use them. You need a recognized bachelor's degree in nutrition, 750 hours of practical training (or a year of licensed work abroad instead), and a pass in the government licensing exam. The certificate is given to Israeli citizens and residents; you can sit the exam before aliyah." }
+steps:
+  - { en: "Check that your studies count: you need a bachelor's degree in nutrition from a school recognized in its own country. The Ministry of Health looks at the school, the degree and your whole course of study, compares them with an Israeli degree, and may ask you to take extra courses, training or exams first. Nefesh B'Nefesh says the ministry doesn't accept degrees studied online." }
+  - { en: "Practical training: you need 750 hours of supervised practical training at a place the ministry recognizes, at 20 to 40 hours a week. If you hold a license to practice abroad and have worked at least a year as a dietitian abroad, at a place the ministry recognizes, you don't need the training; send proof of that work instead." }
+  - { en: "Open a file with the Ministry of Health licensing division by mail. Send your diploma (or a university letter saying you have finished and will receive it), a statement of your study dates, your transcripts with course descriptions, proof of your practical training or of your work abroad, your foreign license, your ID or passport and passport photos, with the health-professions questionnaire. Give an Israeli address and mobile number (a friend's or relative's is fine). Ask your licensing board abroad to send a certificate of good standing straight to the ministry. Don't send originals." }
+  - { en: "Copies must be verified: an apostille on a notarized copy, an Israeli notary, or a verified copy at an Israeli consulate. Send the verified copy and a plain photocopy, and keep your originals. Documents the issuing body sends straight to the ministry need no verification." }
+  - { en: "Apply in writing to sit the licensing exam, on the ministry's nutrition-dietetics exam form, at least 60 days before the exam date. The exam is held twice a year, is written and multiple choice, and 60% passes. It covers fitting nutrition and diet to chronic illness (including metabolic disease), to recovery after surgery, and to people of different ages. You can take it in Hebrew, Arabic, English, French, Russian or Spanish; to take it in a language other than Hebrew, ask in writing at least 60 days before." }
+  - { en: "If you fail, you can sit the exam again. Ask to see your exam within 7 days of the results text message (the regulations give 14 days; see Source notes). With a score of 50 to 59 you can then appeal, within 10 days of seeing it." }
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - { in: [dietitian, { var: regulated_profession }] }
+priority: important
+timing:
+  anchor: arrival
+  # You can sit the exam as a tourist before aliyah (Ministry of Health affidavit, NBN); the
+  # certificate needs citizenship or residence (law sec. 8). No source gives a time: our placement.
+  offset_days: { from: -365, to: 365 }
+  hard_deadline: false
+requires: []
+documents: [doc_foreign_degree_verified_copies, doc_foreign_license_good_standing, doc_professional_experience_letters]
+where:
+  office: { en: "Ministry of Health, Medical Professions Licensing Division, 39 Yirmiyahu St., Jerusalem (mail: P.O.B. 1176, Jerusalem 9101002). Call center *5400, or +972-8-6241010 from abroad." }
+cost: { en: "Under the health fees regulations (amounts as of March 2026; they change each March): NIS 422 for each exam sitting and NIS 417 to apply for the certificate." }
+notes_if:
+  - when: true
+    source_note: true
+    text: { en: "The Ministry of Health's exam-appeal procedure (2019) says to ask within 7 days of the results text message; the exam regulations, amended more recently, give 14 days from the results notice. Until this is settled for dietitians we show the earlier date." }
+  - when: true
+    text: { en: "You can sit the exam before aliyah, as a tourist: sign the Ministry of Health's affidavit and return it at least 30 days before the exam. Nefesh B'Nefesh says an Israeli lawyer must sign it. A pass from a tourist exam counts for 3 years; if you don't have Israeli citizenship or residence by then, you have to pass the exam again." }
+  - when: true
+    text: { en: "For up to 7 years after aliyah, olim get extra time in the exam: bring your oleh certificate (teudat oleh) on the day. The ministry's exam form asks for requests for adjustments, such as extra time, at least 60 days before the exam, so mention it when you apply." }
+  - when: true
+    text: { en: "The law doesn't ask dietitians to prove their Hebrew to get the certificate (it asks this of speech therapists and a few other professions)." }
+  - when: true
+    text: { en: "Without Israeli citizenship or residence, the ministry can give only a special permit, for up to a year, when a medical institution asks for you for teaching, training or treatment." }
+historical_dates: ["March 2026"]
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_health_professions
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A1%D7%93%D7%A8%D7%AA_%D7%94%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%95%D7%AA_%D7%94%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA"
+    title: "Regulation of Health Professions Law 2008, secs. 4, 6, 8, 9, 10, 11, first schedule item 4 and third schedule item 4"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-03-09
+    fetched: 2026-12-10
+  - id: regs_practical_training
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A1%D7%93%D7%A8%D7%AA_%D7%94%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%95%D7%AA_%D7%94%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_(%D7%94%D7%9B%D7%A9%D7%A8%D7%94_%D7%9E%D7%A2%D7%A9%D7%99%D7%AA)"
+    title: "Regulation of Health Professions Regulations (practical training) 2009, regs. 2(3), 3, 6 and 7(b)"
+    publisher: gov_health
+    kind: law
+    language: he
+    last_updated: 2025-07-28
+    fetched: 2026-12-10
+  - id: regs_exam_procedures
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A1%D7%93%D7%A8%D7%AA_%D7%94%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%95%D7%AA_%D7%94%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_(%D7%A1%D7%93%D7%A8%D7%99_%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%AA)"
+    title: "Regulation of Health Professions Regulations (exam procedures) 2009"
+    publisher: gov_health
+    kind: law
+    language: he
+    last_updated: 2025-09-29
+    fetched: 2026-12-10
+  - id: regs_exam_subjects
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A1%D7%93%D7%A8%D7%AA_%D7%94%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%95%D7%AA_%D7%94%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_(%D7%A0%D7%95%D7%A9%D7%90%D7%99_%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%AA)"
+    title: "Regulation of Health Professions Regulations (exam subjects), reg. 5"
+    publisher: gov_health
+    kind: law
+    language: he
+    last_updated: 2025-07-17
+    fetched: 2026-12-10
+  - id: regs_professions_fees
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A1%D7%93%D7%A8%D7%AA_%D7%94%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%95%D7%AA_%D7%94%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_(%D7%90%D7%92%D7%A8%D7%95%D7%AA)"
+    title: "Regulation of Health Professions Regulations (fees) 2017"
+    publisher: gov_health
+    kind: law
+    language: he
+    last_updated: 2025-05-13
+    fetched: 2026-12-10
+  - id: regs_health_fees
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA"
+    title: "Health Fees Regulations 1989, reg. 2 and second schedule item 25"
+    publisher: gov_health
+    kind: law
+    language: he
+    last_updated: 2026-08-12
+    fetched: 2026-12-10
+  - id: moh_services_2026
+    url: "https://www.gov.il/BlobFolder/reports/moh-services-2026/he/files_publications_units_freedom_of_information_moh-services-2026.pdf"
+    title: "Ministry of Health services list 2026 (entry 7739, nutrition certificate)"
+    publisher: gov_health
+    kind: official
+    language: he
+    last_updated: 2026-05-31
+    fetched: 2026-12-10
+  - id: moh_tourist_affidavit
+    url: "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/professions-licensing-files-tourist-statement/he/subjects_medical-professions-licensing_files_tourist-statement.pdf"
+    title: "בקשה לגשת לבחינות הרישוי הממשלתיות במעמד תייר - תצהיר"
+    publisher: gov_health
+    kind: official
+    language: he
+    last_updated: 2020-11-15
+    fetched: 2026-12-10
+  - id: moh_exam_appeal_procedure
+    url: "https://www.gov.il/BlobFolder/policy/arar/he/subjects_medical-professions-licensing_files_arar_100822.pdf"
+    title: "נוהל הגשת ערר על תוצאות הבחינה הממשלתית"
+    publisher: gov_health
+    kind: law
+    language: he
+    last_updated: 2019-09-03
+    fetched: 2026-12-10
+  - id: moh_diet_exam_form
+    url: "https://www.nbn.org.il/wp-content/uploads/2023/11/subjects_medical-professions-licensing_forms_a2620_bakasha_diet-1.doc"
+    title: "בקשה להבחן בבחינה הממשלתית בתזונה דיאטה"
+    publisher: gov_health
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-10
+  - id: nbn_therapy_overview
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/allied-health-professions/therapy/therapy_main/"
+    title: "Occupational & Physical Therapy / Speech & Audiology / Nutrition"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-12-07
+    fetched: 2026-12-10
+  - id: nbn_allied_health_license
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/allied-health-professions/therapy/obtaining-license/"
+    title: "Obtaining a License (OT, PT, speech, dietitian)"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-02-23
+    fetched: 2026-12-10
+  - id: nbn_allied_required_docs
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/allied-health-professions/therapy/ot-required-docs/"
+    title: "Required Documents (OT, PT, speech, dietitian)"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2025-07-16
+    fetched: 2026-12-10
+  - id: nbn_imap_diet_checklist
+    url: "https://www.imap.org.il/wp-content/uploads/2025/11/Document-Checklist_Dietician-19-11-25.pdf"
+    title: "Required documents: Dietitian/Nutrition (IMAP checklist)"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2025-11-11
+    fetched: 2026-12-10
+fact_sources:
+  applies_if: [law_health_professions, moh_services_2026, nbn_therapy_overview, nbn_allied_health_license]
+  timing: [law_health_professions, moh_tourist_affidavit, nbn_allied_health_license]
+  steps: [law_health_professions, regs_practical_training, regs_exam_procedures, regs_exam_subjects, moh_diet_exam_form, moh_services_2026, moh_exam_appeal_procedure, nbn_allied_health_license, nbn_allied_required_docs, nbn_imap_diet_checklist]
+  documents: [moh_services_2026, regs_practical_training, nbn_allied_required_docs, nbn_imap_diet_checklist]
+  where: [moh_tourist_affidavit, moh_diet_exam_form, nbn_therapy_overview, nbn_imap_diet_checklist]
+  cost: [regs_professions_fees, regs_health_fees]
+  notes_if: [moh_exam_appeal_procedure, regs_exam_procedures, moh_tourist_affidavit, nbn_allied_health_license, nbn_allied_required_docs, moh_diet_exam_form, law_health_professions]
+# R2 (2026-12-10): applies_if (law + Ministry of Health service list + NBN) and where (Ministry of
+# Health letterhead and exam form + NBN/IMAP) meet the two-publisher rule; the notes below are open
+# unless marked resolved.
+notes_for_review:
+  - fact: steps
+    issue: "WORK-24 applies to dietitians too (the Ministry's appeal procedure names nutrition-dietetics): the exam-procedure regulations (reg. 16A(b)) give 14 days from the results notice; the appeal procedure (2019) says 7 days from the results text message. The owner's decision of 2026-12-10 (14 days) was made for physiotherapists and occupational therapists; until the owner confirms it for dietitians, the step shows the earlier 7 days (conservative) and a source note gives 14 (docs/blockers.md)"
+    values:
+      - { value: "register for the review within 7 days of the results text message", source: moh_exam_appeal_procedure }
+      - { value: "request the review within 14 days of the results notice", source: regs_exam_procedures }
+  - fact: steps
+    resolved: true
+    rule: law_wins
+    shown_in: steps
+    issue: "exam languages (R2-D1): NBN lists Hebrew, English and Spanish (others may be available); the exam regulations (reg. 4(a)) and the Ministry's nutrition-dietetics exam form list six; the step shows the regulation's list"
+    values:
+      - { value: "Hebrew, Arabic, English, French, Russian or Spanish", source: regs_exam_procedures }
+      - { value: "Hebrew, English and Spanish; other languages may be available", source: nbn_allied_health_license }
+  - fact: steps
+    issue: "degree, training hours and exemption, exam request, format, pass mark, subjects, languages and appeal rest on law or regulation text. These rest on NBN/IMAP only: no online degrees, transcripts with course descriptions, the Israeli address and phone, the good-standing letter sent directly, the ways to verify copies and the two copies, and that directly sent documents need no verification. The Ministry of Health dietitian guide on gov.il answers 403"
+  - fact: documents
+    issue: "the Ministry of Health service list (entry 7739) names the diploma or completion letter, study dates, training confirmation, foreign license, ID, passport and photos; the good-standing letter, transcripts and employer letters in place of training rest on NBN/IMAP (and reg. 7(b) for the work-abroad exemption). The service list also names a 'status-recognition certificate' that no source explains; not shown"
+  - fact: cost
+    issue: "single publisher (Ministry of Health regulations): NIS 422 per exam and NIS 417 per application, as updated to March 2026 (health fees regs, second schedule item 25), indexed every March 1; shown with their date. No Ministry of Health fee page could be fetched"
+    values:
+      - { value: "NIS 422 per exam, NIS 417 per application (as of March 2026)", source: regs_health_fees }
+  - fact: where
+    issue: "address and *5400 agree (Ministry of Health affidavit letterhead dated 2020-11-15, the undated exam form, NBN 2026, IMAP 2025); the number from abroad (+972-8-6241010) is NBN only. NBN gives postal code 9446724 for the street, the ministry and IMAP P.O.B. 1176, 9101002"
+  - fact: notes_if
+    issue: "the 3-year validity of a tourist pass and the 30-day affidavit deadline are in the Ministry of Health affidavit only; the Israeli lawyer signing it is NBN only (the form doesn't say); extra exam time for olim up to 7 years after aliyah is NBN only, and the 60-day request for adjustments is from the Ministry's exam form only (R2-D2: they may differ on whether to ask ahead or just show the certificate); no Hebrew proof for dietitians and the special permit for non-residents rest on law text only (sec. 8(6), sec. 9)"
+  - fact: steps
+    issue: "the exam form is the Ministry of Health's, but the copy read is hosted by NBN (uploaded 2023-11, no date on the form); the ministry's own copy on gov.il couldn't be fetched"

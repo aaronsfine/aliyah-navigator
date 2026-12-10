@@ -1,0 +1,114 @@
+# R2 draft (2026-12-10). Facts and sources: docs/research/r2/investment-adviser.md (F1-F14).
+id: work_license_investment_adviser
+title: { en: "Get an Israeli investment adviser, investment marketer or portfolio manager license" }
+category: work
+summary: { en: "To give investment advice, market investments or manage investment portfolios in Israel you need a license from the Israel Securities Authority. The law requires you to be an adult and an Israeli resident with no relevant criminal conviction, to pass the Authority's exams and to complete an internship. The Authority can waive exams or the internship for special reasons, based on your education and experience." }
+steps:
+  - { en: "Decide which license you need: investment adviser, investment marketer or portfolio manager. A portfolio manager can work only as an employee of a company licensed to manage portfolios." }
+  - { en: "If you studied and worked in the field abroad, ask the Authority whether it will license you without some or all of the exams, or without the internship, for special reasons. The law lets it do so when your education and professional experience show you are qualified." }
+  - { en: "Ask for an exemption from the basic exams in accounting, statistics and finance, and economics if you are a CPA or hold a degree in accounting, economics, business administration, insurance or banking. A degree from abroad counts only if an Israeli university recognizes the institution for this purpose. Send the request to the Authority with the documents that prove it." }
+  - { en: "Register for and sit the exams you were not exempted from. Everyone sits the basic exam in securities law and professional ethics, plus the three other basic exams unless exempt. After the basic exams, advisers and marketers sit professional exam A, and portfolio managers sit professional exams A and B. The exams are held at least twice a year on dates the Authority publishes. They are written and in Hebrew, though the Authority may let candidates answer in other languages. You pass an exam with 60 points out of 100." }
+  - { en: "If you think an exam was graded wrongly, you can appeal to the Authority in writing within 30 days of the grades being published. The appeal fee is refunded if your grade rises to 60 or more." }
+  - { en: "Once you have passed all four basic exams, register with the Authority as an intern, with an undertaking signed by a licensed trainer. The internship lasts 6 months for advisers and marketers and 9 months for portfolio managers, working with your trainer at least 30 hours a week on at least 4 days a week. As an intern you may work under the trainer's supervision but may not give advice, market investments or manage portfolios yourself." }
+  - { en: "When the internship ends, apply to the Authority for the license. Include a declaration that you meet the conditions, your consent to a criminal record check, your trainer's confirmation that you finished the internship, a copy of a valid insurance policy, and proof that you paid the application fee." }
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - { in: [investment_adviser, { var: regulated_profession }] }
+priority: important
+timing:
+  anchor: arrival
+  # No source gives a time; our placement (as for the CPA task). The license needs Israeli residence.
+  offset_days: { from: 0, to: 365 }
+  hard_deadline: false
+requires: []
+documents: [doc_foreign_degree_verified_copies, doc_professional_experience_letters]
+where:
+  office: { en: "Israel Securities Authority, licensing section, 22 Kanfei Nesharim St., Jerusalem; phone 02-6556555; email licensing@isa.gov.il" }
+cost: { en: "Fees set in the licensing regulations (as of January 2026; they are updated every January): NIS 556 for each exam you sit; NIS 556 for an exemption request (NIS 371 if it covers only one exam); NIS 371 to register as an intern; NIS 371 to apply for the license; NIS 556 for a grade appeal. Once licensed you pay a yearly fee every August 1: NIS 914 if you work for a licensed company, or NIS 1,828 if you work on your own or for a bank." }
+notes_if:
+  - when: true
+    text: { en: "The license is for Israeli residents (someone who is not a resident must show the Authority that the law can be enforced on them). The Authority can refuse a license if it finds a problem with your integrity, even when you meet the other conditions." }
+  - when: true
+    text: { en: "To work under the license, as an employee or on your own, you need insurance that meets the Authority's requirements. If you meet the conditions but don't plan to work in the field yet, the Authority says you can ask for the license and have it suspended right away." }
+  - when: true
+    text: { en: "The Authority offers some exam adjustments; ask whether you qualify as a new immigrant." }
+historical_dates: ["January 2026"]
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: advice_law
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A1%D7%93%D7%A8%D7%AA_%D7%94%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%99%D7%99%D7%A2%D7%95%D7%A5_%D7%94%D7%A9%D7%A7%D7%A2%D7%95%D7%AA,_%D7%91%D7%A9%D7%99%D7%95%D7%95%D7%A7_%D7%94%D7%A9%D7%A7%D7%A2%D7%95%D7%AA_%D7%95%D7%91%D7%A0%D7%99%D7%94%D7%95%D7%9C_%D7%AA%D7%99%D7%A7%D7%99_%D7%94%D7%A9%D7%A7%D7%A2%D7%95%D7%AA"
+    title: "Regulation of Investment Advice, Investment Marketing and Portfolio Management Law 1995, secs. 2, 5-8A"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-09-30
+    fetched: 2026-12-10
+  - id: advice_licensing_regs
+    # Made by the Minister of Finance (not the Knesset): a separate publisher from the law.
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A1%D7%93%D7%A8%D7%AA_%D7%94%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%99%D7%99%D7%A2%D7%95%D7%A5_%D7%94%D7%A9%D7%A7%D7%A2%D7%95%D7%AA,_%D7%91%D7%A9%D7%99%D7%95%D7%95%D7%A7_%D7%94%D7%A9%D7%A7%D7%A2%D7%95%D7%AA_%D7%95%D7%91%D7%A0%D7%99%D7%94%D7%95%D7%9C_%D7%AA%D7%99%D7%A7%D7%99_%D7%94%D7%A9%D7%A7%D7%A2%D7%95%D7%AA_(%D7%91%D7%A7%D7%A9%D7%94_%D7%9C%D7%A8%D7%A9%D7%99%D7%95%D7%9F,_%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%AA,_%D7%94%D7%AA%D7%9E%D7%97%D7%95%D7%AA_%D7%95%D7%90%D7%92%D7%A8%D7%95%D7%AA)"
+    title: "תקנות הסדרת העיסוק בייעוץ השקעות, בשיווק השקעות ובניהול תיקי השקעות (בקשה לרשיון, בחינות, התמחות ואגרות), התשנ\"ז-1997"
+    publisher: gov_finance
+    kind: law
+    language: he
+    last_updated: 2026-02-19
+    fetched: 2026-12-10
+  - id: isa_licensing
+    url: "https://www.new.isa.gov.il/page/Licensing-advisors"
+    title: "רישוי יועצי השקעות, מנהלי תיקים ומשווקים"
+    publisher: gov_isa
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-10
+  - id: isa_license_terms
+    url: "https://www.new.isa.gov.il/nav-index/supervised-licensing-advisors/License-terms"
+    title: "תנאי סף לקבלת רישיון"
+    publisher: gov_isa
+    kind: official
+    language: he
+    last_updated: 2022-07-13
+    fetched: 2026-12-10
+  - id: isa_exams
+    url: "https://www.new.isa.gov.il/nav-index/supervised-licensing-advisors/exams-licensing-advisors"
+    title: "בחינות הרישוי"
+    publisher: gov_isa
+    kind: official
+    language: he
+    last_updated: 2022-07-13
+    fetched: 2026-12-10
+  - id: gov_aliyah_regulated_professions
+    # Read in a browser by the content owner (docs/research/gov-il-pass-4.md).
+    url: "https://www.gov.il/he/pages/regulated_professions"
+    title: "Regulated professions for olim (Ministry of Aliyah, Hebrew)"
+    publisher: gov_aliyah
+    kind: official
+    language: he
+    last_updated: 2026-10-19
+    fetched: 2026-12-10
+fact_sources:
+  applies_if: [advice_law, isa_license_terms, isa_licensing, gov_aliyah_regulated_professions]
+  steps: [advice_law, advice_licensing_regs, isa_license_terms, isa_licensing]
+  documents: [advice_law, advice_licensing_regs]
+  where: [isa_licensing, isa_license_terms, advice_law]
+  cost: [advice_licensing_regs]
+  notes_if: [advice_law, isa_license_terms, isa_exams]
+notes_for_review:
+  - fact: steps
+    issue: "single publisher for several steps: the reg. 14 exemption (CPA or degree in accounting, economics, business administration, insurance or banking; foreign institution recognized by an Israeli university), exam language (reg. 8), appeal within 30 days (reg. 11), internship hours and intern registration (regs. 17-19), and the license application contents (reg. 1) are in the regulations only. The Authority's pages on exemptions (Information-layoff-notices, Exemptions-for-special), internship (license-Specializations) and the license application (License-application) answered with a bot challenge (HTTP 405) and were not read. The Authority's License-terms page (2022-07-13) agrees on the exams, the 60-point pass, the 6/9-month internship starting after the four basic exams, and that the three basic exams can be exempted"
+  - fact: steps
+    issue: "special-reasons route (law sec. 8A): the law lets the Authority license someone without the exams or internship based on education and professional experience; the Authority's hub page lists a page on it, but its criteria (updated by the Authority's board in 2024, per a news site only) and the request form were not readable. Whether experience abroad as a licensed adviser counts, and how, is not known"
+  - fact: documents
+    issue: "the documents are inferred from the law and regulations (reg. 14(b): attach the documents relevant to an exemption; sec. 8A: education and professional experience); no page lists them, and no source says whether an apostille or a Hebrew translation is needed for ISA requests (the foreign-practitioner regulations of 2011 require Hebrew or a notarized translation, but those cover foreign firms, not olim)"
+  - fact: where
+    issue: "single publisher for the address, phone and email (the Authority's own pages); the law names the Authority as the licensing body. The Ministry of Aliyah page lists the licensing body as the Ministry of Finance (the Minister of Finance makes the regulations; the Authority grants the license)"
+  - fact: cost
+    issue: "single publisher: amounts are from the licensing regulations (gov_finance) as annotated on Wikisource for 2026 (revision 2026-02-19); updated each January 1 by the price index (reg. 28). The Authority's fees pages were not readable"
+  - fact: notes_if
+    issue: "exam adjustments for olim: the Authority's exams page lists 'eligibility for adjustments in exams' (Providing-ease-exams), but that page answered with a bot challenge and its only archive snapshot (2026-08-17) renders empty. A news site (funder.co.il, not usable as a source) reports extra time and a dictionary for immigrants who arrived after age 10; not confirmed, so not shown"
+  - fact: notes_if
+    issue: "the suspend-on-issue option and the insurance condition are on the Authority's License-terms page (2022-07-13) only; the law and regs (reg. 1(4)) require an insurance policy with the application but do not mention suspension on request"
+  - fact: timing
+    issue: "no source gives a time; the window (first year) is our placement. No source says whether the exams can be taken before aliyah"

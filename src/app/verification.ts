@@ -103,6 +103,11 @@ const PUBLISHER_NAMES: Record<string, string> = {
   gov_health: "the Ministry of Health",
   gov_housing: "the Ministry of Construction and Housing",
   gov_labor: "the Ministry of Labor",
+  gov_welfare: "the Ministry of Welfare",
+  gov_justice: "the Ministry of Justice",
+  gov_finance: "the Ministry of Finance",
+  gov_capital_market: "the Capital Market, Insurance and Savings Authority",
+  gov_isa: "the Israel Securities Authority",
   btl: "Bituach Leumi",
   idf: "the IDF",
   tel_aviv_muni: "the Tel Aviv-Yafo municipality",
@@ -121,6 +126,11 @@ const PUBLISHER_NAMES: Record<string, string> = {
   bluewhite_finance: "Blue & White Finance",
 };
 
+/** True when the publisher has a reader name (a test checks every publisher in content/ has one). */
+export function hasPublisherName(publisher: string): boolean {
+  return Object.hasOwn(PUBLISHER_NAMES, publisher);
+}
+
 /** The reader's name for a source: "the law" for law text (a ministry's own rules: "the X's rules"). */
 export function sourceName(s: Source): string {
   const name = PUBLISHER_NAMES[s.publisher] ?? s.publisher.replace(/_/g, " ");
@@ -133,7 +143,7 @@ const list = (names: string[]) =>
   names.length <= 1 ? (names[0] ?? "") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 const endStop = (s: string) => (/[.!?]$/.test(s) ? s : `${s}.`);
 /** "says" for one source, "say" for several or for "X's rules". */
-const verb = (names: string[]) => (names.length > 1 || /rules$/.test(names[0] ?? "") ? "say" : "says");
+const verb = (names: string[]) => (names.length > 1 || /rules( \(.*\))?$/.test(names[0] ?? "") ? "say" : "says");
 
 export interface PlainNotes {
   /** One plain sentence per review note with values: [fact name, text]. */
@@ -156,18 +166,29 @@ export function plainSourceNotes(v: Verification): PlainNotes {
     }
     // Sources that give the same value are named together: "Kol Zchut and the Jewish Agency say: 3 months."
     const groups: { value: string; names: string[] }[] = [];
+    // Two different sources with the same reader name are told apart by the year they were last
+    // updated, when the years differ ("the Ministry of Health's rules (2019)").
+    const idsByName = new Map<string, Set<string>>();
+    for (const x of values) idsByName.set(nameOf(x.source), (idsByName.get(nameOf(x.source)) ?? new Set()).add(x.source));
+    const yearOf = (id: string) => String(byId.get(id)?.last_updated ?? "").slice(0, 4);
+    const nameIn = (id: string) => {
+      const name = nameOf(id);
+      const ids = [...(idsByName.get(name) ?? [])];
+      const years = new Set(ids.map(yearOf));
+      return ids.length > 1 && years.size === ids.length && !years.has("") ? `${name} (${yearOf(id)})` : name;
+    };
     for (const x of values) {
       const g = groups.find((y) => y.value === x.value) ?? groups[groups.push({ value: x.value, names: [] }) - 1]!;
-      const name = nameOf(x.source);
+      const name = nameIn(x.source);
       if (!g.names.includes(name)) g.names.push(name);
     }
     const said = groups.map((g) => `${cap(list(g.names))} ${verb(g.names)}: ${endStop(g.value)}`).join(" ");
     let text: string;
     if (values.length === 1) text = `Only ${list(groups[0]!.names)} ${verb(groups[0]!.names)}: ${endStop(values[0]!.value)} We haven't found a second source for this yet.`;
     else if (n.resolved && n.rule === "law_wins") text = `${said} We follow the law.`;
-    else if (n.resolved && n.rule === "newer_wins") text = `${said} We follow ${nameOf(values[0]!.source)}, the most recently updated source.`;
+    else if (n.resolved && n.rule === "newer_wins") text = `${said} We follow ${nameIn(values[0]!.source)}, the most recently updated source.`;
     else if (n.resolved && n.rule === "owner_decision") {
-      const first = nameOf(values[0]!.source);
+      const first = nameIn(values[0]!.source);
       text = `${said} No rule settles this; we chose to show what ${first} ${verb([first])}.`;
     }
     else text = `${said} This isn't settled yet, so check with the office before you rely on it.`;

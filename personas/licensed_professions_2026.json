@@ -1,0 +1,35 @@
+{
+  "_comment": "Synthetic persona (R2): an oleh who arrived in 2026 and answered five licensed professions at once, so npm run ui-personas renders the R2 licensing tasks and their Source notes. All answers are our choice. expect_text: the five task titles and reader names of the new publishers.",
+  "today": "2026-12-09",
+  "answers": {
+    "arrival_date": "2026-09-01",
+    "aliyah_basis": "oleh",
+    "status_in_israel": false,
+    "birth_year": 1985,
+    "marital_status": "no_partner",
+    "children": [],
+    "work_situation": [
+      "employee"
+    ],
+    "regulated_profession": [
+      "insurance_pension_agent",
+      "real_estate_broker",
+      "tax_adviser",
+      "investment_adviser",
+      "dietitian"
+    ],
+    "has_foreign_degree": "yes",
+    "us_person": "no",
+    "housing_situation": "renting",
+    "shipping": "none",
+    "car_plan": "no_car"
+  },
+  "expect_text": [
+    "Get an Israeli insurance agent, pension adviser or pension marketer license",
+    "Get an Israeli real-estate broker's license",
+    "Get an Israeli tax adviser license",
+    "Get an Israeli investment adviser, investment marketer or portfolio manager license",
+    "Get an Israeli license as a dietitian or nutritionist",
+    "the Ministry of Justice"
+  ]
+}

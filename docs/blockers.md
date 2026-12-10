@@ -27,6 +27,29 @@ decision. Each entry: the item, what blocks it, what was tried, what is needed.
   no online degrees; dentists' permanent license after a year): shown with NBN named.
 - **Schools:** separate rules for therapists in schools; not covered.
 
+### R2 decisions still open
+
+- **Publishers:** the Minister of Finance's regulations are `gov_finance`; the Capital Market
+  Authority (`gov_capital_market`), the Tax Authority (`gov_tax`) and the Israel Securities
+  Authority (`gov_isa`) are counted as separate publishers from them. Is that right?
+- **Investment advisers:** the license comes from the Israel Securities Authority (law; WORK-31),
+  but the question option is grouped under "Ministry of Finance", as on the Ministry of Aliyah page.
+  Regroup it?
+- **Insurance and pension agents:** the Authority's 2026 plan proposes a shorter internship for olim
+  with a foreign agent license. It is left out of the reader text (the reader is told to ask the
+  Authority whether any easing for olim applies). Show it?
+- **Tax advisers:** 12-month internship (2005 law) vs 2 years in the 1968 regulations (WORK-30; the
+  length is left out of the reader text until the owner decides);
+  which exams the council holds now, and whether a route by training and experience exists.
+- **Dietitians, WORK-24:** the owner's rule for physiotherapists and occupational therapists (14
+  days shown, 7 in a source note) is not yet applied to dietitians: their step shows the earlier 7
+  days, with 14 in a source note (conservative), though the 2019 procedure names them too.
+  Apply it to dietitians?
+- **Dietitians:** the exam form is cited from NBN's copy of the Ministry of Health form (publisher
+  `gov_health`, no date). Acceptable?
+- **Browser reads that would raise these drafts:** the gov.il service pages and Israel Securities
+  Authority pages listed under "Unreadable in R2" in `docs/sources.md`.
+
 ## Blocked items
 
 None.

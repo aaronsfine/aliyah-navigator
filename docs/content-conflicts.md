@@ -32,7 +32,7 @@ the reader, a short sentence was added naming it.
   (`tax_2026_israeli_income_exemption`, `tax_annual_return_self_employed`, `doc_tax_form_116ain`),
   TRANSPORT-1, TRANSPORT-2, TRANSPORT-4, EDU-1 (`edu_register_children_school`,
   `edu_register_next_year`), EDU-2, HOUSING-2, WORK-3 (two notes), WORK-4, WORK-5, WORK-6, WORK-7, WORK-14, WORK-16, WORK-17 (V1), WORK-19, WORK-20, WORK-21 (R1),
-  BANK-1 (`banking_open_account`, `doc_teudat_oleh`).
+  BANK-1 (`banking_open_account`, `doc_teudat_oleh`); WORK-26, WORK-27, WORK-29 and WORK-31 (R2).
 - Newer wins: ID-6 (`biometric_teudat_zehut`, `doc_teudat_zehut_sefach`), ID-10
   (`receive_arrival_documents`, `doc_temporary_teudat_zehut`), MOIA-1, MOIA-3/4, MOIA-5, MOIA-11,
   MOIA-12, MOIA-13, WORK-12 and WORK-15 (V1), TRANSPORT-5, ARMY-8 (`army_religious_exemption_women`,
@@ -46,7 +46,7 @@ the reader, a short sentence was added naming it.
   decision): ID-2, ID-5 (a legal reading, not a rule), ID-9 (undated page), MOIA-2, MOIA-6 to
   MOIA-10, BTL-3, BTL-4, HEALTH-2 to HEALTH-6, TAX-3, TAX-4, CUSTOMS-1 to CUSTOMS-6, TRANSPORT-3
   (single publisher), EDU-3, ARMY-1 to ARMY-7, ARMY-9 (owner decision, not a rule), HOUSING-1,
-  WORK-2, WORK-8, WORK-9, WORK-18, WORK-22, WORK-23 (WORK-1 settled by owner decision in T2).
+  WORK-2, WORK-8, WORK-9, WORK-18, WORK-22, WORK-23, WORK-25, WORK-28, WORK-30 (WORK-1 settled by owner decision in T2).
 
 Per owner decision, differences between health funds, municipalities or banks are not conflicts;
 they are in the last section. The ids in each entry ("Affects") are task and document ids in
@@ -831,7 +831,58 @@ the same day. Affects `housing_arnona_oleh_discount`, `housing_mortgage_eligibil
   amended 2023-24, the subsection not stated) vs within 7 days of the results text message (Ministry of Health appeal procedure, 2019).
 - Shown: 14 days, with 7 days in a source note. Settled by owner decision (`owner_decision`; the owner's rule
   2026-12-10: law wins, then newer; both are law text, so the newer regulations win).
-- Affects: `work_license_physiotherapist`, `work_license_occupational_therapist`.
+- Affects: `work_license_physiotherapist`, `work_license_occupational_therapist`, `work_license_dietitian`
+  (R2: the 2019 procedure names nutrition and dietetics too; for dietitians the earlier 7 days is
+  shown and the note stays open until the owner confirms the decision applies to them).
+
+### WORK-25. Real-estate brokers: the registrar's contact details [R2]
+- Values: phone 08-6831665 and the email on the Ministry of Justice's 2026 annual-fee letter
+  (2025-12-29) vs phone 02-625-9229 and an office at Beit Hadfus 22, Jerusalem (NBN, 2023-06-07).
+- Shown: the newer letter's details. The note stays open (contact details are a hard fact with one
+  publisher each).
+- Affects: `work_license_real_estate_broker`.
+
+### WORK-26. Real-estate brokers: criminal record [R2]
+- Values: unfit by the nature of the offense, and at least 6 months since a prison sentence ended
+  (Real Estate Brokers Law sec. 5) vs a 5-year bar plus 3 years of rehabilitation (NBN, 2023).
+- Shown: the law's rule only. Settled by law text.
+- Affects: `work_license_real_estate_broker`.
+
+### WORK-27. Dietitians: exam languages [R2]
+- Values: Hebrew, Arabic, English, French, Russian or Spanish, asked for 60 days ahead (exam-procedure
+  regulations; the Ministry of Health's exam form) vs Hebrew, English and Spanish, others perhaps
+  (NBN).
+- Shown: the regulations' list. Settled by law text (`law_wins`), as in R1.
+- Affects: `work_license_dietitian`.
+
+### WORK-28. Dietitians: how olim get extra exam time [R2]
+- Values: show the oleh certificate on exam day (NBN) vs ask for adjustments such as extra time 60
+  days before the exam (the Ministry of Health's exam form).
+- Shown: both (the reader is told to do both). Open.
+- Affects: `work_license_dietitian`.
+
+### WORK-29. Insurance and pension licenses: fees [R2]
+- Values: NIS 1,062 for a license, 248 or 347 per exam and 393 to appeal (fee regulations in force)
+  vs NIS 1,158, 390 per exam and 480 to appeal for pension licenses (the Authority's 2025 draft
+  regulations).
+- Shown: the amounts in force, with the draft in a source note. Settled by law text (`law_wins`): a
+  draft is not law in force.
+- Affects: `work_license_insurance_pension_agent`.
+
+### WORK-30. Tax advisers: length of training [R2]
+- Values: a 12-month internship (Tax Advisers Law 2005) vs at least 2 years of training and written
+  exams in Hebrew (Income Tax (Tax Advisers) Regulations 1968, which the 2005 law names only in its
+  transitional section).
+- Shown: neither; the reader is told to ask the council how long the internship is, and the exam
+  subjects are left out. Open for the owner.
+- Affects: `work_license_tax_adviser`.
+
+### WORK-31. Investment advisers: who grants the license [R2]
+- Values: the Ministry of Finance (Ministry of Aliyah regulated-professions page) vs the Israel
+  Securities Authority (the Investment Advice Law; the Minister of Finance makes the regulations).
+- Shown: the Israel Securities Authority. Settled by law text.
+- Affects: `work_license_investment_adviser`; the question option is still grouped under the
+  Ministry of Finance (owner question in `docs/blockers.md`).
 
 ## Per-organization differences (not conflicts)
 

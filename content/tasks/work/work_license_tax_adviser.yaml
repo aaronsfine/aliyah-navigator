@@ -1,0 +1,106 @@
+# R2 draft (2026-12-10). Facts and sources: docs/research/r2/tax-adviser.md (F1-F10).
+id: work_license_tax_adviser
+title: { en: "Get an Israeli tax adviser license" }
+category: work
+summary: { en: "To represent clients before the Israeli tax authorities as a tax adviser, you need to be registered with the Council of Representing Tax Advisers and hold its license. The law requires you to be an adult Israeli resident or citizen, to have a matriculation certificate or an academic degree (or another route the law allows), to pass the council's professional exams and to complete an internship in Israel." }
+steps:
+  - { en: "Check that you meet the basic conditions: you must be an adult and an Israeli resident or citizen, and have an Israeli matriculation certificate (bagrut) or one the Ministry of Education approves as equal to it, or an academic degree. Without these, the law also accepts 12 years of schooling plus passing set entrance exams, such as the council's exams in introduction to law and Israeli government and in quantitative reasoning (a pass is 60). Ask the council whether your degree or diploma from abroad is accepted." }
+  - { en: "Pass the council's professional licensing exams. Pay the exam fee no later than 60 days before the exam date. If you disagree with your grade, you can file an appeal, which has its own fee." }
+  - { en: "Complete an internship in Israel, registered with the council (ask the council how long it must be), representing taxpayers before the tax authorities. Your trainer must be a CPA or a licensed tax adviser who has represented taxpayers for at least 5 years, or a CPA or tax adviser who has worked at the Israel Tax Authority for at least 5 years. To move to another trainer during the internship, you need the council's approval." }
+  - { en: "Ask the council to register you and give you the license. It can refuse someone convicted of an offense that makes them unfit for the work, after letting them state their case." }
+  - { en: "Once licensed, register as a representative with the Israel Tax Authority, so that clients' powers of attorney for income tax and VAT can be recorded. You can do this through the Tax Authority's online application for new representatives, or by sending its form 2279/A3." }
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - { in: [tax_adviser, { var: regulated_profession }] }
+priority: important
+timing:
+  anchor: arrival
+  # The license needs Israeli residence or citizenship and a 12-month internship in Israel (law
+  # sec. 10(a)). No source gives a time to start: the window is our placement.
+  offset_days: { from: 0, to: 365 }
+  hard_deadline: false
+requires: []
+documents: []
+where:
+  office: { en: "The Council of Representing Tax Advisers (Moetzet Yoatzei HaMas HaMeyatzgim), set up by the Minister of Finance; its members include the head of the Israel Tax Authority" }
+cost: { en: "Fees set in the tax advisers' fee regulations (as of January 2026; they are updated every January): NIS 568 for the licensing exam; NIS 142 for an appeal on an exam grade; NIS 142 to register as an intern; and, once licensed, NIS 1,848 for each two years in the register (or NIS 924 a year), due by January 31. A salaried tax adviser who tells the council in time pays half." }
+notes_if:
+  - when: true
+    text: { en: "If you become an Israeli CPA or lawyer, you may represent clients before the tax authorities under that license, without this one." }
+  - when: true
+    text: { en: "The law lets the Minister of Finance set rules for licensing people who have not passed the exams or done the internship but have the training and experience the minister sets. No such rules were found; ask the council whether your experience abroad counts." }
+historical_dates: ["January 2026"]
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: tax_advisers_law
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A1%D7%93%D7%A8%D7%AA_%D7%94%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%99%D7%99%D7%A6%D7%95%D7%92_%D7%A2%D7%9C_%D7%99%D7%93%D7%99_%D7%99%D7%95%D7%A2%D7%A6%D7%99_%D7%9E%D7%A1"
+    title: "Regulation of Representation by Tax Advisers Law 2005, secs. 2, 7, 9-11, 38-39"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2025-01-01
+    fetched: 2026-12-10
+  - id: tax_advisers_exam_regs
+    # Made by the Minister of Finance (not the Knesset).
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A1%D7%93%D7%A8%D7%AA_%D7%94%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%99%D7%99%D7%A6%D7%95%D7%92_%D7%A2%D7%9C_%D7%99%D7%93%D7%99_%D7%99%D7%95%D7%A2%D7%A5_%D7%9E%D7%A1_(%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%AA)"
+    title: "Regulation of Representation by a Tax Adviser Regulations (exams) 2009"
+    publisher: gov_finance
+    kind: law
+    language: he
+    last_updated: 2025-05-13
+    fetched: 2026-12-10
+  - id: tax_advisers_fee_regs
+    # Made by the Minister of Finance. 2026 amounts are Wikisource's notes on the indexed sums.
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A1%D7%93%D7%A8%D7%AA_%D7%94%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%99%D7%99%D7%A6%D7%95%D7%92_%D7%A2%D7%9C_%D7%99%D7%93%D7%99_%D7%99%D7%95%D7%A2%D7%A6%D7%99_%D7%9E%D7%A1_(%D7%90%D7%92%D7%A8%D7%95%D7%AA)"
+    title: "Regulation of Representation by Tax Advisers Regulations (fees) 2005"
+    publisher: gov_finance
+    kind: law
+    language: he
+    last_updated: 2025-12-28
+    fetched: 2026-12-10
+  - id: tax_representors_form
+    url: "https://www.gov.il/BlobFolder/service/tax-representors-registration/he/Service_Pages_itc2279a3.pdf"
+    title: "רישום מייצג חדש/בקשה לעדכון פרטי מייצג (טופס 2279/א3)"
+    publisher: gov_tax
+    kind: official
+    language: he
+    last_updated: 2026-10-28
+    fetched: 2026-12-10
+  - id: gov_aliyah_regulated_professions
+    # Read in a browser by the content owner (docs/research/gov-il-pass-4.md).
+    url: "https://www.gov.il/he/pages/regulated_professions"
+    title: "Regulated professions for olim (Ministry of Aliyah, Hebrew)"
+    publisher: gov_aliyah
+    kind: official
+    language: he
+    last_updated: 2026-10-19
+    fetched: 2026-12-10
+fact_sources:
+  applies_if: [tax_advisers_law, tax_representors_form, gov_aliyah_regulated_professions]
+  timing: [tax_advisers_law]
+  steps: [tax_advisers_law, tax_advisers_exam_regs, tax_advisers_fee_regs, tax_representors_form]
+  where: [tax_advisers_law, gov_aliyah_regulated_professions]
+  cost: [tax_advisers_fee_regs]
+  notes_if: [tax_advisers_law, tax_representors_form]
+notes_for_review:
+  - fact: timing
+    issue: "no source gives a time to start; the window (arrival to one year) is our placement. The law needs Israeli residence or citizenship for the license and a 12-month internship in Israel. Suggested time only (owner decision 2026-12-10)"
+  - fact: steps
+    issue: "single publisher for the licensing conditions (law text, sec. 10): adult resident or citizen, matriculation or degree or the alternative routes, council exams, 12-month internship; trainers (sec. 11). No Hebrew official page or Kol Zchut page on the license was readable: the gov.il service page for form 2750 (request to register as a tax adviser, https://www.gov.il/he/service/itc-2750) answers 403, and no Kol Zchut or NBN page on tax adviser licensing was found"
+  - fact: steps
+    issue: "the subjects, number, language and dates of the professional exams were not found in force: the Income Tax (Tax Advisers) Regulations 1968 (Wikisource, revision 2026-02-19) list written exams in Hebrew in accounting, income tax and VAT and a 2-year training period, but they were made under the Income Tax Ordinance before the 2005 law, which sets a 12-month internship (sec. 10(a)(4)) and refers to the 1968 regulations only in its transitional section (sec. 40). The steps follow the 2005 law and leave the exam subjects out. Ask the council or the Tax Authority which exams apply now and whether olim get any adjustments"
+  - fact: steps
+    issue: "whether a degree or matriculation from abroad satisfies sec. 10(a)(2) is not stated: the law names a matriculation certificate approved by the Ministry of Education as equal, or an academic degree, without saying where the degree is from. The step tells the reader to ask the council"
+  - fact: steps
+    issue: "the last step (registering as a representative with the Tax Authority after licensing) rests on the Tax Authority's form 2279/A3 only (single publisher)"
+  - fact: where
+    issue: "the council is named in the law (secs. 2, 7) and the Ministry of Aliyah page names the Ministry of Finance as the licensing body. No address, phone or website for the council was readable (gov.il pages answer 403); the gov.il form 2750 page would give the contact details"
+  - fact: cost
+    issue: "single publisher: amounts are from the fee regulations (gov_finance), with the 2026 indexed amounts as noted on Wikisource (revision 2025-12-28). The regulations index the amounts each January 1. Whether the exam fee is per exam or per exam session is not clear from the text (reg. 1 speaks of the exam required for registration)"
+  - fact: notes_if
+    issue: "sec. 10(b) lets the Minister of Finance, with the Knesset Constitution Committee's approval, set rules for licensing people who lack the exams or internship but have set training and experience. No such regulations were found on Wikisource (searched 2026-12-10). The note tells the reader to ask the council; the content owner may want to check with the council before this is shown"
+  - fact: applies_if
+    issue: "publishers: the regulations are made by the Minister of Finance (gov_finance) and the representative form is the Israel Tax Authority's (gov_tax), part of the same ministry; they may be one publisher for independence"

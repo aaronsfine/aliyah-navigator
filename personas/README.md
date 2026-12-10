@@ -5,6 +5,8 @@ They use the current question ids and option values; if you rename an option, up
 files too (`npm test` checks them). `couple_2023` is a married couple with no children who made
 aliyah in July 2023 (the month is our choice). `teacher_english_2023` is an English teacher with
 a US degree who made aliyah in August 2023 (the month is our choice).
+`licensed_professions_2026` (R2) answers five licensed professions at once, so the R2 licensing
+tasks are rendered.
 
 File format, also accepted by `npm run demo -- --answers <file.json>`:
 

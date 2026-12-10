@@ -1,0 +1,126 @@
+# R2 draft (2026-12-10). Facts and sources: docs/research/r2/real-estate-broker.md (F1-F12).
+id: work_license_real_estate_broker
+title: { en: "Get an Israeli real-estate broker's license" }
+category: work
+summary: { en: "To work as a real-estate broker (agent) in Israel you need a license from the Registrar of Real Estate Brokers at the Ministry of Justice. A license from abroad does not transfer: everyone passes the Israeli licensing exam, a two-hour multiple-choice test on Israeli real-estate, contract, planning and tax law." }
+steps:
+  - { en: "Check that you meet the conditions: you are an Israeli citizen or resident (or a foreign resident allowed to work in Israel), at least 18, not bankrupt, and have no conviction that makes you unfit to work as a broker. If you served a prison sentence, it must have ended at least 6 months before you apply." }
+  - { en: "Study for the exam. It covers a set list of laws and regulations, among them contract law, land law, planning and building law, real-estate taxation, consumer protection, the brokers' law and its regulations, and the brokers' ethics rules. The registrar decides which books, if any, you may bring; you may use a dictionary or an electronic dictionary. Nefesh B'Nefesh says the registrar publishes a study booklet of the laws and that part one of it is handed out at the exam." }
+  - { en: "Register for the exam with the registrar at least 30 days before the exam date the registrar publishes, and pay the exam fee. The same form is also your conditional request for the license. If you don't have an Israeli ID card (teudat zehut) yet, attach a copy of your passport's first page. Nefesh B'Nefesh says the fee is not refunded if you don't sit the exam." }
+  - { en: "Sit the exam: it is written, multiple choice, and lasts 2 hours. It is in Hebrew, unless the registrar approves another language for you; for special reasons the registrar can let you take it orally. The exam is held at least twice a year. You pass with 60 out of 100." }
+  - { en: "The registrar sends your result by registered mail within 30 days of the exam. If you failed, you can appeal in writing, with reasons, within 30 days of the date the result was sent, or sit the exam again. A pass is valid for 5 years: if you don't get the license within that time, you must take the exam again." }
+  - { en: "After you pass, the registrar checks that you meet the conditions and issues the license, and lists you on the public register of licensed brokers. Pay the one-time license fee. From the next year on, pay the annual fee by March 31 to keep the license valid; if you pay late, you may not work as a broker until you pay it with interest." }
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - { in: [real_estate_broker, { var: regulated_profession }] }
+priority: important
+timing:
+  anchor: arrival
+  # No source gives a time or deadline. The license needs citizenship or residence (law s.5(a)(1)),
+  # which olim have from arrival; the window is our placement (a suggested time).
+  offset_days: { from: 0, to: 365 }
+  hard_deadline: false
+requires: []
+documents: []
+where:
+  office: { en: "Registrar of Real Estate Brokers, Ministry of Justice, Jerusalem; call center 08-6831665 (Sunday to Thursday, 8:00 to 16:00), email Glicense@justice.gov.il" }
+cost: { en: "Fees set in the brokers' regulations (as of January 2026; they are updated each January): NIS 590 each time you sit the exam, NIS 1,151 once for the license and registration, and NIS 256 a year to renew it. You pay no annual fee in the year your license is first issued. Active reservists pay half." }
+notes_if:
+  - when: true
+    text: { en: "Without a valid license you may not work as a broker or present yourself as one, and a broker without a license is not entitled to a commission." }
+  - when: true
+    text: { en: "Nefesh B'Nefesh says the exam is in Hebrew and that the registrar has made some adjustments for English speakers, and a broker it interviewed says new olim get 30 extra minutes. The law lets the registrar approve another language or more time for a specific candidate; ask the registrar about adjustments for olim before you register." }
+historical_dates: ["January 2026"]
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: brokers_law
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%9E%D7%AA%D7%95%D7%95%D7%9B%D7%99%D7%9D_%D7%91%D7%9E%D7%A7%D7%A8%D7%A7%D7%A2%D7%99%D7%9F"
+    title: "Real Estate Brokers Law 1996, secs. 2, 3, 5, 6, 14, 18"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2025-12-30
+    fetched: 2026-12-10
+  - id: brokers_regs
+    # Made by the Minister of Justice (not the Knesset): a separate publisher from the law.
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%9E%D7%AA%D7%95%D7%95%D7%9B%D7%99%D7%9D_%D7%91%D7%9E%D7%A7%D7%A8%D7%A7%D7%A2%D7%99%D7%9F"
+    title: "Real Estate Brokers Regulations 1997, regs. 2-9, 11-13"
+    publisher: gov_justice
+    kind: law
+    language: he
+    last_updated: 2026-03-10
+    fetched: 2026-12-10
+  - id: brokers_exam_topics_regs
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%9E%D7%AA%D7%95%D7%95%D7%9B%D7%99%D7%9D_%D7%91%D7%9E%D7%A7%D7%A8%D7%A7%D7%A2%D7%99%D7%9F_(%D7%A0%D7%95%D7%A9%D7%90%D7%99_%D7%91%D7%97%D7%99%D7%A0%D7%94)"
+    title: "Real Estate Brokers Regulations (exam subjects) 1997, reg. 2"
+    publisher: gov_justice
+    kind: law
+    language: he
+    last_updated: 2025-05-13
+    fetched: 2026-12-10
+  - id: moj_annual_fee_2026
+    url: "https://www.gov.il/BlobFolder/news/payment111_2024/he/Broker_payment2026.pdf"
+    title: "תשלום אגרה שנתית לחידוש רישיון תיווך במקרקעין לשנת 2026"
+    publisher: gov_justice
+    kind: official
+    language: he
+    last_updated: 2025-12-29
+    fetched: 2026-12-10
+  - id: gov_aliyah_regulated_professions
+    # Read in a browser by the content owner (docs/research/gov-il-pass-4.md).
+    url: "https://www.gov.il/he/pages/regulated_professions"
+    title: "Regulated professions for olim (Ministry of Aliyah, Hebrew)"
+    publisher: gov_aliyah
+    kind: official
+    language: he
+    last_updated: 2026-10-19
+    fetched: 2026-12-10
+  - id: kz_broker_clients
+    url: "https://www.kolzchut.org.il/he/%D7%96%D7%9B%D7%95%D7%AA%D7%95%D7%9F_%D7%9C%D7%9C%D7%A7%D7%95%D7%97%D7%95%D7%AA_%D7%A9%D7%9C_%D7%9E%D7%AA%D7%95%D7%95%D7%9B%D7%99_%D7%93%D7%99%D7%A8%D7%95%D7%AA_%D7%95%D7%9E%D7%A7%D7%A8%D7%A7%D7%A2%D7%99%D7%9F"
+    title: "זכותון ללקוחות של מתווכי דירות ומקרקעין"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-08-26
+    fetched: 2026-12-10
+  - id: kz_broker_complaint
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%92%D7%A9%D7%AA_%D7%AA%D7%9C%D7%95%D7%A0%D7%94_%D7%A2%D7%9C_%D7%9E%D7%AA%D7%95%D7%95%D7%9A_%D7%91%D7%9E%D7%A7%D7%A8%D7%A7%D7%A2%D7%99%D7%9F"
+    title: "הגשת תלונה על מתווך דירות ומקרקעין"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-08-17
+    fetched: 2026-12-10
+  - id: nbn_real_estate_agents
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/sales-marketing-admin/real-estate-agents/"
+    title: "Real Estate Agents"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2023-06-07
+    fetched: 2026-12-10
+fact_sources:
+  applies_if: [brokers_law, gov_aliyah_regulated_professions, kz_broker_clients, nbn_real_estate_agents]
+  timing: [brokers_law]
+  steps: [brokers_law, brokers_regs, brokers_exam_topics_regs, moj_annual_fee_2026, nbn_real_estate_agents]
+  where: [moj_annual_fee_2026, gov_aliyah_regulated_professions, kz_broker_complaint, kz_broker_clients, nbn_real_estate_agents]
+  cost: [brokers_regs, moj_annual_fee_2026]
+  notes_if: [brokers_law, brokers_regs, kz_broker_clients, nbn_real_estate_agents]
+notes_for_review:
+  - fact: timing
+    issue: "no source gives a time; the 0-365 day window is our placement (a suggested time, no hard deadline). No fetched source says whether a tourist can sit the exam before aliyah (the regulations only allow applying with a passport when there is no ID card)"
+  - fact: cost
+    issue: "single publisher: the 2026 amounts (590 / 1,151 / 256) are in the regulations as indexed on Wikisource and, for the annual fee, in the registrar's December 2025 letter; both are Ministry of Justice. No second publisher found"
+  - fact: where
+    issue: "sources disagree on the registrar's contact details; the registrar's own December 2025 letter (newer) is shown. NBN's page is from June 2023. The registrar's website (metavechim.justice.gov.il) did not answer, and the gov.il service pages are blocked"
+    values:
+      - { value: "call center 08-6831665, Sunday-Thursday 8:00-16:00, Glicense@justice.gov.il; Kiryat HaMemshala, Jerusalem", source: moj_annual_fee_2026 }
+      - { value: "phone 02-625-9229, Sunday-Thursday 8:30-13:00; Beit Hadfus 22, 4th floor, Jerusalem; PO Box 34357", source: nbn_real_estate_agents }
+      - { value: "complaints by post to the registrar, PO Box 34357 Jerusalem", source: kz_broker_complaint }
+  - fact: steps
+    issue: "NBN-only details (study booklet, part one handed out at the exam, no refund of the exam fee) rest on a June 2023 English page. The gov.il registration page (registration_for_examination_in_real_estate_law) and license page (realtor_license) are blocked; they would confirm how registration and payment work today (online, through the registrar's site)"
+  - fact: notes_if
+    issue: "single source, possibly stale: 30 extra minutes for new olim comes from an interview on NBN's 2023 page. The gov.il page on exam adjustments for this exam (exams-adjustments-realtor) is blocked; it would say whether olim qualify and what they get"

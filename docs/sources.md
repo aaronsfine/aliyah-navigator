@@ -1467,6 +1467,125 @@ speech therapists; notes in `docs/research/r1/`). Not yet merged into the per-pu
   organization, en; last updated: 2026-11-29; fetched: 2026-12-10  
   Used by: `work_license_speech_therapist`
 
+### Added in R2 (2026-12-10)
+
+Sources added by the R2 research (insurance and pension agents, real-estate brokers, tax advisers,
+investment advisers, dietitians; notes in `docs/research/r2/`). Not yet merged into the
+per-publisher lists. Sources already listed above are not repeated.
+
+- **Supervision of Financial Services (Insurance) Law 1981, secs. 1, 24-29** (`knesset`)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A4%D7%99%D7%A7%D7%95%D7%97_%D7%A2%D7%9C_%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D_%D7%A4%D7%99%D7%A0%D7%A0%D7%A1%D7%99%D7%99%D7%9D_(%D7%91%D7%99%D7%98%D7%95%D7%97)>  
+  law, he; last updated: 2026-08-26; fetched: 2026-12-10  
+  Used by: `work_license_insurance_pension_agent`
+- **Supervision of Financial Services (Pension Advice, Marketing and Clearing System) Law 2005, secs. 2-8** (`knesset`)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A4%D7%99%D7%A7%D7%95%D7%97_%D7%A2%D7%9C_%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D_%D7%A4%D7%99%D7%A0%D7%A0%D7%A1%D7%99%D7%99%D7%9D_(%D7%99%D7%99%D7%A2%D7%95%D7%A5,_%D7%A9%D7%99%D7%95%D7%95%D7%A7_%D7%95%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA_%D7%A1%D7%9C%D7%99%D7%A7%D7%94_%D7%A4%D7%A0%D7%A1%D7%99%D7%95%D7%A0%D7%99%D7%99%D7%9D)>  
+  law, he; last updated: 2026-07-27; fetched: 2026-12-10  
+  Used by: `work_license_insurance_pension_agent`
+- **Supervision of Financial Services (Insurance) Regulations (license application, training, internship and exams of insurance agents, pension advisers and pension marketers) 2006** (`gov_finance`)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A4%D7%99%D7%A7%D7%95%D7%97_%D7%A2%D7%9C_%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D_%D7%A4%D7%99%D7%A0%D7%A0%D7%A1%D7%99%D7%99%D7%9D_(%D7%91%D7%99%D7%98%D7%95%D7%97)_(%D7%91%D7%A7%D7%A9%D7%94_%D7%9C%D7%A8%D7%99%D7%A9%D7%99%D7%95%D7%9F,_%D7%94%D7%9B%D7%A9%D7%A8%D7%94,_%D7%94%D7%AA%D7%9E%D7%97%D7%95%D7%AA_%D7%95%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%AA_%D7%A9%D7%9C_%D7%A1%D7%95%D7%9B%D7%A0%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97,_%D7%99%D7%95%D7%A2%D7%A6%D7%99%D7%9D_%D7%A4%D7%A0%D7%A1%D7%99%D7%95%D7%A0%D7%99%D7%99%D7%9D_%D7%95%D7%A1%D7%95%D7%9B%D7%A0%D7%99_%D7%A9%D7%99%D7%95%D7%95%D7%A7_%D7%A4%D7%A0%D7%A1%D7%99%D7%95%D7%A0%D7%99)>  
+  law, he; last updated: 2025-08-18; fetched: 2026-12-10  
+  Used by: `work_license_insurance_pension_agent`
+- **Supervision of Financial Services (Insurance) Regulations (exemption from internship or exams of insurance agents, pension advisers and pension marketers) 2006** (`gov_finance`)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A4%D7%99%D7%A7%D7%95%D7%97_%D7%A2%D7%9C_%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D_%D7%A4%D7%99%D7%A0%D7%A0%D7%A1%D7%99%D7%99%D7%9D_(%D7%91%D7%99%D7%98%D7%95%D7%97)_(%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%97%D7%95%D7%91%D7%AA_%D7%94%D7%AA%D7%9E%D7%97%D7%95%D7%AA_%D7%90%D7%95_%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%AA_%D7%A9%D7%9C_%D7%A1%D7%95%D7%9B%D7%A0%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97,_%D7%99%D7%95%D7%A2%D7%A6%D7%99%D7%9D_%D7%A4%D7%A0%D7%A1%D7%99%D7%95%D7%A0%D7%99%D7%9D_%D7%95%D7%A1%D7%95%D7%9B%D7%A0%D7%99_%D7%A9%D7%99%D7%95%D7%95%D7%A7_%D7%A4%D7%A0%D7%A1%D7%99%D7%95%D7%A0%D7%99)>  
+  law, he; last updated: 2025-05-13; fetched: 2026-12-10  
+  Used by: `work_license_insurance_pension_agent`
+- **Supervision of Insurance Business (Fees) Regulations 1984, regs. 3, 5-8 (amounts for 2026)** (`gov_finance`)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A4%D7%99%D7%A7%D7%95%D7%97_%D7%A2%D7%9C_%D7%A2%D7%A1%D7%A7%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97_(%D7%90%D7%92%D7%A8%D7%95%D7%AA)>  
+  law, he; last updated: 2025-12-31; fetched: 2026-12-10  
+  Used by: `work_license_insurance_pension_agent`
+- **Supervision of Financial Services (Pension Advice and Pension Marketing) (Fees) Regulations 2006** (`gov_finance`)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A4%D7%99%D7%A7%D7%95%D7%97_%D7%A2%D7%9C_%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D_%D7%A4%D7%99%D7%A0%D7%A0%D7%A1%D7%99%D7%99%D7%9D_(%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%99%D7%99%D7%A2%D7%95%D7%A5_%D7%A4%D7%A0%D7%A1%D7%99%D7%95%D7%A0%D7%99_%D7%95%D7%91%D7%A9%D7%99%D7%95%D7%95%D7%A7_%D7%A4%D7%A0%D7%A1%D7%99%D7%95%D7%A0%D7%99)_(%D7%90%D7%92%D7%A8%D7%95%D7%AA)>  
+  law, he; last updated: 2025-05-13; fetched: 2026-12-10  
+  Used by: `work_license_insurance_pension_agent`
+- **חוזר סוכנים ויועצים 2022-10-1: כללים בנוגע להתמחות נאותה** (`gov_capital_market`)  
+  <https://www.gov.il/BlobFolder/dynamiccollectorresultitem/notice-2022-10-1/he/Internship-2022-10-1-pdf.pdf>  
+  law, he; last updated: 2022-01-04; fetched: 2026-12-10  
+  Used by: `work_license_insurance_pension_agent`
+- **תכנית אסדרה לשנת 2026, רשות שוק ההון, ביטוח וחיסכון (update 1)** (`gov_capital_market`)  
+  <https://www.gov.il/BlobFolder/reports/report_0015/he/regulation_plan_26_1.pdf>  
+  official, he; last updated: 2026-01-14; fetched: 2026-12-10  
+  Used by: `work_license_insurance_pension_agent`
+- **טיוטת תקנות הפיקוח על שירותים פיננסיים (ייעוץ, שיווק ומערכת סליקה פנסיוניים) (אגרות), התשפ"ה-2025** (`gov_capital_market`)  
+  <https://www.gov.il/BlobFolder/legalinfo/regulation_0055/he/Fees_advisors_pdf.pdf>  
+  official, he; last updated: 2025-06-09; fetched: 2026-12-10  
+  Used by: `work_license_insurance_pension_agent`
+- **Insurance Agent** (`nbn`)  
+  <https://www.nbn.org.il/life-in-israel/employment/professions-index/sales-marketing-admin/insurance-agent/>  
+  organization, en; last updated: not shown; fetched: 2026-12-10  
+  Used by: `work_license_insurance_pension_agent`
+- **Real Estate Brokers Law 1996, secs. 2, 3, 5, 6, 14, 18** (`knesset`)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%9E%D7%AA%D7%95%D7%95%D7%9B%D7%99%D7%9D_%D7%91%D7%9E%D7%A7%D7%A8%D7%A7%D7%A2%D7%99%D7%9F>  
+  law, he; last updated: 2025-12-30; fetched: 2026-12-10  
+  Used by: `work_license_real_estate_broker`
+- **Real Estate Brokers Regulations 1997, regs. 2-9, 11-13** (`gov_justice`)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%9E%D7%AA%D7%95%D7%95%D7%9B%D7%99%D7%9D_%D7%91%D7%9E%D7%A7%D7%A8%D7%A7%D7%A2%D7%99%D7%9F>  
+  law, he; last updated: 2026-03-10; fetched: 2026-12-10  
+  Used by: `work_license_real_estate_broker`
+- **Real Estate Brokers Regulations (exam subjects) 1997, reg. 2** (`gov_justice`)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%9E%D7%AA%D7%95%D7%95%D7%9B%D7%99%D7%9D_%D7%91%D7%9E%D7%A7%D7%A8%D7%A7%D7%A2%D7%99%D7%9F_(%D7%A0%D7%95%D7%A9%D7%90%D7%99_%D7%91%D7%97%D7%99%D7%A0%D7%94)>  
+  law, he; last updated: 2025-05-13; fetched: 2026-12-10  
+  Used by: `work_license_real_estate_broker`
+- **תשלום אגרה שנתית לחידוש רישיון תיווך במקרקעין לשנת 2026** (`gov_justice`)  
+  <https://www.gov.il/BlobFolder/news/payment111_2024/he/Broker_payment2026.pdf>  
+  official, he; last updated: 2025-12-29; fetched: 2026-12-10  
+  Used by: `work_license_real_estate_broker`
+- **זכותון ללקוחות של מתווכי דירות ומקרקעין** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%96%D7%9B%D7%95%D7%AA%D7%95%D7%9F_%D7%9C%D7%9C%D7%A7%D7%95%D7%97%D7%95%D7%AA_%D7%A9%D7%9C_%D7%9E%D7%AA%D7%95%D7%95%D7%9B%D7%99_%D7%93%D7%99%D7%A8%D7%95%D7%AA_%D7%95%D7%9E%D7%A7%D7%A8%D7%A7%D7%A2%D7%99%D7%9F>  
+  kol_zchut, he; last updated: 2026-08-26; fetched: 2026-12-10  
+  Used by: `work_license_real_estate_broker`
+- **הגשת תלונה על מתווך דירות ומקרקעין** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%92%D7%A9%D7%AA_%D7%AA%D7%9C%D7%95%D7%A0%D7%94_%D7%A2%D7%9C_%D7%9E%D7%AA%D7%95%D7%95%D7%9A_%D7%91%D7%9E%D7%A7%D7%A8%D7%A7%D7%A2%D7%99%D7%9F>  
+  kol_zchut, he; last updated: 2025-08-17; fetched: 2026-12-10  
+  Used by: `work_license_real_estate_broker`
+- **Real Estate Agents** (`nbn`)  
+  <https://www.nbn.org.il/life-in-israel/employment/professions-index/sales-marketing-admin/real-estate-agents/>  
+  organization, en; last updated: 2023-06-07; fetched: 2026-12-10  
+  Used by: `work_license_real_estate_broker`
+- **Regulation of Representation by Tax Advisers Law 2005, secs. 2, 7, 9-11, 38-39** (`knesset`)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A1%D7%93%D7%A8%D7%AA_%D7%94%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%99%D7%99%D7%A6%D7%95%D7%92_%D7%A2%D7%9C_%D7%99%D7%93%D7%99_%D7%99%D7%95%D7%A2%D7%A6%D7%99_%D7%9E%D7%A1>  
+  law, he; last updated: 2025-01-01; fetched: 2026-12-10  
+  Used by: `work_license_tax_adviser`
+- **Regulation of Representation by a Tax Adviser Regulations (exams) 2009** (`gov_finance`)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A1%D7%93%D7%A8%D7%AA_%D7%94%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%99%D7%99%D7%A6%D7%95%D7%92_%D7%A2%D7%9C_%D7%99%D7%93%D7%99_%D7%99%D7%95%D7%A2%D7%A5_%D7%9E%D7%A1_(%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%AA)>  
+  law, he; last updated: 2025-05-13; fetched: 2026-12-10  
+  Used by: `work_license_tax_adviser`
+- **Regulation of Representation by Tax Advisers Regulations (fees) 2005** (`gov_finance`)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A1%D7%93%D7%A8%D7%AA_%D7%94%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%99%D7%99%D7%A6%D7%95%D7%92_%D7%A2%D7%9C_%D7%99%D7%93%D7%99_%D7%99%D7%95%D7%A2%D7%A6%D7%99_%D7%9E%D7%A1_(%D7%90%D7%92%D7%A8%D7%95%D7%AA)>  
+  law, he; last updated: 2025-12-28; fetched: 2026-12-10  
+  Used by: `work_license_tax_adviser`
+- **רישום מייצג חדש/בקשה לעדכון פרטי מייצג (טופס 2279/א3)** (`gov_tax`)  
+  <https://www.gov.il/BlobFolder/service/tax-representors-registration/he/Service_Pages_itc2279a3.pdf>  
+  official, he; last updated: 2026-10-28; fetched: 2026-12-10  
+  Used by: `work_license_tax_adviser`
+- **Regulation of Investment Advice, Investment Marketing and Portfolio Management Law 1995, secs. 2, 5-8A** (`knesset`)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A1%D7%93%D7%A8%D7%AA_%D7%94%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%99%D7%99%D7%A2%D7%95%D7%A5_%D7%94%D7%A9%D7%A7%D7%A2%D7%95%D7%AA,_%D7%91%D7%A9%D7%99%D7%95%D7%95%D7%A7_%D7%94%D7%A9%D7%A7%D7%A2%D7%95%D7%AA_%D7%95%D7%91%D7%A0%D7%99%D7%94%D7%95%D7%9C_%D7%AA%D7%99%D7%A7%D7%99_%D7%94%D7%A9%D7%A7%D7%A2%D7%95%D7%AA>  
+  law, he; last updated: 2026-09-30; fetched: 2026-12-10  
+  Used by: `work_license_investment_adviser`
+- **תקנות הסדרת העיסוק בייעוץ השקעות, בשיווק השקעות ובניהול תיקי השקעות (בקשה לרשיון, בחינות, התמחות ואגרות), התשנ"ז-1997** (`gov_finance`)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A1%D7%93%D7%A8%D7%AA_%D7%94%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%99%D7%99%D7%A2%D7%95%D7%A5_%D7%94%D7%A9%D7%A7%D7%A2%D7%95%D7%AA,_%D7%91%D7%A9%D7%99%D7%95%D7%95%D7%A7_%D7%94%D7%A9%D7%A7%D7%A2%D7%95%D7%AA_%D7%95%D7%91%D7%A0%D7%99%D7%94%D7%95%D7%9C_%D7%AA%D7%99%D7%A7%D7%99_%D7%94%D7%A9%D7%A7%D7%A2%D7%95%D7%AA_(%D7%91%D7%A7%D7%A9%D7%94_%D7%9C%D7%A8%D7%A9%D7%99%D7%95%D7%9F,_%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%AA,_%D7%94%D7%AA%D7%9E%D7%97%D7%95%D7%AA_%D7%95%D7%90%D7%92%D7%A8%D7%95%D7%AA)>  
+  law, he; last updated: 2026-02-19; fetched: 2026-12-10  
+  Used by: `work_license_investment_adviser`
+- **רישוי יועצי השקעות, מנהלי תיקים ומשווקים** (`gov_isa`)  
+  <https://www.new.isa.gov.il/page/Licensing-advisors>  
+  official, he; last updated: not shown; fetched: 2026-12-10  
+  Used by: `work_license_investment_adviser`
+- **תנאי סף לקבלת רישיון** (`gov_isa`)  
+  <https://www.new.isa.gov.il/nav-index/supervised-licensing-advisors/License-terms>  
+  official, he; last updated: 2022-07-13; fetched: 2026-12-10  
+  Used by: `work_license_investment_adviser`
+- **בחינות הרישוי** (`gov_isa`)  
+  <https://www.new.isa.gov.il/nav-index/supervised-licensing-advisors/exams-licensing-advisors>  
+  official, he; last updated: 2022-07-13; fetched: 2026-12-10  
+  Used by: `work_license_investment_adviser`
+- **בקשה להבחן בבחינה הממשלתית בתזונה דיאטה** (`gov_health`)  
+  <https://www.nbn.org.il/wp-content/uploads/2023/11/subjects_medical-professions-licensing_forms_a2620_bakasha_diet-1.doc>  
+  official, he; last updated: not shown; fetched: 2026-12-10  
+  Used by: `work_license_dietitian`
+- **Required documents: Dietitian/Nutrition (IMAP checklist)** (`nbn`)  
+  <https://www.imap.org.il/wp-content/uploads/2025/11/Document-Checklist_Dietician-19-11-25.pdf>  
+  organization, en; last updated: 2025-11-11; fetched: 2026-12-10  
+  Used by: `work_license_dietitian`
+
 ## Reliability notes
 
 From the "Hebrew vs English" sections of the notes files, plus the site-wide notes in
@@ -1640,6 +1759,25 @@ A/1 procedure, ARLI procedures 4.1.0001 and 4.1.0006.
   (only the dated letterhead read), `dent_2016.pdf`, `dent_arar_Dentistry.pdf`, `dent_time.pdf`,
   `syl_dent.pdf`, the 2015 pharmacy exam syllabus.
 
+### Unreadable in R2 (2026-12-10)
+
+- gov.il service and guide pages, 403 (bot protection) on plain fetch: real-estate brokers
+  (`/he/service/realtor_license`, `registration_for_examination_in_real_estate_law`,
+  `exams-adjustments-realtor`); tax advisers (`/he/service/itc-2750`, no archive copy from 2025 on);
+  insurance and pension agents (`/he/service/agents_licensing`, only archive copy 2025-08-29, too
+  old); dietitians (`/he/pages/licensing-medical-nutrition`, also 403 in `fetch-rendered`, and the
+  English guide and landing pages; archive copies 2025-04 to 2025-09, too old).
+- Israel Securities Authority: after a few requests `new.isa.gov.il` answered with a "confirm you are
+  human" challenge (405); not bypassed. Unread sub-pages under
+  `/nav-index/supervised-licensing-advisors/`: Exemptions-for-special, Information-layoff-notices,
+  license-Specializations, License-application, licensing-advisors-guidelines-faq,
+  Exams-Specialization, Providing-ease-exams. The forms file
+  `app.new.isa.gov.il/public/download/media/2574.json` returned an empty body.
+- Real-estate brokers' registrar site `metavechim.justice.gov.il`: connection failed. The site named in
+  the regulations (`index.justice.gov.il/Units/RashamHamtavchim/...`) is dead (archive copies since
+  2025 are 404s).
+- Kol Zchut has no Hebrew page on licensing for any of the five R2 professions.
+
 ## Dead links
 
 Pages that answered 404, 500, redirected away, or were removed. None of them is used as a source.
@@ -1665,6 +1803,11 @@ Pages that answered 404, 500, redirected away, or were removed. None of them is 
 Guessed Kol Zchut and Wikisource titles that returned 404 (e.g. acclimatization year, opening a
 business, self-employed BTL registration, new driver, personal car import for olim, amendment 272)
 were guesses, not dead links, and are not listed.
+
+
+- NBN "Olim and ISA licensing" article
+  (`nbn.org.il/aliyahpedia/employment-a-entrepreneurs/degrees-a-licensing/13069-olim-and-isa-licensing-.html`):
+  404 (R2, 2026-12-10); archive copies from 2014 only. Still linked from NBN's Banking and Finance page.
 
 ### Link check (`npm run check-links`, 2026-12-10, L1 sweep)
 
