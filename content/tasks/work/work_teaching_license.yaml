@@ -33,6 +33,10 @@ notes_if:
   - when: true
     text: { en: "Your teaching seniority abroad counts for your salary. The employer letters must show dates, hours and your role. Ask your district counselor whether they must be translated into Hebrew before you pay for translations." }
   - when: true
+    text: { en: "If you will teach English: the English-teaching license needs a recognized degree, an English-teaching certificate and a successful internship year teaching English. If your degree is from a country where English is not the main language and your English-teaching certificate is from abroad, the Ministry of Education also asks you to pass an English-language exam it calls \"Yomana\"; ask the ministry's teaching-license center what it involves." }
+  - when: true
+    text: { en: "If you will teach kindergarten: the Ministry of Education's page for immigrant teachers describes no separate route, so ask your district counselor for immigrant teachers. To head a municipal kindergarten you need a recognized B.Ed. (education degree) in early childhood education; the ministry's kindergarten supervisor for your district can advise. A kindergarten assistant needs no formal education." }
+  - when: true
     text: { en: "To help a school take you on, it can get extra hours: up to 8 extra hours in your first two years, available up to 6 years from aliyah (exceptions are possible)." }
   - source_note: true
     when: true
@@ -96,6 +100,22 @@ sources:
     language: en
     last_updated: 2026-03-31
     fetched: 2026-12-10
+  - id: moe_english_license_0418
+    url: "https://apps.education.gov.il/mankal/Horaa.aspx?siduri=520"
+    title: "רישיונות להוראת האנגלית (הוראת קבע 0418)"
+    publisher: gov_education
+    kind: law
+    language: he
+    last_updated: 2024-06-02
+    fetched: 2026-12-10
+  - id: nbn_preschool
+    url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/teaching-education/preschool-and-daycare/"
+    title: "Teaching in Preschool and Daycare"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: null
+    fetched: 2026-12-10
   - id: knesset_joint_committee_2025_01_20
     url: "https://fs.knesset.gov.il/25/Committees/25_ptv_5926699.doc"
     title: "Joint State Control and Aliyah committees protocol, 2025-01-20"
@@ -110,7 +130,7 @@ fact_sources:
   steps: [gov_aliyah_regulated_professions, moe_olim_teachers, moe_teacher_booklet_2017, nbn_teaching, shivat_zion_teacher_license]
   documents: [moe_olim_teachers, moe_teacher_booklet_2017, shivat_zion_teacher_license]
   where: [moe_olim_teachers, moe_teacher_booklet_2017, nbn_teaching, shivat_zion_teacher_license]
-  notes_if: [moe_olim_teachers, moe_teacher_booklet_2017, nbn_teaching, nbn_degree_recognition, knesset_joint_committee_2025_01_20, shivat_zion_teacher_license]
+  notes_if: [moe_olim_teachers, moe_teacher_booklet_2017, nbn_teaching, nbn_degree_recognition, knesset_joint_committee_2025_01_20, shivat_zion_teacher_license, moe_english_license_0418, nbn_preschool]
 notes_for_review:
   - fact: applies_if
     issue: "the two Ministry of Education documents are one publisher; NBN agrees. Applies to all olim statuses (no source distinguishes them)"
@@ -136,3 +156,11 @@ notes_for_review:
     values:
       - { value: "pass at level Dalet in the ulpan placement test", source: moe_olim_teachers }
       - { value: "completed ulpan level Dalet", source: shivat_zion_teacher_license }
+  - fact: notes_if
+    issue: "C3: the English-license note rests on the Director-General's standing instruction 0418 only (procedure text, one publisher; in force from 2024-09-01). What the Yomana exam is, and the grade range per degree, are not described in the instruction"
+    values:
+      - { value: "degree, English-teaching certificate, internship in English; Yomana exam when the degree is from a non-English-speaking country and the teaching certificate is foreign", source: moe_english_license_0418 }
+  - fact: notes_if
+    issue: "C3: the kindergarten note rests on NBN only (undated). The Ministry of Education's olim page shows no separate route for kindergarten teachers; no source confirms the general route applies to kindergarten teachers, so the note says to ask the district counselor. NBN's 'recognized by the Ministry of Education' predates the 2025 move of degree evaluation to the Ministry of Aliyah (page metadata: published 2021-07-26, modified 2022-06-08), so the note says only 'recognized'"
+    values:
+      - { value: "head of a municipal kindergarten: B.Ed. in early childhood; assistants: no formal qualification", source: nbn_preschool }

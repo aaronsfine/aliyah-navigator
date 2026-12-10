@@ -27,6 +27,11 @@
       "code": 200
     },
     {
+      "url": "https://apps.education.gov.il/mankal/Horaa.aspx?siduri=520",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://apps.education.gov.il/Mankal/horaa.aspx?siduri=83",
       "status": "ok",
       "code": 200
@@ -222,6 +227,11 @@
       "code": 200
     },
     {
+      "url": "https://meyda.education.gov.il/files/PortalOvdeyHoraa/POH/entry-teaching/Kindergarten-reception.pdf",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://meyda.education.gov.il/files/PortalTalmidim/appeal-proc-div-evaluation-deg-eng.pdf",
       "status": "ok",
       "code": 200
@@ -313,8 +323,8 @@
     },
     {
       "url": "https://web.archive.org/web/20260828162208id_/https://www.gov.il/BlobFolder/policy/piba_policy_127/he/3.3.0001.pdf",
-      "status": "blocked",
-      "code": 429
+      "status": "error",
+      "detail": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
       "url": "https://web.archive.org/web/20261008024008id_/https://www.gov.il/BlobFolder/generalpage/firststeps_guides_tuota/he/SAL_KLITA_eng_WEB.pdf",
@@ -1197,6 +1207,11 @@
     },
     {
       "url": "https://www.nbn.org.il/life-in-israel/employment/professions-index/social-services-mental-health/social-work/",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.nbn.org.il/life-in-israel/employment/professions-index/teaching-education/preschool-and-daycare/",
       "status": "ok",
       "code": 200
     },

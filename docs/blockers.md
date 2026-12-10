@@ -31,4 +31,7 @@ None.
   the last step in an open Done list.
 - **C2: teacher-licensing scope.** Owner (2026-12-10): cover kindergarten / early-childhood
   teachers and the English-teacher rules; leave special education out. Backlog item C3 (run 2).
-  Questions (3) and (4) of the original entry are left to C3's research.
+  Questions (3) and (4): C3 found no separate license route for kindergarten teachers (the
+  ministry's olim page describes none; NBN adds only the head-teacher degree), so
+  `regulated_profession` keeps one `teacher` option, and the integration year and Hebrew exemption
+  stay inside `work_teaching_license`. The kindergarten and English rules are notes there.

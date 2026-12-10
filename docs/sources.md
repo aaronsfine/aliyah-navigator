@@ -19,10 +19,10 @@ under several section titles in the YAML; the first title is shown here.
 | Publisher | id | Sources |
 |---|---|---|
 | Kol Zchut | `kol_zchut` | 72 |
-| Nefesh B'Nefesh | `nbn` | 64 |
+| Nefesh B'Nefesh | `nbn` | 65 |
 | Knesset (laws and regulations: Hebrew Wikisource and Knesset copies) | `knesset` | 24 |
 | National Insurance Institute (Bituach Leumi) | `btl` | 20 |
-| Ministry of Education | `gov_education` | 12 |
+| Ministry of Education | `gov_education` | 13 |
 | Israel Tax Authority | `gov_tax` | 10 |
 | Tel Aviv-Yafo municipality | `tel_aviv_muni` | 7 |
 | Bank of Israel | `boi` | 5 |
@@ -336,8 +336,12 @@ under several section titles in the YAML; the first title is shown here.
   kol_zchut, he; last updated: 2025-03-02; fetched: 2026-12-09  
   Used by: `moia_dmei_kiyum`
 
-### Nefesh B'Nefesh (`nbn`, 64)
+### Nefesh B'Nefesh (`nbn`, 65)
 
+- **Teaching in Preschool and Daycare**  
+  <https://www.nbn.org.il/life-in-israel/employment/professions-index/teaching-education/preschool-and-daycare/>  
+  organization, en; last updated: not shown; fetched: 2026-12-10  
+  Used by: `work_teaching_license`
 - **Accounting**  
   <https://www.nbn.org.il/life-in-israel/employment/professions-index/accounting-finance/accounting/>  
   organization, en; last updated: 2025-11-23; fetched: 2026-12-09  
@@ -788,8 +792,12 @@ under several section titles in the YAML; the first title is shown here.
   Translation: <https://www.btl.gov.il/English%20Homepage/Benefits/Unemployment%20Insurance/Pages/Conditionsofeligibility.aspx>  
   Used by: `btl_income_support_after_first_year`, `btl_open_self_employed_file`, `moia_dmei_kiyum`
 
-### Ministry of Education (`gov_education`, 12)
+### Ministry of Education (`gov_education`, 13)
 
+- **רישיונות להוראת האנגלית (הוראת קבע 0418)**  
+  <https://apps.education.gov.il/mankal/Horaa.aspx?siduri=520>  
+  law, he; last updated: 2024-06-02 (published; in force from 2024-09-01); fetched: 2026-12-10  
+  Used by: `work_teaching_license`
 - **Absorbing New Immigrant Teachers, information booklet**  
   <https://meyda.education.gov.il/files/staj/MeidaonAcEnglish.pdf>  
   official, en; last updated: 2017-08-27; fetched: 2026-12-09  
@@ -1373,6 +1381,7 @@ A/1 procedure, ARLI procedures 4.1.0001 and 4.1.0006.
 
 | Page | Problem | What it would have been used for |
 |---|---|---|
+| Ministry of Education PDF "Kindergarten-reception" (<https://meyda.education.gov.il/files/PortalOvdeyHoraa/POH/entry-teaching/Kindergarten-reception.pdf>), C3, 2026-12-10 | Loads; no PDF text tool here, and a fetch agent could not decode it | Possibly the entry/internship process for kindergarten teachers (`work_teaching_license`) |
 | Ministry of Education PDF "MitveMorimOlimAz" (<https://meyda.education.gov.il/files/staj/MitveMorimOlimAz.pdf>), C2, 2026-12-10 | Loads, but it is scanned images with no text layer; no PDF text tool or OCR available | The ministry's own outline of the process for immigrant teachers (`work_teaching_license`, `work_teacher_seniority_recognition`, `doc_teaching_certificate_and_transcript`) |
 | jerusalem.muni.il (arnona, education registration, kindergartens) | Bot challenge (403); archive snapshots also 403 or none since 2025. Retried in B1.1 (2026-12-09): the Hebrew and English olim arnona pages (`/he|en/residents/property-tax-arnona/discounts/apartmentsdiscounts/newimmigrant/`) answered 403 to a headless render; the English page's newest archive snapshot is 2023-03-28 (over 12 months), the Hebrew page has none. NBN has no Jerusalem-specific arnona page (its general page gives only the national range). The Jerusalem lines were removed from the arnona and school-registration steps | Jerusalem's arnona rate, form and deadline; school and kindergarten registration |
 | call.gov.il (Ministry of Health info centre, item EL12165) | Connection failed | Ministry of Health page on olim registering with a health fund |
