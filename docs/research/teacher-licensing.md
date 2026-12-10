@@ -113,3 +113,62 @@ What T1 says, with whether T2 agrees:
   inspectors): in scope?
 - Should the integration year and the Hebrew exemption be their own steps, or stay inside
   `work_teaching_license`?
+
+# C3: kindergarten teachers and English teachers (2026-12-10)
+
+Owner decision (2026-12-10): cover kindergarten / early-childhood teachers and the English-teacher
+rules; **special education is out of scope** and was not researched.
+
+## Sources read
+
+- **T4**: Ministry of Education, Director-General's standing instruction 0418 (replacement),
+  "רישיונות להוראת האנגלית", <https://apps.education.gov.il/mankal/Horaa.aspx?siduri=520>
+  (linked from T1). Published 2 June 2024, in force from 1 September 2024; no update date shown.
+  Fetched 2026-12-10. Procedure text (`kind: law`). Replaces the 1996 secondary-school licensing
+  rules. Responsible unit: the teaching-license center of the senior division for teaching staff.
+- **T5**: Nefesh B'Nefesh, "Teaching in Preschool and Daycare",
+  <https://www.nbn.org.il/life-in-israel/employment/professions-index/teaching-education/preschool-and-daycare/>.
+  No update date shown. Fetched 2026-12-10 (by a fetch agent).
+- **T6** (not read): Ministry of Education PDF "Kindergarten-reception"
+  (<https://meyda.education.gov.il/files/PortalOvdeyHoraa/POH/entry-teaching/Kindergarten-reception.pdf>):
+  loads, but no PDF text tool is available here, and the fetch agent could not decode it. From its
+  links it is about the internship / entry into teaching in general, not about olim.
+
+## Facts (paraphrased)
+
+- **F14 English license: conditions.** Three: a degree in the fields the instruction lists, an
+  English-teaching certificate, and a successful internship year (stage) in English teaching. | T4
+- **F15 English license: degree from abroad.** A degree (B.A./B.Ed. or M.A.) in English or English
+  teaching from an English-speaking country is treated like an Israeli one: the degree recognized by
+  the ministry's foreign-degree committee, the certificate by the committee for foreign teaching
+  certificates, and the license covers the grades of the foreign certificate. With a degree or
+  certificate from a country that is not English-speaking, the certificate is recognized only after
+  passing the ministry's "Yomana" exam in English (the instruction does not describe the exam). A
+  degree in another subject from a non-English-speaking country with a foreign certificate: the same
+  "Yomana" condition. | T4 only (procedure text). The table layout is dense; the grade ranges per
+  row were not carried into content.
+- **F16 English license: whom to ask.** The teaching-license center (phone and e-mail on T4). For
+  olim the district counselor for immigrant teachers stays the first contact (T1). | T4, T1
+- **F17 Kindergarten: no separate route on the ministry page.** T1's process is for teachers in
+  general; kindergartens appear only in the extra-hours rule (the school or kindergarten that
+  takes on an immigrant teacher). | T1
+- **F18 Kindergarten: head teacher.** To head a municipal kindergarten you need a B.Ed. in early
+  childhood education; a degree from abroad must be recognized by the Ministry of Education; then
+  contact the ministry's kindergarten supervisor for your district. Assistants need no formal
+  qualification by law. Private kindergartens and daycare are not supervised by the Ministry of
+  Education (daycare has its own rules). | T5 only (undated). T5's "recognized by the Ministry of
+  Education" predates the 2025 move of degree evaluation to the Ministry of Aliyah (F4): stale on
+  that point.
+
+## Problems
+
+- F15 rests on T4 alone (one publisher, procedure text): enough for a soft note, not for
+  `source_checked`. Unverified.
+- F18 rests on T5 alone (undated organization page); the B.Ed. rule is a hard fact with one
+  source. Shown only as "ask the kindergarten supervisor" plus a note; unverified.
+- No source shows a different license route for kindergarten teachers: the general route (T1)
+  applies, so `regulated_profession` keeps one `teacher` option (C3 criterion: no split).
+
+## Unfetchable
+
+- T6 (above): no text extracted.
