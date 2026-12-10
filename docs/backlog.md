@@ -117,7 +117,7 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
 
 ## Run 3 (owner request of 2026-12-10)
 
-9. [ ] **P2: teacher persona**
+9. [x] **P2: teacher persona**
    - A persona `personas/teacher_english_2023.json`: an English teacher, arrived 2023, degree from
      the US.
    - `npm run ui-personas` opens it at both sizes and fails unless the teaching-license notes are
