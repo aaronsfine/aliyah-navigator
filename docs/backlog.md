@@ -160,7 +160,7 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
    - Stored answers with the old values keep working (no answer silently dropped).
    - Weights stay as they are (owner).
 
-14. [ ] **V1: verification passes on the eight professions with draft tasks** (physicians,
+14. [x] **V1: verification passes on the eight professions with draft tasks** (physicians,
    teachers, nurses, lawyers, CPAs, engineers and architects, psychologists, social workers):
    raise each fact to `source_checked` where the sources allow under CLAUDE.md's rules; record what
    is still missing.
