@@ -36,9 +36,11 @@ Owner decisions of 2026-12-10 recorded in `docs/blockers.md` (Resolved). New ite
 - A1.1 done (A1 now done): focus moves to the next section's heading when a change empties a
   section; ui-smoke checks it; dark-mode passes dropped (no dark theme). Reviewer lows left: the
   previous-section fallback is not exercised by ui-smoke; "page stays" allows half a screen.
+- C3 done: English-license and kindergarten notes on `work_teaching_license` (unverified; one
+  source each, open notes); no `regulated_profession` split (no separate kindergarten route found);
+  special education out of scope. Reviewer: no high problems in round 2.
 
 ## Next step
 
-On `auto/run-2`: finish C3. Research notes committed (`7127f06`); draft notes on
-`work_teaching_license` (English license, kindergarten), sources.md, inventory and check-links are
-done but uncommitted at the time of writing: run the checks and the reviewer, then commit.
+Run 2 is finished: every backlog item is done. Waiting for the owner to review `auto/run-2` and
+merge to `master`. Still open in `docs/blockers.md`: L1, procedure 1.001 (owner reading the live PDF).

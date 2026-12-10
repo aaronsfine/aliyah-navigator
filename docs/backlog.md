@@ -98,7 +98,7 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
      since there is no dark theme; keep the light-mode checks.
    - Mark A1 done in this file when A1.1 is done, and move A1 to resolved in `docs/blockers.md`.
 
-8. [ ] **C3: kindergarten teachers and English-teacher rules (research and draft only)**
+8. [x] **C3: kindergarten teachers and English-teacher rules (research and draft only)**
    (owner: cover kindergarten / early-childhood teachers and the English-teacher rules; leave
    special education out)
    - Same criteria as C2: sources under CLAUDE.md's rules, research notes in
