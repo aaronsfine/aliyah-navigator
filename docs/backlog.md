@@ -1,7 +1,7 @@
 # Backlog
 
-Work top to bottom on branch `auto/run-3` (run 1, items 1-6, is on `auto/run-1`; run 2, items
-7-8, on `auto/run-2`). Each item follows the loop in CLAUDE.md ("Unattended
+Work top to bottom on branch `auto/run-4` (run 1, items 1-6, is on `auto/run-1`; run 2, items
+7-8, on `auto/run-2`; run 3, items 9-10, on `auto/run-3`). Each item follows the loop in CLAUDE.md ("Unattended
 runs"). Mark an item `[x]` only when every done criterion holds and its commit is pushed. A
 blocked item gets `[blocked]` and an entry in `docs/blockers.md`; move on to the next one.
 
@@ -135,3 +135,39 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
    - Propose the first batch of 10 for a research workflow, with an estimated token cost and how
      it was estimated.
    - Owner decisions (scoring weights, batch, budget) go to `docs/blockers.md`.
+
+## Run 4 (owner decisions of 2026-12-10)
+
+11. [ ] **T2: teacher translation rule (owner decision)**
+   - The Ministry of Education's 2026-27 page wins: employment certificates must be in Hebrew;
+     degree and teaching documents need a Hebrew translation signed by an Israeli notary; the
+     Ministry of Aliyah offers free translation help.
+   - One source note: NBN and a January 2025 Knesset remark differ, ending "We follow the Ministry
+     of Education's current page." The conflict note is resolved with `rule: owner_decision`.
+   - Remove the "ask before paying" wording from `work_teacher_seniority_recognition`,
+     `work_teaching_license` and `doc_teaching_certificate_and_transcript`.
+   - Seniority step: originals or certified copies, and the principal's signature.
+   - Remove the duplicate seniority note from `work_teaching_license`.
+
+12. [ ] **C4b: complete the professions map** from the owner's browser read of the Ministry of
+   Aliyah's regulated-professions page (2026-12-10, page updated 2026-10-19), recorded like the
+   gov-il-pass files. Then mark C4 done.
+
+13. [ ] **Q1: the full profession list in the questionnaire**
+   - Replace `regulated_profession`'s options with the map's full list, grouped by licensing body,
+     with a search box (keyboard and screen-reader usable; ui-smoke and axe cover it).
+   - Every answer with no task of its own gets the general licensing and document-refund steps.
+   - Stored answers with the old values keep working (no answer silently dropped).
+   - Weights stay as they are (owner).
+
+14. [ ] **V1: verification passes on the eight professions with draft tasks** (physicians,
+   teachers, nurses, lawyers, CPAs, engineers and architects, psychologists, social workers):
+   raise each fact to `source_checked` where the sources allow under CLAUDE.md's rules; record what
+   is still missing.
+
+15. [ ] **R1: research batch A**: dentists, pharmacists, physiotherapists, occupational
+   therapists, speech therapists (research and draft, as C2). **Report the token cost after R1 and
+   stop before R2.**
+
+16. [ ] **R2: research batch B**: insurance and pension agents, real-estate brokers, tax advisers,
+   investment advisers, dietitians.
