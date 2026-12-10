@@ -55,8 +55,8 @@ What T1 says, with whether T2 agrees:
 - **F7 Translation.** Originals or certified copies, with a Hebrew translation certified by an
   Israeli notary, for the degree and teaching-certificate documents; free translation help from
   the Ministry of Aliyah for those. | T1, T2 agree. Seniority letters must be in Hebrew: T1 only
-  (corrected after the C2 review). Conflict C1 in `docs/content-conflicts.md` still stands (other sources
-  say English documents need no translation).
+  (corrected after the C2 review). Conflict C1 (WORK-1 in `docs/content-conflicts.md`): other sources say
+  English documents need no translation; for teachers the owner chose this page (T2, 2026-12-10).
 - **F8 Integration year.** A first-year teacher with at least a third of a position; mentor;
   30-hour workshop; formative and summative evaluation; 120-hour Hebrew course; limited
   subject-specific supplements set by the subject's national inspector. Passing the year is a

@@ -3,9 +3,9 @@ id: doc_teaching_certificate_and_transcript
 title:
   en: "Your teaching certificate and the transcript of your teaching studies"
 how_to_obtain:
-  en: "Get your teaching certificate or license, and an official signed transcript of your teaching studies, from the institution or authority that issued them. Bring the originals or certified copies. The Ministry of Education uses them, together with proof of your years of teaching and your degree equivalence letter, to decide whether your certificate is recognized in Israel."
+  en: "Get your teaching certificate or license, and an official signed transcript of your teaching studies, from the institution or authority that issued them. Bring the originals or certified copies. The Ministry of Education uses them, together with proof of your years of teaching and your degree equivalence letter, to decide whether your certificate is recognized in Israel. They need a Hebrew translation signed by an Israeli notary; the Ministry of Aliyah helps with the translation for free."
 apostille_needed: "TODO: no fetched source says whether an apostille is needed"
-translation_needed: "TODO: sources disagree: the Ministry of Education and Shivat Zion say a Hebrew translation certified by an Israeli notary; other sources say English documents need none (conflict C1)"
+translation_needed: "yes"
 verification: unverified
 verified_by: null
 last_verified: null
@@ -44,7 +44,10 @@ notes_for_review:
       - { value: "certificate, signed transcript, proof of teaching years, degree equivalence letter", source: moe_olim_teachers }
       - { value: "certificate, signed transcript, proof of teaching years", source: shivat_zion_teacher_license }
   - fact: translation_needed
-    issue: "sources disagree (C1)"
+    resolved: true
+    rule: owner_decision
+    shown_in: how_to_obtain
+    issue: "sources disagree (C1). Owner decision (2026-12-10, T2): the Ministry of Education's 2026-27 page wins"
     values:
       - { value: "Hebrew translation certified by an Israeli notary", source: moe_olim_teachers }
       - { value: "Hebrew translation certified by an Israeli notary", source: shivat_zion_teacher_license }

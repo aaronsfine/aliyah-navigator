@@ -4,8 +4,8 @@ title: { en: "Have your teaching years abroad counted for your salary" }
 category: work
 summary: { en: "Your years of teaching abroad can count toward your salary as a teacher in Israel. You can ask the Ministry of Education to recognize them before you start work." }
 steps:
-  - { en: "Ask each school or employer you taught for abroad for an official employment certificate: on its letterhead, dated, signed and stamped by someone allowed to sign, with your name and ID number, your exact start and end dates, your position size or weekly hours, and a description of your job." }
-  - { en: "Ask your district counselor for immigrant teachers whether the certificates must be translated into Hebrew before you pay for a translation (see Source notes)." }
+  - { en: "Ask each school or employer you taught for abroad for an official employment certificate, original or a certified copy: on its letterhead, dated, signed by the school principal (or someone else allowed to sign) and stamped, with your name and ID number, your exact start and end dates, your position size or weekly hours, and a description of your job." }
+  - { en: "Have the certificates translated into Hebrew: the Ministry of Education accepts them only in Hebrew." }
   - { en: "Send the request through the Ministry of Education's online system. You can send it even before you start teaching. Your district counselor for immigrant teachers can show you how." }
 applies_if:
   and:
@@ -22,9 +22,10 @@ documents: [doc_professional_experience_letters]
 notes_if:
   - source_note: true
     when: true
-    text: { en: "Translation: the Ministry of Education's teachers page says it accepts employment certificates only in Hebrew, but other sources say English documents need no translation. Ask the counselor before paying for translations." }
+    text: { en: "Translation: NBN says English documents need no translation, and a Ministry of Education official told a Knesset committee in January 2025 that they need no notarized translation. We follow the Ministry of Education's current page." }
 where:
   office: { en: "Ministry of Education: the district counselor for immigrant teachers, and the ministry's online system" }
+historical_dates: ["January 2025"]
 verification: unverified
 verified_by: null
 last_verified: null
@@ -76,7 +77,10 @@ notes_for_review:
   - fact: where
     issue: "single source (Ministry of Education)"
   - fact: notes_if
-    issue: "sources disagree on translation (C1, WORK-1); shown as a note to ask the counselor"
+    resolved: true
+    rule: owner_decision
+    shown_in: steps
+    issue: "translation (C1, WORK-1). Owner decision (2026-12-10, T2): the Ministry of Education's 2026-27 page wins; NBN and the 2025 Knesset remark are shown as a source note"
     values:
       - { value: "employment certificates only in Hebrew", source: moe_olim_teachers }
       - { value: "no translation needed for English documents", source: nbn_degree_recognition }

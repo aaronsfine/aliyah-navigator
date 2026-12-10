@@ -39,13 +39,14 @@ the reader, a short sentence was added naming it.
   `doc_religious_exemption_declaration`).
 - Owner decision (C1.5): MOIA-10 (`moia_ulpan`), ARMY-3 (`army_older_olim_info`), ARMY-9
   (`army_check_service_obligation`), TRANSPORT-3, and the per-fund supplementary-insurance rules
-  (`health_supplementary_insurance`). For ARMY-3 and ARMY-9 the C1.2 decision was to show the IDF's
+  (`health_supplementary_insurance`). Owner decision (T2, 2026-12-10): WORK-1 for the teacher items.
+  For ARMY-3 and ARMY-9 the C1.2 decision was to show the IDF's
   line only, so the other value is not on screen; the note says so.
 - Still open (C1.4 list; MOIA-10, ARMY-3, ARMY-9 and TRANSPORT-3 have since been settled by owner
   decision): ID-2, ID-5 (a legal reading, not a rule), ID-9 (undated page), MOIA-2, MOIA-6 to
   MOIA-10, BTL-3, BTL-4, HEALTH-2 to HEALTH-6, TAX-3, TAX-4, CUSTOMS-1 to CUSTOMS-6, TRANSPORT-3
   (single publisher), EDU-3, ARMY-1 to ARMY-7, ARMY-9 (owner decision, not a rule), HOUSING-1,
-  WORK-1, WORK-2, WORK-8, WORK-9.
+  WORK-2, WORK-8, WORK-9 (WORK-1 settled by owner decision in T2).
 
 Per owner decision, differences between health funds, municipalities or banks are not conflicts;
 they are in the last section. The ids in each entry ("Affects") are task and document ids in
@@ -638,9 +639,13 @@ the same day. Affects `housing_arnona_oleh_discount`, `housing_mortgage_eligibil
   notarised translation for English, Russian or Ukrainian (Ministry of Education official at a Knesset
   committee, 2025-01-20) vs a Hebrew translation signed by an Israeli notary (Ministry of Education
   teachers page 2026-27, no date; same text as the 2017 booklet).
-- Shown: the step tells the user to check. The newest page's text looks carried over from 2017, and
-  the other two agree. The Ministry of Aliyah route (olim from 2025) is unknown.
-- Affects: `work_degree_evaluation`, `work_teaching_license`, `doc_foreign_degree_verified_copies`.
+- Shown: for teachers, owner decision (T2, 2026-12-10): the Ministry of Education's 2026-27 page
+  wins (employment certificates in Hebrew; degree and teaching documents with a Hebrew translation
+  signed by an Israeli notary; free help from the Ministry of Aliyah), with a source note giving the
+  other two views. `work_degree_evaluation` and `doc_foreign_degree_verified_copies` still tell the
+  user to check (outside T2). The Ministry of Aliyah route (olim from 2025) is unknown.
+- Affects: `work_degree_evaluation`, `work_teaching_license`, `work_teacher_seniority_recognition`,
+  `doc_teaching_certificate_and_transcript`, `doc_foreign_degree_verified_copies`.
 
 ### WORK-2. Translation for Ministry of Health files [work C2]
 - Values: documents not in Hebrew or English must be translated into Hebrew and notarised (NBN/IMAP,
