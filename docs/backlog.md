@@ -75,7 +75,7 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
    - Output to the terminal and `docs/staleness.md`; unit tests on a synthetic fixture.
    - No content changes in this item.
 
-6. [ ] **L1: link sweep** (proposed)
+6. [x] **L1: link sweep** (proposed)
    - Run `npm run check-links`. For each dead or blocked source, find a working page under the
      source rules (same publisher's new URL, Hebrew page, or archive snapshot within 12 months)
      and update the source; log each dead link in `docs/sources.md`.

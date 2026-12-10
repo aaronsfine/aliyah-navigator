@@ -26,12 +26,11 @@ Read this first at the start of every session and after every compaction.
   record). Reviewer lows left open: sort ties on the oldest last-updated date; the terminal line
   shows one date next to "no last-updated date"; no test of a fresh record of a stale URL; a row's
   title is the first item's.
+- L1 (link sweep) done: the checker's challenge test fixed (Wikisource false positives); no dead
+  link in use; the old procedure 1.001 snapshot is an owner question in `docs/blockers.md`.
 
 ## Next step
 
-On `auto/run-1`: L1 (link sweep). Found before starting: `scripts/check-links.ts` counts any
-"captcha" in the body as a bot challenge, and he.wikisource.org pages now carry
-`wgConfirmEditCaptchaNeededForGenericEdit: "hcaptcha"` in their page config, so about 30 law pages
-show as blocked although they load. Fix the pattern (with a test), rerun `npm run check-links`,
-then handle what is still dead or erroring among cited links: 3 boi.org.il pages failed to
-connect once (they loaded on a retry), one web.archive.org snapshot timed out.
+Every backlog item is done or blocked (A1 blocked: see `docs/blockers.md`). Waiting for the owner:
+review `auto/run-1` and merge to `master`, and answer the questions in `docs/blockers.md` (A1 focus
+fix and dark theme, C2 teacher-licensing scope, L1 procedure 1.001 snapshot).
