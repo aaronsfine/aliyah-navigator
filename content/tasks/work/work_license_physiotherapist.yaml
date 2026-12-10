@@ -11,7 +11,7 @@ steps:
   - { en: "Apply for the government physiotherapy exam on the ministry's form at least 60 days before the exam. The exam is written and multiple choice, it is held twice a year, and the pass mark is 60%. It covers assessment and treatment of musculoskeletal, neurological and heart-lung problems, measurement and diagnostic tools, clinical reasoning, treatment planning, and patients of all ages." }
   - { en: "You can take the exam in Hebrew, Arabic, English, French, Russian or Spanish. Ask for a language other than Hebrew, or for extra time, in writing at least 60 days before the exam." }
   - { en: "You can sit the exam before aliyah, as a tourist: sign the ministry's tourist affidavit and return it at least 30 days before the exam (Nefesh B'Nefesh says it must be signed before an Israeli lawyer). A pass taken this way counts for 3 years; if you don't have Israeli citizenship or residence by then, you must pass the exam again." }
-  - { en: "If you fail with a score of 50 to 59, you can see your exam and appeal. Ask to see it within 7 days of the results text message, then send your appeal within 10 days of seeing the exam. If you fail, you can retake the exam at a later sitting." }
+  - { en: "If you fail with a score of 50 to 59, you can see your exam and appeal. Ask to see it within 14 days of getting the results notice, then send your appeal within 10 days of seeing the exam. If you fail, you can retake the exam at a later sitting." }
   - { en: "After you pass, the ministry issues your physiotherapist certificate once you are an Israeli citizen or resident. Only certificate holders may use the title physiotherapist in Israel." }
 applies_if:
   and:
@@ -35,7 +35,7 @@ notes_if:
     text: { en: "Unlike speech therapists, physiotherapists don't have to prove knowledge of Hebrew to get the certificate." }
   - when: true
     source_note: true
-    text: { en: "The Ministry of Health's sources differ on how long you have to ask to see a failed exam: its appeal procedure says 7 days from the results text message, its exam regulations say 14 days from the results notice. We show 7 days, the earlier date, to be safe." }
+    text: { en: "The Ministry of Health's exam-appeal procedure (2019) says to ask within 7 days of the results text message; the exam regulations, amended more recently, give 14 days from the results notice. We follow the regulations; asking early is safest." }
 historical_dates: ["March 2026"]
 verification: unverified
 verified_by: null
@@ -164,8 +164,6 @@ fact_sources:
 # R1 (2026-12-10): applies_if and where meet the two-publisher rule. The notes below say
 # what is still missing; details in docs/research/r1/physiotherapist.md.
 notes_for_review:
-  - fact: timing
-    issue: "no source gives a time. Before aliyah: the tourist exam (Ministry affidavit + NBN) and NBN's note that a pre-aliyah applicant sends a passport copy; after aliyah: the certificate needs citizenship or residence (law sec. 8). The -365 to 365 day window is our placement"
   - fact: steps
     resolved: true
     rule: law_wins
@@ -175,10 +173,13 @@ notes_for_review:
       - { value: "Hebrew, Arabic, English, French, Russian or Spanish", source: regs_exam_procedures }
       - { value: "currently Hebrew, English and Spanish; other languages may be available", source: nbn_allied_health_license }
   - fact: steps
-    issue: "K2, deadline to ask to see a failed exam before appealing: the Ministry's appeal procedure (2019) says within 7 days of the results text message; the regulations (reg. 16A(b)) say within 14 days of the results notice. Both Ministry of Health; the step shows the earlier date (conservative rule) and a source note gives the later one. Owner: the regulation is law text, so law_wins could settle it on 14 days; kept open because the two are different steps' wording (review registration vs review request) and both are the same publisher"
+    resolved: true
+    rule: owner_decision
+    shown_in: notes_if
+    issue: "WORK-24, deadline to ask to see a failed exam: the exam-procedure regulations (reg. 16A(b); section 16A last amended 2023-24) give 14 days from the results notice; the Ministry's appeal procedure (2019) says 7 days from the results text message. Owner decision 2026-12-10: law wins, then newer. Both are law text (the validator counts the procedure as law), so the newer one, the regulations, wins. The step shows 14 days and a source note gives 7"
     values:
-      - { value: "register for the review within 7 days of the results text message", source: moh_exam_appeal_procedure }
       - { value: "request the review within 14 days of the results notice", source: regs_exam_procedures }
+      - { value: "register for the review within 7 days of the results text message", source: moh_exam_appeal_procedure }
   - fact: steps
     issue: "single source parts: file opening (questionnaire, certified copies, registered mail, translations) is NBN only (Ministry guide pages unfetchable, gov.il 403); degree recognition and exam subjects rest on law text only; the tourist pass valid 3 years and the 30-day return are on the Ministry affidavit only, and the Israeli lawyer requirement is NBN only; the appeal steps are Ministry of Health only (regulations and procedure, one publisher)"
   - fact: documents

@@ -15,7 +15,6 @@ applies_if:
         - { in: [investment_adviser, { var: regulated_profession }] }
         - { in: [tax_adviser, { var: regulated_profession }] }
         - { in: [insurance_pension_agent, { var: regulated_profession }] }
-        - { in: [paramedic, { var: regulated_profession }] }
         - { in: [optometrist, { var: regulated_profession }] }
         - { in: [orthoptist, { var: regulated_profession }] }
         - { in: [clinical_geneticist, { var: regulated_profession }] }
@@ -51,7 +50,7 @@ documents: []
 notes_if:
   - when: { or: [{ in: [investment_adviser, { var: regulated_profession }] }, { in: [tax_adviser, { var: regulated_profession }] }, { in: [insurance_pension_agent, { var: regulated_profession }] }] }
     text: { en: "For your profession, the licensing body named on the Ministry of Aliyah's page is the Ministry of Finance." }
-  - when: { or: [{ in: [paramedic, { var: regulated_profession }] }, { in: [optometrist, { var: regulated_profession }] }, { in: [orthoptist, { var: regulated_profession }] }, { in: [clinical_geneticist, { var: regulated_profession }] }, { in: [radiographer, { var: regulated_profession }] }, { in: [medical_lab_worker, { var: regulated_profession }] }, { in: [dental_technician, { var: regulated_profession }] }, { in: [dental_assistant, { var: regulated_profession }] }, { in: [medical_technician, { var: regulated_profession }] }, { in: [chiropractor, { var: regulated_profession }] }, { in: [podiatrist, { var: regulated_profession }] }, { in: [physician_assistant, { var: regulated_profession }] }, { in: [pharmacist_assistant, { var: regulated_profession }] }, { in: [clinical_criminologist, { var: regulated_profession }] }, { in: [hypnotist, { var: regulated_profession }] }] }
+  - when: { or: [{ in: [optometrist, { var: regulated_profession }] }, { in: [orthoptist, { var: regulated_profession }] }, { in: [clinical_geneticist, { var: regulated_profession }] }, { in: [radiographer, { var: regulated_profession }] }, { in: [medical_lab_worker, { var: regulated_profession }] }, { in: [dental_technician, { var: regulated_profession }] }, { in: [dental_assistant, { var: regulated_profession }] }, { in: [medical_technician, { var: regulated_profession }] }, { in: [chiropractor, { var: regulated_profession }] }, { in: [podiatrist, { var: regulated_profession }] }, { in: [physician_assistant, { var: regulated_profession }] }, { in: [pharmacist_assistant, { var: regulated_profession }] }, { in: [clinical_criminologist, { var: regulated_profession }] }, { in: [hypnotist, { var: regulated_profession }] }] }
     text: { en: "For your profession, the licensing body named on the Ministry of Aliyah's page is the Ministry of Health." }
   - when: { or: [{ in: [veterinarian, { var: regulated_profession }] }] }
     text: { en: "For your profession, the licensing body named on the Ministry of Aliyah's page is the Ministry of Agriculture." }
@@ -100,9 +99,5 @@ notes_for_review:
     issue: "Q1 owner decision: every profession on the list without a task of its own gets this step. The list is the owner's browser read of the ministry's page (one publisher)"
   - fact: notes_if
     issue: "the licensing bodies are from the owner's English reading of the ministry's page only (one publisher); the units inside each body are not named"
-  - fact: notes_if
-    issue: "the Ministry of Culture and Sport entry is labeled 'Sports coach or instructor' (the owner's reading); shown in translation as 'athletes', and the 2023 procedure writes 'ספורטאים'. Open question in docs/blockers.md (C4b): re-check the label and this note when the Hebrew is known"
   - fact: steps
     issue: "Kol Zchut's statements (a page per profession, links to the responsible units, five languages) are about the site it links to, https://www.gov.il/he/Departments/faq/regulated_professions; the step names the ministry's regulated-professions page in general, not a URL"
-  - fact: timing
-    issue: "no source gives a time; the -365 to 365 day window is our placement"

@@ -9,7 +9,7 @@ steps:
   - { en: "Open a file with the Ministry of Health licensing division, by mail or through its online portal for health professionals. Send your diploma, a statement of your study dates, proof of your practical training or work, your foreign license, a certificate of good standing, your ID or passport and a passport photo. Don't send originals." }
   - { en: "Ask the Ministry of Health how your document copies must be certified and whether they need a translation." }
   - { en: "Apply in writing to sit the licensing exam at least 60 days before an exam date. The exam is held twice a year, is multiple choice, and 60% passes. You can take it in Hebrew, Arabic, English, French, Russian or Spanish; to take it in a language other than Hebrew, ask in writing at least 60 days before." }
-  - { en: "If you fail, you can sit the exam again. With a score of 50 to 59 you can appeal: ask to see your exam within 7 days of the results text message, then appeal within 10 days of seeing it." }
+  - { en: "If you fail, you can sit the exam again. With a score of 50 to 59 you can appeal: ask to see your exam within 14 days of getting the results notice, then appeal within 10 days of seeing it." }
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
@@ -29,7 +29,7 @@ where:
 notes_if:
   - when: true
     source_note: true
-    text: { en: "The Ministry of Health's sources differ on how long you have to ask to see a failed exam: its appeal procedure says 7 days from the results text message, its exam regulations say 14 days from the results notice. We show 7 days, the earlier date, to be safe." }
+    text: { en: "The Ministry of Health's exam-appeal procedure (2019) says to ask within 7 days of the results text message; the exam regulations, amended more recently, give 14 days from the results notice. We follow the regulations; asking early is safest." }
   - when: true
     text: { en: "You can sit the exam before aliyah, as a tourist: sign the Ministry of Health's affidavit and return it at least 30 days before the exam. A pass from a tourist exam counts for 3 years; if you don't have Israeli citizenship or residence by then, you have to pass the exam again." }
   - when: true
@@ -169,9 +169,13 @@ fact_sources:
 # Health affidavit letterhead + NBN/IMAP) meet the two-publisher rule; the notes below are open.
 notes_for_review:
   - fact: steps
-    issue: "WORK-24 (review): deadline to ask to see a failed exam: the Ministry's appeal procedure (2019) says 7 days from the results text message; the exam regulations (reg. 16A(b)) say 14 days from the results notice. Both Ministry of Health; the step shows the earlier date and a source note gives the later one. Owner decision in docs/blockers.md"
-  - fact: timing
-    issue: "sitting the exam before aliyah rests on the Ministry of Health affidavit and NBN, and the certificate after aliyah on the law (sec. 8: citizen or resident), but no source gives a time; the -365 to 365 day window is our placement"
+    resolved: true
+    rule: owner_decision
+    shown_in: notes_if
+    issue: "WORK-24, deadline to ask to see a failed exam: the exam-procedure regulations (reg. 16A(b); section 16A last amended 2023-24) give 14 days from the results notice; the Ministry's appeal procedure (2019) says 7 days from the results text message. Owner decision 2026-12-10: law wins, then newer. Both are law text (the validator counts the procedure as law), so the newer one, the regulations, wins. The step shows 14 days and a source note gives 7"
+    values:
+      - { value: "request the review within 14 days of the results notice", source: regs_exam_procedures }
+      - { value: "register for the review within 7 days of the results text message", source: moh_exam_appeal_procedure }
   - fact: steps
     resolved: true
     rule: law_wins

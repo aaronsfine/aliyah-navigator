@@ -24,13 +24,14 @@ requires: []
 documents: [doc_foreign_degree_verified_copies, doc_foreign_license_good_standing, doc_professional_experience_letters]
 where:
   office: { en: "The CPA Council (Moetzet Roei HaHeshbon)" }
-cost: { en: "A request for exam exemptions costs NIS 353 per request under the CPA regulations (fees are updated every January)." }
+cost: { en: "A request for exam exemptions costs NIS 353 per request under the CPA regulations (as of January 2026; fees are updated every January)." }
 notes_if:
   - when: true
     text: { en: "Eligible olim can sit the Council's exams under adjusted conditions: within 10 years of aliyah, if Hebrew is not your mother tongue, you get 45 extra minutes for each part of an exam. The Ministry of Aliyah also runs a prep course (see the prep-course task)." }
   - source_note: true
     when: true
     text: { en: "Sources differ on the extra time. The Ministry of Aliyah's page (updated later) gives 45 minutes for each part of an exam; Kol Zchut gives half an hour for each part of an open-question exam and a quarter of an hour for each part of a multiple-choice exam, and says you may use a Hebrew-foreign language dictionary. NBN's guide gives a lower fee for exemption requests (NIS 105 each, up to NIS 735) than the regulations do." }
+historical_dates: ["January 2026"]
 verification: unverified
 verified_by: null
 last_verified: null
@@ -93,8 +94,6 @@ fact_sources:
   cost: [cpa_regulations, nbn_accounting]
   notes_if: [cpa_regulations, gov_aliyah_regulated_professions, kz_cpa_exam_adjustments, kz_prep_cpa, nbn_accounting]
 notes_for_review:
-  - fact: timing
-    issue: "missing: no source gives a time; the 0-365 day window is our placement"
   - fact: steps
     resolved: true
     rule: law_wins

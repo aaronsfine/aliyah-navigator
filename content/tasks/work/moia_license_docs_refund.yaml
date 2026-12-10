@@ -27,7 +27,6 @@ applies_if:
         - { in: [investment_adviser, { var: regulated_profession }] }
         - { in: [tax_adviser, { var: regulated_profession }] }
         - { in: [insurance_pension_agent, { var: regulated_profession }] }
-        - { in: [paramedic, { var: regulated_profession }] }
         - { in: [physiotherapist, { var: regulated_profession }] }
         - { in: [occupational_therapist, { var: regulated_profession }] }
         - { in: [speech_therapist, { var: regulated_profession }] }
@@ -127,7 +126,7 @@ notes_for_review:
   - fact: applies_if
     issue: "Kol Zchut only lists the benefit's title (its linked MoIA PDF, 358.pdf, is dead); the conditions (below retirement age, Israeli notary or consulate fees only) are NBN only. The retirement-age limit is stated in the text, not encoded, because no source in the notes gives the age for this benefit. No source says whether ezrach oleh and katin chozer are included; included here"
   - fact: timing
-    issue: "single publisher (NBN): only after aliyah, for costs from up to 2 years before. No deadline found; the 365-day window end is our placement"
+    issue: "single publisher (NBN): only after aliyah, for costs from up to 2 years before. (The window is a suggested time, not a deadline: owner decision 2026-12-10.)"
   - fact: steps
     issue: "single publisher (NBN)"
   - fact: where

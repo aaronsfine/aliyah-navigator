@@ -40,7 +40,7 @@ Sorted by priority. The licensing body is as L2 names it (L1 for the two 2023-on
 |---|---|---|---|---|---|---|---|
 | Physicians | Ministry of Health | `physician` | full (`work_license_physician`, exam prep, document refund) | 4 | 5 | 5 | 4.6 |
 | Teachers and kindergarten teachers | Ministry of Education | `teacher` | full for teachers (`work_teaching_license`, `work_teacher_seniority_recognition`); kindergarten teachers partial (a note, C3) | 5 | 3 | 5 | 4.3 |
-| Nursing (nurses and paramedics) | Ministry of Health | `nurse` | full for nurses (`work_license_nurse`); paramedics not covered | 4 | 4 | 4 | 4.0 |
+| Nursing (nurses and paramedics) | Ministry of Health | `nurse` ("Nurse or paramedic") | full for nurses (`work_license_nurse`); paramedics answer `nurse` (owner decision 2026-12-10) and get a note to ask the Ministry of Health which parts apply | 4 | 4 | 4 | 4.0 |
 | Engineers (B.Sc./M.Sc.) and architects | Ministry of Labor | `engineer_or_architect` | full (`work_license_engineer_architect`) | 4 | 3 | 4 | 3.65 |
 | Lawyers | Israel Bar Association | `lawyer` | full (`work_license_lawyer`, exam prep) | 3 | 4 | 4 | 3.6 |
 | Psychologists | Ministry of Health | `psychologist` | full (`work_license_psychologist`) | 3 | 4 | 4 | 3.6 |
@@ -69,7 +69,7 @@ Sorted by priority. The licensing body is as L2 names it (L1 for the two 2023-on
 | Music teachers | Ministry of Education (2023 list only) | `teacher` | partial (the general teaching-license task; the 2023 list names a separate music-teaching supervision) | 2 | 2 | 2 | 2.0 |
 | Artists | Professional classification committees (2023 list only) | `other_regulated` (our assumption) | partial (document refund only) | 2 | 2 | 2 | 2.0 |
 | Orthoptists | Ministry of Health | `allied_health` (our assumption) | partial (only the general Ministry of Health step and the document refund; not named in the shared task) | 1 | 3 | 1 | 1.7 |
-| Clinical genetics | Ministry of Health | `allied_health` (our assumption) | partial (only the general Ministry of Health step and the document refund; not named in the shared task) | 1 | 3 | 1 | 1.7 |
+| Clinical geneticists | Ministry of Health | `allied_health` (our assumption) | partial (only the general Ministry of Health step and the document refund; not named in the shared task) | 1 | 3 | 1 | 1.7 |
 | Medical technicians | Ministry of Health | `allied_health` (our assumption) | partial (only the general Ministry of Health step and the document refund; not named in the shared task) | 1 | 3 | 1 | 1.7 |
 | Chiropractors | Ministry of Health | `allied_health` (our assumption) | partial (only the general Ministry of Health step and the document refund; not named in the shared task) | 1 | 3 | 1 | 1.7 |
 | Physician assistants | Ministry of Health | `allied_health` (our assumption) | partial (only the general Ministry of Health step and the document refund; not named in the shared task) | 1 | 3 | 1 | 1.7 |
@@ -77,9 +77,9 @@ Sorted by priority. The licensing body is as L2 names it (L1 for the two 2023-on
 | Podiatrists | Ministry of Health | `allied_health` (our assumption) | partial (only the general Ministry of Health step and the document refund; not named in the shared task) | 1 | 3 | 1 | 1.7 |
 | Clinical criminologists | Ministry of Health | `allied_health` (our assumption) | partial (only the general Ministry of Health step and the document refund; not named in the shared task) | 1 | 3 | 1 | 1.7 |
 | Surveyors | Survey of Israel (MAPI) | `other_regulated` | partial (document refund only) | 1 | 3 | 1 | 1.7 |
-| Licensed hypnosis | Ministry of Health | `allied_health` (our assumption) | partial (only the general Ministry of Health step and the document refund; not named in the shared task) | 1 | 2 | 1 | 1.35 |
+| Hypnotists | Ministry of Health | `allied_health` (our assumption) | partial (only the general Ministry of Health step and the document refund; not named in the shared task) | 1 | 2 | 1 | 1.35 |
 | Private investigators | Ministry of Justice | `other_regulated` | partial (document refund only) | 1 | 2 | 1 | 1.35 |
-| Sports: shown in translation as "athletes"; coaches and instructors per the owner (Hebrew not checked) | Ministry of Culture and Sport | `other_regulated` | partial (document refund only) | 1 | 1 | 1 | 1.0 |
+| Sports coaches and instructors (owner decision 2026-12-10; the 2023 procedure writes ספורטאים) | Ministry of Culture and Sport | `other_regulated` | partial (document refund only) | 1 | 1 | 1 | 1.0 |
 
 ## After Q1
 

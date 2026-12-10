@@ -67,8 +67,6 @@ fact_sources:
 notes_for_review:
   - fact: applies_if
     issue: "procedure 6.116 (appendix 2) names the Ministry of Health as the licensing body for paramedical professions; it doesn't describe the licensing route, so the selection rests on it plus NBN"
-  - fact: timing
-    issue: "no source gives a time; the -365 to 365 day window is our placement (NBN: the paramedical exam can be taken as a tourist)"
   - fact: steps
     issue: "the exam languages and the 60-day request are from the exam-procedure regulations (R1: they apply to every profession under the Health Professions Law; NBN lists only Hebrew, English and Spanish, law wins as in the R1 tasks); the internship, the 100 questions and the lawyer-signed affidavit are NBN only; the file-opening steps are a gap (Ministry of Health guide pages unfetchable)"
   - fact: documents

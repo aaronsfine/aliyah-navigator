@@ -104,8 +104,6 @@ fact_sources:
 notes_for_review:
   - fact: applies_if
     issue: "no fetched source says whether ezrach oleh and katin chozer count as olim for the MoIA degree-evaluation unit (they are olim under MoIA rules generally, procedure 6.116 s.5.1); included here. The 1.1.2025 split counts from the aliyah (status) date; the notes use the arrival date"
-  - fact: timing
-    issue: "missing: no source gives a time to apply; the 0-365 day window is our placement (recommended, not a deadline)"
   - fact: steps
     issue: "sources disagree on translation (conflict C1); the step tells the user to check. The appeal rules (45 days, 30 days, 90 days) come from the Ministry of Education procedure only. The MoIA service page (documents, fees) is unfetchable"
     values:

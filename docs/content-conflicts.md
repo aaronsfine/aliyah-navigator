@@ -39,14 +39,14 @@ the reader, a short sentence was added naming it.
   `doc_religious_exemption_declaration`).
 - Owner decision (C1.5): MOIA-10 (`moia_ulpan`), ARMY-3 (`army_older_olim_info`), ARMY-9
   (`army_check_service_obligation`), TRANSPORT-3, and the per-fund supplementary-insurance rules
-  (`health_supplementary_insurance`). Owner decision (T2, 2026-12-10): WORK-1 for the teacher items.
+  (`health_supplementary_insurance`). Owner decision (T2, 2026-12-10): WORK-1 for the teacher items; WORK-24 (D1, 2026-12-10).
   For ARMY-3 and ARMY-9 the C1.2 decision was to show the IDF's
   line only, so the other value is not on screen; the note says so.
 - Still open (C1.4 list; MOIA-10, ARMY-3, ARMY-9 and TRANSPORT-3 have since been settled by owner
   decision): ID-2, ID-5 (a legal reading, not a rule), ID-9 (undated page), MOIA-2, MOIA-6 to
   MOIA-10, BTL-3, BTL-4, HEALTH-2 to HEALTH-6, TAX-3, TAX-4, CUSTOMS-1 to CUSTOMS-6, TRANSPORT-3
   (single publisher), EDU-3, ARMY-1 to ARMY-7, ARMY-9 (owner decision, not a rule), HOUSING-1,
-  WORK-2, WORK-8, WORK-9, WORK-18, WORK-22, WORK-23, WORK-24 (WORK-1 settled by owner decision in T2).
+  WORK-2, WORK-8, WORK-9, WORK-18, WORK-22, WORK-23 (WORK-1 settled by owner decision in T2).
 
 Per owner decision, differences between health funds, municipalities or banks are not conflicts;
 they are in the last section. The ids in each entry ("Affects") are task and document ids in
@@ -826,13 +826,12 @@ the same day. Affects `housing_arnona_oleh_discount`, `housing_mortgage_eligibil
   form covers only the exam request. Open; owner decision in `docs/blockers.md`.
 - Affects: `work_license_pharmacist`.
 
-### WORK-24. Physiotherapists: deadline to ask to see a failed exam [R1]
-- Values: within 7 days of the results text message (Ministry of Health appeal procedure, 2019)
-  vs within 14 days of the results notice (exam-procedure regulations reg. 16A(b)).
-- Shown: 7 days (the earlier date, per the deadline rule), with 14 days in a source note. Open:
-  the procedure text is kind law too, so law does not settle it; owner decision in
-  `docs/blockers.md`.
-- Affects: `work_license_physiotherapist`, `work_license_occupational_therapist` (same exam regulations and procedure; R1 review).
+### WORK-24. Physiotherapists and occupational therapists: deadline to ask to see a failed exam [R1; D1]
+- Values: within 14 days of the results notice (exam-procedure regulations reg. 16A(b); section 16A last
+  amended 2023-24, the subsection not stated) vs within 7 days of the results text message (Ministry of Health appeal procedure, 2019).
+- Shown: 14 days, with 7 days in a source note. Settled by owner decision (`owner_decision`; the owner's rule
+  2026-12-10: law wins, then newer; both are law text, so the newer regulations win).
+- Affects: `work_license_physiotherapist`, `work_license_occupational_therapist`.
 
 ## Per-organization differences (not conflicts)
 

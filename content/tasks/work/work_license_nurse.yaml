@@ -28,6 +28,8 @@ requires: []
 documents: [doc_foreign_degree_verified_copies, doc_foreign_license_good_standing, doc_professional_experience_letters, doc_teudat_oleh]
 notes_if:
   - when: true
+    text: { en: "Paramedics: the Ministry of Aliyah lists paramedics under nursing at the Ministry of Health. This step is written for nurses, so ask the Ministry of Health which parts apply to you." }
+  - when: true
     text: { en: "You can take the exam in Hebrew, Arabic, English, Russian, French or Spanish. If you don't take it in Hebrew, you must prove your Hebrew within 3 years of passing (for example ulpan level Gimel with 70 or more, or a recognized medical Hebrew course or Hebrew test with 65 or more; NBN also accepts a Hebrew bagrut with 60, which the circular does not list); until then you work on a temporary permit, and if you don't prove it you must sit the exam again." }
 verification: unverified
 verified_by: null
@@ -73,22 +75,33 @@ sources:
     language: en
     last_updated: 2025-11-19
     fetched: 2026-12-09
+  - id: gov_aliyah_regulated_professions
+    # Read in a browser by the owner on 2026-12-10 (docs/research/gov-il-pass-4.md).
+    url: "https://www.gov.il/he/pages/regulated_professions"
+    title: "Regulated professions for olim (Ministry of Aliyah, Hebrew)"
+    publisher: gov_aliyah
+    kind: official
+    language: he
+    last_updated: 2026-10-19
+    fetched: 2026-12-10
 fact_sources:
   applies_if: [moh_circular_251_2026, nursing_hospital_regs]
   timing: [moh_circular_251_2026, nbn_nursing]
   steps: [moh_circular_251_2026, nursing_hospital_regs, nbn_nursing, nbn_nursing_exam_prereqs, nbn_nursing_checklist]
   documents: [nursing_hospital_regs, moh_circular_251_2026, nbn_nursing, nbn_nursing_checklist]
-  notes_if: [moh_circular_251_2026, nbn_nursing, nbn_nursing_exam_prereqs]
+  notes_if: [moh_circular_251_2026, nbn_nursing, nbn_nursing_exam_prereqs, gov_aliyah_regulated_professions]
 # V1 (2026-12-10): no fact meets the rule yet; the notes below say what is missing. Details in
 # docs/research/verification/physician-nurse.md.
 notes_for_review:
+  - fact: notes_if
+    issue: "owner decision 2026-12-10: paramedics answer nurse (the Ministry of Aliyah page lists nursing as nurses and paramedics; owner's browser read, one publisher). No source on paramedic licensing for olim was read; the note sends them to the Ministry of Health"
   - fact: applies_if
     issue: "one publisher only: age 18+ and the oleh-certificate, matriculation and 10-year / 18-month conditions come from circular 251/2026, and age 18+ with citizenship or residence also from the nursing regulations (reg. 5); both are Ministry of Health. NBN states none of these conditions (conflict C3). The circular defines the group as citizens who are new immigrants with aliyah status under Ministry of Aliyah rules; whether ezrach oleh and katin chozer qualify is not stated; included here"
     values:
       - { value: "18+, citizen with an oleh certificate, matriculation, studies ended within 10 years or 18 consecutive months' nursing work abroad within 10 years", source: moh_circular_251_2026 }
       - { value: "18+, Israeli citizen or resident, basic Hebrew, required training", source: nursing_hospital_regs }
   - fact: timing
-    issue: "the 10-year limit counts from the end of studies or work, not from aliyah, and rests on circular 251/2026 alone (NBN's only 10-year figure is the exam-fee refund, counted from aliyah: a different rule). Opening the file before aliyah is NBN only. The -365 to 365 day window is our placement"
+    issue: "the 10-year limit counts from the end of studies or work, not from aliyah, and rests on circular 251/2026 alone (NBN's only 10-year figure is the exam-fee refund, counted from aliyah: a different rule). (The window is a suggested time: owner decision 2026-12-10.)"
   - fact: steps
     issue: "conditions, the 10-year limit, extra courses (reg. 11), certified copies (reg. 12) and the exam rest on law or procedure text; opening the file in the portal before aliyah and the short course on the Israeli health system are NBN only"
   - fact: steps

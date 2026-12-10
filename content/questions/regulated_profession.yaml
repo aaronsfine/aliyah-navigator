@@ -1,7 +1,8 @@
 # Q1: the full list from the Ministry of Aliyah's regulated-professions page (owner's browser read,
 # docs/research/gov-il-pass-4.md), grouped by licensing body. Old values are all kept, so stored
-# answers still parse; allied_health is now "Another health profession". The sports label is the
-# owner's reading, pending the Hebrew check (docs/blockers.md, C4b).
+# answers still parse; allied_health is now "Another health profession". Owner decisions 2026-12-10:
+# sports coaches and instructors; paramedics answer nurse (the page lists nursing as nurses and
+# paramedics); "Hypnotist" and "Clinical geneticist".
 id: regulated_profession
 order: 10
 text: { en: "Do you work in a profession that needs an Israeli license? Select all that apply." }
@@ -17,8 +18,7 @@ options:
   - { value: physician, label: { en: "Physician" }, group: { en: "Ministry of Health" } }
   - { value: dentist, label: { en: "Dentist" }, group: { en: "Ministry of Health" } }
   - { value: pharmacist, label: { en: "Pharmacist" }, group: { en: "Ministry of Health" } }
-  - { value: nurse, label: { en: "Nurse" }, group: { en: "Ministry of Health" } }
-  - { value: paramedic, label: { en: "Paramedic" }, group: { en: "Ministry of Health" } }
+  - { value: nurse, label: { en: "Nurse or paramedic" }, group: { en: "Ministry of Health" } }
   - { value: psychologist, label: { en: "Psychologist" }, group: { en: "Ministry of Health" } }
   - { value: physiotherapist, label: { en: "Physiotherapist" }, group: { en: "Ministry of Health" } }
   - { value: occupational_therapist, label: { en: "Occupational therapist" }, group: { en: "Ministry of Health" } }
@@ -26,7 +26,7 @@ options:
   - { value: dietitian, label: { en: "Dietitian" }, group: { en: "Ministry of Health" } }
   - { value: optometrist, label: { en: "Optometrist" }, group: { en: "Ministry of Health" } }
   - { value: orthoptist, label: { en: "Orthoptist" }, group: { en: "Ministry of Health" } }
-  - { value: clinical_geneticist, label: { en: "Clinical genetics" }, group: { en: "Ministry of Health" } }
+  - { value: clinical_geneticist, label: { en: "Clinical geneticist" }, group: { en: "Ministry of Health" } }
   - { value: radiographer, label: { en: "Medical imaging (radiographer)" }, group: { en: "Ministry of Health" } }
   - { value: medical_lab_worker, label: { en: "Medical laboratory worker" }, group: { en: "Ministry of Health" } }
   - { value: dental_technician, label: { en: "Dental technician" }, group: { en: "Ministry of Health" } }
@@ -37,7 +37,7 @@ options:
   - { value: physician_assistant, label: { en: "Physician assistant" }, group: { en: "Ministry of Health" } }
   - { value: pharmacist_assistant, label: { en: "Pharmacist assistant" }, group: { en: "Ministry of Health" } }
   - { value: clinical_criminologist, label: { en: "Clinical criminologist" }, group: { en: "Ministry of Health" } }
-  - { value: hypnotist, label: { en: "Licensed hypnosis" }, group: { en: "Ministry of Health" } }
+  - { value: hypnotist, label: { en: "Hypnotist" }, group: { en: "Ministry of Health" } }
   - { value: allied_health, label: { en: "Another health profession" }, group: { en: "Ministry of Health" } }
   - { value: teacher, label: { en: "Teacher or kindergarten teacher" }, group: { en: "Ministry of Education" } }
   - { value: veterinarian, label: { en: "Veterinarian" }, group: { en: "Ministry of Agriculture" } }

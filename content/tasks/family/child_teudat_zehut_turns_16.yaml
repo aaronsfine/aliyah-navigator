@@ -139,8 +139,6 @@ fact_sources:
   cost: [gov_population_fees, gov_population_biometric_id, piba_procedure_first_tz, kz_tz_get, kz_tz_issue]
   notes_if: [law_population_registry, law_id_carrying]
 notes_for_review:
-  - fact: timing
-    issue: "our placement: the duty starts on the 16th birthday and no source gives a period to apply in (law s.24, ID validity regulations, procedure, Kol Zchut, NBN all silent). The window is the whole calendar year the child turns 16 because only birth years are asked; a birth month or date question would allow a window from the birthday."
   - fact: notes_if
     issue: "single publisher: the duty to carry the card from 16 and the offense for not getting one come from two laws only (Population Registry Law s.35(b)(5); law on holding and showing an ID s.2, s.4), both Knesset; no official or Kol Zchut page restates them."
   - fact: steps

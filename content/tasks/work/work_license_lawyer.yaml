@@ -133,7 +133,5 @@ notes_for_review:
       - { value: "5+ years as lawyer or judge, or 7+ years recognized practice; internship within 10 years of aliyah (at least for the last group)", source: bar_association_law }
       - { value: "5+ years licensed practice (or 7+ years practice), if the internship starts within 10 years of aliyah", source: gov_aliyah_regulated_professions }
       - { value: "5 years' practice abroad exempts from the final exam; no 10-year condition mentioned", source: nbn_lawyer }
-  - fact: timing
-    issue: "the law counts the 10 years from aliyah (the status date); we count from the arrival date"
   - fact: notes_if
     issue: "single publisher: the 7-year window for exam adjustments and the kinds of adjustment (extra time, a non-legal paper dictionary) are on Kol Zchut only. The Bar's adjustments page only links its guidelines PDF (barexam_guidelines_july26.pdf), whose text could not be extracted (no text layer usable by our tools); the page itself confirms only the request form and the email to the interns department"

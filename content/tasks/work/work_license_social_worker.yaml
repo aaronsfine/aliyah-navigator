@@ -23,7 +23,8 @@ timing:
   hard_deadline: false
 requires: []
 documents: [doc_foreign_degree_verified_copies]
-cost: { en: "Registration fee NIS 303 under the regulations; the amount is updated every May (some pages still show NIS 280)." }
+cost: { en: "Registration fee NIS 303 under the regulations (as of May 2026; the amount is updated every May, and some pages still show NIS 280)." }
+historical_dates: ["May 2026"]
 verification: unverified
 verified_by: null
 last_verified: null
@@ -70,8 +71,6 @@ fact_sources:
   documents: [molsa_sw_registration, sw_registration_regs, nbn_social_work]
   cost: [sw_registration_regs, molsa_sw_registration, nbn_social_work]
 notes_for_review:
-  - fact: timing
-    issue: "no source gives a window; the 0-365 day window is our placement. The registration page (Hebrew official) lets olim send documents by email before aliyah for an in-principle approval, with registration after they get an Israeli ID and show the originals; the owner may want the window to start before arrival"
   - fact: steps
     issue: "about 850 hours of fieldwork is NBN only; the registration page asks for proof of fieldwork places and hours without a figure, and the regulations name none"
   - fact: steps

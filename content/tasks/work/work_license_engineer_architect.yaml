@@ -117,8 +117,6 @@ fact_sources:
   documents: [registrar_licensing_procedure, engineers_architects_regs_registration, nbn_civil_engineering]
   where: [registrar_licensing_procedure, engineers_architects_law, moia_procedure_6116, nbn_architecture]
 notes_for_review:
-  - fact: timing
-    issue: "missing: no source gives a time to register or a deadline; the 0-365 day window is our placement. V1: searched the law, the three sets of regulations, the registrar's procedure, procedure 6.116, NBN and Kol Zchut (no page on engineers). Needs a source on when olim should register, or the owner's decision to keep a placement (which this rule can't settle: it needs two sources that disagree)"
   - fact: steps
     resolved: true
     rule: law_wins

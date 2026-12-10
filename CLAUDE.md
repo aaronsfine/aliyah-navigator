@@ -86,6 +86,8 @@ and "Pushing" above. Every other rule in this file still applies.
       one shown. Resolved notes don't block. The
       validator checks the rule against the sources (law text first; or the first value's source
       has the latest `last_updated`).
+    - A timing window that no source gives may stand when the step has no hard deadline (the
+      reader sees "Suggested time"); deadlines still need sources (owner decision 2026-12-10).
   - `human_verified`: set only by the content owner. Never set it.
 - **One source, or sources that disagree:** leave the item `unverified` and list each problem
   fact in `notes_for_review` with the conflicting values and their sources. Single-source facts,

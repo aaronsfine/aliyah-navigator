@@ -107,7 +107,7 @@ fact_sources:
 # below say what is still missing; details in docs/research/verification/physician-nurse.md.
 notes_for_review:
   - fact: timing
-    issue: "the permanent license after aliyah rests on law (sec. 4: citizenship or permanent residence) and NBN/IMAP, but opening the file before aliyah is NBN/IMAP only (it recommends 1-2 years before aliyah); no Ministry of Health page could be fetched (gov.il answers 403). The -365 to 365 day window is our placement, not a sourced time"
+    issue: "single publisher: starting before aliyah (the window start) rests on NBN/IMAP only. The window is a suggested time (owner decision 2026-12-10)"
   - fact: steps
     issue: "exam, exemption and temporary-permit steps rest on law text; the file-opening steps (professional-status portal, questionnaire, certified copies by registered mail, email or MedEx, good standing sent directly by the board) are NBN/IMAP only (Ministry of Health licensing pages unfetchable). Translation: sources disagree (conflict C2), both NBN, no Ministry of Health or law text found, so the step says to check"
     values:

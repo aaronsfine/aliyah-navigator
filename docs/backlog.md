@@ -171,3 +171,9 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
 
 16. [ ] **R2: research batch B**: insurance and pension agents, real-estate brokers, tax advisers,
    investment advisers, dietitians.
+
+
+17. [x] **D1: owner decisions of 2026-12-10** (done before R2, on `auto/run-4`): suggested windows may be
+   `source_checked` (deadlines still need sources); fees shown "as of [date]"; WORK-24 by law,
+   then newer; lawyers follow the Bar regulations' wording; sports coaches and instructors;
+   "Hypnotist", "Clinical geneticist"; paramedics answer `nurse`.

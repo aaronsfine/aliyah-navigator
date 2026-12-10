@@ -131,10 +131,10 @@ fact_sources:
   cost: [health_fees_regs, nbn_dentists]
   notes_if: [dentists_ordinance, nbn_dentists, nbn_dentists_licensing_process]
 notes_for_review:
+  - fact: timing
+    issue: "single publisher: starting before aliyah (the window start) rests on NBN/IMAP only. The window is a suggested time (owner decision 2026-12-10)"
   - fact: notes_if
     issue: "R1 review: the physio, OT and speech drafts show the Ministry of Health tourist affidavit's rules (return it 30 days before the exam; a tourist's pass counts for 3 years without citizenship or residence). The affidavit may cover every government licensing exam, but its Hebrew text could not be extracted for this task, so the rule is not shown here. Re-read the affidavit and add it if it covers this exam"
-  - fact: timing
-    issue: "no source gives a time. Sitting the exam before aliyah is NBN only (both NBN pages); the license needing citizenship or residence is law (ordinance sec. 6(a)(4)). The -365 to 365 day window is our placement"
   - fact: steps
     resolved: true
     rule: law_wins

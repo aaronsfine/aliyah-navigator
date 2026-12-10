@@ -137,8 +137,6 @@ fact_sources:
 # R1 (2026-12-10): applies_if meets the two-publisher rule (law + Ministry of Education + NBN). The notes
 # below say what is still missing; details in docs/research/r1/speech-therapist.md.
 notes_for_review:
-  - fact: timing
-    issue: "taking the exam before aliyah as a tourist rests on the Ministry of Health affidavit and NBN; the certificate needs citizenship or residence (law sec. 8(2)). No source gives a time to start: the -365 to 365 day window is our placement"
   - fact: steps
     issue: "degree, limited license (sec. 48), internship hours and the work-abroad exemption, Hebrew proof, exam dates, format, pass mark and languages, and the tourist affidavit rest on law, regulation or Ministry of Health text. These rest on NBN/IMAP only: no online degrees, the Israeli lawyer signing the tourist affidavit (the ministry's form doesn't say), extra exam time for olim within 7 years, the letter of explanation for speech-language-only applicants, registered mail and an Israeli address, and the ways to verify copies (Ministry of Health licensing pages on gov.il answer 403)"
   - fact: steps

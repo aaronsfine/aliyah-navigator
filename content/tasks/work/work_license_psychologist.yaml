@@ -84,7 +84,7 @@ fact_sources:
   notes_if: [psychologists_law]
 notes_for_review:
   - fact: timing
-    issue: "single source (NBN): start up to a year before aliyah, a recommendation; the window end at arrival is our placement. The law (sec. 15) registers only Israeli citizens or residents, so registration itself comes after aliyah; no source gives a window"
+    issue: "the suggested window ends at arrival (NBN recommends starting up to a year before aliyah, one publisher), but the law (sec. 15) registers only citizens or residents, so registration itself comes after aliyah. Consider ending the window after arrival"
   - fact: steps
     issue: "the document list (step 2) and the good-standing letter sent directly by the board (step 3) are NBN only; the Ministry of Health guide page (gov.il/he/pages/licensing-medical-psychology) answers 403 and has no archive copy. Steps 1 and 4 rest on the law, the Ministry of Health criteria PDFs and the Ministry of Aliyah page"
   - fact: documents

@@ -18,61 +18,37 @@ decision. Each entry: the item, what blocks it, what was tried, what is needed.
   (`https://www.gov.il/BlobFolder/generalpage/procedures_draft_1/he/tkufa0100108.pdf`) in a
   browser, or decide to drop the source.
 
-### C4b: the sports entry on the regulated-professions page
+### R1 decisions still open
 
-- **What:** the Ministry of Aliyah's page (owner's browser read, 2026-12-10) shows a Ministry of
-  Culture and Sport entry, shown in translation as "athletes"; the owner reads it as sports coaches and
-  instructors and asked for the Hebrew to be checked. gov.il answers fetches with 403, so it could
-  not be checked here. Procedure 6.116 appendix 2 (2023) writes "ספורטאים" (athletes) under the
-  sports authority.
-- **Needed from the owner:** the Hebrew name on the page, or a choice of label. The map shows both names;
-  Q1 will use "Sports coach or instructor" until then.
-
-### V1: timing windows that no source gives (owner decision)
-
-- **Item:** V1 (verification passes on the eight professions).
-- **What blocks `source_checked`:** none of the nine licensing tasks can reach it, partly because
-  their timing windows (e.g. -365 to 365 days from arrival, or 0 to 365) are our own placement.
-  No source gives a time for opening a licensing file, and timing is a hard fact under the rules.
-- **What was tried:** every licensing source the passes could read (laws and regulations on
-  Wikisource, ministry PDFs, NBN, Kol Zchut). Notes per profession in `docs/research/verification/`.
-- **What is needed:** a decision on how to treat a placement window that no source gives (for
-  example, allow it when the task has no deadline and the note says it is a suggestion), or leave
-  these tasks unverified.
-
-### V1: lawyers, 10 years counted from aliyah (owner decision)
-
-- The Bar Association Law counts the 10 years for the foreign-law route from aliyah; the app
-  anchors the step on the arrival date. These are the same for most olim but not for people who
-  changed status in Israel. Decide whether to keep the arrival anchor with a note, or leave it
-  open (it is an open note on `work_license_lawyer`).
-
-### R1: owner decisions from the health-licensing drafts
-
-The five R1 drafts (`work_license_dentist`, `_pharmacist`, `_physiotherapist`,
-`_occupational_therapist`, `_speech_therapist`) are unverified; notes in `docs/research/r1/`.
-Decisions that would change them:
-- **Fees.** The amounts (e.g. exam NIS 422, application NIS 417; dentists' exams NIS 414/848;
-  pharmacists' license NIS 520) rest on the Health Fees Regulations only and change every 1 March.
-  Shown now for dentists, pharmacists, physiotherapists and speech therapists; the OT draft leaves
-  them out. Show them everywhere (with the March update said), or nowhere?
-- **WORK-23 (pharmacists):** accept the Jerusalem licensing division as "where", though the
-  Pharmacists Regulations still name the district physician?
-- **WORK-24 (physiotherapists and occupational therapists):** the 7-day (procedure) or 14-day (regulations) deadline to ask to
-  see a failed exam. The step shows 7 days, per the deadline rule.
-- **Pharmacists' minimum age 21** is in the regulations only; it is left out of the reader text.
-- **NBN-only steps** (an Israeli lawyer signs the tourist affidavit; extra exam time for olim
-  within 7 years; no online degrees; dentists' permanent license after a year on a temporary one):
-  shown now with NBN named. Keep them?
-- **Schools:** the Ministry of Education has separate rules for therapists who work in schools
-  (courses, subsidized hours). A separate task, or leave it out?
-- The timing window (-365 to 365 days) is our placement, as in V1.
+- **WORK-23 (pharmacists):** the Jerusalem licensing division vs the district physician in the
+  Pharmacists Regulations.
+- **Pharmacists' minimum age 21** (regulations only) is left out of the reader text.
+- **NBN-only steps** (an Israeli lawyer signs the tourist affidavit; extra exam time for olim;
+  no online degrees; dentists' permanent license after a year): shown with NBN named.
+- **Schools:** separate rules for therapists in schools; not covered.
 
 ## Blocked items
 
 None.
 
 ## Resolved
+
+### Owner decisions, 2026-12-10 (applied on `auto/run-4`, item D1)
+
+- **Suggested windows:** a timing window that no source gives may be `source_checked` when the
+  step has no hard deadline (the reader sees "Suggested time"); deadlines still need a source.
+  The "our placement" timing notes were closed, except where a real deadline exists
+  (`tax_open_business_file`, `work_pension_employee`) or another single-source timing fact is
+  recorded (`moia_license_docs_refund`, `work_license_nurse`, `work_license_pharmacist`).
+- **Fees:** shown with "as of [date]" (the staleness report covers the yearly change).
+- **WORK-24:** law wins, then newer. Both sources are law text, so the newer regulations win:
+  14 days, with the procedure's 7 days in a source note.
+- **Lawyers:** follow the Bar regulations' wording ("within 10 years of aliyah"); the anchor note
+  was closed. A source note stays only where the sources really differ (C5, NBN).
+- **Sports entry:** sports coaches and instructors.
+- **Labels:** "Hypnotist", "Clinical geneticist"; paramedics answer `nurse` ("Nurse or paramedic").
+- Still open from R1: pharmacists' "where" (WORK-23), the minimum age 21, NBN-only steps, and
+  schools for therapists (under Open questions).
 
 - **A1: dark theme.** Owner (2026-12-10): no dark theme.
 - **A1: focus after a change that empties a section.** Owner (2026-12-10): apply the suggested

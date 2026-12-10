@@ -71,8 +71,6 @@ fact_sources:
   where: [moe_olim_teachers]
   notes_if: [moe_olim_teachers, nbn_degree_recognition, knesset_joint_committee_2025_01_20]
 notes_for_review:
-  - fact: timing
-    issue: "only the Ministry of Education says to ask before starting work; no source gives a time. The -365 to 365 day window is our placement. V1: no other source found; needs a source on when to apply, or the owner's decision on the placement"
   - fact: where
     issue: "single source (Ministry of Education: the online system; the district counselor). V1: NBN, Shivat Zion and the Ministry of Aliyah pages don't say where to send the request; the ministry's own seniority rule (teachers' service regulations, sec. 1.29.3.2) and its employment-certificate PDF were not readable (no text layer). Needs a second publisher"
   - fact: notes_if

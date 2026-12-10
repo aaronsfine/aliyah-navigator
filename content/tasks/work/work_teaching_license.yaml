@@ -143,8 +143,6 @@ fact_sources:
 notes_for_review:
   - fact: applies_if
     issue: "V1: that the route is for immigrant teachers is agreed (Ministry of Education, NBN, Shivat Zion). Open: no source says whether it covers ezrach oleh and katin chozer; the ministry's document list names the oleh certificate or the returning-resident certificate only"
-  - fact: timing
-    issue: "no source gives a time; part can be started online before aliyah (Ministry of Education; NBN advises starting before looking for a job). The -365 to 365 day window is our placement. V1: no other source found; needs a source on when to start, or the owner's decision on the placement"
   - fact: notes_if
     issue: "the Ministry of Aliyah's regulated-professions page states no Hebrew requirement for teachers; the 120-hour Hebrew course comes from the Ministry of Education pages (not a conflict: the Ministry of Aliyah page is silent). The extra-hours rule is from the 2026-27 Ministry of Education page only (the 2017 booklet splits it 8 hours elementary, 6 high school: stale)"
     values:
