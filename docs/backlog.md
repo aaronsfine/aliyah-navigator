@@ -68,7 +68,7 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
      `regulated_profession`) goes in `docs/blockers.md`, and the draft leaves it out.
    - `docs/content-inventory.md` lists the new items.
 
-5. [ ] **S1: staleness report** (proposed)
+5. [x] **S1: staleness report** (proposed)
    - `npm run staleness` lists every source by date fetched and page last-updated date, oldest
      first, and flags sources fetched more than 6 months ago, sources with no last-updated date,
      and `source_checked` items that rest on a flagged source.

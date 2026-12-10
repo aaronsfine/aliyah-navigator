@@ -21,11 +21,17 @@ Read this first at the start of every session and after every compaction.
   task `work_teacher_seniority_recognition`, document `doc_teaching_certificate_and_transcript`,
   Shivat Zion added to `work_teaching_license`; scope questions for the owner in
   `docs/blockers.md`. Reviewer: no high problems in round 2.
+- S1 (staleness report) done: `npm run staleness`, `docs/staleness.md` (270 sources, 60 flagged;
+  `doc_btl_form_6101` and `doc_health_fund_registration_form` are `source_checked` on an undated
+  record). Reviewer lows left open: sort ties on the oldest last-updated date; the terminal line
+  shows one date next to "no last-updated date"; no test of a fresh record of a stale URL; a row's
+  title is the first item's.
 
 ## Next step
 
-On `auto/run-1`: S1 (staleness report). A draft of `scripts/lib/staleness.ts`, `scripts/staleness.ts`
-and `tests/tools/staleness.test.ts` was written in the session scratchpad; if it is gone, write it
-from the backlog criteria. Then L1 (link sweep): the 2026-12-10 `npm run check-links` found 4 dead
-links (docs only), 56 blocked (many he.wikisource.org pages now answer with a bot challenge) and
-8 errors.
+On `auto/run-1`: L1 (link sweep). Found before starting: `scripts/check-links.ts` counts any
+"captcha" in the body as a bot challenge, and he.wikisource.org pages now carry
+`wgConfirmEditCaptchaNeededForGenericEdit: "hcaptcha"` in their page config, so about 30 law pages
+show as blocked although they load. Fix the pattern (with a test), rerun `npm run check-links`,
+then handle what is still dead or erroring among cited links: 3 boi.org.il pages failed to
+connect once (they loaded on a retry), one web.archive.org snapshot timed out.
