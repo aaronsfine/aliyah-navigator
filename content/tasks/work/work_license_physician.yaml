@@ -5,8 +5,8 @@ category: work
 summary: { en: "To practice medicine in Israel you need a license from the Ministry of Health. You need recognized medical studies, good character, basic Hebrew, Israeli citizenship or permanent residence, and to pass the licensing exam unless you are exempt. You can open your file before aliyah; the permanent license is issued after aliyah." }
 steps:
   - { en: "Check that your studies count: your university and diploma must be recognized and you must have completed a recognized internship (staj). If you graduated without a foreign internship and want to do staj in Israel, passing USMLE Step 1 and Step 2 CK counts as the pre-staj exam." }
-  - { en: "Check whether you are exempt from the licensing exam: for example with an approved specialist title, with 10 years of clinical practice plus 6 months of supervised work in Israel and a positive evaluation, or with USMLE Step 1 and Step 2 CK. If you sit the Israeli exam and fail, you lose the exemption." }
-  - { en: "Open a file with the Ministry of Health licensing division through its online professional-status portal, fill out the health-professions questionnaire, and send certified copies of your documents by registered mail or in person. Don't send originals." }
+  - { en: "Check whether you are exempt from the licensing exam. The exemption regulations give four routes, and one is enough: a specialist title approved without exams; a foreign specialist title approved without a condition to pass the stage-A specialist exam or to do more than 6 months of residency in Israel; 10 years of clinical practice plus 6 months of supervised work in Israel on a temporary permit with positive evaluations; or passing USMLE Step 1 and Step 2 CK. If you sit the Israeli exam and fail, you can no longer be exempted." }
+  - { en: "Open a file with the Ministry of Health licensing division through its online professional-status portal, fill out the health-professions questionnaire, and send certified copies of your documents by registered mail, by email, in person, or at an IMAP MedEx event. Don't send originals." }
   - { en: "Ask your foreign medical board to send your certificate of good standing directly to the Ministry of Health." }
   - { en: "Translation rules for documents not in Hebrew differ between sources, so check with the Ministry of Health before translating." }
   - { en: "While your application is processed, the ministry may give you a temporary permit for up to a year, which can be renewed." }
@@ -17,7 +17,8 @@ applies_if:
 priority: important
 timing:
   anchor: arrival
-  # You can open the file before aliyah (NBN/IMAP); no source gives a time. Window is our placement.
+  # You can open the file before aliyah (NBN/IMAP recommends 1-2 years before); the permanent license
+  # comes after aliyah (law: citizenship or permanent residence). Window is our placement.
   offset_days: { from: -365, to: 365 }
   hard_deadline: false
 requires: []
@@ -38,7 +39,7 @@ sources:
     kind: law
     language: he
     last_updated: 2026-03-09
-    fetched: 2026-12-09
+    fetched: 2026-12-10
   - id: physicians_exam_exemption_regs
     url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A8%D7%95%D7%A4%D7%90%D7%99%D7%9D_(%D7%AA%D7%A0%D7%90%D7%99%D7%9D_%D7%9C%D7%9E%D7%AA%D7%9F_%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%97%D7%95%D7%91%D7%AA_%D7%91%D7%97%D7%99%D7%A0%D7%94)"
     title: "Physicians Regulations (exemption from exam) 1988"
@@ -46,7 +47,7 @@ sources:
     kind: law
     language: he
     last_updated: 2025-05-13
-    fetched: 2026-12-09
+    fetched: 2026-12-10
   - id: nbn_physicians_exam
     url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/physician/physicians-exam/"
     title: "Physicians Exam"
@@ -54,15 +55,23 @@ sources:
     kind: organization
     language: en
     last_updated: 2024-11-22
-    fetched: 2026-12-09
-  - id: nbn_imap_licensing
-    url: "https://www.imap.org.il/licensing-process/"
+    fetched: 2026-12-10
+  - id: nbn_imap_medical_licensing
+    url: "https://www.imap.org.il/licensing-process/medical-licensing/"
     title: "Medical Licensing - IMAP"
     publisher: nbn
     kind: organization
     language: en
     last_updated: null
-    fetched: 2026-12-09
+    fetched: 2026-12-10
+  - id: nbn_imap_physician_checklist
+    url: "https://www.imap.org.il/wp-content/uploads/2026/05/Document-Checklist_Physicians_Digital.pdf"
+    title: "Physicians: required documents (IMAP checklist)"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-05-20
+    fetched: 2026-12-10
   - id: nbn_limited_permits
     url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/physician/limited-permits/"
     title: "Limited Permits"
@@ -70,7 +79,7 @@ sources:
     kind: organization
     language: en
     last_updated: 2024-01-17
-    fetched: 2026-12-09
+    fetched: 2026-12-10
   - id: nbn_nursing
     url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/nurse/"
     title: "Nursing"
@@ -88,22 +97,24 @@ sources:
     last_updated: 2025-11-19
     fetched: 2026-12-09
 fact_sources:
-  applies_if: [physicians_ordinance, physicians_exam_exemption_regs, nbn_physicians_exam, nbn_imap_licensing, nbn_limited_permits]
-  timing: [nbn_imap_licensing]
-  steps: [physicians_ordinance, physicians_exam_exemption_regs, nbn_physicians_exam, nbn_imap_licensing]
-  documents: [nbn_imap_licensing, nbn_nursing]
-  where: [nbn_imap_licensing, nbn_nursing]
+  applies_if: [physicians_ordinance, physicians_exam_exemption_regs, nbn_physicians_exam, nbn_imap_medical_licensing, nbn_limited_permits]
+  timing: [physicians_ordinance, nbn_imap_medical_licensing]
+  steps: [physicians_ordinance, physicians_exam_exemption_regs, nbn_physicians_exam, nbn_imap_medical_licensing, nbn_imap_physician_checklist]
+  documents: [nbn_imap_medical_licensing, nbn_imap_physician_checklist, nbn_nursing]
+  where: [nbn_imap_medical_licensing, nbn_imap_physician_checklist, nbn_nursing]
   notes_if: [physicians_ordinance, nbn_limited_permits]
+# V1 (2026-12-10): applies_if and notes_if meet the two-publisher rule (law text + NBN). The notes
+# below say what is still missing; details in docs/research/verification/physician-nurse.md.
 notes_for_review:
   - fact: timing
-    issue: "no source gives a time; NBN/IMAP says the file can be opened before aliyah and the permanent license comes after it. The -365 to 365 day window is our placement"
+    issue: "the permanent license after aliyah rests on law (sec. 4: citizenship or permanent residence) and NBN/IMAP, but opening the file before aliyah is NBN/IMAP only (it recommends 1-2 years before aliyah); no Ministry of Health page could be fetched (gov.il answers 403). The -365 to 365 day window is our placement, not a sourced time"
   - fact: steps
-    issue: "the file-opening steps (portal, questionnaire, registered mail, good standing sent directly) are NBN/IMAP only (Ministry of Health licensing pages unfetchable); only the temporary permit and the exam rules are also in law. Translation: sources disagree (conflict C2), so the step says to check"
+    issue: "exam, exemption and temporary-permit steps rest on law text; the file-opening steps (professional-status portal, questionnaire, certified copies by registered mail, email or MedEx, good standing sent directly by the board) are NBN/IMAP only (Ministry of Health licensing pages unfetchable). Translation: sources disagree (conflict C2), both NBN, no Ministry of Health or law text found, so the step says to check"
     values:
-      - { value: "documents not in Hebrew or English must be translated into Hebrew and notarized", source: nbn_imap_licensing }
+      - { value: "documents not in Hebrew or English must be translated into Hebrew and notarized", source: nbn_imap_medical_licensing }
+      - { value: "documents not in Hebrew or Arabic must be translated into Hebrew by a qualified translator in Israel", source: nbn_physicians_exam }
       - { value: "documents not in Hebrew or Arabic must be translated into Hebrew by a qualified translator (Ministry of Health questionnaire)", source: nbn_nursing_checklist }
-      - { value: "same as the questionnaire (not in Hebrew or Arabic)", source: nbn_physicians_exam }
   - fact: documents
-    issue: "single publisher (NBN/IMAP)"
+    issue: "single publisher (NBN/IMAP page and checklist); no law text, Hebrew official or Hebrew Kol Zchut page lists the documents"
   - fact: where
-    issue: "single publisher (NBN/IMAP and NBN nursing page)"
+    issue: "single publisher (NBN/IMAP page, IMAP checklist and NBN nursing page all give 39 Yirmiyahu St., Jerusalem); the Ministry of Health pages that would confirm it (gov.il) answer 403"

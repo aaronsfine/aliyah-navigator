@@ -1255,6 +1255,68 @@ under several section titles in the YAML; the first title is shown here.
   organization, he; last updated: 2026-05-18; fetched: 2026-12-09  
   Used by: `health_activate_membership`, `health_supplementary_insurance`
 
+### Added in V1 (2026-12-10)
+
+Sources added by the V1 verification passes (notes in `docs/research/verification/`). Not yet
+merged into the per-publisher lists above; the counts above are from before V1.
+
+- **תקנות רואי חשבון, תשט"ז-1955, regs. 4, 6, 8, 19, 20, 28, 47** (`gov_justice`)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%A8%D7%95%D7%90%D7%99_%D7%97%D7%A9%D7%91%D7%95%D7%9F>  
+  law, he; last updated: 2026-04-20; fetched: 2026-12-10  
+  Used by: `work_license_cpa`
+- **התאמות בבחינת מועצת רואי החשבון** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%AA%D7%90%D7%9E%D7%95%D7%AA_%D7%91%D7%91%D7%97%D7%99%D7%A0%D7%AA_%D7%9E%D7%95%D7%A2%D7%A6%D7%AA_%D7%A8%D7%95%D7%90%D7%99_%D7%94%D7%97%D7%A9%D7%91%D7%95%D7%9F>  
+  kol_zchut, he; last updated: 2025-03-02; fetched: 2026-12-10  
+  Used by: `work_license_cpa`
+- **Engineers and Architects Regulations (Licensing and Reserved Activities) 1967, reg. 2 (as amended 2026)** (`knesset`)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%9E%D7%94%D7%A0%D7%93%D7%A1%D7%99%D7%9D_%D7%95%D7%94%D7%90%D7%93%D7%A8%D7%99%D7%9B%D7%9C%D7%99%D7%9D_(%D7%A8%D7%99%D7%A9%D7%95%D7%99_%D7%95%D7%99%D7%99%D7%97%D7%95%D7%93_%D7%A4%D7%A2%D7%95%D7%9C%D7%95%D7%AA)>  
+  law, he; last updated: 2026-02-11; fetched: 2026-12-10  
+  Used by: `work_license_engineer_architect`
+- **Engineers and Architects Regulations (Conditions for Licensing) 2007, regs. 2, 4** (`knesset`)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%9E%D7%94%D7%A0%D7%93%D7%A1%D7%99%D7%9D_%D7%95%D7%94%D7%90%D7%93%D7%A8%D7%99%D7%9B%D7%9C%D7%99%D7%9D_(%D7%AA%D7%A0%D7%90%D7%99%D7%9D_%D7%9C%D7%A8%D7%99%D7%A9%D7%95%D7%99)>  
+  law, he; last updated: 2026-01-25; fetched: 2026-12-10  
+  Used by: `work_license_engineer_architect`
+- **Engineers and Architects Regulations (Registration) 1960, regs. 2-3** (`knesset`)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%9E%D7%94%D7%A0%D7%93%D7%A1%D7%99%D7%9D_%D7%95%D7%94%D7%90%D7%93%D7%A8%D7%99%D7%9B%D7%9C%D7%99%D7%9D_(%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%91%D7%A4%D7%A0%D7%A7%D7%A1)>  
+  law, he; last updated: 2026-01-20; fetched: 2026-12-10  
+  Used by: `work_license_engineer_architect`
+- **תקנות לשכת עורכי הדין (סדרי בחינות בדיני מדינת ישראל, באתיקה מקצועית החלה על עורכי דין זרים ובבחינת ההסמכה לעריכת דין), התשכ"ג-1962, regs. 1, 4, 6** (`gov_justice`)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%9C%D7%A9%D7%9B%D7%AA_%D7%A2%D7%95%D7%A8%D7%9B%D7%99_%D7%94%D7%93%D7%99%D7%9F_(%D7%A1%D7%93%D7%A8%D7%99_%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%AA_%D7%91%D7%93%D7%99%D7%A0%D7%99_%D7%9E%D7%93%D7%99%D7%A0%D7%AA_%D7%99%D7%A9%D7%A8%D7%90%D7%9C,_%D7%91%D7%90%D7%AA%D7%99%D7%A7%D7%94_%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%99%D7%AA_%D7%94%D7%97%D7%9C%D7%94_%D7%A2%D7%9C_%D7%A2%D7%95%D7%A8%D7%9B%D7%99_%D7%93%D7%99%D7%9F_%D7%96%D7%A8%D7%99%D7%9D_%D7%95%D7%91%D7%91%D7%97%D7%99%D7%A0%D7%AA_%D7%94%D7%94%D7%A1%D7%9E%D7%9B%D7%94_%D7%9C%D7%A2%D7%A8%D7%99%D7%9B%D7%AA_%D7%93%D7%99%D7%9F)>  
+  law, he; last updated: 2026-10-08; fetched: 2026-12-10  
+  Used by: `work_license_lawyer`
+- **Foreign Lawyers Registration** (`israel_bar`)  
+  <https://www.israelbar.org.il/english.asp?catid=4698&menu=2>  
+  official, en; last updated: not shown; fetched: 2026-12-10  
+  Used by: `work_license_lawyer`
+- **Public Health Regulations (nursing practitioners in hospitals) 1988, regs. 5, 11, 11A, 12, 15** (`gov_health`)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_%D7%94%D7%A2%D7%9D_(%D7%A2%D7%95%D7%A1%D7%A7%D7%99%D7%9D_%D7%91%D7%A1%D7%99%D7%A2%D7%95%D7%93_%D7%91%D7%91%D7%AA%D7%99_%D7%97%D7%95%D7%9C%D7%99%D7%9D)>  
+  law, he; last updated: 2026-02-19; fetched: 2026-12-10  
+  Used by: `work_license_nurse`
+- **Medical Licensing - IMAP** (`nbn`)  
+  <https://www.imap.org.il/licensing-process/medical-licensing/>  
+  organization, en; last updated: not shown; fetched: 2026-12-10  
+  Used by: `work_license_physician`
+- **Physicians: required documents (IMAP checklist)** (`nbn`)  
+  <https://www.imap.org.il/wp-content/uploads/2026/05/Document-Checklist_Physicians_Digital.pdf>  
+  organization, en; last updated: 2026-05-20; fetched: 2026-12-10  
+  Used by: `work_license_physician`
+- **תנאים לרישום בפנקס הפסיכולוגים לתלמידים שלמדו בחו"ל (Psychologists' Registration Committee)** (`gov_health`)  
+  <https://www.gov.il/BlobFolder/guide/licensing-medical-psychology/he/subjects_medical-professions-licensing_files_Psyc_abroad.pdf>  
+  official, he; last updated: 2021-04-12; fetched: 2026-12-10  
+  Used by: `work_license_psychologist`
+- **Conditions for registration in the Registry of Psychologists for students who studied overseas** (`gov_health`)  
+  <https://www.gov.il/BlobFolder/guide/licensing-medical-psychology/en/subjects_medical-professions-licensing_files_Psyc-conditions-for-registration-of-overseas-students_abroad_EN.pdf>  
+  official, en; last updated: 2024-04-02; fetched: 2026-12-10  
+  Used by: `work_license_psychologist`
+- **Social Workers (Rules for Registration in the Register) Regulations 2002, regs. 1, 8 (amounts as of May 2026)** (`knesset`)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A2%D7%95%D7%91%D7%93%D7%99%D7%9D_%D7%94%D7%A1%D7%95%D7%A6%D7%99%D7%90%D7%9C%D7%99%D7%99%D7%9D_(%D7%9B%D7%9C%D7%9C%D7%99%D7%9D_%D7%91%D7%93%D7%91%D7%A8_%D7%93%D7%A8%D7%9B%D7%99_%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%91%D7%A4%D7%A0%D7%A7%D7%A1_%D7%94%D7%A2%D7%95%D7%91%D7%93%D7%99%D7%9D_%D7%94%D7%A1%D7%95%D7%A6%D7%99%D7%90%D7%9C%D7%99%D7%99%D7%9D)>  
+  law, he; last updated: 2026-05-27; fetched: 2026-12-10  
+  Used by: `work_license_social_worker`
+- **בקשה לרישום בפנקס העובדים הסוציאליים (Ministry of Welfare and Social Security)** (`gov_welfare`)  
+  <https://web.archive.org/web/20260314042209/https://www.gov.il/he/service/registration-of-social-workers-new>  
+  official, he; last updated: 2026-03-14; fetched: 2026-12-10; archived from <https://www.gov.il/he/service/registration-of-social-workers-new>  
+  Used by: `work_license_social_worker`
+
 ## Reliability notes
 
 From the "Hebrew vs English" sections of the notes files, plus the site-wide notes in
@@ -1404,6 +1466,19 @@ A/1 procedure, ARLI procedures 4.1.0001 and 4.1.0006.
 | Religious and conscience exemption regulations (1978) | Not fetched | Army religious exemption |
 | Maccabi English "Well-Come" pages, Leumit Hebrew olim content | Seen only in search snippets | Health-fund documents for olim |
 | Meuhedet Adif plan rules, July 2026 | 404; superseded by the September 2026 file (not fetched) | Per-fund supplementary insurance |
+
+### Unreadable in V1 (2026-12-10)
+
+- gov.il pages answering 403 (plain fetch and `fetch-rendered`), no usable archive copy:
+  `/he/service/limited-permit`, `/he/service/licensing-medical-my-portal`,
+  `/he/departments/dynamiccollectors/medical-professions-licensing-files`,
+  `/he/pages/licensing-medical-psychology`, `/he/service/foreign_degrees`,
+  `/he/departments/units/recognition-of-oreign-law-degrees`,
+  `/he/service/registration-of-engineers-and-architects`, `/he/service/architects-licensing`.
+- `/he/service/register_for_exams_accountants_council`: a bot-challenge page; not worked around.
+- PDFs that downloaded but have no extractable Hebrew text: the Bar's exam-adjustment guidelines
+  (israelbar.biz, July 2026), `high-tech.macam.ac.il` seniority PDF, `meyda.education.gov.il`
+  `ishurei_hasaka_tashav.pdf`, `olaw.org.il/takanot/takanot-12260.pdf`.
 
 ## Dead links
 

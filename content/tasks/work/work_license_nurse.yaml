@@ -40,7 +40,15 @@ sources:
     kind: law
     language: he
     last_updated: 2026-03-22
-    fetched: 2026-12-09
+    fetched: 2026-12-10
+  - id: nursing_hospital_regs
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_%D7%94%D7%A2%D7%9D_(%D7%A2%D7%95%D7%A1%D7%A7%D7%99%D7%9D_%D7%91%D7%A1%D7%99%D7%A2%D7%95%D7%93_%D7%91%D7%91%D7%AA%D7%99_%D7%97%D7%95%D7%9C%D7%99%D7%9D)"
+    title: "Public Health Regulations (nursing practitioners in hospitals) 1988, regs. 5, 11, 11A, 12, 15"
+    publisher: gov_health
+    kind: law
+    language: he
+    last_updated: 2026-02-19
+    fetched: 2026-12-10
   - id: nbn_nursing
     url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/nurse/"
     title: "Nursing"
@@ -48,7 +56,7 @@ sources:
     kind: organization
     language: en
     last_updated: 2026-08-12
-    fetched: 2026-12-09
+    fetched: 2026-12-10
   - id: nbn_nursing_exam_prereqs
     url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/licensing-exam/"
     title: "Prerequisites for Taking the Licensing Exam"
@@ -56,7 +64,7 @@ sources:
     kind: organization
     language: en
     last_updated: 2026-03-25
-    fetched: 2026-12-09
+    fetched: 2026-12-10
   - id: nbn_nursing_checklist
     url: "https://www.imap.org.il/wp-content/uploads/2025/11/Document-Checklist_Nursing-19-11-25.pdf"
     title: "Nursing document checklist incl. Ministry of Health questionnaire"
@@ -66,18 +74,23 @@ sources:
     last_updated: 2025-11-19
     fetched: 2026-12-09
 fact_sources:
-  applies_if: [moh_circular_251_2026]
+  applies_if: [moh_circular_251_2026, nursing_hospital_regs]
   timing: [moh_circular_251_2026, nbn_nursing]
-  steps: [moh_circular_251_2026, nbn_nursing, nbn_nursing_exam_prereqs, nbn_nursing_checklist]
-  documents: [nbn_nursing, nbn_nursing_checklist]
-  notes_if: [moh_circular_251_2026, nbn_nursing]
+  steps: [moh_circular_251_2026, nursing_hospital_regs, nbn_nursing, nbn_nursing_exam_prereqs, nbn_nursing_checklist]
+  documents: [nursing_hospital_regs, moh_circular_251_2026, nbn_nursing, nbn_nursing_checklist]
+  notes_if: [moh_circular_251_2026, nbn_nursing, nbn_nursing_exam_prereqs]
+# V1 (2026-12-10): no fact meets the rule yet; the notes below say what is missing. Details in
+# docs/research/verification/physician-nurse.md.
 notes_for_review:
   - fact: applies_if
-    issue: "single source: the conditions (18+, oleh certificate, matriculation, the 10-year / 18-month windows) come only from circular 251/2026; NBN does not mention the windows (conflict C3). The circular speaks of a citizen with an oleh certificate; whether ezrach oleh and katin chozer (who get a Teudat Zakaut) qualify is not stated; included here"
+    issue: "one publisher only: age 18+ and the oleh-certificate, matriculation and 10-year / 18-month conditions come from circular 251/2026, and age 18+ with citizenship or residence also from the nursing regulations (reg. 5); both are Ministry of Health. NBN states none of these conditions (conflict C3). The circular defines the group as citizens who are new immigrants with aliyah status under Ministry of Aliyah rules; whether ezrach oleh and katin chozer qualify is not stated; included here"
     values:
-      - { value: "studies ended within 10 years, or 18 consecutive months' nursing work abroad within 10 years", source: moh_circular_251_2026 }
+      - { value: "18+, citizen with an oleh certificate, matriculation, studies ended within 10 years or 18 consecutive months' nursing work abroad within 10 years", source: moh_circular_251_2026 }
+      - { value: "18+, Israeli citizen or resident, basic Hebrew, required training", source: nursing_hospital_regs }
   - fact: timing
-    issue: "the 10-year limit counts from the end of studies or work, not from aliyah, and can't be placed; the -365 to 365 day window is our placement"
+    issue: "the 10-year limit counts from the end of studies or work, not from aliyah, and rests on circular 251/2026 alone (NBN's only 10-year figure is the exam-fee refund, counted from aliyah: a different rule). Opening the file before aliyah is NBN only. The -365 to 365 day window is our placement"
+  - fact: steps
+    issue: "conditions, the 10-year limit, extra courses (reg. 11), certified copies (reg. 12) and the exam rest on law or procedure text; opening the file in the portal before aliyah and the short course on the Israeli health system are NBN only"
   - fact: steps
     resolved: true
     rule: law_wins
@@ -87,12 +100,14 @@ notes_for_review:
       - { value: "permanent certificate after passing the exam, with Hebrew proof; no full-year condition", source: moh_circular_251_2026 }
       - { value: "permanent license only after a full year of full-time work on a temporary license", source: nbn_nursing }
   - fact: documents
-    issue: "single publisher (NBN)"
+    issue: "the nursing regulations (reg. 12) require certified copies of training documents and proof of citizenship or residence, and the circular an employer letter and an oleh certificate; the foreign license and good-standing letter are NBN only"
+  - fact: notes_if
+    issue: "exam languages and the 3-year limit for Hebrew proof agree (circular and NBN); that you must sit the exam again if you don't prove Hebrew in time is in the circular only (NBN says only that the temporary license lasts up to 3 years)"
   - fact: notes_if
     resolved: true
     rule: law_wins
     shown_in: notes_if
     issue: "the accepted Hebrew proofs differ: NBN also accepts a Hebrew bagrut with 60, which the circular does not list; the circular's list is shown"
     values:
-      - { value: "ulpan Gimel 70+, Ministry of Aliyah or Ministry of Education medical Hebrew 65+, YAEL/YAELNET 65+, Ministry of Education Hebrew test 65+", source: moh_circular_251_2026 }
+      - { value: "ulpan Gimel 70+, Ministry of Aliyah or Ministry of Education medical Hebrew 65+ (pre-aliyah course 70+), YAEL/YAELNET 65+, Ministry of Education Hebrew test 65+", source: moh_circular_251_2026 }
       - { value: "also Hebrew bagrut 60", source: nbn_nursing }

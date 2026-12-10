@@ -1,12 +1,14 @@
 # Facts from docs/research/work.md (work_license_social_worker F1-F5). The MOLSA page NBN links is
 # dead and is not used.
+# V1: docs/research/verification/psychologist-social-worker.md (the gov.il registration service page
+# from a 2026-03 archive copy; the registration regulations with the May 2026 fee).
 id: work_license_social_worker
 title: { en: "Register as a social worker" }
 category: work
 summary: { en: "You may not work as a social worker in Israel until you are listed in the Register of Social Workers. A foreign social work degree counts if the minister recognizes the institution and the degree, or if your foreign diploma lets you work or register as a social worker in that country." }
 steps:
-  - { en: "Fill out the application and the consent for a criminal-record check." }
-  - { en: "Prepare your ID with its addendum (or your passport with your visa), proof of about 850 hours of fieldwork, a copy of your diploma notarized in Israel, and your transcripts. English documents need no translation." }
+  - { en: "Fill out the application, the consent for a criminal-record check, and a fieldwork form for each placement." }
+  - { en: "Prepare your ID with its addendum (or your passport with your visa), your oleh certificate, your diploma, your transcripts, proof of your fieldwork (places and hours; about 850 hours), your school's official curriculum and a CV. Copies must be notarized. English documents need no translation; other documents need a notarized Hebrew translation. If you have not lived in Israel for the past 7 years, add a criminal-record certificate from the country where you lived." }
   - { en: "Expect about 2 to 4 weeks for well-known universities and about 4 months for others." }
 applies_if:
   and:
@@ -15,24 +17,44 @@ applies_if:
 priority: important
 timing:
   anchor: arrival
-  # No source gives a time; you need an Israeli ID (or passport and visa). Our placement.
+  # No source gives a window. The registration page lets olim send documents before aliyah for an
+  # in-principle approval; registration itself needs an Israeli ID. Our placement.
   offset_days: { from: 0, to: 365 }
   hard_deadline: false
 requires: []
 documents: [doc_foreign_degree_verified_copies]
-cost: { en: "Registration fee NIS 280 (fees change)." }
+cost: { en: "Registration fee NIS 303 under the regulations; the amount is updated every May (some pages still show NIS 280)." }
 verification: unverified
 verified_by: null
 last_verified: null
 sources:
   - id: social_workers_law
     url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A2%D7%95%D7%91%D7%93%D7%99%D7%9D_%D7%94%D7%A1%D7%95%D7%A6%D7%99%D7%90%D7%9C%D7%99%D7%99%D7%9D"
-    title: "Social Workers Law 1996, secs. 9-10"
+    title: "Social Workers Law 1996, secs. 3, 9-14"
     publisher: knesset
     kind: law
     language: he
     last_updated: 2026-03-09
-    fetched: 2026-12-09
+    fetched: 2026-12-10
+  - id: sw_registration_regs
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A2%D7%95%D7%91%D7%93%D7%99%D7%9D_%D7%94%D7%A1%D7%95%D7%A6%D7%99%D7%90%D7%9C%D7%99%D7%99%D7%9D_(%D7%9B%D7%9C%D7%9C%D7%99%D7%9D_%D7%91%D7%93%D7%91%D7%A8_%D7%93%D7%A8%D7%9B%D7%99_%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%91%D7%A4%D7%A0%D7%A7%D7%A1_%D7%94%D7%A2%D7%95%D7%91%D7%93%D7%99%D7%9D_%D7%94%D7%A1%D7%95%D7%A6%D7%99%D7%90%D7%9C%D7%99%D7%99%D7%9D)"
+    title: "Social Workers (Rules for Registration in the Register) Regulations 2002, regs. 1, 8 (amounts as of May 2026)"
+    publisher: gov_welfare
+    kind: law
+    language: he
+    last_updated: 2026-05-27
+    fetched: 2026-12-10
+  - id: molsa_sw_registration
+    # gov.il answers 403 (plain fetch and fetch-rendered); this is a web.archive.org copy.
+    # The page itself says it was last updated 2025-10-19.
+    url: "https://web.archive.org/web/20260314042209/https://www.gov.il/he/service/registration-of-social-workers-new"
+    archived_from: "https://www.gov.il/he/service/registration-of-social-workers-new"
+    title: "בקשה לרישום בפנקס העובדים הסוציאליים (Ministry of Welfare and Social Security)"
+    publisher: gov_welfare
+    kind: official
+    language: he
+    last_updated: 2026-03-14
+    fetched: 2026-12-10
   - id: nbn_social_work
     url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/social-services-mental-health/social-work/"
     title: "Social Work"
@@ -42,19 +64,27 @@ sources:
     last_updated: 2026-05-12
     fetched: 2026-12-09
 fact_sources:
-  applies_if: [social_workers_law, nbn_social_work]
-  timing: [nbn_social_work]
-  steps: [nbn_social_work]
-  documents: [nbn_social_work]
-  cost: [nbn_social_work]
+  applies_if: [social_workers_law, molsa_sw_registration, nbn_social_work]
+  timing: [molsa_sw_registration, nbn_social_work]
+  steps: [molsa_sw_registration, sw_registration_regs, nbn_social_work]
+  documents: [molsa_sw_registration, sw_registration_regs, nbn_social_work]
+  cost: [sw_registration_regs, molsa_sw_registration, nbn_social_work]
 notes_for_review:
   - fact: timing
-    issue: "no source gives a time; the 0-365 day window is our placement"
+    issue: "no source gives a window; the 0-365 day window is our placement. The registration page (Hebrew official) lets olim send documents by email before aliyah for an in-principle approval, with registration after they get an Israeli ID and show the originals; the owner may want the window to start before arrival"
   - fact: steps
-    issue: "single source (NBN); the gov.il registration service page is unfetchable and the MOLSA page NBN links is dead"
-  - fact: documents
-    issue: "single source (NBN)"
-  - fact: cost
-    issue: "single source (NBN): NIS 280"
+    issue: "about 850 hours of fieldwork is NBN only; the registration page asks for proof of fieldwork places and hours without a figure, and the regulations name none"
+  - fact: steps
+    issue: "processing time: NBN says about 2-4 weeks for well-known universities and about 4 months for others; the registration page says several months for foreign graduates, longer when the program is not yet recognized (10 working days applies to Israeli graduates applying online). Not law text; the registration page copy (2025-10-19) is older than NBN (2026-05-12)"
     values:
+      - { value: "about 2-4 weeks for well-known universities, about 4 months for others", source: nbn_social_work }
+      - { value: "several months for foreign graduates; longer if the program is not yet recognized", source: molsa_sw_registration }
+  - fact: cost
+    resolved: true
+    rule: law_wins
+    shown_in: cost
+    issue: "registration fee: the regulations (amounts updated to May 2026) give NIS 303; the registration page copy (updated 2025-10-19) and NBN (2026-05-12) give NIS 280. The regulations are followed"
+    values:
+      - { value: "NIS 303", source: sw_registration_regs }
+      - { value: "NIS 280", source: molsa_sw_registration }
       - { value: "NIS 280", source: nbn_social_work }

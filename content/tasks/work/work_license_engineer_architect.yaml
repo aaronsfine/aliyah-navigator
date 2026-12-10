@@ -1,13 +1,15 @@
 # Facts from docs/research/work.md (work_license_engineer_architect F1-F4). Conflict C6: the
 # registrar's procedure (2023-10-22) wins over NBN's one-year window; NBN's value is listed for review.
 # C1.3: docs/research/gov-il-pass-2.md (S11, Ministry of Aliyah regulated-professions page, 2026-10-19).
+# V1: docs/research/verification/engineer-teacher.md (the regulations on Wikisource, procedure 6.116).
 id: work_license_engineer_architect
 title: { en: "Register (and later get licensed) as an engineer or architect" }
 category: work
 summary: { en: "Engineers and architects first register with the Registrar of Engineers and Architects, and can later get a license after years of registration and experience. Your degree must be from a foreign academic institution recognized by the minister." }
 steps:
   - { en: "Register: you need a recognized degree (at least 4 years for engineering, 5 for architecture). Send the registrar's questionnaire, a notarized copy of your diploma, your ID or oleh certificate and the fee. Transcripts are recommended." }
-  - { en: "For a license you need 3 years of registration and 36 months of experience (internship). Up to 2 years of experience abroad can count, but at least 1 full year must be in Israel. (An older NBN page says experience abroad counts only if you apply within a year of aliyah; the registrar's procedure has no such limit.)" }
+  - { en: "For a license you need 3 years of registration and 36 months of experience (internship). Up to 2 years of experience abroad can count, but at least 1 full year must be in Israel (with one exception, in the next step). (An older NBN page says experience abroad counts only if you apply within a year of aliyah; the registrar's procedure has no such limit.)" }
+  - { en: "Since a 2026 change to the regulations, if you worked at least 5 years abroad in structural engineering or architecture before aliyah, the registrar can shorten the time you must stay registered before a license to as little as 6 months. This is for olim who apply for the internship within 10 years of getting their oleh certificate (or certificate of eligibility as an oleh)." }
   - { en: "Structural civil engineering, architecture, landscape architecture and chemical engineering also need a licensing exam." }
 applies_if:
   and:
@@ -44,6 +46,38 @@ sources:
     language: he
     last_updated: 2026-02-09
     fetched: 2026-12-09
+  - id: engineers_architects_regs_licensing
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%9E%D7%94%D7%A0%D7%93%D7%A1%D7%99%D7%9D_%D7%95%D7%94%D7%90%D7%93%D7%A8%D7%99%D7%9B%D7%9C%D7%99%D7%9D_(%D7%A8%D7%99%D7%A9%D7%95%D7%99_%D7%95%D7%99%D7%99%D7%97%D7%95%D7%93_%D7%A4%D7%A2%D7%95%D7%9C%D7%95%D7%AA)"
+    title: "Engineers and Architects Regulations (Licensing and Reserved Activities) 1967, reg. 2 (as amended 2026)"
+    publisher: gov_labor
+    kind: law
+    language: he
+    last_updated: 2026-02-11
+    fetched: 2026-12-10
+  - id: engineers_architects_regs_conditions
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%9E%D7%94%D7%A0%D7%93%D7%A1%D7%99%D7%9D_%D7%95%D7%94%D7%90%D7%93%D7%A8%D7%99%D7%9B%D7%9C%D7%99%D7%9D_(%D7%AA%D7%A0%D7%90%D7%99%D7%9D_%D7%9C%D7%A8%D7%99%D7%A9%D7%95%D7%99)"
+    title: "Engineers and Architects Regulations (Conditions for Licensing) 2007, regs. 2, 4"
+    publisher: gov_labor
+    kind: law
+    language: he
+    last_updated: 2026-01-25
+    fetched: 2026-12-10
+  - id: engineers_architects_regs_registration
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%9E%D7%94%D7%A0%D7%93%D7%A1%D7%99%D7%9D_%D7%95%D7%94%D7%90%D7%93%D7%A8%D7%99%D7%9B%D7%9C%D7%99%D7%9D_(%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%91%D7%A4%D7%A0%D7%A7%D7%A1)"
+    title: "Engineers and Architects Regulations (Registration) 1960, regs. 2-3"
+    publisher: gov_labor
+    kind: law
+    language: he
+    last_updated: 2026-01-20
+    fetched: 2026-12-10
+  - id: moia_procedure_6116
+    url: "https://www.gov.il/BlobFolder/generalpage/employment_draft/he/61161full.pdf"
+    title: "MoIA procedure 6.116, approval of course participation (appendix 2: licensing bodies)"
+    publisher: gov_aliyah
+    kind: law
+    language: he
+    last_updated: 2023-12-20
+    fetched: 2026-12-09
   - id: registrar_licensing_procedure
     url: "https://www.gov.il/BlobFolder/servicequestionnaire/architects-licensing/ar/licensing-procedure.pdf"
     title: "נוהל רישוי (Registrar of Engineers and Architects)"
@@ -79,22 +113,32 @@ sources:
     fetched: 2026-12-09
 fact_sources:
   applies_if: [gov_aliyah_regulated_professions, engineers_architects_law, nbn_civil_engineering]
-  steps: [gov_aliyah_regulated_professions, registrar_licensing_procedure, registrar_architects_guide, engineers_architects_law, nbn_civil_engineering, nbn_architecture]
-  documents: [nbn_civil_engineering, registrar_licensing_procedure]
-  where: [registrar_licensing_procedure, nbn_architecture]
+  steps: [gov_aliyah_regulated_professions, registrar_licensing_procedure, registrar_architects_guide, engineers_architects_law, engineers_architects_regs_licensing, engineers_architects_regs_conditions, engineers_architects_regs_registration, nbn_civil_engineering, nbn_architecture]
+  documents: [registrar_licensing_procedure, engineers_architects_regs_registration, nbn_civil_engineering]
+  where: [registrar_licensing_procedure, engineers_architects_law, moia_procedure_6116, nbn_architecture]
 notes_for_review:
   - fact: timing
-    issue: "missing: no source gives a time to register; the 0-365 day window is our placement"
+    issue: "missing: no source gives a time to register or a deadline; the 0-365 day window is our placement. V1: searched the law, the three sets of regulations, the registrar's procedure, procedure 6.116, NBN and Kol Zchut (no page on engineers). Needs a source on when olim should register, or the owner's decision to keep a placement (which this rule can't settle: it needs two sources that disagree)"
   - fact: steps
     resolved: true
     rule: law_wins
     shown_in: steps
-    issue: "sources disagree on foreign experience (conflict C6); the registrar's procedure is shown, and the Ministry of Aliyah page agrees (up to 2 years abroad); NBN's 2023 page adds a one-year-from-aliyah condition"
+    issue: "sources disagree on foreign experience (conflict C6); the registrar's procedure is shown, and the Ministry of Aliyah page agrees (up to 2 years abroad); NBN's 2023 page adds a one-year-from-aliyah condition. V1: the regulations (reg. 2(c)) have no aliyah-date window either"
     values:
       - { value: "up to 2 years abroad count if 1 year is done in Israel; no aliyah-date window", source: registrar_licensing_procedure }
       - { value: "36 months of internship; up to 2 years abroad can be recognized", source: gov_aliyah_regulated_professions }
       - { value: "experience abroad counts only if the license application is made within one year of aliyah", source: nbn_civil_engineering }
-  - fact: documents
-    issue: "the document list is from a 2023 NBN page (stale); the gov.il registration service page is unfetchable"
   - fact: steps
-    issue: "single source: the exam list is from the registrar's procedure only (the Ministry of Aliyah page speaks of exams for licensing without listing the fields); the degree lengths (4 / 5 years) are the Ministry of Aliyah page only; the registration documents are from a 2023 NBN page (stale) plus the procedure"
+    resolved: true
+    rule: newer_wins
+    shown_in: steps
+    issue: "V1: the 2026 amendment to reg. 2 (new 2(d), Reshumot 12260 of 2026-02-11) lets the registrar shorten the registration period to no less than 6 months for an oleh (within 10 years of the oleh certificate when applying for the internship) with 5+ years abroad in structural engineering or architecture; the registrar's 2023 procedure requires a full internship year in Israel for olim in those fields. Both are law text, so law_wins can't apply; the regulation is newer (and higher in rank). Shown as its own step"
+    values:
+      - { value: "registration period can be shortened to 6 months for olim with 5+ years abroad in structures or architecture", source: engineers_architects_regs_licensing }
+      - { value: "olim in structures and architecture must do a full internship year in Israel", source: registrar_licensing_procedure }
+  - fact: steps
+    issue: "V1, single source (hard thresholds inside steps): the 2026 shortening rule (5 years abroad, 6 months, 10 years from the oleh certificate) rests on the regulations only; the registrar's procedure predates it and the Ministry of Aliyah page (2026-10-19) doesn't mention it"
+  - fact: steps
+    issue: "V1, single source (hard thresholds inside steps): the degree lengths (4 years engineering, 5 architecture) are on the Ministry of Aliyah page only (the law says only 'at least a bachelor's degree' recognized by the minister). 'At least 1 full year in Israel' is the registrar's procedure and its 2015 guide only (one publisher); the regulations (reg. 2(c)) require at least 1 year of work after registration and at least 1 year abroad before it, without saying where the later year is done. Agreed by 2+ publishers: 36 months (procedure, Ministry of Aliyah), up to 2 years abroad (regs and procedure, both Ministry of Labor, plus the Ministry of Aliyah). Ministry of Labor only (regulations and the registrar's procedure are one publisher): 3 years of registration, the exam fields (regs reg. 4, procedure)"
+  - fact: steps
+    issue: "V1: the registration documents in the first step (the registrar's questionnaire, a notarized diploma copy, ID or oleh certificate, transcripts recommended) are from a 2023 NBN page only (stale, English organization page); the regulations confirm only a form, the certificates that prove the right to register and the fee (reg. 2-3; fee 113 shekels in 2026, not shown). The gov.il registration service page answers 403"

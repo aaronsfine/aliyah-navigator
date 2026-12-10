@@ -1,13 +1,14 @@
 # Facts from docs/research/work.md (work_license_cpa F1-F4). Conflict C7 (internship length).
 # C1.3: docs/research/gov-il-pass-2.md (S11, Ministry of Aliyah regulated-professions page, 2026-10-19).
+# V1: docs/research/verification/lawyer-cpa.md (CPA Regulations 1955: exams, exemptions, fees, adjustments).
 id: work_license_cpa
 title: { en: "Get an Israeli CPA license" }
 category: work
 summary: { en: "To work as a certified public accountant in Israel you need a license from the CPA Council. The law requires you to be an adult, to pass the Council's exams (or be exempted from them) and to complete an internship of at least 2 years, in Israel or abroad." }
 steps:
   - { en: "Open a file with the CPA Council." }
-  - { en: "Ask for exemptions from exams, based on your studies and experience abroad. With 2 or more years of practice abroad, the Ministry of Aliyah says you are exempt from all exams except four: business law, corporate and commercial law, tax A and tax B." }
-  - { en: "Register for and sit the exams you were not exempted from." }
+  - { en: "Ask for exemptions from exams, based on your studies and experience abroad. If you hold a CPA license from abroad and lived and practiced there for at least 2 years, the Council can exempt you from all exams except business law, corporate and commercial law, and tax (which the Ministry of Aliyah lists as two exams, tax A and tax B). A degree that covered an exam's subjects can also get you an exemption from that exam, but not from the main accounting, auditing, law and tax exams." }
+  - { en: "Register for and sit the exams you were not exempted from. They are held twice a year." }
   - { en: "Complete the internship. The law requires at least 2 years, in Israel or abroad; the Ministry of Aliyah says the Council sets olim an internship of 6 months to 2 years. Ask the Council how much of your experience abroad counts." }
 applies_if:
   and:
@@ -23,10 +24,13 @@ requires: []
 documents: [doc_foreign_degree_verified_copies, doc_foreign_license_good_standing, doc_professional_experience_letters]
 where:
   office: { en: "The CPA Council (Moetzet Roei HaHeshbon)" }
-cost: { en: "Exam exemption requests cost NIS 105 each, up to NIS 735 in total; CPAs with 2 years' experience don't pay this fee." }
+cost: { en: "A request for exam exemptions costs NIS 353 per request under the CPA regulations (fees are updated every January)." }
 notes_if:
   - when: true
     text: { en: "Eligible olim can sit the Council's exams under adjusted conditions: within 10 years of aliyah, if Hebrew is not your mother tongue, you get 45 extra minutes for each part of an exam. The Ministry of Aliyah also runs a prep course (see the prep-course task)." }
+  - source_note: true
+    when: true
+    text: { en: "Sources differ on the extra time. The Ministry of Aliyah's page (updated later) gives 45 minutes for each part of an exam; Kol Zchut gives half an hour for each part of an open-question exam and a quarter of an hour for each part of a multiple-choice exam, and says you may use a Hebrew-foreign language dictionary. NBN's guide gives a lower fee for exemption requests (NIS 105 each, up to NIS 735) than the regulations do." }
 verification: unverified
 verified_by: null
 last_verified: null
@@ -47,7 +51,24 @@ sources:
     kind: law
     language: he
     last_updated: 2026-01-27
-    fetched: 2026-12-09
+    fetched: 2026-12-10
+  - id: cpa_regulations
+    # Made by the Minister of Justice (not the Knesset): a separate publisher from the law.
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%A8%D7%95%D7%90%D7%99_%D7%97%D7%A9%D7%91%D7%95%D7%9F"
+    title: "תקנות רואי חשבון, תשט\"ז-1955, regs. 4, 6, 8, 19, 20, 28, 47"
+    publisher: gov_justice
+    kind: law
+    language: he
+    last_updated: 2026-04-20
+    fetched: 2026-12-10
+  - id: kz_cpa_exam_adjustments
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%AA%D7%90%D7%9E%D7%95%D7%AA_%D7%91%D7%91%D7%97%D7%99%D7%A0%D7%AA_%D7%9E%D7%95%D7%A2%D7%A6%D7%AA_%D7%A8%D7%95%D7%90%D7%99_%D7%94%D7%97%D7%A9%D7%91%D7%95%D7%9F"
+    title: "התאמות בבחינת מועצת רואי החשבון"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-03-02
+    fetched: 2026-12-10
   - id: nbn_accounting
     url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/accounting-finance/accounting/"
     title: "Accounting"
@@ -63,14 +84,14 @@ sources:
     kind: kol_zchut
     language: he
     last_updated: 2025-08-14
-    fetched: 2026-12-09
+    fetched: 2026-12-10
 fact_sources:
   applies_if: [cpa_law, gov_aliyah_regulated_professions, nbn_accounting]
-  steps: [gov_aliyah_regulated_professions, nbn_accounting, kz_prep_cpa, cpa_law]
-  documents: [nbn_accounting]
-  where: [gov_aliyah_regulated_professions, nbn_accounting, kz_prep_cpa]
-  cost: [nbn_accounting]
-  notes_if: [gov_aliyah_regulated_professions, kz_prep_cpa]
+  steps: [cpa_law, cpa_regulations, gov_aliyah_regulated_professions, kz_cpa_exam_adjustments, nbn_accounting, kz_prep_cpa]
+  documents: [cpa_regulations, nbn_accounting]
+  where: [cpa_law, gov_aliyah_regulated_professions, nbn_accounting, kz_prep_cpa]
+  cost: [cpa_regulations, nbn_accounting]
+  notes_if: [cpa_regulations, gov_aliyah_regulated_professions, kz_cpa_exam_adjustments, kz_prep_cpa, nbn_accounting]
 notes_for_review:
   - fact: timing
     issue: "missing: no source gives a time; the 0-365 day window is our placement"
@@ -83,13 +104,21 @@ notes_for_review:
       - { value: "at least 2 years' internship, in Israel or abroad", source: cpa_law }
       - { value: "internship of 6 months to 2 years, as the Council decides", source: gov_aliyah_regulated_professions }
       - { value: "6-month internship for every accountant; normally 24 months, reducible to 6", source: nbn_accounting }
-  - fact: documents
-    issue: "single source (NBN)"
   - fact: cost
-    issue: "single source (NBN)"
+    resolved: true
+    rule: law_wins
+    shown_in: notes_if
+    issue: "the fee for exam exemption requests: the CPA regulations (reg. 47(a)(1)(c), amounts for 2026) give NIS 353 for a request, waived only for graduates of an Israeli CPA program the Council recognizes; NBN gives NIS 105 per request, up to NIS 735, waived for CPAs with 2 years' experience. The regulations are shown in cost; NBN's figures are given in a source note"
     values:
-      - { value: "NIS 105 per exemption request, max NIS 735", source: nbn_accounting }
-  - fact: steps
-    issue: "single source: the four remaining exams with 2+ years of practice are the Ministry of Aliyah page only"
+      - { value: "NIS 353 for a request for exam exemptions (2026 amount); no fee only for an Israeli CPA program the Council recognizes", source: cpa_regulations }
+      - { value: "NIS 105 per exemption request, up to NIS 735; no fee for CPAs with 2 years' experience", source: nbn_accounting }
   - fact: notes_if
-    issue: "single source: the 45 extra minutes are the Ministry of Aliyah page only; the prep course is Kol Zchut only"
+    resolved: true
+    rule: newer_wins
+    shown_in: notes_if
+    issue: "extra exam time for olim within 10 years: the Ministry of Aliyah page (2026-10-19) gives 45 minutes per part; Kol Zchut (2025-03-02) gives 30 minutes per part of an open-question exam and 15 per part of a multiple-choice exam, plus a dictionary. Both agree on the 10 years; regulation 8(b) lets the Council give olim and people whose mother tongue is not Hebrew adjustments, including extra time, without fixing an amount. The newer page is shown; Kol Zchut's figures are in a source note"
+    values:
+      - { value: "45 extra minutes for each exam part, within 10 years of aliyah, if Hebrew is not the mother tongue", source: gov_aliyah_regulated_professions }
+      - { value: "30 extra minutes per part (open questions), 15 per part (multiple choice), a dictionary, within 10 years", source: kz_cpa_exam_adjustments }
+  - fact: notes_if
+    issue: "single publisher: that the Ministry of Aliyah runs a prep course for the CPA exams is on Kol Zchut only (two Kol Zchut pages); the Ministry's own page was not seen to say so"

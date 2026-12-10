@@ -31,11 +31,11 @@ the reader, a short sentence was added naming it.
   (`btl_report_not_working`, `btl_health_exemption_extension`), BTL-2, HEALTH-1, TAX-2
   (`tax_2026_israeli_income_exemption`, `tax_annual_return_self_employed`, `doc_tax_form_116ain`),
   TRANSPORT-1, TRANSPORT-2, TRANSPORT-4, EDU-1 (`edu_register_children_school`,
-  `edu_register_next_year`), EDU-2, HOUSING-2, WORK-3 (two notes), WORK-4, WORK-5, WORK-6, WORK-7,
-  WORK-10, BANK-1 (`banking_open_account`, `doc_teudat_oleh`).
+  `edu_register_next_year`), EDU-2, HOUSING-2, WORK-3 (two notes), WORK-4, WORK-5, WORK-6, WORK-7, WORK-14, WORK-16, WORK-17 (V1),
+  BANK-1 (`banking_open_account`, `doc_teudat_oleh`).
 - Newer wins: ID-6 (`biometric_teudat_zehut`, `doc_teudat_zehut_sefach`), ID-10
   (`receive_arrival_documents`, `doc_temporary_teudat_zehut`), MOIA-1, MOIA-3/4, MOIA-5, MOIA-11,
-  MOIA-12, MOIA-13, TRANSPORT-5, ARMY-8 (`army_religious_exemption_women`,
+  MOIA-12, MOIA-13, WORK-12 and WORK-15 (V1), TRANSPORT-5, ARMY-8 (`army_religious_exemption_women`,
   `doc_religious_exemption_declaration`).
 - Owner decision (C1.5): MOIA-10 (`moia_ulpan`), ARMY-3 (`army_older_olim_info`), ARMY-9
   (`army_check_service_obligation`), TRANSPORT-3, and the per-fund supplementary-insurance rules
@@ -46,7 +46,7 @@ the reader, a short sentence was added naming it.
   decision): ID-2, ID-5 (a legal reading, not a rule), ID-9 (undated page), MOIA-2, MOIA-6 to
   MOIA-10, BTL-3, BTL-4, HEALTH-2 to HEALTH-6, TAX-3, TAX-4, CUSTOMS-1 to CUSTOMS-6, TRANSPORT-3
   (single publisher), EDU-3, ARMY-1 to ARMY-7, ARMY-9 (owner decision, not a rule), HOUSING-1,
-  WORK-2, WORK-8, WORK-9 (WORK-1 settled by owner decision in T2).
+  WORK-2, WORK-8, WORK-9, WORK-18 (WORK-1 settled by owner decision in T2).
 
 Per owner decision, differences between health funds, municipalities or banks are not conflicts;
 they are in the last section. The ids in each entry ("Affects") are task and document ids in
@@ -712,11 +712,13 @@ the same day. Affects `housing_arnona_oleh_discount`, `housing_mortgage_eligibil
 - Shown: the procedure.
 - Affects: `moia_vocational_voucher`.
 
-### WORK-10. How much practice abroad shortens a lawyer's internship [C1.3]
-- Values: 2+ years of practice abroad lets the Bar shorten the 12-month internship to no less than
-  6 months (Bar Association Law s.35, Wikisource revision 2026-08-25, after the 2024 amendment) vs
-  4+ years (Ministry of Aliyah regulated-professions page, 2026-10-19, citing amendment 44) (gov.il pass 2, read in a browser at the owner's request; `docs/research/gov-il-pass-2.md`).
-- Shown: both, the law first, with advice to ask the Bar.
+### WORK-10. How much practice abroad shortens a lawyer's internship [C1.3; V1: not a conflict]
+- Values: 2+ years of licensed practice abroad (Bar Association Law s.35(b), after the 2024
+  amendment) vs 4+ years (Ministry of Aliyah regulated-professions page, 2026-10-19).
+- V1 (2026-12-10): the current s.35(b) has two groups: licensed abroad with 2+ years of practice,
+  and 4+ years of unlicensed practice abroad that the Bar recognizes (s.25G). The ministry's
+  "4 years" describes the second group, so the sources agree. The step now gives both groups from
+  the law; the resolved note was removed.
 - Affects: `work_license_lawyer`.
 
 ### WORK-11. Incremental hours for schools that take on an oleh teacher [C2]
@@ -727,6 +729,65 @@ the same day. Affects `housing_arnona_oleh_discount`, `housing_mortgage_eligibil
 - Shown: the Ministry of Education value (the existing note). Not settled: the page with a date
   repeats old figures, and the ministry page has no date. Open in `notes_for_review`.
 - Affects: `work_teaching_license`.
+
+### WORK-12. Engineers and architects: the internship year in Israel for olim [V1]
+- Values: since the 2026 amendment to the licensing regulations (reg. 2(d), 2026-02-11), the
+  registrar can shorten the registration period to no less than 6 months for an oleh with 5+ years
+  of structural-engineering or architecture work abroad, applying within 10 years of the oleh
+  certificate vs a full internship year in Israel (the registrar's licensing procedure, 2023-10-22).
+- Shown: the regulation, as its own step. Settled `newer_wins` (both are law text; the regulation
+  is also higher in rank). The Ministry of Aliyah page (2026-10-19) does not mention the change.
+- Affects: `work_license_engineer_architect`.
+
+### WORK-13. Physicians: exam exemption by USMLE [V1: not a conflict]
+- The V1 pass read USMLE Step 1 + Step 2 CK as one condition of the 10-year route; the review
+  found that reg. 2(a) of the exemption regulations lists four routes, any one enough, and USMLE is
+  route (4) on its own. The regulations and NBN agree. The step lists the four routes.
+- Affects: `work_license_physician`.
+
+### WORK-14. CPA exam-exemption request fee [V1]
+- Values: NIS 353 per request, waived only for graduates of a recognized Israeli CPA program (CPA
+  regulations reg. 47(a)(1)(c), amounts updated each January; Wikisource revision 2026-04-20) vs
+  NIS 105 per request, at most NIS 735, waived for CPAs with 2 years' experience (NBN, 2025-11-23).
+- Shown: the regulation in cost; NBN's figures in a source note. Settled `law_wins`.
+- Affects: `work_license_cpa`.
+
+### WORK-15. CPA exams: extra time for olim [V1]
+- Values: 45 minutes per exam part, within 10 years of aliyah, if Hebrew is not your mother tongue
+  (Ministry of Aliyah page, 2026-10-19) vs 30 minutes per part for open-question exams and 15 for
+  multiple-choice, plus a dictionary, within 10 years (Kol Zchut, 2025-03-02). Reg. 8(b) allows
+  adjustments for olim but fixes no amount.
+- Shown: both in a source note, the ministry's first. Settled `newer_wins`.
+- Affects: `work_license_cpa`.
+
+### WORK-16. Who registers psychologists [V1]
+- Values: the Psychologists' Registration Committee (Psychologists Law secs. 13-15; Ministry of
+  Health criteria PDFs; NBN) vs the Psychologists' Council (Ministry of Aliyah regulated-professions
+  page, 2026-10-19).
+- Shown: the committee, with the other name in `where`. Settled `law_wins`.
+- Affects: `work_license_psychologist`.
+
+### WORK-17. Social workers' registration fee [V1]
+- Values: NIS 303 (registration regulations reg. 8, amounts indexed every 1 May; updated to May
+  2026) vs NIS 280 (gov.il service page, archive copy of 2026-03-14, page updated 2025-10-19; NBN,
+  2026-05-12).
+- Shown: NIS 303, saying some pages still show NIS 280. Settled `law_wins`.
+- Affects: `work_license_social_worker`.
+
+### WORK-18. Social workers: processing time for foreign graduates [V1]
+- Values: about 2-4 weeks for well-known universities, about 4 months for others (NBN,
+  2026-05-12) vs several months, longer if the program is not yet recognized (gov.il service page,
+  2025-10-19).
+- Shown: unchanged. Not settled: no law text; "newer wins" would favor NBN, but the official page
+  is the authority on its own processing. Open in `notes_for_review`.
+- Affects: `work_license_social_worker`.
+
+### WORK-2 update (V1)
+- The physician pass re-read both NBN pages: IMAP says documents not in Hebrew or English are
+  translated into Hebrew and notarized; NBN's Physicians Exam page and the Ministry of Health
+  questionnaire in the NBN nursing checklist say documents not in Hebrew or Arabic are translated
+  by a qualified translator in Israel; the NBN nursing page says Hebrew or English if the originals
+  are in English. Still open: no Ministry of Health text could be read.
 
 ## Per-organization differences (not conflicts)
 

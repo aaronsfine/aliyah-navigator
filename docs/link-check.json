@@ -187,7 +187,32 @@
       "code": 200
     },
     {
+      "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_%D7%94%D7%A2%D7%9D_(%D7%A2%D7%95%D7%A1%D7%A7%D7%99%D7%9D_%D7%91%D7%A1%D7%99%D7%A2%D7%95%D7%93_%D7%91%D7%91%D7%AA%D7%99_%D7%97%D7%95%D7%9C%D7%99%D7%9D)",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%9E%D7%94%D7%A0%D7%93%D7%A1%D7%99%D7%9D_%D7%95%D7%94%D7%90%D7%93%D7%A8%D7%99%D7%9B%D7%9C%D7%99%D7%9D_(%D7%A8%D7%99%D7%A9%D7%95%D7%99_%D7%95%D7%99%D7%99%D7%97%D7%95%D7%93_%D7%A4%D7%A2%D7%95%D7%9C%D7%95%D7%AA)",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%9E%D7%94%D7%A0%D7%93%D7%A1%D7%99%D7%9D_%D7%95%D7%94%D7%90%D7%93%D7%A8%D7%99%D7%9B%D7%9C%D7%99%D7%9D_(%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%91%D7%A4%D7%A0%D7%A7%D7%A1)",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%9E%D7%94%D7%A0%D7%93%D7%A1%D7%99%D7%9D_%D7%95%D7%94%D7%90%D7%93%D7%A8%D7%99%D7%9B%D7%9C%D7%99%D7%9D_(%D7%AA%D7%A0%D7%90%D7%99%D7%9D_%D7%9C%D7%A8%D7%99%D7%A9%D7%95%D7%99)",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A1%D7%93%D7%A8%D7%99%D7%9D_%D7%91%D7%9E%D7%A9%D7%A7_%D7%94%D7%9E%D7%93%D7%99%D7%A0%D7%94_(%D7%94%D7%A0%D7%97%D7%94_%D7%9E%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94)",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A2%D7%95%D7%91%D7%93%D7%99%D7%9D_%D7%94%D7%A1%D7%95%D7%A6%D7%99%D7%90%D7%9C%D7%99%D7%99%D7%9D_(%D7%9B%D7%9C%D7%9C%D7%99%D7%9D_%D7%91%D7%93%D7%91%D7%A8_%D7%93%D7%A8%D7%9B%D7%99_%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%91%D7%A4%D7%A0%D7%A7%D7%A1_%D7%94%D7%A2%D7%95%D7%91%D7%93%D7%99%D7%9D_%D7%94%D7%A1%D7%95%D7%A6%D7%99%D7%90%D7%9C%D7%99%D7%99%D7%9D)",
       "status": "ok",
       "code": 200
     },
@@ -198,6 +223,11 @@
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%AA%D7%A2%D7%91%D7%95%D7%A8%D7%94",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%9C%D7%A9%D7%9B%D7%AA_%D7%A2%D7%95%D7%A8%D7%9B%D7%99_%D7%94%D7%93%D7%99%D7%9F_(%D7%A1%D7%93%D7%A8%D7%99_%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%AA_%D7%91%D7%93%D7%99%D7%A0%D7%99_%D7%9E%D7%93%D7%99%D7%A0%D7%AA_%D7%99%D7%A9%D7%A8%D7%90%D7%9C,_%D7%91%D7%90%D7%AA%D7%99%D7%A7%D7%94_%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%99%D7%AA_%D7%94%D7%97%D7%9C%D7%94_%D7%A2%D7%9C_%D7%A2%D7%95%D7%A8%D7%9B%D7%99_%D7%93%D7%99%D7%9F_%D7%96%D7%A8%D7%99%D7%9D_%D7%95%D7%91%D7%91%D7%97%D7%99%D7%A0%D7%AA_%D7%94%D7%94%D7%A1%D7%9E%D7%9B%D7%94_%D7%9C%D7%A2%D7%A8%D7%99%D7%9B%D7%AA_%D7%93%D7%99%D7%9F)",
       "status": "ok",
       "code": 200
     },
@@ -218,6 +248,11 @@
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%9E%D7%A8%D7%A9%D7%9D_%D7%94%D7%90%D7%95%D7%9B%D7%9C%D7%95%D7%A1%D7%99%D7%9F_(%D7%AA%D7%A7%D7%95%D7%A4%D7%AA_%D7%AA%D7%95%D7%A7%D7%A4%D7%9F_%D7%95%D7%A4%D7%A7%D7%99%D7%A2%D7%AA_%D7%AA%D7%95%D7%A7%D7%A4%D7%9F_%D7%A9%D7%9C_%D7%AA%D7%A2%D7%95%D7%93%D7%95%D7%AA_%D7%96%D7%94%D7%95%D7%AA)",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%A8%D7%95%D7%90%D7%99_%D7%97%D7%A9%D7%91%D7%95%D7%9F",
       "status": "ok",
       "code": 200
     },
@@ -317,14 +352,19 @@
       "code": 429
     },
     {
+      "url": "https://web.archive.org/web/20260314042209/https://www.gov.il/he/service/registration-of-social-workers-new",
+      "status": "blocked",
+      "code": 429
+    },
+    {
       "url": "https://web.archive.org/web/20260316203854id_/https://www.gov.il/BlobFolder/policy/procedure_changes_to_personal_status_married_divorced_widowed/he/2.11.0001.pdf",
       "status": "blocked",
       "code": 429
     },
     {
       "url": "https://web.archive.org/web/20260828162208id_/https://www.gov.il/BlobFolder/policy/piba_policy_127/he/3.3.0001.pdf",
-      "status": "error",
-      "detail": "UND_ERR_CONNECT_TIMEOUT"
+      "status": "blocked",
+      "code": 429
     },
     {
       "url": "https://web.archive.org/web/20261008024008id_/https://www.gov.il/BlobFolder/generalpage/firststeps_guides_tuota/he/SAL_KLITA_eng_WEB.pdf",
@@ -527,6 +567,16 @@
       "code": 200
     },
     {
+      "url": "https://www.gov.il/BlobFolder/guide/licensing-medical-psychology/en/subjects_medical-professions-licensing_files_Psyc-conditions-for-registration-of-overseas-students_abroad_EN.pdf",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.gov.il/BlobFolder/guide/licensing-medical-psychology/he/subjects_medical-professions-licensing_files_Psyc_abroad.pdf",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://www.gov.il/BlobFolder/guide/new-olim-rights-guide/he/ALIYA-TOVA-en.pdf",
       "status": "ok",
       "code": 200
@@ -657,7 +707,17 @@
       "code": 200
     },
     {
+      "url": "https://www.imap.org.il/licensing-process/medical-licensing/",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://www.imap.org.il/wp-content/uploads/2025/11/Document-Checklist_Nursing-19-11-25.pdf",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.imap.org.il/wp-content/uploads/2026/05/Document-Checklist_Physicians_Digital.pdf",
       "status": "ok",
       "code": 200
     },
@@ -668,6 +728,10 @@
     },
     {
       "url": "https://www.israelbar.org.il/article_inner.asp?pgId=448136&catId=4965",
+      "status": "robots_disallowed"
+    },
+    {
+      "url": "https://www.israelbar.org.il/english.asp?catid=4698&menu=2",
       "status": "robots_disallowed"
     },
     {
@@ -811,6 +875,11 @@
       "code": 200
     },
     {
+      "url": "https://www.kolzchut.org.il/he/%D7%94%D7%AA%D7%90%D7%9E%D7%95%D7%AA_%D7%91%D7%91%D7%97%D7%99%D7%A0%D7%AA_%D7%9E%D7%95%D7%A2%D7%A6%D7%AA_%D7%A8%D7%95%D7%90%D7%99_%D7%94%D7%97%D7%A9%D7%91%D7%95%D7%9F",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://www.kolzchut.org.il/he/%D7%94%D7%AA%D7%90%D7%9E%D7%95%D7%AA_%D7%9C%D7%AA%D7%9C%D7%9E%D7%99%D7%93%D7%99%D7%9D_%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D_%D7%91%D7%9E%D7%91%D7%97%D7%A0%D7%99_%D7%94%D7%9E%D7%99%D7%A6%22%D7%91",
       "status": "ok",
       "code": 200
@@ -837,6 +906,11 @@
     },
     {
       "url": "https://www.kolzchut.org.il/he/%D7%9E%D7%91%D7%97%D7%9F_%D7%A0%D7%94%D7%99%D7%92%D7%94_%D7%9E%D7%A2%D7%A9%D7%99_(%D7%98%D7%A1%D7%98)_%D7%9C%D7%A8%D7%9B%D7%91_%D7%A4%D7%A8%D7%98%D7%99",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.kolzchut.org.il/he/%D7%9E%D7%99%D7%93%D7%A2_%D7%9E%D7%A7%D7%95%D7%95%D7%9F_%D7%A2%D7%9C_%D7%94%D7%9C%D7%99%D7%9A_%D7%A7%D7%91%D7%9C%D7%AA_%D7%94%D7%A8%D7%99%D7%A9%D7%99%D7%95%D7%9F_%D7%9C%D7%A2%D7%99%D7%A1%D7%95%D7%A7_%D7%91%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%95%D7%AA_%D7%A9%D7%95%D7%A0%D7%99%D7%9D_%D7%91%D7%90%D7%AA%D7%A8_%D7%9E%D7%A9%D7%A8%D7%93_%D7%94%D7%A2%D7%9C%D7%99%D7%99%D7%94_%D7%95%D7%94%D7%A7%D7%9C%D7%99%D7%98%D7%94",
       "status": "ok",
       "code": 200
     },

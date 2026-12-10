@@ -1,6 +1,7 @@
 # Facts from docs/research/work.md (work_license_lawyer F1-F5). Conflicts C4 (who recognises a
 # foreign law degree) and C5 (final-exam exemption): the Bar Association Law wins for what is shown.
 # C1.3: docs/research/gov-il-pass-2.md (S11, Ministry of Aliyah regulated-professions page, 2026-10-19).
+# V1: docs/research/verification/lawyer-cpa.md (law re-read: s.25G, 35(b), 38(a), 98F; exam regulations).
 id: work_license_lawyer
 title: { en: "Qualify for the Israel Bar" }
 category: work
@@ -8,8 +9,8 @@ summary: { en: "To practice law in Israel you must be admitted to the Israel Bar
 steps:
   - { en: "Check that your legal education counts: either your foreign institution is recognized by an official appointed by the Minister of Justice (recognition of foreign law degrees has moved to the Ministry of Justice; older Bar and NBN pages still name the Hebrew University), or you are licensed abroad and have practiced for at least 2 years." }
   - { en: "Open a file with the Israel Bar." }
-  - { en: "Sit the Dinei Yisrael exams, held twice a year: new olim take 9 exams, legal Hebrew and 8 law subjects. Passing 6 of the 8 in Hebrew exempts you from legal Hebrew. With less than 2 years' practice abroad, pass legal Hebrew and 6 of the 8 law exams before you start your internship. With 2 or more years, pass legal Hebrew first and the rest during the internship." }
-  - { en: "Do the internship: 12 months. The Bar may shorten it for practice abroad, to no less than 6 months: the Bar Association Law allows this from 2 years of practice; the Ministry of Aliyah's page (citing the 2024 amendment) says from 4 years. Ask the Bar which applies to you." }
+  - { en: "Sit the Dinei Yisrael exams, held twice a year: new olim take 9 exams, legal Hebrew and 8 law subjects. The Bar can exempt you from a subject if the law you studied or practiced is similar to Israeli law. Passing 6 of the 8 in Hebrew exempts you from legal Hebrew. With less than 2 years' practice abroad, pass legal Hebrew and 6 of the 8 law exams before you start your internship. With 2 or more years, pass legal Hebrew first and the rest during the internship. You must pass them all before the final bar exam." }
+  - { en: "Do the internship: 12 months. The Bar may shorten it, to no less than 6 months, if you were licensed abroad and practiced law (or served as a judge) there for at least 2 years, or if you practiced law abroad for at least 4 years without a license, as that country allows, and the Bar recognizes that experience." }
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
@@ -28,12 +29,11 @@ where:
   office: { en: "The Israel Bar" }
 notes_if:
   - when: true
-    text: { en: "Final bar exam exemption: if you were licensed abroad and worked for 5 or more years as a lawyer or judge (or 7 or more years in other recognized legal work), you are exempt from the final exam, on condition that you start your internship within 10 years of aliyah (the law and the Ministry of Aliyah). NBN mentions only the 5 years, not the 10-year condition, so start your internship in time." }
-  - source_note: true
-    when: true
-    text: { en: "The Ministry of Aliyah says that with 7 or more years of practice abroad you are exempt from the bar exams and may register as a foreign lawyer. Ask the Bar." }
+    text: { en: "Final bar exam exemption: if you were licensed abroad and worked there for 5 or more years as a lawyer or judge, or practiced law abroad for 7 or more years without a license and the Bar recognizes that experience, you are exempt from the final exam, on condition that you start your internship within 10 years of aliyah (the law and the Ministry of Aliyah). NBN mentions only the 5 years, not the 10-year condition, so start your internship in time. You still take the Dinei Yisrael exams, except any the Bar exempts you from." }
   - when: true
-    text: { en: "If you made aliyah within 7 years before an exam, you can ask for adjustments: extra time and a paper (non-legal) dictionary. Send the Bar's request form with a copy of your oleh certificate before registration for the exam closes." }
+    text: { en: "Registering as a foreign lawyer is a separate route: it lets you advise only on foreign law, not practice Israeli law. It needs a valid license from abroad and 5 years' practice there just before you apply (or 7 years of practice the Bar recognizes, without a license), a pass in the Bar's ethics exam for foreign lawyers, and insurance or another guarantee." }
+  - when: true
+    text: { en: "If you made aliyah within 7 years before the final bar exam, you can ask for adjustments to it: extra time and a paper (non-legal) dictionary. Email the Bar's request form with a copy of your oleh certificate to the Bar's interns department before registration for the exam closes." }
 verification: unverified
 verified_by: null
 last_verified: null
@@ -54,7 +54,24 @@ sources:
     kind: law
     language: he
     last_updated: 2026-08-25
-    fetched: 2026-12-09
+    fetched: 2026-12-10
+  - id: bar_exam_regulations
+    # Made by the Minister of Justice (not the Knesset): a separate publisher from the law.
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%9C%D7%A9%D7%9B%D7%AA_%D7%A2%D7%95%D7%A8%D7%9B%D7%99_%D7%94%D7%93%D7%99%D7%9F_(%D7%A1%D7%93%D7%A8%D7%99_%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%AA_%D7%91%D7%93%D7%99%D7%A0%D7%99_%D7%9E%D7%93%D7%99%D7%A0%D7%AA_%D7%99%D7%A9%D7%A8%D7%90%D7%9C,_%D7%91%D7%90%D7%AA%D7%99%D7%A7%D7%94_%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%99%D7%AA_%D7%94%D7%97%D7%9C%D7%94_%D7%A2%D7%9C_%D7%A2%D7%95%D7%A8%D7%9B%D7%99_%D7%93%D7%99%D7%9F_%D7%96%D7%A8%D7%99%D7%9D_%D7%95%D7%91%D7%91%D7%97%D7%99%D7%A0%D7%AA_%D7%94%D7%94%D7%A1%D7%9E%D7%9B%D7%94_%D7%9C%D7%A2%D7%A8%D7%99%D7%9B%D7%AA_%D7%93%D7%99%D7%9F)"
+    title: "תקנות לשכת עורכי הדין (סדרי בחינות בדיני מדינת ישראל, באתיקה מקצועית החלה על עורכי דין זרים ובבחינת ההסמכה לעריכת דין), התשכ\"ג-1962, regs. 1, 4, 6"
+    publisher: gov_justice
+    kind: law
+    language: he
+    last_updated: 2026-10-08
+    fetched: 2026-12-10
+  - id: bar_foreign_lawyers_en
+    url: "https://www.israelbar.org.il/english.asp?catid=4698&menu=2"
+    title: "Foreign Lawyers Registration"
+    publisher: israel_bar
+    kind: official
+    language: en
+    last_updated: null
+    fetched: 2026-12-10
   - id: bar_olim_file_procedure
     url: "https://www.israelbar.org.il/article_inner.asp?pgId=448136&catId=4965"
     title: "נוהל פתיחת תיק לבוגר משפטים/עורך דין מחו\"ל"
@@ -62,7 +79,7 @@ sources:
     kind: official
     language: he
     last_updated: 2023-09-27
-    fetched: 2026-12-09
+    fetched: 2026-12-10
   - id: bar_exam_adjustments
     url: "https://www.israelbar.biz/mitmachim_tochen/bchinot/hatamot_lebchinot/"
     title: "התאמות לבחינות"
@@ -70,7 +87,7 @@ sources:
     kind: official
     language: he
     last_updated: null
-    fetched: 2026-12-09
+    fetched: 2026-12-10
   - id: kz_bar_exam_adjustments
     url: "https://www.kolzchut.org.il/he/%D7%94%D7%AA%D7%90%D7%9E%D7%95%D7%AA_%D7%91%D7%91%D7%97%D7%99%D7%A0%D7%95%D7%AA_%D7%94%D7%94%D7%A1%D7%9E%D7%9B%D7%94_%D7%A9%D7%9C_%D7%9C%D7%A9%D7%9B%D7%AA_%D7%A2%D7%95%D7%A8%D7%9B%D7%99_%D7%94%D7%93%D7%99%D7%9F_%D7%9C%D7%A0%D7%91%D7%97%D7%A0%D7%99%D7%9D_%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D"
     title: "התאמות בבחינות ההסמכה של לשכת עורכי הדין לנבחנים עולים חדשים"
@@ -78,7 +95,7 @@ sources:
     kind: kol_zchut
     language: he
     last_updated: 2026-08-31
-    fetched: 2026-12-09
+    fetched: 2026-12-10
   - id: nbn_lawyer
     url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/law-government-nonprofit/working-as-a-lawyer-in-israel/"
     title: "Working as a Lawyer in Israel"
@@ -90,10 +107,10 @@ sources:
 fact_sources:
   applies_if: [bar_association_law, gov_aliyah_regulated_professions, bar_olim_file_procedure, nbn_lawyer]
   timing: [bar_association_law, gov_aliyah_regulated_professions]
-  steps: [bar_association_law, gov_aliyah_regulated_professions, bar_olim_file_procedure, nbn_lawyer]
+  steps: [bar_association_law, bar_exam_regulations, gov_aliyah_regulated_professions, bar_olim_file_procedure, nbn_lawyer]
   documents: [bar_olim_file_procedure, nbn_lawyer]
-  where: [bar_olim_file_procedure, nbn_lawyer]
-  notes_if: [bar_association_law, gov_aliyah_regulated_professions, nbn_lawyer, kz_bar_exam_adjustments, bar_exam_adjustments]
+  where: [bar_association_law, bar_olim_file_procedure, nbn_lawyer]
+  notes_if: [bar_association_law, gov_aliyah_regulated_professions, bar_foreign_lawyers_en, nbn_lawyer, kz_bar_exam_adjustments, bar_exam_adjustments]
 notes_for_review:
   - fact: applies_if
     resolved: true
@@ -106,17 +123,7 @@ notes_for_review:
       - { value: "the Hebrew University's foreign-degree unit", source: bar_olim_file_procedure }
       - { value: "recognized by the Hebrew University law faculty", source: nbn_lawyer }
   - fact: steps
-    resolved: true
-    rule: law_wins
-    shown_in: steps
-    issue: "sources disagree (WORK-10): how much practice abroad lets the Bar shorten the internship. The law text is shown first; both are given, with advice to ask"
-    values:
-      - { value: "2+ years of practice abroad; not under 6 months (s.35, revision 2026-08-25)", source: bar_association_law }
-      - { value: "4+ years of practice abroad (2024 amendment 44); not under 6 months", source: gov_aliyah_regulated_professions }
-  - fact: steps
-    issue: "single source: the 9 exams and the legal-Hebrew exemption after passing 6 of 8 in Hebrew are the Ministry of Aliyah page only"
-  - fact: notes_if
-    issue: "single source: the 7-year exemption from the bar exams and registration as a foreign lawyer are the Ministry of Aliyah page only"
+    issue: "single publisher: the exemption from the legal-Hebrew exam after passing 6 of the 8 law exams in Hebrew is on the Ministry of Aliyah page only. The Bar's rules on proving Hebrew (Hebrew bagrut or the Hebrew exam, or another way the Bar allows for special reasons) do not name it. The 9 exams themselves are confirmed (8 subjects in exam regulation 4, legal Hebrew in the Bar's procedure, all 9 on the Ministry page)"
   - fact: notes_if
     resolved: true
     rule: law_wins
@@ -128,3 +135,5 @@ notes_for_review:
       - { value: "5 years' practice abroad exempts from the final exam; no 10-year condition mentioned", source: nbn_lawyer }
   - fact: timing
     issue: "the law counts the 10 years from aliyah (the status date); we count from the arrival date"
+  - fact: notes_if
+    issue: "single publisher: the 7-year window for exam adjustments and the kinds of adjustment (extra time, a non-legal paper dictionary) are on Kol Zchut only. The Bar's adjustments page only links its guidelines PDF (barexam_guidelines_july26.pdf), whose text could not be extracted (no text layer usable by our tools); the page itself confirms only the request form and the email to the interns department"

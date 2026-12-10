@@ -1,14 +1,16 @@
 # Facts from docs/research/work.md (work_license_psychologist F1-F4).
 # C1.3: docs/research/gov-il-pass-2.md (S11, Ministry of Aliyah regulated-professions page, 2026-10-19).
+# V1: docs/research/verification/psychologist-social-worker.md (Ministry of Health registration
+# committee criteria PDFs; the law re-read; where follows the law).
 id: work_license_psychologist
 title: { en: "Register as a psychologist" }
 category: work
 summary: { en: "To work as a psychologist in Israel you must be listed in the Register of Psychologists (Pinkas HaPsychologim); you apply through the Ministry of Health. Registration is open to Israeli citizens and residents with a master's degree (or higher) in psychology that the registration committee finds equivalent to an Israeli one." }
 steps:
-  - { en: "Check your degree: you need an MA or higher in psychology. If the committee finds your foreign MA slightly short, it can set extra studies, which you must finish within 3 years." }
+  - { en: "Check your degrees: you need a BA in psychology and an MA or higher in psychology. If the committee finds your foreign MA slightly short, it can set extra studies, which you must finish within 3 years." }
   - { en: "Prepare the Ministry of Health questionnaire, your ID (your passport before aliyah), passport photos, your BA and MA or PhD diplomas, detailed transcripts with hours or credits, course syllabi and a CV. If your doctorate is in psychology, add a confirmation that it was done in a school of psychology." }
   - { en: "Ask your licensing board abroad to send a certificate of good standing directly to the Ministry of Health." }
-  - { en: "Apply to the Psychologists' Council at the Ministry of Health. Its licensing unit checks your degree itself, so you can apply even before a degree-equivalence decision comes through." }
+  - { en: "Apply to the Psychologists' Registration Committee at the Ministry of Health. It checks your degree itself, so you can apply even before a degree-equivalence decision comes through." }
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
@@ -22,10 +24,10 @@ timing:
 requires: []
 documents: [doc_foreign_degree_verified_copies, doc_foreign_license_good_standing]
 where:
-  office: { en: "Ministry of Health: the Psychologists' Council (licensing unit)" }
+  office: { en: "Ministry of Health: the Psychologists' Registration Committee (one Ministry of Aliyah page names the Psychologists' Council instead; the law gives registration to the committee)" }
 notes_if:
   - when: true
-    text: { en: "Only a specialist psychologist may give psychotherapy. With a foreign BA only, you may work only under supervision." }
+    text: { en: "As a psychologist, you may give psychotherapy only once you are registered as a specialist. With a foreign BA only, you may work only under supervision." }
 verification: unverified
 verified_by: null
 last_verified: null
@@ -41,12 +43,30 @@ sources:
     fetched: 2026-12-09
   - id: psychologists_law
     url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A4%D7%A1%D7%99%D7%9B%D7%95%D7%9C%D7%95%D7%92%D7%99%D7%9D"
-    title: "Psychologists Law 1977, secs. 2, 9, 15"
+    title: "Psychologists Law 1977, secs. 2, 9, 12-15"
     publisher: knesset
     kind: law
     language: he
     last_updated: 2026-10-22
-    fetched: 2026-12-09
+    fetched: 2026-12-10
+  - id: moh_psy_abroad_conditions_he
+    url: "https://www.gov.il/BlobFolder/guide/licensing-medical-psychology/he/subjects_medical-professions-licensing_files_Psyc_abroad.pdf"
+    title: "תנאים לרישום בפנקס הפסיכולוגים לתלמידים שלמדו בחו\"ל (Psychologists' Registration Committee)"
+    publisher: gov_health
+    kind: official
+    language: he
+    last_updated: 2021-04-12
+    fetched: 2026-12-10
+    translation_url: "https://www.gov.il/BlobFolder/guide/licensing-medical-psychology/en/subjects_medical-professions-licensing_files_Psyc-conditions-for-registration-of-overseas-students_abroad_EN.pdf"
+  - id: moh_psy_abroad_conditions_en
+    url: "https://www.gov.il/BlobFolder/guide/licensing-medical-psychology/en/subjects_medical-professions-licensing_files_Psyc-conditions-for-registration-of-overseas-students_abroad_EN.pdf"
+    title: "Conditions for registration in the Registry of Psychologists for students who studied overseas"
+    publisher: gov_health
+    kind: official
+    language: en
+    last_updated: 2024-04-02
+    fetched: 2026-12-10
+    translation_url: "https://www.gov.il/BlobFolder/guide/licensing-medical-psychology/he/subjects_medical-professions-licensing_files_Psyc_abroad.pdf"
   - id: nbn_psychology_licensing
     url: "https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/psychology/licensing-overview-psy/"
     title: "Psychology Licensing Overview"
@@ -54,20 +74,28 @@ sources:
     kind: organization
     language: en
     last_updated: 2026-06-29
-    fetched: 2026-12-09
+    fetched: 2026-12-10
 fact_sources:
-  applies_if: [psychologists_law, nbn_psychology_licensing]
+  applies_if: [psychologists_law, moh_psy_abroad_conditions_he, moh_psy_abroad_conditions_en, nbn_psychology_licensing]
   timing: [nbn_psychology_licensing]
-  steps: [psychologists_law, gov_aliyah_regulated_professions, nbn_psychology_licensing]
+  steps: [psychologists_law, moh_psy_abroad_conditions_he, moh_psy_abroad_conditions_en, gov_aliyah_regulated_professions, nbn_psychology_licensing]
   documents: [nbn_psychology_licensing]
-  where: [gov_aliyah_regulated_professions, nbn_psychology_licensing]
+  where: [psychologists_law, moh_psy_abroad_conditions_he, nbn_psychology_licensing, gov_aliyah_regulated_professions]
   notes_if: [psychologists_law]
 notes_for_review:
   - fact: timing
-    issue: "single source (NBN): start up to a year before aliyah, a recommendation; the window end at arrival is our placement"
+    issue: "single source (NBN): start up to a year before aliyah, a recommendation; the window end at arrival is our placement. The law (sec. 15) registers only Israeli citizens or residents, so registration itself comes after aliyah; no source gives a window"
   - fact: steps
-    issue: "the document list and the good-standing letter are NBN only (Ministry of Health psychology pages unfetchable); the 3-year rule is in the law"
+    issue: "the document list (step 2) and the good-standing letter sent directly by the board (step 3) are NBN only; the Ministry of Health guide page (gov.il/he/pages/licensing-medical-psychology) answers 403 and has no archive copy. Steps 1 and 4 rest on the law, the Ministry of Health criteria PDFs and the Ministry of Aliyah page"
   - fact: documents
-    issue: "single source (NBN)"
+    issue: "single source (NBN, English): no Hebrew official document list fetched"
   - fact: notes_if
-    issue: "single source: the law (secs. 2, 9) only; no second publisher read on this point"
+    issue: "single source: the law (secs. 2(b), 9(b)) only; NBN's specialist page and licensing page do not say who may give psychotherapy (NBN says psychotherapy as such is not a licensed profession, which is about non-psychologists)"
+  - fact: where
+    resolved: true
+    rule: law_wins
+    shown_in: where
+    issue: "who registers psychologists: the law (sec. 13-15), the Ministry of Health criteria PDFs and NBN name the registration committee; the Ministry of Aliyah page (as read in gov-il-pass-2) names the Psychologists' Council. The law is followed"
+    values:
+      - { value: "the Psychologists' Registration Committee (Ministry of Health)", source: psychologists_law }
+      - { value: "the Psychologists' Council (Ministry of Health)", source: gov_aliyah_regulated_professions }

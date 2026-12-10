@@ -28,6 +28,25 @@ decision. Each entry: the item, what blocks it, what was tried, what is needed.
 - **Needed from the owner:** the Hebrew name on the page, or a choice of label. The map shows both names;
   Q1 will use "Sports coach or instructor" until then.
 
+### V1: timing windows that no source gives (owner decision)
+
+- **Item:** V1 (verification passes on the eight professions).
+- **What blocks `source_checked`:** none of the nine licensing tasks can reach it, partly because
+  their timing windows (e.g. -365 to 365 days from arrival, or 0 to 365) are our own placement.
+  No source gives a time for opening a licensing file, and timing is a hard fact under the rules.
+- **What was tried:** every licensing source the passes could read (laws and regulations on
+  Wikisource, ministry PDFs, NBN, Kol Zchut). Notes per profession in `docs/research/verification/`.
+- **What is needed:** a decision on how to treat a placement window that no source gives (for
+  example, allow it when the task has no deadline and the note says it is a suggestion), or leave
+  these tasks unverified.
+
+### V1: lawyers, 10 years counted from aliyah (owner decision)
+
+- The Bar Association Law counts the 10 years for the foreign-law route from aliyah; the app
+  anchors the step on the arrival date. These are the same for most olim but not for people who
+  changed status in Israel. Decide whether to keep the arrival anchor with a note, or leave it
+  open (it is an open note on `work_license_lawyer`).
+
 ## Blocked items
 
 None.
