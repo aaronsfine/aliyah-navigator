@@ -95,23 +95,12 @@
 
 1. M1: scaffold, content schemas, validator. Done.
 2. M2: engine (selection, might apply, scheduling, ordering, phases) and `npm run demo`. Done.
-3. M3: UI MVP. Questionnaire with Skip on optional questions, privacy statement, grouped
-   checklist, progress in localStorage, "Clear my data", print view.
-   Verification is a small neutral label, not a warning badge: "Based on N sources · last
-   checked DATE", with a details view listing the sources and any review notes. Conflicts and
-   estimated dates get a clear but calm note.
-   "Already here" mode: for a task whose window has passed, ask "Did you do this?" (yes / no /
-   not sure) instead of showing OVERDUE. Yes marks it done; no turns it into a "you may have
-   missed this" item with what to do now; not sure keeps it open. Only tasks that still
-   matter now appear as urgent. Done, awaiting review (`web/`, `src/app/`, `npm run ui-smoke`).
+3. M3: UI MVP. Done, awaiting review (`web/`, `src/app/`, `npm run ui-smoke`).
 4. M4: polish and trust. Deploy: done, awaiting review (GitHub Pages via
    `.github/workflows/deploy.yml`: validate, typecheck, test, ui-smoke, build; "Report a problem
    with this step" links to a pre-filled GitHub issue; About page at `#about`). Still to do:
    ICS export, accessibility, mobile, Hebrew/RTL.
-- B1: beta polish before sharing. Done: phases by when a step is due (and "Open
-  for a year or more"), rough spans over 60 days, "mark all as done", `priority_if` (army steps
-  optional when not drafted), collapsed Source notes (`source_note`), past-date check
-  (`historical_dates`), question 1 wording, American spelling, ui-smoke at a phone size.
+- B1: beta polish before sharing. Done.
   B1.1 (small fixes): done, awaiting review. No TODO in reader text (validate error), "Handled,
   or didn't need it?" for passed Optional and `information_only` steps, Source notes in plain
   words (`plainSourceNotes`; the reviewers' issue text is never shown), steps sorted by start date
@@ -138,10 +127,6 @@ npm run ui-smoke         # build, then drive the app in headless Chromium (fixed
 
 ## Layout
 
-- `content/` YAML content (questions, tasks, documents), validated against `schema/`.
-- `src/content/` types, content validator, rule checker, answer validator.
-- `src/engine/` rule evaluation (applies / might apply), scheduling, checklist, explanations.
-- `scripts/` CLIs (`validate-content.ts`, `demo.ts`). `personas/` demo answer sets for `content/`.
 - `src/app/` the web app's pure parts: stored state, "already here" plan, questionnaire, renderer
   (HTML strings, escaped by the `html` template tag). `web/` the browser entry (`main.ts`), page and styles.
   `vite.config.ts` bundles validated `content/` at build time: the app makes no network requests.
