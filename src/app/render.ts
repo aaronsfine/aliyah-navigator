@@ -308,7 +308,7 @@ function itemCard(p: PlannedItem, ctx: Ctx): Html {
         ? html`<input type="checkbox" id="done-${t.id}" data-action="toggle-done" data-id="${t.id}" ${i.completedOn || finished ? html`checked` : null}
             aria-label="Done: ${t.title.en}">`
         : null}
-      <h3>${t.title.en}</h3>
+      <h3 tabindex="-1">${t.title.en}</h3>
     </div>
     ${tags.length ? html`<p class="tags">${tags.map((x) => html`<span class="tag">${x}</span>`)}</p>` : null}
     <p class="when"><strong>${timing.kind}:</strong> ${timing.when}${timing.estimated ? " (estimated)" : ""}

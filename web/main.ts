@@ -81,6 +81,47 @@ function render(opts: { newScreen: boolean; focus?: string } = { newScreen: true
   }
 }
 
+/** The step's own control: its review button, its checkbox, or (if neither) its title. */
+function stepControl(liId: string): HTMLElement | null {
+  const li = app.querySelector<HTMLElement>(`#${CSS.escape(liId)}`);
+  return li?.querySelector<HTMLElement>("button[data-action^='review-'], input[data-action='toggle-done']") ?? li?.querySelector<HTMLElement>("h3") ?? null;
+}
+
+/** Where a step sits before a change: its list item, its neighbors and its section. */
+interface StepPlace {
+  liId: string | null;
+  nextId: string | null;
+  prevId: string | null;
+  section: string | null;
+}
+
+const sectionKey = (el: Element | null | undefined): string | null => {
+  const sec = el?.closest("section");
+  return sec ? sec.getAttribute("aria-labelledby") || sec.className || null : null;
+};
+
+function stepPlace(from: Element): StepPlace {
+  const li = from.closest<HTMLElement>("li.item");
+  const sib = (x: Element | null | undefined) => (x?.classList.contains("item") ? (x as HTMLElement).id : null);
+  return { liId: li?.id || null, nextId: sib(li?.nextElementSibling), prevId: sib(li?.previousElementSibling), section: sectionKey(li) };
+}
+
+/**
+ * Where focus goes after a step changed in place, without moving the page: the step itself if it
+ * is still in the same section; otherwise the step that took its place in that list, or the one
+ * before it; otherwise the page heading. A step that moved (into the Done list, or back out of
+ * it) may now be far away, so focus never follows it. render() keeps the scroll position, and
+ * preventScroll keeps focus from moving the page.
+ */
+function keepFocus(place: StepPlace): void {
+  const inPlace = (liId: string | null) => {
+    const el = liId ? stepControl(liId) : null;
+    return el && !el.closest("details:not([open])") && sectionKey(el) === place.section ? el : null;
+  };
+  const target = inPlace(place.liId) ?? inPlace(place.nextId) ?? inPlace(place.prevId) ?? app.querySelector<HTMLElement>("h1");
+  target?.focus({ preventScroll: true });
+}
+
 function go(next: Screen): void {
   screen = next;
   if (next.name === "question") state = { ...state, currentQuestion: next.id };
@@ -155,9 +196,11 @@ app.addEventListener("change", (e) => {
   }
   if (el.dataset.action === "toggle-done") {
     const id = el.dataset.id!;
+    const place = stepPlace(el);
     state = el.checked ? markDone(state, id, today) : markNotDone(state, id);
     save();
     render({ newScreen: false });
+    keepFocus(place);
   }
 });
 
@@ -165,6 +208,7 @@ app.addEventListener("click", (e) => {
   const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("button[data-action]");
   if (!btn) return;
   const { action, id } = btn.dataset;
+  const place = stepPlace(btn);
   switch (action) {
     case "start": {
       const first = state.currentQuestion ?? nextQuestion(content.questions, state.answers, today, null)?.id;
@@ -255,6 +299,8 @@ app.addEventListener("click", (e) => {
   }
   save();
   render({ newScreen: false });
+  // Keep focus near the step just answered, without moving the page.
+  keepFocus(place);
 });
 
 // Print: open the steps and the done list so the printout has them, then restore. The source

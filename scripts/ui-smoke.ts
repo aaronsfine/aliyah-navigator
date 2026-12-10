@@ -8,7 +8,8 @@
 // the real date. Answers are synthetic.
 
 import { build, preview } from "vite";
-import { chromium } from "playwright";
+import { chromium, type Page } from "playwright";
+import { AxeBuilder } from "@axe-core/playwright";
 
 const TODAY = new Date("2026-12-09T10:00:00");
 const ARRIVAL = "2026-09-01"; // three months before TODAY: early windows have passed
@@ -20,7 +21,7 @@ const check = (ok: boolean, what: string) => {
   if (!ok) failures.push(`[${size}] ${what}`);
 };
 const VIEWPORTS = [
-  { name: "desktop", width: 900, height: 1200 },
+  { name: "desktop", width: 1280, height: 900 }, // the widths of npm run ui-personas
   { name: "phone", width: 390, height: 844 },
 ];
 
@@ -38,6 +39,7 @@ try {
   for (const vp of VIEWPORTS) {
     size = `${vp.name} ${vp.width}x${vp.height}`;
     await flow(vp);
+    await keyboardFlow(vp);
   }
 } finally {
   await browser.close();
@@ -47,10 +49,44 @@ try {
 console.log(failures.length ? `\nFAILED: ${failures.length} check(s)` : "\nUI smoke test passed.");
 process.exit(failures.length ? 1 : 0);
 
+/**
+ * axe-core (WCAG 2.0-2.2 A and AA rules) on the current screen, in light and in dark mode. The app
+ * has no dark theme yet, so dark mode shows the same light page; the dark runs guard a future one.
+ */
+async function axe(page: Page, where: string): Promise<void> {
+  for (const scheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"]).analyze();
+    const found = r.violations.map((v) => `${v.id} (${v.nodes.length}: ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(" | ")})`);
+    check(found.length === 0, `axe finds no problems on ${where}, ${scheme} mode${found.length ? `: ${found.join("; ")}` : ""}`);
+  }
+  await page.emulateMedia({ colorScheme: "light" });
+}
+
+/** WCAG contrast ratio of the first match's text color against its nearest opaque background. */
+async function contrastOf(page: Page, selector: string): Promise<number> {
+  return page.locator(selector).first().evaluate((el) => {
+    const rgb = (c: string) => (c.match(/[\d.]+/g) ?? ["0", "0", "0"]).slice(0, 3).map(Number);
+    const lum = ([r, g, b]: number[]) => {
+      const f = (v: number) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+      return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+    };
+    let bg = "rgb(255, 255, 255)";
+    for (let n: Element | null = el; n; n = n.parentElement) {
+      const c = getComputedStyle(n).backgroundColor;
+      if (c && c !== "transparent" && !c.startsWith("rgba(0, 0, 0, 0")) { bg = c; break; }
+    }
+    const [a, b] = [lum(rgb(getComputedStyle(el).color)), lum(rgb(bg))].sort((x, y) => y - x);
+    return (a + 0.05) / (b + 0.05);
+  });
+}
+
 async function flow(vp: { width: number; height: number }): Promise<void> {
   // A new page is a new browser context: nothing stored from the other run.
-  const page = await browser.newPage({ viewport: { width: vp.width, height: vp.height } });
+  const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
+  const page = await context.newPage();
   const fitsWidth = () => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
+  await page.addInitScript("window.__name = (f) => f;"); // tsx's helper, for page.evaluate
   await page.clock.setFixedTime(TODAY);
   const foreign: string[] = [];
   const errors: string[] = [];
@@ -74,6 +110,7 @@ async function flow(vp: { width: number; height: number }): Promise<void> {
     const qid = await form.getAttribute("data-q");
     const submit = () => page.click("#question-form button[type=submit]");
     if (qid === "arrival_date") {
+      await axe(page, "a question");
       check((await page.locator("#question-form").textContent())!.includes("When did you arrive, or when do you plan to?"), "question 1 reads right for people already here");
       check(await fitsWidth(), "a question fits the screen width");
       await page.click("#question-form button[type=submit]"); // nothing entered: an error, no crash
@@ -122,6 +159,19 @@ async function flow(vp: { width: number; height: number }): Promise<void> {
   const notesText = (await notes.evaluateAll((ds) => ds.map((d) => d.textContent ?? "").join("\n")));
   check(/We follow the law\./.test(notesText) && !/\b[A-Z]{2,9}-\d+\b|(law|newer) wins|TODO/.test(notesText), "Source notes are in plain words");
   check(!/TODO/.test(await body()), "no TODO anywhere on the page");
+  await axe(page, "the checklist");
+  // The verification label and the Source notes summary are small muted text: check them directly.
+  for (const scheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    for (const sel of ["details.verification > summary", "details.source-notes > summary"]) {
+      const ratio = await contrastOf(page, sel);
+      check(ratio >= 4.5, `${sel} has text contrast of at least 4.5:1 in ${scheme} mode (${ratio.toFixed(2)})`);
+    }
+  }
+  await page.emulateMedia({ colorScheme: "light" });
+  await notes.first().locator("summary").click();
+  await axe(page, "the checklist with Source notes open");
+  await notes.first().locator("summary").click();
 
   const review = page.locator("section[aria-labelledby=sec-review] li.item");
   // Optional and information-only steps ask "Handled, or didn't need it?" instead (B1.1).
@@ -134,7 +184,12 @@ async function flow(vp: { width: number; height: number }): Promise<void> {
   const ids: string[] = [];
   for (let k = 0; k < Math.min(3, await asked.count()); k++) ids.push((await asked.nth(k).getAttribute("id"))!);
   check(ids.length === 3, "passed windows are asked about (Did you already do these?)");
-  await page.click(`[id="${ids[0]}"] [data-action=review-yes]`);
+  const yesButton = page.locator(`[id="${ids[0]}"] [data-action=review-yes]`);
+  await yesButton.scrollIntoViewIfNeeded();
+  const yBefore = await page.evaluate(() => window.scrollY);
+  await yesButton.click();
+  const yMoved = (await page.evaluate(() => window.scrollY)) - yBefore;
+  check(Math.abs(yMoved) < vp.height / 2, `clicking Yes keeps the page in place (moved ${yMoved}px)`);
   await page.click(`[id="${ids[1]}"] [data-action=review-no]`);
   await page.click(`[id="${ids[2]}"] [data-action=review-not-sure]`);
   check((await page.locator(`section.done-list [id="${ids[0]}"]`).count()) === 1, "yes moves it to Done");
@@ -166,6 +221,7 @@ async function flow(vp: { width: number; height: number }): Promise<void> {
       /Not official/.test(await body()) && /How sources and verification work/.test(await body()),
     "About page opens from the footer",
   );
+  await axe(page, "the About page");
   await page.goBack();
   check(
     (await shown("section.about", "detached")) && (await shown(".checklist")) && new URL(page.url()).hash !== "#about",
@@ -185,5 +241,209 @@ async function flow(vp: { width: number; height: number }): Promise<void> {
 
   check(foreign.length === 0, `no requests to other sites${foreign.length ? `: ${foreign.join(", ")}` : ""}`);
   check(errors.length === 0, `no errors in the page${errors.length ? `: ${errors.join("; ")}` : ""}`);
-  await page.close();
+  await context.close();
+}
+
+/**
+ * A1: the main flow with the keyboard only (Tab, Shift+Tab, Enter, Space, arrows, and typing in
+ * the date and year fields). Every element that gets focus must show a visible focus ring (an
+ * outline of at least 2px with 3:1 contrast against the page), Tab must follow reading order, and
+ * after each screen change focus must be on the new screen's heading.
+ */
+async function keyboardFlow(vp: { width: number; height: number }): Promise<void> {
+  const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
+  const page = await context.newPage();
+  // tsx names functions with a __name helper; functions sent to page.evaluate need it in the page.
+  await page.addInitScript("window.__name = (f) => f;");
+  await page.clock.setFixedTime(TODAY);
+  page.on("dialog", (d) => void d.accept());
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  const problems = new Set<string>();
+
+  /** Facts about the focused element: a selector-ish label, its focus ring, its place in the page. */
+  const focused = () =>
+    page.evaluate(() => {
+      const el = document.activeElement as HTMLElement | null;
+      if (!el || el === document.body) return null;
+      const w = window as unknown as { __lastFocus?: Element };
+      // Moving between the parts of one field (a date's month, day and year) stays on one element.
+      // Tab from the last element wraps to the first one: that is not a step backwards.
+      const tabbable = [...document.querySelectorAll<HTMLElement>("a[href], button, input, summary, select, textarea, [tabindex]:not([tabindex='-1'])")]
+        .filter((x) => x.offsetParent !== null);
+      const wrapped = el === tabbable[0] && w.__lastFocus === tabbable[tabbable.length - 1];
+      const after =
+        !w.__lastFocus || w.__lastFocus === el || wrapped || !document.contains(w.__lastFocus) ||
+        !!(w.__lastFocus.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
+      w.__lastFocus = el;
+      const cs = getComputedStyle(el);
+      const rgb = (c: string) => (c.match(/[\d.]+/g) ?? ["0", "0", "0"]).slice(0, 3).map(Number);
+      const lum = ([r, g, b]: number[]) => {
+        const f = (v: number) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+        return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+      };
+      let bg = "rgb(255, 255, 255)";
+      for (let n: Element | null = el.parentElement; n; n = n.parentElement) {
+        const c = getComputedStyle(n).backgroundColor;
+        if (c && c !== "transparent" && !c.startsWith("rgba(0, 0, 0, 0")) { bg = c; break; }
+      }
+      const [l1, l2] = [lum(rgb(cs.outlineColor)), lum(rgb(bg))].sort((a, b) => b - a);
+      return {
+        label: `${el.tagName.toLowerCase()}${el.getAttribute("data-action") ? `[${el.getAttribute("data-action")}]` : ""}${(el as HTMLInputElement).type ? `[${(el as HTMLInputElement).type}]` : ""} "${(el.textContent || el.getAttribute("aria-label") || "").trim().slice(0, 40)}"`,
+        ring: cs.outlineStyle !== "none" && parseFloat(cs.outlineWidth) >= 2,
+        contrast: (l1 + 0.05) / (l2 + 0.05),
+        after,
+        heading: /^H[1-3]$/.test(el.tagName),
+      };
+    });
+  const press = async (key: string) => {
+    await page.keyboard.press(key);
+    const f = await focused();
+    if (!f) return null;
+    if (!f.heading && !f.ring) problems.add(`no visible focus ring on ${f.label}`);
+    if (!f.heading && f.ring && f.contrast < 3) problems.add(`focus ring contrast ${f.contrast.toFixed(2)} on ${f.label}`);
+    if (key === "Tab" && !f.after) problems.add(`Tab went backwards to ${f.label}`);
+    return f;
+  };
+  /** Tab (or Shift+Tab) until the focused element matches `selector`. */
+  const tabTo = async (selector: string, key = "Tab") => {
+    for (let i = 0; i < 400; i++) {
+      await press(key);
+      if (await page.evaluate((s) => document.activeElement?.matches(s) ?? false, selector)) return true;
+    }
+    problems.add(`could not reach ${selector} with ${key}`);
+    return false;
+  };
+  const onHeading = async (where: string) => {
+    const tag = await page.evaluate(() => document.activeElement?.tagName ?? "");
+    if (tag !== "H1") problems.add(`focus not on the heading after opening ${where} (on ${tag || "nothing"})`);
+    await page.evaluate(() => ((window as unknown as { __lastFocus?: Element }).__lastFocus = document.activeElement ?? undefined));
+  };
+
+  await page.goto(url);
+  await tabTo("[data-action=start]");
+  await page.keyboard.press("Enter");
+  await page.waitForSelector("#question-form");
+  for (let i = 0; i < 60; i++) {
+    const form = page.locator("#question-form");
+    if (!(await form.count())) break;
+    await onHeading("a question");
+    const qid = await form.getAttribute("data-q");
+    if (qid === "arrival_date") {
+      await tabTo("input[type=date]");
+      await page.keyboard.type("09012026"); // US order, month first: 1 Sep 2026
+      await tabTo("#question-form button[type=submit]");
+    } else if (qid === "aliyah_basis") {
+      await tabTo("input[type=radio]");
+      await press("ArrowDown"); // arrows move between options and select one
+      await press("ArrowUp");
+      await tabTo("#question-form button[type=submit]");
+    } else if (qid === "birth_year") {
+      await tabTo("input[name=v]");
+      await page.keyboard.type("1990");
+      await tabTo("#question-form button[type=submit]");
+    } else if (qid === "status_in_israel") {
+      await tabTo("input[type=radio]"); // a yes/no question
+      await press("Space");
+      await tabTo("#question-form button[type=submit]");
+    } else if (qid === "children") {
+      // Add two birth years, then remove the first: focus goes to each new field.
+      await tabTo("[data-action=add-entry]");
+      await press("Enter");
+      await page.keyboard.type("2016");
+      await tabTo("[data-action=add-entry]");
+      await press("Enter");
+      await page.keyboard.type("2019");
+      await tabTo("[data-action=remove-entry]", "Shift+Tab");
+      await press("Enter");
+      check((await page.locator('input[name="y"]').count()) === 1, "keyboard: birth years can be added and removed");
+      await tabTo("#question-form button[type=submit]");
+    } else if (qid === "work_situation") {
+      await tabTo('input[value="employee"]');
+      await press("Space");
+      await tabTo("#question-form button[type=submit]");
+    } else {
+      await tabTo("[data-action=skip]");
+    }
+    await page.keyboard.press("Enter");
+    await page.waitForFunction((q) => document.querySelector("#question-form")?.getAttribute("data-q") !== q, qid);
+  }
+  await page.waitForSelector(".checklist");
+  await onHeading("the checklist");
+
+  // Answer "Did you do this?" with the keyboard: the page must not jump, and focus stays in the list.
+  await tabTo("section[aria-labelledby=sec-review] [data-action=review-yes]");
+  const yesItem = await page.evaluate(() => document.activeElement?.closest("li.item")?.id ?? "");
+  const before = await page.evaluate(() => window.scrollY);
+  await press("Enter");
+  const after = await page.evaluate(() => ({
+    y: window.scrollY,
+    inReview: !!document.activeElement?.closest("section[aria-labelledby=sec-review]"),
+  }));
+  check(Math.abs(after.y - before) < vp.height / 2, `keyboard: answering Yes keeps the page in place (moved ${after.y - before}px)`);
+  check(after.inReview && (await page.locator(`section.done-list [id="${yesItem}"]`).count()) === 1, "keyboard: after Yes, focus is on the next step to answer");
+
+  // Open a step's instructions, go back to its checkbox and mark it done.
+  const item = page.locator("li.item:has(input[data-action=toggle-done]):has(details:not(.source-notes):not(.verification))").first();
+  const itemId = (await item.getAttribute("id"))!;
+  const taskId = itemId.slice("item-".length);
+  await tabTo(`[id="${itemId}"] details:not(.source-notes):not(.verification) > summary`);
+  await press("Enter");
+  check(await page.locator(`[id="${itemId}"] details:not(.source-notes):not(.verification)`).evaluate((d) => (d as HTMLDetailsElement).open), "keyboard: Enter opens a step's instructions");
+  await tabTo(`[id="done-${taskId}"]`, "Shift+Tab");
+  const beforeDone = await page.evaluate(() => window.scrollY);
+  await press("Space");
+  const afterDone = await page.evaluate(() => window.scrollY);
+  check(Math.abs(afterDone - beforeDone) < vp.height / 2, `keyboard: marking a step done keeps the page in place (moved ${afterDone - beforeDone}px)`);
+  check(await page.locator(`[id="done-${taskId}"]`).isChecked(), "keyboard: Space marks a step done");
+  check(
+    await page.evaluate(() => {
+      const a = document.activeElement;
+      return !!a && a !== document.body && !a.closest("details:not([open])") && !!a.closest(".checklist");
+    }),
+    "keyboard: after marking a step done, focus stays on a visible step",
+  );
+
+  // With the Done list open: marking a step done, and unchecking one in the Done list, move the
+  // step far away. Focus must stay in the section it was in, and the page must not move.
+  const sectionOf = () => page.evaluate(() => {
+    const sec = document.activeElement?.closest("section");
+    return sec ? sec.getAttribute("aria-labelledby") || sec.className : "";
+  });
+  await tabTo("section.done-list > details > summary");
+  await press("Enter");
+  check(await page.locator("section.done-list > details").evaluate((d) => (d as HTMLDetailsElement).open), "keyboard: Enter opens the Done list");
+  await tabTo("section:not(.done-list) input[data-action=toggle-done]:not(:checked)", "Shift+Tab");
+  for (const [what, key] of [["marking a step done", "Space"], ["unchecking a step in the Done list", "Space"]] as const) {
+    if (what.startsWith("unchecking")) await tabTo("section.done-list input[data-action=toggle-done]:checked");
+    const sec = await sectionOf();
+    const y = await page.evaluate(() => window.scrollY);
+    await press(key);
+    const moved = (await page.evaluate(() => window.scrollY)) - y;
+    const nowSec = await sectionOf();
+    check(Math.abs(moved) < vp.height / 2 && nowSec === sec, `keyboard, Done list open: ${what} keeps focus in its section and the page in place (${sec} -> ${nowSec}, moved ${moved}px)`);
+    const next = await press("Tab");
+    const tabSec = await sectionOf();
+    check(tabSec === sec, `keyboard, Done list open: the next Tab after ${what} goes on in the same section (${tabSec}, ${next?.label ?? "nothing"})`);
+    await press("Shift+Tab");
+  }
+  await tabTo("section.done-list > details > summary", "Shift+Tab"); // close it again
+  await press("Enter");
+
+  // Source notes open with Enter.
+  await tabTo("details.source-notes > summary");
+  await press("Enter");
+  check((await page.locator("details.source-notes[open]").count()) === 1, "keyboard: Enter opens Source notes");
+
+  // Clear my data. The native confirm box is accepted by the dialog handler (it has no page keys).
+  if (await tabTo("[data-action=clear]", "Shift+Tab")) {
+    await page.keyboard.press("Enter");
+    await page.waitForSelector("[data-action=start]", { timeout: 5000 }).catch(() => undefined);
+  }
+  check((await page.evaluate(() => Object.keys(localStorage))).length === 0, "keyboard: Clear my data works from the keyboard");
+  await onHeading("the start screen");
+
+  check(problems.size === 0, `keyboard: focus is always visible and in reading order${problems.size ? `: ${[...problems].join("; ")}` : ""}`);
+  check(errors.length === 0, `keyboard: no errors in the page${errors.length ? `: ${errors.join("; ")}` : ""}`);
+  await context.close();
 }

@@ -43,7 +43,7 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
      logged in `docs/blockers.md` and the property marked `.skip` with a link to the entry).
    - `npm test` stays under two minutes on this machine.
 
-3. [ ] **A1: accessibility**
+3. [blocked] **A1: accessibility**
    - `@axe-core/playwright` (or `axe-core` injected) runs in `npm run ui-smoke` on the
      questionnaire, the checklist, an opened step with Source notes, and the About page, at both
      widths; any violation fails the run.
