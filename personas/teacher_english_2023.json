@@ -1,0 +1,30 @@
+{
+  "_comment": "An English teacher with a degree from the US who made aliyah in 2023. The month (August), birth year and other answers are our choice. expect_text: phrases npm run ui-personas must find on the checklist (the teaching-license notes).",
+  "today": "2026-12-09",
+  "answers": {
+    "arrival_date": "2023-08-01",
+    "aliyah_basis": "oleh",
+    "status_in_israel": false,
+    "birth_year": 1988,
+    "marital_status": "no_partner",
+    "children": [],
+    "work_situation": [
+      "employee"
+    ],
+    "regulated_profession": [
+      "teacher"
+    ],
+    "has_foreign_degree": "yes",
+    "us_person": "yes",
+    "housing_situation": "renting",
+    "shipping": "none",
+    "car_plan": "no_car"
+  },
+  "expect_text": [
+    "Get an Israeli teaching license",
+    "If you will teach English",
+    "Yomana",
+    "If you will teach kindergarten",
+    "Have your teaching years abroad counted for your salary"
+  ]
+}

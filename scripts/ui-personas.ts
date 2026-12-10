@@ -42,6 +42,8 @@ interface Persona {
   today: string;
   answers: Answers;
   completed: Record<string, string>;
+  /** Phrases that must appear on the checklist (optional `expect_text` in the persona file). */
+  expectText: string[];
 }
 const personas: Persona[] = readdirSync(join(root, "personas"))
   .filter((f) => f.endsWith(".json"))
@@ -54,6 +56,7 @@ const personas: Persona[] = readdirSync(join(root, "personas"))
       today: (wrapped && data.today) || DEFAULT_TODAY,
       answers: wrapped ? data.answers : data,
       completed: (wrapped && data.completed) || {},
+      expectText: (wrapped && Array.isArray(data.expect_text) && data.expect_text) || [],
     };
   });
 
@@ -134,6 +137,7 @@ async function check(p: Persona, stored: string, vp: { width: number; height: nu
     return b.textContent ?? "";
   });
   why.push(...findInternalText(text, names));
+  for (const t of p.expectText) if (!text.includes(t)) why.push(`expected text not shown: "${t}"`);
   if (foreign.length) why.push(`requests to other sites: ${foreign.join(", ")}`);
   if (errors.length) why.push(`page errors: ${errors.join("; ")}`);
   await context.close();

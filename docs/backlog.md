@@ -1,6 +1,7 @@
 # Backlog
 
-Work top to bottom on branch `auto/run-2` (run 1, items 1-6, is on `auto/run-1`). Each item follows the loop in CLAUDE.md ("Unattended
+Work top to bottom on branch `auto/run-3` (run 1, items 1-6, is on `auto/run-1`; run 2, items
+7-8, on `auto/run-2`). Each item follows the loop in CLAUDE.md ("Unattended
 runs"). Mark an item `[x]` only when every done criterion holds and its commit is pushed. A
 blocked item gets `[blocked]` and an entry in `docs/blockers.md`; move on to the next one.
 
@@ -113,3 +114,24 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
    - English teachers: the Director-General's circular on English-teaching licenses and any
      subject-specific rule it sets, as steps or notes on the teaching-license task.
    - Special education stays out; say so in the research notes.
+
+## Run 3 (owner request of 2026-12-10)
+
+9. [ ] **P2: teacher persona**
+   - A persona `personas/teacher_english_2023.json`: an English teacher, arrived 2023, degree from
+     the US.
+   - `npm run ui-personas` opens it at both sizes and fails unless the teaching-license notes are
+     shown (persona field `expect_text`).
+   - Snapshot tests of every repository persona's checklist, with the teacher persona's notes
+     checked in the rendered text.
+
+10. [ ] **C4: professions coverage map (no research)**
+   - `docs/coverage/professions.md`: every regulated profession in Israel from official lists,
+     with the licensing body, our current coverage (none / partial / full) and a priority score
+     (how common among olim, how costly mistakes are, how often people ask), with the scoring
+     method and its inputs stated.
+   - The lists come from fetched official pages under CLAUDE.md's source rules; the score inputs
+     that are judgment, not fact, are labeled as such.
+   - Propose the first batch of 10 for a research workflow, with an estimated token cost and how
+     it was estimated.
+   - Owner decisions (scoring weights, batch, budget) go to `docs/blockers.md`.
