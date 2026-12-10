@@ -29,8 +29,11 @@ Read this first at the start of every session and after every compaction.
 - L1 (link sweep) done: the checker's challenge test fixed (Wikisource false positives); no dead
   link in use; the old procedure 1.001 snapshot is an owner question in `docs/blockers.md`.
 
+## Run 2 (branch `auto/run-2`, from `auto/run-1`)
+
+Owner decisions of 2026-12-10 recorded in `docs/blockers.md` (Resolved). New items A1.1 and C3 in
+`docs/backlog.md`. Work on `auto/run-2`, not `auto/run-1` (CLAUDE.md still names run 1).
+
 ## Next step
 
-Every backlog item is done or blocked (A1 blocked: see `docs/blockers.md`). Waiting for the owner:
-review `auto/run-1` and merge to `master`, and answer the questions in `docs/blockers.md` (A1 focus
-fix and dark theme, C2 teacher-licensing scope, L1 procedure 1.001 snapshot).
+On `auto/run-2`: A1.1 (focus to the next section's heading when a section empties), then C3.

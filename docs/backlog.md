@@ -1,6 +1,6 @@
 # Backlog
 
-Work top to bottom on branch `auto/run-1`. Each item follows the loop in CLAUDE.md ("Unattended
+Work top to bottom on branch `auto/run-2` (run 1, items 1-6, is on `auto/run-1`). Each item follows the loop in CLAUDE.md ("Unattended
 runs"). Mark an item `[x]` only when every done criterion holds and its commit is pushed. A
 blocked item gets `[blocked]` and an entry in `docs/blockers.md`; move on to the next one.
 
@@ -82,3 +82,34 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
    - An item whose fact no longer has a working source drops to `unverified` with a note.
    - Where no replacement exists, log it in `docs/blockers.md`.
    - `docs/link-check.json` shows no dead link still in use.
+
+## Run 2 (owner decisions of 2026-12-10)
+
+7. [ ] **A1.1: focus after a change that empties a section** (A1's blocker; owner: apply the
+   suggested fix; no dark theme)
+   - Before re-rendering, record the section after the step's section. When the step's section
+     is gone, focus that next section's heading (`h2` with `tabindex="-1"` and a visible focus
+     ring) with preventScroll; only if there is none, the previous section's heading, then the
+     `h1`.
+   - ui-smoke keyboard checks: marking done the only step in a section; unchecking the last
+     step in an open Done list; "Mark all". Focus lands on the expected heading, the page does
+     not jump, and the next Tab goes forward from there.
+   - A1's other criteria stay met (axe, keyboard flow, contrast). Drop the dark-mode axe pass,
+     since there is no dark theme; keep the light-mode checks.
+   - Mark A1 done in this file when A1.1 is done, and move A1 to resolved in `docs/blockers.md`.
+
+8. [ ] **C3: kindergarten teachers and English-teacher rules (research and draft only)**
+   (owner: cover kindergarten / early-childhood teachers and the English-teacher rules; leave
+   special education out)
+   - Same criteria as C2: sources under CLAUDE.md's rules, research notes in
+     `docs/research/teacher-licensing.md` (or a new file) committed when done, `docs/sources.md`,
+     `npm run check-links`, drafts `unverified` with sources and notes, conflicts in
+     `docs/content-conflicts.md`, no TODO in reader text, `docs/content-inventory.md` updated.
+   - Kindergarten / early childhood: if the sources show a different license route, propose how
+     `regulated_profession` should tell the two apart (a new option or a follow-up question) and
+     build it only if it is a small, backward-compatible change (stored answers with `teacher`
+     still parse); otherwise draft the content under the existing `teacher` option and put the
+     question split in `docs/blockers.md`.
+   - English teachers: the Director-General's circular on English-teaching licenses and any
+     subject-specific rule it sets, as steps or notes on the teaching-license task.
+   - Special education stays out; say so in the research notes.

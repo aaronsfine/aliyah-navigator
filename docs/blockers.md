@@ -5,31 +5,9 @@ decision. Each entry: the item, what blocks it, what was tried, what is needed.
 
 ## Open questions (not blocking)
 
-### A1: should the site have a dark theme?
-
-- **What:** the app has no dark theme. With the system set to dark mode, the page still shows its
-  light colors. A1's contrast checks (axe and the direct label checks in `npm run ui-smoke`) run
-  in both modes and pass, but in dark mode they check the same light page.
-- **Tried:** nothing built: a dark theme is a design choice, not an accessibility fix.
-- **Needed from the owner:** yes or no to a dark theme. If yes, the existing dark-mode checks in
-  ui-smoke will cover it.
-
-### C2: scope of teacher licensing (draft leaves these out)
-
-- **What:** the C2 drafts (`work_teacher_seniority_recognition`,
-  `doc_teaching_certificate_and_transcript`, additions to `work_teaching_license`) cover school
-  teachers in general. The sources say nothing specific about kindergarten teachers or special
-  education. The Ministry of Education page links a Director-General's circular on English-teaching
-  licenses and mentions subject-specific supplements set by subject inspectors (not read).
-- **Tried:** the 2026-27 Ministry of Education teachers page, Shivat Zion's article, a search for
-  a Kol Zchut page (none found). The ministry's PDF outline is scanned images (unreadable here).
-- **Needed from the owner:** (1) are kindergarten and special-education teachers in scope, and
-  do they get their own steps? (2) should subject-specific rules (English teachers, subject
-  supplements) be covered? (3) should the integration year and the Hebrew exemption be their own
-  steps, or stay inside `work_teaching_license`? (4) `regulated_profession` has one `teacher`
-  option: split it (for example kindergarten / school) only if (1) says so.
-
 ### L1: procedure 1.001 snapshot over 12 months old
+
+- **Owner (2026-12-10):** leave it for now; the owner is having the live PDF read separately.
 
 - **What:** `moia_sal_klita` cites the Ministry of Aliyah's procedure 1.001 (eligibility period)
   through a web.archive.org snapshot from 2025-10-30. It was read on 2026-12-09, over 12 months
@@ -63,3 +41,12 @@ decision. Each entry: the item, what blocks it, what was tried, what is needed.
   step's section before re-rendering; when nothing is left in the old section, focus that next
   section's heading (an `h2` with `tabindex="-1"` and a visible ring) with preventScroll, and
   only then the `h1`. Add ui-smoke keyboard checks for the two cases above and for "Mark all".
+
+## Resolved
+
+- **A1: dark theme.** Owner (2026-12-10): no dark theme.
+- **A1: focus after a change that empties a section.** Owner (2026-12-10): apply the suggested
+  fix. Backlog item A1.1 (run 2).
+- **C2: teacher-licensing scope.** Owner (2026-12-10): cover kindergarten / early-childhood
+  teachers and the English-teacher rules; leave special education out. Backlog item C3 (run 2).
+  Questions (3) and (4) of the original entry are left to C3's research.
