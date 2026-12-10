@@ -151,6 +151,8 @@ fact_sources:
   where: [gov_aliyah_absorption_basket, kz_sal_klita, moia_absorption_basket_booklet]
   notes_if: [gov_aliyah_absorption_basket, kz_sal_klita, kz_rent_assistance_olim, kz_special_old_age, moia_absorption_basket_booklet, moia_procedure_1001_period, nbn_sal_klita_calculator, nbn_rights_benefits, nbn_bituach_leumi]
 notes_for_review:
+  - fact: sources
+    issue: "moia_procedure_1001_period is an archive snapshot from 2025-10-30, over 12 months old when read (2026-12-09); the archive has no newer copy (checked 2026-12-10) and gov.il blocks the checker. Re-read the live PDF in a browser, or drop the source (L1)"
   - fact: notes_if
     issue: "single publisher: the one-year limit to receive the basket is on the Ministry of Aliyah's page and in its booklet (one publisher); Kol Zchut and NBN confirm only that there is no airport payment"
     values:

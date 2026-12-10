@@ -111,6 +111,9 @@ export function robotsAllows(rules: RobotsRules, pathAndQuery: string): boolean 
 const DNS_CODES = new Set(["ENOTFOUND", "EAI_AGAIN", "EAI_NONAME"]);
 
 /** Classifies an HTTP response or a network error. */
+/** GET bodies are cut to this length; a body this long counts as a full page, not a challenge page. */
+export const BODY_LIMIT = 20_000;
+
 export function classify(res: { status: number; body?: string } | { error: { code?: string; name?: string; message: string } }): Omit<LinkResult, "url"> {
   if ("error" in res) {
     const code = res.error.code ?? (res.error as { cause?: { code?: string } }).cause?.code;
@@ -119,7 +122,14 @@ export function classify(res: { status: number; body?: string } | { error: { cod
     return { status: "error", detail: code ?? res.error.message };
   }
   const { status, body = "" } = res;
-  const challenge = /cf-chl|challenge-platform|Just a moment\.\.\.|captcha/i.test(body);
+  // A challenge page, not a page that merely mentions a captcha: MediaWiki sites (he.wikisource.org)
+  // name hCaptcha in every page's config, and a content page may hold a form with one. "captcha"
+  // counts only in the <title>, with a known vendor marker, or on a page shorter than BODY_LIMIT.
+  const challenge =
+    /cf-chl|challenge-platform|Just a moment\.\.\./i.test(body) ||
+    /<title[^>]*>[^<]*captcha/i.test(body) ||
+    /_Incapsula_Resource|px-captcha|captcha-delivery\.com/i.test(body) ||
+    (body.length < BODY_LIMIT && /captcha/i.test(body));
   if (status === 404 || status === 410) return { status: "dead", code: status };
   if ([401, 403, 429].includes(status) || (status === 503 && challenge)) return { status: "blocked", code: status };
   if (status >= 200 && status < 400) return challenge ? { status: "blocked", code: status, detail: "bot challenge page" } : { status: "ok", code: status };
@@ -137,7 +147,7 @@ async function request(f: Fetch, url: string, method: "HEAD" | "GET") {
   const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
   try {
     const res = await f(url, { method, redirect: "follow", signal: ctrl.signal, headers: { "User-Agent": USER_AGENT } });
-    const body = method === "GET" ? (await res.text()).slice(0, 20_000) : "";
+    const body = method === "GET" ? (await res.text()).slice(0, BODY_LIMIT) : "";
     return { status: res.status, body };
   } finally {
     clearTimeout(timer);

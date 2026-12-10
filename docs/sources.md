@@ -1422,6 +1422,26 @@ Guessed Kol Zchut and Wikisource titles that returned 404 (e.g. acclimatization 
 business, self-employed BTL registration, new driver, personal car import for olim, amendment 272)
 were guesses, not dead links, and are not listed.
 
+### Link check (`npm run check-links`, 2026-12-10, L1 sweep)
+
+292 links: 257 ok, 4 dead, 23 blocked (not dead), 7 errors, 1 skipped by robots.txt. **No dead
+link is in use by content**: the 4 dead links are the same ones as on 2026-12-09, listed in this
+file only. Full results: `docs/link-check.json`.
+
+L1 fixed the checker's bot-challenge test: it counted any "captcha" in a page, and he.wikisource.org
+now names hCaptcha in every page's MediaWiki config, so about 30 law pages that load normally were
+reported as blocked. "captcha" now counts only in the page title or on a short page (test added).
+
+| Links in use by content | Result | Notes |
+|---|---|---|
+| www.gov.il pages (17) | 403 to the checker | Bot protection, not dead; read in a browser (`docs/gov-il-pages.md`). Not worked around |
+| web.archive.org snapshots (5) | 429 | Not confirmed: still 429 when fetched one at a time, 3 seconds apart (2026-12-10). Retry later or in a browser. The procedure 1.001 snapshot (2025-10-30, `moia_sal_klita`) is also over 12 months old with no newer copy; open note and `docs/blockers.md` |
+| boi.org.il fees guide, reducing account costs, directive 422 PDF | Connection failed in the parallel run | Each loaded (200) when fetched alone on 2026-12-10; not dead |
+| israelbar.org.il article page | Disallowed by robots.txt for the checker | Not fetched by the checker |
+
+No dead link needed a replacement; the old procedure 1.001 snapshot is in `docs/blockers.md`. `npm run staleness` lists
+older snapshots and undated sources for re-reading.
+
 ### Link check (`npm run check-links`, 2026-12-09, C1.1 run)
 
 273 links (all 256 content source links, plus the links in this file): 221 ok, 4 dead, 40

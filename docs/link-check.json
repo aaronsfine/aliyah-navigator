@@ -68,183 +68,153 @@
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_%D7%9E%D7%9E%D7%9C%D7%9B%D7%AA%D7%99",
-      "status": "blocked",
-      "code": 200,
-      "detail": "bot challenge page"
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%90%D7%96%D7%A8%D7%97%D7%95%D7%AA",
-      "status": "blocked",
-      "code": 200,
-      "detail": "bot challenge page"
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%94%D7%9C%D7%90%D7%95%D7%9E%D7%99",
-      "status": "blocked",
-      "code": 200,
-      "detail": "bot challenge page"
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%93%D7%A8%D7%9B%D7%95%D7%A0%D7%99%D7%9D",
-      "status": "blocked",
-      "code": 200,
-      "detail": "bot challenge page"
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%94%D7%AA%D7%99%D7%99%D7%A2%D7%9C%D7%95%D7%AA_%D7%94%D7%9B%D7%9C%D7%9B%D7%9C%D7%99%D7%AA_(%D7%AA%D7%99%D7%A7%D7%95%D7%A0%D7%99_%D7%97%D7%A7%D7%99%D7%A7%D7%94_%D7%9C%D7%94%D7%A9%D7%92%D7%AA_%D7%99%D7%A2%D7%93%D7%99_%D7%94%D7%AA%D7%A7%D7%A6%D7%99%D7%91_%D7%9C%D7%A9%D7%A0%D7%95%D7%AA_%D7%94%D7%AA%D7%A7%D7%A6%D7%99%D7%91_2017_%D7%95-2018)",
-      "status": "blocked",
-      "code": 200,
-      "detail": "bot challenge page"
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%97%D7%96%D7%A7%D7%AA_%D7%AA%D7%A2%D7%95%D7%93%D7%AA_%D7%96%D7%94%D7%95%D7%AA_%D7%95%D7%94%D7%A6%D7%92%D7%AA%D7%94",
-      "status": "blocked",
-      "code": 200,
-      "detail": "bot challenge page"
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%9E%D7%94%D7%A0%D7%93%D7%A1%D7%99%D7%9D_%D7%95%D7%94%D7%90%D7%93%D7%A8%D7%99%D7%9B%D7%9C%D7%99%D7%9D",
-      "status": "blocked",
-      "code": 200,
-      "detail": "bot challenge page"
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A2%D7%95%D7%91%D7%93%D7%99%D7%9D_%D7%94%D7%A1%D7%95%D7%A6%D7%99%D7%90%D7%9C%D7%99%D7%99%D7%9D",
-      "status": "blocked",
-      "code": 200,
-      "detail": "bot challenge page"
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A4%D7%99%D7%A7%D7%95%D7%97_%D7%A2%D7%9C_%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D_%D7%A4%D7%99%D7%A0%D7%A0%D7%A1%D7%99%D7%99%D7%9D_(%D7%A7%D7%95%D7%A4%D7%95%D7%AA_%D7%92%D7%9E%D7%9C)",
-      "status": "blocked",
-      "code": 200,
-      "detail": "bot challenge page"
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A4%D7%A1%D7%99%D7%9B%D7%95%D7%9C%D7%95%D7%92%D7%99%D7%9D",
-      "status": "blocked",
-      "code": 200,
-      "detail": "bot challenge page"
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A9%D7%91%D7%95%D7%AA",
-      "status": "blocked",
-      "code": 200,
-      "detail": "bot challenge page"
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%9C%D7%99%D7%9E%D7%95%D7%93_%D7%97%D7%95%D7%91%D7%94",
-      "status": "blocked",
-      "code": 200,
-      "detail": "bot challenge page"
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%9C%D7%A9%D7%9B%D7%AA_%D7%A2%D7%95%D7%A8%D7%9B%D7%99_%D7%94%D7%93%D7%99%D7%9F",
-      "status": "blocked",
-      "code": 200,
-      "detail": "bot challenge page"
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%9E%D7%A8%D7%A9%D7%9D_%D7%94%D7%90%D7%95%D7%9B%D7%9C%D7%95%D7%A1%D7%99%D7%9F",
-      "status": "blocked",
-      "code": 200,
-      "detail": "bot challenge page"
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A2%D7%99%D7%93%D7%95%D7%93_%D7%A2%D7%9C%D7%99%D7%99%D7%94_%D7%9C%D7%99%D7%A9%D7%A8%D7%90%D7%9C_%D7%95%D7%97%D7%96%D7%A8%D7%94_%D7%90%D7%9C%D7%99%D7%94_(%D7%94%D7%95%D7%A8%D7%90%D7%AA_%D7%A9%D7%A2%D7%94)",
-      "status": "blocked",
-      "code": 200,
-      "detail": "bot challenge page"
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A8%D7%95%D7%90%D7%99_%D7%97%D7%A9%D7%91%D7%95%D7%9F",
-      "status": "blocked",
-      "code": 200,
-      "detail": "bot challenge page"
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%91%D7%98%D7%97%D7%95%D7%9F",
-      "status": "blocked",
-      "code": 200,
-      "detail": "bot challenge page"
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%9B%D7%9C%D7%9C%D7%99_%D7%94%D7%91%D7%A0%D7%A7%D7%90%D7%95%D7%AA_(%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%9C%D7%9C%D7%A7%D7%95%D7%97)_(%D7%A2%D7%9E%D7%9C%D7%95%D7%AA)",
-      "status": "blocked",
-      "code": 200,
-      "detail": "bot challenge page"
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%9B%D7%9C%D7%9C%D7%99_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_(%D7%96%D7%99%D7%9B%D7%95%D7%99_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%91%D7%9E%D7%A7%D7%A8%D7%99%D7%9D_%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D)",
-      "status": "blocked",
-      "code": 200,
-      "detail": "bot challenge page"
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%94%D7%A8%D7%95%D7%A4%D7%90%D7%99%D7%9D",
-      "status": "blocked",
-      "code": 200,
-      "detail": "bot challenge page"
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94",
-      "status": "blocked",
-      "code": 200,
-      "detail": "bot challenge page"
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%A6%D7%95_%D7%90%D7%99%D7%A1%D7%95%D7%A8_%D7%94%D7%9C%D7%91%D7%A0%D7%AA_%D7%94%D7%95%D7%9F_(%D7%97%D7%95%D7%91%D7%95%D7%AA_%D7%96%D7%99%D7%94%D7%95%D7%99,_%D7%93%D7%99%D7%95%D7%95%D7%97_%D7%95%D7%A0%D7%99%D7%94%D7%95%D7%9C_%D7%A8%D7%99%D7%A9%D7%95%D7%9E%D7%99%D7%9D_%D7%A9%D7%9C_%D7%AA%D7%90%D7%92%D7%99%D7%93%D7%99%D7%9D_%D7%91%D7%A0%D7%A7%D7%90%D7%99%D7%99%D7%9D_%D7%9C%D7%9E%D7%A0%D7%99%D7%A2%D7%AA_%D7%94%D7%9C%D7%91%D7%A0%D7%AA_%D7%94%D7%95%D7%9F_%D7%95%D7%9E%D7%99%D7%9E%D7%95%D7%9F_%D7%98%D7%A8%D7%95%D7%A8)",
-      "status": "blocked",
-      "code": 200,
-      "detail": "bot challenge page"
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%A6%D7%95_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_(%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%9E%D7%A1_%D7%A2%D7%9C_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_%D7%9E%D7%A8%D7%99%D7%91%D7%99%D7%AA_%D7%A2%D7%9C_%D7%A4%D7%99%D7%A7%D7%93%D7%95%D7%9F_%D7%91%D7%9E%D7%98%D7%91%D7%A2_%D7%97%D7%95%D7%A5)",
-      "status": "blocked",
-      "code": 200,
-      "detail": "bot challenge page"
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A1%D7%93%D7%A8%D7%99%D7%9D_%D7%91%D7%9E%D7%A9%D7%A7_%D7%94%D7%9E%D7%93%D7%99%D7%A0%D7%94_(%D7%94%D7%A0%D7%97%D7%94_%D7%9E%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94)",
-      "status": "blocked",
-      "code": 200,
-      "detail": "bot challenge page"
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A8%D7%95%D7%A4%D7%90%D7%99%D7%9D_(%D7%AA%D7%A0%D7%90%D7%99%D7%9D_%D7%9C%D7%9E%D7%AA%D7%9F_%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%97%D7%95%D7%91%D7%AA_%D7%91%D7%97%D7%99%D7%A0%D7%94)",
-      "status": "blocked",
-      "code": 200,
-      "detail": "bot challenge page"
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%AA%D7%A2%D7%91%D7%95%D7%A8%D7%94",
-      "status": "blocked",
-      "code": 200,
-      "detail": "bot challenge page"
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%9E%D7%99%D7%A1%D7%95%D7%99_%D7%9E%D7%A7%D7%A8%D7%A7%D7%A2%D7%99%D7%9F_(%D7%A9%D7%91%D7%97_%D7%95%D7%A8%D7%9B%D7%99%D7%A9%D7%94)_(%D7%9E%D7%A1_%D7%A8%D7%9B%D7%99%D7%A9%D7%94)",
-      "status": "blocked",
-      "code": 200,
-      "detail": "bot challenge page"
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_(%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%94%D7%92%D7%A9%D7%AA_%D7%93%D7%99%D7%9F_%D7%95%D7%97%D7%A9%D7%91%D7%95%D7%9F)",
-      "status": "blocked",
-      "code": 200,
-      "detail": "bot challenge page"
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%9E%D7%A1_%D7%A2%D7%A8%D7%9A_%D7%9E%D7%95%D7%A1%D7%A3_(%D7%A8%D7%99%D7%A9%D7%95%D7%9D)",
-      "status": "blocked",
-      "code": 200,
-      "detail": "bot challenge page"
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%9E%D7%A8%D7%A9%D7%9D_%D7%94%D7%90%D7%95%D7%9B%D7%9C%D7%95%D7%A1%D7%99%D7%9F_(%D7%AA%D7%A7%D7%95%D7%A4%D7%AA_%D7%AA%D7%95%D7%A7%D7%A4%D7%9F_%D7%95%D7%A4%D7%A7%D7%99%D7%A2%D7%AA_%D7%AA%D7%95%D7%A7%D7%A4%D7%9F_%D7%A9%D7%9C_%D7%AA%D7%A2%D7%95%D7%93%D7%95%D7%AA_%D7%96%D7%94%D7%95%D7%AA)",
-      "status": "blocked",
-      "code": 200,
-      "detail": "bot challenge page"
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://meyda.education.gov.il/files/MinhalPedagogy/amchi/rishumganeytaspah.pdf",
@@ -333,8 +303,8 @@
     },
     {
       "url": "https://web.archive.org/web/20251030190433id_/https://www.gov.il/BlobFolder/generalpage/procedures_draft_1/he/tkufa0100108.pdf",
-      "status": "error",
-      "detail": "UND_ERR_CONNECT_TIMEOUT"
+      "status": "blocked",
+      "code": 429
     },
     {
       "url": "https://web.archive.org/web/20260316203854id_/https://www.gov.il/BlobFolder/policy/procedure_changes_to_personal_status_married_divorced_widowed/he/2.11.0001.pdf",
@@ -488,15 +458,13 @@
     },
     {
       "url": "https://www.easyaliyah.com/aliyah-benefits-customs-benefits",
-      "status": "blocked",
-      "code": 200,
-      "detail": "bot challenge page"
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://www.easyaliyah.com/blog/major-tax-changes-for-olim-beginning-january-2026",
-      "status": "blocked",
-      "code": 200,
-      "detail": "bot challenge page"
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/extention-order-pension-insurance-2016/he/extention-order-pension-insurance-2016.pdf",
@@ -1074,15 +1042,13 @@
     },
     {
       "url": "https://www.leumit.co.il/en/leumit-general/new-oleh-primer-guide/",
-      "status": "blocked",
-      "code": 200,
-      "detail": "bot challenge page"
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://www.leumit.co.il/en/ramat-beit-shemesh/",
-      "status": "blocked",
-      "code": 200,
-      "detail": "bot challenge page"
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://www.leumit.co.il/media/lbahr5ri/%D7%97%D7%95%D7%91%D7%A8%D7%AA-%D7%9C%D7%90%D7%95%D7%9E%D7%99%D7%AA-%D7%96%D7%94%D7%91-%D7%95%D7%9B%D7%A1%D7%A3-91125.pdf",

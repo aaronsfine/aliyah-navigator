@@ -29,6 +29,17 @@ decision. Each entry: the item, what blocks it, what was tried, what is needed.
   steps, or stay inside `work_teaching_license`? (4) `regulated_profession` has one `teacher`
   option: split it (for example kindergarten / school) only if (1) says so.
 
+### L1: procedure 1.001 snapshot over 12 months old
+
+- **What:** `moia_sal_klita` cites the Ministry of Aliyah's procedure 1.001 (eligibility period)
+  through a web.archive.org snapshot from 2025-10-30. It was read on 2026-12-09, over 12 months
+  after the snapshot, so it falls outside the archive rule.
+- **Tried:** the archive's index (2026-12-10) has no newer copy; gov.il answers the checker with
+  403 (bot protection, not worked around). The task is already `unverified`; an open note says so.
+- **Needed from the owner:** re-read the live PDF
+  (`https://www.gov.il/BlobFolder/generalpage/procedures_draft_1/he/tkufa0100108.pdf`) in a
+  browser, or decide to drop the source.
+
 ## Blocked items
 
 ### A1: accessibility: focus after a change that empties a section

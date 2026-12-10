@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkAll, checkUrl, classify, collectUrls, parseRobots, robotsAllows, USER_AGENT } from "../../scripts/check-links";
+import { BODY_LIMIT, checkAll, checkUrl, classify, collectUrls, parseRobots, robotsAllows, USER_AGENT } from "../../scripts/check-links";
 import type { ContentBundle } from "../../src/content/types";
 
 describe("classify", () => {
@@ -13,6 +13,12 @@ describe("classify", () => {
     [{ status: 401 }, "blocked"],
     [{ status: 503, body: "<title>Just a moment...</title>" }, "blocked"],
     [{ status: 200, body: '<div id="cf-chl-widget">' }, "blocked"],
+    [{ status: 200, body: '<title>Captcha check</title>' }, "blocked"],
+    [{ status: 200, body: '<form><div class="h-captcha"></div></form>' }, "blocked"],
+    // A large content page whose config names hCaptcha (MediaWiki) is not a challenge.
+    [{ status: 200, body: `<title>Law</title><script>"wgConfirmEditCaptchaNeededForGenericEdit":"hcaptcha"</script>${"x".repeat(BODY_LIMIT)}`.slice(0, BODY_LIMIT) }, "ok"],
+    [{ status: 200, body: `<title data-rh="true">Captcha</title>${"x".repeat(BODY_LIMIT)}` }, "blocked"],
+    [{ status: 200, body: `<div id="px-captcha"></div>${"x".repeat(BODY_LIMIT)}` }, "blocked"],
     [{ status: 500 }, "error"],
     [{ error: { code: "ENOTFOUND", message: "x" } }, "dead"],
     [{ error: { name: "AbortError", message: "aborted" } }, "error"],
