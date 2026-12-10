@@ -138,7 +138,7 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
 
 ## Run 4 (owner decisions of 2026-12-10)
 
-11. [ ] **T2: teacher translation rule (owner decision)**
+11. [x] **T2: teacher translation rule (owner decision)**
    - The Ministry of Education's 2026-27 page wins: employment certificates must be in Hebrew;
      degree and teaching documents need a Hebrew translation signed by an Israeli notary; the
      Ministry of Aliyah offers free translation help.
