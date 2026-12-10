@@ -148,6 +148,8 @@ npm run typecheck
 npm run validate         # content validator (errors fail; unverified content warns)
 npm run demo -- --list   # checklist for a persona or your own answers; see README
 npm run check-links      # dead / blocked source links -> docs/link-check.json (read by validate)
+npm run staleness        # sources oldest first, flags (fetched 6+ months ago, no last-updated
+                         # date, source_checked items on them) -> terminal and docs/staleness.md
 npm run fetch-rendered -- <url>   # render a JavaScript page headless into .fetch-cache/
 npm run dev              # the web app (Vite dev server); npm run build -> dist/, npm run preview
 npm run ui-smoke         # build, then drive the app in headless Chromium (fixed clock)
