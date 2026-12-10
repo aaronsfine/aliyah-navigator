@@ -19,7 +19,7 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
    - It prints one `ok`/`FAIL` line per persona and width, and exits non-zero on any failure.
    - Documented in CLAUDE.md's Commands section.
 
-2. [ ] **T1: test coverage**
+2. [x] **T1: test coverage**
    - A pairwise persona matrix: 40 to 60 answer sets generated so that every pair of values of
      any two questions appears in at least one set (unknown/skipped counts as a value). The
      generator and its output are committed; a test checks the pairwise coverage holds.

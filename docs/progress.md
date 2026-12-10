@@ -11,10 +11,13 @@ Read this first at the start of every session and after every compaction.
 - Branch `auto/run-1` created from that `master` commit and pushed.
 - P1 (persona UI checks, `npm run ui-personas`) done: commit `9e7850b`, reviewer found no high or
   medium problems.
-- T1 started: `tests/matrix/domains.ts` and `scripts/gen-matrix.ts` (58 pairwise answer sets in
-  `tests/matrix/matrix.json`), not committed yet.
+- T1 (test coverage) done: commit `c49fe2e`. Pairwise matrix (59 sets) with snapshots, 5,000-run
+  fast-check properties in 8 shards (`npm test` about 70-80 s on this 4-core machine), and an engine
+  fix (a skipped date no longer hides an already-false condition). Reviewer: no problems in round 2.
 
 ## Next step
 
-On `auto/run-1`: continue T1 (test coverage): matrix coverage test and snapshots, then fast-check
-property tests, following the loop in CLAUDE.md ("Unattended runs").
+On `auto/run-1`: start A1 (accessibility), following the loop in CLAUDE.md ("Unattended runs").
+C2 groundwork already done in the session (not committed): the Ministry of Education teachers page
+(2026-27) and the Shivat Zion teacher-license article were read; the MoE PDF
+MitveMorimOlimAz.pdf is scanned images (no text). Re-fetch them when C2 starts.
