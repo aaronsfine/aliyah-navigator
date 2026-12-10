@@ -14,10 +14,15 @@ Read this first at the start of every session and after every compaction.
 - T1 (test coverage) done: commit `c49fe2e`. Pairwise matrix (59 sets) with snapshots, 5,000-run
   fast-check properties in 8 shards (`npm test` about 70-80 s on this 4-core machine), and an engine
   fix (a skipped date no longer hides an already-false condition). Reviewer: no problems in round 2.
+- A1 (accessibility) blocked after 3 review rounds: commit `480e90d`. axe and keyboard checks in
+  ui-smoke are in and pass; what's left (focus when a change empties a whole section) and the
+  dark-theme question are in `docs/blockers.md`.
 
 ## Next step
 
-On `auto/run-1`: start A1 (accessibility), following the loop in CLAUDE.md ("Unattended runs").
-C2 groundwork already done in the session (not committed): the Ministry of Education teachers page
-(2026-27) and the Shivat Zion teacher-license article were read; the MoE PDF
-MitveMorimOlimAz.pdf is scanned images (no text). Re-fetch them when C2 starts.
+On `auto/run-1`: C2 (teacher licensing, research and draft only). Groundwork from this session:
+the Ministry of Education teachers page (school year 2026-27) and the Shivat Zion article
+"Conversion of a Foreign Teacher's License" (modified 31 Mar 2026) were read; the MoE PDF
+MitveMorimOlimAz.pdf is scanned images with no text layer (unreadable here). The existing task
+`work_teaching_license` already covers the core process. After C2: S1 (a draft of
+`scripts/lib/staleness.ts`, its CLI and tests is in the session scratchpad, not in git), then L1.
