@@ -178,7 +178,7 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
    then newer; lawyers follow the Bar regulations' wording; sports coaches and instructors;
    "Hypnotist", "Clinical geneticist"; paramedics answer `nurse`.
 
-18. [ ] **G1: full coverage map** (owner, 2026-12-11): build `docs/coverage/topics.md` from three
+18. [x] **G1: full coverage map** (owner, 2026-12-11): build `docs/coverage/topics.md` from three
    independent tables of contents: the Ministry of Aliyah's 2023 Hebrew guide (already read,
    `docs/research/gov-il-pass-3.md`), NBN's aliyah checklists and life-in-Israel sections, and
    Kol Zchut's pages for olim. List every topic with the sources that cover it, our coverage (none,

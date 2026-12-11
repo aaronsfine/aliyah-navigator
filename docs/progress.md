@@ -97,6 +97,19 @@ content the merge brings in). If `master` gets the merge, `auto/run-5` still mer
   procedure's 7 days in a source note, like physiotherapists and occupational therapists (their notes
   now cite the decision). `docs/blockers.md` Resolved.
 
-**Next step:** G1 (full coverage map, `docs/coverage/topics.md`; backlog item 18). The owner
-still has to merge `auto/run-4` and `auto/run-5` and answer the R1 and R2 questions in
-`docs/blockers.md`.
+## Run 6 (branch `auto/run-6`, from `master` at `f192149`)
+
+- 2026-12-11: the owner approved a one-time merge of `auto/run-5` into `master` by Claude
+  (fast-forward, all five checks passed, pushed). Deploy run 48783381134: success.
+- G1 done: `2fae0fe`, `docs/coverage/topics.md`. 156 topics in 21 life areas from the 2023 guide's
+  table of contents (read from the owner's download; gov.il serves a Cloudflare challenge),
+  NBN's checklists and Life in Israel sitemap pages, and Kol Zchut's olim portal. 52 full,
+  21 partial, 83 none. Batches proposed: H1 everyone's first months (about 1.0M-1.5M tokens),
+  H2 work and money (1.2M-1.8M), H3 family and personal status (1.05M-1.6M). Owner questions
+  under "G1 decisions still open" in `docs/blockers.md`. Reviewer: round 1 one high (bagrut
+  marked "none" though a task covers it) and three mediums, all fixed; round 2 no high or medium,
+  its low fixed. Review cost 187,495 subagent tokens.
+
+**Next step:** wait for the owner: answer the G1 questions in `docs/blockers.md` (scope of
+before-aliyah and returning residents; approve or reorder H1-H3), then run H1. The R1 and R2
+questions are still open too.
