@@ -177,3 +177,12 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
    `source_checked` (deadlines still need sources); fees shown "as of [date]"; WORK-24 by law,
    then newer; lawyers follow the Bar regulations' wording; sports coaches and instructors;
    "Hypnotist", "Clinical geneticist"; paramedics answer `nurse`.
+
+18. [ ] **G1: full coverage map** (owner, 2026-12-11): build `docs/coverage/topics.md` from three
+   independent tables of contents: the Ministry of Aliyah's 2023 Hebrew guide (already read,
+   `docs/research/gov-il-pass-3.md`), NBN's aliyah checklists and life-in-Israel sections, and
+   Kol Zchut's pages for olim. List every topic with the sources that cover it, our coverage (none,
+   partial, full) and a priority score (how many olim it affects, how costly a mistake is, how often
+   people ask). Group by life area (kids, students, self-employed, retirees, personal status,
+   housing, health, US tax, ...). No research yet: build the map, and propose the first three
+   content batches with token estimates. Owner decisions go to `docs/blockers.md`.

@@ -92,5 +92,11 @@ content the merge brings in). If `master` gets the merge, `auto/run-5` still mer
     167,546; investment advisers 202,808; dietitians 179,621.
   - Review: round 1 187,353; round 2 92,113; round 3 72,408.
 
-**Next step:** the backlog has no open items after R2. Wait for the owner: merge `auto/run-4` and
-`auto/run-5`, answer the R1 and R2 questions in `docs/blockers.md`, and add the next items.
+- Owner fixes of 2026-12-11 (on `auto/run-5`): the tax adviser task states the law's 12-month
+  internship in Israel; dietitians show 14 days to ask to see a failed exam (law wins), with the
+  procedure's 7 days in a source note, like physiotherapists and occupational therapists (their notes
+  now cite the decision). `docs/blockers.md` Resolved.
+
+**Next step:** G1 (full coverage map, `docs/coverage/topics.md`; backlog item 18). The owner
+still has to merge `auto/run-4` and `auto/run-5` and answer the R1 and R2 questions in
+`docs/blockers.md`.
