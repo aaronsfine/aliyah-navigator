@@ -134,6 +134,8 @@ notes_for_review:
     resolved: true
     rule: owner_decision
     shown_in: notes_if
+    follow: "the Ministry of Aliyah's current page"
+    reason: "which is the most recently updated source"
     issue: "MOIA-10, how long olim can start a free ulpan: tuition covered up to 10 years from aliyah under a temporary order, tuition only after the first year (Ministry of Aliyah page, 2026-10-20; its 2023 guide calls 18 months the base rule) vs 18 months (Kol Zchut, NBN). Owner decision (C1.5): show 10 years as the current rule, with a note on the temporary order and the base rule, and advise starting as early as possible"
     values:
       - { value: "tuition covered up to 10 years from aliyah; after the first year, tuition only", source: gov_aliyah_ulpan }

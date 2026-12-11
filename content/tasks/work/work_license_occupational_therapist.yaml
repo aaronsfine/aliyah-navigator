@@ -172,6 +172,8 @@ notes_for_review:
     resolved: true
     rule: owner_decision
     shown_in: notes_if
+    follow: "the regulations (2025)"
+    reason: "which are the binding text"
     issue: "WORK-24, deadline to ask to see a failed exam: the exam-procedure regulations (reg. 16A(b); section 16A last amended 2023-24) give 14 days from the results notice; the Ministry's appeal procedure (2019) says 7 days from the results text message. Owner decision 2026-12-10, confirmed 2026-12-11: law wins, so the regulations' 14 days is shown and a source note gives the procedure's 7. Recorded as owner_decision because the validator counts the 2019 procedure as law text too"
     values:
       - { value: "request the review within 14 days of the results notice", source: regs_exam_procedures }

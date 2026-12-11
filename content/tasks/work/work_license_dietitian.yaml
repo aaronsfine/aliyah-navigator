@@ -173,6 +173,8 @@ notes_for_review:
     resolved: true
     rule: owner_decision
     shown_in: notes_if
+    follow: "the regulations (2025)"
+    reason: "which are the binding text"
     issue: "WORK-24 applies to dietitians too (the Ministry's appeal procedure names nutrition-dietetics): the exam-procedure regulations (reg. 16A(b)) give 14 days from the results notice; the appeal procedure (2019) says 7 days from the results text message. Owner decision 2026-12-11: law wins, so the regulations' 14 days is shown, with the procedure's 7 days in a source note. Recorded as owner_decision because the validator counts the 2019 procedure as law text too"
     values:
       - { value: "request the review within 14 days of the results notice", source: regs_exam_procedures }

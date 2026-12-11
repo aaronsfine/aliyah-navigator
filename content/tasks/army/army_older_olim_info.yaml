@@ -70,6 +70,8 @@ notes_for_review:
     resolved: true
     rule: owner_decision
     shown_in: summary
+    follow: "the IDF"
+    reason: "which decides these volunteering requests"
     issue: "sources disagree (C3): arrival aged 28+. Owner decision (C1.2): show the IDF's line only"
     values:
       - { value: "a request to volunteer is decided case by case", source: idf_olim_service_length }

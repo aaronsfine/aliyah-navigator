@@ -214,7 +214,9 @@ describe("settled conflicts and translation conditions", () => {
     expect(out).toContain("We follow the law.");
     expect(out).toContain(", the most recently updated source.");
     // TRANSPORT-3: the office list was chosen by the content owner.
-    expect(out).toContain("No rule settles this; we chose to show what the Ministry of Transport says.");
+    expect(out).toContain("We chose to follow the Ministry of Transport");
+    expect(out).toContain("current page, which runs the licensing offices and has the most recent list.");
+    expect(out).not.toContain("No rule settles this");
     expect(out).toContain("Translation: depends");
     expect(out).toContain("<strong>Translation:</strong> Only if the license is not in English");
   });

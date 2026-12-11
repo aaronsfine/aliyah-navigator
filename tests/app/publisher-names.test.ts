@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { loadContent } from "../../scripts/lib/load-content";
-import { hasPublisherName } from "../../src/app/verification";
+import { hasPublisherName, sourceName } from "../../src/app/verification";
 
 const { bundle } = loadContent(join(dirname(fileURLToPath(import.meta.url)), "../../content"));
 
@@ -26,9 +26,9 @@ describe("source notes from one publisher", () => {
     const out = plainSourceNotes({
       level: "unverified",
       sources: [src("fake_a", "תקנות", "2025-09-29"), src("fake_b", "נוהל", "2019-09-03")],
-      notes_for_review: [{ fact: "steps", issue: "x", resolved: true, rule: "owner_decision", shown_in: "steps", values: [{ value: "14 days", source: "fake_a" }, { value: "7 days", source: "fake_b" }] }],
+      notes_for_review: [{ fact: "steps", issue: "x", resolved: true, rule: "owner_decision", shown_in: "steps", follow: "the regulations", reason: "which are the binding text", values: [{ value: "14 days", source: "fake_a" }, { value: "7 days", source: "fake_b" }] }],
     } as never);
-    expect(out.lines[0]!.text).toBe("The Ministry of Health's rules (2025) say: 14 days. The Ministry of Health's rules (2019) say: 7 days. No rule settles this; we chose to show what the Ministry of Health's rules (2025) say.");
+    expect(out.lines[0]!.text).toBe("The Ministry of Health's rules (2025) say: 14 days. The Ministry of Health's rules (2019) say: 7 days. We chose to follow the regulations, which are the binding text.");
   });
 
   it("names the newer source by year when newer wins", async () => {
@@ -41,5 +41,14 @@ describe("source notes from one publisher", () => {
       notes_for_review: [{ fact: "steps", issue: "x", resolved: true, rule: "newer_wins", shown_in: "steps", values: [{ value: "A", source: "fake_new" }, { value: "B", source: "fake_old" }] }],
     } as never);
     expect(out.lines[0]!.text).toBe("NBN (2026) says: A. NBN (2023) says: B. We follow NBN (2026), the most recently updated source.");
+  });
+});
+
+describe("Knesset sources", () => {
+  it("calls law text 'the law' and other Knesset records 'the Knesset'", () => {
+    // Synthetic sources (fake ids), not real content.
+    const src = (kind: string) => ({ id: "fake_" + kind, url: "https://example.test/", title: "x", publisher: "knesset", kind, language: "he", last_updated: null, fetched: "2026-01-01" }) as never;
+    expect(sourceName(src("law"))).toBe("the law");
+    expect(sourceName(src("official"))).toBe("the Knesset");
   });
 });

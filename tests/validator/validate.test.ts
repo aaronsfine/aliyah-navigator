@@ -560,8 +560,14 @@ describe("verification", () => {
 
     it("accepts an owner decision whatever the sources, even on a hard deadline", () => {
       const hard = { timing: { anchor: "arrival", offset_days: { from: 0, to: 30 }, hard_deadline: true } };
-      const n = note({ rule: "owner_decision", values: [{ value: "60", source: "org" }, { value: "30", source: "law" }] });
+      const why = { follow: "the organization", reason: "which the owner chose (synthetic)" };
+      const n = note({ rule: "owner_decision", ...why, values: [{ value: "60", source: "org" }, { value: "30", source: "law" }] });
       expect(errs(withNote(n, hard))).toEqual([]);
+      // The Source notes ending needs what is followed and why.
+      expect(errs(withNote(note({ rule: "owner_decision", values: [{ value: "60", source: "org" }, { value: "30", source: "law" }] }), hard)).join("\n")).toMatch(
+        /owner_decision: give follow .* and reason/,
+      );
+      expect(errs(withNote(note({ rule: "law_wins", ...why }))).join("\n")).toMatch(/follow and reason are only for owner_decision/);
       expect(errs(withNote(note({ rule: "owner_decision", shown_in: "cost" })))).toContain(
         'notes_for_review (timing, resolved): shown_in names "cost", which this item does not have',
       );

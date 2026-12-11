@@ -77,6 +77,8 @@ notes_for_review:
     resolved: true
     rule: owner_decision
     shown_in: steps
+    follow: "the Ministry of Education's current page"
+    reason: "since it is the ministry's own page for immigrant teachers, 2026-27"
     issue: "translation (C1, WORK-1). Owner decision (2026-12-10, T2): the Ministry of Education's 2026-27 page wins; NBN and the 2025 Knesset remark are shown as a source note"
     values:
       - { value: "employment certificates only in Hebrew", source: moe_olim_teachers }

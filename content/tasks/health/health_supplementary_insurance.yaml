@@ -133,6 +133,8 @@ notes_for_review:
     resolved: true
     rule: owner_decision
     shown_in: notes_if
+    follow: "each health fund's own rules"
+    reason: "since each fund decides this for its own members"
     issue: "per-fund oleh waiver rules (not a conflict, owner decision): each rests on that fund's own page only"
     values:
       - { value: "Clalit Mushlam: no waiting periods if joined within 1 year of aliyah; email the Teudat Oleh", source: clalit_mushlam_faq }

@@ -194,6 +194,8 @@ notes_for_review:
     resolved: true
     rule: owner_decision
     shown_in: where
+    follow: "the Ministry of Transport's current page"
+    reason: "which runs the licensing offices and has the most recent list"
     issue: "single publisher: the list of offices that don't convert (TRANSPORT-3, settled by owner decision C1.3 using this list) is on the Ministry of Transport page only; Kol Zchut and NBN give older lists of offices that do"
     values:
       - { value: "any licensing office except Beit She'an, Safed, Yokneam, Daliyat al-Karmel, Kiryat Arba, Ariel, Ofakim, Rahat", source: gov_transport_convert_license }

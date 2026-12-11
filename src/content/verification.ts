@@ -103,6 +103,10 @@ function resolutionProblem(n: NoteForReview, item: Task | ContentDocument, byId:
   if (!n.shown_in || !hasVisibleField(item, n.shown_in)) return `shown_in names "${n.shown_in}", which this item does not have`;
   const first = sources[0]!;
   const others = sources.filter((s) => s!.id !== first.id) as Source[];
+  if (n.rule === "owner_decision" && (!n.follow || !n.reason)) {
+    return "owner_decision: give follow (what we follow, as the visible note names it) and reason (the decision's one-line reason)";
+  }
+  if (n.rule !== "owner_decision" && (n.follow || n.reason)) return "follow and reason are only for owner_decision";
   if (n.rule === "law_wins") {
     if (first.kind !== "law") return `law_wins: the first value's source ("${first.id}") must be law text`;
     if (others.some((s) => s.kind === "law")) return "law_wins: another value also rests on law text; the rule does not settle it";

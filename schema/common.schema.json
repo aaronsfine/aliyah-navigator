@@ -185,6 +185,16 @@
             "how_to_obtain"
           ],
           "description": "The visible field that shows the chosen value and tells the reader about the other value (for owner_decision, unless the owner decided not to show it)."
+        },
+        "follow": {
+          "type": "string",
+          "minLength": 1,
+          "description": "owner_decision only: the reader's name for what we follow, as the visible note names it (e.g. \"the regulations\"). Shown: \"We chose to follow <follow>, <reason>.\""
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "description": "owner_decision only: the one-line reason from the owner's decision, starting lower case (e.g. \"which are the binding text\")."
         }
       },
       "description": "A fact with one source, a gap, or sources that disagree. Open notes keep the item unverified. A conflict settled under the content rules (law text wins, the most recently updated source wins, or the content owner decided) and disclosed in a visible note is marked resolved: it stays listed but no longer blocks source_checked.",

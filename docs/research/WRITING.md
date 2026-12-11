@@ -75,7 +75,11 @@ notes_for_review:
   (`newer_wins`), whose other value is named in a visible field, is kept with `resolved: true`,
   `rule` and `shown_in`, the shown value first. It does not block `source_checked`. Newer-wins never
   settles a deadline; undated sources and "both are shown" stay open (C1.4). A conflict the
-  content owner decided is `owner_decision` (C1.5).
+  content owner decided is `owner_decision` (C1.5). An `owner_decision` note also gives `follow` (what we follow,
+  starting with the visible note's name, to which a year may be added, e.g. `the regulations (2025)`) and `reason` (the decision's
+  one-line reason, lower case, e.g. `which are the binding text`). Readers see "We chose to follow
+  <follow>, <reason>." at the end of its Source notes line; a test fails if the item's visible text
+  says "We follow" something else.
 
 ## Scope and owner decisions
 

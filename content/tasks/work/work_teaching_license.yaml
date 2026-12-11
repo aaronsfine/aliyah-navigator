@@ -170,6 +170,8 @@ notes_for_review:
     resolved: true
     rule: owner_decision
     shown_in: notes_if
+    follow: "the Ministry of Education's current page"
+    reason: "since it is the licensing body's own page for 2026-27"
     issue: "translation (C1, WORK-1). Owner decision (2026-12-10, T2): the Ministry of Education's 2026-27 page wins; NBN and the 2025 Knesset remark are shown as a source note"
     values:
       - { value: "Hebrew translation signed by an Israeli notary; free help from the Ministry of Aliyah", source: moe_olim_teachers }

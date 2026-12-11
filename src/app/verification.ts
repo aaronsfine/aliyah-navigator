@@ -131,8 +131,10 @@ export function hasPublisherName(publisher: string): boolean {
   return Object.hasOwn(PUBLISHER_NAMES, publisher);
 }
 
-/** The reader's name for a source: "the law" for law text (a ministry's own rules: "the X's rules"). */
+/** The reader's name for a source: "the law" for law text (a ministry's own rules: "the X's rules"; a Knesset record that is not law text: "the Knesset"). */
 export function sourceName(s: Source): string {
+  // A Knesset source that is not law text (a committee record, a research paper) is "the Knesset".
+  if (s.publisher === "knesset" && s.kind !== "law") return "the Knesset";
   const name = PUBLISHER_NAMES[s.publisher] ?? s.publisher.replace(/_/g, " ");
   if (s.kind === "law" && s.publisher !== "knesset") return `${name}'s rules`;
   return name;
@@ -188,8 +190,7 @@ export function plainSourceNotes(v: Verification): PlainNotes {
     else if (n.resolved && n.rule === "law_wins") text = `${said} We follow the law.`;
     else if (n.resolved && n.rule === "newer_wins") text = `${said} We follow ${nameIn(values[0]!.source)}, the most recently updated source.`;
     else if (n.resolved && n.rule === "owner_decision") {
-      const first = nameIn(values[0]!.source);
-      text = `${said} No rule settles this; we chose to show what ${first} ${verb([first])}.`;
+      text = `${said} We chose to follow ${n.follow ?? nameIn(values[0]!.source)}, ${n.reason ?? "as the content owner decided"}.`;
     }
     else text = `${said} This isn't settled yet, so check with the office before you rely on it.`;
     lines.push({ fact: factName(n.fact), text });

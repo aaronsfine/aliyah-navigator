@@ -3,8 +3,9 @@
 // (timing offsets, priority, apostille_needed / translation_needed), which the app shows as
 // neutral wording ("Timing not known yet", "not confirmed yet"), and in review notes.
 
-const TASK_PATHS = ["title", "summary", "steps", "where.office", "where.online_url", "cost", "notes_if.text", "timing.estimate"];
-const DOCUMENT_PATHS = ["title", "how_to_obtain", "translation_condition"];
+// notes_for_review follow and reason: the Source notes ending of an owner decision ("We chose to follow ...").
+const TASK_PATHS = ["title", "summary", "steps", "where.office", "where.online_url", "cost", "notes_if.text", "timing.estimate", "notes_for_review.follow", "notes_for_review.reason"];
+const DOCUMENT_PATHS = ["title", "how_to_obtain", "translation_condition", "notes_for_review.follow", "notes_for_review.reason"];
 const QUESTION_PATHS = ["text", "help", "options.label", "unknown_label"];
 
 export const READER_PATHS = { task: TASK_PATHS, document: DOCUMENT_PATHS, question: QUESTION_PATHS } as const;

@@ -47,6 +47,8 @@ notes_for_review:
     resolved: true
     rule: owner_decision
     shown_in: how_to_obtain
+    follow: "the Ministry of Education's current page"
+    reason: "since it is the licensing body's own page for 2026-27"
     issue: "sources disagree (C1). Owner decision (2026-12-10, T2): the Ministry of Education's 2026-27 page wins"
     values:
       - { value: "Hebrew translation certified by an Israeli notary", source: moe_olim_teachers }

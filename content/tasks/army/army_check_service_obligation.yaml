@@ -154,6 +154,8 @@ notes_for_review:
     resolved: true
     rule: owner_decision
     shown_in: summary
+    follow: "the IDF's policy"
+    reason: "which sets who is drafted among olim"
     issue: "law vs IDF policy (C7): the law allows call-up of men to 29 and women to 26 (20 / 18 months for olim who arrive after 27); the IDF policy drafts only arrivals aged 18-21. No fetched page names the order (law s.36) behind the policy. Owner decision (C1.2): follow the IDF policy; nobody over 27 is presented as drafted, and the law's limits are not shown"
     values:
       - { value: "drafted only if age of arrival 18-21; 22-27 may volunteer; 28+ case by case", source: idf_olim_service_length }

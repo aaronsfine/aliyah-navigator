@@ -35,6 +35,10 @@ export interface NoteForReview {
   resolved?: boolean;
   rule?: ResolutionRule;
   shown_in?: "summary" | "steps" | "cost" | "where" | "notes_if" | "how_to_obtain";
+  /** owner_decision: the reader's name for what we follow ("the regulations"), as the visible note names it. */
+  follow?: string;
+  /** owner_decision: the one-line reason from the decision ("which are the binding text"). */
+  reason?: string;
 }
 
 /**
