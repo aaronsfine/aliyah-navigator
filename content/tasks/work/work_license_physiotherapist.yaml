@@ -11,7 +11,7 @@ steps:
   - { en: "Apply for the government physiotherapy exam on the ministry's form at least 60 days before the exam. The exam is written and multiple choice, it is held twice a year, and the pass mark is 60%. It covers assessment and treatment of musculoskeletal, neurological and heart-lung problems, measurement and diagnostic tools, clinical reasoning, treatment planning, and patients of all ages." }
   - { en: "You can take the exam in Hebrew, Arabic, English, French, Russian or Spanish. Ask for a language other than Hebrew, or for extra time, in writing at least 60 days before the exam." }
   - { en: "You can sit the exam before aliyah, as a tourist: sign the ministry's tourist affidavit and return it at least 30 days before the exam (Nefesh B'Nefesh says it must be signed before an Israeli lawyer). A pass taken this way counts for 3 years; if you don't have Israeli citizenship or residence by then, you must pass the exam again." }
-  - { en: "If you fail with a score of 50 to 59, you can see your exam and appeal. Ask to see it within 14 days of getting the results notice, then send your appeal within 10 days of seeing the exam. If you fail, you can retake the exam at a later sitting." }
+  - { en: "If you fail, you can retake the exam at a later sitting. You can ask to see your exam within 14 days of getting the results notice. With a score of 50 to 59 you can then appeal, within 10 days of seeing it." }
   - { en: "After you pass, the ministry issues your physiotherapist certificate once you are an Israeli citizen or resident. Only certificate holders may use the title physiotherapist in Israel." }
 applies_if:
   and:
@@ -176,7 +176,7 @@ notes_for_review:
     resolved: true
     rule: owner_decision
     shown_in: notes_if
-    issue: "WORK-24, deadline to ask to see a failed exam: the exam-procedure regulations (reg. 16A(b); section 16A last amended 2023-24) give 14 days from the results notice; the Ministry's appeal procedure (2019) says 7 days from the results text message. Owner decision 2026-12-10: law wins, then newer. Both are law text (the validator counts the procedure as law), so the newer one, the regulations, wins. The step shows 14 days and a source note gives 7"
+    issue: "WORK-24, deadline to ask to see a failed exam: the exam-procedure regulations (reg. 16A(b); section 16A last amended 2023-24) give 14 days from the results notice; the Ministry's appeal procedure (2019) says 7 days from the results text message. Owner decision 2026-12-10, confirmed 2026-12-11: law wins, so the regulations' 14 days is shown and a source note gives the procedure's 7. Recorded as owner_decision because the validator counts the 2019 procedure as law text too"
     values:
       - { value: "request the review within 14 days of the results notice", source: regs_exam_procedures }
       - { value: "register for the review within 7 days of the results text message", source: moh_exam_appeal_procedure }

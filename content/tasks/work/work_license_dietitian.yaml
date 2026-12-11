@@ -11,7 +11,7 @@ steps:
   - { en: "Open a file with the Ministry of Health licensing division by mail. Send your diploma (or a university letter saying you have finished and will receive it), a statement of your study dates, your transcripts with course descriptions, proof of your practical training or of your work abroad, your foreign license, your ID or passport and passport photos, with the health-professions questionnaire. Give an Israeli address and mobile number (a friend's or relative's is fine). Ask your licensing board abroad to send a certificate of good standing straight to the ministry. Don't send originals." }
   - { en: "Copies must be verified: an apostille on a notarized copy, an Israeli notary, or a verified copy at an Israeli consulate. Send the verified copy and a plain photocopy, and keep your originals. Documents the issuing body sends straight to the ministry need no verification." }
   - { en: "Apply in writing to sit the licensing exam, on the ministry's nutrition-dietetics exam form, at least 60 days before the exam date. The exam is held twice a year, is written and multiple choice, and 60% passes. It covers fitting nutrition and diet to chronic illness (including metabolic disease), to recovery after surgery, and to people of different ages. You can take it in Hebrew, Arabic, English, French, Russian or Spanish; to take it in a language other than Hebrew, ask in writing at least 60 days before." }
-  - { en: "If you fail, you can sit the exam again. Ask to see your exam within 7 days of the results text message (the regulations give 14 days; see Source notes). With a score of 50 to 59 you can then appeal, within 10 days of seeing it." }
+  - { en: "If you fail, you can sit the exam again. You can ask to see your exam within 14 days of getting the results notice. With a score of 50 to 59 you can then appeal, within 10 days of seeing it." }
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
@@ -31,7 +31,7 @@ cost: { en: "Under the health fees regulations (amounts as of March 2026; they c
 notes_if:
   - when: true
     source_note: true
-    text: { en: "The Ministry of Health's exam-appeal procedure (2019) says to ask within 7 days of the results text message; the exam regulations, amended more recently, give 14 days from the results notice. Until this is settled for dietitians we show the earlier date." }
+    text: { en: "The Ministry of Health's exam-appeal procedure (2019) says to ask within 7 days of the results text message; the exam regulations, amended more recently, give 14 days from the results notice. We follow the regulations; asking early is safest." }
   - when: true
     text: { en: "You can sit the exam before aliyah, as a tourist: sign the Ministry of Health's affidavit and return it at least 30 days before the exam. Nefesh B'Nefesh says an Israeli lawyer must sign it. A pass from a tourist exam counts for 3 years; if you don't have Israeli citizenship or residence by then, you have to pass the exam again." }
   - when: true
@@ -170,10 +170,13 @@ fact_sources:
 # unless marked resolved.
 notes_for_review:
   - fact: steps
-    issue: "WORK-24 applies to dietitians too (the Ministry's appeal procedure names nutrition-dietetics): the exam-procedure regulations (reg. 16A(b)) give 14 days from the results notice; the appeal procedure (2019) says 7 days from the results text message. The owner's decision of 2026-12-10 (14 days) was made for physiotherapists and occupational therapists; until the owner confirms it for dietitians, the step shows the earlier 7 days (conservative) and a source note gives 14 (docs/blockers.md)"
+    resolved: true
+    rule: owner_decision
+    shown_in: notes_if
+    issue: "WORK-24 applies to dietitians too (the Ministry's appeal procedure names nutrition-dietetics): the exam-procedure regulations (reg. 16A(b)) give 14 days from the results notice; the appeal procedure (2019) says 7 days from the results text message. Owner decision 2026-12-11: law wins, so the regulations' 14 days is shown, with the procedure's 7 days in a source note. Recorded as owner_decision because the validator counts the 2019 procedure as law text too"
     values:
-      - { value: "register for the review within 7 days of the results text message", source: moh_exam_appeal_procedure }
       - { value: "request the review within 14 days of the results notice", source: regs_exam_procedures }
+      - { value: "register for the review within 7 days of the results text message", source: moh_exam_appeal_procedure }
   - fact: steps
     resolved: true
     rule: law_wins

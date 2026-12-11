@@ -38,13 +38,8 @@ decision. Each entry: the item, what blocks it, what was tried, what is needed.
 - **Insurance and pension agents:** the Authority's 2026 plan proposes a shorter internship for olim
   with a foreign agent license. It is left out of the reader text (the reader is told to ask the
   Authority whether any easing for olim applies). Show it?
-- **Tax advisers:** 12-month internship (2005 law) vs 2 years in the 1968 regulations (WORK-30; the
-  length is left out of the reader text until the owner decides);
-  which exams the council holds now, and whether a route by training and experience exists.
-- **Dietitians, WORK-24:** the owner's rule for physiotherapists and occupational therapists (14
-  days shown, 7 in a source note) is not yet applied to dietitians: their step shows the earlier 7
-  days, with 14 in a source note (conservative), though the 2019 procedure names them too.
-  Apply it to dietitians?
+- **Tax advisers:** which exams the council holds now (subjects, language, dates), and whether a
+  route by training and experience exists. (The internship length is settled: 12 months, below.)
 - **Dietitians:** the exam form is cited from NBN's copy of the Ministry of Health form (publisher
   `gov_health`, no date). Acceptable?
 - **Browser reads that would raise these drafts:** the gov.il service pages and Israel Securities
@@ -55,6 +50,14 @@ decision. Each entry: the item, what blocks it, what was tried, what is needed.
 None.
 
 ## Resolved
+
+### Owner decisions, 2026-12-11 (applied on `auto/run-5`)
+
+- **Tax advisers (WORK-30):** the law (sec. 10(a)(4)) sets the internship at 12 months in Israel;
+  shown in the summary and the step.
+- **Dietitians (WORK-24):** law wins: 14 days to ask to see a failed exam, with the Ministry of
+  Health procedure's 7 days in a source note. Physiotherapists and occupational therapists already
+  show the same; their notes now cite this decision.
 
 ### Owner decisions, 2026-12-10 (applied on `auto/run-4`, item D1)
 
