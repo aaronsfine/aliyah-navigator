@@ -45,30 +45,23 @@ decision. Each entry: the item, what blocks it, what was tried, what is needed.
 - **Browser reads that would raise these drafts:** the gov.il service pages and Israel Securities
   Authority pages listed under "Unreadable in R2" in `docs/sources.md`.
 
-### G1 decisions still open (`docs/coverage/topics.md`)
-
-- **Before aliyah (score 9):** the map's highest-scoring uncovered topic is the aliyah application
-  itself (documents, interview, approval, visa). The checklist already has some pre-move steps
-  (shipment, car import). Should it cover the application, or start at the move?
-- **Returning residents (score 7):** an earlier owner decision put them out of scope for v1
-  (`content/questions/aliyah_basis.yaml`). All three sources list them. Revisit, and when?
-- **"How often people ask":** there is no data on questions, so the score counts how many of the
-  three tables of contents list a topic. Keep that proxy, or is there a better signal (NBN or
-  ministry FAQ lists, hotline topics, community groups)?
-- **Advice topics:** choosing a community, pilot trips, budgeting, preparing children. They score
-  5 and are not steps with an office or a deadline. Leave them out of the checklist?
-- **Batches:** H1 (everyone's first months), H2 (work and money), H3 (family and personal status),
-  about 1.0M to 1.8M tokens each. Approve, reorder, or swap topics? Licensed professions continue
-  separately from `docs/coverage/professions.md`.
-- **The 2023 guide:** gov.il blocks fetches (Cloudflare) and there is no archive copy, so its
-  table of contents was read from the owner's own download (the same copy as
-  `gov-il-pass-3.md`). Fine to keep using that copy?
-
 ## Blocked items
 
 None.
 
 ## Resolved
+
+### Owner decisions, 2026-12-12 (G1, `docs/coverage/topics.md`)
+
+- **Before aliyah:** add one light "before you make aliyah" step: apply through NBN or the Jewish
+  Agency, with the document list, reusing the existing documents. Don't duplicate their process.
+  (Backlog PRE1.)
+- **Returning residents:** stay out until after beta feedback.
+- **"How often people ask":** keep the source count for now; switch to real report counts once
+  GitHub issues and tester feedback exist.
+- **Advice topics** (choosing a community, pilot trips, budgeting, preparing children): stay out.
+- **Batches:** H1, H2 and H3 approved, one batch at a time, starting with H1.
+- **The 2023 guide:** keep using the owner's downloaded copy.
 
 ### Owner decisions, 2026-12-11 (applied on `auto/run-5`)
 

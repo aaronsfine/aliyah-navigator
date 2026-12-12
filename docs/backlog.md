@@ -186,3 +186,20 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
    people ask). Group by life area (kids, students, self-employed, retirees, personal status,
    housing, health, US tax, ...). No research yet: build the map, and propose the first three
    content batches with token estimates. Owner decisions go to `docs/blockers.md`.
+
+19. [ ] **H1: content batch, everyone's first months** (owner, 2026-12-12; `docs/coverage/topics.md`):
+   research and unverified drafts for renting an apartment; the Bituach Leumi account, updating
+   details and reporting travel abroad; emergency numbers and hotlines in other languages;
+   reporting cash carried into or out of Israel; the oleh discount on health-fund charges. Like R1
+   and R2: notes in `docs/research/h1/`, drafts, checks, reviewer, owner questions in
+   `docs/blockers.md`; report the token cost.
+
+20. [ ] **PRE1: one "before you make aliyah" step** (owner, 2026-12-12): apply through NBN or the
+   Jewish Agency, plus the document list, reusing the existing documents. Light: link to their
+   process, don't duplicate it.
+
+21. [ ] **H2: content batch, work and money** (owner-approved; after H1): see
+   `docs/coverage/topics.md`.
+
+22. [ ] **H3: content batch, family and personal status** (owner-approved; after H2): see
+   `docs/coverage/topics.md`.
