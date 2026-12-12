@@ -190,5 +190,18 @@ content the merge brings in). If `master` gets the merge, `auto/run-5` still mer
 - L1 token cost: research 466,653 (Bituach Leumi 258,614, arnona 208,039); review 105,459 +
   69,049; total 641,161 subagent tokens.
 
-**Next step:** L2 (next batch of item 25): ID-01, IP-01, MA-01, MA-02, WA-01, WA-02, WA-03,
-TX-06, TX-07, AR-06 in `docs/coverage/letters.md`. L-app (item 26) may start once L2 is in.
+- L2 done (batch 2 of item 25): 8 letter types, all unverified drafts: water disconnection
+  warning (21 days, the Water Authority's rules and their official form texts) and decision (30
+  days), water bill, arnona objection answer (30 days to appeal, law), Form 106, IDF first order
+  (new deadline kind `on_letter`: the order gives its own date), registered mail notice, subsistence
+  certificate. Held back: sal klita stopped abroad (no source says a letter exists) and the customs
+  parcel notice (markers on Kol Zchut only). Matcher: equal-confidence matches give no single
+  answer (the reader picks). 17 letter types in the catalog. Decisions under "L2 decisions" in
+  `docs/blockers.md`; conflicts LET-4, LET-5. Reviewer: round 1 four highs, round 2 three highs
+  (caused by round-1 excludes), round 3 no high; mediums and lows fixed or recorded.
+- L2 token cost: research 494,387 (part A 247,912, part B 246,475); review 121,339 + 84,527 +
+  69,089; total 769,342 subagent tokens.
+
+**Next step:** L-app (item 26): the "Explain a letter" screen. Drafts in the session scratchpad
+(`lapp/`: letter.ts screens, deadline.ts, ocr.ts, the vite OCR plugin); tesseract.js 7.0.0 and
+@tesseract.js-data/heb 1.0.0 are installed but not yet committed (package.json).
