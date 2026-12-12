@@ -1,0 +1,113 @@
+# Letter EX-07 (docs/coverage/letters.md): the Execution Office's summons to appear before its
+# registrar for a means investigation (chakirat yecholet) on a set date. Research notes:
+# docs/research/letters/l4-b.md. Headings are the name of form 20 in the regulations (reg. 110) and
+# the law's name for the summons (s. 69יב). The first warning (EX-01) also tells the debtor to come
+# for a means investigation, but within 21 days and without a date: it is part A's entry.
+id: execution_means_investigation
+sender: enforcement_authority
+title: { en: "Execution Office: summons to a means investigation" }
+hebrew_title: "הזמנה לחקירה (חקירת יכולת)"
+priority_score: 5
+markers:
+  sender_names: ["לשכת ההוצאה לפועל", "רשם ההוצאה לפועל", "מנהל לשכת ההוצאה לפועל", "מערכת ההוצאה לפועל"]
+  headings: ["הזמנה לחקירה", "הזמנה לחקירת יכולת"]
+  # Form 20 is the summons for any person the registrar questions; the topic keeps it to means.
+  topic: ["חקירת יכולת", "לחקירת יכולת", "בחקירת יכולת"]
+  supporting:
+    - "רשות האכיפה והגבייה"
+    # Lines every Execution Office letter has (L4 review: so the summons is not outranked by the warning).
+    - "מספר תיק"
+    - "תיק הוצאה לפועל"
+    - "הזוכה"
+    - "שאלון"
+    - "כתב ויתור על סודיות"
+    - "צו תשלומים"
+    - "בעל יכולת המשתמט מתשלום חובותיו"
+  # Other Execution Office letters that name this summons: the warnings before a bring-in order, an
+  # arrest, or a restriction.
+  exclude: ["התראה בדבר הבאה", "התראה בדבר מאסר"]
+meaning:
+  en: "In an Execution Office (hotza'ah lapoal) file against you, the registrar has called you to come on a set date for a means investigation: questions about your income and where it comes from, your property, debts and expenses, and your trips abroad, to find out how much you can pay. It can be held because the creditor or you asked for it, or on the registrar's own initiative. The registrar can also call witnesses and order documents."
+action:
+  en: "Come to the Execution Office on the date and at the place in the summons, and bring every document it asks for: the investigation covers your income, bank accounts, property, debts, expenses and trips abroad. At the investigation you answer a questionnaire about your means under a declaration and sign a waiver of confidentiality; the registrar usually then sets a payment order with monthly installments. If you can't come on that date, ask the Execution Office's information center before the date what to do."
+deadline:
+  kind: on_letter
+  text: { en: "Come on the date and at the time printed in the summons." }
+consequences:
+  en: "If you don't come on the date, the law treats you as a debtor who can pay but avoids paying. The same can happen if you come without the documents you were asked for. The creditor can then ask for restrictions (such as a ban on leaving the country, no passport, or no checks or credit cards) and, from two months after the first warning or a summons reached you (whichever came first), for an order that the police bring you in."
+respond:
+  en: "If you can't pay the debt at once, the investigation is the place to say so and to propose what you can pay each month; the registrar decides the payment order. If the creditor was not invited, the creditor may ask for another investigation with them present. You can ask to hold the investigation by video, if you agree to it."
+contacts:
+  - name: { en: "Enforcement and Collection Authority information center (Execution Office)" }
+    phone: "*35592"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_execution
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C"
+    title: "חוק ההוצאה לפועל, התשכ״ז–1967"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-10-29
+    fetched: 2026-12-12
+  - id: regs_execution
+    # Regulations of the Minister of Justice (regs. 12A and 110 and form 20: the summons), hosted on Hebrew Wikisource.
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C"
+    title: "תקנות ההוצאה לפועל, התש״ם–1979"
+    publisher: gov_justice
+    kind: law
+    language: he
+    last_updated: 2026-10-28
+    fetched: 2026-12-12
+  - id: eca_means_service
+    # The Authority's means-investigation service page (web.archive.org copy; only its contact box is readable: the rest loads by script).
+    url: "https://web.archive.org/web/20260313211805/https://www.gov.il/he/service/ability_investigation"
+    archived_from: "https://www.gov.il/he/service/ability_investigation"
+    title: "חקירת יכולת כלכלית של חייבים בהוצאה לפועל"
+    publisher: gov_eca
+    kind: official
+    language: he
+    last_updated: 2026-03-13
+    fetched: 2026-12-12
+  - id: kz_means
+    url: "https://www.kolzchut.org.il/he/%D7%97%D7%A7%D7%99%D7%A8%D7%AA_%D7%99%D7%9B%D7%95%D7%9C%D7%AA_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C"
+    title: "חקירת יכולת בהוצאה לפועל"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-03-23
+    fetched: 2026-12-12
+  - id: kz_ex_arrest
+    url: "https://www.kolzchut.org.il/he/%D7%A6%D7%95_%D7%94%D7%91%D7%90%D7%94_%D7%A0%D7%92%D7%93_%D7%97%D7%99%D7%99%D7%91_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C"
+    title: "צו הבאה נגד חייב בהוצאה לפועל"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-04-13
+    fetched: 2026-12-12
+fact_sources:
+  sender: [law_execution, regs_execution, kz_means]
+  title: [regs_execution]
+  hebrew_title: [regs_execution]
+  markers: [law_execution, regs_execution]
+  meaning: [law_execution, kz_means]
+  action: [regs_execution, kz_means]
+  deadline: [regs_execution]
+  consequences: [law_execution, kz_means, kz_ex_arrest]
+  respond: [law_execution, regs_execution, kz_means]
+  contacts: [kz_ex_arrest, eca_means_service]
+notes_for_review:
+  - fact: markers
+    issue: "no real summons seen. 'הזמנה לחקירה' is the name of form 20 (reg. 110), which the registrar uses to summon anyone it questions, and 'הזמנה לחקירת יכולת' is the law's name (s. 69יב(a)) and the regulations' (reg. 12A(d)); the form's text is not on the page read. Because form 20 is generic, the topic words ('חקירת יכולת' and its prefixed forms) are required; a summons that never says 'חקירת יכולת' will not match, and a witness's summons in a means investigation would. The Fines Collection Center has its own form 12 with the same name ('הזמנה לחקירה'); its letters do not carry the Execution Office's sender lines, so they should match at most at low confidence. Excluded: the names of forms 5, 22 and 29, which may name this summons"
+  - fact: deadline
+    issue: "the summons sets the date (reg. 110: 'at a time to be set'; reg. 12A(d) gives 14 days for a summons handed over at the office); law text only, no second publisher. The summons is sent by registered mail with delivery confirmation (reg. 110). Kind on_letter: the reader enters the date"
+    values:
+      - { value: "the summons sets the date", source: regs_execution }
+  - fact: action
+    issue: "what the investigation covers is the law (s. 67(a)) and Kol Zchut; bringing the documents asked for is s. 67(d). No source read says what to do if you can't come on the date, so the reader is sent to the information center. Kol Zchut's document list (form 529) is for an investigation the debtor asks for, so it is not shown. The questionnaire, declaration, waiver and payment order are the regulations (reg. 12A(b)), which describe a debtor who comes on their own after the warning; that a summoned investigation runs the same way is our reading"
+  - fact: respond
+    issue: "the video option and the creditor's right to a further investigation are Kol Zchut and the law (s. 67(b1)); video needs the debtor's consent (Kol Zchut only)"
+  - fact: consequences
+    issue: "the two months before a bring-in order can be asked for are the law (s. 69יב(a)); Kol Zchut's bring-in page agrees. Treated as able but avoiding payment for not coming is s. 67(d) and Kol Zchut; the documents part is s. 67(d) only"

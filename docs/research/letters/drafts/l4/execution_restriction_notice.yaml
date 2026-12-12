@@ -1,0 +1,154 @@
+# Letters EX-04 and BK-04 (docs/coverage/letters.md): the Execution Office's warning that its
+# registrar has imposed a restriction (a ban on leaving the country, no passport, "special
+# restricted customer" at the banks, no credit cards, no companies), which takes effect 30 days
+# after delivery. BK-04 is merged here: the Bank of Israel says the Execution Office sends notices
+# of its special restrictions itself, and the checks law spares the Supervisor of Banks from
+# notifying the account holder, so the reader gets this letter, not a bank's. Research notes:
+# docs/research/letters/l4-b.md. Headings are the names of form 5 in the regulations and of s. 66C
+# of the law.
+id: execution_restriction_notice
+sender: enforcement_authority
+title: { en: "Execution Office: warning that a restriction was imposed on you" }
+hebrew_title: "התראה על הטלת הגבלה"
+priority_score: 6
+markers:
+  sender_names: ["לשכת ההוצאה לפועל", "רשם ההוצאה לפועל", "מנהל לשכת ההוצאה לפועל", "מערכת ההוצאה לפועל"]
+  headings: ["התראה על הטלת הגבלה", "התראה בדבר הגבלה"]
+  supporting:
+    - "רשות האכיפה והגבייה"
+    - "מספר תיק"
+    - "תיק הוצאה לפועל"
+    - "הזוכה"
+    - "לקוח מוגבל מיוחד"
+    - "עיכוב יציאה מן הארץ"
+    - "עיכוב יציאתו של החייב מן הארץ"
+    - "דרכון ישראלי"
+    - "כרטיס חיוב"
+    - "בעל יכולת המשתמט מתשלום חובותיו"
+    - "חקירת יכולת"
+  # The arrest warning (form 29) is another letter. A bring-in warning that names this notice can fit
+  # both entries; the reader then picks (L4 review).
+  exclude: ["התראה בדבר מאסר"]
+meaning:
+  en: "In an Execution Office (hotza'ah lapoal) file against you, the registrar has decided to restrict you, because the office treats you as a debtor who can pay but avoids paying. This usually follows months of an unpaid debt after the first warning, or not appearing for a means investigation. A restriction can be one or more of these: no Israeli passport (you can't get, keep or renew one, except for returning to Israel); a ban on leaving the country; being a \"special restricted customer\" at every bank; no use of credit or charge cards; and no founding or holding a stake in a company. The letter says which ones apply. The restriction is not in force yet: it starts 30 days after the warning reached you."
+action:
+  en: "Read which restrictions the registrar imposed and in which file. Within the 30 days, either pay the debt, or go to the Execution Office for a means investigation and show the registrar that you can't pay, not that you avoid paying. You can go to the office that handles the file or to the one at the Magistrate's Court for where you live. Bring documents on your income, bank accounts and property. If the restriction is a travel ban and you plan to travel, act well before the trip."
+deadline:
+  kind: days
+  days: 30
+  counts_from: delivery
+  hard: true
+  text: { en: "The restriction takes effect 30 days after this warning was delivered to you, unless before then you pay the debt, persuade the registrar at a means investigation that you are not avoiding payment, or the registrar decides otherwise." }
+consequences:
+  en: "After the 30 days the restriction is in force and the bodies concerned are told (for a travel ban, the border authorities; for the bank restriction, the Bank of Israel, which tells every bank). As a special restricted customer, all your bank accounts, including joint ones, are restricted: you can't write checks on any account or open a new account at any bank. A bank restriction set by the Execution Office lasts as long as the registrar decided, up to five years, or one year if no period was set. A card restriction does not apply to a debit card that works only against money in the account. Banks may also refuse you credit, and the restriction shows in your credit data during it and for three years after."
+respond:
+  en: "The restriction is canceled if you pay the debt in full, or if you keep to a payment order or an agreement with the creditor that the registrar approved. You can also ask the registrar in writing to cancel it, with your reasons; the registrar may ask for a guarantee. If the decision was made without hearing you, ask to cancel it within 7 days of learning of it. A ban on leaving the country and a passport restriction can be appealed to the Magistrate's Court (the Family Court for a family debt); the time limit is 20 days for most debts and 15 for family debts. Other restriction decisions can be appealed only with the court's permission."
+contacts:
+  - name: { en: "Enforcement and Collection Authority information center (Execution Office)" }
+    phone: "*35592"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_execution
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C"
+    title: "חוק ההוצאה לפועל, התשכ״ז–1967"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-10-29
+    fetched: 2026-12-12
+  - id: regs_execution
+    # Regulations of the Minister of Justice (reg. 22B and form 5: the warning), hosted on Hebrew Wikisource.
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C"
+    title: "תקנות ההוצאה לפועל, התש״ם–1979"
+    publisher: gov_justice
+    kind: law
+    language: he
+    last_updated: 2026-10-28
+    fetched: 2026-12-12
+  - id: law_checks
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A9%D7%99%D7%A7%D7%99%D7%9D_%D7%9C%D7%9C%D7%90_%D7%9B%D7%99%D7%A1%D7%95%D7%99"
+    title: "חוק שיקים ללא כיסוי, התשמ״א–1981"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-09-03
+    fetched: 2026-12-12
+  - id: boi_restricted
+    url: "https://boi.org.il/information/bank-paymnts/guide/restricted_accounts"
+    title: "חשבונות מוגבלים ולקוחות מוגבלים"
+    publisher: boi
+    kind: official
+    language: he
+    last_updated: 2024-09-09
+    fetched: 2026-12-12
+  - id: eca_restrictions_service
+    # The Authority's service page for creditors asking for restrictions (web.archive.org copy; gov.il blocks automated reads).
+    url: "https://web.archive.org/web/20260314011435/https://www.gov.il/he/service/imposition_of_restrictions"
+    archived_from: "https://www.gov.il/he/service/imposition_of_restrictions"
+    title: "בקשה להטלת הגבלות על חייבים בהוצאה לפועל"
+    publisher: gov_eca
+    kind: official
+    language: he
+    last_updated: 2026-03-14
+    fetched: 2026-12-12
+  - id: kz_ex_restrict
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%92%D7%91%D7%9C%D7%AA_%D7%97%D7%99%D7%99%D7%91_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C_%D7%9B%D7%9C%D7%A7%D7%95%D7%97_%D7%9E%D7%95%D7%92%D7%91%D7%9C_%D7%9E%D7%99%D7%95%D7%97%D7%93"
+    title: "הגבלת חייב בהוצאה לפועל כלקוח מוגבל מיוחד"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-04-20
+    fetched: 2026-12-12
+  - id: kz_means_before_restriction
+    url: "https://www.kolzchut.org.il/he/%D7%97%D7%A7%D7%99%D7%A8%D7%AA_%D7%99%D7%9B%D7%95%D7%9C%D7%AA_%D7%A9%D7%9C_%D7%97%D7%99%D7%99%D7%91_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C_%D7%9C%D7%A4%D7%A0%D7%99_%D7%94%D7%98%D7%9C%D7%AA_%D7%94%D7%92%D7%91%D7%9C%D7%94"
+    title: "חקירת יכולת של חייב בהוצאה לפועל לפני הטלת הגבלה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-03-25
+    fetched: 2026-12-12
+  - id: kz_cancel_restriction
+    url: "https://www.kolzchut.org.il/he/%D7%91%D7%A7%D7%A9%D7%94_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%9C_%D7%94%D7%92%D7%91%D7%9C%D7%94_%D7%A9%D7%94%D7%98%D7%99%D7%9C_%D7%A8%D7%A9%D7%9D_%D7%94%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C"
+    title: "בקשה לביטול הגבלה שהטיל רשם ההוצאה לפועל"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-04-23
+    fetched: 2026-12-12
+  - id: kz_ex_appeal
+    url: "https://www.kolzchut.org.il/he/%D7%A2%D7%A8%D7%A2%D7%95%D7%A8_%D7%A2%D7%9C_%D7%94%D7%97%D7%9C%D7%98%D7%95%D7%AA_%D7%A8%D7%A9%D7%9D_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C"
+    title: "ערעור על החלטות רשם בהוצאה לפועל"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-03-26
+    fetched: 2026-12-12
+fact_sources:
+  sender: [law_execution, kz_ex_restrict]
+  title: [law_execution, regs_execution]
+  hebrew_title: [regs_execution]
+  markers: [law_execution, regs_execution]
+  meaning: [law_execution, kz_ex_restrict, kz_means_before_restriction, eca_restrictions_service]
+  action: [law_execution, regs_execution, kz_means_before_restriction, kz_cancel_restriction]
+  deadline: [law_execution, regs_execution, kz_ex_restrict, kz_means_before_restriction]
+  consequences: [law_execution, law_checks, boi_restricted, kz_ex_restrict]
+  respond: [law_execution, kz_ex_restrict, kz_cancel_restriction, kz_ex_appeal]
+  contacts: [kz_ex_restrict, kz_cancel_restriction, eca_restrictions_service]
+notes_for_review:
+  - fact: markers
+    issue: "no real warning seen. The headings are the name of form 5 in the regulations (reg. 22B(a): 'התראה על הטלת הגבלה') and the title of s. 66C of the law; the form's text is not on the page read, so the printed wording is not confirmed. The sender lines are the law's names (the office, its registrar, its manager, who sends the warning by mail). Excluded: the names of forms 22 and 29 (warnings before a bring-in order or an arrest), which may also list restrictions. A restriction imposed again after a broken payment order takes effect at once with only a notice (s. 66D(c), reg. 22B(c)); that notice's wording is unknown and it may not match"
+  - fact: sender
+    issue: "BK-04 merged into this entry: the Bank of Israel's guide says notices of the Execution Office's special restrictions are sent directly by the Execution Office, and the checks law (s. 3C(b)) does not require the Supervisor of Banks to notify a special restricted customer. A special restriction imposed by the Fines Collection Center's registrar (Fines Center law s. 7A(c)(3)), a bankruptcy court or a rabbinical court is not covered by this entry; the Bank of Israel says the Supervisor notifies those, and no sample was seen"
+  - fact: consequences
+    issue: "the credit-data line (shown during the restriction and three years after) and banks refusing credit are from the Bank of Israel's guide only (page dated 2024-09-09); that the Bank of Israel passes the restriction to every bank is from the checks law (s. 3A(c)) read with s. 3C(b), and Kol Zchut names the Bank of Israel as a body told when a restriction is canceled. The driving-license restriction that older pages describe was deleted from s. 66A (item 6 is marked deleted) and is not shown"
+  - fact: respond
+    issue: "the 7 days to ask to cancel a decision made without hearing you are from Kol Zchut only (restriction page); the appeal periods (20 days, 15 for family debts) and which restrictions can be appealed without permission are from Kol Zchut's appeal page only; the law's appeal section was not read."
+  - fact: action
+    issue: "Kol Zchut says the debtor asks for this means investigation on form 400 (code 159) with questionnaire form 529, the listed documents and a first payment of at least 150 shekels, within the 30 days; the law (s. 66C(b)) and regulations (reg. 12A(a1)) only say the debtor appears at the office handling the file or the one near the Magistrate's Court for where they live. The form numbers and the 150 shekels are not shown (LET-40)"
+  - fact: contacts
+    issue: "two publishers agree (Kol Zchut, and the Authority's service page read from a web.archive.org copy of 2026-03-14; the live gov.il page answered 403, bot protection, not worked around). Recorded because the official page is a copy and is written for creditors"
+    values:
+      - { value: "*35592", source: kz_ex_restrict }
+      - { value: "*35592", source: eca_restrictions_service }

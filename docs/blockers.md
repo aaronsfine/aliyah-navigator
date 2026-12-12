@@ -282,3 +282,25 @@ None.
 - **Parking late charge.** Tel Aviv-Yafo's page says a timely cancellation request pauses late
   charges; the Criminal Procedure Law (s. 229(d)) says a refused request leaves the late charge as
   if it was never filed. The reader text follows the law.
+
+## L4 blocked: Execution Office letters (held back after 3 review rounds)
+
+- **Item:** L4 (batch 4 of item 25), the six Execution Office entries: `execution_warning`
+  (EX-01 + EX-02), `execution_warning_fixed_sum` (EX-03), `execution_garnishment` (EX-06),
+  `execution_restriction_notice` (EX-04 + BK-04), `execution_arrest_warning` (EX-05),
+  `execution_means_investigation` (EX-07). `fines_center_installment_decision` (TF-05) passed and
+  is in the catalog.
+- **What blocks it:** after review round 3 a high-severity problem remained: the first warning's
+  printed title is the single word "אזהרה", which other Execution Office letters also contain
+  (a registrar's payment-order decision with "אזהרה:" in its body is read with high confidence as
+  the first warning, with the wrong deadlines). Mediums of the same kind: one-way title excludes
+  still give confident wrong answers between the warning, restriction, bring-in and means letters;
+  a decision cancelling a garnishment reads as the garnishment.
+- **What was tried:** one-way excludes of other forms' titles (round 1), then full-title excludes
+  only and shared file words so overlaps end as ties (rounds 2-3). Each fix moved the problem: the
+  forms' printed bodies are not online (only their titles are in the regulations' schedule), so
+  the markers can't be tested against real wording.
+- **What is needed from you:** a few real (redacted) Execution Office letters, or the forms' full
+  text, to set markers from; or a decision to match "אזהרה" only when it is the letter's own title
+  line (a matcher change: headings counted only in the first lines). The drafts, research notes
+  and 22 test letters are kept in `docs/research/letters/drafts/l4/` (`fixtures.ts.txt`).

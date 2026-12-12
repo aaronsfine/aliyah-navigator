@@ -996,6 +996,38 @@ from abroad; the Population Authority in Israel). `apply_for_aliyah` says the tw
 - Shown: the Ministry's sequence, in "What it means". Open: no law text (Traffic Regulations) read.
 - Affects: `license_renewal_fee_slip`.
 
+### LET-30. How long a check-file debtor has to ask for a payment order [L4]
+- Values: 20 days from delivery of the warning to ask for a payment order, and 21 days for an "I
+  paid" claim, unless the warning sets another period (Execution Law s. 7A(a); Execution
+  Regulations reg. 12A(e)(3)) vs 30 days for both in check and promissory-note files (Kol Zchut's
+  guide for debtors in a check file, 2026-04-09). The regulations' 30 days (reg. 109יב) cover only
+  fixed-sum files; the 30 days to object to a check are the same in all sources.
+- Settled: law wins (20 days); "How to respond" names Kol Zchut's 30 days.
+- Affects: `execution_warning` (resolved note, `law_wins`, shown in "How to respond").
+
+### LET-40. How a debtor gets a means investigation after a restriction warning [L4]
+- Values: the restriction does not take effect if, within the 30 days, the debtor appears for a
+  means investigation at the office handling the file or the one at the Magistrate's Court for
+  where they live and persuades the registrar (Execution Law s. 66C(b); Execution Regulations reg.
+  12A(a1), 22B(b)) vs the debtor files a request for a means investigation (form 400, code 159)
+  with questionnaire form 529, documents and a first payment of at least 150 shekels within 30 days
+  of the warning (Kol Zchut, 2026-03-25).
+- Shown: the law's wording (appear within the 30 days); the form numbers and the 150 shekels are not
+  shown. Open: one may be the office's practice for the other; no second official source.
+- Affects: `execution_restriction_notice` (open note on action).
+
+### LET-41. The fee for a creditor's bring-in request [L4]
+- Values: 192 shekels (the Authority's service page, web.archive.org copy 2026-03-14) vs 203
+  shekels "for 2026" (Kol Zchut, 2026-04-13).
+- Shown: neither (a creditor's fee; the reader is the debtor). Recorded only.
+- Affects: none (`execution_arrest_warning` research).
+
+### LET-42. Where to hand in a Fines Center request or objection in Jerusalem [L4]
+- Values: Hartom St. 17 (the Center's objection form, version 07.2024) vs HaSadna St. 19 (Kol
+  Zchut's installment page, 2026-10-28).
+- Shown: no address; the reader is told the ways to send an objection. Open.
+- Affects: `fines_center_installment_decision` (open note on respond).
+
 ## Per-organization differences (not conflicts)
 
 Per owner decision, each organization's own rule is recorded for that organization and no winner is

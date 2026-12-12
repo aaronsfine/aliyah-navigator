@@ -1,0 +1,119 @@
+# Letter EX-05 (docs/coverage/letters.md): the Execution Office's warning that its registrar has
+# ordered you to be brought before it by the police (a bring-in order, tzav hava'ah), which can be
+# carried out 14 days after delivery. Research notes: docs/research/letters/l4-b.md. The heading is
+# the name of form 22 in the regulations. The warning before an arrest order (form 29, only for
+# child-support debts that Bituach Leumi collects) is not this entry.
+id: execution_arrest_warning
+sender: enforcement_authority
+title: { en: "Execution Office: warning that a bring-in order was issued (police may bring you in after 14 days)" }
+hebrew_title: "התראה בדבר הבאה"
+priority_score: 5
+markers:
+  sender_names: ["לשכת ההוצאה לפועל", "רשם ההוצאה לפועל", "מנהל לשכת ההוצאה לפועל", "מערכת ההוצאה לפועל"]
+  headings: ["התראה בדבר הבאה"]
+  supporting:
+    - "רשות האכיפה והגבייה"
+    - "מספר תיק"
+    - "תיק הוצאה לפועל"
+    - "הזוכה"
+    - "צו הבאה"
+    - "צו ההבאה"
+    - "משטרת ישראל"
+    - "הזמנה לבירור"
+    - "הזמנה לחקירת יכולת"
+  # The warnings that a restriction was imposed (form 5) and before an arrest (form 29) are other letters.
+  exclude: ["התראה בדבר מאסר"]
+meaning:
+  en: "In an Execution Office (hotza'ah lapoal) file against you, you were called to a hearing on your finances (a means investigation, a clarification hearing, or a check by an Execution Office investigator) and did not come. At the creditor's request, the registrar has now ordered that you be brought before the office. The order is passed to the Israel Police: an officer may arrest you and must bring you before a registrar within 24 hours. This warning gives you time before that happens."
+action:
+  en: "Act within 14 days. Pay the debt, or the amount for which the order was given, or ask the registrar in writing to cancel the order and explain why. If you were not able to come to the hearing, say so and give your reasons. If you are brought in, you will be asked to propose how to pay (installments or selling property), fill in a statement about your means and sign a waiver of confidentiality."
+deadline:
+  kind: days
+  days: 14
+  counts_from: delivery
+  hard: true
+  text: { en: "The order can be carried out from 14 days after this warning was delivered to you, unless before then you pay the debt or the registrar decides otherwise." }
+consequences:
+  en: "After the 14 days the police may carry out the order: arrest you, also by entering a place where they believe you are, and bring you before a registrar within 24 hours. The order may allow your release if you deposit a guarantee and come yourself within 24 hours; if you don't come, the money can go to the creditor. At the hearing the registrar can set or change a payment order, declare you a debtor of limited means, or order documents, and can treat you as able but avoiding payment if you refuse to cooperate, which opens the way to restrictions such as a ban on leaving the country. The order is not carried out on Shabbat or rest days, and a creditor cannot get one against a minor."
+respond:
+  en: "The registrar cancels the order if you pay the debt or the amount it was given for, reduce the debt by that amount, give the guarantee the registrar set, or show another reason it should not be carried out; the creditor can also ask to cancel it. Ask in writing, with a sworn statement of the facts. A bring-in order can also be appealed to the Magistrate's Court (the Family Court for a family debt) without asking permission; the time limit is 20 days for most debts and 15 for family debts."
+contacts:
+  - name: { en: "Enforcement and Collection Authority information center (Execution Office)" }
+    phone: "*35592"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_execution
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C"
+    title: "חוק ההוצאה לפועל, התשכ״ז–1967"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-10-29
+    fetched: 2026-12-12
+  - id: regs_execution
+    # Regulations of the Minister of Justice (reg. 114 and form 22: the warning), hosted on Hebrew Wikisource.
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C"
+    title: "תקנות ההוצאה לפועל, התש״ם–1979"
+    publisher: gov_justice
+    kind: law
+    language: he
+    last_updated: 2026-10-28
+    fetched: 2026-12-12
+  - id: eca_subpoena_service
+    # The Authority's service page for creditors asking for a bring-in order (web.archive.org copy; gov.il blocks automated reads).
+    url: "https://web.archive.org/web/20260314040551/https://www.gov.il/he/service/subpoena"
+    archived_from: "https://www.gov.il/he/service/subpoena"
+    title: "בקשה לצו הבאה בהוצאה לפועל"
+    publisher: gov_eca
+    kind: official
+    language: he
+    last_updated: 2026-03-14
+    fetched: 2026-12-12
+  - id: kz_ex_arrest
+    url: "https://www.kolzchut.org.il/he/%D7%A6%D7%95_%D7%94%D7%91%D7%90%D7%94_%D7%A0%D7%92%D7%93_%D7%97%D7%99%D7%99%D7%91_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C"
+    title: "צו הבאה נגד חייב בהוצאה לפועל"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-04-13
+    fetched: 2026-12-12
+  - id: kz_cancel_arrest
+    url: "https://www.kolzchut.org.il/he/%D7%91%D7%A7%D7%A9%D7%94_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%9C_%D7%A6%D7%95_%D7%94%D7%91%D7%90%D7%94_%D7%A9%D7%9C_%D7%97%D7%99%D7%99%D7%91_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C"
+    title: "בקשה לביטול צו הבאה של חייב בהוצאה לפועל"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-04-16
+    fetched: 2026-12-12
+  - id: kz_ex_appeal
+    url: "https://www.kolzchut.org.il/he/%D7%A2%D7%A8%D7%A2%D7%95%D7%A8_%D7%A2%D7%9C_%D7%94%D7%97%D7%9C%D7%98%D7%95%D7%AA_%D7%A8%D7%A9%D7%9D_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C"
+    title: "ערעור על החלטות רשם בהוצאה לפועל"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-03-26
+    fetched: 2026-12-12
+fact_sources:
+  sender: [law_execution, kz_ex_arrest]
+  title: [law_execution, regs_execution]
+  hebrew_title: [regs_execution]
+  markers: [law_execution, regs_execution]
+  meaning: [law_execution, kz_ex_arrest, eca_subpoena_service]
+  action: [law_execution, kz_cancel_arrest, kz_ex_arrest]
+  deadline: [law_execution, regs_execution, kz_ex_arrest]
+  consequences: [law_execution, kz_ex_arrest, eca_subpoena_service]
+  respond: [kz_cancel_arrest, kz_ex_appeal, law_execution]
+  contacts: [kz_ex_arrest, eca_subpoena_service]
+notes_for_review:
+  - fact: markers
+    issue: "no real warning seen. The heading is the name of form 22 in the regulations (reg. 114(a1)); the form's text is not on the page read, so the printed wording is not confirmed. The sender lines are the law's names. Excluded: the names of form 5 (restriction warning) and form 29 (arrest warning). Kol Zchut and the Authority's page call the order 'צו הבאה'; that phrase is only supporting, since the restriction warning and the first warning may mention it too"
+  - fact: sender
+    issue: "the warning before an arrest order (s. 70(e), form 29 'התראה בדבר מאסר') is excluded and has no entry: under the law read, arrest is only for child-support debts that Bituach Leumi collects, with a 14-day warning and a right to ask for 30 days to get a lawyer. Not covered for now"
+  - fact: consequences
+    issue: "the police's powers to enter, release on a guarantee and forfeiting it, and no execution on rest days are from Kol Zchut, with the release and forfeit also in the law (s. 69יב(d)-(e)); the 90 days the police have to carry out the order and the six months after which it lapses (Kol Zchut) are not shown. 'Not against a minor' is the law (s. 71(a)) and Kol Zchut; the law also excludes legally incompetent people and, except for child support, the creditor's close family (not shown)"
+  - fact: respond
+    issue: "the grounds for canceling the order and the written request with a sworn statement (form 214) are from Kol Zchut only; the law says only that the order is carried out unless the debt is paid or the registrar decides otherwise (s. 69יב(b1)). The appeal without permission and its periods (20 days, 15 for family debts) are from Kol Zchut's appeal page only"
+  - fact: action
+    issue: "what a debtor must do when brought in (propose a way to pay, a statement of means, a confidentiality waiver) is the law (s. 69יג(a)) and Kol Zchut. 'Say so and give your reasons' is our reading of 'show another reason' (Kol Zchut)"

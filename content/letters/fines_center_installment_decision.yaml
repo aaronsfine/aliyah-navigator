@@ -1,0 +1,124 @@
+# Letter TF-05 (docs/coverage/letters.md): the Fines Collection Center's decision on your request to
+# spread a debt into installments or to postpone paying it. Research notes:
+# docs/research/letters/l4-b.md. "החלטה" is generic, so the topic words (spreading or postponing)
+# are required; the Center's demands (TF-03) and its restriction letters are excluded by their form
+# names.
+id: fines_center_installment_decision
+sender: enforcement_authority
+title: { en: "Fines Collection Center: decision on your request for installments" }
+hebrew_title: "החלטה בעניין פריסת חוב או דחייתו"
+priority_score: 3
+markers:
+  sender_names: ["המרכז לגביית קנסות", "המרכז לגביית קנסות אגרות והוצאות"]
+  headings: ["החלטה", "החלטה בבקשה", "החלטת המרכז"]
+  topic:
+    - "פריסת חוב"
+    - "פריסת החוב"
+    - "לפריסת חוב"
+    - "לפריסת החוב"
+    - "פריסה"
+    - "לפריסה"
+    - "דחיית מועד תשלום"
+    - "דחיית מועד התשלום"
+    - "לדחיית מועד תשלום"
+    - "לדחיית מועד התשלום"
+    - "הסדר חוב"
+  supporting: ["רשות האכיפה והגבייה", "השגה", "עיון חוזר", "בקשה לעיון חוזר", "תוספת פיגורים", "תשלומים חודשיים"]
+  # The Center's demands (forms 2 and 3), its invitation to a hearing on restrictions (form 24) and
+  # its notice of restrictions (form 19) mention installment requests too.
+  exclude:
+    - "דרישה לתשלום חוב"
+    - "דרישה נוספת לתשלום חוב"
+    - "הזמנה לדיון בהטלת הגבלות"
+    - "הזמנה לדיון בהטלת הגבלה"
+    - "הודעה על הטלת הגבלות"
+meaning:
+  en: "This is the Fines Collection Center's answer to the request you made to spread a debt (unpaid fines, fees or costs) into installments or to postpone paying it. The Center's manager may agree under the Center's published rules, or if there was a reasonable cause for not paying on time or you have special personal circumstances. The decision says whether the request was granted, in full or in part, and the payments set."
+action:
+  en: "Read whether the request was granted and, if so, how much to pay each month and from when. Pay each installment on time: an agreed plan stops late charges for its period. If the request was turned down, pay the debt or ask again with the reasons and documents that were missing. If you can't keep to the payments, ask the Center's information center what you can do."
+deadline:
+  kind: days
+  days: 30
+  counts_from: delivery
+  hard: true
+  text: { en: "To object to the decision, send an objection within 30 days of receiving it." }
+consequences:
+  en: "If you stop paying the installments, the plan is canceled and late charges are added again from the first payment you missed. If the request was turned down, interest and late charges keep growing, and the Center can collect by force, as for any unpaid debt it holds. A debt of over 5,000 shekels left unpaid a year after the demand reached you, with no plan or a plan you don't keep, can lead to restrictions such as a ban on leaving the country."
+respond:
+  en: "If new facts come up, or your circumstances change, ask the Center to reconsider (a request for review), saying what is new; a request that doesn't may be dismissed. If you disagree with the decision, send an objection to the head of the Enforcement and Collection Authority within 30 days of receiving it, on the Center's objection form, with your reasons and supporting documents: by mail to the Center, by email, online on the Authority's site, or by hand. A late objection must explain the delay; the Authority may extend the time. The Center says it answers within 60 days, by mail."
+contacts:
+  - name: { en: "Enforcement and Collection Authority information center (Fines Collection Center)" }
+    phone: "*35592"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_fines_center
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%9E%D7%A8%D7%9B%D7%96_%D7%9C%D7%92%D7%91%D7%99%D7%99%D7%AA_%D7%A7%D7%A0%D7%A1%D7%95%D7%AA%2C_%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%95%D7%94%D7%95%D7%A6%D7%90%D7%95%D7%AA"
+    title: "חוק המרכז לגביית קנסות, אגרות והוצאות, התשנ״ה–1995"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-10-29
+    fetched: 2026-12-12
+  - id: regs_fines_center
+    # Regulations of the Minister of Justice (regs. 16-18: requests, review, objection; form list), hosted on Hebrew Wikisource.
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%9E%D7%A8%D7%9B%D7%96_%D7%9C%D7%92%D7%91%D7%99%D7%99%D7%AA_%D7%A7%D7%A0%D7%A1%D7%95%D7%AA%2C_%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%95%D7%94%D7%95%D7%A6%D7%90%D7%95%D7%AA"
+    title: "תקנות המרכז לגביית קנסות, אגרות והוצאות, התשנ״ו–1996"
+    publisher: gov_justice
+    kind: law
+    language: he
+    last_updated: 2025-05-13
+    fetched: 2026-12-12
+  - id: eca_objection_form
+    # The Center's own form for objecting to its decision on a request (version 07.2024).
+    url: "https://www.gov.il/BlobFolder/generalpage/forms-eca-new-format-3/he/Forms_objection-request-fines.pdf"
+    title: "השגה על החלטת המרכז לגביית קנסות לבקשה"
+    publisher: gov_eca
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: kz_fines_plan
+    url: "https://www.kolzchut.org.il/he/%D7%91%D7%A7%D7%A9%D7%94_%D7%9C%D7%A4%D7%A8%D7%99%D7%A1%D7%94_%D7%9C%D7%AA%D7%A9%D7%9C%D7%95%D7%9E%D7%99%D7%9D_%D7%A9%D7%9C_%D7%97%D7%95%D7%91_%D7%91%D7%9E%D7%A8%D7%9B%D7%96_%D7%9C%D7%92%D7%91%D7%99%D7%99%D7%AA_%D7%A7%D7%A0%D7%A1%D7%95%D7%AA%2C_%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%95%D7%94%D7%95%D7%A6%D7%90%D7%95%D7%AA_(%D7%94%D7%A1%D7%93%D7%A8_%D7%97%D7%95%D7%91)"
+    title: "בקשה לפריסה לתשלומים של חוב במרכז לגביית קנסות, אגרות והוצאות (הסדר חוב)"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-10-28
+    fetched: 2026-12-12
+  - id: eca_subpoena_service
+    # An Authority service page, used only for its information center number (web.archive.org copy; gov.il blocks automated reads).
+    url: "https://web.archive.org/web/20260314040551/https://www.gov.il/he/service/subpoena"
+    archived_from: "https://www.gov.il/he/service/subpoena"
+    title: "בקשה לצו הבאה בהוצאה לפועל"
+    publisher: gov_eca
+    kind: official
+    language: he
+    last_updated: 2026-03-14
+    fetched: 2026-12-12
+fact_sources:
+  sender: [law_fines_center, kz_fines_plan]
+  title: [regs_fines_center, kz_fines_plan]
+  hebrew_title: [regs_fines_center]
+  markers: [law_fines_center, regs_fines_center, eca_objection_form]
+  meaning: [law_fines_center, kz_fines_plan]
+  action: [law_fines_center, regs_fines_center, kz_fines_plan]
+  deadline: [regs_fines_center, eca_objection_form, kz_fines_plan]
+  consequences: [law_fines_center, kz_fines_plan]
+  respond: [regs_fines_center, eca_objection_form, kz_fines_plan]
+  contacts: [kz_fines_plan, eca_subpoena_service]
+notes_for_review:
+  - fact: markers
+    issue: "no real decision seen. No form for the decision is in the regulations (the request is form 23; reg. 17 speaks of 'a decision on spreading a debt or postponing it'); the Center's objection form calls it 'החלטת המרכז ... לבקשה' and Kol Zchut 'החלטת המרכז'. 'החלטה' is generic, so the topic words (spreading, postponing, a debt arrangement) are required. Excluded by their form names: the Center's demands (forms 2, 3), the invitation to a hearing on restrictions (form 24) and the notice of restrictions (form 19), which tell the debtor about installment requests. A decision that quotes 'דרישה לתשלום חוב' (e.g. 'further to the demand') will not match. A decision on waiving late charges only (s. 5C) is not covered unless it also speaks of spreading or postponing"
+  - fact: action
+    issue: "no source says what to do if you can't keep to the payments (the law only says what happens if they stop), so the reader is sent to the information center. 'Ask again with the reasons and documents that were missing' rests on reg. 16 (no documents, no hearing) and Kol Zchut's document list"
+  - fact: consequences
+    issue: "canceling the plan and late charges from the first missed payment is the law only (s. 5B(a1)); Kol Zchut says late interest keeps growing while a request is handled. The restriction conditions are the law (s. 7A(a)); force collection is the law (s. 7) and Kol Zchut's Center page (cited in fines_center_demand). No second publisher for the plan-cancellation rule"
+  - fact: respond
+    issue: "the 60-day answer and the ways to send an objection are from the Center's objection form only (version 07.2024, no date); the reconsideration request is reg. 17 and Kol Zchut. Kol Zchut gives a fax number and a Jerusalem address for requests that differ from the form's (Hartom 17 vs. HaSadna 19); no address is shown (LET-42)"
+  - fact: contacts
+    issue: "*35592 is the Enforcement and Collection Authority's information center (Kol Zchut's installment page, and an Authority page read from a web.archive.org copy of 2026-03-14 that is about the Execution Office, not the Center). The Center's objection form gives only mail and email"
+    values:
+      - { value: "*35592", source: kz_fines_plan }
+      - { value: "*35592", source: eca_subpoena_service }

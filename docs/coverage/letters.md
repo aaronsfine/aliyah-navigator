@@ -151,7 +151,7 @@ blog found by search (not fetched, not counted): **not sourced**.
 | Id | Letter (English) | Hebrew name | Trigger | Deadline / appeal stated? | Markers | R | C | A | Score |
 |---|---|---|---|---|---|---|---|---|---|
 | EX-01 | Warning: a file was opened against you | אזהרה | A creditor opened a file (judgment, check, fixed-sum claim, etc.) (KZ-AZHARA) | Yes: means investigation within 21 days (30 for fixed-sum and pledge files) (KZ-AZHARA); "I paid" claim within 21 days (KZ-EX-JUDGMENT) | Office name, file number, attached payment voucher and payment order (KZ-AZHARA); sent by registered mail with delivery confirmation (KZ-SERVICE) | 1 | 3 | 1 | 5 |
-| EX-02 | Warning on a check or promissory-note file | אזהרה (תיק שטרות) | Bounced check or note (KZ-EX-NOTE) | Yes: objection 30 days, form 218 (KZ-EX-NOTE) | Reply form 218 | 1 | 3 | 1 | 5 |
+| EX-02 | Warning on a check or promissory-note file (covered by `execution_warning` in L4: the same form 2) | אזהרה (תיק שטרות) | Bounced check or note (KZ-EX-NOTE) | Yes: objection 30 days, form 218 (KZ-EX-NOTE) | Reply form 218 | 1 | 3 | 1 | 5 |
 | EX-03 | Warning on a fixed-sum claim (up to 75,000 NIS) | אזהרה (תביעה על סכום קצוב) | Creditor's claim filed directly at the Execution Office (KZ-EX-FIXED) | Yes: objection 30 days, form 218 (KZ-EX-FIXED) | Reply form 218 | 1 | 3 | 1 | 5 |
 | EX-04 | Notice of a restriction (e.g. special restricted bank customer, travel ban) | התראה | Debtor treated as able but evading; debt over 2,500 NIS and 6 months after the warning (KZ-EX-RESTRICT) | Yes: takes effect 30 days after service; 7 days to ask to cancel a decision made without hearing (KZ-EX-RESTRICT, KZ-MEANS) | Request form 506 (creditor side) | 1 | 3 | 2 | 6 |
 | EX-05 | Warning before an arrest (bring-in) order | התראה (לפני צו הבאה) | Debtor didn't appear when summoned (KZ-EX-ARREST) | Yes: order possible 14 days after service (KZ-EX-ARREST) | No marker found | 1 | 3 | 1 | 5 |
@@ -177,7 +177,7 @@ special restriction; BOI does not describe the notice itself.
 | BK-01 | Warning after returned checks | התראה | 5 checks returned for lack of funds (BOI-RESTRICT) | Restriction follows at 10 returned in 12 months (BOI-RESTRICT) | No marker found | 1 | 3 | 1 | 5 |
 | BK-02 | Notice of a restricted account | הודעה על הגבלה | 10 returned checks in 12 months; sent within 5 business days (BOI-RESTRICT) | Yes: effective 15 days after notice; court petition within 20 days (BOI-RESTRICT) | No marker found | 1 | 3 | 1 | 5 |
 | BK-03 | Aggravated restriction (from the Supervisor of Banks) | הודעת המפקח על הבנקים על הגבלה בנסיבות מחמירות (descriptive) | E.g. a second restriction within 3 years (BOI-RESTRICT) | Yes: petition 20 days from bank notice or 10 from the Supervisor's, whichever later (BOI-RESTRICT) | Sender is the Supervisor of Banks (BOI-RESTRICT) | 1 | 3 | 1 | 5 |
-| BK-04 | Special restriction (by Execution Office or bankruptcy court) | לקוח מוגבל מיוחד | See EX-04 (KZ-EX-RESTRICT, BOI-RESTRICT) | Up to 5 years (BOI-RESTRICT) | No marker found | 1 | 3 | 2 | 6 |
+| BK-04 | Special restriction (by Execution Office or bankruptcy court; covered by `execution_restriction_notice` in L4: the Execution Office's own notice) | לקוח מוגבל מיוחד | See EX-04 (KZ-EX-RESTRICT, BOI-RESTRICT) | Up to 5 years (BOI-RESTRICT) | No marker found | 1 | 3 | 2 | 6 |
 
 ## 13. IDF, Israel Post
 
@@ -215,7 +215,7 @@ open site exist; more where the second publisher is on gov.il and needs the owne
 | L1 | BL-01, BL-02, BL-03, BL-04 (held back: markers on Kol Zchut only; see `docs/blockers.md` "L1 decisions"), BL-05, BL-06, AR-01, AR-02, AR-03, AR-04 | Highest scores; Bituach Leumi and arnona (btl.gov.il, municipal sites, KZ readable) | 250-350k |
 | L2 | ID-01, IP-01, MA-01 (held back), MA-02, WA-01, WA-02, WA-03, TX-06 (held back), TX-07, AR-06 (for the two held back see `docs/blockers.md` "L2 decisions") | Score 5-6, first-year letters; NBN, KZ, municipal sites | 250-350k |
 | L3 | TF-01, TF-02, TF-03, TF-04 (merged into TF-01's entry: 7 entries), AR-07, TR-01, TR-02, CT-04 | Driving: fines, parking, licenses (second publisher mostly gov.il) | 250-350k |
-| L4 | EX-01, EX-02, EX-03, EX-04, EX-05, EX-06, EX-07, BK-04, TF-05 | Execution Office family (second publisher: law text on Knesset/Nevo, or gov.il) | 250-350k |
+| L4 | EX-01, EX-02, EX-03, EX-04, EX-05, EX-06, EX-07, BK-04, TF-05 (9 types in 7 entries: EX-02 merged into EX-01, BK-04 into EX-04; only TF-05 is in the catalog, the six Execution Office entries are held back: `docs/blockers.md` "L4 blocked") | Execution Office family (second publisher: law text on Knesset/Nevo, or gov.il) | 250-350k |
 | L5 | BK-01, BK-02, BK-03, CT-01, CT-02, CT-03, TX-01, TX-02 | Banks (BOI readable), courts, land taxes | 200-300k |
 | L6 | TX-03, TX-04, TX-05, TX-08, TX-09, TX-10, TX-11, BL-07, BL-08, BL-09 | Income tax and VAT (gov.il heavy), Bituach Leumi enforcement | 300-400k |
 | L7 | AR-05, AR-08, AR-09, AR-10, HF-01, HF-02, HF-03, PA-01, PA-02, ID-02 | Gaps: mostly unsourced today; needs new sources or owner samples first | 250-350k |

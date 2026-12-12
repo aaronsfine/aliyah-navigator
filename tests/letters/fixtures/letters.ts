@@ -9,6 +9,8 @@ export interface LetterFixture {
   expect: string | null;
   /** With expect null: the entries that fit equally well (the reader picks); absent: none may fit. */
   candidates?: string[];
+  /** With expect: other entries that also fit, with less confidence (shown as alternatives). */
+  alsoFits?: string[];
   /** "synthetic": tests/letters/fixtures/synthetic-catalog.ts; "real": content/letters. */
   catalog: "synthetic" | "real";
   text: string;
@@ -812,8 +814,8 @@ WARNING TEST
 ניתן להגיש בקשה לביטול או בקשה להישפט.`,
   },
   {
-    name: "real near-miss: Fines Center decision on an installment request",
-    expect: null,
+    name: "real overlap: a Fines Center installment decision is now in the catalog",
+    expect: "fines_center_installment_decision",
     catalog: "real",
     text: `TEST - מכתב בדיקה, לא אמיתי
 המרכז לגביית קנסות, אגרות והוצאות
@@ -832,17 +834,6 @@ WARNING TEST
 הנאשם: פלוני בדיקה
 הנך מוזמן להתייצב לדיון בכתב האישום בעבירה לפי פקודת התעבורה.
 אם לא תתייצב, ניתן יהיה לדון בהיעדרך.`,
-  },
-  {
-    name: "real near-miss: Execution Office warning",
-    expect: null,
-    catalog: "real",
-    text: `TEST - מכתב בדיקה, לא אמיתי
-רשות האכיפה והגבייה - לשכת ההוצאה לפועל בדיקה
-אזהרה
-תיק הוצאה לפועל מספר TEST-9
-לכבוד פלוני בדיקה
-נפתח נגדך תיק לביצוע פסק דין. עליך לשלם את החוב או להגיש התנגדות תוך 30 יום.`,
   },
   {
     name: "real near-miss: traffic tribunal invitation to a hearing",
@@ -1112,6 +1103,136 @@ WARNING TEST
 בית הדין לתעבורה
 החלטה בערר
 העורר: פלוני בדיקה. המשיבה: משטרת ישראל. מועד הדיון נקבע מחדש.`,
+  },
+  // L4 part A (Execution Office warnings, garnishment).
+  // Near-misses.
+  {
+    name: "real near-miss: a Bituach Leumi garnishment order",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+צו עיקול
+אל פלוני בדיקה. בשל חוב בדמי ביטוח הוטל עיקול על חשבון הבנק שלך לפי פקודת המסים (גבייה).
+הודעת עיקול נשלחה לבנק.`,
+  },
+  {
+    name: "real near-miss: a court judgment that says it can be enforced",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית משפט השלום בדוגמה
+פסק דין
+התובע: חברת בדיקה בע"מ. הנתבע: פלוני בדיקה.
+הנתבע ישלם לתובע 3,000 ש"ח בתוך 30 ימים. אזהרה: אם לא ישולם הסכום, ניתן יהיה לבצע את פסק הדין בהוצאה לפועל.`,
+  },
+  {
+    name: "real near-miss: an arnona demand that threatens a garnishment (the arnona entry)",
+    expect: "arnona_first_demand",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית דוגמה - אגף הגבייה
+דרישה לתשלום חוב
+אל פלוני בדיקה. חוב ארנונה בסך 1,500 ש"ח טרם שולם. אזהרה: אם החוב לא ישולם, יינקטו הליכי גבייה לפי פקודת המסים (גבייה), לרבות הודעת עיקול.`,
+  },
+  // L4 part B (restriction, bring-in warning, means investigation, Fines Center installment decision).
+  {
+    name: "real catalog: fines_center_installment_decision",
+    expect: "fines_center_installment_decision",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות האכיפה והגבייה - המרכז לגביית קנסות, אגרות והוצאות
+לכבוד פלוני בדיקה
+החלטה בבקשה לפריסת חוב
+בקשתך לפריסת החוב התקבלה. החוב ייפרס ל-12 תשלומים חודשיים, החל מהחודש הבא.
+אם לא תעמוד בתשלומים, הפריסה תבוטל ותתווסף תוספת פיגורים.
+ניתן להגיש השגה בתוך 30 ימים או בקשה לעיון חוזר אם התגלו עובדות חדשות.`,
+  },
+  {
+    name: "real catalog: fines_center_installment_decision (2)",
+    expect: "fines_center_installment_decision",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המרכז לגביית קנסות
+החלטה
+הנדון: בקשה לדחיית מועד התשלום של קנס
+לאחר עיון בבקשה ובמסמכים שצורפו, הבקשה לדחיית מועד תשלום נדחתה, מאחר שלא הוכחו נסיבות אישיות מיוחדות.
+לבירורים: פלונית בדיקה, מוקד המידע.`,
+  },
+  // Near-misses.
+  {
+    name: "real near-miss: a bank's own notice of a restricted account (BK-02, not in the catalog)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק בדיקה בע"מ, סניף בדיקה-ים
+הודעה על הגבלת חשבון ולקוח לפי חוק שיקים ללא כיסוי
+לכבוד פלוני בדיקה
+בחשבונך סורבו עשרה שיקים מסיבת אין כיסוי מספיק בתוך שנים עשר חודשים. החשבון וההגבלה יחולו בתום 15 ימים ממשלוח הודעה זו.
+לקוח מוגבל לא יפתח חשבון. ניתן לערער לבית משפט השלום.`,
+  },
+  {
+    name: "real near-miss: Fines Collection Center demand that mentions installment requests; it is fines_center_demand",
+    expect: "fines_center_demand",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות האכיפה והגבייה - המרכז לגביית קנסות, אגרות והוצאות
+דרישה לתשלום חוב
+לכבוד פלונית בדיקה
+עליך לשלם את החוב עד המועד הנקוב. לחוב מתווספת תוספת פיגורים.
+אם אינך יכול לשלם, ניתן להגיש בקשה לפריסה או לדחיית מועד תשלום; ההחלטה תישלח אליך בדואר.`,
+  },
+  {
+    name: "real near-miss: traffic tribunal decision that spreads the fine into installments; it is traffic_tribunal_decision",
+    expect: "traffic_tribunal_decision",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית הדין לתעבורה
+החלטה בערר
+העורר: פלוני בדיקה
+המשיבה: משטרת ישראל
+הערר נדחה. הקנס ישולם בפריסה ל-6 תשלומים. הגבייה תתבצע באמצעות המרכז לגביית קנסות.`,
+  },
+  {
+    name: "real near-miss: Fines Collection Center summons to an investigation (its form 12, no Execution Office sender)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות האכיפה והגבייה - המרכז לגביית קנסות, אגרות והוצאות
+הזמנה לחקירה
+לכבוד פלוני בדיקה
+הנך מוזמן לחקירת יכולת לפני הרשם לענייני המרכז בעניין חוב קנסות.`,
+  },
+  // L4 review: Execution Office letters that name another letter of the same file.
+  {
+    name: "real near-miss: a Fines Center garnishment under the Authority's letterhead",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות האכיפה והגבייה - המרכז לגביית קנסות
+הודעת עיקול
+לפי חוק ההוצאה לפועל ותקנות המרכז. פלוני בדיקה`,
+  },
+  // L4 review round 2: letters with the file lines every Execution Office letter has.
+  {
+    name: "real near-miss: a Fines Center letter titled 'warning' under the Authority letterhead",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות האכיפה והגבייה - המרכז לגביית קנסות, אגרות והוצאות
+אזהרה
+פסק הדין. מספר תיק: AB-CD. שובר תשלום מצורף.`,
+  },
+  {
+    name: "real near-miss: Execution Office warning (type held back in L4)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות האכיפה והגבייה - לשכת ההוצאה לפועל בדיקה
+אזהרה
+תיק הוצאה לפועל מספר TEST-9
+לכבוד פלוני בדיקה
+נפתח נגדך תיק לביצוע פסק דין. עליך לשלם את החוב או להגיש התנגדות תוך 30 יום.`,
   },
   // Near-misses: none may match with confidence.
   {

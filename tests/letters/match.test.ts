@@ -42,7 +42,9 @@ describe("matching letters", () => {
       const matches = matchLetter(f.text, catalogOf(f.catalog));
       const confident = matches.filter((m) => m.confidence !== "low");
       if (f.expect) {
-        expect(confident.map((m) => m.letter.id)).toEqual([f.expect]);
+        // The expected entry wins; any other entry that fits (listed in alsoFits) fits less well, and
+        // the app lists it under "Not this letter?".
+        expect(confident.map((m) => m.letter.id).sort()).toEqual([f.expect, ...(f.alsoFits ?? [])].sort());
         expect(bestLetter(matches)?.letter.id).toBe(f.expect);
       } else {
         expect(confident.map((m) => m.letter.id).sort()).toEqual([...(f.candidates ?? [])].sort());

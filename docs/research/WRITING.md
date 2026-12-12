@@ -37,6 +37,7 @@ consistently:
 | Mei Carmel (Haifa-area water company) | `mei_carmel` | organization |
 | Ministry of Justice (regulations it issues, e.g. traffic-fine and Fines Collection Center rules) | `gov_justice` | law |
 | Enforcement and Collection Authority (incl. the Fines Collection Center; its forms and pages) | `gov_eca` | official |
+| Bank of Israel (its directives: law; its guides and pages: official) | `boi` | law / official |
 
 Note: a law hosted on Nevo and the same law on the Knesset site are one publisher (`knesset`).
 Kol Zchut summarising a law is a different publisher from the law itself.

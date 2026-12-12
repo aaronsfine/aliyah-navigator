@@ -2261,6 +2261,105 @@ Zchut (404).
   <https://www.kolzchut.org.il/he/%D7%94%D7%9E%D7%A8%D7%9B%D7%96_%D7%9C%D7%92%D7%91%D7%99%D7%99%D7%AA_%D7%A7%D7%A0%D7%A1%D7%95%D7%AA_%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%95%D7%94%D7%95%D7%A6%D7%90%D7%95%D7%AA>  
   Used by: fines_center_demand
 
+### Added in L4 (2026-12-12)
+
+L4 part A (Execution Office warning, fixed-sum warning, garnishment notice; notes in
+`docs/research/letters/l4-a.md`). All fetched 2026-12-12. Unreadable:
+gov.il Enforcement and Collection Authority guide and procedure pages (Cloudflare 403; not worked
+around; no web.archive.org copy under 12 months old found); Kol Zchut's API (Cloudflare challenge;
+page dates were read from the pages instead).
+
+- **חוק ההוצאה לפועל, תשכ״ז–1967** (`knesset`, law, he, last updated: page revision 2026-10-29)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C>  
+  Used by: execution_warning, execution_warning_fixed_sum, execution_garnishment (ss. 7-7A2, 19, 21-22, 34-48, 81A-81A1)
+- **תקנות ההוצאה לפועל, תש״ם–1979** (`gov_justice`, law, he, last updated: page revision 2026-10-28)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C>  
+  Used by: execution_warning, execution_warning_fixed_sum, execution_garnishment (regs 12-12B, 27, 43, 46, 63, 72-74, 105-109, 109א-109יב; form titles 2, 2A, 11, 12, 14, 15)
+- **טופס לבקשת התנגדות לביצוע שטר או תובענה (טופס 218)** (`gov_eca`, official, he, last updated: none shown)  
+  <https://www.gov.il/BlobFolder/generalpage/eca-digital-forms2/he/Forms_form218.docx>  
+  Used by: execution_warning, execution_warning_fixed_sum
+- **בקשה לביטול / עיכוב / חידוש הליכים והגבלות (טופס 214)** (`gov_eca`, official, he, last updated: none shown)  
+  <https://www.gov.il/BlobFolder/generalpage/eca-digital-forms2/he/Forms_form214.docx>  
+  Used by: execution_garnishment
+- **אזהרה לחייב בהוצאה לפועל** (`kol_zchut`, kol_zchut, he, last updated: 2026-08-31)  
+  <https://www.kolzchut.org.il/he/%D7%90%D7%96%D7%94%D7%A8%D7%94_%D7%9C%D7%97%D7%99%D7%99%D7%91_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C>  
+  Used by: execution_warning, execution_warning_fixed_sum
+- **המצאה (מסירת מסמך רשמי לנמען) במסגרת הליכי הוצאה לפועל** (`kol_zchut`, kol_zchut, he, last updated: 2026-03-22)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%9E%D7%A6%D7%90%D7%94_%28%D7%9E%D7%A1%D7%99%D7%A8%D7%AA_%D7%9E%D7%A1%D7%9E%D7%9A_%D7%A8%D7%A9%D7%9E%D7%99_%D7%9C%D7%A0%D7%9E%D7%A2%D7%9F%29_%D7%91%D7%9E%D7%A1%D7%92%D7%A8%D7%AA_%D7%94%D7%9C%D7%99%D7%9B%D7%99_%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C>  
+  Used by: execution_warning
+- **מדריך לחייב שנפתח נגדו תיק לביצוע פסק דין כספי בהוצאה לפועל** (`kol_zchut`, kol_zchut, he, last updated: 2026-03-30)  
+  <https://www.kolzchut.org.il/he/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_%D7%9C%D7%97%D7%99%D7%99%D7%91_%D7%A9%D7%A0%D7%A4%D7%AA%D7%97_%D7%A0%D7%92%D7%93%D7%95_%D7%AA%D7%99%D7%A7_%D7%9C%D7%91%D7%99%D7%A6%D7%95%D7%A2_%D7%A4%D7%A1%D7%A7_%D7%93%D7%99%D7%9F_%D7%9B%D7%A1%D7%A4%D7%99_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C>  
+  Used by: execution_warning
+- **התנגדות לביצוע שטר בהוצאה לפועל** (`kol_zchut`, kol_zchut, he, last updated: 2026-04-09)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%AA%D7%A0%D7%92%D7%93%D7%95%D7%AA_%D7%9C%D7%91%D7%99%D7%A6%D7%95%D7%A2_%D7%A9%D7%98%D7%A8_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C>  
+  Used by: execution_warning
+- **מדריך לחייב שנפתח נגדו תיק לביצוע שטר או המחאה (צ'ק) בהוצאה לפועל** (`kol_zchut`, kol_zchut, he, last updated: 2026-04-09)  
+  <https://www.kolzchut.org.il/he/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_%D7%9C%D7%97%D7%99%D7%99%D7%91_%D7%A9%D7%A0%D7%A4%D7%AA%D7%97_%D7%A0%D7%92%D7%93%D7%95_%D7%AA%D7%99%D7%A7_%D7%9C%D7%91%D7%99%D7%A6%D7%95%D7%A2_%D7%A9%D7%98%D7%A8_%D7%90%D7%95_%D7%94%D7%9E%D7%97%D7%90%D7%94_%28%D7%A6%27%D7%A7%29_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C>  
+  Used by: execution_warning (LET-30)
+- **התנגדות לתביעה על סכום קצוב בהוצאה לפועל** (`kol_zchut`, kol_zchut, he, last updated: 2026-03-25)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%AA%D7%A0%D7%92%D7%93%D7%95%D7%AA_%D7%9C%D7%AA%D7%91%D7%99%D7%A2%D7%94_%D7%A2%D7%9C_%D7%A1%D7%9B%D7%95%D7%9D_%D7%A7%D7%A6%D7%95%D7%91_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C>  
+  Used by: execution_warning_fixed_sum
+- **מדריך לחייב שנפתח נגדו תיק תביעה על סכום קצוב בהוצאה לפועל** (`kol_zchut`, kol_zchut, he, last updated: 2026-03-24)  
+  <https://www.kolzchut.org.il/he/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_%D7%9C%D7%97%D7%99%D7%99%D7%91_%D7%A9%D7%A0%D7%A4%D7%AA%D7%97_%D7%A0%D7%92%D7%93%D7%95_%D7%AA%D7%99%D7%A7_%D7%AA%D7%91%D7%99%D7%A2%D7%94_%D7%A2%D7%9C_%D7%A1%D7%9B%D7%95%D7%9D_%D7%A7%D7%A6%D7%95%D7%91_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C>  
+  Used by: execution_warning_fixed_sum
+- **מדריך לחייב בהוצאה לפועל שיש עיקולים עליו או על רכושו** (`kol_zchut`, kol_zchut, he, last updated: 2026-04-21)  
+  <https://www.kolzchut.org.il/he/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_%D7%9C%D7%97%D7%99%D7%99%D7%91_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C_%D7%A9%D7%99%D7%A9_%D7%A2%D7%99%D7%A7%D7%95%D7%9C%D7%99%D7%9D_%D7%A2%D7%9C%D7%99%D7%95_%D7%90%D7%95_%D7%A2%D7%9C_%D7%A8%D7%9B%D7%95%D7%A9%D7%95>  
+  Used by: execution_garnishment
+- **בקשה לביטול החלטה או צו של רשם ההוצאה לפועל שניתנו ללא שמיעת הצד הנפגע** (`kol_zchut`, kol_zchut, he, last updated: 2026-04-18)  
+  <https://www.kolzchut.org.il/he/%D7%91%D7%A7%D7%A9%D7%94_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%9C_%D7%94%D7%97%D7%9C%D7%98%D7%94_%D7%90%D7%95_%D7%A6%D7%95_%D7%A9%D7%9C_%D7%A8%D7%A9%D7%9D_%D7%94%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C_%D7%A9%D7%A0%D7%99%D7%AA%D7%A0%D7%95_%D7%9C%D7%9C%D7%90_%D7%A9%D7%9E%D7%99%D7%A2%D7%AA_%D7%94%D7%A6%D7%93_%D7%94%D7%A0%D7%A4%D7%92%D7%A2>  
+  Used by: execution_garnishment
+
+L4 part B (Execution Office restriction warning, bring-in warning, means-investigation summons; the
+Fines Center's installment decision; notes in `docs/research/letters/l4-b.md`). All fetched
+2026-12-12. Also used, listed above: the Execution Law and Regulations (L4 part A), the Fines Center
+law, regulations, objection form and Kol Zchut installment page (L3). Unreadable: gov.il service
+pages for restrictions, means investigation and bring-in orders (Cloudflare 403, also to
+`npm run fetch-rendered`; not worked around; read from web.archive.org copies of 2026-03 instead);
+the gov.il debtors' guide (archive copies only from 2022-2023).
+
+- **חוק שיקים ללא כיסוי, התשמ״א–1981** (`knesset`, law, he, last updated: page revision 2026-09-03)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A9%D7%99%D7%A7%D7%99%D7%9D_%D7%9C%D7%9C%D7%90_%D7%9B%D7%99%D7%A1%D7%95%D7%99>  
+  Used by: execution_restriction_notice (ss. 3-3C, 4; BK-04 merged)
+- **חשבונות מוגבלים ולקוחות מוגבלים** (`boi`, official, he, last updated: 2024-09-09)  
+  <https://boi.org.il/information/bank-paymnts/guide/restricted_accounts>  
+  Used by: execution_restriction_notice
+- **בקשה להטלת הגבלות על חייבים בהוצאה לפועל** (`gov_eca`, official, he, web.archive.org snapshot 2026-03-14 of <https://www.gov.il/he/service/imposition_of_restrictions>)  
+  <https://web.archive.org/web/20260314011435/https://www.gov.il/he/service/imposition_of_restrictions>  
+  Used by: execution_restriction_notice
+- **בקשה לצו הבאה בהוצאה לפועל** (`gov_eca`, official, he, web.archive.org snapshot 2026-03-14 of <https://www.gov.il/he/service/subpoena>)  
+  <https://web.archive.org/web/20260314040551/https://www.gov.il/he/service/subpoena>  
+  Used by: execution_arrest_warning, fines_center_installment_decision (information center number only)
+- **חקירת יכולת כלכלית של חייבים בהוצאה לפועל** (`gov_eca`, official, he, web.archive.org snapshot 2026-03-13 of <https://www.gov.il/he/service/ability_investigation>; the page says updated 2024-11-27; only its contact box is readable)  
+  <https://web.archive.org/web/20260313211805/https://www.gov.il/he/service/ability_investigation>  
+  Used by: execution_means_investigation (contacts)
+- **הגבלת חייב בהוצאה לפועל כלקוח מוגבל מיוחד** (`kol_zchut`, kol_zchut, he, last updated: 2026-04-20)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%92%D7%91%D7%9C%D7%AA_%D7%97%D7%99%D7%99%D7%91_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C_%D7%9B%D7%9C%D7%A7%D7%95%D7%97_%D7%9E%D7%95%D7%92%D7%91%D7%9C_%D7%9E%D7%99%D7%95%D7%97%D7%93>  
+  Used by: execution_restriction_notice
+- **חקירת יכולת של חייב בהוצאה לפועל לפני הטלת הגבלה** (`kol_zchut`, kol_zchut, he, last updated: 2026-03-25)  
+  <https://www.kolzchut.org.il/he/%D7%97%D7%A7%D7%99%D7%A8%D7%AA_%D7%99%D7%9B%D7%95%D7%9C%D7%AA_%D7%A9%D7%9C_%D7%97%D7%99%D7%99%D7%91_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C_%D7%9C%D7%A4%D7%A0%D7%99_%D7%94%D7%98%D7%9C%D7%AA_%D7%94%D7%92%D7%91%D7%9C%D7%94>  
+  Used by: execution_restriction_notice (LET-40)
+- **בקשה לביטול הגבלה שהטיל רשם ההוצאה לפועל** (`kol_zchut`, kol_zchut, he, last updated: 2026-04-23)  
+  <https://www.kolzchut.org.il/he/%D7%91%D7%A7%D7%A9%D7%94_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%9C_%D7%94%D7%92%D7%91%D7%9C%D7%94_%D7%A9%D7%94%D7%98%D7%99%D7%9C_%D7%A8%D7%A9%D7%9D_%D7%94%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C>  
+  Used by: execution_restriction_notice
+- **ערעור על החלטות רשם בהוצאה לפועל** (`kol_zchut`, kol_zchut, he, last updated: 2026-03-26)  
+  <https://www.kolzchut.org.il/he/%D7%A2%D7%A8%D7%A2%D7%95%D7%A8_%D7%A2%D7%9C_%D7%94%D7%97%D7%9C%D7%98%D7%95%D7%AA_%D7%A8%D7%A9%D7%9D_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C>  
+  Used by: execution_restriction_notice, execution_arrest_warning
+- **צו הבאה נגד חייב בהוצאה לפועל** (`kol_zchut`, kol_zchut, he, last updated: 2026-04-13)  
+  <https://www.kolzchut.org.il/he/%D7%A6%D7%95_%D7%94%D7%91%D7%90%D7%94_%D7%A0%D7%92%D7%93_%D7%97%D7%99%D7%99%D7%91_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C>  
+  Used by: execution_arrest_warning, execution_means_investigation (LET-41)
+- **בקשה לביטול צו הבאה של חייב בהוצאה לפועל** (`kol_zchut`, kol_zchut, he, last updated: 2026-04-16)  
+  <https://www.kolzchut.org.il/he/%D7%91%D7%A7%D7%A9%D7%94_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%9C_%D7%A6%D7%95_%D7%94%D7%91%D7%90%D7%94_%D7%A9%D7%9C_%D7%97%D7%99%D7%99%D7%91_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C>  
+  Used by: execution_arrest_warning
+- **חקירת יכולת בהוצאה לפועל** (`kol_zchut`, kol_zchut, he, last updated: 2026-03-23)  
+  <https://www.kolzchut.org.il/he/%D7%97%D7%A7%D7%99%D7%A8%D7%AA_%D7%99%D7%9B%D7%95%D7%9C%D7%AA_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C>  
+  Used by: execution_means_investigation
+- The Fines Center law (ss. 5B, 5C, 7A), its regulations (regs. 16-18), its objection form and Kol
+  Zchut's installment page (all listed under L3) are also used by fines_center_installment_decision
+  (LET-42); the Execution Law and Regulations (listed above under L4 part A) by all three Execution
+  Office entries (ss. 7C, 66A-66D, 67-68, 69יא-69יג, 70-71; regs. 12A, 22A-22C, 110-114A, form
+  titles 5, 20, 22, 29).
+
+
 ## Dead links
 
 Pages that answered 404, 500, redirected away, or were removed. None of them is used as a source.
