@@ -178,6 +178,17 @@ content the merge brings in). If `master` gets the merge, `auto/run-5` still mer
   two mediums (test gaps) and lows fixed.
 - L-test token cost: review 36,643 subagent tokens.
 
-**Next step:** L1 (item 25): the first research batch (BL-01..BL-06, AR-01..AR-04 in
-`docs/coverage/letters.md`), as unverified drafts in `content/letters/`, each with a fixture letter
-in `tests/letters/fixtures/letters.ts` (catalog "real").
+- L1 done (batch 1 of item 25): 9 letter types in `content/letters/`, all unverified drafts:
+  Bituach Leumi debt balance notice, reminder, payment demand, benefit-claim decision, overpaid
+  benefit repayment; arnona bill (90 days to object, from the law), oleh discount decision, first
+  demand, demand to pay at once. The non-workers' payment booklet (BL-04) is held back (its name is
+  on Kol Zchut only; draft in `docs/research/letters/drafts/`). New marker group `topic` (a subject
+  word must appear). Fixture letters for each entry plus 13 near-misses and overlaps. Notes in
+  `docs/research/letters/`; decisions under "L1 decisions" in `docs/blockers.md`; conflicts
+  LET-1..3. `check-links` now covers letter sources (0 dead). Reviewer: round 1 two highs
+  (booklet markers, generic arnona markers), fixed; round 2 no high, mediums and lows fixed.
+- L1 token cost: research 466,653 (Bituach Leumi 258,614, arnona 208,039); review 105,459 +
+  69,049; total 641,161 subagent tokens.
+
+**Next step:** L2 (next batch of item 25): ID-01, IP-01, MA-01, MA-02, WA-01, WA-02, WA-03,
+TX-06, TX-07, AR-06 in `docs/coverage/letters.md`. L-app (item 26) may start once L2 is in.
