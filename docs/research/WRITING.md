@@ -21,7 +21,7 @@ consistently:
 | Ministry of Construction and Housing | `gov_housing` | official |
 | Other gov.il bodies | `gov_<short name>` | official |
 | National Insurance Institute (btl.gov.il) | `btl` | official |
-| Jerusalem / Tel Aviv-Yafo municipality | `jerusalem_muni` / `tel_aviv_muni` | official |
+| Jerusalem / Tel Aviv-Yafo / Haifa municipality | `jerusalem_muni` / `tel_aviv_muni` / `haifa_muni` | official |
 | Kol Zchut | `kol_zchut` | kol_zchut |
 | Clalit / Maccabi / Meuhedet / Leumit | `clalit` / `maccabi` / `meuhedet` / `leumit` | organization |
 | Nefesh B'Nefesh | `nbn` | organization |

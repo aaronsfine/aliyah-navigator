@@ -1,15 +1,10 @@
 {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-12",
   "results": [
     {
-      "url": "http://haotzarsheli.mof.gov.il/Documents/english.pdf",
-      "status": "error",
-      "detail": "UND_ERR_CONNECT_TIMEOUT"
-    },
-    {
-      "url": "http://www.molsa.gov.il/CommunityInfo/SocialWorkersRegistration/Pages/SocialWorkersAbroadInstitutes.aspx",
-      "status": "error",
-      "detail": "UND_ERR_CONNECT_TIMEOUT"
+      "url": "https://apps.apple.com/us/app/id1542010719",
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://apps.education.gov.il/Mankal/Hodaa.aspx?siduri=331",
@@ -37,24 +32,9 @@
       "code": 200
     },
     {
-      "url": "https://archive.jewishagency.org/aliyah-benefits/program/8246",
+      "url": "https://b2b.btl.gov.il/BTL.ILG.Payments/BankAllInfo.aspx",
       "status": "ok",
       "code": 200
-    },
-    {
-      "url": "https://archive.jewishagency.org/first-steps/program/5146",
-      "status": "ok",
-      "code": 200
-    },
-    {
-      "url": "https://archive.jewishagency.org/now-youre-here/program/8591",
-      "status": "dead",
-      "code": 404
-    },
-    {
-      "url": "https://archive.jewishagency.org/now-youre-here/program/8756",
-      "status": "dead",
-      "code": 404
     },
     {
       "url": "https://fs.knesset.gov.il/25/Committees/25_ptv_5513832.doc",
@@ -78,6 +58,11 @@
     },
     {
       "url": "https://fs.knesset.gov.il/globaldocs/MMM/ab06615d-2f41-ec11-813b-00155d0824dc/2_ab06615d-2f41-ec11-813b-00155d0824dc_11_19535.pdf",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%90%D7%99%D7%A1%D7%95%D7%A8_%D7%94%D7%9C%D7%91%D7%A0%D7%AA_%D7%94%D7%95%D7%9F",
       "status": "ok",
       "code": 200
     },
@@ -162,7 +147,17 @@
       "code": 200
     },
     {
+      "url": "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A8%D7%A9%D7%95%D7%99%D7%95%D7%AA_%D7%94%D7%9E%D7%A7%D7%95%D7%9E%D7%99%D7%95%D7%AA_(%D7%A2%D7%A8%D7%A8_%D7%A2%D7%9C_%D7%A7%D7%91%D7%99%D7%A2%D7%AA_%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%9B%D7%9C%D7%9C%D7%99%D7%AA)",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A9%D7%91%D7%95%D7%AA",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A9%D7%9B%D7%99%D7%A8%D7%95%D7%AA_%D7%95%D7%94%D7%A9%D7%90%D7%99%D7%9C%D7%94",
       "status": "ok",
       "code": 200
     },
@@ -242,7 +237,17 @@
       "code": 200
     },
     {
+      "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%90%D7%99%D7%A1%D7%95%D7%A8_%D7%94%D7%9C%D7%91%D7%A0%D7%AA_%D7%94%D7%95%D7%9F_(%D7%93%D7%A8%D7%9B%D7%99_%D7%93%D7%99%D7%95%D7%95%D7%97_%D7%A2%D7%9C_%D7%9B%D7%A1%D7%A4%D7%99%D7%9D_%D7%91%D7%A2%D7%AA_%D7%94%D7%9B%D7%A0%D7%99%D7%A1%D7%94_%D7%9C%D7%99%D7%A9%D7%A8%D7%90%D7%9C_%D7%90%D7%95_%D7%94%D7%99%D7%A6%D7%99%D7%90%D7%94_%D7%9E%D7%9E%D7%A0%D7%94)",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_%D7%94%D7%A2%D7%9D_(%D7%A2%D7%95%D7%A1%D7%A7%D7%99%D7%9D_%D7%91%D7%A1%D7%99%D7%A2%D7%95%D7%93_%D7%91%D7%91%D7%AA%D7%99_%D7%97%D7%95%D7%9C%D7%99%D7%9D)",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%94%D7%9C%D7%90%D7%95%D7%9E%D7%99_(%D7%9E%D7%95%D7%A2%D7%93%D7%99%D7%9D_%D7%9C%D7%94%D7%92%D7%A9%D7%AA_%D7%AA%D7%95%D7%91%D7%A2%D7%A0%D7%95%D7%AA)",
       "status": "ok",
       "code": 200
     },
@@ -412,11 +417,6 @@
       "code": 200
     },
     {
-      "url": "https://meyda.education.gov.il/files/PortalOvdeyHoraa/POH/entry-teaching/Kindergarten-reception.pdf",
-      "status": "ok",
-      "code": 200
-    },
-    {
       "url": "https://meyda.education.gov.il/files/PortalTalmidim/appeal-proc-div-evaluation-deg-eng.pdf",
       "status": "ok",
       "code": 200
@@ -433,11 +433,6 @@
     },
     {
       "url": "https://meyda.education.gov.il/files/staj/MeidaonAcEnglish.pdf",
-      "status": "ok",
-      "code": 200
-    },
-    {
-      "url": "https://meyda.education.gov.il/files/staj/MitveMorimOlimAz.pdf",
       "status": "ok",
       "code": 200
     },
@@ -468,6 +463,11 @@
     },
     {
       "url": "https://shivatzion-support.freshdesk.com/en/support/solutions/articles/501000348712-aliyah-customs-benefits",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://shivatzion-support.freshdesk.com/en/support/solutions/articles/501000348767-emergency-resources-information-links",
       "status": "ok",
       "code": 200
     },
@@ -518,8 +518,18 @@
     },
     {
       "url": "https://web.archive.org/web/20260828162208id_/https://www.gov.il/BlobFolder/policy/piba_policy_127/he/3.3.0001.pdf",
-      "status": "error",
-      "detail": "UND_ERR_CONNECT_TIMEOUT"
+      "status": "blocked",
+      "code": 429
+    },
+    {
+      "url": "https://web.archive.org/web/20261002155222id_/https://www.mdais.org/en/101/call-for-help",
+      "status": "blocked",
+      "code": 429
+    },
+    {
+      "url": "https://web.archive.org/web/20261003134347id_/https://www.mdais.org/101",
+      "status": "blocked",
+      "code": 429
     },
     {
       "url": "https://web.archive.org/web/20261008024008id_/https://www.gov.il/BlobFolder/generalpage/firststeps_guides_tuota/he/SAL_KLITA_eng_WEB.pdf",
@@ -528,8 +538,8 @@
     },
     {
       "url": "https://web.archive.org/web/20261102125541id_/https://www.gov.il/BlobFolder/generalpage/new-immigrants-france-081026/he/IncomeTax_new-immigrants-hebrew-081026.pdf",
-      "status": "error",
-      "detail": "UND_ERR_CONNECT_TIMEOUT"
+      "status": "blocked",
+      "code": 429
     },
     {
       "url": "https://www.boi.org.il/information/bank-paymnts/guide/fees_guide/",
@@ -552,12 +562,32 @@
       "code": 200
     },
     {
+      "url": "https://www.btl.gov.il/About/KodSodi/Pages/default.aspx",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://www.btl.gov.il/Audience/toshavChozer/Pages/havtachatHachnasa.aspx",
       "status": "ok",
       "code": 200
     },
     {
+      "url": "https://www.btl.gov.il/benefits/%d7%a2%d7%a8%d7%a2%d7%95%d7%a8%20%d7%a2%d7%9c%20%d7%94%d7%97%d7%9c%d7%98%d7%95%d7%aa%20%d7%94%d7%9e%d7%95%d7%a1%d7%93%20%d7%9c%d7%91%d7%99%d7%98%d7%95%d7%97%20%d7%9c%d7%90%d7%95%d7%9e%d7%99/Pages/%d7%91%d7%aa%d7%99%20%d7%94%d7%93%d7%99%d7%9f%20%d7%94%d7%90%d7%96%d7%95%d7%a8%d7%99%d7%99%d7%9d%20%d7%9c%d7%a2%d7%91%d7%95%d7%93%d7%94.aspx",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.btl.gov.il/benefits/%d7%a2%d7%a8%d7%a2%d7%95%d7%a8%20%d7%a2%d7%9c%20%d7%94%d7%97%d7%9c%d7%98%d7%95%d7%aa%20%d7%94%d7%9e%d7%95%d7%a1%d7%93%20%d7%9c%d7%91%d7%99%d7%98%d7%95%d7%97%20%d7%9c%d7%90%d7%95%d7%9e%d7%99/Pages/vadatviot.aspx",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://www.btl.gov.il/benefits/old_age/Pages/%d7%92%d7%9e%d7%9c%d7%aa%20%d7%96%d7%a7%d7%a0%d7%94%20%d7%9e%d7%99%d7%95%d7%97%d7%93%d7%aa.aspx",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.btl.gov.il/benefits/Pages/chovKitsbaot.aspx",
       "status": "ok",
       "code": 200
     },
@@ -592,9 +622,9 @@
       "code": 200
     },
     {
-      "url": "https://www.btl.gov.il/English%20Homepage/Benefits/Unemployment%20Insurance/Pages/Conditionsofeligibility.aspx",
-      "status": "dead",
-      "code": 404
+      "url": "https://www.btl.gov.il/English%20Homepage/Insurance/An%20Insured%20Person%20Residing%20Abroad/Pages/HowToReport.aspx",
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://www.btl.gov.il/English%20Homepage/Insurance/Health%20Insurance/Registration/Pages/default.aspx",
@@ -603,6 +633,11 @@
     },
     {
       "url": "https://www.btl.gov.il/English%20Homepage/Insurance/National%20Insurance/Pages/Whoisexempt.aspx",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.btl.gov.il/Insurance/Achifa/Pages/achifa-misradit.aspx",
       "status": "ok",
       "code": 200
     },
@@ -632,6 +667,31 @@
       "code": 200
     },
     {
+      "url": "https://www.btl.gov.il/Insurance/HozrimBituah/Bituah/Pages/%D7%97%D7%95%D7%A7%20%D7%A2%D7%93%D7%9B%D7%95%D7%9F%20%D7%9B%D7%AA%D7%95%D7%91%D7%AA.aspx",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.btl.gov.il/Insurance/Living_abroad/Pages/chishuvTkufatHamtana.aspx",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.btl.gov.il/Insurance/Living_abroad/Pages/keitzadmedavhimaletziyalehutzlaaretz.aspx",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.btl.gov.il/Insurance/Living_abroad/Pages/minehshavletoshavisrael.aspx",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.btl.gov.il/Insurance/Living_abroad/Pages/tashlumdmeibituah.aspx",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://www.btl.gov.il/Insurance/National%20Insurance/type_list/NotWorking/Pages/HgdaraNotWorking.aspx",
       "status": "ok",
       "code": 200
@@ -647,6 +707,31 @@
       "code": 200
     },
     {
+      "url": "https://www.btl.gov.il/Insurance/payments/Pages/chovatsmaLoved.aspx",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.btl.gov.il/Insurance/payments/Pages/default.aspx",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.btl.gov.il/Insurance/payments/Pages/scirimHov.aspx",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.btl.gov.il/Insurance/WaysToPay/Pages/%d7%9c%d7%9e%d7%99%20%d7%a9%d7%90%d7%99%d7%a0%d7%9d%20%d7%a2%d7%95%d7%91%d7%93%d7%99%d7%9d%20%d7%a1%d7%98%d7%95%d7%93%d7%a0%d7%98%d7%99%d7%9d%20%d7%95%d7%aa%d7%9c%d7%9e%d7%99%d7%93%d7%99%20%d7%99%d7%a9%d7%99%d7%91%d7%95%d7%aa.aspx",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.btl.gov.il/Pages/HovGeneral.aspx",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/havtachtHacnasa.aspx",
       "status": "ok",
       "code": 200
@@ -658,6 +743,11 @@
     },
     {
       "url": "https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/yeladim.aspx",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.clalit.co.il/he/info/about_site/Pages/sherutim_betashlum.aspx",
       "status": "ok",
       "code": 200
     },
@@ -697,17 +787,7 @@
       "code": 200
     },
     {
-      "url": "https://www.gov.il/BlobFolder/generalpage/employment_draft/he/358.pdf",
-      "status": "dead",
-      "code": 404
-    },
-    {
       "url": "https://www.gov.il/BlobFolder/generalpage/employment_draft/he/61161full.pdf",
-      "status": "ok",
-      "code": 200
-    },
-    {
-      "url": "https://www.gov.il/BlobFolder/generalpage/firststeps_guides_tuota/he/SAL_KLITA_eng_WEB.pdf",
       "status": "ok",
       "code": 200
     },
@@ -715,21 +795,6 @@
       "url": "https://www.gov.il/BlobFolder/generalpage/information_olim_tuota/he/guide-for-the-new-immigrant-HE.PDF",
       "status": "blocked",
       "code": 403
-    },
-    {
-      "url": "https://www.gov.il/BlobFolder/generalpage/new-immigrants-france-081026/he/IncomeTax_new-immigrants-english-081026.pdf",
-      "status": "ok",
-      "code": 200
-    },
-    {
-      "url": "https://www.gov.il/BlobFolder/generalpage/new-immigrants-france-081026/he/IncomeTax_new-immigrants-hebrew-081026.pdf",
-      "status": "ok",
-      "code": 200
-    },
-    {
-      "url": "https://www.gov.il/BlobFolder/generalpage/procedures_draft_1/he/tkufa0100108.pdf",
-      "status": "ok",
-      "code": 200
     },
     {
       "url": "https://www.gov.il/BlobFolder/guide/labor-wage/he/workers-rights_working-conditions_pension_H096.pdf",
@@ -772,12 +837,7 @@
       "code": 200
     },
     {
-      "url": "https://www.gov.il/BlobFolder/policy/piba_policy_127/he/3.3.0001.pdf",
-      "status": "ok",
-      "code": 200
-    },
-    {
-      "url": "https://www.gov.il/BlobFolder/policy/procedure_changes_to_personal_status_married_divorced_widowed/he/2.11.0001.pdf",
+      "url": "https://www.gov.il/BlobFolder/policy/sbn02-2026/he/files_circulars_sbn_sbn02-2026.pdf",
       "status": "ok",
       "code": 200
     },
@@ -810,11 +870,6 @@
       "url": "https://www.gov.il/BlobFolder/servicequestionnaire/architects-licensing/ar/licensing-procedure.pdf",
       "status": "ok",
       "code": 200
-    },
-    {
-      "url": "https://www.gov.il/he/departments/policies/first_id_procedure",
-      "status": "blocked",
-      "code": 403
     },
     {
       "url": "https://www.gov.il/he/pages/absorption_basket",
@@ -887,11 +942,6 @@
       "code": 403
     },
     {
-      "url": "https://www.gov.il/he/service/registration-of-social-workers-new",
-      "status": "blocked",
-      "code": 403
-    },
-    {
       "url": "https://www.gov.il/he/service/request_for_israeli_biometric_travel_document",
       "status": "blocked",
       "code": 403
@@ -902,9 +952,19 @@
       "code": 403
     },
     {
-      "url": "https://www.health.gov.il/English/Services/MedicalAndHealthProfessions/nursing/study/Pages/temporary_permit.aspx",
-      "status": "error",
-      "code": 502
+      "url": "https://www.haifa.muni.il/resident-service/arnona/appeal/",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.haifa.muni.il/resident-service/arnona/collection-enforcement/",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.haifa.muni.il/wp-content/uploads/2023/05/%D7%9B%D7%9C%D7%9C%D7%99%D7%9D-%D7%9C%D7%92%D7%91%D7%99%D7%99%D7%AA-%D7%97%D7%95%D7%91%D7%95%D7%AA_%D7%A0%D7%92%D7%99%D7%A9.pdf",
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://www.imap.org.il/licensing-process/",
@@ -980,6 +1040,11 @@
       "code": 200
     },
     {
+      "url": "https://www.kolzchut.org.il/he/%D7%90%D7%99%D7%A1%D7%95%D7%A8_%D7%A2%D7%9C_%D7%9E%D7%A9%D7%9B%D7%99%D7%A8_%D7%93%D7%99%D7%A8%D7%94_%D7%9C%D7%93%D7%A8%D7%95%D7%A9_%D7%9E%D7%A9%D7%95%D7%9B%D7%A8_%D7%93%D7%99%D7%A8%D7%94_%D7%9C%D7%A9%D7%9C%D7%9D_%D7%93%D7%9E%D7%99_%D7%AA%D7%99%D7%95%D7%95%D7%9A_%D7%9C%D7%9E%D7%AA%D7%95%D7%95%D7%9A_%D7%A9%D7%A4%D7%A2%D7%9C_%D7%9E%D7%98%D7%A2%D7%9D_%D7%9E%D7%A9%D7%9B%D7%99%D7%A8_%D7%94%D7%93%D7%99%D7%A8%D7%94",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://www.kolzchut.org.il/he/%D7%90%D7%99%D7%A9%D7%95%D7%A8_%D7%9C%D7%94%D7%95%D7%A6%D7%90%D7%AA_%D7%A8%D7%99%D7%A9%D7%99%D7%95%D7%9F_%D7%A0%D7%94%D7%99%D7%92%D7%94",
       "status": "ok",
       "code": 200
@@ -1000,6 +1065,11 @@
       "code": 200
     },
     {
+      "url": "https://www.kolzchut.org.il/he/%D7%91%D7%99%D7%98%D7%95%D7%9C_%D7%97%D7%93-%D7%A6%D7%93%D7%93%D7%99_%D7%A9%D7%9C_%D7%97%D7%95%D7%96%D7%94_%D7%A9%D7%9B%D7%99%D7%A8%D7%95%D7%AA_%D7%A9%D7%9C%D7%90_%D7%A2%D7%A7%D7%91_%D7%94%D7%A4%D7%A8%D7%AA%D7%95",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://www.kolzchut.org.il/he/%D7%92%D7%9E%D7%9C%D7%AA_%D7%96%D7%99%D7%A7%D7%A0%D7%94_%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%AA_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%95%D7%9C%D7%AA%D7%95%D7%A9%D7%91%D7%99%D7%9D_%D7%97%D7%95%D7%96%D7%A8%D7%99%D7%9D",
       "status": "ok",
       "code": 200
@@ -1010,12 +1080,32 @@
       "code": 200
     },
     {
+      "url": "https://www.kolzchut.org.il/he/%D7%93%D7%99%D7%95%D7%95%D7%97_%D7%A2%D7%9C_%D7%94%D7%95%D7%A6%D7%90%D7%AA_%D7%90%D7%95_%D7%94%D7%9B%D7%A0%D7%A1%D7%AA_%D7%9B%D7%A1%D7%A4%D7%99%D7%9D_%D7%9C%D7%99%D7%A9%D7%A8%D7%90%D7%9C",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://www.kolzchut.org.il/he/%D7%93%D7%9E%D7%99_%D7%90%D7%91%D7%98%D7%9C%D7%94",
       "status": "ok",
       "code": 200
     },
     {
+      "url": "https://www.kolzchut.org.il/he/%D7%93%D7%9E%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99_%D7%95%D7%93%D7%9E%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_%D7%9C%D7%AA%D7%95%D7%A9%D7%91_%D7%99%D7%A9%D7%A8%D7%90%D7%9C_%D7%94%D7%A9%D7%95%D7%94%D7%94_%D7%91%D7%97%D7%95%22%D7%9C",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://www.kolzchut.org.il/he/%D7%93%D7%9E%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99_%D7%9C%D7%9E%D7%99_%D7%A9%D7%9C%D7%90_%D7%A2%D7%95%D7%91%D7%93",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.kolzchut.org.il/he/%D7%94%D7%90%D7%A8%D7%9B%D7%AA_%D7%AA%D7%A7%D7%95%D7%A4%D7%AA_%D7%94%D7%A9%D7%9B%D7%99%D7%A8%D7%95%D7%AA_(%D7%90%D7%95%D7%A4%D7%A6%D7%99%D7%94_%D7%9C%D7%94%D7%90%D7%A8%D7%9B%D7%AA_%D7%94%D7%A9%D7%9B%D7%99%D7%A8%D7%95%D7%AA)",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.kolzchut.org.il/he/%D7%94%D7%92%D7%91%D7%9C%D7%AA_%D7%A1%D7%9B%D7%95%D7%9D_%D7%94%D7%A2%D7%A8%D7%95%D7%91%D7%94_%D7%A9%D7%9E%D7%95%D7%AA%D7%A8_%D7%9C%D7%93%D7%A8%D7%95%D7%A9_%D7%9E%D7%A9%D7%95%D7%9B%D7%A8_%D7%93%D7%99%D7%A8%D7%94",
       "status": "ok",
       "code": 200
     },
@@ -1055,6 +1145,11 @@
       "code": 200
     },
     {
+      "url": "https://www.kolzchut.org.il/he/%D7%94%D7%97%D7%96%D7%A8_%D7%A1%D7%9B%D7%95%D7%9E%D7%99%D7%9D_%D7%A9%D7%A9%D7%99%D7%9C%D7%9D_%D7%94%D7%9E%D7%95%D7%A1%D7%93_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99_%D7%91%D7%98%D7%A2%D7%95%D7%AA",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://www.kolzchut.org.il/he/%D7%94%D7%98%D7%91%D7%95%D7%AA_%D7%9E%D7%A1_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D",
       "status": "ok",
       "code": 200
@@ -1070,12 +1165,27 @@
       "code": 200
     },
     {
+      "url": "https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%97%D7%94_%D7%91%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%9C%D7%A0%D7%9B%D7%99%D7%9D",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%97%D7%94_%D7%91%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D",
       "status": "ok",
       "code": 200
     },
     {
       "url": "https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%97%D7%94_%D7%91%D7%9E%D7%A1_%D7%A8%D7%9B%D7%99%D7%A9%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.kolzchut.org.il/he/%D7%94%D7%A4%D7%97%D7%AA%D7%94_%D7%91%D7%AA%D7%A7%D7%A8%D7%AA_%D7%94%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D_%D7%A2%D7%91%D7%95%D7%A8_%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_%D7%91%D7%A7%D7%95%D7%A4%D7%95%D7%AA_%D7%94%D7%97%D7%95%D7%9C%D7%99%D7%9D",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.kolzchut.org.il/he/%D7%94%D7%A9%D7%9B%D7%A8%D7%AA_%D7%93%D7%99%D7%A8%D7%94_%D7%A8%D7%90%D7%95%D7%99%D7%94_%D7%9C%D7%9E%D7%92%D7%95%D7%A8%D7%99%D7%9D",
       "status": "ok",
       "code": 200
     },
@@ -1115,7 +1225,27 @@
       "code": 200
     },
     {
+      "url": "https://www.kolzchut.org.il/he/%D7%94%D7%AA%D7%99%D7%99%D7%A9%D7%A0%D7%95%D7%AA_%D7%97%D7%95%D7%91_%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%91%D7%97%D7%9C%D7%95%D7%A3_7_%D7%A9%D7%A0%D7%99%D7%9D",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.kolzchut.org.il/he/%D7%94%D7%AA%D7%99%D7%99%D7%A9%D7%A0%D7%95%D7%AA_%D7%97%D7%95%D7%91_%D7%91%D7%92%D7%99%D7%9F_%D7%90%D7%99_%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%93%D7%9E%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://www.kolzchut.org.il/he/%D7%94%D7%AA%D7%A0%D7%93%D7%91%D7%95%D7%AA_%D7%9C%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%90%D7%96%D7%A8%D7%97%D7%99",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.kolzchut.org.il/he/%D7%95%D7%A2%D7%93%D7%94_%D7%9C%D7%91%D7%97%D7%99%D7%A0%D7%AA_%D7%97%D7%95%D7%91%D7%95%D7%AA_%D7%91%D7%9E%D7%95%D7%A1%D7%93_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.kolzchut.org.il/he/%D7%95%D7%A2%D7%93%D7%AA_%D7%AA%D7%91%D7%99%D7%A2%D7%95%D7%AA_%D7%9C%D7%93%D7%99%D7%95%D7%9F_%D7%A0%D7%95%D7%A1%D7%A3_%D7%91%D7%AA%D7%91%D7%99%D7%A2%D7%94_%D7%9C%D7%9E%D7%95%D7%A1%D7%93_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99",
       "status": "ok",
       "code": 200
     },
@@ -1131,6 +1261,11 @@
     },
     {
       "url": "https://www.kolzchut.org.il/he/%D7%97%D7%95%D7%91%D7%AA_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%A4%D7%A0%D7%A1%D7%99%D7%95%D7%A0%D7%99_%D7%9C%D7%A2%D7%95%D7%91%D7%93%D7%99%D7%9D",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.kolzchut.org.il/he/%D7%97%D7%95%D7%96%D7%94_%D7%A9%D7%9B%D7%99%D7%A8%D7%95%D7%AA_%D7%9C%D7%9E%D7%92%D7%95%D7%A8%D7%99%D7%9D",
       "status": "ok",
       "code": 200
     },
@@ -1156,6 +1291,11 @@
     },
     {
       "url": "https://www.kolzchut.org.il/he/%D7%9E%D7%99%D7%9E%D7%95%D7%9F_%D7%A9%D7%9B%D7%A8_%D7%9C%D7%99%D7%9E%D7%95%D7%93_%D7%9C%D7%A1%D7%98%D7%95%D7%93%D7%A0%D7%98%D7%99%D7%9D_%D7%A2%D7%95%D7%9C%D7%99%D7%9D",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.kolzchut.org.il/he/%D7%9E%D7%99%D7%9E%D7%95%D7%A9_%D7%A2%D7%A8%D7%95%D7%91%D7%94_%D7%A2%D7%9C-%D7%99%D7%93%D7%99_%D7%9E%D7%A9%D7%9B%D7%99%D7%A8_%D7%93%D7%99%D7%A8%D7%94",
       "status": "ok",
       "code": 200
     },
@@ -1221,6 +1361,11 @@
     },
     {
       "url": "https://www.kolzchut.org.il/he/%D7%A2%D7%95%D7%A1%D7%A7_%D7%A4%D7%98%D7%95%D7%A8",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.kolzchut.org.il/he/%D7%A2%D7%A8%D7%A2%D7%95%D7%A8_%D7%A2%D7%9C_%D7%94%D7%97%D7%9C%D7%98%D7%AA_%D7%94%D7%9E%D7%95%D7%A1%D7%93_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99",
       "status": "ok",
       "code": 200
     },
@@ -1335,6 +1480,11 @@
       "code": 200
     },
     {
+      "url": "https://www.kolzchut.org.il/he/%D7%AA%D7%99%D7%A7%D7%95%D7%9F_%D7%9C%D7%99%D7%A7%D7%95%D7%99%D7%99%D7%9D_%D7%91%D7%93%D7%99%D7%A8%D7%94_%D7%9E%D7%95%D7%A9%D7%9B%D7%A8%D7%AA",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://www.kolzchut.org.il/he/%D7%AA%D7%A0%D7%90%D7%99_%D7%96%D7%9B%D7%90%D7%95%D7%AA_%D7%9C%D7%A7%D7%A6%D7%91%D7%AA_%D7%96%D7%99%D7%A7%D7%A0%D7%94",
       "status": "ok",
       "code": 200
@@ -1345,12 +1495,27 @@
       "code": 200
     },
     {
+      "url": "https://www.kolzchut.org.il/he/%D7%AA%D7%A7%D7%A8%D7%AA_%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%9E%D7%A9%D7%A4%D7%97%D7%AA%D7%99%D7%AA_%D7%91%D7%A7%D7%95%D7%A4%D7%95%D7%AA_%D7%94%D7%97%D7%95%D7%9C%D7%99%D7%9D",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%94%D7%91%D7%98%D7%97%D7%AA_%D7%A7%D7%99%D7%95%D7%9D_%D7%9C%D7%9E%D7%A9%D7%A4%D7%97%D7%95%D7%AA_%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%A9%D7%91%D7%A8%D7%90%D7%A9%D7%9F_%D7%94%D7%95%D7%A8%D7%94_%D7%A2%D7%A6%D7%9E%D7%90%D7%99_(%D7%9E%D7%A9%D7%A4%D7%97%D7%95%D7%AA_%D7%97%D7%93_%D7%94%D7%95%D7%A8%D7%99%D7%95%D7%AA)",
       "status": "ok",
       "code": 200
     },
     {
       "url": "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%94%D7%91%D7%98%D7%97%D7%AA_%D7%A7%D7%99%D7%95%D7%9D_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%9E%D7%AA%D7%97%D7%AA_%D7%9C%D7%92%D7%99%D7%9C_65",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%97%D7%95%D7%91_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9E%D7%99%D7%9D_%D7%A9%D7%90%D7%A1%D7%95%D7%A8_%D7%9C%D7%94%D7%98%D7%99%D7%9C_%D7%A2%D7%9C_%D7%A9%D7%95%D7%9B%D7%A8_%D7%93%D7%99%D7%A8%D7%94",
       "status": "ok",
       "code": 200
     },
@@ -1370,12 +1535,32 @@
       "code": 200
     },
     {
+      "url": "https://www.leumit.co.il/insurance-policies/health-basket/health-basket-deductables/",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://www.leumit.co.il/media/lbahr5ri/%D7%97%D7%95%D7%91%D7%A8%D7%AA-%D7%9C%D7%90%D7%95%D7%9E%D7%99%D7%AA-%D7%96%D7%94%D7%91-%D7%95%D7%9B%D7%A1%D7%A3-91125.pdf",
       "status": "ok",
       "code": 200
     },
     {
       "url": "https://www.maccabi4u.co.il/contact-us/join_maccabi/new_immigrants/",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.maccabi4u.co.il/contact-us/payments/",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.mdais.org/en/101/call-for-help",
+      "status": "ok",
+      "code": 247
+    },
+    {
+      "url": "https://www.meuhedet.co.il/%D7%9E%D7%99%D7%93%D7%A2-%D7%9C%D7%9C%D7%A7%D7%95%D7%97/%D7%94%D7%A9%D7%AA%D7%AA%D7%A4%D7%95%D7%99%D7%95%D7%AA-%D7%95%D7%A4%D7%98%D7%95%D7%A8%D7%99%D7%9D/%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D-%D7%A8%D7%A4%D7%95%D7%90%D7%99%D7%99%D7%9D/",
       "status": "ok",
       "code": 200
     },
@@ -1410,7 +1595,22 @@
       "code": 200
     },
     {
+      "url": "https://www.nbn.org.il/aliyah-application/",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.nbn.org.il/documents-you-need/",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://www.nbn.org.il/life-in-israel/community-and-housing/buying-and-renting/mortgage-benefits-in-israel/",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.nbn.org.il/life-in-israel/community-and-housing/buying-and-renting/renting-in-israel/",
       "status": "ok",
       "code": 200
     },
@@ -1441,6 +1641,11 @@
     },
     {
       "url": "https://www.nbn.org.il/life-in-israel/education/higher-education/university-mechina/",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.nbn.org.il/life-in-israel/emergency-resources-life-in-israel-2/emergency-resources/",
       "status": "ok",
       "code": 200
     },
@@ -1635,6 +1840,21 @@
       "code": 200
     },
     {
+      "url": "https://www.nbn.org.il/life-in-israel/government-services/bituach-leumi/create-a-bituach-leumi-account/",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.nbn.org.il/life-in-israel/government-services/bituach-leumi/notify-bituach-leumi-of-travel/",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.nbn.org.il/life-in-israel/government-services/bituach-leumi/set-up-monthly-payments/",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://www.nbn.org.il/life-in-israel/government-services/converting-your-foreign-drivers-license/",
       "status": "ok",
       "code": 200
@@ -1710,6 +1930,11 @@
       "code": 200
     },
     {
+      "url": "https://www.nbn.org.il/life-in-israel/government-services/update-personal-details-in-bituach-leumi/",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://www.nbn.org.il/life-in-israel/healthcare-in-israel/kupot-cholim/kupot-cholim/",
       "status": "ok",
       "code": 200
@@ -1720,9 +1945,9 @@
       "code": 200
     },
     {
-      "url": "https://www.nbn.org.il/making-aliyah/the-aliyah-process/benefits-affected-by-previous-stays-in-israel/",
-      "status": "error",
-      "code": 500
+      "url": "https://www.nbn.org.il/making-aliyah/the-aliyah-process/apostilles-authentication-of-documents/",
+      "status": "ok",
+      "code": 200
     },
     {
       "url": "https://www.nbn.org.il/making-aliyah/the-aliyah-process/making-aliyah-as-a-former-a-1-visa-holder/",
@@ -1795,6 +2020,11 @@
       "code": 200
     },
     {
+      "url": "https://www.nbn.org.il/the-aliyah-process-step-by-step-overview/",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://www.nbn.org.il/wp-content/uploads/2023/11/subjects_medical-professions-licensing_forms_a2620_bakasha_diet-1.doc",
       "status": "ok",
       "code": 200
@@ -1813,6 +2043,18 @@
       "url": "https://www.nbn.org.il/your-first-steps-after-making-aliyah/",
       "status": "ok",
       "code": 200
+    },
+    {
+      "url": "https://www.nevo.co.il/law_html/law00/74530.htm",
+      "status": "robots_disallowed"
+    },
+    {
+      "url": "https://www.nevo.co.il/law_html/law01/039_002.htm",
+      "status": "robots_disallowed"
+    },
+    {
+      "url": "https://www.nevo.co.il/law_html/Law01/262_001.htm",
+      "status": "robots_disallowed"
     },
     {
       "url": "https://www.new.isa.gov.il/nav-index/supervised-licensing-advisors/exams-licensing-advisors",
@@ -1861,6 +2103,16 @@
     },
     {
       "url": "https://www.tel-aviv.gov.il/Pages/MainItemPage.aspx?WebID=9e6c064d-788a-4b36-a0aa-73f4e95502a9&ListID=8d092124-9b6d-42c6-925e-6da307da7f4e&ItemID=22",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.tel-aviv.gov.il/Residents/Arnona/Pages/Appeal.aspx",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.tel-aviv.gov.il/Residents/Arnona/Pages/ArnonaPayments.aspx",
       "status": "ok",
       "code": 200
     },

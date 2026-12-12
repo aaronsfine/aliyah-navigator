@@ -1,0 +1,139 @@
+# L1 (BL-01). Research notes: docs/research/letters/l1-btl.md. No official sample letter seen;
+# markers rest on the names Bituach Leumi's collection page gives its letters.
+id: btl_debt_balance_notice
+sender: btl
+title: { en: "Bituach Leumi: notice of a debt balance" }
+hebrew_title: "הודעה על יתרת חוב"
+priority_score: 8
+markers:
+  sender_names: ["המוסד לביטוח לאומי", "המוסד לביטוח הלאומי", "הביטוח הלאומי", "ביטוח לאומי"]
+  headings: ["הודעה על יתרת חוב"]
+  supporting: ["חוב בדמי ביטוח", "דמי ביטוח", "קנסות", "הפרשי הצמדה"]
+  # Later stages and other debts: a letter naming one of these is that letter, not this one.
+  exclude: ["תזכורת", "דרישת תשלום", "דרישה לתשלום חוב", "דרישת חוב", "תשלום יתר", "תשלומי יתר", "חוב בקצבאות", "פקיד התביעות", "פקיד תביעות"]
+meaning:
+  en: "Bituach Leumi (the National Insurance Institute) checks its records every month for people who owe insurance contributions. This notice says its records show a debt in your name. It is usually the first letter about a debt: reminders and a formal demand for payment can follow. A debt often builds up for months when nobody paid contributions for you: for example, months without work (people who don't work pay a minimum amount themselves), a gap between jobs, unpaid leave, or several jobs at once."
+action:
+  en: "First check what the debt is for: log in to your personal account on the Bituach Leumi website, or ask the insurance and collection department at your branch. If it covers months when you worked as an employee, send Bituach Leumi your payslips for those months or the Form 106 from your employer, through the website's document service; Bituach Leumi says it then cancels the debt. If you are a new oleh with no income or a low one, Bituach Leumi says you are exempt from health insurance contributions for your first 6 months, and for up to 6 more months while the Ministry of Aliyah pays you subsistence payments (you send Bituach Leumi a certificate): check that this was applied. If you do owe the money, pay it: with a credit card in the personal account or on the payments site, by bank transfer on the payments site, by phone, with a payment slip at the Postal Bank, or at a branch. If you can't pay all at once, ask for a payment plan."
+deadline:
+  kind: unknown
+consequences:
+  en: "The debt grows: unpaid contributions add fines and are linked to the price index. If you are more than 12 months behind and have no payment plan, Bituach Leumi can cut a benefit it pays you by a quarter, and by more as the debt gets older. After notices, reminders and phone calls, Bituach Leumi can start legal collection, such as orders to seize money from your bank account or salary."
+respond:
+  en: "If you think the debt is wrong, contact the insurance and collection department at your Bituach Leumi branch and explain why. You can ask Bituach Leumi to cancel or reduce the fines, and sometimes the index linkage, for special reasons such as health or money problems: use the request form on the website, the personal account, the phone line or a branch. The reduction applies only after you pay the rest of the debt. Payment plans carry interest. While you keep to a signed payment plan, no fines are added and no collection steps are taken."
+contacts:
+  - name: { en: "Bituach Leumi national phone line" }
+    phone: "*6050"
+  - name: { en: "Bituach Leumi national phone line (regular number)" }
+    phone: "04-8812345"
+  - name: { en: "Bituach Leumi phone line for paying a contributions debt" }
+    phone: "08-6509911"
+  - name: { en: "Bituach Leumi personal account (debt details and payment)" }
+    url: "https://ps.btl.gov.il/"
+  - name: { en: "Bituach Leumi payments site" }
+    url: "https://b2b.btl.gov.il/BTL.ILG.Payments/HomePage.aspx"
+  - name: { en: "Bituach Leumi branches" }
+    url: "https://www.btl.gov.il/snifim/Pages/default.aspx"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: btl_achifa
+    url: "https://www.btl.gov.il/Insurance/Achifa/Pages/achifa-misradit.aspx"
+    title: "ביצוע פעולות אכיפה- עיקולים"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: btl_contrib_debt
+    url: "https://www.btl.gov.il/Insurance/payments/Pages/default.aspx"
+    title: "חוב בדמי ביטוח"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: btl_debt_self_nonworking
+    url: "https://www.btl.gov.il/Insurance/payments/Pages/chovatsmaLoved.aspx"
+    title: "חובות עובדים עצמאיים ומי שאינם עובדים"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: btl_debt_employees
+    url: "https://www.btl.gov.il/Insurance/payments/Pages/scirimHov.aspx"
+    title: "שכירים"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: btl_olim_hmo
+    url: "https://www.btl.gov.il/English%20Homepage/%D7%9E%D7%99%D7%93%D7%A2%20%D7%9C%D7%A7%D7%94%D7%9C%20%D7%99%D7%A2%D7%93/NewOlim/Pages/HMO_Contributions.aspx"
+    title: "Registration to HMO and payment of insurance contributions - New Olim"
+    publisher: btl
+    kind: official
+    language: en
+    last_updated: null
+    fetched: 2026-12-12
+  - id: kz_btl_debt
+    url: "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%97%D7%95%D7%91_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99"
+    title: "תשלום חוב לביטוח לאומי"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-08-06
+    fetched: 2026-12-12
+  - id: kz_not_working
+    url: "https://www.kolzchut.org.il/he/%D7%93%D7%9E%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99_%D7%9C%D7%9E%D7%99_%D7%A9%D7%9C%D7%90_%D7%A2%D7%95%D7%91%D7%93"
+    title: "דמי ביטוח לאומי למי שלא עובד"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-08-10
+    fetched: 2026-12-12
+  - id: law_national_insurance
+    url: "https://www.nevo.co.il/law_html/law01/039_002.htm"
+    title: "חוק הביטוח הלאומי [נוסח משולב], תשנ\"ה-1995"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+fact_sources:
+  sender: [btl_achifa, kz_btl_debt, law_national_insurance]
+  title: [btl_achifa]
+  hebrew_title: [btl_achifa]
+  markers: [btl_achifa, kz_btl_debt]
+  meaning: [btl_achifa, kz_btl_debt, kz_not_working]
+  action: [kz_btl_debt, btl_debt_self_nonworking, btl_debt_employees, btl_olim_hmo]
+  consequences: [law_national_insurance, kz_btl_debt, btl_contrib_debt, btl_achifa]
+  respond: [btl_debt_self_nonworking, kz_btl_debt]
+  contacts: [btl_achifa, btl_debt_self_nonworking, kz_btl_debt]
+notes_for_review:
+  - fact: markers
+    issue: "no official sample letter seen. The heading is the singular of the letter name on Bituach Leumi's collection page ('הודעות על יתרת חוב'); the wording printed on a real notice is not confirmed. The excludes assume a later-stage letter (reminder, demand) or a benefit-debt letter names itself; a notice that mentions a coming demand would be read as a demand"
+    values:
+      - { value: "BTL sends notices of a debt balance, reminders and a demand for payment, chosen by criteria", source: btl_achifa }
+  - fact: meaning
+    issue: "'usually the first letter' is our reading of the order in which Bituach Leumi's collection page lists its letters (notices, reminders, demand); no source states the sequence outright. The causes of a debt are from Kol Zchut's answers (gaps between employers, unpaid leave, several employers without coordinating deductions; non-workers owe a minimum)"
+    values:
+      - { value: "notices of a debt balance, reminders and a demand for payment", source: btl_achifa }
+  - fact: deadline
+    issue: "no fetched source gives a time to pay or reply to the balance notice"
+  - fact: action
+    issue: "the olim exemption from health insurance contributions (6 months, up to 12 with subsistence payments) rests only on Bituach Leumi's English olim page; no Hebrew counterpart was found. Its income threshold (688 shekels as of 2026-01-01) is left out of the text so it does not go stale"
+    values:
+      - { value: "6 months from aliyah; 6 more with subsistence payments from the Ministry of Aliyah", source: btl_olim_hmo }
+  - fact: action
+    issue: "single publisher: cancelling a debt for months as an employee on payslips or Form 106 is only on Bituach Leumi's page for employees"
+    values:
+      - { value: "send payslips or Form 106 for the months worked and the debt is cancelled", source: btl_debt_employees }
+  - fact: consequences
+    issue: "that legal collection includes seizing money from a bank account or salary is on Bituach Leumi's collection page (garnishment orders to banks, employers and others) and in a Kol Zchut answer about a bank garnishment; the benefit cut (a quarter from 12 months behind, half from 18, none after 36) is law s.366 and Kol Zchut"
+  - fact: contacts
+    issue: "08-6509911 and *6050 are on Bituach Leumi's debt page and Kol Zchut's debt page (two publishers); 04-8812345 is in Bituach Leumi's page header only among this item's sources (Kol Zchut's debt-committee page also gives it). The personal account and payments site URLs are linked from both; the branches page from Bituach Leumi only"
+    values:
+      - { value: "04-8812345", source: btl_achifa }

@@ -1,0 +1,145 @@
+# Letter AR-01 (docs/coverage/letters.md): the arnona payment notice (bill). Research notes:
+# docs/research/letters/l1-arnona.md. Markers are generic municipal forms, because every city
+# prints its own name ("עיריית <city>"); see notes_for_review (markers).
+id: arnona_bill
+sender: municipality
+title: { en: "Municipality: arnona bill (payment notice)" }
+hebrew_title: "הודעת תשלום"
+priority_score: 7
+markers:
+  sender_names: ["עיריית", "העירייה", "עיריה", "מועצה מקומית", "המועצה המקומית", "הרשות המקומית", "מנהל הארנונה", "אגף הגבייה"]
+  headings: ["הודעת תשלום", "הודעת התשלום", "בהודעת התשלום", "חשבון הארנונה", "שובר ארנונה", "תלוש ארנונה"]
+  topic: ["ארנונה", "הארנונה", "בארנונה", "לארנונה", "מארנונה", "וארנונה", "והארנונה", "ארנונות"]
+  supporting: ["ארנונה כללית", "השגה", "ועדת הערר"]
+  # The demand letters (arnona_first_demand, arnona_demand_immediate) may refer back to the bill.
+  exclude: ["מכתב דרישה", "דרישה בכתב", "דרישה לתשלום חוב", "דרישה לתשלום מיידי", "לתשלום מיידי", "קנס", "דוח חניה", "היטל השבחה", "צריכת מים"]
+meaning:
+  en: "This is your arnona bill. Arnona is the city's property tax. The bill tells you how much you owe for your home and when to pay. Arnona is charged to the person who holds the property, usually whoever lives in it. By law, the bill must also tell you your right to object and the deadlines for doing so."
+action:
+  en: "Check the details: your name, the address, the size of the home in square meters, and its type of use. Pay by the dates on the bill. Your city's website lists its ways to pay, such as online, by phone or by standing order. If you are a new oleh, ask the city about the oleh arnona discount."
+deadline:
+  kind: days
+  days: 90
+  counts_from: delivery
+  hard: true
+  text: { en: "If you want to object to the bill, you have 90 days from the day you received it. The payment dates on the bill still apply." }
+consequences:
+  en: "If you pay late, the city adds interest and linkage (an increase tied to the price index) until you pay. Unpaid arnona goes to collection: first a demand letter, then steps such as freezing money in your bank account or seizing your car or belongings. You also pay the costs of those steps. If you have an arnona discount, it is canceled when the year's arnona is not paid in full by December 31."
+respond:
+  en: "If the bill is wrong, you can file a written objection (hasaga) with the city's arnona manager. The law allows an objection only for a few reasons: the home is not in the zone the bill says; the bill has the wrong type, size or use of the property; you are not the one who holds the property; or a reason that applies only to some businesses. Your city's website explains how to file. An objection does not pause the payments, so keep paying. The arnona manager must answer within 60 days, or up to 30 days later if the appeals committee extends the time. If no answer comes in time, the objection counts as accepted. If you disagree with the answer, you can appeal to the city's arnona appeals committee within 30 days of receiving it, and after that to the administrative court."
+contacts:
+  - name: { en: "Your city's arnona department (its details are on the bill)" }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_arnona_objection
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A8%D7%A9%D7%95%D7%99%D7%95%D7%AA_%D7%94%D7%9E%D7%A7%D7%95%D7%9E%D7%99%D7%95%D7%AA_(%D7%A2%D7%A8%D7%A8_%D7%A2%D7%9C_%D7%A7%D7%91%D7%99%D7%A2%D7%AA_%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%9B%D7%9C%D7%9C%D7%99%D7%AA)"
+    title: "חוק הרשויות המקומיות (ערר על קביעת ארנונה כללית), תשל״ו–1976"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: law_taxes_collection
+    url: "https://www.nevo.co.il/law_html/Law01/262_001.htm"
+    title: "פקודת המסים (גביה)"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: law_arnona_discount_regs
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A1%D7%93%D7%A8%D7%99%D7%9D_%D7%91%D7%9E%D7%A9%D7%A7_%D7%94%D7%9E%D7%93%D7%99%D7%A0%D7%94_(%D7%94%D7%A0%D7%97%D7%94_%D7%9E%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94)"
+    title: "תקנות הסדרים במשק המדינה (הנחה מארנונה), התשנ\"ג-1993"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: kz_arnona_olim
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%97%D7%94_%D7%91%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D"
+    title: "הנחה בארנונה לעולים חדשים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-03-02
+    fetched: 2026-12-12
+  - id: kz_arnona_disability
+    # Its "ערעור" section is the one embedded in the olim discount page above.
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%97%D7%94_%D7%91%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%9C%D7%A0%D7%9B%D7%99%D7%9D"
+    title: "הנחה בארנונה לנכים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-03-17
+    fetched: 2026-12-12
+  - id: ta_appeal
+    url: "https://www.tel-aviv.gov.il/Residents/Arnona/Pages/Appeal.aspx"
+    title: "השגה וערר"
+    publisher: tel_aviv_muni
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: ta_payments
+    url: "https://www.tel-aviv.gov.il/Residents/Arnona/Pages/ArnonaPayments.aspx"
+    title: "אפשרויות תשלום ארנונה"
+    publisher: tel_aviv_muni
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: ta_private_discounts
+    url: "https://www.tel-aviv.gov.il/Residents/Arnona/Pages/PrivateDiscounts.aspx"
+    title: "הנחות אישיות למגורים"
+    publisher: tel_aviv_muni
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: haifa_appeal
+    url: "https://www.haifa.muni.il/resident-service/arnona/appeal/"
+    title: "הגשת השגה וערר"
+    publisher: haifa_muni
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: haifa_enforcement
+    url: "https://www.haifa.muni.il/resident-service/arnona/collection-enforcement/"
+    title: "האגף לאכיפת הגבייה"
+    publisher: haifa_muni
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+fact_sources:
+  sender: [law_arnona_objection, ta_appeal, haifa_appeal]
+  title: [law_arnona_objection, kz_arnona_disability, ta_payments]
+  hebrew_title: [law_arnona_objection]
+  markers: [law_arnona_objection, kz_arnona_disability, ta_appeal, ta_payments, haifa_appeal]
+  meaning: [law_arnona_objection, kz_arnona_disability, ta_appeal, haifa_appeal]
+  action: [ta_payments, kz_arnona_olim, law_arnona_objection]
+  deadline: [law_arnona_objection, ta_appeal, haifa_appeal, kz_arnona_olim, kz_arnona_disability]
+  consequences: [ta_payments, haifa_enforcement, law_taxes_collection, law_arnona_discount_regs, ta_private_discounts, kz_arnona_disability]
+  respond: [law_arnona_objection, ta_appeal, haifa_appeal, kz_arnona_disability]
+  contacts: [ta_payments, kz_arnona_olim]
+notes_for_review:
+  - fact: markers
+    issue: "Excludes for other city charges ('קנס', 'צריכת מים', 'דוח חניה', 'היטל השבחה') rule out the whole letter. A real arnona bill that also mentions a late fine, or a local council's combined water-and-arnona bill, would then not match (the reader picks the type). No fetched source shows such a bill: check against real samples."
+  - fact: markers
+    issue: "No official sample of an arnona bill was seen; no fetched page shows a specimen. Headings are names the sources give the bill: 'הודעת תשלום' / 'הודעת התשלום' / 'בהודעת התשלום' (law ss. 3, 7A; Tel Aviv and Haifa objection pages), 'חשבון הארנונה' (Kol Zchut), 'שובר ארנונה' and 'תלוש ארנונה' (Tel Aviv payments page). What a real bill prints as its heading is not confirmed."
+    values:
+      - { value: "הודעת תשלום / הודעת התשלום", source: law_arnona_objection }
+      - { value: "חשבון הארנונה", source: kz_arnona_disability }
+      - { value: "שובר ארנונה / תלוש ארנונה", source: ta_payments }
+  - fact: markers
+    issue: "Sender names are generic, so the entry holds for any municipality: matching is whole-word, and every city letterhead we saw writes 'עיריית <name>' (Tel Aviv-Yafo, Haifa pages), so the single word 'עיריית' matches any city. 'עיריה' / 'מועצה מקומית' / 'רשות מקומית' are the law's terms (objection law s. 1); 'העירייה' (Tel Aviv page), 'מנהל הארנונה' (law s. 2, Tel Aviv, Haifa), 'אגף הגבייה' (Tel Aviv payments page). Regional councils ('מועצה אזורית') are not listed: no fetched source names them as arnona senders. Generic words can also appear in other senders' letters; they only raise confidence, a heading is still required."
+  - fact: respond
+    issue: "Who receives the objection: Kol Zchut says the local authority's treasurer; the law (s. 3(a)), Tel Aviv and Haifa say the arnona manager. The text follows the law. Law text would settle it (law_wins), but the reader text does not name the other value, so it is kept open."
+    values:
+      - { value: "the arnona manager", source: law_arnona_objection }
+      - { value: "the local authority's treasurer", source: kz_arnona_disability }
+  - fact: action
+    issue: "Ways to pay (online, phone, standing order) are from Tel Aviv-Yafo's page only; each city sets its own. The text says to check the city's website."

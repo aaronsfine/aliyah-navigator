@@ -60,6 +60,227 @@ export const LETTER_FIXTURES: LetterFixture[] = [
 כתב תביעה בדיקה
 נתבע: פלוני בדיקה, ת"ז K1-K2-K3`,
   },
+  // L1: fictional letters for the real catalog (content/letters), one per entry.
+  {
+    name: "real catalog: btl_debt_balance_notice",
+    expect: "btl_debt_balance_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+לכבוד: פלוני בדיקה, ת"ז AB-12-CD-34
+הנדון: הודעה על יתרת חוב
+לפי רישומינו קיים חוב בדמי ביטוח על שמך.`,
+  },
+  {
+    name: "real catalog: btl_payment_demand",
+    expect: "btl_payment_demand",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+הביטוח הלאומי
+לכבוד: אלמוני בדיקה, ת"ז XY-98-ZW
+הנדון: דרישת תשלום
+טרם הוסדר חוב בדמי ביטוח, כולל קנסות והפרשי הצמדה.`,
+  },
+  {
+    name: "real catalog: btl_debt_reminder",
+    expect: "btl_debt_reminder",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+לכבוד: פלונית בדיקה, ת"ז QQ-11-RR
+הנדון: תזכורת
+עדיין קיימת יתרת חוב בדמי ביטוח.`,
+  },
+  {
+    name: "real catalog: btl_benefit_claim_decision",
+    expect: "btl_benefit_claim_decision",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+לכבוד: פלוני בדיקה, ת"ז MN-45-OP
+פקיד התביעות החליט: תביעתך לקצבת ילדים אושרה.
+אם אינך מסכים, ועדת התביעות יכולה לבחון אותה שוב.`,
+  },
+  {
+    name: "real catalog: btl_overpaid_benefit_repayment",
+    expect: "btl_overpaid_benefit_repayment",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+הביטוח הלאומי
+לכבוד: אלמונית בדיקה, ת"ז KL-77-MN
+הנדון: חוב בקצבאות
+נמצא תשלום יתר של קצבה ששולמה לך בטעות.`,
+  },
+  {
+    name: "real catalog: arnona_bill",
+    expect: "arnona_bill",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה - אגף הגבייה
+הודעת תשלום ארנונה כללית לתקופת בדיקה
+לכבוד: פלוני בדיקה, ת"ז AB12-CD34
+נכס: רחוב הבדיקה 0, שטח בדיקה
+ניתן להגיש השגה כמפורט בגב ההודעה.`,
+  },
+  {
+    name: "real catalog: arnona_oleh_discount_decision",
+    expect: "arnona_oleh_discount_decision",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה
+הנדון: הנחה בארנונה
+לכבוד: אלמונית בדיקה, ת"ז XY-00-ZZ
+בקשתך התקבלה על סמך תעודת עולה שצורפה.`,
+  },
+  {
+    name: "real catalog: arnona_first_demand",
+    expect: "arnona_first_demand",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה - מחלקת הגבייה
+מכתב דרישה ראשון
+לכבוד: פלוני בדיקה, ת"ז 9Q9Q-9Q9Q
+נמצא חוב ארנונה פתוח בנכס בדיקה.`,
+  },
+  {
+    name: "real catalog: arnona_demand_immediate",
+    expect: "arnona_demand_immediate",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה - מחלקת הגבייה
+דרישה לתשלום מיידי
+לכבוד: פלוני בדיקה, ת"ז K1-L2-M3
+חוב ארנונה בנכס בדיקה טרם שולם לפי פקודת המסים.`,
+  },
+  {
+    name: "real catalog near-miss: a private company's payment demand (no official sender)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+חברת בדיקה בע"מ
+הנדון: דרישת תשלום
+לכבוד: פלוני בדיקה, ת"ז ZZ-ZZ-ZZ`,
+  },
+  // L1 near-misses and overlaps (review round 1): other city charges, other discounts, other
+  // Bituach Leumi letters, and the order rules between related letters.
+  {
+    name: "real near-miss: a city parking fine (not arnona)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה
+הודעת תשלום קנס
+דוח חניה מספר AB-12
+לכבוד: פלוני בדיקה`,
+  },
+  {
+    name: "real near-miss: a city water bill (not arnona)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה
+הודעת תשלום
+צריכת מים לתקופת בדיקה`,
+  },
+  {
+    name: "real near-miss: a betterment levy debt (not arnona)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה - מחלקת הגבייה
+דרישה לתשלום חוב
+היטל השבחה בנכס בדיקה`,
+  },
+  {
+    name: "real near-miss: an arnona discount for disability (not the oleh discount)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה
+הנחה בארנונה
+בקשתך להנחה לנכים אושרה. ת"ז QQ-QQ`,
+  },
+  {
+    name: "real near-miss: a Bituach Leumi reminder to send claim documents",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+תזכורת
+טרם התקבלו המסמכים לתביעתך. נבקשך להמציא מסמכים חסרים.`,
+  },
+  {
+    name: "real near-miss: a Bituach Leumi request for missing claim documents",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+פקיד התביעות
+נבקשך להמציא מסמכים חסרים לתביעתך`,
+  },
+  {
+    name: "real near-miss: the Tax Authority's advance-payment booklet",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים - מס הכנסה
+פנקס מקדמות
+עבור: פלוני בדיקה`,
+  },
+  {
+    name: "real near-miss: a decision with no arnona discount",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה
+הנחה בארנונה
+היעדר הנחה: הבקשה לא אושרה. תעודת עולה`,
+  },
+  {
+    name: "real overlap: an arnona bill that says to pay at once stays the bill",
+    expect: "arnona_bill",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה
+הודעת תשלום ארנונה כללית
+יש לשלם מיד את יתרת החוב`,
+  },
+  {
+    name: "real overlap: a reminder that mentions a coming demand is read as the demand",
+    expect: "btl_payment_demand",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+תזכורת
+יתרת חוב בדמי ביטוח, לפני משלוח דרישת תשלום`,
+  },
+  {
+    name: "real near-miss: an arnona discount for a lone soldier (not olim)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה
+הנחה בארנונה
+חייל בודד: ההנחה ניתנה. ת"ז RR-RR`,
+  },
+  {
+    name: "real near-miss: the claims officer asks for documents (no decision)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+פקיד התביעות
+נא לשלוח את המסמכים הבאים כדי שנוכל לטפל בבקשתך`,
+  },
+  {
+    name: "real overlap: a combined water and arnona bill heading without the word arnona alone",
+    expect: "arnona_bill",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה
+הודעת תשלום
+חיובי מים וארנונה לתקופת בדיקה`,
+  },
   // Near-misses: none may match with confidence.
   {
     name: "a lawyer's letter that says מכתב תביעה (the court claim's heading, with a prefix)",

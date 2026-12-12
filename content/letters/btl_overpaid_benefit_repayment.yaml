@@ -1,0 +1,124 @@
+# L1 (BL-06). Research notes: docs/research/letters/l1-btl.md. No official sample letter seen;
+# markers rest on Bituach Leumi's and Kol Zchut's names for this debt.
+id: btl_overpaid_benefit_repayment
+sender: btl
+title: { en: "Bituach Leumi: repaying a benefit paid by mistake" }
+hebrew_title: "חוב בקצבאות"
+priority_score: 6
+markers:
+  sender_names: ["המוסד לביטוח לאומי", "המוסד לביטוח הלאומי", "הביטוח הלאומי", "ביטוח לאומי"]
+  headings: ["תשלום יתר", "תשלומי יתר", "חוב בקצבאות"]
+  supporting: ["ועדה לבחינת חובות", "בטעות", "שלא כדין", "קצבה", "גמלה"]
+  exclude: ["פנקס מקדמות"]
+meaning:
+  en: "Bituach Leumi says it paid you a benefit, or part of one, that you were not entitled to, and it wants the money back. You must repay it even if the mistake was Bituach Leumi's own and you acted in good faith. Bituach Leumi can add index linkage from the day it paid you until you repay."
+action:
+  en: "Check the period and the amount against what you received. If you get a benefit now, Bituach Leumi can deduct the debt from it, all at once or in parts, taking your situation into account. If you are asked to pay, you can pay with a credit card in the personal account, on the payments site or by phone, or with checks or payment slips at a branch (book an appointment first). If you need to, ask for a payment plan."
+deadline:
+  kind: unknown
+consequences:
+  en: "Bituach Leumi can deduct the debt from benefits it pays you, and can take enforcement steps to collect it. The 7-year time limit that protects old unpaid contributions does not apply to a debt from an overpaid benefit."
+respond:
+  en: "By law, if you received the money in good faith, Bituach Leumi recovers it by deducting it from what it pays you; it can demand that you pay it back directly only if you did not act in good faith. If your health or financial situation is very hard, you can ask Bituach Leumi's debt review committee to stop collecting the debt or to spread it into payments; Bituach Leumi can decide not to collect part or all of it. Fill in the debt review request form and attach documents about your situation: bank statements for the last 3 months and payslips for you and your spouse. Hand it in at your branch, by mail, or through the website's document service. The committee decides on the documents, without meeting you. If you disagree with Bituach Leumi's decision, you can turn to the regional labor court."
+contacts:
+  - name: { en: "Bituach Leumi national phone line" }
+    phone: "*6050"
+  - name: { en: "Bituach Leumi national phone line (regular number)" }
+    phone: "04-8812345"
+  - name: { en: "Bituach Leumi personal account (payment)" }
+    url: "https://ps.btl.gov.il/"
+  - name: { en: "Bituach Leumi payments site" }
+    url: "https://b2b.btl.gov.il/BTL.ILG.Payments/HomePage.aspx"
+  - name: { en: "Bituach Leumi branches" }
+    url: "https://www.btl.gov.il/snifim/Pages/default.aspx"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: btl_benefit_debt
+    url: "https://www.btl.gov.il/benefits/Pages/chovKitsbaot.aspx"
+    title: "חוב בקצבאות"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: btl_debts
+    url: "https://www.btl.gov.il/Pages/HovGeneral.aspx"
+    title: "תשלום חובות"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: kz_overpaid
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%97%D7%96%D7%A8_%D7%A1%D7%9B%D7%95%D7%9E%D7%99%D7%9D_%D7%A9%D7%A9%D7%99%D7%9C%D7%9D_%D7%94%D7%9E%D7%95%D7%A1%D7%93_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99_%D7%91%D7%98%D7%A2%D7%95%D7%AA"
+    title: "החזר סכומים ששילם המוסד לביטוח לאומי בטעות"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-03-02
+    fetched: 2026-12-12
+  - id: kz_debt_committee
+    url: "https://www.kolzchut.org.il/he/%D7%95%D7%A2%D7%93%D7%94_%D7%9C%D7%91%D7%97%D7%99%D7%A0%D7%AA_%D7%97%D7%95%D7%91%D7%95%D7%AA_%D7%91%D7%9E%D7%95%D7%A1%D7%93_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99"
+    title: "ועדה לבחינת חובות במוסד לביטוח לאומי"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-11-09
+    fetched: 2026-12-12
+  - id: kz_btl_debt
+    url: "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%97%D7%95%D7%91_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99"
+    title: "תשלום חוב לביטוח לאומי"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-08-06
+    fetched: 2026-12-12
+  - id: kz_btl_limitation
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%AA%D7%99%D7%99%D7%A9%D7%A0%D7%95%D7%AA_%D7%97%D7%95%D7%91_%D7%91%D7%92%D7%99%D7%9F_%D7%90%D7%99_%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%93%D7%9E%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99"
+    title: "התיישנות חוב בגין אי תשלום דמי ביטוח לאומי"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-03-17
+    fetched: 2026-12-12
+  - id: law_national_insurance
+    url: "https://www.nevo.co.il/law_html/law01/039_002.htm"
+    title: "חוק הביטוח הלאומי [נוסח משולב], תשנ\"ה-1995"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+fact_sources:
+  sender: [btl_benefit_debt, kz_overpaid, law_national_insurance]
+  title: [btl_benefit_debt, kz_overpaid]
+  hebrew_title: [btl_benefit_debt]
+  markers: [btl_benefit_debt, btl_debts, kz_btl_debt, kz_btl_limitation]
+  meaning: [btl_benefit_debt, kz_overpaid, law_national_insurance]
+  action: [btl_benefit_debt, kz_overpaid, law_national_insurance]
+  consequences: [btl_benefit_debt, law_national_insurance, kz_overpaid, kz_btl_limitation, kz_btl_debt]
+  respond: [law_national_insurance, kz_overpaid, btl_benefit_debt, kz_debt_committee]
+  contacts: [btl_benefit_debt, kz_btl_debt]
+notes_for_review:
+  - fact: markers
+    issue: "no official sample letter seen. 'חוב בקצבאות' is Bituach Leumi's page name; 'תשלום יתר' / 'תשלומי יתר' are Kol Zchut's terms (Bituach Leumi's pages say a benefit 'one was not entitled to' and 'paid by mistake'). A contributions-debt letter that lists overpaid benefits as part of the balance would be read as this letter (the contribution-debt entries exclude these phrases)"
+    values:
+      - { value: "חוב בקצבאות", source: btl_benefit_debt }
+      - { value: "תשלומי יתר של קצבה (a component of a debt)", source: kz_btl_debt }
+  - fact: deadline
+    issue: "no fetched source gives a time to pay or object. Whether the 12-month labor-court period in the claims regulations applies to an overpayment decision is not stated by any fetched source"
+  - fact: respond
+    issue: "Kol Zchut's debt-committee page says the committee can also cancel debts; Bituach Leumi's page lists stop collection, spread into payments or reject, and separately says Bituach Leumi may decide not to collect part or all in very hard cases. The text follows Bituach Leumi. The document list is shortened from Kol Zchut's (it also asks for a summary of balances in all accounts)"
+    values:
+      - { value: "stop collection, spread into payments, or reject", source: btl_benefit_debt }
+      - { value: "the committee may cancel and erase debts from overpayment", source: kz_debt_committee }
+  - fact: action
+    issue: "single publisher: paying with checks or payment slips at a branch by appointment, and the phone lines' hours, are on Bituach Leumi's page only. Its voice line for card payment (08-6509935, 24 hours) is left out of the contacts pending a second source"
+    values:
+      - { value: "08-6509935 (voice line, 24 hours); *6050 or 04-8812345 (8:00-17:00)", source: btl_benefit_debt }
+  - fact: contacts
+    issue: "04-8812345 is on Bituach Leumi's page only among this item's sources (Kol Zchut's debt-committee page also gives it); the branches page is Bituach Leumi only"
+    values:
+      - { value: "04-8812345", source: btl_benefit_debt }

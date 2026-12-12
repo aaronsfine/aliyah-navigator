@@ -1987,6 +1987,114 @@ A/1 procedure, ARLI procedures 4.1.0001 and 4.1.0006.
   refused; no recent archive copy); the old health.gov.il `BikurRofe.aspx` link that two Kol Zchut
   pages use (redirects there); Leumit's English deductibles page (404).
 
+### Added in L1 (2026-12-12)
+
+Sources for the first letter types (`content/letters/`; notes in `docs/research/letters/l1-btl.md`
+and `l1-arnona.md`). All fetched 2026-12-12. Unreadable: the Attorney General's guideline 7.1002 on
+administrative collection (justice.gov.il no response, Nevo copy 404, only a 2017 archive
+snapshot); jerusalem.muni.il (bot challenge, not worked around); a Bituach Leumi payment-methods
+page linked from Kol Zchut (404).
+
+- **חוק הרשויות המקומיות (ערר על קביעת ארנונה כללית), תשל״ו–1976** (`knesset`, law, he, last updated: none shown)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A8%D7%A9%D7%95%D7%99%D7%95%D7%AA_%D7%94%D7%9E%D7%A7%D7%95%D7%9E%D7%99%D7%95%D7%AA_(%D7%A2%D7%A8%D7%A8_%D7%A2%D7%9C_%D7%A7%D7%91%D7%99%D7%A2%D7%AA_%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%9B%D7%9C%D7%9C%D7%99%D7%AA)>  
+  Used by: arnona_bill, arnona_first_demand, arnona_oleh_discount_decision
+- **פקודת המסים (גביה)** (`knesset`, law, he, last updated: none shown)  
+  <https://www.nevo.co.il/law_html/Law01/262_001.htm>  
+  Used by: arnona_bill, arnona_demand_immediate, arnona_first_demand
+- **תקנות הסדרים במשק המדינה (הנחה מארנונה), התשנ"ג-1993** (`knesset`, law, he, last updated: none shown)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A1%D7%93%D7%A8%D7%99%D7%9D_%D7%91%D7%9E%D7%A9%D7%A7_%D7%94%D7%9E%D7%93%D7%99%D7%A0%D7%94_(%D7%94%D7%A0%D7%97%D7%94_%D7%9E%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94)>  
+  Used by: arnona_bill, arnona_oleh_discount_decision
+- **הנחה בארנונה לעולים חדשים** (`kol_zchut`, kol_zchut, he, last updated: 2025-03-02)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%97%D7%94_%D7%91%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D>  
+  Used by: arnona_bill, arnona_oleh_discount_decision
+- **הנחה בארנונה לנכים** (`kol_zchut`, kol_zchut, he, last updated: 2026-03-17)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%97%D7%94_%D7%91%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%9C%D7%A0%D7%9B%D7%99%D7%9D>  
+  Used by: arnona_bill, arnona_oleh_discount_decision
+- **השגה וערר** (`tel_aviv_muni`, official, he, last updated: none shown)  
+  <https://www.tel-aviv.gov.il/Residents/Arnona/Pages/Appeal.aspx>  
+  Used by: arnona_bill, arnona_first_demand
+- **אפשרויות תשלום ארנונה** (`tel_aviv_muni`, official, he, last updated: none shown)  
+  <https://www.tel-aviv.gov.il/Residents/Arnona/Pages/ArnonaPayments.aspx>  
+  Used by: arnona_bill, arnona_demand_immediate, arnona_first_demand
+- **הנחות אישיות למגורים** (`tel_aviv_muni`, official, he, last updated: none shown)  
+  <https://www.tel-aviv.gov.il/Residents/Arnona/Pages/PrivateDiscounts.aspx>  
+  Used by: arnona_bill, arnona_oleh_discount_decision
+- **הגשת השגה וערר** (`haifa_muni`, official, he, last updated: none shown)  
+  <https://www.haifa.muni.il/resident-service/arnona/appeal/>  
+  Used by: arnona_bill
+- **האגף לאכיפת הגבייה** (`haifa_muni`, official, he, last updated: none shown)  
+  <https://www.haifa.muni.il/resident-service/arnona/collection-enforcement/>  
+  Used by: arnona_bill, arnona_demand_immediate, arnona_first_demand
+- **התיישנות חוב ארנונה בחלוף 7 שנים** (`kol_zchut`, kol_zchut, he, last updated: 2026-03-17)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%AA%D7%99%D7%99%D7%A9%D7%A0%D7%95%D7%AA_%D7%97%D7%95%D7%91_%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%91%D7%97%D7%9C%D7%95%D7%A3_7_%D7%A9%D7%A0%D7%99%D7%9D>  
+  Used by: arnona_demand_immediate, arnona_first_demand
+- **כללים לגביית חובות** (`haifa_muni`, official, he, last updated: none shown)  
+  <https://www.haifa.muni.il/wp-content/uploads/2023/05/%D7%9B%D7%9C%D7%9C%D7%99%D7%9D-%D7%9C%D7%92%D7%91%D7%99%D7%99%D7%AA-%D7%97%D7%95%D7%91%D7%95%D7%AA_%D7%A0%D7%92%D7%99%D7%A9.pdf>  
+  Used by: arnona_demand_immediate, arnona_first_demand
+- **ארנונה** (`kol_zchut`, kol_zchut, he, last updated: 2026-07-07)  
+  <https://www.kolzchut.org.il/he/%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94>  
+  Used by: arnona_first_demand
+- **ועדת תביעות לבדיקה מחודשת של החלטת פקיד התביעות** (`btl`, official, he, last updated: none shown)  
+  <https://www.btl.gov.il/benefits/%d7%a2%d7%a8%d7%a2%d7%95%d7%a8%20%d7%a2%d7%9c%20%d7%94%d7%97%d7%9c%d7%98%d7%95%d7%aa%20%d7%94%d7%9e%d7%95%d7%a1%d7%93%20%d7%9c%d7%91%d7%99%d7%98%d7%95%d7%97%20%d7%9c%d7%90%d7%95%d7%9e%d7%99/Pages/vadatviot.aspx>  
+  Used by: btl_benefit_claim_decision
+- **ערעור לבית הדין לעבודה** (`btl`, official, he, last updated: none shown)  
+  <https://www.btl.gov.il/benefits/%d7%a2%d7%a8%d7%a2%d7%95%d7%a8%20%d7%a2%d7%9c%20%d7%94%d7%97%d7%9c%d7%98%d7%95%d7%aa%20%d7%94%d7%9e%d7%95%d7%a1%d7%93%20%d7%9c%d7%91%d7%99%d7%98%d7%95%d7%97%20%d7%9c%d7%90%d7%95%d7%9e%d7%99/Pages/%d7%91%d7%aa%d7%99%20%d7%94%d7%93%d7%99%d7%9f%20%d7%94%d7%90%d7%96%d7%95%d7%a8%d7%99%d7%99%d7%9d%20%d7%9c%d7%a2%d7%91%d7%95%d7%93%d7%94.aspx>  
+  Used by: btl_benefit_claim_decision
+- **ערעור על החלטת המוסד לביטוח לאומי** (`kol_zchut`, kol_zchut, he, last updated: 2026-01-12)  
+  <https://www.kolzchut.org.il/he/%D7%A2%D7%A8%D7%A2%D7%95%D7%A8_%D7%A2%D7%9C_%D7%94%D7%97%D7%9C%D7%98%D7%AA_%D7%94%D7%9E%D7%95%D7%A1%D7%93_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99>  
+  Used by: btl_benefit_claim_decision
+- **ועדת תביעות לדיון נוסף בתביעה למוסד לביטוח לאומי** (`kol_zchut`, kol_zchut, he, last updated: 2025-07-08)  
+  <https://www.kolzchut.org.il/he/%D7%95%D7%A2%D7%93%D7%AA_%D7%AA%D7%91%D7%99%D7%A2%D7%95%D7%AA_%D7%9C%D7%93%D7%99%D7%95%D7%9F_%D7%A0%D7%95%D7%A1%D7%A3_%D7%91%D7%AA%D7%91%D7%99%D7%A2%D7%94_%D7%9C%D7%9E%D7%95%D7%A1%D7%93_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99>  
+  Used by: btl_benefit_claim_decision
+- **תקנות הביטוח הלאומי (מועדים להגשת תובענות), התש"ל-1969** (`gov_justice`, law, he, last updated: none shown)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%94%D7%9C%D7%90%D7%95%D7%9E%D7%99_(%D7%9E%D7%95%D7%A2%D7%93%D7%99%D7%9D_%D7%9C%D7%94%D7%92%D7%A9%D7%AA_%D7%AA%D7%95%D7%91%D7%A2%D7%A0%D7%95%D7%AA)>  
+  Used by: btl_benefit_claim_decision
+- **תקנות הביטוח הלאומי (מועד להגשת ערעור על החלטות מסוימות), תשל"ז-1977** (`gov_welfare`, law, he, last updated: 2025-03-19)  
+  <https://www.nevo.co.il/law_html/law00/74530.htm>  
+  Used by: btl_benefit_claim_decision
+- **דמי ביטוח לאומי למי שלא עובד** (`kol_zchut`, kol_zchut, he, last updated: 2026-08-10)  
+  <https://www.kolzchut.org.il/he/%D7%93%D7%9E%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99_%D7%9C%D7%9E%D7%99_%D7%A9%D7%9C%D7%90_%D7%A2%D7%95%D7%91%D7%93>  
+  Used by: btl_debt_balance_notice
+- **תשלום חוב לביטוח לאומי** (`kol_zchut`, kol_zchut, he, last updated: 2026-08-06)  
+  <https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%97%D7%95%D7%91_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99>  
+  Used by: btl_debt_balance_notice, btl_debt_reminder, btl_overpaid_benefit_repayment, btl_payment_demand
+- **סכום דמי הביטוח ואופן התשלום - לא עובד** (`btl`, official, he, last updated: none shown)  
+  <https://www.btl.gov.il/Insurance/National%20Insurance/type_list/NotWorking/Pages/ScomNotWorking.aspx>  
+  Used by: btl_contributions_booklet (draft held back; docs/research/letters/drafts/)
+- **חוב בדמי ביטוח** (`btl`, official, he, last updated: none shown)  
+  <https://www.btl.gov.il/Insurance/payments/Pages/default.aspx>  
+  Used by: btl_debt_balance_notice, btl_debt_reminder, btl_payment_demand
+- **שכירים** (`btl`, official, he, last updated: none shown)  
+  <https://www.btl.gov.il/Insurance/payments/Pages/scirimHov.aspx>  
+  Used by: btl_debt_balance_notice, btl_debt_reminder, btl_payment_demand
+- **Registration to HMO and payment of insurance contributions - New Olim** (`btl`, official, en, last updated: none shown)  
+  <https://www.btl.gov.il/English%20Homepage/%D7%9E%D7%99%D7%93%D7%A2%20%D7%9C%D7%A7%D7%94%D7%9C%20%D7%99%D7%A2%D7%93/NewOlim/Pages/HMO_Contributions.aspx>  
+  Used by: btl_debt_balance_notice
+- **חוק הביטוח הלאומי [נוסח משולב], תשנ"ה-1995** (`knesset`, law, he, last updated: none shown)  
+  <https://www.nevo.co.il/law_html/law01/039_002.htm>  
+  Used by: btl_debt_balance_notice, btl_debt_reminder, btl_overpaid_benefit_repayment, btl_payment_demand
+- **ביצוע פעולות אכיפה- עיקולים** (`btl`, official, he, last updated: none shown)  
+  <https://www.btl.gov.il/Insurance/Achifa/Pages/achifa-misradit.aspx>  
+  Used by: btl_debt_balance_notice, btl_debt_reminder, btl_payment_demand
+- **חובות עובדים עצמאיים ומי שאינם עובדים** (`btl`, official, he, last updated: none shown)  
+  <https://www.btl.gov.il/Insurance/payments/Pages/chovatsmaLoved.aspx>  
+  Used by: btl_debt_balance_notice, btl_debt_reminder, btl_payment_demand
+- **חוב בקצבאות** (`btl`, official, he, last updated: none shown)  
+  <https://www.btl.gov.il/benefits/Pages/chovKitsbaot.aspx>  
+  Used by: btl_overpaid_benefit_repayment
+- **תשלום חובות** (`btl`, official, he, last updated: none shown)  
+  <https://www.btl.gov.il/Pages/HovGeneral.aspx>  
+  Used by: btl_overpaid_benefit_repayment
+- **החזר סכומים ששילם המוסד לביטוח לאומי בטעות** (`kol_zchut`, kol_zchut, he, last updated: 2025-03-02)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%97%D7%96%D7%A8_%D7%A1%D7%9B%D7%95%D7%9E%D7%99%D7%9D_%D7%A9%D7%A9%D7%99%D7%9C%D7%9D_%D7%94%D7%9E%D7%95%D7%A1%D7%93_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99_%D7%91%D7%98%D7%A2%D7%95%D7%AA>  
+  Used by: btl_overpaid_benefit_repayment
+- **ועדה לבחינת חובות במוסד לביטוח לאומי** (`kol_zchut`, kol_zchut, he, last updated: 2025-11-09)  
+  <https://www.kolzchut.org.il/he/%D7%95%D7%A2%D7%93%D7%94_%D7%9C%D7%91%D7%97%D7%99%D7%A0%D7%AA_%D7%97%D7%95%D7%91%D7%95%D7%AA_%D7%91%D7%9E%D7%95%D7%A1%D7%93_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99>  
+  Used by: btl_overpaid_benefit_repayment
+- **התיישנות חוב בגין אי תשלום דמי ביטוח לאומי** (`kol_zchut`, kol_zchut, he, last updated: 2026-03-17)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%AA%D7%99%D7%99%D7%A9%D7%A0%D7%95%D7%AA_%D7%97%D7%95%D7%91_%D7%91%D7%92%D7%99%D7%9F_%D7%90%D7%99_%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%93%D7%9E%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99>  
+  Used by: btl_overpaid_benefit_repayment, btl_payment_demand
+
 ## Dead links
 
 Pages that answered 404, 500, redirected away, or were removed. None of them is used as a source.

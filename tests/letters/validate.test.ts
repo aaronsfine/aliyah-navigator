@@ -89,6 +89,10 @@ describe("letter schema and validator", () => {
     expect(messages(run(letter("fake_one", { deadline: d }))).join()).toMatch(/deadline.text.he does not mention/);
   });
 
+  it("rejects an exclude phrase found inside a topic word", () => {
+    expect(messages(run(letter("fake_one", { markers: { sender_names: ["שולח"], headings: ["כותרת"], topic: ["נושא בדיקה"], exclude: ["בדיקה"] } }))).join()).toMatch(/could never match/);
+  });
+
   it("rejects a phrase that is both required and excluded, and duplicate ids", () => {
     expect(messages(run(letter("fake_one", { markers: { sender_names: ["שולח"], headings: ["כותרת"], exclude: ["כּוֹתֶרֶת"] } }))).join()).toMatch(/contains the excluded/);
     expect(messages(run(letter("fake_one"), letter("fake_one"))).join()).toMatch(/duplicate id/);

@@ -24,6 +24,8 @@ export interface LetterMarkers {
   sender_names: string[];
   /** At least one must appear. */
   headings: string[];
+  /** If given, at least one must also appear (the letter's subject). */
+  topic?: string[];
   supporting?: string[];
   form_numbers?: string[];
   /** Any one found rules the letter out. */

@@ -1,0 +1,131 @@
+# L1 (BL-04). Research notes: docs/research/letters/l1-btl.md. No official sample seen; the
+# booklet's name comes from Kol Zchut only.
+id: btl_contributions_booklet
+sender: btl
+title: { en: "Bituach Leumi: payment booklet for contributions when you don't work" }
+hebrew_title: "פנקס מקדמות"
+priority_score: 7
+markers:
+  sender_names: ["המוסד לביטוח לאומי", "המוסד לביטוח הלאומי", "הביטוח הלאומי", "ביטוח לאומי"]
+  headings: ["פנקס מקדמות"]
+  supporting: ["דמי ביטוח לאומי", "דמי ביטוח בריאות", "שובר תשלום", "שוברי תשלום", "מי שאינו עובד"]
+  # The Tax Authority's advance-payment booklet for the self-employed has the same name.
+  exclude: ["מס הכנסה"]
+meaning:
+  en: "If you live in Israel and don't work, you must pay national insurance and health insurance contributions yourself, at a minimum rate set by law. After you report to Bituach Leumi that you are not working (on the multi-year report form), it sends you a booklet for paying these contributions, within about 3 weeks. You pay every quarter. Some people who don't work are exempt, such as some spouses of an insured resident. A new oleh with no income or a low one is exempt from the health insurance part for the first 6 months after aliyah, and for up to 6 more months while the Ministry of Aliyah pays subsistence payments (you send Bituach Leumi a certificate)."
+action:
+  en: "Keep the booklet and pay each quarter. If you think you should not be paying (for example, you work as an employee, or you are exempt), contact Bituach Leumi before the debt builds up. If you get unemployment benefits, the contributions are deducted from them, so you don't pay them yourself."
+deadline:
+  kind: unknown
+consequences:
+  en: "Contributions paid late build a debt that adds fines and is linked to the price index. Being behind on payments can also harm your right to Bituach Leumi benefits."
+respond:
+  en: "If the booklet is wrong, contact the insurance and collection department at your Bituach Leumi branch, through the personal account, by phone or at the branch. If it covers months when you worked as an employee, Bituach Leumi asks for your payslips for those months or the Form 106 from your employer, and then cancels the debt."
+contacts:
+  - name: { en: "Bituach Leumi national phone line" }
+    phone: "*6050"
+  - name: { en: "Bituach Leumi national phone line (regular number)" }
+    phone: "04-8812345"
+  - name: { en: "Bituach Leumi personal account" }
+    url: "https://ps.btl.gov.il/"
+  - name: { en: "Bituach Leumi branches" }
+    url: "https://www.btl.gov.il/snifim/Pages/default.aspx"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: kz_not_working
+    url: "https://www.kolzchut.org.il/he/%D7%93%D7%9E%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99_%D7%9C%D7%9E%D7%99_%D7%A9%D7%9C%D7%90_%D7%A2%D7%95%D7%91%D7%93"
+    title: "דמי ביטוח לאומי למי שלא עובד"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-08-10
+    fetched: 2026-12-12
+  - id: kz_btl_debt
+    url: "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%97%D7%95%D7%91_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99"
+    title: "תשלום חוב לביטוח לאומי"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-08-06
+    fetched: 2026-12-12
+  - id: btl_not_working_amount
+    url: "https://www.btl.gov.il/Insurance/National%20Insurance/type_list/NotWorking/Pages/ScomNotWorking.aspx"
+    title: "סכום דמי הביטוח ואופן התשלום - לא עובד"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: btl_contrib_debt
+    url: "https://www.btl.gov.il/Insurance/payments/Pages/default.aspx"
+    title: "חוב בדמי ביטוח"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: btl_debt_employees
+    url: "https://www.btl.gov.il/Insurance/payments/Pages/scirimHov.aspx"
+    title: "שכירים"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: btl_olim_hmo
+    url: "https://www.btl.gov.il/English%20Homepage/%D7%9E%D7%99%D7%93%D7%A2%20%D7%9C%D7%A7%D7%94%D7%9C%20%D7%99%D7%A2%D7%93/NewOlim/Pages/HMO_Contributions.aspx"
+    title: "Registration to HMO and payment of insurance contributions - New Olim"
+    publisher: btl
+    kind: official
+    language: en
+    last_updated: null
+    fetched: 2026-12-12
+  - id: law_national_insurance
+    url: "https://www.nevo.co.il/law_html/law01/039_002.htm"
+    title: "חוק הביטוח הלאומי [נוסח משולב], תשנ\"ה-1995"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+fact_sources:
+  sender: [kz_not_working, btl_not_working_amount]
+  title: [kz_not_working]
+  hebrew_title: [kz_not_working]
+  markers: [kz_not_working]
+  meaning: [kz_not_working, btl_not_working_amount, btl_olim_hmo]
+  action: [kz_not_working]
+  consequences: [kz_not_working, kz_btl_debt, btl_contrib_debt, law_national_insurance]
+  respond: [kz_btl_debt, btl_debt_employees]
+  contacts: [btl_not_working_amount, kz_btl_debt]
+notes_for_review:
+  - fact: markers
+    issue: "no official sample seen, and no Bituach Leumi page fetched names the booklet: 'פנקס מקדמות' is Kol Zchut's name for it. The Tax Authority's booklet for the self-employed has the same name (map row TX-05), so 'מס הכנסה' is excluded; whether a Bituach Leumi booklet ever prints 'מס הכנסה' is not known"
+    values:
+      - { value: "פנקס מקדמות, sent within 3 weeks of the report", source: kz_not_working }
+  - fact: hebrew_title
+    issue: "single source (Kol Zchut) for the booklet's name"
+    values:
+      - { value: "פנקס מקדמות", source: kz_not_working }
+  - fact: meaning
+    issue: "the booklet within 3 weeks and the quarterly payment are Kol Zchut only; Bituach Leumi's page for people not working (amount tab) confirms only the duty to pay the minimum (266 shekels from 2026-01-01, left out of the text so it does not go stale). The olim exemption is on Bituach Leumi's English olim page only (no Hebrew counterpart found). The spouse exemption is simplified from Kol Zchut's conditions"
+    values:
+      - { value: "booklet within 3 weeks of the report; pay every quarter", source: kz_not_working }
+      - { value: "minimum contributions for a person not working with no income", source: btl_not_working_amount }
+      - { value: "6 months from aliyah; 6 more with subsistence payments", source: btl_olim_hmo }
+  - fact: deadline
+    issue: "no fetched source gives the booklet's due dates; Kol Zchut says only that payment is quarterly (its limitation page says non-workers' contributions are due at the end of each quarter)"
+    values:
+      - { value: "pay every quarter", source: kz_not_working }
+  - fact: action
+    issue: "single publisher (Kol Zchut): deduction from unemployment benefits and 'pay each quarter'"
+    values:
+      - { value: "for unemployment benefit recipients, contributions are deducted from the benefit", source: kz_not_working }
+  - fact: respond
+    issue: "cancelling a debt on payslips or Form 106 is on Bituach Leumi's page for employees' debts, not about the booklet; applying it to a wrong booklet is our reading"
+  - fact: contacts
+    issue: "the phone numbers come from Bituach Leumi's page header and Kol Zchut's debt page (*6050 in both; 04-8812345 Bituach Leumi only among this item's sources)"
+    values:
+      - { value: "04-8812345", source: btl_not_working_amount }

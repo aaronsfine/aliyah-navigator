@@ -953,6 +953,28 @@ the same day. Affects `housing_arnona_oleh_discount`, `housing_mortgage_eligibil
 Not a conflict: translation of civil certificates differs by procedure (NBN for the application
 from abroad; the Population Authority in Israel). `apply_for_aliyah` says the two can differ.
 
+## Letters (letters/l1-btl.md, letters/l1-arnona.md)
+
+### LET-1. When the 12 months to appeal a Bituach Leumi decision start [L1]
+- Values: from the day the decision was delivered (the 1969 National Insurance regulations on
+  claim deadlines, s. 1(b); Kol Zchut) vs from the date on the letter (Bituach Leumi's claims
+  committee page).
+- Settled: law wins (delivery); the text tells readers to count from the letter's date to be safe.
+- Affects: `btl_benefit_claim_decision` (resolved note, `law_wins`, shown in "How to respond").
+
+### LET-2. Who receives an arnona objection [L1]
+- Values: the arnona manager (the Arnona Objection Law) vs the city treasurer (Kol Zchut).
+- Shown: the arnona manager (law text). The note stays open until a second publisher agrees.
+- Affects: `arnona_bill`, `arnona_first_demand`.
+
+### LET-3. Objecting to an oleh arnona discount decision [L1]
+- Values: object within 90 days of the bill (Kol Zchut) vs the law's grounds for an objection,
+  which do not list discounts (the Arnona Objection Law, s. 3(a)); the discount regulations let
+  each council set its own dates.
+- Shown: no deadline; readers are told to ask the city how and by when (the 90 days is not shown:
+  it rests on Kol Zchut only). Owner to decide.
+- Affects: `arnona_oleh_discount_decision`.
+
 ## Per-organization differences (not conflicts)
 
 Per owner decision, each organization's own rule is recorded for that organization and no winner is

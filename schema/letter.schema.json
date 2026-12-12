@@ -90,6 +90,15 @@
           },
           "description": "At least one must appear: the letter's own heading or fixed phrase."
         },
+        "topic": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/definitions/hebrewPhrase"
+          },
+          "description": "If given, at least one must also appear: the subject the letter is about (e.g. arnona), so a sender's other letters with a generic heading do not match."
+        },
         "supporting": {
           "type": "array",
           "uniqueItems": true,

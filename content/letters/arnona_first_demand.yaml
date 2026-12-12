@@ -1,0 +1,120 @@
+# Letter AR-03 (docs/coverage/letters.md): the first written demand to pay an arnona debt, which
+# starts administrative collection under the Taxes (Collection) Ordinance. Research notes:
+# docs/research/letters/l1-arnona.md.
+id: arnona_first_demand
+sender: municipality
+title: { en: "Municipality: first demand to pay an arnona debt" }
+hebrew_title: "מכתב דרישה ראשון"
+priority_score: 6
+markers:
+  sender_names: ["עיריית", "העירייה", "עיריה", "מועצה מקומית", "המועצה המקומית", "הרשות המקומית", "מנהל הארנונה", "אגף הגבייה", "מחלקת הגבייה"]
+  headings: ["מכתב דרישה", "דרישה בכתב", "דרישה לתשלום חוב"]
+  topic: ["ארנונה", "הארנונה", "בארנונה", "לארנונה", "מארנונה", "וארנונה", "והארנונה", "ארנונות"]
+  supporting: ["פקודת המסים", "חוב ארנונה"]
+  # The second demand (arnona_demand_immediate) asks for immediate payment.
+  exclude: ["דרישה לתשלום מיידי", "לתשלום מיידי", "קנס", "דוח חניה", "היטל השבחה", "צריכת מים"]
+meaning:
+  en: "This letter says you owe the city arnona that was not paid on time, and demands that you pay it. A written demand like this is the first step of the city's own collection process. The city can collect arnona this way without going to court."
+action:
+  en: "Check that the debt is yours: the address, the period and the amount. If it is right, pay it, or contact the city's arnona collection department to ask about paying in installments. If it is wrong (for example, you had already moved out, or you already paid), tell the department in writing right away and keep proof."
+deadline:
+  kind: unknown
+consequences:
+  en: "If the debt stays unpaid, the city can send a further demand to pay at once, and then collect by force: for example by freezing money in your bank account, taking part of your salary, or seizing your car or belongings. You also pay the costs of these steps. Interest and linkage keep growing until you pay."
+respond:
+  en: "If you think you do not owe this debt, write to the city's arnona collection department, explain why and attach proof. If the original bill was wrong (the size or use of the home, or you were not the one holding it), that is a matter for an objection to the city's arnona manager, which must be filed within 90 days of receiving the bill. If the debt is more than 7 years old and the city took no steps to collect it in all that time, you can ask the collection department to cancel it. Kol Zchut suggests getting a lawyer's advice before taking this to court."
+contacts:
+  - name: { en: "Your city's arnona collection department (its details are on the letter)" }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_taxes_collection
+    url: "https://www.nevo.co.il/law_html/Law01/262_001.htm"
+    title: "פקודת המסים (גביה)"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: law_arnona_objection
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A8%D7%A9%D7%95%D7%99%D7%95%D7%AA_%D7%94%D7%9E%D7%A7%D7%95%D7%9E%D7%99%D7%95%D7%AA_(%D7%A2%D7%A8%D7%A8_%D7%A2%D7%9C_%D7%A7%D7%91%D7%99%D7%A2%D7%AA_%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%9B%D7%9C%D7%9C%D7%99%D7%AA)"
+    title: "חוק הרשויות המקומיות (ערר על קביעת ארנונה כללית), תשל״ו–1976"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: kz_arnona_limit
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%AA%D7%99%D7%99%D7%A9%D7%A0%D7%95%D7%AA_%D7%97%D7%95%D7%91_%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%91%D7%97%D7%9C%D7%95%D7%A3_7_%D7%A9%D7%A0%D7%99%D7%9D"
+    title: "התיישנות חוב ארנונה בחלוף 7 שנים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-03-17
+    fetched: 2026-12-12
+  - id: kz_arnona
+    url: "https://www.kolzchut.org.il/he/%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94"
+    title: "ארנונה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-07-07
+    fetched: 2026-12-12
+  - id: ta_appeal
+    url: "https://www.tel-aviv.gov.il/Residents/Arnona/Pages/Appeal.aspx"
+    title: "השגה וערר"
+    publisher: tel_aviv_muni
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: ta_payments
+    url: "https://www.tel-aviv.gov.il/Residents/Arnona/Pages/ArnonaPayments.aspx"
+    title: "אפשרויות תשלום ארנונה"
+    publisher: tel_aviv_muni
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: haifa_enforcement
+    url: "https://www.haifa.muni.il/resident-service/arnona/collection-enforcement/"
+    title: "האגף לאכיפת הגבייה"
+    publisher: haifa_muni
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: haifa_collection_rules
+    url: "https://www.haifa.muni.il/wp-content/uploads/2023/05/%D7%9B%D7%9C%D7%9C%D7%99%D7%9D-%D7%9C%D7%92%D7%91%D7%99%D7%99%D7%AA-%D7%97%D7%95%D7%91%D7%95%D7%AA_%D7%A0%D7%92%D7%99%D7%A9.pdf"
+    title: "כללים לגביית חובות"
+    publisher: haifa_muni
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+fact_sources:
+  sender: [law_taxes_collection, kz_arnona_limit, haifa_enforcement]
+  title: [kz_arnona_limit, haifa_enforcement]
+  hebrew_title: [kz_arnona_limit]
+  markers: [kz_arnona_limit, law_taxes_collection, haifa_enforcement]
+  meaning: [kz_arnona_limit, law_taxes_collection, haifa_enforcement, haifa_collection_rules]
+  action: [haifa_collection_rules, kz_arnona, kz_arnona_limit]
+  consequences: [law_taxes_collection, kz_arnona_limit, haifa_enforcement, haifa_collection_rules, ta_payments]
+  respond: [law_arnona_objection, ta_appeal, kz_arnona_limit]
+  contacts: [kz_arnona_limit, haifa_enforcement]
+notes_for_review:
+  - fact: markers
+    issue: "No official sample of a demand letter was seen. Headings: 'מכתב דרישה' (Kol Zchut names the 'מכתב דרישה ראשון'), 'דרישה בכתב' (Taxes (Collection) Ordinance s. 4(1)), 'דרישה לתשלום חוב' (the singular of Haifa's 'דרישות לתשלום חוב'; our derivation). Sender names as in arnona_bill, plus 'מחלקת הגבייה' (Kol Zchut). Excludes the second demand's wording."
+  - fact: deadline
+    issue: "No number of days to pay after the first demand was found. The ordinance (s. 4(1)) lets collection go ahead once the tax was not paid within 15 days of its due date and a written demand was sent and not paid; it sets no period after the demand. The Attorney General's guideline 7.1002 on administrative collection (cited by Kol Zchut and by Haifa's collection rules) may give one, but it could not be read: justice.gov.il gave no response, the Nevo copy linked by Kol Zchut returned 404, and the only archive snapshot is from 2017 (older than 12 months)."
+    values:
+      - { value: "unpaid 15 days after the due date, and a written demand sent and not paid", source: law_taxes_collection }
+  - fact: respond
+    issue: "The 7-year limitation is from Kol Zchut only (court rulings it cites; the rulings were not read). Single source."
+    values:
+      - { value: "no collection after 7 years without any collection step; ask the collection department to cancel the debt", source: kz_arnona_limit }
+  - fact: action
+    issue: "Paying in installments: Haifa's collection rules say the city may approve a payment plan (within the current fiscal year unless special reasons) and Kol Zchut's arnona portal says authorities may allow payment arrangements. Other cities' rules were not read."
+  - fact: meaning
+    issue: "That the first demand starts administrative collection is from Kol Zchut, citing the Attorney General's guideline (not read); the ordinance requires a written demand before a collection warrant (s. 4(1)), and Haifa says its collection starts by sending demands."

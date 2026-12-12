@@ -81,6 +81,13 @@ describe("matching letters", () => {
     expect(matches[0]!.letter.id).toBe("fake_court_claim");
   });
 
+  it("never matches an entry whose topic words are all missing", () => {
+    const withTopic = { ...SYNTHETIC_CATALOG[2]!, id: "fake_topic_claim", markers: { ...SYNTHETIC_CATALOG[2]!.markers, topic: ["נושא בדיקה"] } };
+    const text = LETTER_FIXTURES.find((f) => f.expect === "fake_court_claim")!.text;
+    expect(matchLetter(text, [withTopic])).toEqual([]);
+    expect(matchLetter(`${text}\nנושא בדיקה`, [withTopic]).map((m) => m.letter.id)).toEqual(["fake_topic_claim"]);
+  });
+
   it("gives no single answer when two entries tie", () => {
     const twin = { ...SYNTHETIC_CATALOG[2]!, id: "fake_court_claim_twin" };
     const text = LETTER_FIXTURES.find((f) => f.expect === "fake_court_claim")!.text;

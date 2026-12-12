@@ -129,7 +129,7 @@ export function validateLetters(files: ContentFile[], opts: { deadUrls?: Set<str
       for (const phrase of list) if (k !== "form_numbers" && !normalizeLetterText(phrase)) err(`markers.${k}: "${phrase}" is empty after normalizing`);
     }
     // An exclude phrase found inside a required phrase would rule the letter out every time.
-    for (const h of [...m.headings, ...m.sender_names]) {
+    for (const h of [...m.headings, ...m.sender_names, ...(m.topic ?? [])]) {
       for (const ex of m.exclude ?? []) if (containsPhrase(normalizeLetterText(h), ex)) err(`markers: "${h}" is required but contains the excluded "${ex}", so it could never match`);
     }
 

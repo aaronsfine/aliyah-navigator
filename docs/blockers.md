@@ -118,6 +118,38 @@ The owner asked for the best proposal, recorded as provisional (`docs/coverage/l
 - **Nothing leaves the device:** OCR in the browser (tesseract.js with the Hebrew model bundled);
   the app never sends a letter's text or image anywhere.
 
+### L1 decisions: provisional answers (2026-12-12, for the owner's review)
+
+- **Deadlines in months:** the schema counts deadlines in days. The Bituach Leumi appeal limits
+  (12 months to the labor court, 6 months to the claims committee) are months in the sources, so
+  `btl_benefit_claim_decision` gives them in "How to respond" and its deadline stays "not known
+  yet" (no date to add to the checklist). Owner: add a months unit, or keep this.
+- **Which letter wins when phrases overlap:** `exclude` lists make the later letter in a debt's
+  sequence win (a reminder that mentions a coming demand is read as the demand; a bill that says
+  "pay at once" as the immediate demand). Readers can always pick another type. To confirm with
+  real samples.
+- **Generic sender names for cities:** arnona entries match any city by the word "עיריית" and the
+  law's terms (local council, the local authority, the arnona manager). Regional councils are
+  not covered yet (no source names their letters).
+- **Olim health-contribution exemption** (in the Bituach Leumi debt and booklet entries) rests on
+  Bituach Leumi's English olim page only; no Hebrew counterpart was found. Kept, with an open note.
+- **Objecting to an oleh discount decision:** no deadline shown (`docs/content-conflicts.md`
+  LET-3).
+- **Publisher ids for regulations:** the 1969 and 1977 National Insurance regulations are recorded
+  as `gov_justice` and `gov_welfare`, the arnona discount regulations as `knesset`; WRITING.md says
+  regulations count as the issuing ministry. Only affects how publishers are counted; to confirm
+  when an entry moves to `source_checked`.
+- **Payment booklet for people who don't work (BL-04) is held back:** its name ("פנקס מקדמות")
+  is on Kol Zchut only; no Bituach Leumi page or law text read so far names it, so its markers
+  break the rule that markers come from official sources. The draft is kept in
+  `docs/research/letters/drafts/btl_contributions_booklet.yaml` (not loaded). Needed: a Bituach
+  Leumi page or form that names the booklet, or a redacted sample from the owner.
+- **Topic words:** arnona entries also need the word arnona (in any of its forms) somewhere in the
+  letter, and the Bituach Leumi reminder needs a debt word, so a city's parking fine or water bill,
+  or a reminder to send claim documents, is not explained as one of these.
+- **"תזכורת" (reminder)** is a common word; with the sender's name it marks the Bituach Leumi
+  debt reminder. Other senders' reminders will need their own entries and excludes.
+
 ## Blocked items
 
 None.

@@ -18,7 +18,7 @@ export interface LetterMatch {
    */
   confidence: MatchConfidence;
   /** The markers found, to show the reader what was matched. */
-  found: { senderNames: string[]; headings: string[]; supporting: string[]; formNumbers: string[] };
+  found: { senderNames: string[]; headings: string[]; topic: string[]; supporting: string[]; formNumbers: string[] };
 }
 
 const RANK: Record<MatchConfidence, number> = { high: 3, medium: 2, low: 1 };
@@ -33,10 +33,12 @@ export function matchLetter(text: string, letters: readonly LetterType[]): Lette
     const found = {
       senderNames: m.sender_names.filter((p) => containsPhrase(t, p)),
       headings: m.headings.filter((p) => containsPhrase(t, p)),
+      topic: (m.topic ?? []).filter((p) => containsPhrase(t, p)),
       supporting: (m.supporting ?? []).filter((p) => containsPhrase(t, p)),
       formNumbers: (m.form_numbers ?? []).filter((f) => containsPhrase(t, f)),
     };
     if (!found.headings.length) continue;
+    if (m.topic?.length && !found.topic.length) continue; // about something else
     const extra = found.supporting.length + found.formNumbers.length;
     const confidence: MatchConfidence = !found.senderNames.length ? "low" : extra ? "high" : "medium";
     const score = RANK[confidence] * 100 + found.headings.length * 10 + found.supporting.length * 3 + found.formNumbers.length * 5;
