@@ -15,7 +15,8 @@
     "typecheck": "tsc --noEmit",
     "ui-smoke": "tsx scripts/ui-smoke.ts",
     "ui-personas": "tsx scripts/ui-personas.ts",
-    "staleness": "tsx scripts/staleness.ts"
+    "staleness": "tsx scripts/staleness.ts",
+    "ui-screenshots": "tsx scripts/ui-screenshots.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
@@ -31,5 +32,8 @@
     "vite": "^8.4.2",
     "vitest": "^5.1.2",
     "yaml": "^2.9.1"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2"
   }
 }

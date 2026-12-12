@@ -7,3 +7,6 @@ coverage/
 # Fetched page text (raw HTML, rendered text, PDFs) is never committed.
 # Only paraphrased notes in docs/research/ go into git.
 .fetch-cache/
+
+# Screenshots of the UI for the owner to look at (npm run ui-screenshots).
+docs/ui/

@@ -1,0 +1,35 @@
+/* Design tokens (U1, docs/specs/u1-ui.md). style.css uses only these. Every text color here
+   passes 4.5:1 on the backgrounds it is used on; --faint is never used for text (it is 3.6:1 on
+   white), only for borders and the line through done steps. */
+:root {
+  /* Surfaces */
+  --bg: #f6f5f1;
+  --card: #ffffff;
+  --border: #e4e2da;
+  --divider: #efede6;
+  /* Text */
+  --text: #1a1a1a;
+  --secondary: #4b4b47;
+  --faint: #8a877e;
+  /* Meaning */
+  --accent: #1d4ed8;
+  --due: #b45309;
+  --essential: #9f1239;
+  --done: #15803d;
+  /* The dark "Next up" card */
+  --hero: #1a1a1a;
+  --hero-text: #ffffff;
+  --hero-badge: #fbbf24;
+  /* Type, shape, size */
+  --font: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 12px;
+  --radius-small: 8px;
+  --pill: 999px;
+  --touch: 44px;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+}

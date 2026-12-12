@@ -4,7 +4,9 @@
 // at the persona's "today". Each persona is loaded as stored state that parseState accepts (the
 // script checks first that parseState keeps every answer). For each persona and size it fails on:
 // horizontal overflow (with every <details> opened), a page error, a request to another origin,
-// TODO or an internal id or schema field name in the page text, or an empty checklist.
+// TODO or an internal id or schema field name in the page text, or an empty checklist. U1: on the
+// "Next up" home it also checks the hero step and the progress count against the engine, and on
+// the full list (#list) that every step has exactly one row.
 // Prints one ok/FAIL line per persona and size; exits non-zero on any failure.
 // Internal names are searched for only when they contain an underscore: one-word ids such as
 // `children` or `sex` are ordinary words in reader text. A persona file with no "today" uses the
@@ -17,6 +19,9 @@ import { chromium } from "playwright";
 import { loadContent } from "./lib/load-content";
 import { findInternalText, internalNames, schemaFieldNames } from "./lib/page-text";
 import { parseState, STATE_VERSION, STORAGE_KEY } from "../src/app/state";
+import { buildChecklist } from "../src/engine";
+import { planChecklist } from "../src/app/plan";
+import { homeView } from "../src/app/home";
 import type { Answers, ContentDocument, Question, Task } from "../src/content/types";
 
 const root = join(import.meta.dirname, "..");
@@ -93,7 +98,10 @@ try {
         line(false, label, [`stored answers not accepted by parseState: ${dropped.join(", ")}`]);
         continue;
       }
-      line(...(await check(p, stored, vp)));
+      const built = buildChecklist(content, { answers: kept.answers, today: p.today, completed: kept.completed });
+      const home = homeView(planChecklist(built, kept, p.today));
+      const expected = { hero: home.hero?.item.task.title.en ?? null, ring: `${home.done} of ${home.total} steps done`, rows: built.items.length };
+      line(...(await check(p, stored, vp, expected)));
     }
   }
 } finally {
@@ -104,7 +112,15 @@ try {
 console.log(failures ? `\nFAILED: ${failures} persona check(s)` : `\nAll ${personas.length} personas pass at ${VIEWPORTS.length} sizes.`);
 process.exit(failures ? 1 : 0);
 
-async function check(p: Persona, stored: string, vp: { width: number; height: number }): Promise<[boolean, string, string[]]> {
+interface Expected {
+  /** The hero step's title, or null when nothing is open. */
+  hero: string | null;
+  ring: string;
+  /** Rows on the full list: one per step. */
+  rows: number;
+}
+
+async function check(p: Persona, stored: string, vp: { width: number; height: number }, expected: Expected): Promise<[boolean, string, string[]]> {
   const label = `[${p.name} ${vp.width}x${vp.height}]`;
   const why: string[] = [];
   const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
@@ -121,22 +137,46 @@ async function check(p: Persona, stored: string, vp: { width: number; height: nu
   });
   await page.addInitScript(([key, value]) => localStorage.setItem(key, value), [STORAGE_KEY, stored] as const);
   await page.goto(url);
+  /** Opens every disclosure, row and hidden row, then checks overflow and the page text. */
+  const pageText = async (where: string) => {
+    await page.evaluate(() => {
+      document.querySelectorAll("details").forEach((d) => (d.open = true));
+      document.querySelectorAll("[hidden]").forEach((e) => e.removeAttribute("hidden"));
+      document.querySelectorAll(".extra").forEach((e) => e.classList.remove("extra"));
+    });
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    if (overflow > 1) why.push(`${where}: horizontal overflow of ${overflow}px`);
+    const text = await page.evaluate(() => {
+      const b = document.body.cloneNode(true) as HTMLElement;
+      b.querySelectorAll("script, style").forEach((e) => e.remove());
+      return b.textContent ?? "";
+    });
+    why.push(...findInternalText(text, names).map((x) => `${where}: ${x}`));
+    return text;
+  };
+  // The "Next up" home.
   try {
-    await page.waitForSelector(".checklist", { timeout: 5000 });
+    await page.waitForSelector(".checklist.home", { timeout: 5000 });
   } catch {
-    why.push("the checklist did not open");
+    why.push("the home screen did not open");
   }
-  const items = await page.locator(".checklist li.item").count();
+  const hero = (await page.locator("#sec-hero").textContent())?.trim() ?? "";
+  if (expected.hero !== null && hero !== expected.hero) why.push(`home: hero is "${hero}", expected "${expected.hero}"`);
+  if (expected.hero === null && hero !== "Nothing is due soon") why.push(`home: hero is "${hero}" with nothing open`);
+  const ring = (await page.locator(".ring").getAttribute("aria-label")) ?? "";
+  if (ring !== expected.ring) why.push(`home: progress says "${ring}", expected "${expected.ring}"`);
+  await pageText("home");
+  // The full list.
+  await page.evaluate(() => (location.hash = "#list"));
+  try {
+    await page.waitForSelector(".checklist.list", { timeout: 5000 });
+  } catch {
+    why.push("the full list did not open");
+  }
+  const items = await page.locator(".checklist li.item.row").count();
   if (items === 0) why.push("empty checklist");
-  await page.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true)));
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-  if (overflow > 1) why.push(`horizontal overflow of ${overflow}px`);
-  const text = await page.evaluate(() => {
-    const b = document.body.cloneNode(true) as HTMLElement;
-    b.querySelectorAll("script, style").forEach((e) => e.remove());
-    return b.textContent ?? "";
-  });
-  why.push(...findInternalText(text, names));
+  if (items !== expected.rows) why.push(`full list has ${items} rows, expected ${expected.rows} (one per step)`);
+  const text = await pageText("full list");
   for (const t of p.expectText) if (!text.includes(t)) why.push(`expected text not shown: "${t}"`);
   if (foreign.length) why.push(`requests to other sites: ${foreign.join(", ")}`);
   if (errors.length) why.push(`page errors: ${errors.join("; ")}`);

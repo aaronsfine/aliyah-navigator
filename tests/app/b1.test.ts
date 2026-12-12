@@ -10,7 +10,7 @@ import { loadContent } from "../../scripts/lib/load-content";
 import type { Answers, ContentDocument, Question, Task, Verification } from "../../src/content/types";
 import { buildChecklist, type Checklist } from "../../src/engine";
 import { asksHandled, planChecklist } from "../../src/app/plan";
-import { renderChecklist } from "../../src/app/render";
+import { renderChecklist, renderStep } from "../../src/app/render";
 import { emptyState, markAllDone } from "../../src/app/state";
 import { verificationView } from "../../src/app/verification";
 import { datesIn, pastDateProblems } from "../../src/content/past-dates";
@@ -148,30 +148,29 @@ describe("army steps are optional when the age of arrival means you are not draf
     const answers: Answers = { arrival_date: "2027-03-01", aliyah_basis: "oleh", birth_year: 2003, sex: "male", parents_in_israel: "no" };
     const out = renderChecklist(repo, { ...emptyState(), answers, finished: true }, TODAY).value;
     const card = out.slice(out.indexOf('id="item-army_tzav_rishon_after_aliyah"'));
-    expect(card.slice(0, card.indexOf("</li>"))).toContain('<span class="tag">Optional</span>');
+    expect(card.slice(0, card.indexOf("</li>"))).toContain('<span class="tag tag-optional">Optional</span>');
   });
 });
 
 describe("instructions first, source notes collapsed", () => {
   const answers = { arrival_date: "2027-03-01", aliyah_basis: "oleh" as const, birth_year: 1985 };
-  const card = (id: string) => {
-    const out = renderChecklist(repo, { ...emptyState(), answers, finished: true }, TODAY).value;
-    const from = out.indexOf(`id="item-${id}"`);
-    return out.slice(from, out.indexOf("\n  </li>", from));
-  };
+  // U1: a step's details view has everything its card had.
+  const card = (id: string) => renderStep(repo, { ...emptyState(), answers, finished: true }, TODAY, id).value;
 
   it("puts What to do before the notes, and source disagreements in a closed Source notes", () => {
     const c = card("travel_first_three_months");
-    expect(c.indexOf('<details class="more">')).toBeLessThan(c.indexOf('<details class="source-notes">'));
+    expect(c.indexOf("<h2>What to do</h2>")).toBeGreaterThan(0);
+    expect(c.indexOf("<h2>What to do</h2>")).toBeLessThan(c.indexOf('<details class="source-notes">'));
     const notes = c.slice(c.indexOf('<details class="source-notes">'));
     expect(notes).toContain("<summary>Source notes</summary>");
     expect(notes).toContain("We follow the law.");
     expect(notes).toContain("temporary relief");
     // Outside Source notes, only a short pointer about the date (a deadline conflict stays visible).
-    const before = c.slice(0, c.indexOf('<details class="source-notes">'));
+    // The step's own text, before the documents (a document may mention the same rule).
+    const before = c.slice(0, c.indexOf("<h2>What to bring</h2>") > 0 ? c.indexOf("<h2>What to bring</h2>") : c.indexOf('<details class="source-notes">'));
     expect(before).toContain("Sources differ on this date; see Source notes.");
     expect(before).not.toContain("temporary relief");
-    expect(before.indexOf('<p class="summary">')).toBeLessThan(before.indexOf('<details class="more">'));
+    expect(before.indexOf('<p class="summary">')).toBeLessThan(before.indexOf("<h2>What to do</h2>"));
   });
 
   it("keeps notes that are not about the sources visible", () => {

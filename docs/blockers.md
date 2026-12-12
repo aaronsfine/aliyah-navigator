@@ -76,6 +76,22 @@ go on. Each stands until the owner confirms or changes it.
 - **Citizens (ezrach oleh, katin chozer):** the document list stays, with a note that some may not
   apply and to ask NBN or the Jewish Agency.
 
+### U1 decisions: provisional answers (2026-12-12, for the owner's review)
+
+- **Font:** Inter is bundled with the site (`@fontsource-variable/inter`, OFL), not loaded from
+  Google Fonts, so the site still makes no request to another site.
+- **Done text:** crossed out in the secondary text color with a faint line, not in the faint color:
+  #8A877E is 3.6:1 on white and fails the 4.5:1 rule the spec also asks for.
+- **Progress ring:** counts every step that can be done; "Whenever it applies" steps (never done)
+  are left out, and the home says so. "All N steps" counts every step.
+- **Home "Did you already do these?":** first 3 steps, then "Show N more" (like the list), with
+  "Mark all" kept, so the hero is not pushed far down for someone who arrived long ago.
+- **Hero:** the first step of "To do now", or else of the nearest dated section (never one open for
+  a year or more, a "whenever" step or one not yet scheduled).
+- **Print:** prints the full list with every row open, including each step's instructions.
+- **Touch targets:** buttons, checkboxes (through their label), and links that stand alone are
+  44px tall; links inside a sentence are not.
+
 ## Blocked items
 
 None.

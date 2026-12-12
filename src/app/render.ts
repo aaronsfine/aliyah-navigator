@@ -8,7 +8,8 @@ import type { ContentDocument, Question, Task } from "../content/types";
 import { buildChecklist, describeAnswer, type Checklist, type ChecklistItem, type Phase } from "../engine";
 import { extLink, html, type Html } from "./html";
 import { endsText, formatDate, relativeDays, timingText } from "./format";
-import { asksHandled, planChecklist, type PlannedItem } from "./plan";
+import { asksHandled, planChecklist, type Plan, type PlannedItem } from "./plan";
+import { dayCount, homeView } from "./home";
 import { canSkip, visibleQuestions } from "./questions";
 import type { AppState } from "./state";
 import { NO_SITE, issuesUrl, reportUrl, type SiteInfo } from "./site";
@@ -183,6 +184,7 @@ interface Ctx {
   titleOf: (itemId: string) => string;
   docs: Map<string, ContentDocument>;
   site: SiteInfo;
+  view: ListView;
 }
 
 /**
@@ -304,102 +306,195 @@ function reviewBox(p: PlannedItem, today: string): Html | null {
 
 const PRIORITY_TAG: Record<string, string> = { critical: "Essential", optional: "Optional" };
 
-function itemCard(p: PlannedItem, ctx: Ctx): Html {
+/** Short labels for the full list's section chips. */
+const CHIP_LABELS: Record<string, string> = {
+  "sec-review": "To answer",
+  "sec-missed": "Missed",
+  "sec-now": "Now",
+  "sec-before_arrival": "Before arrival",
+  "sec-first_week": "Week 1",
+  "sec-first_month": "Month 1",
+  "sec-first_months": "Months 2–6",
+  "sec-later": "Later",
+  "sec-long_running": "Open for a year or more",
+  "sec-whenever": "Whenever it applies",
+  "sec-unplaced": "Not yet scheduled",
+};
+
+/** The full list shows this many rows per section, then "Show N more" (U1). */
+export const ROWS_SHOWN = 3;
+
+/** What the reader opened on the full list; kept by web/main.ts across re-renders, never stored. */
+export interface ListView {
+  /** Rows expanded in place (item ids). */
+  expanded: ReadonlySet<string>;
+  /** Sections showing all their rows (section ids such as "sec-now"). */
+  showAll: ReadonlySet<string>;
+}
+export const NO_VIEW: ListView = { expanded: new Set(), showAll: new Set() };
+
+const stepHref = (id: string) => `#step/${encodeURIComponent(id)}`;
+
+function docsOf(t: Task, ctx: Ctx): ContentDocument[] {
+  return t.documents.map((d) => ctx.docs.get(d)).filter((d): d is ContentDocument => Boolean(d));
+}
+
+const isFinished = (p: PlannedItem) => p.review === "handled" || p.review === "not_needed";
+
+/** The date line: when, how long is left, done or handled, and the step's tags. */
+function whenLine(p: PlannedItem, ctx: Ctx): Html {
   const i = p.item;
-  const t = i.task;
   const timing = timingText(i);
-  const v = verificationView(t);
-  const docs = t.documents.map((d) => ctx.docs.get(d)).filter((d): d is ContentDocument => Boolean(d));
   const tags = [
     i.status === "maybe" ? "Might apply" : null,
-    PRIORITY_TAG[t.priority] ?? null,
+    PRIORITY_TAG[i.task.priority] ?? null,
     p.urgent ? "Due soon" : null,
-  ].filter(Boolean) as string[];
-  const finished = p.review === "handled" || p.review === "not_needed";
-  // A "whenever" step is never checked off: it comes up again.
-  const showCheckbox = i.phase !== "whenever" && !(p.passed && p.review === null);
-  // The instructions come first; notes about the sources (disagreements, gaps) go in the
-  // collapsed "Source notes". A timing disagreement keeps a short visible pointer (CLAUDE.md:
-  // a deadline conflict needs a visible note that the date may differ).
+  ].filter((x): x is string => Boolean(x));
+  return html`<p class="when"><strong>${timing.kind}:</strong> ${timing.when}${timing.estimated ? " (estimated)" : ""}
+    ${isFinished(p) ? html`<span class="meta">· ${p.review === "handled" ? "handled" : "didn't need it"}</span>` : null}
+    ${i.window?.toDate && !i.completedOn && !p.passed ? html`<span class="meta">· ends ${endsText(ctx.today, i.window.toDate)}</span>` : null}
+    ${i.completedOn ? html`<span class="meta">· done ${formatDate(i.completedOn)}</span>` : null}
+    ${tags.map((x) => html` <span class="tag tag-${x.toLowerCase().replace(/ /g, "-")}">${x}</span>`)}</p>`;
+}
+
+function checkbox(p: PlannedItem): Html | null {
+  const i = p.item;
+  // A "whenever" step is never checked off (it comes up again); a passed step is answered instead.
+  if (i.phase === "whenever" || (p.passed && p.review === null)) return null;
+  const done = Boolean(i.completedOn) || isFinished(p);
+  // The label around the box is its 44px touch target.
+  return html`<label class="check"><input type="checkbox" id="done-${i.task.id}" data-action="toggle-done" data-id="${i.task.id}" ${done ? html`checked` : null}
+    aria-label="Done: ${i.task.title.en}"></label>`;
+}
+
+const noteLine = (n: ChecklistItem["notes"][number]) =>
+  html`<li>${n.status === "maybe" ? html`<em>If this applies to you:</em> ` : null}${n.text.en}</li>`;
+
+/**
+ * One compact row of the full list (U1): checkbox, title, date line. The title expands the row in
+ * place to the summary, the notes, what to bring and links to the full details. The notes are
+ * inside the expanding part, never below a closed one (the U1 disclosure fix).
+ */
+function itemRow(p: PlannedItem, ctx: Ctx, extra = false): Html {
+  const i = p.item;
+  const t = i.task;
+  const v = verificationView(t);
+  const docs = docsOf(t, ctx);
+  const done = Boolean(i.completedOn) || isFinished(p);
+  const open = ctx.view.expanded.has(t.id);
   const plainNotes = i.notes.filter((n) => !n.sourceNote);
-  const sourceNotes = i.notes.filter((n) => n.sourceNote);
-  const noteLine = (n: (typeof i.notes)[number]) => html`<li>${n.status === "maybe" ? html`<em>If this applies to you:</em> ` : null}${n.text.en}</li>`;
-  return html`<li class="item${p.urgent ? " urgent" : ""}${i.completedOn || finished ? " done" : ""}" id="item-${t.id}">
+  const moreId = `more-${t.id}`;
+  return html`<li class="item row${p.urgent ? " urgent" : ""}${done ? " done" : ""}${extra ? " extra" : ""}" id="item-${t.id}">
     <div class="item-head">
-      ${showCheckbox
-        ? html`<input type="checkbox" id="done-${t.id}" data-action="toggle-done" data-id="${t.id}" ${i.completedOn || finished ? html`checked` : null}
-            aria-label="Done: ${t.title.en}">`
-        : null}
-      <h3 tabindex="-1">${t.title.en}</h3>
+      ${checkbox(p)}
+      <h3 tabindex="-1"><button type="button" class="row-toggle" data-action="toggle-row" data-id="${t.id}"
+        aria-expanded="${open ? "true" : "false"}" aria-controls="${moreId}">${t.title.en}</button></h3>
     </div>
-    ${tags.length ? html`<p class="tags">${tags.map((x) => html`<span class="tag">${x}</span>`)}</p>` : null}
-    <p class="when"><strong>${timing.kind}:</strong> ${timing.when}${timing.estimated ? " (estimated)" : ""}
-      ${finished ? html`<span class="meta">· ${p.review === "handled" ? "handled" : "didn't need it"}</span>` : null}
-      ${i.window?.toDate && !i.completedOn && !p.passed ? html`<span class="meta">· ends ${endsText(ctx.today, i.window.toDate)}</span>` : null}
-      ${i.completedOn ? html`<span class="meta">· done ${formatDate(i.completedOn)}</span>` : null}</p>
+    ${whenLine(p, ctx)}
     ${v.timingDiffers && !i.completedOn ? html`<p class="calm-note">Sources differ on this date; see Source notes.</p>` : null}
-    ${timing.estimated ? html`<p class="calm-note">Estimated dates: ${i.dateEstimate!.en}</p>` : null}
-    <p class="summary">${t.summary.en}</p>
     ${reviewBox(p, ctx.today)}
-    ${maybeNote(i, ctx)}
-    <details class="more">
-      <summary>What to do${docs.length ? " and what to bring" : ""}</summary>
+    <div class="row-more" id="${moreId}" ${open ? null : html`hidden`}>
+      ${timingText(i).estimated ? html`<p class="calm-note">Estimated dates: ${i.dateEstimate!.en}</p>` : null}
+      <p class="summary">${t.summary.en}</p>
+      ${maybeNote(i, ctx)}
+      ${plainNotes.length ? html`<ul class="notes">${plainNotes.map(noteLine)}</ul>` : null}
+      ${docs.length ? html`<h4>Bring</h4><ul class="bring">${docs.map((d) => html`<li><a href="#doc-${d.id}">${d.title.en}</a></li>`)}</ul>` : null}
+      <p class="row-links no-print"><a href="${stepHref(t.id)}">Full details</a>
+        <a href="${stepHref(t.id)}">${v.pageCount} ${v.pageCount === 1 ? "source" : "sources"}</a></p>
+      ${reportLink(ctx, "step", ctx.content.tasks.find((c) => c.id === t.id.split("@")[0]) ?? t)}
+    </div>
+    <div class="print-only">
       <ol class="steps">${t.steps.map((s) => html`<li>${s.en}</li>`)}</ol>
-      ${docs.length ? html`<h4>Bring</h4><ul>${docs.map((d) => html`<li><a href="#doc-${d.id}">${d.title.en}</a></li>`)}</ul>` : null}
-      ${t.where && (t.where.office || t.where.online_url)
-        ? html`<h4>Where</h4><p>${t.where.office?.en ?? ""}${t.where.online_url ? html` ${extLink(t.where.online_url, "Online")}` : null}</p>`
-        : null}
-      ${t.cost ? html`<h4>Cost</h4><p>${t.cost.en}</p>` : null}
-      ${i.after.length ? html`<h4>Do this after</h4><ul>${i.after.map((id) => html`<li><a href="#item-${id}">${ctx.titleOf(id)}</a></li>`)}</ul>` : null}
-      <h4>Why this is on your list</h4>${whyLines(i, ctx)}
-    </details>
-    ${plainNotes.length ? html`<ul class="notes">${plainNotes.map(noteLine)}</ul>` : null}
-    ${sourceNotesBox(t, sourceNotes.map(noteLine))}
-    ${verificationDetails(t)}
-    ${reportLink(ctx, "step", ctx.content.tasks.find((c) => c.id === t.id.split("@")[0]) ?? t)}
+      ${t.where?.office ? html`<p><strong>Where:</strong> ${t.where.office.en}</p>` : null}
+      ${t.cost ? html`<p><strong>Cost:</strong> ${t.cost.en}</p>` : null}
+    </div>
   </li>`;
 }
 
-function section(id: string, title: string, intro: string | null, items: PlannedItem[], ctx: Ctx, actions: Html | null = null): Html | null {
+/** The details view of one step (U1): everything a step has, nothing left out. */
+function stepDetails(p: PlannedItem, ctx: Ctx): Html {
+  const i = p.item;
+  const t = i.task;
+  const v = verificationView(t);
+  const docs = docsOf(t, ctx);
+  const done = Boolean(i.completedOn) || isFinished(p);
+  const plainNotes = i.notes.filter((n) => !n.sourceNote);
+  const sourceNotes = i.notes.filter((n) => n.sourceNote);
+  const box = checkbox(p);
+  return html`<article class="item details${p.urgent ? " urgent" : ""}${done ? " done" : ""}" id="item-${t.id}">
+    <h1 tabindex="-1">${t.title.en}</h1>
+    ${whenLine(p, ctx)}
+    ${v.timingDiffers && !i.completedOn ? html`<p class="calm-note">Sources differ on this date; see Source notes.</p>` : null}
+    ${timingText(i).estimated ? html`<p class="calm-note">Estimated dates: ${i.dateEstimate!.en}</p>` : null}
+    <p class="summary">${t.summary.en}</p>
+    ${reviewBox(p, ctx.today)}
+    ${maybeNote(i, ctx)}
+    ${box ? html`<p class="done-toggle">${box}<span aria-hidden="true">Done</span></p>` : null}
+    <h2>What to do</h2>
+    <ol class="steps">${t.steps.map((s) => html`<li>${s.en}</li>`)}</ol>
+    ${plainNotes.length ? html`<ul class="notes">${plainNotes.map(noteLine)}</ul>` : null}
+    ${docs.length
+      ? html`<h2>What to bring</h2><ul class="bring-docs">${docs.map((d) => html`<li id="doc-${d.id}"><strong>${d.title.en}</strong>
+          ${docFlags(d).length ? html`<p class="tags">${docFlags(d).map((f) => html`<span class="tag">${f}</span>`)}</p>` : null}
+          <p>${d.how_to_obtain.en}</p>
+          ${d.translation_needed === "depends" && d.translation_condition ? html`<p><strong>Translation:</strong> ${d.translation_condition.en}</p>` : null}</li>`)}</ul>`
+      : null}
+    ${t.where && (t.where.office || t.where.online_url)
+      ? html`<h2>Where</h2><p>${t.where.office?.en ?? ""}${t.where.online_url ? html` ${extLink(t.where.online_url, "Online")}` : null}</p>`
+      : null}
+    ${t.cost ? html`<h2>Cost</h2><p>${t.cost.en}</p>` : null}
+    ${i.after.length ? html`<h2>Do this after</h2><ul>${i.after.map((id) => html`<li><a href="${stepHref(id)}">${ctx.titleOf(id)}</a></li>`)}</ul>` : null}
+    <h2>Why this is on your list</h2>${whyLines(i, ctx)}
+    ${sourceNotesBox(t, sourceNotes.map(noteLine))}
+    ${verificationDetails(t)}
+    ${reportLink(ctx, "step", ctx.content.tasks.find((c) => c.id === t.id.split("@")[0]) ?? t)}
+  </article>`;
+}
+
+function section(id: string, title: string, intro: string | null, items: PlannedItem[], ctx: Ctx, actions: Html | null = null, limit = false): Html | null {
   if (!items.length) return null;
+  const all = !limit || items.length <= ROWS_SHOWN || ctx.view.showAll.has(id);
+  const hidden = all ? 0 : items.length - ROWS_SHOWN;
   return html`<section class="phase" aria-labelledby="${id}">
     <h2 id="${id}" tabindex="-1">${title} <span class="count">(${items.length})</span></h2>
     ${intro ? html`<p class="intro">${intro}</p>` : null}
     ${actions}
-    <ul class="items">${items.map((p) => itemCard(p, ctx))}</ul></section>`;
+    <ul class="items">${items.map((p, k) => itemRow(p, ctx, k >= ROWS_SHOWN && !all))}</ul>
+    ${hidden ? html`<p class="no-print"><button type="button" class="link show-more" data-action="show-more" data-section="${id}">Show ${hidden} more</button></p>` : null}</section>`;
+}
+
+function docFlags(d: ContentDocument): string[] {
+  const flag = (v: boolean | string, yes: string, no: string, what: string) =>
+    v === true || v === "yes" ? yes : v === false || v === "no" ? no : v === "not_applicable" ? null : v === "depends" ? `${what}: depends` : `${what}: not confirmed yet`;
+  return [
+    flag(d.apostille_needed, "Needs an apostille", "No apostille needed", "Apostille"),
+    flag(d.translation_needed, "Needs a translation", "No translation needed", "Translation"),
+  ].filter((x): x is string => Boolean(x));
 }
 
 function documentsSection(ctx: Ctx): Html | null {
   const list = ctx.checklist.documents.map((d) => ({ ...d, doc: ctx.docs.get(d.id) })).filter((d) => d.doc);
   if (!list.length) return null;
-  const flag = (v: boolean | string, yes: string, no: string, what: string) =>
-    v === true || v === "yes" ? yes : v === false || v === "no" ? no : v === "not_applicable" ? null : v === "depends" ? `${what}: depends` : `${what}: not confirmed yet`;
   return html`<section class="documents" aria-labelledby="documents-title">
     <h2 id="documents-title" tabindex="-1">Documents <span class="count">(${list.length})</span></h2>
     <ul class="items">${list.map(({ doc, taskIds }) => {
       const d = doc!;
-      const flags = [
-        flag(d.apostille_needed, "Needs an apostille", "No apostille needed", "Apostille"),
-        flag(d.translation_needed, "Needs a translation", "No translation needed", "Translation"),
-      ].filter(Boolean);
-      return html`<li class="item" id="doc-${d.id}">
+      const flags = docFlags(d);
+      return html`<li class="item doc" id="doc-${d.id}">
         <h3>${d.title.en}</h3>
         ${flags.length ? html`<p class="tags">${flags.map((f) => html`<span class="tag">${f}</span>`)}</p>` : null}
         <p>${d.how_to_obtain.en}</p>
         ${d.translation_needed === "depends" && d.translation_condition ? html`<p><strong>Translation:</strong> ${d.translation_condition.en}</p>` : null}
-        <p class="meta">Needed for: ${taskIds.map((id, k) => html`${k ? ", " : ""}<a href="#item-${id}">${ctx.titleOf(id)}</a>`)}</p>
+        <p class="meta">Needed for: ${taskIds.map((id, k) => html`${k ? ", " : ""}<a href="${stepHref(id)}">${ctx.titleOf(id)}</a>`)}</p>
         ${sourceNotesBox(d, [])}
         ${verificationDetails(d)}
         ${reportLink(ctx, "document", d)}</li>`;
     })}</ul></section>`;
 }
 
-export function renderChecklist(content: AppContent, state: AppState, today: string, site: SiteInfo = NO_SITE): Html {
-  return renderBuiltChecklist(content, buildChecklist(content, { answers: state.answers, today, completed: state.completed }), state, today, site);
-}
-
-/** renderChecklist for a checklist already built from the same state and today (tests reuse it). */
-export function renderBuiltChecklist(content: AppContent, checklist: Checklist, state: AppState, today: string, site: SiteInfo = NO_SITE): Html {
+/** Everything one checklist screen needs: the checklist, its plan and the shared rendering context. */
+function prepare(content: AppContent, state: AppState, today: string, site: SiteInfo, view: ListView, built?: Checklist) {
+  const checklist = built ?? buildChecklist(content, { answers: state.answers, today, completed: state.completed });
   const titles = new Map(checklist.items.map((i) => [i.task.id, i.task.title.en]));
   const ctx: Ctx = {
     content,
@@ -409,43 +504,187 @@ export function renderBuiltChecklist(content: AppContent, checklist: Checklist, 
     titleOf: (id) => titles.get(id) ?? id,
     docs: new Map(content.documents.map((d) => [d.id, d])),
     site,
+    view,
   };
-  const plan = planChecklist(checklist, state, today);
+  return { checklist, ctx, plan: planChecklist(checklist, state, today) };
+}
+
+function arrivalLine(state: AppState, today: string): Html {
   const arrival = state.answers[ARRIVAL_QUESTION_ID];
+  return html`<p class="meta">Today: ${formatDate(today)}. Arrival: ${typeof arrival === "string" ? `${formatDate(arrival)} (${relativeDays(today, arrival)})` : "not decided yet"}.</p>`;
+}
+
+const TOOLBAR = html`<div class="buttons toolbar no-print">
+  <button type="button" data-action="edit-answers">Change my answers</button>
+  <button type="button" data-action="print">Print</button>
+  <button type="button" class="danger" data-action="clear">Clear my data</button>
+</div>`;
+
+function reviewSections(plan: Plan, ctx: Ctx, limit = false): Html {
+  return html`${section(
+    "sec-review",
+    "Did you already do these?",
+    "The usual time for these has passed. Tell us whether you did them, so your list shows only what still matters.",
+    plan.review,
+    ctx,
+    plan.review.length > 1
+      ? html`<div class="buttons no-print"><button type="button" data-action="review-all-yes">I've dealt with all of these: mark all ${plan.review.length} as done</button></div>
+          <p class="meta no-print">Optional steps are marked "handled", which says nothing about what you did. Or answer each step below; you can uncheck any of them later.</p>`
+      : null,
+    limit,
+  )}
+  ${section("sec-missed", "You may have missed these", "Each one says what to do now.", plan.missed, ctx)}`;
+}
+
+/** The progress ring on the home screen: "5/38", with the same in words for screen readers. */
+function ring(done: number, total: number): Html {
+  const r = 22;
+  const c = 2 * Math.PI * r;
+  const filled = total ? (done / total) * c : 0;
+  return html`<div class="ring" role="img" aria-label="${done} of ${total} steps done">
+    <svg viewBox="0 0 52 52" aria-hidden="true" focusable="false"><circle class="ring-track" cx="26" cy="26" r="${r}"></circle>
+      <circle class="ring-fill" cx="26" cy="26" r="${r}" stroke-dasharray="${filled.toFixed(2)} ${c.toFixed(2)}" transform="rotate(-90 26 26)"></circle></svg>
+    <span class="ring-text" aria-hidden="true">${done}/${total}</span></div>`;
+}
+
+/** The hero's badge: when the step is due, or when it opens. */
+function dueBadge(i: ChecklistItem, today: string): string {
+  const w = i.window;
+  if (w?.fromDate && w.fromDate > today) return `Opens ${endsText(today, w.fromDate)}`;
+  if (w?.toDate) {
+    const when = endsText(today, w.toDate);
+    return `${i.hardDeadline ? "Deadline" : "Due"} ${/^(in |today|tomorrow)/.test(when) ? when : `by ${when}`}`;
+  }
+  const t = timingText(i);
+  return `${t.kind}: ${t.when}`;
+}
+
+function heroCard(p: PlannedItem, ctx: Ctx): Html {
+  const i = p.item;
+  const t = i.task;
+  const docs = docsOf(t, ctx);
+  return html`<section class="hero" aria-labelledby="sec-hero">
+    <p class="hero-label">Next up</p>
+    <p class="hero-badges"><span class="badge">${dueBadge(i, ctx.today)}</span>${t.priority === "critical" ? html` <span class="pill essential">Essential</span>` : null}${i.status === "maybe" ? html` <span class="pill">Might apply</span>` : null}</p>
+    <h2 id="sec-hero" tabindex="-1">${t.title.en}</h2>
+    <p>${t.summary.en}</p>
+    ${docs.length ? html`<h3>Bring</h3><ul class="bring">${docs.map((d) => html`<li>${d.title.en}</li>`)}</ul>` : null}
+    <div class="buttons no-print">
+      <button type="button" class="hero-done" data-action="mark-done" data-id="${t.id}">Mark done</button>
+      <a class="button" href="${stepHref(t.id)}">Details</a>
+    </div>
+  </section>`;
+}
+
+/** A "Coming up" row: a date block (month and day of the due date), the title and its timing. */
+function upRow(p: PlannedItem): Html {
+  const i = p.item;
+  const t = timingText(i);
+  const due = i.window?.toDate;
+  const [, m, d] = due ? due.split("-").map(Number) : [];
+  const line = i.hardDeadline && due ? `Deadline: ${formatDate(due)}` : `${t.kind}: ${t.when}`;
+  return html`<li class="up">
+    <span class="date-block" aria-hidden="true">${due ? html`<span class="mon">${MONTH_NAMES[m! - 1]}</span><span class="day">${d}</span>` : null}</span>
+    <div><a href="${stepHref(i.task.id)}">${i.task.title.en}</a>
+      <p class="meta">${line}${i.task.priority === "critical" ? html` <span class="tag tag-essential">Essential</span>` : null}</p></div></li>`;
+}
+
+const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** "2 steps have no date: they apply each time … (before you sign any lease; before each long stay abroad)." */
+function wheneverText(plan: Plan): string {
+  const items = plan.groups.find((g) => g.phase === "whenever")?.items ?? [];
+  const triggers = items.map((p) => p.item.trigger?.en).filter((x): x is string => Boolean(x)).map((x) => x.charAt(0).toLowerCase() + x.slice(1));
+  const lead = items.length === 1 ? "1 step has no date: it applies each time its situation comes up" : `${items.length} steps have no date: they apply each time their situation comes up`;
+  return triggers.length ? `${lead} (${triggers.join("; ")}).` : `${lead}.`;
+}
+
+/** One line on the home screen that leads to a section of the full list. */
+function homeLine(id: string, title: string, text: string, target: string, link: string): Html {
+  return html`<section class="home-line" aria-labelledby="${id}">
+    <h2 id="${id}" tabindex="-1">${title}</h2>
+    <p>${text} <button type="button" class="link" data-action="open-list" data-target="${target}">${link}</button></p></section>`;
+}
+
+/** The home screen (U1): "Next up". Passed steps to answer, the hero, what comes next, and lines to the rest. */
+export function renderHome(content: AppContent, state: AppState, today: string, site: SiteInfo = NO_SITE, view: ListView = NO_VIEW): Html {
+  const { checklist, ctx, plan } = prepare(content, state, today, site, view);
+  const home = homeView(plan);
+  const arrival = state.answers[ARRIVAL_QUESTION_ID];
+  const day = dayCount(today, typeof arrival === "string" ? arrival : null);
+  const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+  return html`
+    <section class="checklist home">
+      <header class="home-head">
+        <div>
+          <h1 tabindex="-1">Next up</h1>
+          <p class="day">${day ?? "Add your arrival date to count the days"}</p>
+          ${arrivalLine(state, today)}
+          ${home.whenever ? html`<p class="meta">Steps with no date aren't counted in your progress.</p>` : null}
+        </div>
+        ${ring(home.done, home.total)}
+      </header>
+      ${TOOLBAR}
+      ${reviewSections(plan, ctx, true)}
+      ${home.hero
+        ? heroCard(home.hero, ctx)
+        : html`<section class="hero quiet" aria-labelledby="sec-hero"><p class="hero-label">Next up</p>
+            <h2 id="sec-hero" tabindex="-1">Nothing is due soon</h2><p>Nothing on your list is open now or coming up soon. The full list has what comes later.</p></section>`}
+      ${home.comingUp.length
+        ? html`<section class="coming-up" aria-labelledby="sec-coming"><h2 id="sec-coming" tabindex="-1">Coming up</h2>
+            <ul class="up-list">${home.comingUp.map(upRow)}</ul></section>`
+        : null}
+      ${home.noRush ? homeLine("sec-norush", "No rush", `${count(home.noRush, "step is", "steps are")} open for a year or more.`, "sec-long_running", "See them") : null}
+      ${home.whenever ? homeLine("sec-whenever-line", "Whenever it applies", wheneverText(plan), "sec-whenever", "See them") : null}
+      ${home.unplaced ? homeLine("sec-unplaced-line", "Not yet scheduled", `${count(home.unplaced, "step needs", "steps need")} more answers or research before it can be dated.`, "sec-unplaced", "See them") : null}
+      <p class="all-steps no-print"><button type="button" class="primary" data-action="open-list">All ${checklist.items.length} steps</button></p>
+      ${PRIVACY}
+      ${DISCLAIMER}
+      ${siteFooter(site)}
+    </section>`;
+}
+
+/** The full list (U1): every step in its section, as compact rows, with a sticky bar of section chips. */
+export function renderChecklist(content: AppContent, state: AppState, today: string, site: SiteInfo = NO_SITE, view: ListView = NO_VIEW): Html {
+  return renderBuiltChecklist(content, buildChecklist(content, { answers: state.answers, today, completed: state.completed }), state, today, site, view);
+}
+
+/** renderChecklist for a checklist already built from the same state and today (tests reuse it). */
+export function renderBuiltChecklist(content: AppContent, built: Checklist, state: AppState, today: string, site: SiteInfo = NO_SITE, view: ListView = NO_VIEW): Html {
+  const { checklist, ctx, plan } = prepare(content, state, today, site, view, built);
+  const home = homeView(plan);
   const total = checklist.items.length;
   const maybe = checklist.items.filter((i) => i.status === "maybe").length;
   const taskTitle = new Map(content.tasks.map((t) => [t.id, t.title.en]));
+  const chips: [string, number][] = [
+    ["sec-review", plan.review.length],
+    ["sec-missed", plan.missed.length],
+    ["sec-now", plan.now.length],
+    ...plan.groups.map((g) => [`sec-${g.phase}`, g.items.length] as [string, number]),
+  ];
   return html`
-    <section class="checklist">
+    <section class="checklist list">
       <header class="checklist-head">
-        <h1 tabindex="-1">Your checklist</h1>
-        <p>Today: ${formatDate(today)}. Arrival: ${typeof arrival === "string" ? `${formatDate(arrival)} (${relativeDays(today, arrival)})` : "not decided yet"}.</p>
+        <p class="no-print"><a href="#" class="back-link">Next up</a></p>
+        <h1 tabindex="-1">All steps</h1>
+        ${arrivalLine(state, today)}
         <p>${total} steps: ${total - maybe} apply to you and ${maybe} might apply. ${plan.done.length} done.</p>
-        <div class="buttons no-print">
-          <button type="button" data-action="edit-answers">Change my answers</button>
-          <button type="button" data-action="print">Print</button>
-          <button type="button" class="danger" data-action="clear">Clear my data</button>
-        </div>
+        ${TOOLBAR}
       </header>
-      ${section(
-        "sec-review",
-        "Did you already do these?",
-        "The usual time for these has passed. Tell us whether you did them, so your list shows only what still matters.",
-        plan.review,
-        ctx,
-        plan.review.length > 1
-          ? html`<div class="buttons no-print"><button type="button" data-action="review-all-yes">I've dealt with all of these: mark all ${plan.review.length} as done</button></div>
-              <p class="meta no-print">Optional steps are marked "handled", which says nothing about what you did. Or answer each step below; you can uncheck any of them later.</p>`
-          : null,
-      )}
-      ${section("sec-missed", "You may have missed these", "Each one says what to do now.", plan.missed, ctx)}
-      ${section("sec-now", "To do now", "Open now, or opening in the next two weeks. Anything with a deadline in the next two weeks comes first.", plan.now, ctx)}
-      ${plan.groups.map((g) => section(`sec-${g.phase}`, PHASE_TITLES[g.phase], PHASE_INTROS[g.phase] ?? null, g.items, ctx))}
+      <div class="sticky-bar no-print">
+        <progress max="${home.total}" value="${home.done}" aria-label="${home.done} of ${home.total} steps done"></progress>
+        <nav aria-label="Sections"><ul class="chips">${chips
+          .filter(([, n]) => n > 0)
+          .map(([id, n]) => html`<li><button type="button" class="chip" data-action="jump" data-target="${id}">${CHIP_LABELS[id] ?? id} <span class="count">${n}</span></button></li>`)}</ul></nav>
+      </div>
+      ${reviewSections(plan, ctx)}
+      ${section("sec-now", "To do now", "Open now, or opening in the next two weeks. Anything with a deadline in the next two weeks comes first.", plan.now, ctx, null, true)}
+      ${plan.groups.map((g) => section(`sec-${g.phase}`, PHASE_TITLES[g.phase], PHASE_INTROS[g.phase] ?? null, g.items, ctx, null, true))}
       ${documentsSection(ctx)}
       ${plan.done.length
         ? html`<section class="done-list" aria-labelledby="done-title"><details>
             <summary><h2 id="done-title">Done or handled <span class="count">(${plan.done.length})</span></h2></summary>
-            <ul class="items">${plan.done.map((p) => itemCard(p, ctx))}</ul></details></section>`
+            <ul class="items">${plan.done.map((p) => itemRow(p, ctx))}</ul></details></section>`
         : null}
       ${checklist.notApplicable.length
         ? html`<section class="not-applicable no-print"><details>
@@ -454,6 +693,23 @@ export function renderBuiltChecklist(content: AppContent, checklist: Checklist, 
             <ul>${checklist.notApplicable.map((id) => html`<li>${taskTitle.get(id) ?? id}</li>`)}</ul></details></section>`
         : null}
       ${PRIVACY}
+      ${DISCLAIMER}
+      ${siteFooter(site)}
+    </section>`;
+}
+
+/** The details view of one step (U1), or a short note when the step is not on the list. */
+export function renderStep(content: AppContent, state: AppState, today: string, itemId: string, site: SiteInfo = NO_SITE): Html {
+  const { ctx, plan } = prepare(content, state, today, site, NO_VIEW);
+  const all = [...plan.review, ...plan.missed, ...plan.now, ...plan.groups.flatMap((g) => g.items), ...plan.done];
+  const p = all.find((x) => x.item.task.id === itemId);
+  return html`
+    <section class="checklist step-view">
+      <p class="no-print"><a href="#list" class="back-link">All steps</a> · <a href="#" class="back-link">Next up</a></p>
+      ${p
+        ? stepDetails(p, ctx)
+        : html`<h1 tabindex="-1">This step isn't on your list</h1><p>It may not apply to you any more. <a href="#list">See all your steps</a>.</p>`}
+      ${TOOLBAR}
       ${DISCLAIMER}
       ${siteFooter(site)}
     </section>`;

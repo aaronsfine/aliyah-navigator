@@ -74,6 +74,20 @@ async function contrastOf(page: Page, selector: string): Promise<number> {
   });
 }
 
+/** Controls on the checklist screens smaller than the spec's 44px touch target (U1). Links inside a sentence are exempt. */
+async function smallTargets(page: Page): Promise<string[]> {
+  return page.evaluate(() =>
+    [...document.querySelectorAll<HTMLElement>(
+      ".checklist button, .checklist summary, .checklist label.check, .checklist a.button, .row-links a, .back-link, .report a, .up a, .site-footer a",
+    )]
+      .filter((el) => el.getClientRects().length > 0)
+      .map((el) => ({ el, r: el.getBoundingClientRect() }))
+      .filter(({ r }) => r.height < 43.5 || r.width < 24)
+      .slice(0, 5)
+      .map(({ el, r }) => `${el.tagName.toLowerCase()} "${(el.textContent ?? "").trim().slice(0, 30)}" ${Math.round(r.width)}x${Math.round(r.height)}`),
+  );
+}
+
 async function flow(vp: { width: number; height: number }): Promise<void> {
   // A new page is a new browser context: nothing stored from the other run.
   const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
@@ -153,8 +167,41 @@ async function flow(vp: { width: number; height: number }): Promise<void> {
   }
   check(skipped > 5, `optional questions can be skipped (${skipped} skipped)`);
 
-  await page.waitForSelector(".checklist");
+  await page.waitForSelector(".checklist.home");
   const body = () => page.textContent("body").then((t) => t ?? "");
+  const shown = (selector: string, state: "visible" | "detached" = "visible") =>
+    page.waitForSelector(selector, { state, timeout: 5000 }).then(() => true, () => false);
+  // U1: the "Next up" home. Day count, progress ring, passed steps above the hero, then the hero.
+  check(/Day \d+ in Israel/.test(await body()), "home: the day count is shown");
+  const ringBefore = (await page.locator(".ring").getAttribute("aria-label")) ?? "";
+  check(/^\d+ of \d+ steps done$/.test(ringBefore), `home: the progress ring says how many steps are done (${ringBefore})`);
+  check(
+    await page.evaluate(() => {
+      const r = document.querySelector("#sec-review");
+      const h = document.querySelector("#sec-hero");
+      return !!r && !!h && !!(r.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING);
+    }),
+    "home: Did you already do these? comes before the hero",
+  );
+  check((await page.locator(".hero [data-action=mark-done]").count()) === 1 && (await page.locator(".hero a.button").count()) === 1, "home: the hero has Mark done and Details");
+  check((await page.locator(".coming-up li.up").count()) <= 3 && (await page.locator(".coming-up li.up").count()) > 0, "home: Coming up lists up to 3 steps");
+  check((await page.locator("[data-target=sec-whenever]").count()) === 1, "home: Whenever it applies is one line with a link");
+  check(await fitsWidth(), "home fits the screen width");
+  const smallHome = await smallTargets(page);
+  check(smallHome.length === 0, `home: every control is at least 44px tall${smallHome.length ? `: ${smallHome.join("; ")}` : ""}`);
+  await axe(page, "the home screen");
+  const heroTitle = await page.locator("#sec-hero").textContent();
+  await page.click(".hero [data-action=mark-done]");
+  const n = (label: string) => Number(label.split(" ")[0]);
+  check(
+    n((await page.locator(".ring").getAttribute("aria-label")) ?? "") === n(ringBefore) + 1 && (await page.locator("#sec-hero").textContent()) !== heroTitle,
+    "home: Mark done counts the step and shows the next one",
+  );
+  check(await page.evaluate(() => document.activeElement?.id === "sec-hero"), "home: after Mark done, focus is on the new hero");
+  // The full list, from "All N steps".
+  await page.click(".all-steps [data-action=open-list]");
+  await page.waitForSelector(".checklist.list");
+  check(new URL(page.url()).hash === "#list", "the full list has its own address");
   check(!/overdue/i.test(await body()), "no OVERDUE anywhere");
   check(/Based on \d+ sources? · last checked/.test(await body()), "verification shown as a neutral label");
   check(await fitsWidth(), "the checklist fits the screen width");
@@ -163,6 +210,32 @@ async function flow(vp: { width: number; height: number }): Promise<void> {
   check((await page.locator("section[aria-labelledby=sec-long_running] #item-moia_ulpan").count()) === 1, "a 10-year window is under Open for a year or more");
   const ulpanWhen = (await page.locator("#item-moia_ulpan p.when").textContent()) ?? "";
   check(/ends [A-Z][a-z]{2} \d{4}/.test(ulpanWhen) && !/\d{3,} days/.test(ulpanWhen), "a far end date is shown as a month");
+  // A row expands in place, with its notes inside (the U1 disclosure fix).
+  const travel = page.locator("#item-travel_first_three_months");
+  check(!(await travel.locator(".row-more").isVisible()), "a row starts closed");
+  await travel.locator("[data-action=toggle-row]").click();
+  check(
+    (await travel.locator(".row-more").isVisible()) && (await travel.locator("[data-action=toggle-row]").getAttribute("aria-expanded")) === "true",
+    "tapping a row expands it in place",
+  );
+  const smallList = await smallTargets(page);
+  check(smallList.length === 0, `full list: every control is at least 44px tall${smallList.length ? `: ${smallList.join("; ")}` : ""}`);
+  // Chips jump to their section.
+  await page.click(".chips [data-target=sec-long_running]");
+  check(await page.evaluate(() => document.activeElement?.id === "sec-long_running"), "a chip jumps to its section");
+  // Show N more.
+  const more = page.locator("[data-action=show-more]").first();
+  if (await more.count()) {
+    const sec = (await more.getAttribute("data-section"))!;
+    const visible = () => page.locator(`section[aria-labelledby="${sec}"] li.item:visible`).count();
+    const before = await visible();
+    await more.click();
+    check((await visible()) > before, `Show N more shows the rest of the section (${before} -> ${await visible()})`);
+  }
+  // The details view: everything about the step, source notes collapsed.
+  await travel.locator(".row-links a").first().click();
+  await page.waitForSelector(".step-view");
+  check(new URL(page.url()).hash === "#step/travel_first_three_months", "Full details opens the step's own page");
   // Source notes start closed; the instructions come before them.
   const notes = page.locator("details.source-notes");
   check((await notes.count()) > 0 && (await page.locator("details.source-notes[open]").count()) === 0, "Source notes are collapsed");
@@ -178,8 +251,13 @@ async function flow(vp: { width: number; height: number }): Promise<void> {
     check(ratio >= 4.5, `${sel} has text contrast of at least 4.5:1 (${ratio.toFixed(2)})`);
   }
   await notes.first().locator("summary").click();
-  await axe(page, "the checklist with Source notes open");
+  await axe(page, "the details view with Source notes open");
   await notes.first().locator("summary").click();
+  check(await fitsWidth(), "the details view fits the screen width");
+  const smallStep = await smallTargets(page);
+  check(smallStep.length === 0, `details view: every control is at least 44px tall${smallStep.length ? `: ${smallStep.join("; ")}` : ""}`);
+  await page.goBack();
+  check(await shown(".checklist.list"), "Back from a step returns to the full list");
 
   const review = page.locator("section[aria-labelledby=sec-review] li.item");
   // Optional and information-only steps ask "Handled, or didn't need it?" instead (B1.1).
@@ -221,8 +299,6 @@ async function flow(vp: { width: number; height: number }): Promise<void> {
   check(reports.every((h) => !decodeURIComponent(h).includes(ARRIVAL)), "report links contain no answers");
   // The link only changes the hash; the About view is drawn by the hashchange handler, which runs
   // after the click returns. Wait for the view itself, never read the page straight after a click.
-  const shown = (selector: string, state: "visible" | "detached" = "visible") =>
-    page.waitForSelector(selector, { state, timeout: 5000 }).then(() => true, () => false);
   await page.click("footer.site-footer a[href='#about']");
   check(
     (await shown("section.about")) && new URL(page.url()).hash === "#about" &&
@@ -383,8 +459,8 @@ async function keyboardFlow(vp: { width: number; height: number }): Promise<void
     await page.keyboard.press("Enter");
     await page.waitForFunction((q) => document.querySelector("#question-form")?.getAttribute("data-q") !== q, qid);
   }
-  await page.waitForSelector(".checklist");
-  await onHeading("the checklist");
+  await page.waitForSelector(".checklist.home");
+  await onHeading("the home screen");
 
   // Answer "Did you do this?" with the keyboard: the page must not jump, and focus stays in the list.
   await tabTo("section[aria-labelledby=sec-review] [data-action=review-yes]");
@@ -396,15 +472,22 @@ async function keyboardFlow(vp: { width: number; height: number }): Promise<void
     inReview: !!document.activeElement?.closest("section[aria-labelledby=sec-review]"),
   }));
   check(Math.abs(after.y - before) < vp.height / 2, `keyboard: answering Yes keeps the page in place (moved ${after.y - before}px)`);
-  check(after.inReview && (await page.locator(`section.done-list [id="${yesItem}"]`).count()) === 1, "keyboard: after Yes, focus is on the next step to answer");
+  check(after.inReview && (await page.locator(`section[aria-labelledby=sec-review] [id="${yesItem}"]`).count()) === 0, "keyboard: after Yes, focus is on the next step to answer");
 
-  // Open a step's instructions, go back to its checkbox and mark it done.
-  const item = page.locator("li.item:has(input[data-action=toggle-done]):has(details:not(.source-notes):not(.verification))").first();
+  // The full list, from the home screen's "All N steps".
+  await tabTo(".all-steps [data-action=open-list]");
+  await press("Enter");
+  await page.waitForSelector(".checklist.list");
+  await onHeading("the full list");
+  check((await page.locator(`section.done-list [id="${yesItem}"]`).count()) === 1, "keyboard: the step answered Yes is in Done on the full list");
+
+  // Expand a row, go back to its checkbox and mark it done.
+  const item = page.locator("section.phase:not([aria-labelledby=sec-review]) li.item:has(input[data-action=toggle-done])").first();
   const itemId = (await item.getAttribute("id"))!;
   const taskId = itemId.slice("item-".length);
-  await tabTo(`[id="${itemId}"] details:not(.source-notes):not(.verification) > summary`);
+  await tabTo(`[id="${itemId}"] [data-action=toggle-row]`);
   await press("Enter");
-  check(await page.locator(`[id="${itemId}"] details:not(.source-notes):not(.verification)`).evaluate((d) => (d as HTMLDetailsElement).open), "keyboard: Enter opens a step's instructions");
+  check((await page.locator(`[id="${itemId}"] [data-action=toggle-row]`).getAttribute("aria-expanded")) === "true", "keyboard: Enter expands a row");
   await tabTo(`[id="done-${taskId}"]`, "Shift+Tab");
   const beforeDone = await page.evaluate(() => window.scrollY);
   await press("Space");

@@ -1,11 +1,12 @@
 // Browser entry: holds the state, saves it to localStorage, renders the screens from
 // src/app/render.ts and handles their buttons. Nothing is sent anywhere.
 
+import "@fontsource-variable/inter"; // bundled with the site: no request to a font service
 import content from "virtual:content";
 import type { AnswerValue } from "../src/content/types";
 import { localToday } from "../src/app/format";
 import { nextQuestion, previousQuestion, readAnswer, type FormValues } from "../src/app/questions";
-import { renderAbout, renderChecklist, renderQuestion, renderStart, type QuestionView } from "../src/app/render";
+import { renderAbout, renderChecklist, renderHome, renderQuestion, renderStart, renderStep, ROWS_SHOWN, type QuestionView } from "../src/app/render";
 import { cleanSite } from "../src/app/site";
 import {
   emptyState,
@@ -27,8 +28,17 @@ const app = document.getElementById("app")!;
 type Screen =
   | { name: "start" }
   | { name: "question"; id: string; view: QuestionView }
+  // U1: "checklist" is the "Next up" home; "list" the full list; "step" one step's details.
   | { name: "checklist" }
+  | { name: "list" }
+  | { name: "step"; id: string }
   | { name: "about"; back: Screen };
+
+/** Full-list rows expanded in place and sections showing all rows: this visit only, never stored. */
+const expanded = new Set<string>();
+const showAll = new Set<string>();
+/** A section to scroll to after the next render of the full list. */
+let jumpTo: string | null = null;
 
 function load(): AppState {
   try {
@@ -67,24 +77,49 @@ function render(opts: { newScreen: boolean; focus?: string } = { newScreen: true
         ? renderQuestion(content, state, today, content.questions.find((q) => q.id === (screen as { id: string }).id)!, screen.view)
         : screen.name === "about"
           ? renderAbout(content, site)
-          : renderChecklist(content, state, today, site);
+          : screen.name === "list"
+            ? renderChecklist(content, state, today, site, { expanded, showAll })
+            : screen.name === "step"
+              ? renderStep(content, state, today, screen.id, site)
+              : renderHome(content, state, today, site, { expanded, showAll });
   app.innerHTML = markup.value;
   if (opts.newScreen) {
     window.scrollTo(0, 0);
     (app.querySelector("h1") as HTMLElement | null)?.focus();
     document.title =
-      screen.name === "checklist" ? "Your checklist · Aliyah Navigator" : screen.name === "about" ? "About · Aliyah Navigator" : "Aliyah Navigator";
+      screen.name === "checklist"
+        ? "Next up · Aliyah Navigator"
+        : screen.name === "list"
+          ? "All steps · Aliyah Navigator"
+          : screen.name === "step"
+            ? `${(app.querySelector("h1")?.textContent ?? "Step").trim()} · Aliyah Navigator`
+            : screen.name === "about"
+              ? "About · Aliyah Navigator"
+              : "Aliyah Navigator";
   } else {
     for (const d of app.querySelectorAll("details")) if (open.has(detailsKey(d as HTMLDetailsElement))) (d as HTMLDetailsElement).open = true;
     window.scrollTo(0, scroll);
     if (opts.focus) (app.querySelector(opts.focus) as HTMLElement | null)?.focus();
+  }
+  if (jumpTo) {
+    const target = document.getElementById(jumpTo);
+    jumpTo = null;
+    if (target) {
+      target.scrollIntoView({ block: "start" });
+      target.focus({ preventScroll: true });
+    }
   }
 }
 
 /** The step's own control: its review button, its checkbox, or (if neither) its title. */
 function stepControl(liId: string): HTMLElement | null {
   const li = app.querySelector<HTMLElement>(`#${CSS.escape(liId)}`);
-  return li?.querySelector<HTMLElement>("button[data-action^='review-'], input[data-action='toggle-done']") ?? li?.querySelector<HTMLElement>("h3") ?? null;
+  return (
+    li?.querySelector<HTMLElement>("button[data-action^='review-'], input[data-action='toggle-done']") ??
+    li?.querySelector<HTMLElement>("[data-action='toggle-row']") ??
+    li?.querySelector<HTMLElement>("h3") ??
+    null
+  );
 }
 
 /** Where a step sits before a change: its list item, its neighbors and its section. */
@@ -142,7 +177,8 @@ function sectionHeading(key: string): HTMLElement | null {
 function keepFocus(place: StepPlace): void {
   const inPlace = (liId: string | null) => {
     const el = liId ? stepControl(liId) : null;
-    return el && !el.closest("details:not([open])") && sectionKey(el) === place.section ? el : null;
+    // A row hidden behind "Show N more" can't take focus.
+    return el && !el.closest("details:not([open])") && el.getClientRects().length > 0 && sectionKey(el) === place.section ? el : null;
   };
   const heading = [place.section, ...place.after, ...place.before]
     .map((k) => (k ? sectionHeading(k) : null))
@@ -151,7 +187,20 @@ function keepFocus(place: StepPlace): void {
   target?.focus({ preventScroll: true });
 }
 
+/** A screen's address (U1): the home has none, the full list #list, a step #step/<id>. */
+function hashOf(s: Screen): string {
+  return s.name === "list" ? "#list" : s.name === "step" ? `#step/${encodeURIComponent(s.id)}` : s.name === "about" ? "#about" : "";
+}
+
+/** Gives the browser's history an entry for the new screen, so Back returns to the one before. */
+function pushHash(next: Screen): void {
+  const h = hashOf(next);
+  if (location.hash === h || (!h && (location.hash === "" || location.hash === "#"))) return;
+  history.pushState(null, "", h || location.pathname + location.search);
+}
+
 function go(next: Screen): void {
+  pushHash(next);
   screen = next;
   if (next.name === "question") state = { ...state, currentQuestion: next.id };
   save();
@@ -264,6 +313,10 @@ app.addEventListener("change", (e) => {
     const place = stepPlace(el);
     state = el.checked ? markDone(state, id, today) : markNotDone(state, id);
     save();
+    if (screen.name === "step") {
+      render({ newScreen: false, focus: `#done-${CSS.escape(id)}` });
+      return;
+    }
     render({ newScreen: false });
     keepFocus(place);
   }
@@ -291,7 +344,36 @@ app.addEventListener("click", (e) => {
     case "show-checklist":
       go({ name: "checklist" });
       return;
+    case "open-list":
+      jumpTo = btn.dataset.target ?? null;
+      go({ name: "list" });
+      return;
+    case "jump": {
+      const target = document.getElementById(btn.dataset.target!);
+      target?.scrollIntoView({ block: "start" });
+      target?.focus({ preventScroll: true });
+      return;
+    }
+    case "toggle-row":
+      if (expanded.has(id!)) expanded.delete(id!);
+      else expanded.add(id!);
+      render({ newScreen: false, focus: `[data-action="toggle-row"][data-id="${CSS.escape(id!)}"]` });
+      return;
+    case "show-more": {
+      const sec = btn.dataset.section!;
+      showAll.add(sec);
+      // Focus the first row that was hidden, so the reader goes on from there.
+      render({ newScreen: false, focus: `section[aria-labelledby="${CSS.escape(sec)}"] li.item:nth-child(${ROWS_SHOWN + 1}) [data-action="toggle-row"]` });
+      return;
+    }
+    case "mark-done":
+      state = markDone(state, id!, today);
+      save();
+      render({ newScreen: false, focus: "#sec-hero" });
+      return;
     case "print":
+      // The printout is the full list, with every row open.
+      if (screen.name !== "list") go({ name: "list" });
       window.print();
       return;
     case "clear":
@@ -303,6 +385,9 @@ app.addEventListener("click", (e) => {
         }
         // Not go(): that would save the empty state again; nothing may stay stored.
         state = emptyState();
+        expanded.clear();
+        showAll.clear();
+        history.replaceState(null, "", location.pathname + location.search);
         screen = { name: "start" };
         render();
       }
@@ -372,7 +457,7 @@ app.addEventListener("click", (e) => {
 // lists stay closed (their one-line label is printed).
 let closedForPrint: HTMLDetailsElement[] = [];
 window.addEventListener("beforeprint", () => {
-  closedForPrint = [...app.querySelectorAll<HTMLDetailsElement>("details.more:not([open]), .done-list details:not([open])")];
+  closedForPrint = [...app.querySelectorAll<HTMLDetailsElement>(".done-list details:not([open])")];
   for (const d of closedForPrint) d.open = true;
 });
 window.addEventListener("afterprint", () => {
@@ -380,18 +465,23 @@ window.addEventListener("afterprint", () => {
   closedForPrint = [];
 });
 
-// The About page has its own address (#about), so it can be linked and the browser's Back works.
-// Other #fragments are in-page links (steps, documents) and leave the screen alone.
+// Screens have addresses (U1): #list, #step/<id> and #about, so links work and the browser's Back
+// returns to the screen before. Other #fragments are in-page links (documents) and leave the
+// screen alone.
 function syncHash(): void {
-  if (location.hash === "#about") {
-    if (screen.name !== "about") {
-      screen = { name: "about", back: screen };
-      render();
-    }
-  } else if (screen.name === "about") {
-    screen = screen.back;
-    render();
-  }
+  const h = location.hash;
+  let next: Screen | null = null;
+  if (h === "#about") next = screen.name === "about" ? null : { name: "about", back: screen };
+  else if (state.finished && h === "#list") next = { name: "list" };
+  else if (state.finished && h.startsWith("#step/")) next = { name: "step", id: decodeURIComponent(h.slice("#step/".length)) };
+  else if (h === "" || h === "#") {
+    if (screen.name === "about") next = screen.back;
+    else if (screen.name === "list" || screen.name === "step") next = { name: "checklist" };
+  } else if (screen.name === "about") next = screen.back;
+  if (!next) return;
+  if (next.name === screen.name && (next.name !== "step" || (screen as { id: string }).id === next.id)) return;
+  screen = next;
+  render();
 }
 window.addEventListener("hashchange", syncHash);
 

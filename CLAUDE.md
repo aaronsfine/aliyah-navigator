@@ -155,6 +155,7 @@ npm run staleness        # sources oldest first, flags (fetched 6+ months ago, n
 npm run fetch-rendered -- <url>   # render a JavaScript page headless into .fetch-cache/
 npm run dev              # the web app (Vite dev server); npm run build -> dist/, npm run preview
 npm run ui-smoke         # build, then drive the app in headless Chromium (fixed clock)
+npm run ui-screenshots   # build, save home / full list / expanded row PNGs for 3 personas to docs/ui/ (gitignored)
 npm run ui-personas      # build, open each personas/*.json checklist at 390x844 and 1280x900:
                          # fails on overflow, page errors, other-origin requests, TODO or
                          # internal ids/field names in the text, or an empty checklist
@@ -194,6 +195,11 @@ npm run ui-personas      # build, open each personas/*.json checklist at 390x844
 - "Clear my data" must not save again afterwards. Stored state is re-checked against the content
   on every load (`parseState`); never trust it.
 - A passed window is never shown as overdue (see `src/app/plan.ts`); every item is in one section.
+- U1 screens: `checklist` is the "Next up" home (`renderHome`, `src/app/home.ts`), `#list` the full
+  list (`renderChecklist`, compact rows that expand in place), `#step/<id>` the details view
+  (`renderStep`: everything a step has). Styles use only the tokens in `web/tokens.css`; controls
+  are 44px touch targets (ui-smoke measures them). Inter is bundled (`@fontsource-variable/inter`),
+  never loaded from another site.
 - "Whenever it applies" steps always stay in their own section: never passed, overdue, urgent or
   done, and no checkbox (`src/app/plan.ts`, `itemCard`).
 - Passed Optional and `information_only` steps ask "Handled, or didn't need it?"; "mark all" marks

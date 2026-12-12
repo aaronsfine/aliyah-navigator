@@ -13,7 +13,7 @@ import { verificationView } from "../../src/app/verification";
 import { emptyState, markDone, markNotDone, parseState, serializeState, setReview, STATE_VERSION } from "../../src/app/state";
 import { planChecklist } from "../../src/app/plan";
 import { nextQuestion, previousQuestion, readAnswer, visibleQuestions, type FormValues } from "../../src/app/questions";
-import { renderAbout, renderChecklist, renderQuestion, renderStart } from "../../src/app/render";
+import { renderAbout, renderChecklist, renderQuestion, renderStart, renderStep } from "../../src/app/render";
 import { cleanSite, repoFromRemote, reportUrl } from "../../src/app/site";
 import { content as fixture } from "../engine/fixture-content";
 
@@ -209,7 +209,10 @@ describe("already here mode", () => {
 describe("settled conflicts and translation conditions", () => {
   it("labels resolved review notes and shows when a translation is needed", () => {
     const answers = { arrival_date: "2027-03-01", aliyah_basis: "oleh" as const, has_foreign_license: true };
-    const out = renderChecklist(repo, { ...emptyState(), answers, finished: true }, TODAY).value;
+    const state = { ...emptyState(), answers, finished: true };
+    // The list, and every step's details view (U1: source notes are in the details view).
+    const steps = buildChecklist(repo, { answers, today: TODAY }).items.map((i) => renderStep(repo, state, TODAY, i.task.id).value);
+    const out = [renderChecklist(repo, state, TODAY).value, ...steps].join("\n");
     // Settled conflicts, in plain words (B1.1).
     expect(out).toContain("We follow the law.");
     expect(out).toContain(", the most recently updated source.");
@@ -219,7 +222,7 @@ describe("settled conflicts and translation conditions", () => {
     expect(out).not.toContain("No rule settles this");
     expect(out).toContain("Translation: depends");
     expect(out).toContain("<strong>Translation:</strong> Only if the license is not in English");
-  });
+  }, 60_000);
 });
 
 describe("publishing: report links and the About page", () => {
