@@ -15,6 +15,7 @@ exports[`repository personas > couple_2023: checklist snapshot 1`] = `
   "review | work_license_speech_therapist | maybe | long_running",
   "review | work_teacher_seniority_recognition | maybe | long_running",
   "review | work_teaching_license | maybe | long_running",
+  "review | apply_for_aliyah | applies | before_arrival",
   "review | banking_transfer_funds_from_abroad | maybe | first_week",
   "review | health_bring_medications | applies | first_week",
   "review | biometric_teudat_zehut | maybe | first_month",
@@ -77,6 +78,7 @@ exports[`repository personas > couple_2023: checklist snapshot 1`] = `
 
 exports[`repository personas > family: checklist snapshot 1`] = `
 [
+  "now | apply_for_aliyah | applies | before_arrival",
   "now | customs_plan_household_shipment | applies | before_arrival",
   "before_arrival | edu_register_next_year | applies | before_arrival",
   "first_week | banking_transfer_funds_from_abroad | applies | first_week",
@@ -138,6 +140,7 @@ exports[`repository personas > family: checklist snapshot 1`] = `
 
 exports[`repository personas > licensed_professions_2026: checklist snapshot 1`] = `
 [
+  "review | apply_for_aliyah | applies | before_arrival",
   "review | banking_transfer_funds_from_abroad | maybe | first_week",
   "review | health_bring_medications | applies | first_week",
   "review | biometric_teudat_zehut | applies | first_month",
@@ -190,6 +193,7 @@ exports[`repository personas > licensed_professions_2026: checklist snapshot 1`]
 
 exports[`repository personas > minimal: checklist snapshot 1`] = `
 [
+  "before_arrival | apply_for_aliyah | maybe | before_arrival",
   "before_arrival | customs_plan_household_shipment | maybe | before_arrival",
   "first_week | banking_transfer_funds_from_abroad | maybe | first_week",
   "first_week | health_bring_medications | maybe | first_week",
@@ -296,6 +300,7 @@ exports[`repository personas > minimal: checklist snapshot 1`] = `
 
 exports[`repository personas > retiree: checklist snapshot 1`] = `
 [
+  "now | apply_for_aliyah | maybe | before_arrival",
   "now | customs_plan_household_shipment | applies | before_arrival",
   "first_week | banking_transfer_funds_from_abroad | applies | first_week",
   "first_week | health_bring_medications | applies | first_week",
@@ -365,6 +370,7 @@ exports[`repository personas > retiree: checklist snapshot 1`] = `
 
 exports[`repository personas > self_employed: checklist snapshot 1`] = `
 [
+  "before_arrival | apply_for_aliyah | maybe | before_arrival",
   "first_week | banking_transfer_funds_from_abroad | maybe | first_week",
   "first_week | health_bring_medications | maybe | first_week",
   "first_week | banking_open_account | maybe | first_week",
@@ -441,6 +447,7 @@ exports[`repository personas > self_employed: checklist snapshot 1`] = `
 
 exports[`repository personas > single_adult: checklist snapshot 1`] = `
 [
+  "now | apply_for_aliyah | maybe | before_arrival",
   "first_week | banking_transfer_funds_from_abroad | maybe | first_week",
   "first_week | health_bring_medications | applies | first_week",
   "first_week | banking_open_account | applies | first_week",
@@ -511,6 +518,7 @@ exports[`repository personas > single_adult: checklist snapshot 1`] = `
 
 exports[`repository personas > student: checklist snapshot 1`] = `
 [
+  "now | apply_for_aliyah | maybe | before_arrival",
   "first_week | banking_transfer_funds_from_abroad | maybe | first_week",
   "first_week | health_bring_medications | applies | first_week",
   "first_week | banking_open_account | applies | first_week",
@@ -587,6 +595,7 @@ exports[`repository personas > teacher_english_2023: checklist snapshot 1`] = `
 [
   "review | work_teacher_seniority_recognition | applies | long_running",
   "review | work_teaching_license | applies | long_running",
+  "review | apply_for_aliyah | applies | before_arrival",
   "review | banking_transfer_funds_from_abroad | maybe | first_week",
   "review | health_bring_medications | applies | first_week",
   "review | biometric_teudat_zehut | applies | first_month",

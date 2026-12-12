@@ -941,6 +941,18 @@ the same day. Affects `housing_arnona_oleh_discount`, `housing_mortgage_eligibil
 - Affects: `work_license_investment_adviser`; the question option is still grouped under the
   Ministry of Finance (owner question in `docs/blockers.md`).
 
+## Before aliyah (pre1/aliyah-application.md)
+
+### PRE-1. Who handles applicants from the UK [PRE1]
+- Values: NBN with the Jewish Agency (the owner's brief for PRE1) vs the Jewish Agency only (NBN's
+  application page, 2023: its application is for North America; UK applicants go to the Jewish
+  Agency).
+- Shown: NBN's page (UK and other countries through the Jewish Agency). Owner to confirm.
+- Affects: `apply_for_aliyah`.
+
+Not a conflict: translation of civil certificates differs by procedure (NBN for the application
+from abroad; the Population Authority in Israel). `apply_for_aliyah` says the two can differ.
+
 ## Per-organization differences (not conflicts)
 
 Per owner decision, each organization's own rule is recorded for that organization and no winner is

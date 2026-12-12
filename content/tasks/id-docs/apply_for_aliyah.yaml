@@ -1,0 +1,159 @@
+# Source notes: docs/research/pre1/aliyah-application.md (F1-F7). Owner decision 2026-12-12
+# (docs/blockers.md, Resolved): one light pre-aliyah step that links to NBN / the Jewish Agency,
+# names the main stages briefly and lists the documents, without repeating their process.
+id: apply_for_aliyah
+title: { en: "Before you move: apply for aliyah through Nefesh B'Nefesh or the Jewish Agency" }
+category: id-docs
+summary:
+  en: "If you make aliyah from abroad, you apply before you move. From the US or Canada, you apply through Nefesh B'Nefesh (NBN), whose online application is a joint one with the Jewish Agency. From the UK and other countries, you apply through the Jewish Agency. They check your eligibility and guide you through each stage, so follow their instructions. This step lists the documents to start gathering."
+steps:
+  - en: "Open your aliyah file. From the US or Canada, fill in NBN's online aliyah application at nbn.org.il; NBN assigns you an aliyah advisor. From the UK or another country, open a file with the Jewish Agency (its online questionnaire at jewishagency.org, or its office in your country); an account manager contacts you. The Ministry of Aliyah's guide adds that in former Soviet Union countries, eligibility and the visa are handled by Nativ."
+  - en: "Upload copies of your documents for each family member making aliyah, and keep the originals: a passport (NBN says valid for at least a year after your aliyah date); a long-form birth certificate showing both parents' names; your marriage, divorce or a late spouse's death certificate if relevant; proof that you are Jewish or eligible under the Law of Return (usually a recent letter from a rabbi, or conversion documents); and a criminal background check. Birth, marital status and name-change certificates and the background check need an apostille."
+  - en: "NBN's application also has its own forms, including a personal status affidavit from each adult 18 or older (not needed if you already have an Israeli ID number, a Teudat Zehut number). The background check and the affidavit are only accepted for 6 months, so don't get them too early."
+  - en: "The main stages after that: an interview with a Jewish Agency representative, where you show the originals; an approval email from the Jewish Agency; then, unless you have an Israeli passport, an aliyah visa from the Israeli consulate, and your flight. The Jewish Agency says the whole process usually takes 3 to 6 months, depending on how quickly you supply the documents."
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    # Aliyah from within Israel goes to the Population Authority instead (change_status_in_israel).
+    - { "==": [{ var: status_in_israel }, false] }
+priority: important
+timing:
+  # NBN: start the paperwork 8-10 months before the planned aliyah date. The window ends a month
+  # before arrival: NBN advises applying for the aliyah visa (the last stage) 1-2 months before departure.
+  anchor: arrival
+  offset_days: { from: -300, to: -30 }
+  hard_deadline: false
+requires: []
+documents: [doc_law_of_return_proof, doc_foreign_birth_certificate, doc_foreign_marriage_certificate, doc_police_background_check]
+where:
+  office: { en: "Nefesh B'Nefesh (from the US and Canada; nbn.org.il) or the Jewish Agency (from the UK and other countries), or Nativ (former Soviet Union countries)" }
+  online_url: "https://www.jewishagency.org/aliyah/"
+notes_if:
+  - when: { in: [{ var: aliyah_basis }, [ezrach_oleh, katin_chozer]] }
+    text:
+      en: "As an Israeli citizen you don't need an aliyah visa, and you enter and leave Israel on an Israeli passport. NBN says you should still apply before you move: the Jewish Agency and the Ministry of Aliyah review your documents and decide your status for benefits. NBN says citizens don't make aliyah under the Law of Return, so some documents in the list may not apply to you: ask your NBN advisor or the Jewish Agency which ones you need."
+  - when: { in: [{ var: aliyah_basis }, [ezrach_oleh, katin_chozer]] }
+    text:
+      en: "The Ministry of Aliyah's guide likewise advises an ezrach oleh or katin chozer to contact the Jewish Agency in their country (or its Global Center where it has no office) and supply the documents, as an oleh does."
+  - when: true
+    text:
+      en: "Translations for the application: NBN says certificates in English, French, Russian or Hebrew usually need no translation, and others need a notarized translation into English or Hebrew. The translation notes on the documents below come from the rules of offices in Israel; for your application, follow what NBN or the Jewish Agency asks."
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: nbn_step_by_step
+    url: "https://www.nbn.org.il/the-aliyah-process-step-by-step-overview/"
+    title: "The Aliyah Process: Step by Step Overview"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2025-11-23
+    fetched: 2026-12-12
+  - id: nbn_documents_you_need
+    url: "https://www.nbn.org.il/documents-you-need/"
+    title: "Documents You Need"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2025-07-29
+    fetched: 2026-12-12
+  - id: nbn_aliyah_application
+    url: "https://www.nbn.org.il/aliyah-application/"
+    title: "Aliyah Application"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2023-08-29
+    fetched: 2026-12-12
+  - id: nbn_apostilles
+    url: "https://www.nbn.org.il/making-aliyah/the-aliyah-process/apostilles-authentication-of-documents/"
+    title: "Apostilles & Authentication of Documents"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-09-17
+    fetched: 2026-12-12
+  - id: nbn_ezrach_oleh
+    url: "https://www.nbn.org.il/making-aliyah/the-aliyah-process/making-aliyah-as-an-ezrach-oleh/"
+    title: "Making Aliyah as an Ezrach Oleh"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-07-12
+    fetched: 2026-12-12
+  - id: nbn_katin_chozer
+    url: "https://www.nbn.org.il/making-aliyah/the-aliyah-process/making-aliyah-as-a-katin-chozer/"
+    title: "Making Aliyah as a Katin Chozer"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-06-30
+    fetched: 2026-12-12
+  - id: ja_aliyah_he
+    url: "https://www.jewishagency.org/il/aliyah/"
+    title: "עלייה לישראל"
+    publisher: jewish_agency
+    kind: organization
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+    translation_url: "https://www.jewishagency.org/aliyah/"
+  - id: ja_aliyah_en
+    url: "https://www.jewishagency.org/aliyah/"
+    title: "Aliyah"
+    publisher: jewish_agency
+    kind: organization
+    language: en
+    last_updated: null
+    fetched: 2026-12-12
+    translation_url: "https://www.jewishagency.org/il/aliyah/"
+  - id: moia_guide_new_immigrant_2023
+    # 9th edition (2023). The content owner downloaded the PDF from gov.il in his own browser
+    # (.fetch-cache/g1/moia-guide-2023.txt); read for this item on 2026-12-12 (appendix on status
+    # types, "the aliyah process", and the ezrach oleh note; the documents list for the flight).
+    url: "https://www.gov.il/BlobFolder/generalpage/information_olim_tuota/he/guide-for-the-new-immigrant-HE.PDF"
+    title: "Guide for the New Immigrant, 9th edition, 2023 (Ministry of Aliyah and Integration, Hebrew)"
+    publisher: gov_aliyah
+    kind: official
+    language: he
+    last_updated: 2023-11-08
+    fetched: 2026-12-12
+fact_sources:
+  applies_if: [moia_guide_new_immigrant_2023, ja_aliyah_he, ja_aliyah_en, nbn_step_by_step, nbn_ezrach_oleh, nbn_katin_chozer]
+  timing: [nbn_step_by_step, nbn_aliyah_application, ja_aliyah_he, ja_aliyah_en]
+  steps: [nbn_step_by_step, nbn_documents_you_need, nbn_aliyah_application, nbn_apostilles, ja_aliyah_he, ja_aliyah_en, moia_guide_new_immigrant_2023]
+  documents: [nbn_documents_you_need, ja_aliyah_he, ja_aliyah_en, moia_guide_new_immigrant_2023]
+  where: [nbn_aliyah_application, nbn_step_by_step, ja_aliyah_he, ja_aliyah_en, moia_guide_new_immigrant_2023]
+  notes_if: [nbn_ezrach_oleh, nbn_katin_chozer, moia_guide_new_immigrant_2023, nbn_documents_you_need, nbn_step_by_step]
+notes_for_review:
+  - fact: notes_if
+    issue: "single source (NBN): which certificates need no translation for the application from abroad. The reused documents (doc_foreign_birth_certificate, doc_foreign_marriage_certificate) follow the Population Authority's rules in Israel, which differ; the note tells the reader the two can differ"
+    values:
+      - { value: "English, French, Russian or Hebrew usually need no translation; others a notarized translation into English or Hebrew", source: nbn_documents_you_need }
+  - fact: timing
+    issue: "no source gives a deadline. The window opens 10 months before arrival (NBN overview: start the paperwork 8-10 months before the planned aliyah date; NBN's application page says 6-8 months, an older page from the same publisher) and ends a month before arrival (NBN: apply for the visa 1-2 months before departure). The Jewish Agency gives a typical duration of 3 to 6 months, not a conflict"
+    values:
+      - { value: "start 8-10 months before the planned aliyah date; visa 1-2 months before departure", source: nbn_step_by_step }
+      - { value: "apply 6-8 months ahead", source: nbn_aliyah_application }
+      - { value: "the process usually takes 3 to 6 months", source: ja_aliyah_he }
+  - fact: where
+    issue: "the split (NBN for the US and Canada, the Jewish Agency for the UK) rests on NBN's application page (last updated 2023) and its overview, which speaks of aliyah from North America; the Ministry of Aliyah's 2023 guide says only 'North America: NBN' and 'former Soviet Union: Nativ'. The owner's brief said NBN for North America and the UK: NBN's own page sends UK applicants to the Jewish Agency"
+    values:
+      - { value: "NBN application is for North America; UK applicants contact the Jewish Agency", source: nbn_aliyah_application }
+      - { value: "North America: NBN; former Soviet Union: Nativ; elsewhere: the Jewish Agency's office or Global Center", source: moia_guide_new_immigrant_2023 }
+  - fact: steps
+    issue: "the passport valid for a year after aliyah, the affidavit (and its exception for those with a Teudat Zehut number), and the 6-month validity of the affidavit are NBN only. The 6-month limit on the background check is NBN ('valid for 6 months') and the Ministry of Aliyah's 2023 guide ('issued in the last half year'), which agree; the guide's 6-month rule on a current personal-status document is for the documents brought on the flight"
+    values:
+      - { value: "passport valid for at least one year from the aliyah date", source: nbn_documents_you_need }
+      - { value: "personal status affidavit for 18+, valid 6 months from authentication and on the aliyah day", source: nbn_documents_you_need }
+      - { value: "background check valid for 6 months", source: nbn_step_by_step }
+      - { value: "background check issued in the last half year", source: moia_guide_new_immigrant_2023 }
+  - fact: steps
+    issue: "the stages (file, documents, interview with originals, approval email, visa, flight) agree between NBN and the Jewish Agency (Hebrew and English), but both are organizations; the Ministry of Aliyah's 2023 guide confirms only that the Jewish Agency checks eligibility and recommends the visa to the consulate. The Population Authority's page on the aliyah visa (gov.il) is unfetchable"
+  - fact: documents
+    issue: "the reused documents' translation rules come from procedures in Israel. For the application from abroad, NBN says documents in English, French, Russian or Hebrew generally need no translation (sometimes they do), and others need a notarized translation into English or Hebrew. doc_foreign_birth_certificate, doc_foreign_marriage_certificate and doc_law_of_return_proof should be updated with this (see the research note's integration notes)"
+    values:
+      - { value: "English, French, Russian, Hebrew generally no translation; others notarized into English or Hebrew", source: nbn_documents_you_need }
+  - fact: notes_if
+    issue: "no aliyah visa for citizens and the review of documents by the Jewish Agency and the Ministry of Aliyah are NBN only (two pages, one publisher); the guide (pp. 99-103) gives the advice to contact the Jewish Agency for both the ezrach oleh and the katin chozer. 'Some documents may not apply to citizens' is our conclusion from NBN saying citizens don't make aliyah under the Law of Return; the reader is told to ask"

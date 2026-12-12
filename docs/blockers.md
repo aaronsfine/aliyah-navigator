@@ -63,6 +63,19 @@ go on. Each stands until the owner confirms or changes it.
   "whenever it applies" step, so there is no date to order against.
 - **Category:** `emergency_numbers_and_alerts` stays under health; no new category for one task.
 
+### PRE1 decisions: provisional answers (2026-12-12, for the owner's review)
+
+- **UK applicants (PRE-1):** shown as going through the Jewish Agency, as NBN's application page
+  says (the brief had grouped the UK with NBN). Confirm.
+- **Personal status affidavit:** named in the steps, not a document of its own (whether it needs
+  an apostille is not settled).
+- **Translations:** the reused documents keep the Population Authority's rules for use in Israel;
+  `apply_for_aliyah` adds NBN's rule for the application and says the two can differ.
+- **Window:** 300 to 30 days before arrival (NBN: start 8-10 months before; apply for the visa
+  1-2 months before departure).
+- **Citizens (ezrach oleh, katin chozer):** the document list stays, with a note that some may not
+  apply and to ask NBN or the Jewish Agency.
+
 ## Blocked items
 
 None.

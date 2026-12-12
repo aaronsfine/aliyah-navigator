@@ -45,8 +45,9 @@ months.
   - F3 [timing] NBN: begin the paperwork 8-10 months before the estimated aliyah date. Jewish Agency:
     from opening the file to the flight usually takes 3-6 months, depending mostly on supplying the
     documents. | sources: S1; S7, S8. Not a conflict (a recommendation and a typical duration). No
-    deadline in any source. Window -300 to -90 days: the start is NBN's 10 months; the end is our
-    reading of the Jewish Agency's 3 months.
+    deadline in any source. Window -300 to -30 days: the start is NBN's 10 months; the end (after review)
+    follows NBN's advice to apply for the visa 1-2 months before departure. NBN's application page
+    (2023) says 6-8 months ahead.
   - F4 [steps] Stages. NBN: application on nbn.org.il, then an NBN aliyah advisor is assigned; upload
     documents for each family member; NBN notifies the Jewish Agency, which decides whether to invite
     you to an interview with a shaliach, where originals are shown and returned; approval ("Mazal
@@ -97,10 +98,10 @@ months.
     application; documentation requirements through NBN / the Jewish Agency are unchanged. | sources:
     S5, S6 (one publisher). The 2023 guide (S9, pp. 99-100) says an ezrach oleh is handled before
     aliyah like an oleh, so should contact the Jewish Agency in their country (or its Global Center)
-    and supply the documents. Nothing found for the katin chozer in the guide.
+    and supply the documents. The guide (pp. 102-103) gives the katin chozer the same advice: before aliyah they are handled like an oleh, so contact the Jewish Agency (or its Global Center) and supply the documents (added after review).
 - Agreement: F1, F4: NBN + Jewish Agency + (partly) the Ministry of Aliyah guide. F2: NBN only (UK
   split). F3: no deadline; window is ours. F5: core documents NBN + Jewish Agency; the detail is NBN
-  only. F6: apostille NBN + guide; translation NBN only. F7: NBN only for the katin chozer; NBN +
+  only. F6: apostille NBN + guide; translation NBN only. F7: NBN + guide for the katin chozer too (after review); NBN +
   guide for the ezrach oleh.
 - Problems: no law text or Hebrew official page (other than the 2023 guide, older than the rest);
   the gov.il pages on the aliyah visa could not be fetched; organizations' process details can change
@@ -206,8 +207,8 @@ residence; it is stated in the text rather than asked.
 
 ## Integration notes for the main session
 
-- Task id: `apply_for_aliyah` (`content/tasks/id-docs/apply_for_aliyah.yaml`), unverified, 6 open
-  notes. `npm run validate`: OK, no errors. Window -300 to -90 days from arrival, not a hard
+- Task id: `apply_for_aliyah` (`content/tasks/id-docs/apply_for_aliyah.yaml`), unverified, 7 open
+  notes. `npm run validate`: OK, no errors. Window -300 to -30 days (after review: NBN's visa advice, 1-2 months before departure) from arrival, not a hard
   deadline; priority important. `where.online_url` is the Jewish Agency's English aliyah page (it
   serves every country); NBN's application is named in the steps as nbn.org.il.
 - Documents reused: `doc_law_of_return_proof`, `doc_foreign_birth_certificate`,

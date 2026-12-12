@@ -282,7 +282,7 @@ Hebrew for children at school is under section 11.
 
 | Topic | G | N | K | Coverage | R | C | A | Score |
 |---|---|---|---|---|---|---|---|---|
-| The aliyah application: documents, interview, approval, visa | 58 | step-by-step overview (6 steps); `step-by-step-overview-planning-your-aliyah`, `documents-required-guided`, `apostilles-authentication-of-documents` | הסוכנות היהודית | none (the checklist starts at the move; owner question) | 3 | 3 | 3 | 9 |
+| The aliyah application: documents, interview, approval, visa | 58 | step-by-step overview (6 steps); `step-by-step-overview-planning-your-aliyah`, `documents-required-guided`, `apostilles-authentication-of-documents` | הסוכנות היהודית | full: `apply_for_aliyah` (PRE1; light, links to NBN and the Jewish Agency) | 3 | 3 | 3 | 9 |
 | Documents to bring on the flight | - | `documentation-to-bring-on-aliyah-flight` | - | partial: the foreign documents in `content/documents/` (birth and marriage certificates, degrees) | 3 | 3 | 1 | 7 |
 | Flights and luggage | - | flights-and-logistics (5 pages) | - | none | 3 | 1 | 1 | 5 |
 | Pilot trip; budgeting and financial planning | - | `planning-a-pilot-trip`, `budgeting-for-aliyah` (2 pages), `the-abcs-of-aliyah-financial-planning` | - | none (advice, not a step) | 3 | 1 | 1 | 5 |
@@ -298,7 +298,8 @@ Hebrew for children at school is under section 11.
 ## Summary
 
 - 156 topics in 21 life areas. Coverage: 52 full, 21 partial, 83 none (as built in G1; H1,
-  2026-12-12, then covered its five topics: 57 full, 20 partial, 79 none). Every "full" topic is
+  2026-12-12, then covered its five topics, and PRE1 the aliyah application: 58 full, 20 partial,
+  78 none). Every "full" topic is
   still an `unverified` draft.
 - Uncovered or partly covered topics scoring 6 or more:
 

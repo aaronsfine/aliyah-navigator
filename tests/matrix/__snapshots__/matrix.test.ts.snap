@@ -5,6 +5,7 @@ exports[`pairwise persona matrix > set 01: checklist snapshot 1`] = `[]`;
 exports[`pairwise persona matrix > set 02: checklist snapshot 1`] = `
 [
   "review | work_license_psychologist | maybe | long_running",
+  "review | apply_for_aliyah | maybe | before_arrival",
   "review | banking_transfer_funds_from_abroad | maybe | first_week",
   "review | health_bring_medications | applies | first_week",
   "review | biometric_teudat_zehut | applies | first_month",
@@ -146,6 +147,7 @@ exports[`pairwise persona matrix > set 03: checklist snapshot 1`] = `
 exports[`pairwise persona matrix > set 04: checklist snapshot 1`] = `
 [
   "review | customs_plan_household_shipment | maybe | before_arrival",
+  "now | apply_for_aliyah | maybe | before_arrival",
   "now | health_bring_medications | maybe | first_week",
   "first_week | banking_open_account | maybe | first_week",
   "first_week | emergency_numbers_and_alerts | maybe | first_week",
@@ -254,6 +256,7 @@ exports[`pairwise persona matrix > set 05: checklist snapshot 1`] = `
 
 exports[`pairwise persona matrix > set 06: checklist snapshot 1`] = `
 [
+  "review | apply_for_aliyah | maybe | before_arrival",
   "review | customs_plan_household_shipment | maybe | before_arrival",
   "review | banking_transfer_funds_from_abroad | maybe | first_week",
   "review | health_bring_medications | applies | first_week",
@@ -307,6 +310,7 @@ exports[`pairwise persona matrix > set 06: checklist snapshot 1`] = `
 
 exports[`pairwise persona matrix > set 07: checklist snapshot 1`] = `
 [
+  "review | apply_for_aliyah | maybe | before_arrival",
   "review | edu_register_next_year | maybe | before_arrival",
   "review | customs_plan_household_shipment | maybe | before_arrival",
   "review | health_bring_medications | maybe | first_week",
@@ -403,6 +407,7 @@ exports[`pairwise persona matrix > set 08: checklist snapshot 1`] = `
 
 exports[`pairwise persona matrix > set 09: checklist snapshot 1`] = `
 [
+  "now | apply_for_aliyah | applies | before_arrival",
   "now | banking_transfer_funds_from_abroad | maybe | first_week",
   "now | health_bring_medications | applies | first_week",
   "first_week | banking_open_account | applies | first_week",
@@ -536,6 +541,7 @@ exports[`pairwise persona matrix > set 12: checklist snapshot 1`] = `
 exports[`pairwise persona matrix > set 13: checklist snapshot 1`] = `
 [
   "review | work_license_general | applies | long_running",
+  "review | apply_for_aliyah | maybe | before_arrival",
   "review | edu_register_next_year | applies | before_arrival",
   "review | customs_plan_household_shipment | applies | before_arrival",
   "review | banking_transfer_funds_from_abroad | applies | first_week",
@@ -604,6 +610,7 @@ exports[`pairwise persona matrix > set 13: checklist snapshot 1`] = `
 exports[`pairwise persona matrix > set 14: checklist snapshot 1`] = `
 [
   "review | work_license_psychologist | maybe | long_running",
+  "review | apply_for_aliyah | maybe | before_arrival",
   "review | customs_plan_household_shipment | maybe | before_arrival",
   "review | health_bring_medications | maybe | first_week",
   "review | biometric_teudat_zehut | maybe | first_month",
@@ -728,6 +735,7 @@ exports[`pairwise persona matrix > set 16: checklist snapshot 1`] = `[]`;
 
 exports[`pairwise persona matrix > set 17: checklist snapshot 1`] = `
 [
+  "review | apply_for_aliyah | maybe | before_arrival",
   "review | customs_plan_household_shipment | maybe | before_arrival",
   "review | banking_transfer_funds_from_abroad | maybe | first_week",
   "review | health_bring_medications | applies | first_week",
@@ -842,6 +850,7 @@ exports[`pairwise persona matrix > set 18: checklist snapshot 1`] = `
 
 exports[`pairwise persona matrix > set 19: checklist snapshot 1`] = `
 [
+  "now | apply_for_aliyah | maybe | before_arrival",
   "now | banking_transfer_funds_from_abroad | maybe | first_week",
   "now | health_bring_medications | maybe | first_week",
   "first_week | banking_open_account | maybe | first_week",
@@ -902,6 +911,7 @@ exports[`pairwise persona matrix > set 19: checklist snapshot 1`] = `
 
 exports[`pairwise persona matrix > set 20: checklist snapshot 1`] = `
 [
+  "before_arrival | apply_for_aliyah | maybe | before_arrival",
   "before_arrival | customs_plan_household_shipment | applies | before_arrival",
   "first_week | banking_transfer_funds_from_abroad | maybe | first_week",
   "first_week | health_bring_medications | applies | first_week",
@@ -962,6 +972,7 @@ exports[`pairwise persona matrix > set 20: checklist snapshot 1`] = `
 
 exports[`pairwise persona matrix > set 21: checklist snapshot 1`] = `
 [
+  "review | apply_for_aliyah | applies | before_arrival",
   "review | customs_plan_household_shipment | maybe | before_arrival",
   "review | banking_transfer_funds_from_abroad | maybe | first_week",
   "review | health_bring_medications | applies | first_week",
@@ -1067,6 +1078,7 @@ exports[`pairwise persona matrix > set 22: checklist snapshot 1`] = `
 
 exports[`pairwise persona matrix > set 23: checklist snapshot 1`] = `
 [
+  "review | apply_for_aliyah | applies | before_arrival",
   "review | edu_register_next_year | applies | before_arrival",
   "review | customs_plan_household_shipment | applies | before_arrival",
   "review | banking_transfer_funds_from_abroad | applies | first_week",
@@ -1117,6 +1129,7 @@ exports[`pairwise persona matrix > set 24: checklist snapshot 1`] = `
 [
   "review | customs_plan_household_shipment | maybe | before_arrival",
   "now | work_license_psychologist | maybe | long_running",
+  "now | apply_for_aliyah | maybe | before_arrival",
   "now | health_bring_medications | applies | first_week",
   "first_week | banking_open_account | applies | first_week",
   "first_week | emergency_numbers_and_alerts | applies | first_week",
@@ -1192,6 +1205,7 @@ exports[`pairwise persona matrix > set 24: checklist snapshot 1`] = `
 
 exports[`pairwise persona matrix > set 25: checklist snapshot 1`] = `
 [
+  "review | apply_for_aliyah | maybe | before_arrival",
   "review | customs_plan_household_shipment | maybe | before_arrival",
   "review | banking_transfer_funds_from_abroad | applies | first_week",
   "review | health_bring_medications | applies | first_week",
@@ -1248,6 +1262,7 @@ exports[`pairwise persona matrix > set 25: checklist snapshot 1`] = `
 exports[`pairwise persona matrix > set 26: checklist snapshot 1`] = `
 [
   "review | customs_plan_household_shipment | maybe | before_arrival",
+  "now | apply_for_aliyah | applies | before_arrival",
   "now | health_bring_medications | applies | first_week",
   "first_week | banking_open_account | applies | first_week",
   "first_week | emergency_numbers_and_alerts | applies | first_week",
@@ -1303,6 +1318,7 @@ exports[`pairwise persona matrix > set 26: checklist snapshot 1`] = `
 
 exports[`pairwise persona matrix > set 27: checklist snapshot 1`] = `
 [
+  "now | apply_for_aliyah | applies | before_arrival",
   "before_arrival | edu_register_next_year | maybe | before_arrival",
   "before_arrival | customs_plan_household_shipment | applies | before_arrival",
   "first_week | health_bring_medications | applies | first_week",
@@ -1432,6 +1448,7 @@ exports[`pairwise persona matrix > set 29: checklist snapshot 1`] = `
 
 exports[`pairwise persona matrix > set 30: checklist snapshot 1`] = `
 [
+  "now | apply_for_aliyah | maybe | before_arrival",
   "before_arrival | customs_plan_household_shipment | maybe | before_arrival",
   "first_week | banking_transfer_funds_from_abroad | maybe | first_week",
   "first_week | health_bring_medications | applies | first_week",
@@ -1479,6 +1496,7 @@ exports[`pairwise persona matrix > set 30: checklist snapshot 1`] = `
 
 exports[`pairwise persona matrix > set 31: checklist snapshot 1`] = `
 [
+  "before_arrival | apply_for_aliyah | applies | before_arrival",
   "before_arrival | customs_plan_household_shipment | maybe | before_arrival",
   "first_week | health_bring_medications | applies | first_week",
   "first_week | banking_open_account | applies | first_week",
@@ -1521,6 +1539,7 @@ exports[`pairwise persona matrix > set 32: checklist snapshot 1`] = `[]`;
 
 exports[`pairwise persona matrix > set 33: checklist snapshot 1`] = `
 [
+  "before_arrival | apply_for_aliyah | maybe | before_arrival",
   "first_week | banking_transfer_funds_from_abroad | maybe | first_week",
   "first_week | health_bring_medications | maybe | first_week",
   "first_week | banking_open_account | maybe | first_week",
@@ -1731,6 +1750,7 @@ exports[`pairwise persona matrix > set 37: checklist snapshot 1`] = `[]`;
 
 exports[`pairwise persona matrix > set 38: checklist snapshot 1`] = `
 [
+  "now | apply_for_aliyah | maybe | before_arrival",
   "before_arrival | customs_plan_household_shipment | maybe | before_arrival",
   "first_week | banking_transfer_funds_from_abroad | maybe | first_week",
   "first_week | health_bring_medications | maybe | first_week",
@@ -1792,6 +1812,7 @@ exports[`pairwise persona matrix > set 38: checklist snapshot 1`] = `
 
 exports[`pairwise persona matrix > set 39: checklist snapshot 1`] = `
 [
+  "now | apply_for_aliyah | applies | before_arrival",
   "now | banking_transfer_funds_from_abroad | maybe | first_week",
   "now | health_bring_medications | applies | first_week",
   "first_week | banking_open_account | applies | first_week",
@@ -1898,6 +1919,7 @@ exports[`pairwise persona matrix > set 41: checklist snapshot 1`] = `
   "review | work_license_speech_therapist | maybe | long_running",
   "review | work_teacher_seniority_recognition | maybe | long_running",
   "review | work_teaching_license | maybe | long_running",
+  "review | apply_for_aliyah | applies | before_arrival",
   "review | edu_register_next_year | applies | before_arrival",
   "review | customs_plan_household_shipment | maybe | before_arrival",
   "review | banking_transfer_funds_from_abroad | applies | first_week",
@@ -2020,6 +2042,7 @@ exports[`pairwise persona matrix > set 42: checklist snapshot 1`] = `
 
 exports[`pairwise persona matrix > set 43: checklist snapshot 1`] = `
 [
+  "review | apply_for_aliyah | maybe | before_arrival",
   "review | customs_plan_household_shipment | maybe | before_arrival",
   "review | health_bring_medications | applies | first_week",
   "review | biometric_teudat_zehut | maybe | first_month",
@@ -2075,6 +2098,7 @@ exports[`pairwise persona matrix > set 44: checklist snapshot 1`] = `
 [
   "review | work_teacher_seniority_recognition | applies | long_running",
   "review | work_teaching_license | applies | long_running",
+  "review | apply_for_aliyah | applies | before_arrival",
   "review | edu_register_next_year | maybe | before_arrival",
   "review | customs_plan_household_shipment | applies | before_arrival",
   "review | banking_transfer_funds_from_abroad | maybe | first_week",
@@ -2209,6 +2233,7 @@ exports[`pairwise persona matrix > set 46: checklist snapshot 1`] = `[]`;
 exports[`pairwise persona matrix > set 47: checklist snapshot 1`] = `
 [
   "review | work_license_physician | applies | long_running",
+  "review | apply_for_aliyah | applies | before_arrival",
   "review | customs_plan_household_shipment | maybe | before_arrival",
   "review | banking_transfer_funds_from_abroad | maybe | first_week",
   "review | health_bring_medications | applies | first_week",
@@ -2392,6 +2417,7 @@ exports[`pairwise persona matrix > set 51: checklist snapshot 1`] = `[]`;
 
 exports[`pairwise persona matrix > set 52: checklist snapshot 1`] = `
 [
+  "review | apply_for_aliyah | applies | before_arrival",
   "review | banking_transfer_funds_from_abroad | maybe | first_week",
   "review | health_bring_medications | applies | first_week",
   "review | biometric_teudat_zehut | applies | first_month",
@@ -2443,6 +2469,7 @@ exports[`pairwise persona matrix > set 52: checklist snapshot 1`] = `
 
 exports[`pairwise persona matrix > set 53: checklist snapshot 1`] = `
 [
+  "review | apply_for_aliyah | maybe | before_arrival",
   "review | customs_plan_household_shipment | maybe | before_arrival",
   "review | banking_transfer_funds_from_abroad | maybe | first_week",
   "review | health_bring_medications | applies | first_week",
@@ -2518,6 +2545,7 @@ exports[`pairwise persona matrix > set 54: checklist snapshot 1`] = `[]`;
 exports[`pairwise persona matrix > set 55: checklist snapshot 1`] = `
 [
   "review | customs_plan_household_shipment | applies | before_arrival",
+  "now | apply_for_aliyah | maybe | before_arrival",
   "now | health_bring_medications | applies | first_week",
   "first_week | banking_open_account | applies | first_week",
   "first_week | emergency_numbers_and_alerts | applies | first_week",
@@ -2570,6 +2598,7 @@ exports[`pairwise persona matrix > set 55: checklist snapshot 1`] = `
 exports[`pairwise persona matrix > set 56: checklist snapshot 1`] = `
 [
   "review | work_license_physician | maybe | long_running",
+  "review | apply_for_aliyah | maybe | before_arrival",
   "review | edu_register_next_year | maybe | before_arrival",
   "review | health_bring_medications | maybe | first_week",
   "review | biometric_teudat_zehut | maybe | first_month",
@@ -2619,6 +2648,7 @@ exports[`pairwise persona matrix > set 56: checklist snapshot 1`] = `
 exports[`pairwise persona matrix > set 57: checklist snapshot 1`] = `
 [
   "review | customs_plan_household_shipment | maybe | before_arrival",
+  "now | apply_for_aliyah | maybe | before_arrival",
   "now | banking_transfer_funds_from_abroad | maybe | first_week",
   "now | health_bring_medications | maybe | first_week",
   "first_week | banking_open_account | maybe | first_week",

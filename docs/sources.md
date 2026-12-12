@@ -401,7 +401,7 @@ under several section titles in the YAML; the first title is shown here.
 - **How to Get an Israeli Passport as an Unregistered Ezrach Oleh**  
   <https://www.nbn.org.il/life-in-israel/government-services/how-to-get-an-israeli-passport-as-an-unregistered-ezrach-oleh/>  
   organization, en; last updated: 2026-03-09; fetched: 2026-12-09  
-  Used by: `register_child_born_abroad`
+  Used by: `register_child_born_abroad`, `apply_for_aliyah`
 - **IDF Ptor (Exemption) for Religious Reasons**  
   <https://www.nbn.org.il/sherut-leumi/idf-exemption-for-religious-reasons/>  
   organization, en; last updated: 2026-07-02; fetched: 2026-12-09  
@@ -433,11 +433,11 @@ under several section titles in the YAML; the first title is shown here.
 - **Making Aliyah as a Katin Chozer**  
   <https://www.nbn.org.il/making-aliyah/the-aliyah-process/making-aliyah-as-a-katin-chozer/>  
   organization, en; last updated: 2026-06-30; fetched: 2026-12-09  
-  Used by: `register_child_born_abroad`, `register_foreign_marriage`
+  Used by: `register_child_born_abroad`, `register_foreign_marriage`, `apply_for_aliyah`
 - **Making Aliyah as an Ezrach Oleh**  
   <https://www.nbn.org.il/making-aliyah/the-aliyah-process/making-aliyah-as-an-ezrach-oleh/>  
   organization, en; last updated: 2026-07-12; fetched: 2026-12-09  
-  Used by: `register_child_born_abroad`, `register_foreign_marriage`
+  Used by: `register_child_born_abroad`, `register_foreign_marriage`, `apply_for_aliyah`
 - **Mechinat Olim and Bagrut Equivalency**  
   <https://www.nbn.org.il/life-in-israel/education/higher-education/university-mechina/>  
   organization, en; last updated: 2026-08-01; fetched: 2026-12-09  
@@ -501,7 +501,7 @@ under several section titles in the YAML; the first title is shown here.
 - **Post Aliyah Guide: Katin Chozer**  
   <https://www.nbn.org.il/making-aliyah/the-aliyah-process/post-aliyah-guides/post-aliyah-guide-katin-chozer-returning-minor/>  
   organization, en; last updated: 2024-07-31; fetched: 2026-12-09  
-  Used by: `receive_arrival_documents`
+  Used by: `receive_arrival_documents`, `apply_for_aliyah`
 - **Prerequisites for Taking the Licensing Exam**  
   <https://www.nbn.org.il/life-in-israel/employment/professions-index/licensed-medical-professions/licensing-exam/>  
   organization, en; last updated: 2026-03-25; fetched: 2026-12-09  
@@ -984,7 +984,7 @@ under several section titles in the YAML; the first title is shown here.
   <https://www.gov.il/BlobFolder/generalpage/information_olim_tuota/he/guide-for-the-new-immigrant-HE.PDF>  
   official, he; last updated: 2023-11-08 (PDF metadata; title page "Jerusalem 2023"); fetched: 2026-12-09  
   Downloaded by the content owner in his own browser and read by a separate session at his request (C1.4; `docs/research/gov-il-pass-3.md`). Older than most sources: used as a second publisher where newer sources agree; where it disagrees, the newer source wins (ID-10, BANK-1; MOIA-12 and BTL-1 data points). Not checkable by `npm run check-links`.  
-  Used by: `receive_arrival_documents`, `banking_open_account`, `moia_open_file`, `health_register_fund`, `moia_ulpan`, `moia_private_ulpan_voucher`, `housing_arnona_oleh_discount`, `housing_rent_assistance_olim`, `housing_mortgage_eligibility_certificate`, `tax_purchase_tax_oleh`, `doc_temporary_teudat_zehut`, `doc_teudat_oleh`
+  Used by: `receive_arrival_documents`, `banking_open_account`, `moia_open_file`, `health_register_fund`, `moia_ulpan`, `moia_private_ulpan_voucher`, `housing_arnona_oleh_discount`, `housing_rent_assistance_olim`, `housing_mortgage_eligibility_certificate`, `tax_purchase_tax_oleh`, `doc_temporary_teudat_zehut`, `doc_teudat_oleh`, `apply_for_aliyah`
 
 - **Absorption basket, with the 2026 amount tables**  
   <https://www.gov.il/he/pages/absorption_basket>  
@@ -1087,7 +1087,7 @@ under several section titles in the YAML; the first title is shown here.
   <https://www.jewishagency.org/aliyah/>  
   organization, en; last updated: not shown; fetched: 2026-12-09  
   Translation: <https://www.jewishagency.org/il/aliyah/>  
-  Used by: `change_status_in_israel`, `doc_exit_approval`, `doc_foreign_birth_certificate`, `doc_law_of_return_proof`, `doc_police_background_check`, `travel_first_three_months`
+  Used by: `change_status_in_israel`, `doc_exit_approval`, `doc_foreign_birth_certificate`, `doc_law_of_return_proof`, `doc_police_background_check`, `travel_first_three_months`, `apply_for_aliyah`
 - **Arnona (Municipal Tax), Aliyah benefits**  
   <https://www.jewishagency.org/aliyah-benefits/program/8306>  
   organization, en; last updated: not shown; fetched: 2026-12-09  
@@ -1096,7 +1096,7 @@ under several section titles in the YAML; the first title is shown here.
   <https://www.jewishagency.org/il/aliyah/>  
   organization, he; last updated: not shown; fetched: 2026-12-09  
   Translation: <https://www.jewishagency.org/aliyah/>  
-  Used by: `change_status_in_israel`, `doc_exit_approval`, `doc_foreign_birth_certificate`, `doc_law_of_return_proof`, `doc_police_background_check`, `travel_first_three_months`
+  Used by: `change_status_in_israel`, `doc_exit_approval`, `doc_foreign_birth_certificate`, `doc_law_of_return_proof`, `doc_police_background_check`, `travel_first_three_months`, `apply_for_aliyah`
 
 ### Leumit health fund (`leumit`, 3)
 
@@ -1752,6 +1752,28 @@ Not yet merged into the per-publisher lists. Sources already listed above are no
   <https://www.leumit.co.il/insurance-policies/health-basket/health-basket-deductables/>  
   organization, he; last updated: 2026-07-01; fetched: 2026-12-12  
   Used by: `health_oleh_copay_ceiling`
+
+### Added in PRE1 (2026-12-12)
+
+Sources added for `apply_for_aliyah` (notes in `docs/research/pre1/`). Kol Zchut has no page on the
+aliyah application (five titles tried, all absent); no gov.il page on the aliyah visa was found.
+
+- **The Aliyah Process: Step by Step Overview** (`nbn`)  
+  <https://www.nbn.org.il/the-aliyah-process-step-by-step-overview/>  
+  organization, en; last updated: 2025-11-23; fetched: 2026-12-12  
+  Used by: `apply_for_aliyah`
+- **Documents You Need** (`nbn`)  
+  <https://www.nbn.org.il/documents-you-need/>  
+  organization, en; last updated: 2025-07-29; fetched: 2026-12-12  
+  Used by: `apply_for_aliyah`
+- **Aliyah Application** (`nbn`)  
+  <https://www.nbn.org.il/aliyah-application/>  
+  organization, en; last updated: 2023-08-29; fetched: 2026-12-12  
+  Used by: `apply_for_aliyah`
+- **Apostilles & Authentication of Documents** (`nbn`)  
+  <https://www.nbn.org.il/making-aliyah/the-aliyah-process/apostilles-authentication-of-documents/>  
+  organization, en; last updated: 2026-09-17; fetched: 2026-12-12  
+  Used by: `apply_for_aliyah`
 
 ## Reliability notes
 
