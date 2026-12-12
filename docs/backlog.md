@@ -208,7 +208,7 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
    "Whenever it applies" section to the full list and as a single line on the home screen. Branch
    `auto/ui-1` from `auto/run-6` (owner: so it includes H1, PRE1 and W1).
 
-23. [ ] **L0: letters scope and catalog map** (owner, 2026-12-12; "Explain this letter", branch
+23. [x] **L0: letters scope and catalog map** (owner, 2026-12-12; "Explain this letter", branch
    `auto/letters-1` from `auto/ui-1` once U1 is pushed): agencies olim get letters from and their
    common letter types with a priority score in `docs/coverage/letters.md`; the content schema
    (`content/letters/*.yaml`: sender, type, identifying markers, meaning, action, deadline rule and

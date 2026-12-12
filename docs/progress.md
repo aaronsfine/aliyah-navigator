@@ -157,6 +157,18 @@ content the merge brings in). If `master` gets the merge, `auto/run-5` still mer
 - U1 token cost: review 138,491 subagent tokens (86,071 + 52,420); the build was the main
   session's own work (not measured by the harness).
 
-**Next step:** L0 (item 23) on `auto/letters-1`, from `auto/ui-1`: put the L0 research map
-(drafted in the session scratchpad, 229,287 subagent tokens) into `docs/coverage/letters.md`,
-propose the letter schema, validator and tests.
+## Letter explainer (branch `auto/letters-1`, from `auto/ui-1` at `b2da62a`)
+
+- L0 done: `docs/coverage/letters.md` (15 senders, 65 letter types with R+C+A scores, sources,
+  batches L1-L7, the catalog schema, open questions), `schema/letter.schema.json`,
+  `src/letters/` (types, text normalizing, validator on the shared verification helpers; run by
+  `npm run validate`), `tests/letters/validate.test.ts`. Provisional answers under "L0 decisions"
+  in `docs/blockers.md` (markers exact, prefixed forms listed; entries unverified until an official
+  source shows their markers). Reviewer: round 1 four highs (verification rules), fixed; round 2 no
+  high, two mediums and lows fixed.
+- L0 token cost: research map 229,287; review 86,488 + 62,863; total 378,638 subagent tokens.
+- W1 review round 2 was 45,059 subagent tokens.
+
+**Next step:** L-test (item 24): the matcher (`src/letters/match.ts`, drafted in the session
+scratchpad), a synthetic test catalog and fictional letters (TEST header, invalid ID format) that
+each match exactly one entry, plus near-misses that match none.
