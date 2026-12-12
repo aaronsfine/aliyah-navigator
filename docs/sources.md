@@ -2095,6 +2095,94 @@ page linked from Kol Zchut (404).
   <https://www.kolzchut.org.il/he/%D7%94%D7%AA%D7%99%D7%99%D7%A9%D7%A0%D7%95%D7%AA_%D7%97%D7%95%D7%91_%D7%91%D7%92%D7%99%D7%9F_%D7%90%D7%99_%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%93%D7%9E%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99>  
   Used by: btl_overpaid_benefit_repayment, btl_payment_demand
 
+### Added in L2 (2026-12-12)
+
+Sources for the second letter batch (notes in `docs/research/letters/l2-a.md` and `l2-b.md`). All
+fetched 2026-12-12. Unreadable: gov.il (Tax Authority Form 106 page, customs, the Water
+Authority; bot protection), israelpost.co.il and doar.israelpost.co.il (403), hagihon.co.il (bot
+protection), meiavivim.co.il (no response), the Form 106 PDF linked from Kol Zchut (404), the
+Ministry of Aliyah's procedure 14.211 PDF (no extractable text), web.archive.org (503 at the time).
+
+- **חוק הרשויות המקומיות (ערר על קביעת ארנונה כללית), תשל״ו–1976** (`knesset`, law, he, last updated: none shown)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A8%D7%A9%D7%95%D7%99%D7%95%D7%AA_%D7%94%D7%9E%D7%A7%D7%95%D7%9E%D7%99%D7%95%D7%AA_(%D7%A2%D7%A8%D7%A8_%D7%A2%D7%9C_%D7%A7%D7%91%D7%99%D7%A2%D7%AA_%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%9B%D7%9C%D7%9C%D7%99%D7%AA)>  
+  Used by: arnona_objection_answer
+- **תקנות הרשויות המקומיות (ערר על קביעת ארנונה כללית) (סדרי דין בוועדת ערר), התשל״ז–1977** (`gov_justice`, law, he, last updated: none shown)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A8%D7%A9%D7%95%D7%99%D7%95%D7%AA_%D7%94%D7%9E%D7%A7%D7%95%D7%9E%D7%99%D7%95%D7%AA_(%D7%A2%D7%A8%D7%A8_%D7%A2%D7%9C_%D7%A7%D7%91%D7%99%D7%A2%D7%AA_%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%9B%D7%9C%D7%9C%D7%99%D7%AA)_(%D7%A1%D7%93%D7%A8%D7%99_%D7%93%D7%99%D7%9F_%D7%91%D7%95%D7%95%D7%A2%D7%93%D7%AA_%D7%A2%D7%A8%D7%A8)>  
+  Used by: arnona_objection_answer
+- **השגה וערר** (`tel_aviv_muni`, official, he, last updated: none shown)  
+  <https://www.tel-aviv.gov.il/Residents/Arnona/Pages/Appeal.aspx>  
+  Used by: arnona_objection_answer
+- **הגשת השגה וערר** (`haifa_muni`, official, he, last updated: none shown)  
+  <https://www.haifa.muni.il/resident-service/arnona/appeal/>  
+  Used by: arnona_objection_answer
+- **איך להתכונן לצו הראשון?** (`idf`, official, he, last updated: 2021-11-01)  
+  <https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/%D7%9B%D7%AA%D7%91%D7%95%D7%AA-%D7%A6%D7%99%D7%A8-%D7%94%D7%96%D7%9E%D7%9F/%D7%A6%D7%95-%D7%A8%D7%90%D7%A9%D7%95%D7%9F/%D7%90%D7%99%D7%9A-%D7%9C%D7%94%D7%AA%D7%9B%D7%95%D7%A0%D7%9F-%D7%9C%D7%A6%D7%95-%D7%94%D7%A8%D7%90%D7%A9%D7%95%D7%9F/>  
+  Used by: idf_tzav_rishon
+- **שאלות ותשובות** (`idf`, official, he, last updated: none shown)  
+  <https://www.mitgaisim.idf.il/faq/>  
+  Used by: idf_tzav_rishon
+- **חוק שירות בטחון [נוסח משולב], התשמ"ו-1986** (`knesset`, law, he, last updated: 2026-09-27)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%91%D7%98%D7%97%D7%95%D7%9F>  
+  Used by: idf_tzav_rishon, post_registered_mail_notice
+- **Tzav Rishon (First Notice) and IDF Draft** (`nbn`, organization, en, last updated: 2023-03-30)  
+  <https://www.nbn.org.il/nbnlsp/joining-the-israeli-army-tzav-rishon-first-notice-and-drafting/>  
+  Used by: idf_tzav_rishon
+- **רישום לקופת חולים ותשלום דמי ביטוח** (`btl`, official, he, last updated: none shown)  
+  <https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/rishum.aspx>  
+  Used by: moia_subsistence_certificate
+- **Registration to HMO and payment of insurance contributions - New Olim** (`btl`, official, en, last updated: none shown)  
+  <https://www.btl.gov.il/English%20Homepage/%D7%9E%D7%99%D7%93%D7%A2%20%D7%9C%D7%A7%D7%94%D7%9C%20%D7%99%D7%A2%D7%93/NewOlim/Pages/HMO_Contributions.aspx>  
+  Used by: moia_subsistence_certificate
+- **סל קליטה** (`kol_zchut`, kol_zchut, he, last updated: 2026-10-21)  
+  <https://www.kolzchut.org.il/he/%D7%A1%D7%9C_%D7%A7%D7%9C%D7%99%D7%98%D7%94>  
+  Used by: moia_subsistence_certificate
+- **חוק הדואר, התשמ"ו-1986** (`knesset`, law, he, last updated: 2026-10-29)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%93%D7%95%D7%90%D7%A8>  
+  Used by: post_registered_mail_notice
+- **המצאה (מסירת מסמך רשמי לנמען) במסגרת הליכי הוצאה לפועל** (`kol_zchut`, kol_zchut, he, last updated: 2026-03-22)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%9E%D7%A6%D7%90%D7%94_(%D7%9E%D7%A1%D7%99%D7%A8%D7%AA_%D7%9E%D7%A1%D7%9E%D7%9A_%D7%A8%D7%A9%D7%9E%D7%99_%D7%9C%D7%A0%D7%9E%D7%A2%D7%9F)_%D7%91%D7%9E%D7%A1%D7%92%D7%A8%D7%AA_%D7%94%D7%9C%D7%99%D7%9B%D7%99_%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C>  
+  Used by: post_registered_mail_notice
+- **זכותון בנושא יבוא אישי (חבילות מחו"ל)** (`kol_zchut`, kol_zchut, he, last updated: 2026-11-09)  
+  <https://www.kolzchut.org.il/he/%D7%96%D7%9B%D7%95%D7%AA%D7%95%D7%9F_%D7%91%D7%A0%D7%95%D7%A9%D7%90_%D7%99%D7%91%D7%95%D7%90_%D7%90%D7%99%D7%A9%D7%99_(%D7%97%D7%91%D7%99%D7%9C%D7%95%D7%AA_%D7%9E%D7%97%D7%95%22%D7%9C)>  
+  Used by: post_registered_mail_notice
+- **תקנות מס הכנסה (ניכוי ממשכורת ומשכר עבודה), תשנ"ג-1993** (`gov_finance`, law, he, last updated: none shown)  
+  <https://www.nevo.co.il/law_html/law01/255_163.htm>  
+  Used by: salary_certificate_form_106
+- **טופס 106** (`kol_zchut`, kol_zchut, he, last updated: 2026-10-14)  
+  <https://www.kolzchut.org.il/he/%D7%98%D7%95%D7%A4%D7%A1_106>  
+  Used by: salary_certificate_form_106
+- **כיצד נרשמים בביטוח לאומי? - עובד שכיר** (`btl`, official, he, last updated: none shown)  
+  <https://www.btl.gov.il/Insurance/National%20Insurance/type_list/OvesSacir/Pages/RisomOvedSacir.aspx>  
+  Used by: salary_certificate_form_106
+- **כללי תאגידי מים וביוב (אמות מידה לשירות), תשע"א-2011** (`gov_water`, law, he, last updated: 2026-07-12)  
+  <https://www.nevo.co.il/law_html/law00/90988.htm>  
+  Used by: water_bill, water_disconnection_decision, water_disconnection_warning
+- **חשבון מים** (`kol_zchut`, kol_zchut, he, last updated: 2026-04-06)  
+  <https://www.kolzchut.org.il/he/%D7%97%D7%A9%D7%91%D7%95%D7%9F_%D7%9E%D7%99%D7%9D>  
+  Used by: water_bill
+- **דיווח לתאגיד המים על מספר הנפשות המתגוררות בדירה** (`kol_zchut`, kol_zchut, he, last updated: 2025-03-02)  
+  <https://www.kolzchut.org.il/he/%D7%93%D7%99%D7%95%D7%95%D7%97_%D7%9C%D7%AA%D7%90%D7%92%D7%99%D7%93_%D7%94%D7%9E%D7%99%D7%9D_%D7%A2%D7%9C_%D7%9E%D7%A1%D7%A4%D7%A8_%D7%94%D7%A0%D7%A4%D7%A9%D7%95%D7%AA_%D7%94%D7%9E%D7%AA%D7%92%D7%95%D7%A8%D7%A8%D7%95%D7%AA_%D7%91%D7%93%D7%99%D7%A8%D7%94>  
+  Used by: water_bill
+- **הסבר על חשבון המים** (`mei_carmel`, organization, he, last updated: none shown)  
+  <https://www.mei-carmel.co.il/%d7%9e%d7%99%d7%93%d7%a2-%d7%9c%d7%aa%d7%95%d7%a9%d7%91/%d7%94%d7%a1%d7%91%d7%a8-%d7%a2%d7%9c-%d7%97%d7%a9%d7%91%d7%95%d7%9f-%d7%94%d7%9e%d7%99%d7%9d/>  
+  Used by: water_bill
+- **בירור חשבון תקופתי** (`mei_carmel`, organization, he, last updated: none shown)  
+  <https://www.mei-carmel.co.il/%d7%9e%d7%99%d7%93%d7%a2-%d7%9c%d7%aa%d7%95%d7%a9%d7%91/%d7%91%d7%99%d7%a8%d7%95%d7%a8-%d7%97%d7%a9%d7%91%d7%95%d7%9f-%d7%aa%d7%a7%d7%95%d7%a4%d7%aa%d7%99/>  
+  Used by: water_bill
+- **מדיניות הגביה והאכיפה בתאגיד מי כרמל** (`mei_carmel`, organization, he, last updated: none shown)  
+  <https://www.mei-carmel.co.il/%d7%97%d7%a9%d7%91%d7%95%d7%a0%d7%95%d7%aa-%d7%95%d7%aa%d7%a9%d7%9c%d7%95%d7%9e%d7%99%d7%9d/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%94%d7%92%d7%91%d7%99%d7%94-%d7%95%d7%94%d7%90%d7%9b%d7%99%d7%a4%d7%94-%d7%91%d7%aa%d7%90%d7%92%d7%99%d7%93-%d7%9e%d7%99-%d7%9b%d7%a8%d7%9e%d7%9c/>  
+  Used by: water_bill
+- **כללי תאגידי מים וביוב (ניתוק אספקת מים וביוב), תשע"ה-2015** (`gov_water`, law, he, last updated: 2025-09-07)  
+  <https://www.nevo.co.il/law_html/law00/136142.htm>  
+  Used by: water_disconnection_decision, water_disconnection_warning
+- **ניתוק אספקת המים לצרכן ביתי בשל אי תשלום חוב** (`kol_zchut`, kol_zchut, he, last updated: 2025-03-17)  
+  <https://www.kolzchut.org.il/he/%D7%A0%D7%99%D7%AA%D7%95%D7%A7_%D7%90%D7%A1%D7%A4%D7%A7%D7%AA_%D7%94%D7%9E%D7%99%D7%9D_%D7%9C%D7%A6%D7%A8%D7%9B%D7%9F_%D7%91%D7%99%D7%AA%D7%99_%D7%91%D7%A9%D7%9C_%D7%90%D7%99_%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%97%D7%95%D7%91>  
+  Used by: water_disconnection_decision, water_disconnection_warning
+- **עמוד הבית - מי כרמל** (`mei_carmel`, organization, he, last updated: none shown)  
+  <https://www.mei-carmel.co.il/>  
+  Used by: water_disconnection_decision, water_disconnection_warning
+
+
 ## Dead links
 
 Pages that answered 404, 500, redirected away, or were removed. None of them is used as a source.

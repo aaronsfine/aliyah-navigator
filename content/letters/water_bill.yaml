@@ -1,0 +1,113 @@
+# Letter WA-03 (docs/coverage/letters.md): the water company's regular bill. Research notes:
+# docs/research/letters/l2-a.md. Markers are the service-standards rules' names for the bill
+# (ch. 3: "החשבון התקופתי", "הודעת חיוב", "חשבון המים").
+id: water_bill
+sender: water_corporation
+title: { en: "Water company: water and sewage bill" }
+hebrew_title: "חשבון תקופתי"
+priority_score: 5
+markers:
+  sender_names: ["תאגיד המים והביוב", "תאגיד המים", "התאגיד", "מי כרמל"]
+  headings: ["חשבון תקופתי", "החשבון התקופתי"]
+  topic: ["מים", "המים", "צריכת מים", "צריכת המים", "מד המים", "מד מים"]
+  supporting: ["תקופת החיוב", "המועד האחרון לתשלום", "מועד אחרון לתשלום", "קריאת מד", "בירור החשבון", "הרשות הממשלתית למים ולביוב"]
+  # A combined city bill with arnona is left to the reader (the arnona bill excludes water use);
+  # the disconnection warning and decision, and the answer to a bill review, are other letters.
+  exclude: ["ארנונה", "הארנונה", "ארנונה כללית", "התראה לפני ביצוע פעולת ניתוק אספקת מים", "בקשה למנהל הרשות", "החלטת מנהל הרשות", "החליט מנהל הרשות", "תוצאות הבירור", "התראה אחרונה לפני", "הודעת חיוב מעודכנת", "עדכון מספר הנפשות", "תשובה לפנייתך", "תשובה לבקשתך"]
+meaning:
+  en: "This is your regular water bill from the local water company (a water and sewage corporation). It charges for the water used in your home, measured by the water meter, and for sewage services, for one billing period of one or two months. The bill sums up your name, the address, the period, how much water you used, the amount to pay and the last date to pay, and any unpaid balance. Water prices are set by the national Water Authority, not by the company."
+action:
+  en: "Check the name, the address and the meter readings, and pay by the last date on the bill: at the company's offices, at a bank or the Postal Bank with the payment slip, or by credit card by phone or on the company's website. If you pay by standing order or credit card, you can ask to split each bill into two equal monthly payments without interest. Part of the water in a home is charged at a lower price for each person living there. Water companies count the people registered at the address in the Population Registry; if your household is not registered there, ask the company how to report how many people live in the home."
+deadline:
+  kind: unknown
+consequences:
+  en: "If you pay late, the company adds late interest from the due date until you pay. An unpaid balance appears on the next bill, and the bill must warn that the company can collect it by law, for example by seizing money, and in the end may cut off the water after a formal process. You can ask the company for a payment plan."
+respond:
+  en: "If you think the bill is wrong, for example the use is much higher than usual, ask the company to review it (a bill review, in Hebrew birur heshbon) no later than 30 days after the last date to pay that bill. While it checks, you may pay a partial amount based on an estimate of your normal use. The company must send you the results in writing within 28 business days. If you disagree with the results, you can object to the Government Water and Sewage Authority within 30 days of receiving them; the bill itself must tell you about your right to a review and to complain to the Authority."
+contacts:
+  - name: { en: "Your water company's customer service (its details are on the bill)" }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: rules_water_service
+    # Nevo redirects law_html/Law01/500_559.htm here; the page shows its text current to 2026-07-12.
+    url: "https://www.nevo.co.il/law_html/law00/90988.htm"
+    title: "כללי תאגידי מים וביוב (אמות מידה לשירות), תשע\"א-2011"
+    publisher: gov_water
+    kind: law
+    language: he
+    last_updated: 2026-07-12
+    fetched: 2026-12-12
+  - id: kz_water_portal
+    url: "https://www.kolzchut.org.il/he/%D7%97%D7%A9%D7%91%D7%95%D7%9F_%D7%9E%D7%99%D7%9D"
+    title: "חשבון מים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-04-06
+    fetched: 2026-12-12
+  - id: kz_water_persons
+    url: "https://www.kolzchut.org.il/he/%D7%93%D7%99%D7%95%D7%95%D7%97_%D7%9C%D7%AA%D7%90%D7%92%D7%99%D7%93_%D7%94%D7%9E%D7%99%D7%9D_%D7%A2%D7%9C_%D7%9E%D7%A1%D7%A4%D7%A8_%D7%94%D7%A0%D7%A4%D7%A9%D7%95%D7%AA_%D7%94%D7%9E%D7%AA%D7%92%D7%95%D7%A8%D7%A8%D7%95%D7%AA_%D7%91%D7%93%D7%99%D7%A8%D7%94"
+    title: "דיווח לתאגיד המים על מספר הנפשות המתגוררות בדירה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-03-02
+    fetched: 2026-12-12
+  - id: mei_carmel_bill
+    url: "https://www.mei-carmel.co.il/%d7%9e%d7%99%d7%93%d7%a2-%d7%9c%d7%aa%d7%95%d7%a9%d7%91/%d7%94%d7%a1%d7%91%d7%a8-%d7%a2%d7%9c-%d7%97%d7%a9%d7%91%d7%95%d7%9f-%d7%94%d7%9e%d7%99%d7%9d/"
+    title: "הסבר על חשבון המים"
+    publisher: mei_carmel
+    kind: organization
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: mei_carmel_review
+    url: "https://www.mei-carmel.co.il/%d7%9e%d7%99%d7%93%d7%a2-%d7%9c%d7%aa%d7%95%d7%a9%d7%91/%d7%91%d7%99%d7%a8%d7%95%d7%a8-%d7%97%d7%a9%d7%91%d7%95%d7%9f-%d7%aa%d7%a7%d7%95%d7%a4%d7%aa%d7%99/"
+    title: "בירור חשבון תקופתי"
+    publisher: mei_carmel
+    kind: organization
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: mei_carmel_policy
+    url: "https://www.mei-carmel.co.il/%d7%97%d7%a9%d7%91%d7%95%d7%a0%d7%95%d7%aa-%d7%95%d7%aa%d7%a9%d7%9c%d7%95%d7%9e%d7%99%d7%9d/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%94%d7%92%d7%91%d7%99%d7%94-%d7%95%d7%94%d7%90%d7%9b%d7%99%d7%a4%d7%94-%d7%91%d7%aa%d7%90%d7%92%d7%99%d7%93-%d7%9e%d7%99-%d7%9b%d7%a8%d7%9e%d7%9c/"
+    title: "מדיניות הגביה והאכיפה בתאגיד מי כרמל"
+    publisher: mei_carmel
+    kind: organization
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+fact_sources:
+  sender: [rules_water_service, kz_water_portal, mei_carmel_bill]
+  title: [rules_water_service, kz_water_portal]
+  hebrew_title: [rules_water_service]
+  markers: [rules_water_service, mei_carmel_bill]
+  meaning: [rules_water_service, mei_carmel_bill]
+  action: [rules_water_service, mei_carmel_bill, mei_carmel_policy, kz_water_persons]
+  deadline: [rules_water_service, mei_carmel_review]
+  consequences: [rules_water_service]
+  respond: [rules_water_service, mei_carmel_review]
+  contacts: [rules_water_service, mei_carmel_policy]
+notes_for_review:
+  - fact: markers
+    issue: "Excludes for other water-company letters (L2 review) are phrases: 'התראה אחרונה לפני', 'הודעת חיוב מעודכנת', 'עדכון מספר הנפשות', 'תשובה לפנייתך', 'תשובה לבקשתך'. The service rules (rule 39) require the bill itself to print the household count and a warning about collection steps, so single words from those lines must not be excluded. A bill that words its collection warning like a collection letter may still not match; check against real bills."
+  - fact: deadline
+    issue: "the bill-review limit is 30 days after the last date to pay the bill (rules s. 43(a); Mei Carmel agrees), but the deadline schema can count only from the letter's date, delivery or a decision, not from a due date printed on the bill. The deadline is left 'unknown' and the 30 days are given in 'How to respond'. Owner's decision needed: add a 'due date' anchor, or keep this. The due date itself is at least 18 days after a mailed bill is sent (15 for an emailed one) under s. 30; the text sends the reader to the date on the bill."
+    values:
+      - { value: "review request within 30 days of the bill's last payment date", source: rules_water_service }
+      - { value: "within 30 days of the last date set for paying the bill", source: mei_carmel_review }
+  - fact: markers
+    issue: "no real bill seen. Headings are the rules' names ('החשבון התקופתי' throughout ch. 3, 'הודעת חיוב' s. 30, 'חשבון המים' used in the rules and on Mei Carmel's page); what a real bill prints as its heading is not confirmed. Mei Carmel says its bill is a tax invoice ('חשבונית עסקה'), which is not used as a marker. Combined bills: a local council that bills water with arnona would match neither this entry (it excludes arnona) nor the arnona bill (which excludes 'צריכת מים'): the reader picks. No fetched source shows such a bill."
+  - fact: meaning
+    issue: "single publisher for the national tariffs: Mei Carmel says the Water Authority sets the same tariffs for all corporations; the rules read do not state it."
+  - fact: action
+    issue: "the lower price per registered person and reporting the household size rest on Kol Zchut and Mei Carmel (neither law text nor a government page); the rules on recognized quantity (כללי המים (קביעת כמות מוכרת)) were not fetched. Kol Zchut and Mei Carmel both say the company assumes 2 people if it has no data; not shown. Ways to pay and the two-payment option: rules ss. 41-42."
+    values:
+      - { value: "companies take the household size from the Population Registry; report it if it is not up to date", source: kz_water_persons }
+      - { value: "the company compares its records with the Population Registry; report on its form if not registered", source: mei_carmel_bill }
+  - fact: consequences
+    issue: "late interest (prime + 1%) is in the rules s. 31; the bill's warning about collection and disconnection is s. 39(4)(b). Single publisher (the rules); Mei Carmel's policy page says only that the company must take collection steps."
+  - fact: respond
+    issue: "partial payment during a review (s. 34), 28 business days for results (s. 52) and the 30-day objection to the Authority (ss. 52-53) are in the rules; Mei Carmel's review page agrees on the 28 business days and the 30 days. The objection is filed through the Authority's site (gov.il), which was not readable."

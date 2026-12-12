@@ -1,0 +1,93 @@
+# L2 (MA-02). Research notes: docs/research/letters/l2-b.md. No sample certificate seen; the
+# heading is the name Bituach Leumi's Hebrew olim page gives it. The Ministry of Aliyah's own pages
+# (gov.il) were behind bot protection.
+id: moia_subsistence_certificate
+sender: moia
+title: { en: "Ministry of Aliyah: certificate that you receive subsistence payments" }
+hebrew_title: "אישור על קבלת דמי קיום"
+priority_score: 5
+markers:
+  sender_names: ["משרד העלייה והקליטה", "משרד הקליטה"]
+  headings: ["אישור על קבלת דמי קיום"]
+  supporting: ["עולה חדש", "ביטוח בריאות", "דמי ביטוח בריאות"]
+  # Bituach Leumi letters that ask for this certificate, or about a debt, name it too.
+  exclude: ["פקיד התביעות", "פקיד תביעות", "דרישת תשלום", "תזכורת", "יתרת חוב", "נא לשלוח", "יש לשלוח", "יש להמציא", "מסמכים חסרים", "לא יונפק", "הפסקת תשלומי"]
+meaning:
+  en: "A certificate that you receive subsistence payments (dmei kiyum) from the Ministry of Aliyah and Integration. Bituach Leumi uses it for the exemption from health insurance contributions. A new oleh (including a returning minor, katin chozer, or a citizen who immigrates, ezrach oleh) with no income, or an income under 688 shekels a month (as of January 1, 2026), pays no health insurance contributions for 6 months after aliyah, and no national insurance contributions for 12 months. The health insurance exemption can go on for 6 more months (12 in all), but only for months in which subsistence payments are paid, and only if you send Bituach Leumi this certificate."
+action:
+  en: "Send the certificate to the collection department at the Bituach Leumi branch nearest your home, or upload it on Bituach Leumi's website."
+deadline:
+  kind: unknown
+consequences:
+  en: "Bituach Leumi gives the extra months of exemption only after it gets the certificate, and only for the months in which subsistence payments were paid. Without it, you may be charged health insurance contributions for those months."
+respond:
+  en: "If Bituach Leumi asks you to pay health insurance contributions for months in which you received subsistence payments, send it this certificate, or ask the collection department at your branch."
+contacts:
+  - name: { en: "Bituach Leumi national phone line" }
+    phone: "*6050"
+  - name: { en: "Bituach Leumi branches" }
+    url: "https://www.btl.gov.il/snifim/Pages/default.aspx"
+  - name: { en: "Bituach Leumi: send documents online" }
+    url: "https://b2b.btl.gov.il/BTL.ILG.Payments/DocumentsInfo.aspx"
+  - name: { en: "Ministry of Aliyah and Integration phone line" }
+    phone: "*2994"
+historical_dates: ["January 1, 2026"]
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: btl_olim_registration
+    url: "https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/rishum.aspx"
+    title: "רישום לקופת חולים ותשלום דמי ביטוח"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+    translation_url: "https://www.btl.gov.il/English%20Homepage/%D7%9E%D7%99%D7%93%D7%A2%20%D7%9C%D7%A7%D7%94%D7%9C%20%D7%99%D7%A2%D7%93/NewOlim/Pages/HMO_Contributions.aspx"
+  - id: btl_olim_hmo_en
+    url: "https://www.btl.gov.il/English%20Homepage/%D7%9E%D7%99%D7%93%D7%A2%20%D7%9C%D7%A7%D7%94%D7%9C%20%D7%99%D7%A2%D7%93/NewOlim/Pages/HMO_Contributions.aspx"
+    title: "Registration to HMO and payment of insurance contributions - New Olim"
+    publisher: btl
+    kind: official
+    language: en
+    last_updated: null
+    fetched: 2026-12-12
+    translation_url: "https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/rishum.aspx"
+  - id: kz_sal_klita
+    url: "https://www.kolzchut.org.il/he/%D7%A1%D7%9C_%D7%A7%D7%9C%D7%99%D7%98%D7%94"
+    title: "סל קליטה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-10-21
+    fetched: 2026-12-12
+fact_sources:
+  sender: [btl_olim_registration, btl_olim_hmo_en]
+  title: [btl_olim_registration]
+  hebrew_title: [btl_olim_registration]
+  markers: [btl_olim_registration]
+  meaning: [btl_olim_registration, btl_olim_hmo_en]
+  action: [btl_olim_registration]
+  consequences: [btl_olim_registration, btl_olim_hmo_en]
+  respond: [btl_olim_registration]
+  contacts: [btl_olim_registration, kz_sal_klita]
+notes_for_review:
+  - fact: action
+    issue: "The 688-shekel income threshold is Bituach Leumi's figure as of 2026-01-01 and is usually updated each January: recheck it in January 2027. The threshold and the 6 + 6 months rest on one publisher (Bituach Leumi's Hebrew and English pages)."
+  - fact: markers
+    issue: "no sample certificate seen. 'אישור על קבלת דמי קיום' is how Bituach Leumi's page names it, not a confirmed printed heading; no source says who issues it or what it looks like (the ministry's gov.il pages were blocked). The sender names are the ministry's name; Bituach Leumi's page says 'משרד הקליטה'. Kol Zchut calls the payments 'הבטחת קיום', a word the markers do not use. The excludes are guesses at Bituach Leumi letters that ask for the certificate"
+    values:
+      - { value: "send a certificate of receiving subsistence payments to the branch's collection department", source: btl_olim_registration }
+  - fact: sender
+    issue: "that the Ministry of Aliyah and Integration issues the certificate is our reading: Bituach Leumi's page says the payments come from the ministry, not who writes the certificate. How to get one is not in any fetched source"
+  - fact: deadline
+    issue: "no fetched source gives a time to send the certificate"
+  - fact: consequences
+    issue: "single publisher (Bituach Leumi, Hebrew and English pages). That you may be charged without the certificate is our reading of 'the extra exemption is given on sending the certificate'"
+  - fact: respond
+    issue: "single publisher; sending the certificate when asked to pay is our reading of the same rule"
+  - fact: contacts
+    issue: "*2994 (Ministry of Aliyah) is on Kol Zchut only among this item's sources; the Bituach Leumi phone, branches and upload links are on Bituach Leumi's page only"
+    values:
+      - { value: "*2994", source: kz_sal_klita }

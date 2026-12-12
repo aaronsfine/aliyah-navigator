@@ -31,6 +31,10 @@ consistently:
 | Easy Aliyah | `easy_aliyah` | organization |
 | Magen David Adom | `mda` | organization |
 | Home Front Command (IDF) | `home_front_command` | official |
+| IDF (recruitment site, mitgaisim) | `idf` | official |
+| Water Authority (rules it issues) | `gov_water` | law (rules) / official |
+| Ministry of Finance (regulations it issues, e.g. income tax withholding) | `gov_finance` | law |
+| Mei Carmel (Haifa-area water company) | `mei_carmel` | organization |
 
 Note: a law hosted on Nevo and the same law on the Knesset site are one publisher (`knesset`).
 Kol Zchut summarising a law is a different publisher from the law itself.

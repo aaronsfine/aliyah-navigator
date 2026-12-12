@@ -33,7 +33,8 @@ export interface LetterMarkers {
 }
 
 export interface LetterDeadline {
-  kind: "none" | "days" | "unknown";
+  /** on_letter: the letter gives its own date or time (e.g. a call-up order). */
+  kind: "none" | "days" | "on_letter" | "unknown";
   days?: number;
   counts_from?: "letter_date" | "delivery" | "decision";
   hard?: boolean;

@@ -68,6 +68,11 @@ describe("letter schema and validator", () => {
     expect(messages(run(letter("fake_one", { deadline: { kind: "none", days: 3 } }))).length).toBeGreaterThan(0);
   });
 
+  it("accepts on_letter (the letter gives its own date) without days, and rejects days with it", () => {
+    expect(messages(run(letter("fake_one", { deadline: { kind: "on_letter", text: { en: "Go on the date printed on the order." } } })))).toEqual([]);
+    expect(messages(run(letter("fake_one", { deadline: { kind: "on_letter", days: 3 } }))).length).toBeGreaterThan(0);
+  });
+
   it("rejects a TODO in text the reader sees", () => {
     expect(messages(run(letter("fake_one", { action: { en: "TODO: what to do" } }))).join()).toMatch(/action.en contains a TODO/);
     expect(messages(run(letter("fake_one", { contacts: [{ name: { en: "TODO: office" } }] }))).join()).toMatch(/contacts\[0\]\.name.en contains a TODO/);

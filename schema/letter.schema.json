@@ -145,9 +145,10 @@
           "enum": [
             "none",
             "days",
+            "on_letter",
             "unknown"
           ],
-          "description": "none: no deadline; days: a number of days counted from `counts_from`; unknown: not sourced yet (the reader is told to check the letter)."
+          "description": "none: no deadline; days: a number of days counted from `counts_from`; on_letter: the letter itself gives the date or time (the app asks the reader to enter it); unknown: not sourced yet (the reader is told to check the letter)."
         },
         "days": {
           "type": "integer",

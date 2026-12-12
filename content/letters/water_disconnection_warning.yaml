@@ -1,0 +1,103 @@
+# Letter WA-01 (docs/coverage/letters.md): the water company's warning that it will ask the Water
+# Authority to approve cutting off a home's water. Research notes: docs/research/letters/l2-a.md.
+# Markers come from the official form text: Form 4 in the first schedule of the Water Authority's
+# service-standards rules (s. 112(1)), and the caption s. 120(d) requires on it.
+id: water_disconnection_warning
+sender: water_corporation
+title: { en: "Water company: warning before asking to cut off your water" }
+hebrew_title: "התראה לפני ביצוע פעולת ניתוק אספקת מים"
+priority_score: 6
+markers:
+  sender_names: ["תאגיד המים והביוב", "תאגיד המים", "התאגיד", "מי כרמל"]
+  headings: ["התראה לפני ביצוע פעולת ניתוק אספקת מים", "בקשה למנהל הרשות", "לאישור ביצוע פעולת ניתוק אספקת מים"]
+  topic: ["אספקת המים", "אספקת מים", "ניתוק אספקת המים"]
+  supporting: ["הוועדה המייעצת", "המחלקה לשירותים חברתיים", "החוב השוטף", "חוב שוטף", "הסדר תשלומים", "21 ימים"]
+  # Later letters in the same process (the general manager's notice, Form 6; the decision notice,
+  # Form 8; the repeat-cut notice, Form 9) and the warning for a non-home property (Form 7).
+  exclude: ["הודעת המנהל הכללי", "החלטתי להעביר", "החליט מנהל הרשות", "החלטת מנהל הרשות", "בית המשפט הגבוה לצדק", "ביצענו", "חיברנו", "התראה נוספת לא תישלח"]
+meaning:
+  en: "Your water company says you have not paid for water or sewage, and it plans to ask the head of the Government Water and Sewage Authority to approve cutting off the water to your home. A water company may not cut off a home's water for unpaid bills on its own: it needs that approval, and only for a recent debt above a set amount. This letter is the first formal step. It tells you how much you owe and gives you a chance to explain why the water should not be cut off."
+action:
+  en: "Act now. If you can pay, pay the current debt with the payment slip in the letter or by the other ways it lists. If you can't pay all of it, call the company's customer service and ask for a payment plan; the rules allow up to 12 monthly payments, or longer in special cases. Within 21 days of receiving the letter, you can ask the company, in writing or by phone or in person, not to send the request: because you can't afford to pay, or because you will now give it your ID number and current address. Attach anything that supports your request, such as benefit approvals, medical papers or bank statements. The letter comes with a request form you can use, and you can ask the company for the forms in Arabic, English, Russian or Amharic. The letter also asks whether the company may contact your city's social services department about your finances: if you agree, answer within 7 days, or the company treats it as a no."
+deadline:
+  kind: days
+  days: 21
+  counts_from: delivery
+  hard: true
+  text: { en: "You have 21 days from the day you received the letter to ask the company not to request the cut-off. Pay or arrange a payment plan as soon as you can." }
+consequences:
+  en: "If you do nothing, the company can send its request to the Water Authority. An advisory committee there reviews it and recommends to the Authority's head whether to approve cutting off or reducing your water; you have the right to present your side to the committee, in writing or in person. If the cut-off is approved, the company may carry it out later. Meanwhile the debt keeps growing with late interest, and the company can also use other collection steps, such as freezing money in your bank account or seizing belongings. A cut-off and reconnection also cost you fees."
+respond:
+  en: "To ask the company not to send the request, contact it within 21 days, in writing or by phone or in person, and explain why: for example, that you can't afford the debt. A senior manager at the company decides after looking at what you sent and, if you agreed, at the social services department's opinion. If the company still decides to go ahead, it must tell you in a further notice and give you the advisory committee's contact details, so you can send your papers to the committee directly."
+contacts:
+  - name: { en: "Your water company's customer service (the number is on the letter)" }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: rules_water_service
+    # Nevo redirects law_html/Law01/500_559.htm here; the page shows its text current to 2026-07-12.
+    url: "https://www.nevo.co.il/law_html/law00/90988.htm"
+    title: "כללי תאגידי מים וביוב (אמות מידה לשירות), תשע\"א-2011"
+    publisher: gov_water
+    kind: law
+    language: he
+    last_updated: 2026-07-12
+    fetched: 2026-12-12
+  - id: rules_water_disconnection
+    # Nevo redirects law_html/law01/501_206.htm here; the page shows its text current to 2025-09-07.
+    url: "https://www.nevo.co.il/law_html/law00/136142.htm"
+    title: "כללי תאגידי מים וביוב (ניתוק אספקת מים וביוב), תשע\"ה-2015"
+    publisher: gov_water
+    kind: law
+    language: he
+    last_updated: 2025-09-07
+    fetched: 2026-12-12
+  - id: kz_water_cut
+    url: "https://www.kolzchut.org.il/he/%D7%A0%D7%99%D7%AA%D7%95%D7%A7_%D7%90%D7%A1%D7%A4%D7%A7%D7%AA_%D7%94%D7%9E%D7%99%D7%9D_%D7%9C%D7%A6%D7%A8%D7%9B%D7%9F_%D7%91%D7%99%D7%AA%D7%99_%D7%91%D7%A9%D7%9C_%D7%90%D7%99_%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%97%D7%95%D7%91"
+    title: "ניתוק אספקת המים לצרכן ביתי בשל אי תשלום חוב"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-03-17
+    fetched: 2026-12-12
+  - id: mei_carmel_home
+    url: "https://www.mei-carmel.co.il/"
+    title: "עמוד הבית - מי כרמל"
+    publisher: mei_carmel
+    kind: organization
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+fact_sources:
+  sender: [rules_water_disconnection, rules_water_service, kz_water_cut]
+  title: [rules_water_service, kz_water_cut]
+  hebrew_title: [rules_water_service]
+  markers: [rules_water_service, rules_water_disconnection, mei_carmel_home]
+  meaning: [rules_water_disconnection, rules_water_service, kz_water_cut]
+  action: [rules_water_service, rules_water_disconnection, kz_water_cut]
+  deadline: [rules_water_service, kz_water_cut]
+  consequences: [rules_water_disconnection, rules_water_service, kz_water_cut]
+  respond: [rules_water_service, rules_water_disconnection, kz_water_cut]
+  contacts: [rules_water_service, kz_water_cut]
+notes_for_review:
+  - fact: markers
+    issue: "no real letter seen. Markers are from Form 4 of the service-standards rules (the official wording the warning must follow) and the caption s. 120(d) requires on Forms 4, 6, 8 and 9. Form 4 as published on Nevo shows no heading of its own, so whether a real letter prints the caption in Hebrew as a heading is not confirmed; 'בקשה למנהל הרשות' and 'לאישור ביצוע פעולת ניתוק אספקת מים' (Form 4 item 2, s. 112(1)) are fixed phrases. Sender names: 'תאגיד המים והביוב' (Form 5's addressee), 'התאגיד' (Forms 4 and 6), 'מי כרמל' (Haifa's water company, its own site). Other companies' names are not listed: Hagihon's site is behind bot protection and no official list of companies was readable (gov.il)."
+  - fact: markers
+    issue: "the caption 'התראה לפני ביצוע פעולת ניתוק אספקת מים' is also required on Forms 6, 8 and 9 and is the heading of Form 7 (non-home properties). Those are told apart by excludes taken from their own text; a real Form 4 letter that also uses one of those phrases would not match."
+  - fact: meaning
+    issue: "the set amount is 1,000 shekels in the disconnection rules s. 6(a)(1) and on Kol Zchut, but s. 23 updates it every two years by the price index, so the current figure was not confirmed and the text gives no number. 'Recent' stands for the rules' condition that 12 months have not passed since the last payment date."
+    values:
+      - { value: "current debt above 1,000 shekels, updated every two years", source: rules_water_disconnection }
+      - { value: "debt above 1,000 shekels", source: kz_water_cut }
+  - fact: meaning
+    issue: "when the warning is sent: the service-standards rules s. 112(1) say at least 15 days after the conditions in s. 6(a)(1)-(4) are met (debt, period, refusal to give ID or collection exhausted plus 30 days); Kol Zchut says 15 days after the last payment date. The text does not state the timing."
+    values:
+      - { value: "at least 15 days after the conditions for a request are met", source: rules_water_service }
+      - { value: "15 days after the last payment date", source: kz_water_cut }
+  - fact: action
+    issue: "the examples of supporting documents (benefit approvals, medical papers, bank statements) are Kol Zchut's; the rules say any document or information, including visual records. Up to 12 monthly payments: rules s. 32(a) and Kol Zchut agree."
+  - fact: consequences
+    issue: "the advisory committee's role and hearing right: disconnection rules ss. 8-13 (read in part) and Kol Zchut; fees for cutting off and reconnecting: Form 4 item 5 and the disconnection rules s. 19. Collection steps (bank and belongings seizure) are named in Form 4 item 4."
+  - fact: contacts
+    issue: "no Water Authority contact page was fetched (gov.il is behind bot protection); only the company's own customer service is given."

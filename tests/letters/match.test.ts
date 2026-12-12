@@ -45,7 +45,7 @@ describe("matching letters", () => {
         expect(confident.map((m) => m.letter.id)).toEqual([f.expect]);
         expect(bestLetter(matches)?.letter.id).toBe(f.expect);
       } else {
-        expect(confident.map((m) => m.letter.id)).toEqual([]);
+        expect(confident.map((m) => m.letter.id).sort()).toEqual([...(f.candidates ?? [])].sort());
         expect(bestLetter(matches)).toBeNull();
       }
     });

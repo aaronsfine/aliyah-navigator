@@ -1,0 +1,85 @@
+# Letter TX-07 (docs/coverage/letters.md): Form 106, the employer's annual salary and tax
+# certificate. Research notes: docs/research/letters/l2-a.md. Markers: the income tax regulations
+# (reg. 13: "טופס 0106", section title "אישור על משכורת וניכוי") and Bituach Leumi's page
+# ("טופס 106"). The Tax Authority's form page (gov.il) is behind bot protection.
+id: salary_certificate_form_106
+sender: employer
+title: { en: "Employer: Form 106, your yearly salary and tax certificate" }
+hebrew_title: "טופס 106"
+priority_score: 5
+markers:
+  sender_names: ["מעביד", "המעביד", "מעסיק", "המעסיק"]
+  headings: ["טופס 106", "טופס 0106", "אישור על משכורת וניכוי"]
+  supporting: ["שנת המס", "ניכוי ממשכורת", "מס הכנסה"]
+  form_numbers: ["106", "0106"]
+  # Letters that ask you to send a Form 106 (a tax refund request, a Bituach Leumi request) are not the form.
+  exclude: ["נא לצרף", "יש לצרף", "נא לשלוח", "יש לשלוח", "טופס 135", "בקשה להחזר מס", "תלוש שכר", "תלוש משכורת", "תלוש השכר", "טופס 101", "טופס 161", "יופק", "יישלח", "יונפק"]
+meaning:
+  en: "Form 106 is a yearly summary from your employer of all the salary it paid you in the tax year and the tax it withheld, gathered from your payslips. Every employer must give it, even if it withheld no tax. If you worked for more than one employer in the year, you get a separate Form 106 from each."
+action:
+  en: "Keep it with your tax papers. Check your name and ID number, the months you worked and the totals against your payslips, and ask your employer to correct mistakes. You use Form 106 when you ask the Tax Authority for a tax refund or a tax coordination (for more than one job), and Bituach Leumi may ask for it, for example if your employment details did not reach it automatically."
+deadline:
+  kind: unknown
+consequences:
+  en: "The form asks nothing of you. Keep it, because you may need it later for the uses above."
+respond:
+  en: "Your employer must give you Form 106 by March 31 for the previous tax year, or on the day you stop working there. If you did not get it, or it is wrong, ask your employer's payroll department. You can also download the Form 106 from each of your employers for recent years in your personal area on the Israel Tax Authority's website."
+contacts:
+  - name: { en: "Your employer's payroll department" }
+  - name: { en: "Israel Tax Authority (personal area on its website)" }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: regs_salary_withholding
+    url: "https://www.nevo.co.il/law_html/law01/255_163.htm"
+    title: "תקנות מס הכנסה (ניכוי ממשכורת ומשכר עבודה), תשנ\"ג-1993"
+    publisher: gov_finance
+    kind: law
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: kz_form_106
+    url: "https://www.kolzchut.org.il/he/%D7%98%D7%95%D7%A4%D7%A1_106"
+    title: "טופס 106"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-10-14
+    fetched: 2026-12-12
+  - id: btl_employee_registration
+    url: "https://www.btl.gov.il/Insurance/National%20Insurance/type_list/OvesSacir/Pages/RisomOvedSacir.aspx"
+    title: "כיצד נרשמים בביטוח לאומי? - עובד שכיר"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+fact_sources:
+  sender: [regs_salary_withholding, kz_form_106]
+  title: [regs_salary_withholding, kz_form_106]
+  hebrew_title: [kz_form_106, btl_employee_registration]
+  markers: [regs_salary_withholding, btl_employee_registration]
+  meaning: [regs_salary_withholding, kz_form_106]
+  action: [kz_form_106, btl_employee_registration]
+  deadline: [regs_salary_withholding, kz_form_106]
+  consequences: [regs_salary_withholding, kz_form_106]
+  respond: [regs_salary_withholding, kz_form_106]
+  contacts: [kz_form_106]
+notes_for_review:
+  - fact: markers
+    issue: "Excludes for other employer documents (L2 review): payslip words ('תלוש שכר', 'תלוש משכורת', 'תלוש השכר'), 'טופס 101', 'טופס 161', and the single words 'יופק', 'יישלח', 'יונפק' (a letter saying a Form 106 will be issued). Not checked against a real Form 106."
+  - fact: deadline
+    issue: "the letter needs no reply, but no source says so, so the deadline stays 'unknown' rather than 'none' (owner rule). The employer's own deadline (March 31, or the last day of work) is in the regulations (reg. 13(a)) and on Kol Zchut, and is shown in 'How to respond'. Owner: 'none' may fit better here."
+  - fact: markers
+    issue: "no real form seen, and the Tax Authority's form page and PDF (gov.il) were not readable (403 / 404). The regulations call it 'טופס 0106' and title reg. 13 'אישור על משכורת וניכוי'; Bituach Leumi's employee page and Kol Zchut write 'טופס 106'. Kol Zchut quotes the form's own title as 'אישור על פי תקנות מס הכנסה - ניכוי ממשכורת', which is not used (Kol Zchut only). Sender words: 'מעביד' (regulations), 'מעסיק' (Bituach Leumi's page); the employer's own name is printed instead on most forms, so many real forms may match only with low confidence."
+  - fact: consequences
+    issue: "'asks nothing of you' is our plain reading: no source states what happens if the reader does nothing."
+  - fact: action
+    issue: "uses of the form (tax refund, tax coordination, Bituach Leumi claims) are on Kol Zchut; Bituach Leumi's page says to send payslips or Form 106 if your employment details did not reach it automatically. Checking the details against payslips is our advice."
+  - fact: respond
+    issue: "single source: downloading Forms 106 from the Tax Authority's personal area (Kol Zchut says for the last 6 years) is on Kol Zchut only; the Tax Authority's site was not readable. No link is given."
+    values:
+      - { value: "Forms 106 from all employers for the last 6 years in the personal area", source: kz_form_106 }
+  - fact: meaning
+    issue: "'even if it withheld no tax' is reg. 13(a); 'a separate form from each employer' is Kol Zchut's. Kol Zchut also says the duty holds if the employer went bankrupt; not shown."

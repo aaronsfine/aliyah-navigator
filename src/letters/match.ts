@@ -49,11 +49,13 @@ export function matchLetter(text: string, letters: readonly LetterType[]): Lette
 }
 
 /**
- * The single entry the text is, or null: the best match must be medium or high and score above
- * the next one. Otherwise the app shows the candidates (or none) and lets the reader choose.
+ * The single entry the text is, or null: the best match must be medium or high, and no other
+ * match may have the same confidence. Otherwise the app shows the candidates (or none) and lets the reader choose.
  */
 export function bestLetter(matches: readonly LetterMatch[]): LetterMatch | null {
   const [first, second] = matches;
   if (!first || RANK[first.confidence] < RANK.medium) return null;
-  return second && second.confidence === first.confidence && second.score === first.score ? null : first;
+  // Two entries that fit equally well (same confidence) get no single answer, whatever their scores:
+  // the reader sees both and picks. Scores only order the list.
+  return second && second.confidence === first.confidence ? null : first;
 }

@@ -5,8 +5,10 @@
 
 export interface LetterFixture {
   name: string;
-  /** The one catalog entry it must match, or null: it must match no entry with confidence. */
+  /** The one catalog entry it must match, or null: no single answer. */
   expect: string | null;
+  /** With expect null: the entries that fit equally well (the reader picks); absent: none may fit. */
+  candidates?: string[];
   /** "synthetic": tests/letters/fixtures/synthetic-catalog.ts; "real": content/letters. */
   catalog: "synthetic" | "real";
   text: string;
@@ -280,6 +282,430 @@ export const LETTER_FIXTURES: LetterFixture[] = [
 עיריית בדיקה
 הודעת תשלום
 חיובי מים וארנונה לתקופת בדיקה`,
+  },
+  // L2: fictional letters for the real catalog, with near-misses.
+  {
+    name: "real catalog: water_disconnection_warning",
+    expect: "water_disconnection_warning",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+תאגיד המים והביוב "מי בדיקה" בע"מ
+התראה לפני ביצוע פעולת ניתוק אספקת מים
+WARNING TEST
+לכבוד: פלוני בדיקה, ת"ז AB-12-CD
+לפי הרישומים שבידינו טרם שולם החוב לנכס בדיקה. החוב השוטף עומד על סכום בדיקה.
+בכוונתנו להעביר בקשה למנהל הרשות לאישור ביצוע פעולת ניתוק אספקת מים בנכסך.
+ניתן לפנות אלינו בתוך 21 ימים. נבקש את הסכמתך ליידוע המחלקה לשירותים חברתיים.`,
+  },
+  {
+    name: "real catalog: water_disconnection_decision",
+    expect: "water_disconnection_decision",
+    catalog: "real",
+    text: `TEST
+התאגיד - מי בדיקה
+התראה לפני ביצוע פעולת ניתוק אספקת מים
+לכבוד: אלמונית בדיקה, ת"ז XY-00-ZZ
+הרינו להודיעך כי ביום בדיקה החליט מנהל הרשות לקבל את המלצת הוועדה המייעצת בעניינך ולאשר ניתוק אספקת המים בנכסך.
+אתה רשאי לעתור לבית המשפט הגבוה לצדק.`,
+  },
+  {
+    name: "real catalog: water_bill",
+    expect: "water_bill",
+    catalog: "real",
+    text: `TEST
+תאגיד המים מי בדיקה
+חשבון תקופתי לתקופת החיוב בדיקה
+צרכן: פלוני בדיקה, מספר צרכן AB-77-CD
+צריכת מים בתקופה: בדיקה מ"ק. קריאת מד נוכחית: בדיקה.
+המועד האחרון לתשלום: בדיקה. ניתן לבקש בירור החשבון ולהתלונן לרשות הממשלתית למים ולביוב.`,
+  },
+  {
+    name: "real catalog: arnona_objection_answer",
+    expect: "arnona_objection_answer",
+    catalog: "real",
+    text: `TEST
+עיריית בדיקה - מנהל הארנונה
+הנדון: תשובת מנהל הארנונה להשגה
+לכבוד: פלוני בדיקה, ת"ז QQ-12-RR
+השגתך בעניין חיוב הארנונה לנכס בדיקה נבחנה ונדחתה.
+אם אינך מסכים, ניתן להגיש ערר לוועדת הערר בתוך 30 ימים.`,
+  },
+  {
+    name: "real catalog: salary_certificate_form_106",
+    expect: "salary_certificate_form_106",
+    catalog: "real",
+    text: `TEST
+שם המעביד: חברת בדיקה בע"מ, תיק ניכויים XX-11-YY
+טופס 106 לשנת המס בדיקה
+אישור על פי תקנות מס הכנסה - ניכוי ממשכורת
+עובד: אלמוני בדיקה, ת"ז AA-BB-CC`,
+  },
+  {
+    name: "real near-miss: water: warning for a non-home property (Form 7)",
+    expect: null,
+    catalog: "real",
+    text: `TEST
+תאגיד המים מי בדיקה
+התראה לפני ביצוע פעולת ניתוק אספקת מים
+טרם שילמת בעד שירותי מים לנכס העסק בדיקה. אתה רשאי לפנות לחברה בתוך 21 ימים.
+התראה נוספת לא תישלח!`,
+  },
+  {
+    name: "real near-miss: water: general manager's notice (Form 6)",
+    expect: null,
+    catalog: "real",
+    text: `TEST
+תאגיד המים מי בדיקה
+הודעת המנהל הכללי לפי כללי תאגידי מים וביוב
+החלטתי להעביר בעניינך בקשה למנהל הרשות לקבלת אישור לביצוע ניתוק אספקת המים בנכסך.
+ניתן לפנות אל הוועדה המייעצת.`,
+  },
+  {
+    name: "real near-miss: water: notice left on the door after a cut-off (Form 9)",
+    expect: null,
+    catalog: "real",
+    text: `TEST
+תאגיד המים מי בדיקה
+התראה לפני ביצוע פעולת ניתוק אספקת מים
+ביום בדיקה ביצענו בנכס זה פעולת ניתוק אספקת מים. חיברנו את הנכס לתקופה זמנית.
+התראה נוספת לא תישלח!`,
+  },
+  {
+    name: "real near-miss: water: bill review results",
+    expect: null,
+    catalog: "real",
+    text: `TEST
+תאגיד המים מי בדיקה
+הנדון: תוצאות הבירור של החשבון התקופתי
+בדקנו את מד המים ואת צריכת המים בנכס בדיקה.`,
+  },
+  {
+    name: "real near-miss: combined local-council bill (arnona and water)",
+    expect: null,
+    catalog: "real",
+    text: `TEST
+המועצה המקומית בדיקה
+הודעת תשלום - חשבון תקופתי
+ארנונה כללית: בדיקה. צריכת מים: בדיקה מ"ק. מד המים: בדיקה.`,
+  },
+  {
+    name: "real near-miss: arnona: appeals committee decision",
+    expect: null,
+    catalog: "real",
+    text: `TEST
+עיריית בדיקה
+החלטת ועדת הערר לענייני ארנונה כללית
+הערר על תשובת מנהל הארנונה להשגה של פלוני בדיקה נדחה.`,
+  },
+  {
+    name: "real near-miss: water company answer to a complaint, no arnona",
+    expect: null,
+    catalog: "real",
+    text: `TEST
+תאגיד המים מי בדיקה
+תשובה להשגה
+פנייתך בעניין לחץ המים נבדקה.`,
+  },
+  {
+    name: "real near-miss: city letter: principal's answer, not arnona",
+    expect: null,
+    catalog: "real",
+    text: `TEST
+עיריית בדיקה - מינהל החינוך
+תשובת המנהל לבקשתך לשיבוץ בגן בדיקה.`,
+  },
+  {
+    name: "real near-miss: Tax Authority letter asking for Form 106",
+    expect: null,
+    catalog: "real",
+    text: `TEST
+רשות המסים - פקיד השומה בדיקה
+לבקשתך להחזר מס, נא לצרף טופס 106 מכל מעביד לשנת המס בדיקה.`,
+  },
+  {
+    name: "real near-miss: Bituach Leumi letter asking for Form 106",
+    expect: null,
+    catalog: "real",
+    text: `TEST
+המוסד לביטוח לאומי
+יש לשלוח אישורי העסקה: תלושי שכר או טופס 106 מהמעסיק, לגבי חוב בדיקה.`,
+  },
+  {
+    name: "real catalog: idf_tzav_rishon",
+    expect: "idf_tzav_rishon",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+צבא הגנה לישראל - לשכת הגיוס בדיקה
+לכבוד: פלוני בדיקה, ת"ז AB-12-CD-34
+הנדון: זימון לצו ראשון
+עליך להתייצב בלשכת הגיוס ביום ובשעה המצוינים מטה.
+קוד אישי לאזור האישי באתר מתגייסים: XQ-ZZ
+מצורף שאלון רפואי למילוי על ידי רופא המשפחה.`,
+  },
+  {
+    name: "real catalog: idf_tzav_rishon (2)",
+    expect: "idf_tzav_rishon",
+    catalog: "real",
+    text: `TEST
+צה"ל
+זימון לצו ראשון - בדיקה
+אלמונית בדיקה, ת"ז 1A2B3C4D`,
+  },
+  {
+    name: "real near-miss: IDF warning order after missed call-ups (mentions the first order)",
+    expect: null,
+    catalog: "real",
+    text: `TEST
+צבא הגנה לישראל - לשכת הגיוס בדיקה
+הנדון: צו התראה
+לא התייצבת לצו ראשון במועדים שנקבעו. פלוני בדיקה, ת"ז ZZ-99-YY`,
+  },
+  {
+    name: "real near-miss: IDF Yom HaMea call (mentions the first order)",
+    expect: null,
+    catalog: "real",
+    text: `TEST
+צה"ל - יחידת מיטב
+זימון ליום המא"ה בדיקה, בהמשך לצו הראשון. ת"ז QQ1QQ2`,
+  },
+  {
+    name: "real near-miss: first order named without any IDF sender (heading only, low at most)",
+    expect: null,
+    catalog: "real",
+    text: `TEST
+מכתב בדיקה מבית ספר בדיקה: הכנה לצו ראשון בכיתה י"א. פלוני בדיקה`,
+  },
+  {
+    name: "real catalog: post_registered_mail_notice",
+    expect: "post_registered_mail_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+חברת דואר לישראל בע"מ
+הודעת דואר רשום
+לכבוד: פלוני בדיקה
+ממתין לך דבר דואר רשום. שולח: מדינת ישראל
+ייתכן שתחול לגבי דבר הדואר חזקת מסירה לפי דין. מספר פריט: RR-AB-CD-IL`,
+  },
+  {
+    name: "real catalog: post_registered_mail_notice (2)",
+    expect: "post_registered_mail_notice",
+    catalog: "real",
+    text: `TEST
+חברת דואר לישראל
+הודעת דואר רשום - בדיקה
+שולח: עיריית בדיקה. נמען: אלמונית בדיקה`,
+  },
+  {
+    name: "real near-miss: Israel Post notice about a parcel that owes import taxes",
+    expect: null,
+    catalog: "real",
+    text: `TEST
+דואר ישראל
+הודעת דואר רשום בדיקה
+חבילה מחו"ל ממתינה. יש לשלם מסי יבוא ומכס לפני האיסוף. פלוני בדיקה`,
+  },
+  {
+    name: "real catalog: arnona_first_demand",
+    expect: "arnona_first_demand",
+    catalog: "real",
+    text: `TEST
+עיריית בדיקה - מחלקת הגבייה
+הנדון: מכתב דרישה
+חוב ארנונה בדיקה. מכתב זה נשלח בדואר רשום באמצעות דואר ישראל. פלוני בדיקה, ת"ז AA-BB-11`,
+  },
+  {
+    name: "real catalog: moia_subsistence_certificate",
+    expect: "moia_subsistence_certificate",
+    catalog: "real",
+    text: `TEST - מסמך בדיקה, לא אמיתי
+משרד העלייה והקליטה
+אישור על קבלת דמי קיום
+מאשרים כי פלוני בדיקה, ת"ז KK-12-LL, עולה חדש, מקבל דמי קיום בחודשים בדיקה.`,
+  },
+  {
+    name: "real catalog: moia_subsistence_certificate (2)",
+    expect: "moia_subsistence_certificate",
+    catalog: "real",
+    text: `TEST
+משרד הקליטה - סניף בדיקה
+אישור על קבלת דמי קיום
+אלמונית בדיקה`,
+  },
+  {
+    name: "real near-miss: Bituach Leumi letter asking for the certificate",
+    expect: null,
+    catalog: "real",
+    text: `TEST
+המוסד לביטוח לאומי - סניף בדיקה
+לכבוד פלוני בדיקה, ת"ז MM-34-NN
+לקבלת פטור נוסף מדמי ביטוח בריאות נא לשלוח אישור על קבלת דמי קיום ממשרד העלייה והקליטה.`,
+  },
+  {
+    name: "real catalog: btl_debt_reminder",
+    expect: "btl_debt_reminder",
+    catalog: "real",
+    text: `TEST
+המוסד לביטוח לאומי
+הנדון: תזכורת
+קיימת יתרת חוב בדמי ביטוח בריאות. אם קיבלת אישור על קבלת דמי קיום ממשרד העלייה והקליטה, פנה לסניף. פלוני בדיקה`,
+  },
+  {
+    name: "real near-miss: Ministry of Aliyah letter about something else (absorption basket)",
+    expect: null,
+    catalog: "real",
+    text: `TEST
+משרד העלייה והקליטה
+הנדון: תשלומי סל קליטה בדיקה
+פלוני בדיקה, ת"ז PP-1-PP`,
+  },
+  {
+    name: "real near-miss: IDF enlistment order that mentions the first order's results",
+    expect: null,
+    catalog: "real",
+    text: `TEST
+צבא הגנה לישראל
+הנדון: צו גיוס בדיקה
+בהתאם לנתוני הצו הראשון נקבע מועד גיוסך. פלוני בדיקה, ת"ז RR-5-SS`,
+  },
+  {
+    name: "real near-miss: IDF arrest order after missed first orders",
+    expect: null,
+    catalog: "real",
+    text: `TEST
+צה"ל - לשכת הגיוס בדיקה
+פקודת מעצר בדיקה: לא התייצבת לצו ראשון. אלמונית בדיקה`,
+  },
+  {
+    name: "real overlap: objection answer that quotes the bill (reader picks)",
+    expect: null,
+    candidates: ["arnona_bill", "arnona_objection_answer"],
+    catalog: "real",
+    text: `TEST
+עיריית בדיקה - מנהל הארנונה
+תשובת מנהל הארנונה להשגה על הודעת התשלום לשנת בדיקה
+ניתן להגיש ערר לוועדת הערר. ארנונה כללית.`,
+  },
+  // L2 review: other letters from the same senders must not be read as these.
+  {
+    name: "real near-miss: a water company's last warning before collection",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+תאגיד המים מי בדיקה
+התראה אחרונה לפני נקיטת הליכי גבייה
+חשבון תקופתי שלא שולם. צריכת מים בנכס בדיקה`,
+  },
+  {
+    name: "real near-miss: a water company's updated charge after a household-size change",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+תאגיד המים מי בדיקה
+הודעת חיוב מעודכנת
+עדכון מספר הנפשות בנכס. חשבון תקופתי הבא יחושב מחדש. מים`,
+  },
+  {
+    name: "real near-miss: a payslip that mentions Form 106",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המעסיק: חברת בדיקה
+תלוש שכר לחודש בדיקה
+טופס 106 יופק בסוף שנת המס. מס הכנסה`,
+  },
+  {
+    name: "real near-miss: an employer's letter about Form 161 at the end of a job",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המעביד: חברת בדיקה
+טופס 161 - הודעה על פרישה
+מצורף גם טופס 106 לשנת המס`,
+  },
+  {
+    name: "real near-miss: an employer asking for Form 101",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המעסיק: חברת בדיקה
+נא למלא טופס 101
+טופס 106 יישלח בסוף השנה`,
+  },
+  {
+    name: "real near-miss: medical-profile results after the first order",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+צבא הגנה לישראל - לשכת הגיוס
+תוצאות הבדיקה הרפואית בצו ראשון
+פרופיל רפואי: בדיקה`,
+  },
+  {
+    name: "real near-miss: a reserve call-up that mentions the first order",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+צה"ל
+צו קריאה למילואים
+פרטיך עודכנו בצו ראשון. פלוני בדיקה`,
+  },
+  {
+    name: "real near-miss: an invitation to an arnona appeals-committee hearing",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה
+זימון לדיון בערר
+הערר על תשובת מנהל הארנונה לשנת בדיקה. ארנונה`,
+  },
+  {
+    name: "real overlap: an arnona bill that explains the right to appeal the manager's answer",
+    expect: "arnona_bill",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה
+הודעת תשלום ארנונה כללית
+ניתן להגיש השגה. על תשובת המנהל ניתן לערור לוועדת הערר.`,
+  },
+  // L2 review round 2: real letters that use words other letters' excludes once caught.
+  {
+    name: "real catalog: a first order that mentions the medical profile and test results",
+    expect: "idf_tzav_rishon",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+צה"ל - לשכת הגיוס
+זימון לצו ראשון
+ביום זה ייקבע הפרופיל הרפואי שלך. יש להביא תוצאות בדיקות ושאלון רפואי.
+יש להשלים מראש את השלמת שאלון אימות נתונים. פלוני בדיקה`,
+  },
+  {
+    name: "real catalog: a first order worded 'you are invited to the first order'",
+    expect: "idf_tzav_rishon",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+צבא הגנה לישראל
+הנך מוזמן לצו הראשון בלשכת הגיוס בדיקה
+שאלון רפואי`,
+  },
+  {
+    name: "real catalog: a water bill with the household count and a collection warning",
+    expect: "water_bill",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+תאגיד המים מי בדיקה
+חשבון תקופתי לתקופת החיוב בדיקה
+מספר הנפשות הרשומות בנכס: בדיקה. צריכת מים בדיקה.
+אי תשלום עלול להוביל לפעולות אכיפה וגבייה.`,
+  },
+  {
+    name: "real overlap: an arnona bill whose rights paragraph names the manager's answer (reader picks)",
+    expect: null,
+    candidates: ["arnona_bill", "arnona_objection_answer"],
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה
+הודעת תשלום
+ארנונה כללית לשנת בדיקה. אפשר לערער על תשובת מנהל הארנונה. ועדת הערר תדון בכך.`,
   },
   // Near-misses: none may match with confidence.
   {

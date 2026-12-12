@@ -213,7 +213,7 @@ open site exist; more where the second publisher is on gov.il and needs the owne
 | Batch | Letter types | Why together | Est. tokens |
 |---|---|---|---|
 | L1 | BL-01, BL-02, BL-03, BL-04 (held back: markers on Kol Zchut only; see `docs/blockers.md` "L1 decisions"), BL-05, BL-06, AR-01, AR-02, AR-03, AR-04 | Highest scores; Bituach Leumi and arnona (btl.gov.il, municipal sites, KZ readable) | 250-350k |
-| L2 | ID-01, IP-01, MA-01, MA-02, WA-01, WA-02, WA-03, TX-06, TX-07, AR-06 | Score 5-6, first-year letters; NBN, KZ, municipal sites | 250-350k |
+| L2 | ID-01, IP-01, MA-01 (held back), MA-02, WA-01, WA-02, WA-03, TX-06 (held back), TX-07, AR-06 (for the two held back see `docs/blockers.md` "L2 decisions") | Score 5-6, first-year letters; NBN, KZ, municipal sites | 250-350k |
 | L3 | TF-01, TF-02, TF-03, TF-04, AR-07, TR-01, TR-02, CT-04 | Driving: fines, parking, licenses (second publisher mostly gov.il) | 250-350k |
 | L4 | EX-01, EX-02, EX-03, EX-04, EX-05, EX-06, EX-07, BK-04, TF-05 | Execution Office family (second publisher: law text on Knesset/Nevo, or gov.il) | 250-350k |
 | L5 | BK-01, BK-02, BK-03, CT-01, CT-02, CT-03, TX-01, TX-02 | Banks (BOI readable), courts, land taxes | 200-300k |

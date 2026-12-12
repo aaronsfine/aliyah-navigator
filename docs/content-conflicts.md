@@ -975,6 +975,19 @@ from abroad; the Population Authority in Israel). `apply_for_aliyah` says the tw
   it rests on Kol Zchut only). Owner to decide.
 - Affects: `arnona_oleh_discount_decision`.
 
+### LET-4. When the 30 days before a water cut start [L2]
+- Values: from when the water company sent the approval notice (the Water Authority's service
+  rules, s. 14) vs from when you receive it (the rules' own Form 8).
+- Shown: from the date on the letter (the earlier reading); the text mentions the other. One
+  publisher, so the note stays open.
+- Affects: `water_disconnection_decision`.
+
+### LET-5. When to send the IDF medical questionnaire [L2]
+- Values: about two weeks before the first-order appointment (IDF recruitment site) vs within 14
+  days of receiving it (NBN).
+- Shown: the IDF's. Open.
+- Affects: `idf_tzav_rishon`.
+
 ## Per-organization differences (not conflicts)
 
 Per owner decision, each organization's own rule is recorded for that organization and no winner is

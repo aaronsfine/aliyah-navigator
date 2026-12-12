@@ -1,0 +1,101 @@
+# L2 (ID-01). Research notes: docs/research/letters/l2-b.md. No sample order seen; markers rest on
+# the names the IDF recruitment site and the Security Service Law give it.
+id: idf_tzav_rishon
+sender: idf
+title: { en: "IDF: first call-up order (tzav rishon)" }
+hebrew_title: "צו ראשון"
+priority_score: 6
+markers:
+  sender_names: ["צבא הגנה לישראל", "צה\"ל", "לשכת הגיוס", "לשכת גיוס", "יחידת מיטב"]
+  # Only forms that can be the order's own heading: later letters refer back to "הצו הראשון".
+  headings: ["צו ראשון", "לצו ראשון", "מוזמן לצו הראשון", "מוזמנת לצו הראשון"]
+  supporting: ["שאלון רפואי", "שאלון אימות נתונים", "האזור האישי", "שוברי נסיעה", "מתגייסים", "מלש\"ב"]
+  # Later IDF letters mention the first order too: the warning order, the arrest order, the
+  # "Yom HaMea" call, the enlistment order, medical results, "completing the process" letters and
+  # reserve call-ups rule it out (phrases, not single words: the order itself uses some of them).
+  exclude: ["צו התראה", "פקודת מעצר", "יום המא\"ה", "ליום המא\"ה", "ביום המא\"ה", "צו גיוס", "צו הגיוס", "תוצאות הבדיקה הרפואית", "הפרופיל הרפואי שנקבע", "השלמת הליכי", "מילואים", "צו קריאה"]
+meaning:
+  en: "The IDF is calling you to your first appointment at a recruitment office (lishkat giyus). It is the first step toward military service. The order comes by mail, with a medical questionnaire. It gives the day and hour you must come, and a personal code for your personal area on the IDF's recruitment site (mitgaisim). At the office you go through several stations: a check of your personal details, computer tests, a personal interview that also sets your Hebrew level, and a medical exam that sets your medical profile. Your results show up in the personal area later."
+action:
+  en: "Go to the recruitment office on the date and at the hour printed on the order. Before that, use the code to log in to your personal area on the mitgaisim site. Fill in the data-check questionnaire there no later than 3 days before. Have your family doctor fill in their part of the medical questionnaire, sign it, and upload it with any medical documents or diagnoses about two weeks before the date, so you wait less at the office. On the day, bring the order (if you lost it, valid ID is enough), a valid Israeli ID card, Israeli passport, Israeli driver's license or teudat oleh (the new immigrant's certificate), your parents' personal details, and the signed medical questionnaire. Without them you can't finish the day. Travel vouchers sent with the order let you take the bus to the office for free."
+deadline:
+  kind: on_letter
+  text: { en: "Go on the date and at the time printed on the order." }
+consequences:
+  en: "The order is binding by law. Not coming means you broke a duty under the Security Service Law, which can carry up to 2 years in prison. If you miss call-ups several times, the IDF sends a warning order, and after that it can issue an arrest order: it also stops you from leaving the country, and the police can bring you to the office. If you skip the medical exam, the IDF can call you up for service before your fitness is set. By law, an order sent by registered mail to the address you gave the IDF (or, if you gave none, your address in the population registry) counts as received 72 hours after it was mailed. An order sent there by regular mail also counts as received after 72 hours, unless you can show it did not reach you."
+respond:
+  en: "To move the date, use the button for moving call-ups in your personal area on the mitgaisim site, or write to the IDF's WhatsApp service line. You can also call the IDF service center at 1111, extension 1. To ask to postpone or bring forward your enlistment, call the service center and send a request with your reasons and any supporting documents through the site."
+contacts:
+  - name: { en: "IDF service center (Meitav), extension 1" }
+    phone: "1111"
+  - name: { en: "IDF recruitment site (mitgaisim), personal area" }
+    url: "https://www.mitgaisim.idf.il/"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: idf_tzav_prepare
+    url: "https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/%D7%9B%D7%AA%D7%91%D7%95%D7%AA-%D7%A6%D7%99%D7%A8-%D7%94%D7%96%D7%9E%D7%9F/%D7%A6%D7%95-%D7%A8%D7%90%D7%A9%D7%95%D7%9F/%D7%90%D7%99%D7%9A-%D7%9C%D7%94%D7%AA%D7%9B%D7%95%D7%A0%D7%9F-%D7%9C%D7%A6%D7%95-%D7%94%D7%A8%D7%90%D7%A9%D7%95%D7%9F/"
+    title: "איך להתכונן לצו הראשון?"
+    publisher: idf
+    kind: official
+    language: he
+    last_updated: 2021-11-01
+    fetched: 2026-12-12
+  - id: idf_faq
+    url: "https://www.mitgaisim.idf.il/faq/"
+    title: "שאלות ותשובות"
+    publisher: idf
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: law_defence_service
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%91%D7%98%D7%97%D7%95%D7%9F"
+    title: "חוק שירות בטחון [נוסח משולב], התשמ\"ו-1986"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-09-27
+    fetched: 2026-12-12
+  - id: nbn_tzav_rishon
+    url: "https://www.nbn.org.il/nbnlsp/joining-the-israeli-army-tzav-rishon-first-notice-and-drafting/"
+    title: "Tzav Rishon (First Notice) and IDF Draft"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2023-03-30
+    fetched: 2026-12-12
+fact_sources:
+  sender: [idf_tzav_prepare, law_defence_service]
+  title: [idf_tzav_prepare]
+  hebrew_title: [idf_tzav_prepare, idf_faq]
+  markers: [idf_tzav_prepare, idf_faq, law_defence_service]
+  meaning: [idf_tzav_prepare, nbn_tzav_rishon, law_defence_service]
+  action: [idf_tzav_prepare, idf_faq, nbn_tzav_rishon]
+  consequences: [law_defence_service, idf_faq]
+  deadline: [idf_tzav_prepare]
+  respond: [idf_faq]
+  contacts: [idf_faq, nbn_tzav_rishon]
+notes_for_review:
+  - fact: markers
+    issue: "Excludes added in the L2 review for later IDF letters: 'תוצאות הבדיקה הרפואית', 'הפרופיל הרפואי שנקבע', 'השלמת הליכי', 'מילואים', 'צו קריאה' (phrases, not single words: the IDF's own page describes the first order with 'תוצאות', 'פרופיל' and 'השלמת'). Headings 'מוזמן/מוזמנת לצו הראשון' added for an order worded that way. Not checked against a real order."
+  - fact: markers
+    issue: "no sample order seen. 'צו ראשון' is the name the IDF site uses for the order and the appointment; the site also calls the letter a summons ('זימון', 'צו הזימון'), so the printed heading is not confirmed. 'צה\"ל' and 'צבא הגנה לישראל' as the printed sender are not confirmed either. The excludes ('צו התראה', 'פקודת מעצר', 'יום המא\"ה', 'צו גיוס') are names from the IDF FAQ; whether a real first order mentions any of them is not known"
+    values:
+      - { value: "the summons gives the day, hour and personal code; the medical questionnaire comes with it by mail", source: idf_tzav_prepare }
+  - fact: action
+    issue: "sources disagree on when to send the medical questionnaire: the IDF says about two weeks before the appointment (shown); NBN (older) says within 14 days of receiving the order. Not a legal deadline in either source. The IDF guide is dated 2021-11-01"
+    values:
+      - { value: "upload or send it about two weeks before the appointment", source: idf_tzav_prepare }
+      - { value: "send it back within 14 days of receipt", source: nbn_tzav_rishon }
+  - fact: deadline
+    issue: "the order sets its own date and hour (deadline kind on_letter); the IDF recruitment page is the only source saying so. The medical questionnaire timing differs: about two weeks before the appointment (IDF) vs within 14 days of receiving it (NBN); the IDF's is shown"
+  - fact: consequences
+    issue: "the warning order and arrest order steps are on the IDF FAQ only; the law gives the prison penalty (s.46), the call-up without a fitness check (s.12) and the 72-hour rule for mailed orders (s.55(e))"
+    values:
+      - { value: "repeated no-shows lead to a warning order, then an arrest order that also bars leaving the country", source: idf_faq }
+  - fact: respond
+    issue: "single publisher: moving the date and asking to postpone are on the IDF FAQ only; the WhatsApp line's number is not given there"
+    values:
+      - { value: "move call-ups in the personal area, by WhatsApp, or via 1111 extension 1", source: idf_faq }

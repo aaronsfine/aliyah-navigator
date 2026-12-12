@@ -150,6 +150,37 @@ The owner asked for the best proposal, recorded as provisional (`docs/coverage/l
 - **"תזכורת" (reminder)** is a common word; with the sender's name it marks the Bituach Leumi
   debt reminder. Other senders' reminders will need their own entries and excludes.
 
+### L2 decisions: provisional answers (2026-12-12, for the owner's review)
+
+- **Held back** (drafts in `docs/research/letters/drafts/`, not loaded):
+  - MA-01 (sal klita payments stopped while abroad): no source says a letter is sent; the Ministry
+    of Aliyah's procedure PDF has no readable text.
+  - TX-06 (customs tax on a parcel): markers on Kol Zchut only; the notice may be a courier's SMS
+    or email rather than a letter. Owner: should such messages be in the catalog at all?
+- **New deadline kind `on_letter`:** for letters that set their own date and time (the IDF first
+  call-up order); the app asks the reader to enter the date printed on the letter. The registered
+  mail notice stays "not known yet" (how long the post office holds an item is not sourced).
+- **Deadlines counted from a bill's due date** (asking to review a water bill: 30 days from the due
+  date) are in "How to respond" only: the schema counts from the letter's date, its delivery or a
+  decision. Owner: add "due date" as a starting point, or keep this.
+- **Water company names:** only Mei Carmel's own name is confirmed; letters from other companies
+  match through "התאגיד" / "תאגיד המים" or with low confidence (the reader picks). Most Form 106
+  certificates print the employer's name, so they may match with low confidence too.
+- **Combined council bills** (arnona and water on one bill) match neither entry; the reader picks.
+- **Equal matches give no single answer** (matcher change, all letters): when the two best types
+  fit with the same confidence, the app shows both and the reader picks, instead of choosing on a
+  small score difference. Known cost: an arnona bill whose appeal-rights paragraph names the arnona
+  manager's answer, and an objection answer that quotes the bill, show both (90-day vs 30-day
+  routes) for the reader to pick. A later improvement could prefer the heading found in the
+  letter's first lines; owner to decide.
+- **The water-disconnection debt threshold** is indexed every two years; no current figure was
+  confirmed, so the text gives none.
+- **Form 106 deadline** is "not known yet" (no source says there is none), though the form asks
+  nothing of the reader.
+- **Hebrew Bituach Leumi olim page** (`btl.gov.il/ZcuyotAsdience/oleChdash/Pages/rishum.aspx`) was
+  found in L2: the Hebrew counterpart for the olim health-contribution exemption that the L1
+  entries cite from the English page. To add to those entries in a later pass.
+
 ## Blocked items
 
 None.

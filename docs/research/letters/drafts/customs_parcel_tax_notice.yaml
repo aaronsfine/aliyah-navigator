@@ -1,0 +1,58 @@
+# L2 (TX-06). HELD BACK, not loaded: no source names or describes a letter. Kol Zchut says
+# taxes on a parcel are paid at the post office or in an app, and that most couriers tell you by SMS
+# or email; no fetched page gives a heading, a sender line or a sample notice. The Tax Authority's
+# customs pages (gov.il) and Israel Post's site were behind bot protection (403) and not worked
+# around. The markers below are placeholders from Kol Zchut's wording only, which breaks the owner's
+# rule that markers come from an official source. Research notes: docs/research/letters/l2-b.md.
+# Needed: a Tax Authority or Israel Post page (or a redacted sample) showing the notice.
+id: customs_parcel_tax_notice
+sender: tax_authority
+title: { en: "Taxes to pay on a parcel from abroad" }
+hebrew_title: "תשלום מסים על חבילה"
+priority_score: 5
+markers:
+  sender_names: ["רשות המסים", "המכס", "דואר ישראל"]
+  headings: ["תשלום מסים", "מסי יבוא"]
+  topic: ["חבילה", "החבילה", "חבילות"]
+  supporting: ["מספר אסמכתא", "הצהרת יבוא", "מע\"מ", "מכס"]
+meaning:
+  en: "A parcel sent to you from abroad owes import taxes before you can get it. Goods worth more than 75 dollars owe VAT (and purchase tax on some items); above 500 dollars some also owe customs duty; tobacco and alcohol owe tax at any value. Israel Post and couriers usually add a handling fee."
+action:
+  en: "Pay before you collect the parcel: at the post office in cash when you pick it up, or by credit card in the Tax Authority's app for paying taxes on parcels (have the reference number ready). Couriers usually let you pay ahead after their SMS or email; express mail and courier parcels are usually paid to the courier on delivery."
+deadline:
+  kind: unknown
+consequences:
+  en: "Kol Zchut does not say what happens to an unpaid parcel."
+respond:
+  en: "To appeal the amount of tax, or to ask for tax back after returning an item, apply online through the Tax Authority's personal area (national login). Questions about the post office's or a courier's fee go to that company."
+contacts:
+  - name: { en: "Tax Authority phone line for parcels" }
+    phone: "*4954"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: kz_personal_import
+    url: "https://www.kolzchut.org.il/he/%D7%96%D7%9B%D7%95%D7%AA%D7%95%D7%9F_%D7%91%D7%A0%D7%95%D7%A9%D7%90_%D7%99%D7%91%D7%95%D7%90_%D7%90%D7%99%D7%A9%D7%99_(%D7%97%D7%91%D7%99%D7%9C%D7%95%D7%AA_%D7%9E%D7%97%D7%95%22%D7%9C)"
+    title: "זכותון בנושא יבוא אישי (חבילות מחו\"ל)"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-11-09
+    fetched: 2026-12-12
+fact_sources:
+  meaning: [kz_personal_import]
+  action: [kz_personal_import]
+  respond: [kz_personal_import]
+  contacts: [kz_personal_import]
+notes_for_review:
+  - fact: markers
+    issue: "no official source names or shows the notice; all markers are placeholders from Kol Zchut's wording. Not loadable under the owner's marker rule"
+  - fact: sender
+    issue: "the notice may come from Israel Post or a courier (by SMS or email), not from the Tax Authority; whether it is a letter at all is not established"
+  - fact: deadline
+    issue: "no fetched source gives a time to pay or how long the parcel is held"
+  - fact: consequences
+    issue: "no fetched source says what happens if the tax is not paid"
+  - fact: contacts
+    issue: "*4954 is on Kol Zchut only"
