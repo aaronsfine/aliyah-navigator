@@ -45,33 +45,38 @@ decision. Each entry: the item, what blocks it, what was tried, what is needed.
 - **Browser reads that would raise these drafts:** the gov.il service pages and Israel Securities
   Authority pages listed under "Unreadable in R2" in `docs/sources.md`.
 
-### H1 decisions still open (`docs/research/h1/`)
+### H1 decisions: provisional answers (2026-12-12, for the owner's review)
 
-- **One-time windows for repeating steps:** `btl_report_stay_abroad` applies before every long trip
-  and `housing_rental_lease_check` before every lease, but the engine gives each one window
-  (0-365 and 0-60 days from arrival), after which it reads as passed. Both now say in visible text
-  that they apply every time. Is that enough, or should the engine get repeating steps?
-- **Oleh exemption while abroad:** no source says whether the first-year exemption from Bituach
-  Leumi contributions continues while an oleh is abroad. The stay-abroad task is worded for after
-  the exemption ends. Ask Bituach Leumi, or leave as is?
-- **Ezrach oleh and katin chozer, co-payment discount:** the Ministry of Health's circular defines
-  an oleh by the oleh visa or Teudat Oleh; they are told to ask their fund. Keep?
-- **Older olim in the co-payment ceiling:** the circular gives the same halved ceiling to a family
-  with a member over retirement age; no source says whether the two combine. Nothing is said. OK?
-- **Allenby crossing (CUSTOMS-7):** Kol Zchut's 2,000 Jordanian dinars is shown only as a source
-  note, with "ask customs at Allenby". The gov.il Allenby page (in `docs/gov-il-pages.md`) would
-  settle it.
-- **Waiting-period exemption list:** Bituach Leumi lists olim among those exempt from the health
-  waiting period after time abroad; the law seems to cover only time before aliyah. Not shown.
-- **Ordering:** link the arnona, electricity and water tasks to the lease check (`requires`)?
-- **Category:** `emergency_numbers_and_alerts` is filed under health because the schema has no
-  general category. Add one (e.g. "everyday")?
+The owner asked for a best provisional answer to each H1 question, recorded here, and for work to
+go on. Each stands until the owner confirms or changes it.
+
+- **Oleh exemption while abroad:** keep the stay-abroad step worded for everyone ("unless you are
+  still within the oleh exemption") with the open note; ask Bituach Leumi when a browser read or a
+  call is possible.
+- **Ezrach oleh and katin chozer, co-payment discount:** keep the visible "ask your fund" note.
+- **Older olim in the co-payment ceiling:** say nothing about combining the two halvings until a
+  source does.
+- **Allenby crossing (CUSTOMS-7):** keep Kol Zchut's figure as a source note with "ask customs at
+  Allenby"; the gov.il Allenby page stays on the browser-read list.
+- **Waiting-period exemption list:** not shown (the law reads as covering only time before aliyah).
+- **Ordering:** no `requires` link from the arnona and utility tasks; the lease check becomes a
+  "whenever it applies" step, so there is no date to order against.
+- **Category:** `emergency_numbers_and_alerts` stays under health; no new category for one task.
 
 ## Blocked items
 
 None.
 
 ## Resolved
+
+### Owner decisions, 2026-12-12 (H1, evening)
+
+- **Repeating steps:** add a "whenever it applies" kind of step to the engine: no date, its own
+  section ("Whenever it applies"), always available, never passed or overdue. Convert
+  `housing_rental_lease_check` and `btl_report_stay_abroad`, with tests.
+- **The other H1 questions:** provisional answers above, for review.
+- **Order:** PRE1, then the repeating steps, then the UI block on `auto/ui-1` (from `auto/run-6`),
+  with the section in the full list and as one line on the home screen.
 
 ### Owner decisions, 2026-12-12 (G1, `docs/coverage/topics.md`)
 
