@@ -143,4 +143,20 @@ content the merge brings in). If `master` gets the merge, `auto/run-5` still mer
   showed as done) and two mediums, fixed; round 2 no high or medium. Review cost about 67,198 +
   round 2 subagent tokens (main-session build work not measured).
 
-**Next step:** U1 (item 22) on `auto/ui-1`, from `auto/run-6`; spec `docs/specs/u1-ui.md`.
+## U1 (branch `auto/ui-1`, from `auto/run-6` at `0a668cc`)
+
+- U1 done: the "Next up" home (day count, progress ring, hero with Bring and Mark done, Coming up,
+  lines for No rush, Whenever it applies and Not yet scheduled), the full list at `#list` (compact
+  rows that expand in place, sticky progress bar and section chips, 3 rows then "Show N more"),
+  the details view at `#step/<id>` (everything a step has), design tokens in `web/tokens.css`,
+  Inter bundled, 44px touch targets, the disclosure fix (notes inside the expanding part, tested).
+  ui-smoke and ui-personas check the home (hero and counts against the engine) and the full list;
+  `npm run ui-screenshots` saves 18 PNGs to `docs/ui/` (gitignored). Provisional choices under
+  "U1 decisions" in `docs/blockers.md`. Reviewer: round 1 one high (touch targets) and five
+  mediums, fixed; round 2 no high, two mediums and lows fixed.
+- U1 token cost: review 138,491 subagent tokens (86,071 + 52,420); the build was the main
+  session's own work (not measured by the harness).
+
+**Next step:** L0 (item 23) on `auto/letters-1`, from `auto/ui-1`: put the L0 research map
+(drafted in the session scratchpad, 229,287 subagent tokens) into `docs/coverage/letters.md`,
+propose the letter schema, validator and tests.

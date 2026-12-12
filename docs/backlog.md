@@ -203,7 +203,7 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
    available, never passed or overdue. Convert `housing_rental_lease_check` and
    `btl_report_stay_abroad`. Tests. On `auto/run-6`.
 
-22. [ ] **U1: the new checklist UI** (owner, 2026-12-12): "Next up" home, compact full list,
+22. [x] **U1: the new checklist UI** (owner, 2026-12-12): "Next up" home, compact full list,
    details view, design tokens, the disclosure bug fix, persona screenshots in `docs/ui/`. Add the
    "Whenever it applies" section to the full list and as a single line on the home screen. Branch
    `auto/ui-1` from `auto/run-6` (owner: so it includes H1, PRE1 and W1).
