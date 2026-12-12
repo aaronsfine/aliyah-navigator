@@ -225,7 +225,7 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
    and appeal periods from law or an official page. Commit and push after each batch; token cost
    per batch in `docs/progress.md`.
 
-26. [ ] **L-app: the letter explainer screen** (after L1 and L2): from the home screen; photo or
+26. [x] **L-app: the letter explainer screen** (after L1 and L2): from the home screen; photo or
    pasted text; OCR on the device (tesseract.js, Hebrew model bundled, no network); matcher;
    explanation card in the new UI style; "Add to my checklist" with the deadline from a letter date
    the user confirms; a clear privacy line; what matched and how confident; pick another type or

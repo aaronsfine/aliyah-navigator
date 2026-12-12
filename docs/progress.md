@@ -202,6 +202,14 @@ content the merge brings in). If `master` gets the merge, `auto/run-5` still mer
 - L2 token cost: research 494,387 (part A 247,912, part B 246,475); review 121,339 + 84,527 +
   69,089; total 769,342 subagent tokens.
 
-**Next step:** L-app (item 26): the "Explain a letter" screen. Drafts in the session scratchpad
-(`lapp/`: letter.ts screens, deadline.ts, ocr.ts, the vite OCR plugin); tesseract.js 7.0.0 and
-@tesseract.js-data/heb 1.0.0 are installed but not yet committed (package.json).
+- L-app done (item 26): "Explain a letter" from Next up (`#letter`, `#letter/<id>`): photo read
+  on the device (tesseract.js 7 with the Hebrew model, served from `dist/ocr/`, no CDN) or pasted
+  text; the explanation from the catalog with what matched and how sure; "Not this letter?",
+  "Choose the type yourself", "None of these" (honest no-match card with the sender's contacts);
+  "Add to my checklist" with the last day worked out from a confirmed date (from + N - 1); saved
+  letters (type and dates only) on Next up and the full list; About page section and licenses.
+  ui-smoke runs the flow at 390 and 1280 and a real OCR run; ui-personas opens every letter type.
+  Reviewer: round 1 no high, 6 mediums fixed, lows fixed or recorded ("L-app decisions").
+- L-app token cost: review 86,947 subagent tokens (the build used no subagents).
+
+**Next step:** L3, the next letter batch (item 25), per `docs/coverage/letters.md`.
