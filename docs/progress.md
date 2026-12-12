@@ -212,4 +212,14 @@ content the merge brings in). If `master` gets the merge, `auto/run-5` still mer
   Reviewer: round 1 no high, 6 mediums fixed, lows fixed or recorded ("L-app decisions").
 - L-app token cost: review 86,947 subagent tokens (the build used no subagents).
 
-**Next step:** L3, the next letter batch (item 25), per `docs/coverage/letters.md`.
+- L3 done (batch 3 of item 25): 7 letter types, all unverified drafts: the new administrative
+  traffic fine notice (30 days to object, law; covers the double fine), the trial-option ticket (30
+  days to ask for cancellation, law), the Fines Collection Center demand (date on the letter), the
+  traffic tribunal decision, the city parking ticket (30 days, law), the license renewal fee slip
+  and the vehicle license fee (no fixed days). 24 letter types in the catalog. Decisions and gaps
+  under "L3 decisions" in `docs/blockers.md`; LET-20. Reviewer: round 1 one high (a traffic-court
+  summons read as a ticket), round 2 no high; mediums fixed.
+- L3 token cost: research 500,316 (part A 270,674, part B 229,642); review 140,891 + 71,255;
+  total 712,462 subagent tokens.
+
+**Next step:** L4, the Execution Office batch (item 25), per `docs/coverage/letters.md`.
