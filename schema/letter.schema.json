@@ -1,0 +1,398 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "letter.schema.json",
+  "title": "Letter type (Explain this letter)",
+  "description": "One type of official letter an oleh may receive, with how to recognize it and what it means. Every reader-facing field is curated and sourced; the app never generates an explanation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "sender",
+    "title",
+    "hebrew_title",
+    "priority_score",
+    "markers",
+    "meaning",
+    "action",
+    "deadline",
+    "consequences",
+    "respond",
+    "contacts",
+    "verification",
+    "verified_by",
+    "last_verified",
+    "sources"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/definitions/id"
+    },
+    "sender": {
+      "enum": [
+        "btl",
+        "tax_authority",
+        "municipality",
+        "water_corporation",
+        "health_fund",
+        "population_authority",
+        "moia",
+        "transport_ministry",
+        "traffic_fines",
+        "enforcement_authority",
+        "courts",
+        "bank",
+        "idf",
+        "israel_post",
+        "employer"
+      ],
+      "description": "Who sends the letter (see docs/coverage/letters.md)."
+    },
+    "title": {
+      "$ref": "common.schema.json#/definitions/localized",
+      "description": "The letter type in plain English, e.g. \"Bituach Leumi: demand for payment\"."
+    },
+    "hebrew_title": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "[\\u05D0-\\u05EA]",
+      "description": "The letter's Hebrew name as sources give it (a short label)."
+    },
+    "priority_score": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9,
+      "description": "R + C + A from docs/coverage/letters.md."
+    },
+    "markers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sender_names",
+        "headings"
+      ],
+      "description": "How the matcher recognizes the letter. Text is compared after normalizing (no niqqud or punctuation, final letters as regular letters). Markers come only from official sources or official sample forms.",
+      "properties": {
+        "sender_names": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/definitions/hebrewPhrase"
+          },
+          "description": "At least one must appear: the sender's name as printed on its letters."
+        },
+        "headings": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/definitions/hebrewPhrase"
+          },
+          "description": "At least one must appear: the letter's own heading or fixed phrase."
+        },
+        "supporting": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/definitions/hebrewPhrase"
+          },
+          "description": "Each one found raises the confidence."
+        },
+        "form_numbers": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9A-Za-z/-]{2,20}$"
+          },
+          "description": "Form numbers printed on the letter; one found raises the confidence."
+        },
+        "exclude": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/definitions/hebrewPhrase"
+          },
+          "description": "If any appears, this is not the letter (tells near relatives apart)."
+        }
+      }
+    },
+    "meaning": {
+      "$ref": "common.schema.json#/definitions/localized",
+      "description": "What the letter is, in plain words."
+    },
+    "action": {
+      "$ref": "common.schema.json#/definitions/localized",
+      "description": "What to do."
+    },
+    "deadline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "none",
+            "days",
+            "unknown"
+          ],
+          "description": "none: no deadline; days: a number of days counted from `counts_from`; unknown: not sourced yet (the reader is told to check the letter)."
+        },
+        "days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3650
+        },
+        "counts_from": {
+          "enum": [
+            "letter_date",
+            "delivery",
+            "decision"
+          ],
+          "description": "What the days count from, as the source says. The app asks the reader to confirm that date."
+        },
+        "hard": {
+          "type": "boolean",
+          "description": "true = set by law or regulation."
+        },
+        "text": {
+          "$ref": "common.schema.json#/definitions/localized",
+          "description": "The deadline in plain words, as shown."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "days"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "days",
+              "counts_from",
+              "hard",
+              "text"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "days"
+                  ]
+                },
+                {
+                  "required": [
+                    "counts_from"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "consequences": {
+      "$ref": "common.schema.json#/definitions/localized",
+      "description": "What happens if the letter is ignored."
+    },
+    "respond": {
+      "$ref": "common.schema.json#/definitions/localized",
+      "description": "How to respond, object or appeal."
+    },
+    "contacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "$ref": "common.schema.json#/definitions/localized"
+          },
+          "phone": {
+            "type": "string",
+            "pattern": "^[*0-9+ -]{3,20}$"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          }
+        }
+      }
+    },
+    "verification": {
+      "$ref": "common.schema.json#/definitions/verificationLevel"
+    },
+    "verified_by": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "last_verified": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "format": "date"
+        }
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/definitions/source"
+      }
+    },
+    "fact_sources": {
+      "$ref": "common.schema.json#/definitions/factSources"
+    },
+    "notes_for_review": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/letterNote"
+      }
+    },
+    "historical_dates": {
+      "$ref": "common.schema.json#/definitions/historicalDates"
+    }
+  },
+  "definitions": {
+    "hebrewPhrase": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 80,
+      "pattern": "[\\u05D0-\\u05EA]"
+    },
+    "letterNote": {
+      "$comment": "A copy of common.schema.json#/definitions/noteForReview with letter facts and shown_in values; tests/letters/validate.test.ts checks fact against LETTER_FACTS.",
+      "type": "object",
+      "required": [
+        "fact",
+        "issue"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "fact": {
+          "enum": [
+            "sender",
+            "title",
+            "hebrew_title",
+            "markers",
+            "meaning",
+            "action",
+            "deadline",
+            "consequences",
+            "respond",
+            "contacts"
+          ]
+        },
+        "issue": {
+          "type": "string",
+          "minLength": 1
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "value",
+              "source"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "value": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source": {
+                "$ref": "common.schema.json#/definitions/id"
+              }
+            }
+          },
+          "description": "For a resolved note, the first value is the one shown."
+        },
+        "resolved": {
+          "type": "boolean",
+          "description": "true: a conflict settled by `rule` and disclosed to the reader in the field named by `shown_in`."
+        },
+        "rule": {
+          "enum": [
+            "law_wins",
+            "newer_wins",
+            "owner_decision"
+          ],
+          "description": "law_wins: the first value's source is law text. newer_wins: the first value's source has the latest last_updated of all the values' sources. owner_decision: the content owner chose the shown value (first)."
+        },
+        "shown_in": {
+          "enum": [
+            "meaning",
+            "action",
+            "deadline",
+            "consequences",
+            "respond",
+            "contacts"
+          ],
+          "description": "The visible field that shows the chosen value and tells the reader about the other value (for owner_decision, unless the owner decided not to show it)."
+        },
+        "follow": {
+          "type": "string",
+          "minLength": 1,
+          "description": "owner_decision only: the reader's name for what we follow, as the visible note names it (e.g. \"the regulations\"). Shown: \"We chose to follow <follow>, <reason>.\""
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "description": "owner_decision only: the one-line reason from the owner's decision, starting lower case (e.g. \"which are the binding text\")."
+        }
+      },
+      "description": "A fact with one source, a gap, or sources that disagree. Open notes keep the item unverified. A conflict settled under the content rules (law text wins, the most recently updated source wins, or the content owner decided) and disclosed in a visible note is marked resolved: it stays listed but no longer blocks source_checked.",
+      "if": {
+        "properties": {
+          "resolved": {
+            "const": true
+          }
+        },
+        "required": [
+          "resolved"
+        ]
+      },
+      "then": {
+        "required": [
+          "rule",
+          "shown_in",
+          "values"
+        ]
+      },
+      "else": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "rule"
+              ]
+            },
+            {
+              "required": [
+                "shown_in"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

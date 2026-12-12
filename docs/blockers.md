@@ -92,6 +92,32 @@ go on. Each stands until the owner confirms or changes it.
 - **Touch targets:** buttons, checkboxes (through their label), and links that stand alone are
   44px tall; links inside a sentence are not.
 
+### L0 decisions: provisional answers (2026-12-12, for the owner's review)
+
+The owner asked for the best proposal, recorded as provisional (`docs/coverage/letters.md`).
+
+- **Scope:** letters olim commonly get in their first years, from all 15 senders in the map,
+  including costly-but-rarer ones (Execution Office, courts, banks), ordered by score. Private
+  senders are kept where a source describes the letter (banks, water corporations, the employer's
+  Form 106); others wait for sources.
+- **One entry per letter:** a reminder, a demand and a balance notice are separate entries when a
+  source names them separately (the matcher tells them apart with `exclude` phrases).
+- **Markers:** no fetched page shows an official sample letter, and gov.il is behind bot
+  protection. Entries stay `unverified` until an official source confirms their markers; the
+  validator warns until then. Short Hebrew headings and sender names (a few words, such as the
+  letter's name) are labels, not copied text.
+- **Matching is exact:** a marker matches whole words, after removing niqqud and punctuation and
+  treating final letters as regular ones; no Hebrew prefix is assumed, because an optional prefix
+  makes "מכתב תביעה" (a lawyer's letter) match the court claim's "כתב תביעה". Markers list each
+  prefixed form they need.
+- **Owner samples:** redacted real letters from the owner would help the most; if supplied they
+  stay out of git (like `.fetch-cache/`) and are used only to confirm markers, never shown.
+- **Second publisher for deadlines:** law text from the Knesset or Nevo where readable, otherwise
+  a gov.il page read by the owner in a browser (as in C1.2).
+- **Reach (R):** a judgment, as in G1, until real numbers exist.
+- **Nothing leaves the device:** OCR in the browser (tesseract.js with the Hebrew model bundled);
+  the app never sends a letter's text or image anywhere.
+
 ## Blocked items
 
 None.
