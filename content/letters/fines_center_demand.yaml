@@ -1,0 +1,112 @@
+# Letter TF-03 (docs/coverage/letters.md): the Fines Collection Center's demand for payment of a
+# debt (first demand, or the further demand). Research notes: docs/research/letters/l3-a.md.
+# Headings are the names of forms 2 and 3 in the Center's regulations (reg. 10) and the law's
+# section title (s. 5).
+id: fines_center_demand
+sender: enforcement_authority
+title: { en: "Fines Collection Center: demand to pay a debt" }
+hebrew_title: "דרישה לתשלום חוב / דרישה נוספת לתשלום חוב"
+priority_score: 5
+markers:
+  sender_names: ["המרכז לגביית קנסות", "המרכז לגביית קנסות אגרות והוצאות"]
+  headings: ["דרישה לתשלום חוב", "דרישה נוספת לתשלום חוב", "דרישת תשלום"]
+  supporting: ["רשות האכיפה והגבייה", "תוספת פיגורים", "ריבית שקלית", "דמי פיגורים", "קנס", "אגרה"]
+  # The Center's decisions on requests (installments, postponement: TF-05), its notice of
+  # restrictions, and Execution Office letters are other entries.
+  exclude: ["החלטה בבקשה", "בקשתך לפריסת", "בקשתך לפריסה", "השגה על החלטת", "הודעה על הטלת הגבלות", "לשכת ההוצאה לפועל", "תיק הוצאה לפועל"]
+meaning:
+  en: "The Fines Collection Center collects, for the state, unpaid traffic fines from the police, other fines imposed by courts or government offices, court fees and costs, and vehicle license fees. Before it may take any step to collect a debt, the law requires it to send this demand, by regular mail and by formal delivery at the same time, with the date by which you must pay. A further demand may follow. The debt includes interest and late charges added by law."
+action:
+  en: "Check that the debt is yours and pay it by the date in the demand. You can pay online on the Enforcement and Collection Authority's site or by phone (credit card, in one payment or in 3 to 18 credit installments), or in cash at any Israel Post branch with your ID number (in cash, only the amounts in the first or second demand). Have the file number or the ticket number ready. After paying, check in your personal area on the Authority's site that the file is closed."
+deadline:
+  kind: on_letter
+  text: { en: "Pay by the date printed on the demand." }
+consequences:
+  en: "If you don't pay, the Center can collect by force, as for an unpaid tax: liens on your bank accounts and property, including your car, with the costs of collection added to the debt. Interest and late charges keep growing. If a debt of over 5,000 shekels is still unpaid a year after the demand reached you, and you asked for no payment plan or stopped paying it, the Center can ask its registrar, after a hearing, to restrict you: for example, no Israeli passport, a ban on leaving the country, or blocked credit cards."
+respond:
+  en: "If you can't pay at once, ask the Center to spread the debt into installments or to postpone it; a request costs nothing. A first-time request for debts under 15,000 shekels in total is granted without approval, at a minimum monthly payment set by the size of the debt; larger or repeat requests need reasons and documents (bank statements, pay slips and the like), and are answered by mail within 45 working days. You can also ask to waive interest and late charges if you had a reasonable cause for not paying, or special personal circumstances. Interest keeps growing while a request is handled. If you disagree with the fine itself, the time to object or appeal usually ran out before the debt reached the Center: ask whoever issued the fine."
+contacts:
+  - name: { en: "Enforcement and Collection Authority information center (Fines Collection Center)" }
+    phone: "*35592"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_fines_center
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%9E%D7%A8%D7%9B%D7%96_%D7%9C%D7%92%D7%91%D7%99%D7%99%D7%AA_%D7%A7%D7%A0%D7%A1%D7%95%D7%AA%2C_%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%95%D7%94%D7%95%D7%A6%D7%90%D7%95%D7%AA"
+    title: "חוק המרכז לגביית קנסות, אגרות והוצאות, התשנ״ה–1995"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-10-29
+    fetched: 2026-12-12
+  - id: regs_fines_center
+    # Regulations of the Minister of Justice (forms 2 and 3: the demands), hosted on Hebrew Wikisource.
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%9E%D7%A8%D7%9B%D7%96_%D7%9C%D7%92%D7%91%D7%99%D7%99%D7%AA_%D7%A7%D7%A0%D7%A1%D7%95%D7%AA%2C_%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%95%D7%94%D7%95%D7%A6%D7%90%D7%95%D7%AA"
+    title: "תקנות המרכז לגביית קנסות, אגרות והוצאות, התשנ״ו–1996"
+    publisher: gov_justice
+    kind: law
+    language: he
+    last_updated: 2025-05-13
+    fetched: 2026-12-12
+  - id: eca_objection_form
+    # The Center's own form for objecting to its decision on a request (version 07.2024).
+    url: "https://www.gov.il/BlobFolder/generalpage/forms-eca-new-format-3/he/Forms_objection-request-fines.pdf"
+    title: "השגה על החלטת המרכז לגביית קנסות לבקשה"
+    publisher: gov_eca
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: kz_fines_pay
+    url: "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%97%D7%95%D7%91_%D7%91%D7%9E%D7%A8%D7%9B%D7%96_%D7%9C%D7%92%D7%91%D7%99%D7%99%D7%AA_%D7%A7%D7%A0%D7%A1%D7%95%D7%AA%2C_%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%95%D7%94%D7%95%D7%A6%D7%90%D7%95%D7%AA"
+    title: "תשלום חוב במרכז לגביית קנסות, אגרות והוצאות"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-07-19
+    fetched: 2026-12-12
+  - id: kz_fines_plan
+    url: "https://www.kolzchut.org.il/he/%D7%91%D7%A7%D7%A9%D7%94_%D7%9C%D7%A4%D7%A8%D7%99%D7%A1%D7%94_%D7%9C%D7%AA%D7%A9%D7%9C%D7%95%D7%9E%D7%99%D7%9D_%D7%A9%D7%9C_%D7%97%D7%95%D7%91_%D7%91%D7%9E%D7%A8%D7%9B%D7%96_%D7%9C%D7%92%D7%91%D7%99%D7%99%D7%AA_%D7%A7%D7%A0%D7%A1%D7%95%D7%AA%2C_%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%95%D7%94%D7%95%D7%A6%D7%90%D7%95%D7%AA_(%D7%94%D7%A1%D7%93%D7%A8_%D7%97%D7%95%D7%91)"
+    title: "בקשה לפריסה לתשלומים של חוב במרכז לגביית קנסות, אגרות והוצאות (הסדר חוב)"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-10-28
+    fetched: 2026-12-12
+  - id: kz_fines_center
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%9E%D7%A8%D7%9B%D7%96_%D7%9C%D7%92%D7%91%D7%99%D7%99%D7%AA_%D7%A7%D7%A0%D7%A1%D7%95%D7%AA_%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%95%D7%94%D7%95%D7%A6%D7%90%D7%95%D7%AA"
+    title: "המרכז לגביית קנסות אגרות והוצאות (גורם ממשל)"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-05-20
+    fetched: 2026-12-12
+fact_sources:
+  sender: [law_fines_center, kz_fines_center]
+  title: [regs_fines_center]
+  hebrew_title: [regs_fines_center]
+  markers: [law_fines_center, regs_fines_center, eca_objection_form, kz_fines_pay]
+  meaning: [law_fines_center, kz_fines_pay, kz_fines_center]
+  action: [kz_fines_pay]
+  deadline: [law_fines_center]
+  consequences: [law_fines_center, kz_fines_center, kz_fines_plan]
+  respond: [law_fines_center, kz_fines_plan]
+  contacts: [kz_fines_pay, kz_fines_plan]
+notes_for_review:
+  - fact: markers
+    issue: "no real demand seen. The headings are the names of forms 2 and 3 in the regulations (reg. 10); the forms' text is not on the page read, so the printed wording is not confirmed. Kol Zchut calls them the first and second demand ('הדרישה הראשונה או השנייה'); those references are not used as headings because later letters may quote them. The sender line is the law's name for the Center; that letters print it is suggested by the Center's own objection form ('המרכז לגביית קנסות'). 'דרישה לתשלום חוב' is also a heading of the arnona first demand and the Bituach Leumi payment demand; those need their own senders (and arnona words), so they should not tie. The excludes for the Center's decisions on requests come from Kol Zchut's installment page and the Center's objection form; their printed wording is a guess"
+  - fact: action
+    issue: "single publisher (Kol Zchut, a soft fact): payment channels, the 50,000-shekel credit card limit and 3-18 installments, cash at Israel Post only for the amounts in the first or second demand"
+  - fact: deadline
+    issue: "the demand states its own pay-by date (law s. 5(a)); law text only, no second publisher. Kind on_letter: the reader enters the date printed on the demand"
+    values:
+      - { value: "the demand states the date by which to pay", source: law_fines_center }
+  - fact: consequences
+    issue: "the restrictions (passport, leaving the country, credit cards) and their conditions (a year after full delivery of the demand, over 5,000 shekels, no payment plan or not keeping it, a hearing before the registrar) are from the law only (s. 7A); Kol Zchut confirms liens and seizures (Fines Center page) and that restrictions and interest continue (installments page)"
+  - fact: respond
+    issue: "the automatic installment table for debts under 15,000 shekels (minimum monthly payments 250-1,000 shekels), the documents and the 45 working days are Kol Zchut's (page updated 2026-10-28); the law (s. 5B) says only that the Center's manager may spread or postpone a debt under published rules, which were not fetched. The text gives no table. 'Ask whoever issued the fine' is our reading; no source says so"
+  - fact: contacts
+    issue: "the phone number *35592 is on Kol Zchut only (two pages, one publisher); the Center's objection form lists only mail and email. gov.il pages answered 403 (bot protection); the archive copy of the Center's gov.il page was refused (429)"
+    values:
+      - { value: "*35592", source: kz_fines_pay }

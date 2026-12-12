@@ -1,0 +1,109 @@
+# Letter AR-07 (docs/coverage/letters.md): a city's parking ticket. Research notes:
+# docs/research/letters/l3-b.md. The heading is the law's name for the notice (Criminal Procedure
+# Law s. 228(b)), which Tel Aviv-Yafo's page also uses for its tickets; no printed sample was seen.
+id: municipal_parking_ticket
+sender: municipality
+title: { en: "Municipality: parking ticket" }
+hebrew_title: "דוח חניה"
+priority_score: 5
+markers:
+  sender_names: ["עיריית", "העירייה", "עיריה", "מועצה מקומית", "המועצה המקומית", "הרשות המקומית", "רשות מקומית", "אגף החניה", "אגף חניה"]
+  # The law's name for the notice. Not "דוח חניה" alone: a letter approving a parking permit can
+  # mention the tickets it cancels.
+  headings: ["הודעת תשלום קנס", "הודעת תשלום הקנס"]
+  # A city's other fines (smoking, dogs, cleanliness) use the same notice.
+  topic: ["חניה", "חנייה", "החניה", "החנייה", "בחניה", "בחנייה", "העמדת רכב", "העמדת הרכב", "דוח חניה", "דוח חנייה"]
+  supporting: ["דוח חניה", "דוח חנייה", "בקשה לביטול", "בקשה להישפט", "להישפט", "אגף החניה", "מספר רכב", "מספר הרכב", "תוספת פיגור"]
+  # Police tickets, the new-regime notices (decided fines that go to the traffic tribunal), and
+  # the Fines Collection Center's demands, which can list parking fines.
+  exclude: ["משטרת ישראל", "הודעה על החלטה להטיל קנס", "הודעה על ההחלטה להטיל קנס", "החלטה להטיל קנס", "ההחלטה להטיל קנס", "כתב אישום", "כתב האישום", "בית משפט השלום לתעבורה", "בית המשפט לתעבורה", "המרכז לגביית קנסות", "דרישה לתשלום חוב", "דרישה נוספת לתשלום חוב", "דרישה ראשונה", "דרישה שנייה", "דרישה שניה"]
+meaning:
+  en: "This is a parking ticket from the city. The city's parking inspectors give it for parking where it is not allowed or against the signs. In law it is a notice to pay a fine, and it gives the offense and the amount. You can pay it, ask the city to cancel it, or ask to have the case heard in court."
+action:
+  en: "Check the details on the ticket: the car's number, the place, the date and the time. If it is correct, pay it by the date the ticket gives: the ticket and your city's website list the ways to pay. If you think it is wrong, ask the city to cancel it within 30 days and attach your reasons and documents. If you were not the one driving, the car's owner can say who was. In Tel Aviv-Yafo, the city can only take payments or requests 48 hours after the ticket was written."
+deadline:
+  kind: days
+  days: 30
+  counts_from: delivery
+  hard: true
+  text: { en: "To ask the city to cancel the ticket, you have 30 days from the day you received it (90 days if you say someone else was driving). Paying, or asking for a court hearing, can be done within 90 days." }
+consequences:
+  en: "If you don't pay within 90 days and don't ask for a court hearing, the law adds a late charge and interest, and the fine is collected from you like other debts. Once the time to ask for cancellation or a hearing has passed, you are treated as if a court had convicted you and set the fine on the ticket. Paying also counts, by law, as admitting the offense. Asking for cancellation does not protect you from the late charge: if the request is refused, the law adds it as if you had never asked."
+respond:
+  en: "To object, send the city a written request to cancel the ticket within 30 days, with your reasons and any documents (for example, a rental contract if the car was rented). Use the city's website or the contact details on the ticket. If the city refuses, you can still ask to be tried in court within 30 days of its answer. You can also ask to be tried without asking for cancellation first, within 90 days of receiving the ticket: the case then goes to the local court, which sends you a summons. Parking tickets from a city cannot go to the new traffic tribunal. In Tel Aviv-Yafo, tickets for parking in your own resident zone are canceled on their own if they were given in the 60 days before you got a resident parking permit for that zone."
+contacts:
+  - name: { en: "Your city's parking department (the contact details are on the ticket and on the city's website)" }
+  - name: { en: "Tel Aviv-Yafo: requests about tickets" }
+    url: "https://www.tel-aviv.gov.il/About/Pages/CancelReports.aspx"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_criminal_procedure
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A1%D7%93%D7%A8_%D7%94%D7%93%D7%99%D7%9F_%D7%94%D7%A4%D7%9C%D7%99%D7%9C%D7%99"
+    title: "חוק סדר הדין הפלילי [נוסח משולב], התשמ\"ב-1982"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-08-25
+    fetched: 2026-12-12
+  - id: tlv_ticket_requests
+    url: "https://www.tel-aviv.gov.il/About/Pages/CancelReports.aspx"
+    title: "בקשות בנוגע לדוחות"
+    publisher: tel_aviv_muni
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: tlv_ticket_payment
+    url: "https://www.tel-aviv.gov.il/Residents/Transportation/Pages/Tickets.aspx"
+    title: "תשלום דוחות"
+    publisher: tel_aviv_muni
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: kz_traffic_appeal
+    url: "https://www.kolzchut.org.il/he/%D7%A2%D7%A8%D7%A2%D7%95%D7%A8_%D7%A2%D7%9C_%D7%93%D7%95%D7%97_%D7%AA%D7%A0%D7%95%D7%A2%D7%94_%D7%9C%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%A7%D7%A0%D7%A1"
+    title: "ערעור על דוח תנועה לתשלום קנס"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-08-10
+    fetched: 2026-12-12
+  - id: kz_tlv_parking_permit
+    url: "https://www.kolzchut.org.il/he/%D7%91%D7%99%D7%98%D7%95%D7%9C_%D7%93%D7%95%D7%97%D7%95%D7%AA_%D7%97%D7%A0%D7%99%D7%94_%D7%9C%D7%A0%D7%94%D7%92_%D7%A9%D7%94%D7%95%D7%A6%D7%99%D7%90_%D7%AA%D7%95_%D7%97%D7%A0%D7%99%D7%94_%D7%90%D7%96%D7%95%D7%A8%D7%99_%D7%91%D7%AA%D7%9C_%D7%90%D7%91%D7%99%D7%91"
+    title: "ביטול דוחות חניה לנהג שהוציא תו חניה אזורי בתל אביב"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-03-17
+    fetched: 2026-12-12
+fact_sources:
+  sender: [law_criminal_procedure, tlv_ticket_requests]
+  title: [tlv_ticket_requests, kz_traffic_appeal]
+  hebrew_title: [tlv_ticket_requests, kz_traffic_appeal]
+  markers: [law_criminal_procedure, tlv_ticket_requests, tlv_ticket_payment]
+  meaning: [law_criminal_procedure, tlv_ticket_requests, tlv_ticket_payment]
+  action: [law_criminal_procedure, tlv_ticket_requests, tlv_ticket_payment]
+  deadline: [law_criminal_procedure, tlv_ticket_requests, tlv_ticket_payment]
+  consequences: [law_criminal_procedure, tlv_ticket_requests]
+  respond: [law_criminal_procedure, tlv_ticket_requests, kz_traffic_appeal, kz_tlv_parking_permit]
+  contacts: [tlv_ticket_requests, kz_traffic_appeal]
+notes_for_review:
+  - fact: markers
+    issue: "no printed ticket seen. The heading is the law's name for the notice (s. 228(b)); Tel Aviv-Yafo's page also uses it for its tickets and names its parking department ('אגף החניה'). Whether every city prints this heading, and the parking words the topic needs, is not confirmed. The excludes keep police tickets, new-regime fine decisions and Fines Collection Center demands out; a real city ticket that mentions any of them (for example, a note that unpaid fines go to the Fines Collection Center) would not match"
+  - fact: deadline
+    issue: "the law (s. 229(a)) and Tel Aviv-Yafo agree: 30 days to ask for cancellation (90 if the owner shows someone else drove), 90 days to pay or ask to be tried, or 30 days after the prosecutor's refusal. Tel Aviv-Yafo is the only city page read; other cities' pages were not found"
+    values:
+      - { value: "30 days from delivery to ask for cancellation; 90 to pay or ask to be tried", source: law_criminal_procedure }
+      - { value: "30 days from receiving the ticket to ask for cancellation; 90 to ask to be tried or to pay", source: tlv_ticket_requests }
+  - fact: consequences
+    issue: "rests on the law only (s. 229(b), (h), (h2)); Tel Aviv-Yafo's page says a timely request pauses collection and late charges, but s. 229(d) says that if cancellation is refused the late charge applies as if no request was filed; the text follows the law (L3 review). Single publisher for the late charge and the 'treated as convicted' rule"
+    values:
+      - { value: "late charge, interest and collection; treated as convicted after the deadlines pass; paying counts as admitting", source: law_criminal_procedure }
+  - fact: respond
+    issue: "the 48-hour wait and the rental-contract example are Tel Aviv-Yafo's; the resident-zone 60-day cancellation is on Kol Zchut only (it cites the city's page, not read: the old URL); that the traffic tribunal does not hear city parking tickets is on Kol Zchut only"
+    values:
+      - { value: "resident-zone tickets from the 60 days before a permit are canceled automatically", source: kz_tlv_parking_permit }
+      - { value: "the traffic tribunal does not hear city parking tickets; ask the city to be tried instead", source: kz_traffic_appeal }

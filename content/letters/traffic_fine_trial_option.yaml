@@ -1,0 +1,109 @@
+# Letter TF-02 (docs/coverage/letters.md): a fine with the option to stand trial (brerat mishpat)
+# for a traffic offense outside the administrative regime of 2026. Research notes:
+# docs/research/letters/l3-a.md. The heading is the Criminal Procedure Law's name for the notice
+# (s. 228(b)); topic words make sure it is a traffic offense.
+id: traffic_fine_trial_option
+sender: traffic_fines
+title: { en: "Traffic fine with the option to stand trial (brerat mishpat)" }
+hebrew_title: "הודעת תשלום קנס (ברירת משפט)"
+priority_score: 5
+markers:
+  sender_names: ["משטרת ישראל", "עיריית", "העירייה", "מועצה מקומית", "הרשות המקומית"]
+  headings: ["הודעת תשלום קנס", "ברירת משפט"]
+  topic: ["פקודת התעבורה", "תקנות התעבורה", "לתקנות התעבורה", "לפקודת התעבורה", "עבירת תעבורה", "עבירת תנועה"]
+  supporting: ["בקשה להישפט", "להישפט", "בקשה לביטול", "עבירת קנס", "תוספת פיגור"]
+  # A court summons after asking to be tried is not a ticket (L3 review). Parking tickets (AR-07), the administrative fine notice (TF-01) and collection letters from
+  # the Fines Collection Center (TF-03) are other entries.
+  exclude: ["דוח חניה", "דוח חנייה", "הפרת חניה", "הפרת חנייה", "עבירת חניה", "עבירת חנייה", "העמדת רכב", "העמדת הרכב", "חוק עזר", "לחוק עזר", "חוק העזר", "לחוק העזר", "הודעה על החלטה להטיל קנס", "הודעה על ההחלטה להטיל קנס", "דרישה לתשלום חוב", "דרישה נוספת לתשלום חוב", "חניה על המדרכה", "חנייה על המדרכה", "חניה אסורה", "חנייה אסורה", "בחניה אסורה", "חניה במקום אסור", "חנייה במקום אסור", "כתב אישום", "כתב האישום", "בית משפט השלום לתעבורה", "בית המשפט לתעבורה"]
+meaning:
+  en: "This is a traffic ticket under the older criminal procedure, called a fine with the option to stand trial. Most traffic violations are now handled as administrative fines (a different notice, headed 'notice of a decision to impose a fine'), but this kind of ticket is still used for offenses outside that system and for offenses committed before it started. The ticket names the offense and the fine. You can pay it, ask the prosecutor to cancel it, or ask to be tried in court. Paying counts as admitting the offense: by law it is treated as a conviction, and the sentence (the fine) is served."
+action:
+  en: "Write down the day you received the ticket: the time limits count from it. Decide whether to pay, ask for cancellation, or ask to be tried. If someone else was driving, you can ask for cancellation and show who was driving. Keep the ticket and any proof of payment."
+deadline:
+  kind: days
+  days: 30
+  counts_from: delivery
+  hard: true
+  text: { en: "To ask the prosecutor to cancel the ticket, you have 30 days from the day you received it (90 days if you want to show that someone else was driving). To pay, or to ask to be tried, you have 90 days." }
+consequences:
+  en: "If you neither pay nor ask to be tried within 90 days, and did not get the ticket cancelled, the law treats you as convicted and fined the amount on the ticket. A fine not paid on time grows by 30 percent, plus interest and late charges until it is paid. Police traffic fines are collected by the Fines Collection Center."
+respond:
+  en: "To ask for cancellation, write to the prosecutor named on the ticket within 30 days (90 days if your reason is that someone else was driving). The prosecutor's answer is final, but if the request is turned down you still have 30 days from that answer to say you want to be tried. To be tried, notify the way the ticket explains within 90 days; you will then get a summons to court. If the court convicts you, the fine is usually not lower than the amount on the ticket. A late request may still be heard if something outside your control stopped you from filing in time and you filed as soon as you could. If you didn't pay on time for a good reason, you can ask the prosecutor in writing, with an affidavit, to waive the late additions."
+contacts:
+  - name: { en: "The prosecutor or office named on the ticket" }
+  - name: { en: "Fines Collection Center (Enforcement and Collection Authority), for payment" }
+    phone: "*35592"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_criminal_procedure
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A1%D7%93%D7%A8_%D7%94%D7%93%D7%99%D7%9F_%D7%94%D7%A4%D7%9C%D7%99%D7%9C%D7%99"
+    title: "חוק סדר הדין הפלילי [נוסח משולב], התשמ״ב–1982"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-08-25
+    fetched: 2026-12-12
+  - id: law_penal
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A2%D7%95%D7%A0%D7%A9%D7%99%D7%9F"
+    title: "חוק העונשין, התשל״ז–1977"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-10-13
+    fetched: 2026-12-12
+  - id: law_admin_traffic
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A4%D7%A8%D7%95%D7%AA_%D7%AA%D7%A2%D7%91%D7%95%D7%A8%D7%94_%D7%9E%D7%99%D7%A0%D7%94%D7%9C%D7%99%D7%95%D7%AA"
+    title: "חוק הפרות תעבורה מינהליות, התשפ״ד–2024"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-08-26
+    fetched: 2026-12-12
+  - id: kz_traffic_appeal
+    url: "https://www.kolzchut.org.il/he/%D7%A2%D7%A8%D7%A2%D7%95%D7%A8_%D7%A2%D7%9C_%D7%93%D7%95%D7%97_%D7%AA%D7%A0%D7%95%D7%A2%D7%94_%D7%9C%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%A7%D7%A0%D7%A1"
+    title: "ערעור על דוח תנועה לתשלום קנס"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-08-10
+    fetched: 2026-12-12
+  - id: kz_fines_pay
+    url: "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%97%D7%95%D7%91_%D7%91%D7%9E%D7%A8%D7%9B%D7%96_%D7%9C%D7%92%D7%91%D7%99%D7%99%D7%AA_%D7%A7%D7%A0%D7%A1%D7%95%D7%AA%2C_%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%95%D7%94%D7%95%D7%A6%D7%90%D7%95%D7%AA"
+    title: "תשלום חוב במרכז לגביית קנסות, אגרות והוצאות"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-07-19
+    fetched: 2026-12-12
+fact_sources:
+  sender: [law_criminal_procedure, kz_fines_pay]
+  title: [law_criminal_procedure]
+  hebrew_title: [law_criminal_procedure]
+  markers: [law_criminal_procedure]
+  meaning: [law_criminal_procedure, law_admin_traffic, kz_traffic_appeal]
+  action: [law_criminal_procedure]
+  deadline: [law_criminal_procedure]
+  consequences: [law_criminal_procedure, law_penal, kz_fines_pay]
+  respond: [law_criminal_procedure]
+  contacts: [kz_fines_pay]
+notes_for_review:
+  - fact: markers
+    issue: "L3 review: a traffic-court summons is ruled out by the court's name and 'כתב אישום' only (a ticket's instructions can say a summons will follow, so 'הזמנה לדין/למשפט' and 'הנאשם' are not excluded). Parking offenses are ruled out by phrases ('חניה אסורה', 'חניה על המדרכה', 'חניה במקום אסור', 'דוח חניה'...). Gaps: police parking tickets (e.g. a disabled spot) have no entry; a summons that doesn't name the court may still match this entry."
+  - fact: markers
+    issue: "no real ticket seen. 'הודעת תשלום קנס' is the law's name for the notice (s. 228(b)); its form is set by regulations that were not fetched. 'ברירת משפט' is the law's section title and Kol Zchut's term ('קנס ברירת משפט'). The printed sender and any form number are not confirmed. A city's parking ticket uses the same procedure: parking phrases and bylaw words are excluded so that it goes to the parking entry (AR-07), which is a guess about the printed wording."
+  - fact: deadline
+    issue: "single publisher: the 30/90-day limits are in the Criminal Procedure Law (s. 229(a)) only; Kol Zchut says only that for offenses outside the new system you can still go to whoever issued the ticket or ask to be tried, with no period"
+    values:
+      - { value: "cancellation request 30 days (90 if someone else drove); pay or ask to be tried 90 days", source: law_criminal_procedure }
+  - fact: respond
+    issue: "single publisher: cancellation, the 30 days after the prosecutor's answer, the late request, the waiver of late additions and the court's minimum fine are from the law only (ss. 229, 230). How to notify that you want to be tried is set by regulations that were not fetched, so the text points to the ticket"
+  - fact: consequences
+    issue: "the deemed conviction and the 30 percent late addition rest on law text (Criminal Procedure Law s. 229(b), (h), (h2); Penal Law s. 67); Kol Zchut confirms only that police fines and option-to-stand-trial fines are paid at the Fines Collection Center"
+  - fact: meaning
+    issue: "which traffic offenses still get this ticket after February 8, 2026 is our reading of the law (administrative traffic law s. 2: listed violations go the new way unless there are aggravating circumstances; s. 48(a): violations before the start date keep the old rules); no source lists them for readers"
+  - fact: contacts
+    issue: "single source: the Fines Collection Center's number *35592 is from Kol Zchut only (gov.il answered 403)"
+    values:
+      - { value: "*35592", source: kz_fines_pay }

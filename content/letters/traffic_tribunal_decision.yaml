@@ -1,0 +1,92 @@
+# Letter CT-04 (docs/coverage/letters.md): the traffic tribunal's decision on an appeal (arar)
+# against an administrative traffic fine. Research notes: docs/research/letters/l3-a.md. The
+# tribunal serves its decisions through its online system (or by email, if the appellant chose so),
+# so this "letter" is usually a document from the system. Markers are the law's names.
+id: traffic_tribunal_decision
+sender: courts
+title: { en: "Traffic tribunal: decision on your appeal against a fine" }
+hebrew_title: "החלטת בית הדין לתעבורה"
+priority_score: 4
+markers:
+  sender_names: ["בית הדין לתעבורה", "בית דין לתעבורה"]
+  headings: ["החלטה", "החלטת בית הדין", "החלטה בערר"]
+  # Narrow on purpose: the fine notice itself mentions an appeal (ערר) but never the appellant.
+  topic: ["העורר", "העוררת"]
+  supporting: ["חוק הפרות תעבורה מינהליות", "החלטה להטיל קנס", "המשיב", "המשיבה"]
+  # The fine notice itself (TF-01) tells you how to object or appeal; the tribunal's invitations to
+  # a hearing are not decisions.
+  exclude: ["הזמנה לדיון", "זימון לדיון", "דוח חניה", "דוח חנייה"]
+meaning:
+  en: "This is the traffic tribunal's decision on the appeal you filed against a traffic fine. The tribunal can confirm the fine, change it, cancel it and decide otherwise, or send the matter back to whoever fined you. It cannot change the amount the law sets for a violation, but it can change which violation you are charged with, and it can spread the payment into installments. A decision that changes or cancels the fine must give reasons."
+action:
+  en: "Read what the tribunal decided. If it cancelled the fine and you had already paid, the amount is returned to you. If it confirmed the fine, pay it on time, unless the decision set other terms or installments. If you appeal to court, keep in mind that an appeal does not delay payment unless the court orders so."
+deadline:
+  kind: days
+  days: 30
+  counts_from: decision
+  hard: true
+  text: { en: "If the tribunal confirmed the fine, pay it within 30 days of its final decision, unless the decision set another period." }
+consequences:
+  en: "If the fine was confirmed and you don't pay it on time, it grows by 30 percent, plus interest and late charges until it is paid, and it is collected like other unpaid fines."
+respond:
+  en: "You can appeal a final decision of the traffic tribunal to the Magistrate's Court for traffic matters; for a fine from a city's inspector, to the local affairs court (or the Magistrate's Court where there is none). Other decisions of the tribunal can be appealed only with a judge's permission. If the decision was given because you did not attend a hearing, you can ask the tribunal to cancel or change it within 7 days of receiving it. The time limit for appealing to court is not given here: get legal advice quickly."
+contacts:
+  - name: { en: "Traffic tribunal call center" }
+    phone: "*2317"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_admin_traffic
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A4%D7%A8%D7%95%D7%AA_%D7%AA%D7%A2%D7%91%D7%95%D7%A8%D7%94_%D7%9E%D7%99%D7%A0%D7%94%D7%9C%D7%99%D7%95%D7%AA"
+    title: "חוק הפרות תעבורה מינהליות, התשפ״ד–2024"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-08-26
+    fetched: 2026-12-12
+  - id: regs_traffic_tribunal
+    # Regulations of the Minister of Justice on the tribunal's procedure, hosted on Hebrew Wikisource.
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A4%D7%A8%D7%95%D7%AA_%D7%AA%D7%A2%D7%91%D7%95%D7%A8%D7%94_%D7%9E%D7%99%D7%A0%D7%94%D7%9C%D7%99%D7%95%D7%AA_(%D7%A1%D7%93%D7%A8%D7%99_%D7%94%D7%93%D7%99%D7%9F_%D7%95%D7%94%D7%9E%D7%99%D7%A0%D7%94%D7%9C_%D7%91%D7%91%D7%99%D7%AA_%D7%93%D7%99%D7%9F_%D7%9C%D7%AA%D7%A2%D7%91%D7%95%D7%A8%D7%94)"
+    title: "תקנות הפרות תעבורה מינהליות (סדרי הדין והמינהל בבית דין לתעבורה), התשפ״ו–2026"
+    publisher: gov_justice
+    kind: law
+    language: he
+    last_updated: 2026-01-07
+    fetched: 2026-12-12
+  - id: kz_traffic_appeal
+    url: "https://www.kolzchut.org.il/he/%D7%A2%D7%A8%D7%A2%D7%95%D7%A8_%D7%A2%D7%9C_%D7%93%D7%95%D7%97_%D7%AA%D7%A0%D7%95%D7%A2%D7%94_%D7%9C%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%A7%D7%A0%D7%A1"
+    title: "ערעור על דוח תנועה לתשלום קנס"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-08-10
+    fetched: 2026-12-12
+fact_sources:
+  sender: [law_admin_traffic, kz_traffic_appeal]
+  title: [law_admin_traffic]
+  hebrew_title: [law_admin_traffic, kz_traffic_appeal]
+  markers: [law_admin_traffic, regs_traffic_tribunal]
+  meaning: [law_admin_traffic, kz_traffic_appeal]
+  action: [law_admin_traffic]
+  deadline: [law_admin_traffic]
+  consequences: [law_admin_traffic]
+  respond: [law_admin_traffic, regs_traffic_tribunal, kz_traffic_appeal]
+  contacts: [kz_traffic_appeal]
+notes_for_review:
+  - fact: markers
+    issue: "L3 review: topic narrowed to the appellant words (העורר, העוררת) instead of excluding the notice's phrases ('להגיש השגה', 'זכות עיון'), which a decision can quote; hearing invitations excluded ('הזמנה לדיון', 'זימון לדיון'). A decision that never names the appellant will not match."
+  - fact: markers
+    issue: "no real decision seen. The tribunal's name is the law's (ss. 13, 22, 24); 'החלטה' is the regulations' word (reg. 20) and is generic, so the topic words (the appeal and the appellant) are required. Decisions are served through the online system or by email (regs. 25-26), so a printed letter may not exist. The fine notice can name the tribunal and contains 'החלטה' inside its heading: 'להגיש השגה' and 'זכות עיון' (the notice form's wording) are excluded so that a notice is not read as a decision; a decision that quotes those words would be missed"
+  - fact: deadline
+    issue: "single publisher: paying within 30 days of the tribunal's final decision that confirms the fine is in the law only (s. 19(d)); Kol Zchut gives 30 days only after an objection is turned down. The 30 days count from the decision, but the regulations count periods from delivery when a decision was not given in the appellant's presence (reg. 36); which applies to payment is not stated"
+    values:
+      - { value: "30 days from the final decision confirming the fine", source: law_admin_traffic }
+  - fact: respond
+    issue: "the time limit for appealing to the Magistrate's Court for traffic matters is not in the law read; the Administrative Tribunals Law applies only in part (s. 26) and its 45 days are for appeals to a tribunal, not from one. Kol Zchut says only that an appeal is possible. The 7 days to ask to cancel a decision given in your absence are from the regulations (reg. 17(b)) only"
+  - fact: consequences
+    issue: "law only (s. 10): the 30 percent late addition, interest and late charges; no second publisher"
+  - fact: contacts
+    issue: "single source: *2317 is from Kol Zchut only; gov.il's traffic tribunal page answered 403 (bot protection)"
+    values:
+      - { value: "*2317", source: kz_traffic_appeal }

@@ -1,0 +1,90 @@
+# Letter TR-02 (docs/coverage/letters.md): the yearly vehicle license fee (renewal request).
+# Research notes: docs/research/letters/l3-b.md. Markers rest on the Ministry of Transport's
+# renewal page (web.archive.org copy; gov.il blocks scripts); no printed sample was seen.
+id: vehicle_license_fee
+sender: transport_ministry
+title: { en: "Ministry of Transport: vehicle license renewal fee" }
+hebrew_title: "אגרת רישוי רכב"
+priority_score: 5
+markers:
+  sender_names: ["משרד התחבורה והבטיחות בדרכים", "משרד התחבורה", "אגף הרישוי", "רשות הרישוי"]
+  headings: ["חידוש רישיון רכב", "חידוש רשיון רכב", "חידוש רישיון הרכב", "חידוש רשיון הרכב", "אגרת חידוש רישיון רכב", "אגרת רישוי רכב", "אגרת רישוי לרכב", "אגרת הרישוי השנתית"]
+  supporting: ["מבחן מעשי", "מבחן כשירות", "טסט", "מכון הרישוי", "מכוני הרישוי", "תוקף רישיון הרכב", "הסכום לתשלום"]
+  # The Fines Collection Center's demands can be about an unpaid vehicle license fee.
+  exclude: ["דרישה לתשלום חוב", "דרישה נוספת לתשלום חוב", "דרישה ראשונה", "דרישה שנייה", "דרישה שניה"]
+meaning:
+  en: "Every vehicle's license must be renewed each year by paying the license fee. About the start of the month before your car's license expires, the Ministry of Transport mails a request to renew it with the amount to pay. Most cars also need the yearly roadworthiness test (the 'test') at a licensing institute before the new license is valid."
+action:
+  en: "Pay the fee before the vehicle license expires: at the earliest 60 days before. The amount shown in the Ministry's online systems is the one that counts, not the one on the mailed form (it can change with the price index). You can pay online in your personal area or on the Ministry's site, in payment apps, at self-service machines, by phone at *5678, by bank transfer, or at a post office. After paying, book the test at an approved licensing institute if your car needs one: a private car every year, except new cars in their first 3 years (new rental or leased cars: first 2 years). Cars 15 years old or more also need a brake check at an approved garage first. The new license is valid only once the fee is paid and the test is passed."
+deadline:
+  kind: unknown
+  text: { en: "Pay before your vehicle license expires. The expiry date is on your current vehicle license." }
+consequences:
+  en: "Driving a vehicle whose license has expired is against the law. If you don't renew, the Ministry sends reminder letters about one, two and three months after the license expired. About four months after it expired, the renewal can only be done through the Fines Collection Center."
+respond:
+  en: "There is nothing to object to in the request itself. Some owners can get part of the fee back or pay less, for example when the car was off the road with a notice to the police, was stolen or totaled, or for a disabled driver's car: ask the Ministry of Transport."
+contacts:
+  - name: { en: "Ministry of Transport call center" }
+    phone: "*4515"
+  - name: { en: "Ministry of Transport automated payment line" }
+    phone: "*5678"
+  - name: { en: "Ministry of Transport, from abroad" }
+    phone: "+972-3-9695678"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: mot_car_renewal
+    url: "https://web.archive.org/web/20260922084947/https://www.gov.il/he/service/car_licence_renewal"
+    archived_from: "https://www.gov.il/he/service/car_licence_renewal"
+    title: "חידוש רישיון רכב"
+    publisher: gov_transport
+    kind: official
+    language: he
+    last_updated: 2026-09-22
+    fetched: 2026-12-12
+  - id: kz_fines_pay
+    url: "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%97%D7%95%D7%91_%D7%91%D7%9E%D7%A8%D7%9B%D7%96_%D7%9C%D7%92%D7%91%D7%99%D7%99%D7%AA_%D7%A7%D7%A0%D7%A1%D7%95%D7%AA%2C_%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%95%D7%94%D7%95%D7%A6%D7%90%D7%95%D7%AA"
+    title: "תשלום חוב במרכז לגביית קנסות, אגרות והוצאות"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-07-19
+    fetched: 2026-12-12
+  - id: kz_fee_refund
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%97%D7%96%D7%A8_%D7%90%D7%92%D7%A8%D7%AA_%D7%A8%D7%99%D7%A9%D7%95%D7%99_%D7%9C%D7%A8%D7%9B%D7%91"
+    title: "החזר אגרת רישוי לרכב"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-07-23
+    fetched: 2026-12-12
+fact_sources:
+  sender: [mot_car_renewal]
+  title: [mot_car_renewal]
+  hebrew_title: [mot_car_renewal, kz_fines_pay]
+  markers: [mot_car_renewal]
+  meaning: [mot_car_renewal]
+  action: [mot_car_renewal]
+  deadline: [mot_car_renewal]
+  consequences: [mot_car_renewal, kz_fines_pay]
+  respond: [mot_car_renewal, kz_fee_refund]
+  contacts: [mot_car_renewal]
+notes_for_review:
+  - fact: markers
+    issue: "no sample of the mailed request seen. The headings are the Ministry page's names for the renewal and the fee ('חידוש רישיון רכב', 'אגרת הרישוי השנתית'); the printed heading is not confirmed. The page is read from a web.archive.org copy (2026-09-22; the page itself says updated 2026-08-20; gov.il blocks automated reads). The Ministry's own late reminders may mention the Fines Collection Center by its full name, which the exclude list would rule out"
+  - fact: deadline
+    issue: "single publisher, and no fixed number of days: the Ministry says to pay before the license expires, at most 60 days before, and that the request comes at the start of the month before expiry. Kept as 'not known yet' with the plain rule shown"
+    values:
+      - { value: "pay before expiry, at most 60 days before; request mailed at the start of the month before", source: mot_car_renewal }
+  - fact: consequences
+    issue: "reminder letters at about 1, 2 and 3 months and renewal through the Fines Collection Center after about 4 months are on the Ministry page only; Kol Zchut confirms only that the Center collects vehicle license fees. No law text read"
+    values:
+      - { value: "reminders at 1, 2, 3 months; Fines Collection Center after about 4", source: mot_car_renewal }
+      - { value: "the Center collects vehicle license fees", source: kz_fines_pay }
+  - fact: respond
+    issue: "refund cases are from Kol Zchut only (the Ministry's refund page, linked from its renewal page, was not read: gov.il)"
+    values:
+      - { value: "partial refund when off the road with a police notice, stolen, totaled, and other cases", source: kz_fee_refund }
+  - fact: contacts
+    issue: "single publisher (the Ministry page)"

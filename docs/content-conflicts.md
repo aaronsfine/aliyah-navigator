@@ -988,6 +988,14 @@ from abroad; the Population Authority in Israel). `apply_for_aliyah` says the tw
 - Shown: the IDF's. Open.
 - Affects: `idf_tzav_rishon`.
 
+### LET-20. Which drivers under 70 still renew their license [L3]
+- Values: a private-car license is renewed when the two-year new-driver period ends, then for 5
+  years, then until age 70 (Ministry of Transport renewal page, web.archive.org copy 2026-08-31)
+  vs drivers under 70 whose license was issued from 2021-10-01 don't renew except when the first
+  license ends, with a refresher course after 5 years (Kol Zchut, 2026-10-26).
+- Shown: the Ministry's sequence, in "What it means". Open: no law text (Traffic Regulations) read.
+- Affects: `license_renewal_fee_slip`.
+
 ## Per-organization differences (not conflicts)
 
 Per owner decision, each organization's own rule is recorded for that organization and no winner is

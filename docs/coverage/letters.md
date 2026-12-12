@@ -143,7 +143,7 @@ blog found by search (not fetched, not counted): **not sourced**.
 | TF-01 | Fine notice (new regime from 2026-02-08) | הודעה על החלטה להטיל קנס | Traffic violation by police, municipality or Airports Authority (KZ-TRAFFIC-APPEAL) | Yes: objection 30 days (90 if someone else drove); tribunal appeal 90 days, or 30 days after an objection is refused (KZ-TRAFFIC-APPEAL) | Heading as given; states that objection or appeal is possible (KZ-TRAFFIC-APPEAL) | 2 | 2 | 1 | 5 |
 | TF-02 | Fine with an option to stand trial (other offenses) | קנס ברירת משפט | Offenses outside the new regime (KZ-TRAFFIC-APPEAL, KZ-FINES-PAY) | Request to be tried; period **not sourced** | No marker found | 2 | 2 | 1 | 5 |
 | TF-03 | Fines Collection Center first / second demand | דרישה ראשונה / שנייה | Unpaid fine or fee (KZ-FINES-PAY) | Not stated | File number; cash payment only of the amounts in these demands (KZ-FINES-PAY) | 2 | 2 | 1 | 5 |
-| TF-04 | Double fine | כפל קנס | Fine of 500 NIS or more with 3+ such fines in the prior 3 years (KZ-TRAFFIC-APPEAL) | Not stated | No marker found | 1 | 2 | 1 | 4 |
+| TF-04 | Double fine (covered by `traffic_fine_notice` in L3: the notice form itself states whether a double fine was imposed) | כפל קנס | Fine of 500 NIS or more with 3+ such fines in the prior 3 years (KZ-TRAFFIC-APPEAL) | Not stated | No marker found | 1 | 2 | 1 | 4 |
 | TF-05 | Installment-plan decision (Fines Center) | החלטה (בבקשה לפריסה) | Request to spread payments (KZ-FINES-PLAN) | Yes: objection 30 days; handled in 45 working days (KZ-FINES-PLAN) | No marker found | 1 | 1 | 1 | 3 |
 
 ## 10. Enforcement and Collection Authority (Execution Office)
@@ -214,7 +214,7 @@ open site exist; more where the second publisher is on gov.il and needs the owne
 |---|---|---|---|
 | L1 | BL-01, BL-02, BL-03, BL-04 (held back: markers on Kol Zchut only; see `docs/blockers.md` "L1 decisions"), BL-05, BL-06, AR-01, AR-02, AR-03, AR-04 | Highest scores; Bituach Leumi and arnona (btl.gov.il, municipal sites, KZ readable) | 250-350k |
 | L2 | ID-01, IP-01, MA-01 (held back), MA-02, WA-01, WA-02, WA-03, TX-06 (held back), TX-07, AR-06 (for the two held back see `docs/blockers.md` "L2 decisions") | Score 5-6, first-year letters; NBN, KZ, municipal sites | 250-350k |
-| L3 | TF-01, TF-02, TF-03, TF-04, AR-07, TR-01, TR-02, CT-04 | Driving: fines, parking, licenses (second publisher mostly gov.il) | 250-350k |
+| L3 | TF-01, TF-02, TF-03, TF-04 (merged into TF-01's entry: 7 entries), AR-07, TR-01, TR-02, CT-04 | Driving: fines, parking, licenses (second publisher mostly gov.il) | 250-350k |
 | L4 | EX-01, EX-02, EX-03, EX-04, EX-05, EX-06, EX-07, BK-04, TF-05 | Execution Office family (second publisher: law text on Knesset/Nevo, or gov.il) | 250-350k |
 | L5 | BK-01, BK-02, BK-03, CT-01, CT-02, CT-03, TX-01, TX-02 | Banks (BOI readable), courts, land taxes | 200-300k |
 | L6 | TX-03, TX-04, TX-05, TX-08, TX-09, TX-10, TX-11, BL-07, BL-08, BL-09 | Income tax and VAT (gov.il heavy), Bituach Leumi enforcement | 300-400k |

@@ -2182,6 +2182,84 @@ Ministry of Aliyah's procedure 14.211 PDF (no extractable text), web.archive.org
   <https://www.mei-carmel.co.il/>  
   Used by: water_disconnection_decision, water_disconnection_warning
 
+### Added in L3 (2026-12-12)
+
+L3 part B (parking ticket, driver's license fee slip, vehicle license fee; notes in
+`docs/research/letters/l3-b.md`). All fetched 2026-12-12. Unreadable: gov.il pages (Cloudflare
+403; read through web.archive.org copies under 12 months old instead, not worked around); the
+Ministry of Transport's fee-table page (the archive copy has no text); Kfar Saba municipality PDFs
+(redirect, not read); no Jerusalem or Haifa parking page found.
+
+- **חוק סדר הדין הפלילי [נוסח משולב], התשמ"ב-1982** (`knesset`, law, he, last updated: page revision 2026-08-25)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A1%D7%93%D7%A8_%D7%94%D7%93%D7%99%D7%9F_%D7%94%D7%A4%D7%9C%D7%99%D7%9C%D7%99>  
+  Used by: municipal_parking_ticket (ss. 228-230)
+- **בקשות בנוגע לדוחות** (`tel_aviv_muni`, official, he, last updated: none shown)  
+  <https://www.tel-aviv.gov.il/About/Pages/CancelReports.aspx>  
+  Used by: municipal_parking_ticket
+- **תשלום דוחות** (`tel_aviv_muni`, official, he, last updated: none shown)  
+  <https://www.tel-aviv.gov.il/Residents/Transportation/Pages/Tickets.aspx>  
+  Used by: municipal_parking_ticket
+- **ערעור על דוח תנועה לתשלום קנס** (`kol_zchut`, kol_zchut, he, last updated: 2026-08-10)  
+  <https://www.kolzchut.org.il/he/%D7%A2%D7%A8%D7%A2%D7%95%D7%A8_%D7%A2%D7%9C_%D7%93%D7%95%D7%97_%D7%AA%D7%A0%D7%95%D7%A2%D7%94_%D7%9C%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%A7%D7%A0%D7%A1>  
+  Used by: municipal_parking_ticket
+- **ביטול דוחות חניה לנהג שהוציא תו חניה אזורי בתל אביב** (`kol_zchut`, kol_zchut, he, last updated: 2026-03-17)  
+  <https://www.kolzchut.org.il/he/%D7%91%D7%99%D7%98%D7%95%D7%9C_%D7%93%D7%95%D7%97%D7%95%D7%AA_%D7%97%D7%A0%D7%99%D7%94_%D7%9C%D7%A0%D7%94%D7%92_%D7%A9%D7%94%D7%95%D7%A6%D7%99%D7%90_%D7%AA%D7%95_%D7%97%D7%A0%D7%99%D7%94_%D7%90%D7%96%D7%95%D7%A8%D7%99_%D7%91%D7%AA%D7%9C_%D7%90%D7%91%D7%99%D7%91>  
+  Used by: municipal_parking_ticket
+- **חידוש רישיון נהיגה** (`gov_transport`, official, he, web.archive.org snapshot 2026-08-31 of <https://www.gov.il/he/service/driving_license_renewal>; the page says updated 2026-07-22)  
+  <https://web.archive.org/web/20260831125133/https://www.gov.il/he/service//driving_license_renewal>  
+  Used by: license_renewal_fee_slip
+- **TemporaryLicenseExample.png** (sample image of the fee slip / temporary license) (`gov_transport`, official, he, last updated: none shown)  
+  <https://www.gov.il/blobFolder/service/obtaining-permanent-driver-license-new/he/TemporaryLicenseExample.png>  
+  Used by: license_renewal_fee_slip
+- **חידוש רישיון נהיגה** (`kol_zchut`, kol_zchut, he, last updated: 2026-10-26)  
+  <https://www.kolzchut.org.il/he/%D7%97%D7%99%D7%93%D7%95%D7%A9_%D7%A8%D7%99%D7%A9%D7%99%D7%95%D7%9F_%D7%A0%D7%94%D7%99%D7%92%D7%94>  
+  Used by: license_renewal_fee_slip
+- **חידוש רישיון רכב** (`gov_transport`, official, he, web.archive.org snapshot 2026-09-22 of <https://www.gov.il/he/service/car_licence_renewal>; the page says updated 2026-08-20)  
+  <https://web.archive.org/web/20260922084947/https://www.gov.il/he/service/car_licence_renewal>  
+  Used by: vehicle_license_fee
+- **תשלום חוב במרכז לגביית קנסות, אגרות והוצאות** (`kol_zchut`, kol_zchut, he, last updated: 2026-07-19)  
+  <https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%97%D7%95%D7%91_%D7%91%D7%9E%D7%A8%D7%9B%D7%96_%D7%9C%D7%92%D7%91%D7%99%D7%99%D7%AA_%D7%A7%D7%A0%D7%A1%D7%95%D7%AA%2C_%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%95%D7%94%D7%95%D7%A6%D7%90%D7%95%D7%AA>  
+  Used by: vehicle_license_fee
+- **החזר אגרת רישוי לרכב** (`kol_zchut`, kol_zchut, he, last updated: 2025-07-23)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%97%D7%96%D7%A8_%D7%90%D7%92%D7%A8%D7%AA_%D7%A8%D7%99%D7%A9%D7%95%D7%99_%D7%9C%D7%A8%D7%9B%D7%91>  
+  Used by: vehicle_license_fee
+
+
+L3 part A (traffic fine notice, option-to-stand-trial ticket, Fines Collection Center demand, traffic
+tribunal decision; notes in `docs/research/letters/l3-a.md`). All fetched 2026-12-12. Also used, listed
+above: the Criminal Procedure Law (ss. 225A-230), Kol Zchut's traffic appeal page and its Fines Center
+payment page. Unreadable: gov.il service pages (traffic fine, traffic tribunal, Fines Collection Center;
+Cloudflare 403); their web.archive.org copies (429, refused as bot traffic; not worked around);
+eca.gov.il and police.gov.il (connection timeout); the Fines Center debtor brochure PDF linked from Kol
+Zchut (404).
+
+- **חוק הפרות תעבורה מינהליות, התשפ״ד–2024** (`knesset`, law, he, last updated: page revision 2026-08-26)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A4%D7%A8%D7%95%D7%AA_%D7%AA%D7%A2%D7%91%D7%95%D7%A8%D7%94_%D7%9E%D7%99%D7%A0%D7%94%D7%9C%D7%99%D7%95%D7%AA>  
+  Used by: traffic_fine_notice, traffic_fine_trial_option, traffic_tribunal_decision
+- **תקנות הפרות תעבורה מינהליות (הודעה על החלטה להטיל קנס), התשפ״ו–2025** (`gov_justice`, law, he, last updated: page revision 2025-10-23)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A4%D7%A8%D7%95%D7%AA_%D7%AA%D7%A2%D7%91%D7%95%D7%A8%D7%94_%D7%9E%D7%99%D7%A0%D7%94%D7%9C%D7%99%D7%95%D7%AA_(%D7%94%D7%95%D7%93%D7%A2%D7%94_%D7%A2%D7%9C_%D7%94%D7%97%D7%9C%D7%98%D7%94_%D7%9C%D7%94%D7%98%D7%99%D7%9C_%D7%A7%D7%A0%D7%A1)>  
+  Used by: traffic_fine_notice (the notice form)
+- **תקנות הפרות תעבורה מינהליות (סדרי הדין והמינהל בבית דין לתעבורה), התשפ״ו–2026** (`gov_justice`, law, he, last updated: page revision 2026-01-07)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A4%D7%A8%D7%95%D7%AA_%D7%AA%D7%A2%D7%91%D7%95%D7%A8%D7%94_%D7%9E%D7%99%D7%A0%D7%94%D7%9C%D7%99%D7%95%D7%AA_(%D7%A1%D7%93%D7%A8%D7%99_%D7%94%D7%93%D7%99%D7%9F_%D7%95%D7%94%D7%9E%D7%99%D7%A0%D7%94%D7%9C_%D7%91%D7%91%D7%99%D7%AA_%D7%93%D7%99%D7%9F_%D7%9C%D7%AA%D7%A2%D7%91%D7%95%D7%A8%D7%94)>  
+  Used by: traffic_tribunal_decision
+- **חוק העונשין, התשל״ז–1977** (`knesset`, law, he, last updated: page revision 2026-10-13)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A2%D7%95%D7%A0%D7%A9%D7%99%D7%9F>  
+  Used by: traffic_fine_trial_option (s. 67)
+- **חוק המרכז לגביית קנסות, אגרות והוצאות, התשנ״ה–1995** (`knesset`, law, he, last updated: page revision 2026-10-29)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%9E%D7%A8%D7%9B%D7%96_%D7%9C%D7%92%D7%91%D7%99%D7%99%D7%AA_%D7%A7%D7%A0%D7%A1%D7%95%D7%AA%2C_%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%95%D7%94%D7%95%D7%A6%D7%90%D7%95%D7%AA>  
+  Used by: fines_center_demand
+- **תקנות המרכז לגביית קנסות, אגרות והוצאות, התשנ״ו–1996** (`gov_justice`, law, he, last updated: page revision 2025-05-13)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%9E%D7%A8%D7%9B%D7%96_%D7%9C%D7%92%D7%91%D7%99%D7%99%D7%AA_%D7%A7%D7%A0%D7%A1%D7%95%D7%AA%2C_%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%95%D7%94%D7%95%D7%A6%D7%90%D7%95%D7%AA>  
+  Used by: fines_center_demand (forms 2 and 3)
+- **השגה על החלטת המרכז לגביית קנסות לבקשה (form, version 07.2024)** (`gov_eca`, official, he, last updated: none shown)  
+  <https://www.gov.il/BlobFolder/generalpage/forms-eca-new-format-3/he/Forms_objection-request-fines.pdf>  
+  Used by: fines_center_demand (excludes only)
+- **בקשה לפריסה לתשלומים של חוב במרכז לגביית קנסות, אגרות והוצאות (הסדר חוב)** (`kol_zchut`, kol_zchut, he, last updated: 2026-10-28)  
+  <https://www.kolzchut.org.il/he/%D7%91%D7%A7%D7%A9%D7%94_%D7%9C%D7%A4%D7%A8%D7%99%D7%A1%D7%94_%D7%9C%D7%AA%D7%A9%D7%9C%D7%95%D7%9E%D7%99%D7%9D_%D7%A9%D7%9C_%D7%97%D7%95%D7%91_%D7%91%D7%9E%D7%A8%D7%9B%D7%96_%D7%9C%D7%92%D7%91%D7%99%D7%99%D7%AA_%D7%A7%D7%A0%D7%A1%D7%95%D7%AA%2C_%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%95%D7%94%D7%95%D7%A6%D7%90%D7%95%D7%AA_(%D7%94%D7%A1%D7%93%D7%A8_%D7%97%D7%95%D7%91)>  
+  Used by: fines_center_demand
+- **המרכז לגביית קנסות אגרות והוצאות (גורם ממשל)** (`kol_zchut`, kol_zchut, he, last updated: 2026-05-20)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%9E%D7%A8%D7%9B%D7%96_%D7%9C%D7%92%D7%91%D7%99%D7%99%D7%AA_%D7%A7%D7%A0%D7%A1%D7%95%D7%AA_%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%95%D7%94%D7%95%D7%A6%D7%90%D7%95%D7%AA>  
+  Used by: fines_center_demand
 
 ## Dead links
 

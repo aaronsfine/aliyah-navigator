@@ -269,3 +269,16 @@ None.
   (duplicates possible); ui-personas runs axe on the empty letter screen and the first letter type
   only (ui-smoke covers the explained card and saved letters at both sizes). Before the
   questionnaire is finished, letters can be explained but not added.
+
+## L3 decisions (owner to confirm)
+
+- **7 entries, not 8.** The double fine (TF-04) is a field on the new fine notice (the 2025 notice
+  form states whether a double fine was imposed), so `traffic_fine_notice` explains it; a separate
+  entry would always tie with it.
+- **Gaps.** Police parking tickets (e.g. a disabled spot) have no entry: the parking entry is for
+  city tickets and the trial-option entry rules out parking offenses. A traffic-court summons that
+  doesn't name the court may still be read as a trial-option ticket. No printed sample of any of
+  these letters was seen; markers come from law text, the official forms and official pages.
+- **Parking late charge.** Tel Aviv-Yafo's page says a timely cancellation request pauses late
+  charges; the Criminal Procedure Law (s. 229(d)) says a refused request leaves the late charge as
+  if it was never filed. The reader text follows the law.

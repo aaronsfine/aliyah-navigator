@@ -166,8 +166,8 @@ export const LETTER_FIXTURES: LetterFixture[] = [
   // L1 near-misses and overlaps (review round 1): other city charges, other discounts, other
   // Bituach Leumi letters, and the order rules between related letters.
   {
-    name: "real near-miss: a city parking fine (not arnona)",
-    expect: null,
+    name: "real overlap: a city parking fine is a parking ticket, not arnona",
+    expect: "municipal_parking_ticket",
     catalog: "real",
     text: `TEST - מכתב בדיקה, לא אמיתי
 עיריית בדיקה
@@ -706,6 +706,412 @@ WARNING TEST
 עיריית בדיקה
 הודעת תשלום
 ארנונה כללית לשנת בדיקה. אפשר לערער על תשובת מנהל הארנונה. ועדת הערר תדון בכך.`,
+  },
+  // L3 part A (traffic fines, Fines Collection Center, traffic tribunal).
+  {
+    name: "real catalog: traffic_fine_notice",
+    expect: "traffic_fine_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+משטרת ישראל - אגף התנועה
+הודעה על החלטה להטיל קנס לפי סעיף 4 לחוק הפרות תעבורה מינהליות
+שם המפר: פלוני בדיקה, ת"ז AB-12-CD
+הפרת התעבורה: נסיעה בנתיב תחבורה ציבורית.
+שיעור הקנס: 500 ש"ח. האם הוטל כפל קנס: לא.
+יש לשלם תוך 90 ימים, או להגיש השגה או ערר.
+זכות עיון: אתה זכאי לעיין בחומר הנוגע להפרה.`,
+  },
+  {
+    name: "real catalog: traffic_fine_notice (2)",
+    expect: "traffic_fine_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה-ים
+הודעה על החלטה להטיל קנס
+לכבוד פלוני בדיקה
+הפרת תעבורה: רכיבה על קורקינט חשמלי במדרכה. הקנס: 250 ש"ח.
+באפשרותך לשלם, להגיש השגה בתוך 30 ימים או להגיש ערר לבית הדין לתעבורה בתוך 90 ימים.
+על קנס שלא שולם במועד תיווסף תוספת פיגור.`,
+  },
+  {
+    name: "real catalog: traffic_fine_trial_option",
+    expect: "traffic_fine_trial_option",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+משטרת ישראל
+הודעת תשלום קנס - ברירת משפט
+לכבוד פלוני בדיקה, ת"ז XY-00-ZZ
+עבירה על תקנה 28 לתקנות התעבורה. סכום הקנס: 250 ש"ח.
+אם ברצונך להישפט, עליך להודיע על כך תוך 90 יום מיום ההמצאה.
+ניתן להגיש בקשה לביטול לתובע תוך 30 יום.`,
+  },
+  {
+    name: "real catalog: traffic_fine_trial_option (2)",
+    expect: "traffic_fine_trial_option",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+מועצה מקומית בדיקה
+הודעת תשלום קנס
+הנמען: פלונית בדיקה
+עבירת תעבורה לפי פקודת התעבורה, שבוצעה לפני תחילת ההסדר החדש.
+לתשלום הקנס או לבקשה להישפט - ראו בגב ההודעה.`,
+  },
+  {
+    name: "real catalog: fines_center_demand",
+    expect: "fines_center_demand",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות האכיפה והגבייה - המרכז לגביית קנסות, אגרות והוצאות
+דרישה לתשלום חוב
+לכבוד פלוני בדיקה, מספר תיק: TEST-AB-12
+על פי רישומינו קיים חוב בגין קנס שלא שולם במועדו, בתוספת ריבית שקלית ודמי פיגורים.
+עליך לשלם את החוב עד ליום הנקוב בדרישה זו.`,
+  },
+  {
+    name: "real catalog: fines_center_demand (2)",
+    expect: "fines_center_demand",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המרכז לגביית קנסות
+דרישה נוספת לתשלום חוב
+הנמען: פלונית בדיקה
+טרם שולם החוב בגין אגרה. אם החוב לא ישולם עד המועד הנקוב, יינקטו הליכי גבייה.`,
+  },
+  {
+    name: "real catalog: traffic_tribunal_decision",
+    expect: "traffic_tribunal_decision",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית הדין לתעבורה
+ערר מספר TEST-AB-7
+העורר: פלוני בדיקה
+המשיבה: משטרת ישראל
+החלטה
+לאחר עיון בכתב הערר ובכתב התשובה, הערר נדחה וההחלטה להטיל קנס בעינה עומדת.`,
+  },
+  {
+    name: "real catalog: traffic_tribunal_decision (2)",
+    expect: "traffic_tribunal_decision",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית דין לתעבורה (מקוון)
+החלטה בערר
+העוררת: פלונית בדיקה נגד עיריית בדיקה-ים
+הערר מתקבל. ההחלטה להטיל קנס מבוטלת.`,
+  },
+  {
+    // Not one of the traffic-fine entries: it goes to the parking entry (AR-07, part B).
+    name: "real near-miss: city parking ticket goes to the parking entry, not a traffic fine",
+    expect: "municipal_parking_ticket",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה-ים - אגף החניה
+הודעת תשלום קנס - דוח חניה
+לכבוד פלוני בדיקה, מספר רכב: TEST-12
+עבירה על חוק עזר לבדיקה-ים (העמדת רכב וחנייתו): חניה במקום אסור.
+ניתן להגיש בקשה לביטול או בקשה להישפט.`,
+  },
+  {
+    name: "real near-miss: Fines Center decision on an installment request",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המרכז לגביית קנסות, אגרות והוצאות
+החלטה בבקשה לפריסת חוב
+לכבוד פלוני בדיקה
+בקשתך לפריסת החוב לתשלומים התקבלה. התשלום הראשון ייגבה בחודש הבא.
+ניתן להגיש השגה על החלטת המרכז תוך 30 ימים.`,
+  },
+  {
+    name: "real near-miss: court summons for a traffic offense",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית משפט השלום לתעבורה בדיקה
+הזמנה לדין
+הנאשם: פלוני בדיקה
+הנך מוזמן להתייצב לדיון בכתב האישום בעבירה לפי פקודת התעבורה.
+אם לא תתייצב, ניתן יהיה לדון בהיעדרך.`,
+  },
+  {
+    name: "real near-miss: Execution Office warning",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות האכיפה והגבייה - לשכת ההוצאה לפועל בדיקה
+אזהרה
+תיק הוצאה לפועל מספר TEST-9
+לכבוד פלוני בדיקה
+נפתח נגדך תיק לביצוע פסק דין. עליך לשלם את החוב או להגיש התנגדות תוך 30 יום.`,
+  },
+  {
+    name: "real near-miss: traffic tribunal invitation to a hearing",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית הדין לתעבורה
+הזמנה לדיון
+ערר מספר TEST-AB-8, העורר: פלוני בדיקה
+החלטה: הדיון בערר יתקיים באמצעים טכנולוגיים.`,
+  },
+  {
+    name: "real near-miss: city parking ticket under the new law (heading of the fine notice)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה-ים
+הודעה על החלטה להטיל קנס - דוח חניה
+לכבוד פלוני בדיקה, מספר רכב: TEST-34
+הפרת חניה: העמדת רכב במקום אסור. הקנס: 100 ש"ח.`,
+  },
+  {
+    name: "real catalog: fines_center_demand (3), a demand that lists a parking fine",
+    expect: "fines_center_demand",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המרכז לגביית קנסות, אגרות והוצאות
+דרישה לתשלום חוב
+לכבוד פלונית בדיקה
+פירוט החוב: דוח חניה של עיריית בדיקה-ים, הודעת תשלום קנס שלא שולמה.
+יש לשלם עד המועד הנקוב.`,
+  },
+  // L3 part B (parking ticket, license fees).
+  {
+    name: "real catalog: municipal_parking_ticket",
+    expect: "municipal_parking_ticket",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה-שם
+אגף החניה
+הודעת תשלום קנס
+מספר דוח: AB-12-CD
+לכבוד פלוני בדיקה
+מספר רכב: 12-AB-34
+ביום 01/01 בשעה 10:15 הועמד הרכב בניגוד להוראות התמרור, בחניה אסורה ברחוב הבדיקה.
+סכום הקנס: 100 ש"ח. יש לשלם תוך 90 ימים.
+ניתן להגיש בקשה לביטול תוך 30 ימים או בקשה להישפט תוך 90 ימים.`,
+  },
+  {
+    name: "real catalog: municipal_parking_ticket (2)",
+    expect: "municipal_parking_ticket",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+העירייה - מחלקת פיקוח
+הודעת תשלום הקנס - דו"ח חנייה
+הנמען: פלונית בדיקה
+העבירה: העמדת רכב במקום אסור.
+אי תשלום במועד יגרור תוספת פיגור.`,
+  },
+  {
+    name: "real catalog: license_renewal_fee_slip",
+    expect: "license_renewal_fee_slip",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+משרד התחבורה והבטיחות בדרכים
+אגף הרישוי
+בתוקף עד 01/01
+שם: פלוני בדיקה
+מען: רחוב הבדיקה 1
+דרגות: B
+היתרים והגבלות:
+הסכום לתשלום: 000 ש"ח
+קבלת מידע על תחנות הצילום באתר האינטרנט`,
+  },
+  {
+    name: "real catalog: license_renewal_fee_slip (2)",
+    expect: "license_renewal_fee_slip",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+משרד התחבורה
+ספח לתשלום אגרת רישיון נהיגה
+לכבוד פלונית בדיקה
+רישיון הנהיגה שלך עומד לפוג. לאחר התשלום יישלח רישיון נהיגה זמני.`,
+  },
+  {
+    name: "real catalog: vehicle_license_fee",
+    expect: "vehicle_license_fee",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+משרד התחבורה והבטיחות בדרכים
+חידוש רישיון רכב
+בעל הרכב: פלוני בדיקה
+מספר רכב: 12-AB-34
+תוקף רישיון הרכב: 01/01
+הסכום לתשלום: 000 ש"ח
+לאחר התשלום יש לבצע מבחן כשירות (טסט) באחד ממכוני הרישוי.`,
+  },
+  {
+    name: "real catalog: vehicle_license_fee (2)",
+    expect: "vehicle_license_fee",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות הרישוי
+הודעה על אגרת הרישוי השנתית לרכב שבבעלותך
+לכבוד פלונית בדיקה`,
+  },
+  {
+    name: "real near-miss: police traffic fine (not a parking ticket); it is traffic_fine_trial_option",
+    expect: "traffic_fine_trial_option",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+משטרת ישראל - אגף התנועה
+הודעת תשלום קנס - ברירת משפט
+לכבוד פלוני בדיקה
+עבירה לפי תקנות התעבורה: נהיגה ללא חגורת בטיחות.
+ניתן להגיש בקשה להישפט.`,
+  },
+  {
+    name: "real near-miss: Fines Collection Center demand for a parking fine and a vehicle license fee; it is fines_center_demand",
+    expect: "fines_center_demand",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המרכז לגביית קנסות, אגרות והוצאות
+דרישה לתשלום חוב
+לכבוד פלוני בדיקה
+החוב כולל דוח חניה של עיריית בדיקה-שם (הודעת תשלום קנס) ואגרת רישוי רכב שלא שולמה.
+לחוב נוספו תוספת פיגורים וריבית שקלית.`,
+  },
+  {
+    name: "real near-miss: arnona bill; it is arnona_bill",
+    expect: "arnona_bill",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה-שם, אגף הגבייה
+הודעת תשלום ארנונה כללית לשנת הבדיקה
+לכבוד פלונית בדיקה
+חניה מקורה: 12 מ"ר`,
+  },
+  {
+    name: "real near-miss: parking permit approval",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה-שם
+אגף החניה
+הנדון: אישור תו חניה אזורי
+לכבוד פלוני בדיקה
+בקשתך לתו חניה אושרה. דוחות חניה שניתנו ב-60 הימים שלפני הוצאת התו יבוטלו.`,
+  },
+  // L3 review: summonses, hearing invitations and new-regime parking notices.
+  {
+    name: "real near-miss: a traffic-court summons after asking to be tried",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית משפט השלום לתעבורה בדיקה
+הזמנה לדין
+משטרת ישראל
+בעקבות בקשתך להישפט על הודעת תשלום קנס, עבירת תעבורה לפי תקנות התעבורה. הנאשם: פלוני בדיקה`,
+  },
+  {
+    name: "real near-miss: a court summons in a trial-option file",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+משטרת ישראל
+בית המשפט לתעבורה בדיקה
+הזמנה למשפט
+תיק ברירת משפט. עבירת תעבורה. פלוני בדיקה`,
+  },
+  {
+    name: "real near-miss: the traffic tribunal's invitation to a hearing",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית הדין לתעבורה
+זימון לדיון בערר
+העורר: פלוני בדיקה. החלטה: הדיון יתקיים במועד שייקבע.`,
+  },
+  {
+    name: "real catalog: a tribunal decision that quotes the notice's wording",
+    expect: "traffic_tribunal_decision",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית הדין לתעבורה
+החלטה בערר
+העורר טען כי לא ידע שעליו להגיש השגה ולא קיבל זכות עיון. הערר נדחה. המשיבה: משטרת ישראל`,
+  },
+  {
+    name: "real catalog: an Airports Authority new-regime parking notice",
+    expect: "traffic_fine_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות שדות התעופה
+הודעה על החלטה להטיל קנס
+חניה במקום אסור. חוק הפרות תעבורה מינהליות. ניתן להגיש השגה.`,
+  },
+  {
+    name: "real catalog: a new-regime notice worded 'ההחלטה'",
+    expect: "traffic_fine_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+משטרת ישראל
+הודעה על ההחלטה להטיל קנס
+הפרת תעבורה: מהירות. כפל קנס: לא.`,
+  },
+  {
+    name: "real catalog: a city ticket for sidewalk parking under the Traffic Regulations",
+    expect: "municipal_parking_ticket",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה
+הודעת תשלום קנס
+חניה על המדרכה בניגוד לתקנות התעבורה. מספר רכב: בדיקה`,
+  },
+  {
+    name: "real near-miss: a license renewal letter asking for medical tests",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+משרד התחבורה
+חידוש רישיון נהיגה
+לפני החידוש יש לבצע בדיקות רפואיות ולהחזיר את טופס הבדיקות הרפואיות.`,
+  },
+  {
+    name: "real catalog: Fines Center demand naming the vehicle license fee (short name)",
+    expect: "fines_center_demand",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המרכז לגביית קנסות
+דרישה לתשלום חוב
+אגרת רישוי רכב שלא שולמה. פלוני בדיקה`,
+  },
+  // L3 review round 2: tickets whose instructions mention a summons or a parking lot.
+  {
+    name: "real catalog: a police ticket saying a summons will follow a request to be tried",
+    expect: "traffic_fine_trial_option",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+משטרת ישראל
+הודעת תשלום קנס
+עבירת תעבורה לפי תקנות התעבורה. ניתן להגיש בקשה להישפט, ותישלח אליך הזמנה למשפט.`,
+  },
+  {
+    name: "real catalog: a seat-belt ticket from a mall parking lot",
+    expect: "traffic_fine_trial_option",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+משטרת ישראל
+הודעת תשלום קנס
+עבירת תעבורה: חגורת בטיחות. מקום: בחניה של קניון בדיקה.`,
+  },
+  {
+    name: "real catalog: a city parking ticket saying a summons will follow",
+    expect: "municipal_parking_ticket",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה
+הודעת תשלום קנס
+דוח חניה. בקשה להישפט: תישלח אליך הזמנה לדין.`,
+  },
+  {
+    name: "real catalog: a tribunal decision that postpones the hearing",
+    expect: "traffic_tribunal_decision",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית הדין לתעבורה
+החלטה בערר
+העורר: פלוני בדיקה. המשיבה: משטרת ישראל. מועד הדיון נקבע מחדש.`,
   },
   // Near-misses: none may match with confidence.
   {

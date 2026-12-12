@@ -1,0 +1,95 @@
+# Letter TF-01 (docs/coverage/letters.md): notice of a decision to impose a fine for a traffic
+# violation, under the Administrative Traffic Violations Law (in force from February 8, 2026).
+# TF-04 (double fine) is not a separate letter: the notice form itself states whether the fine was
+# doubled, so it is covered here. Research notes: docs/research/letters/l3-a.md. Markers come from
+# the law (s. 4) and the notice form set by the Minister of Justice's regulations (2025).
+id: traffic_fine_notice
+sender: traffic_fines
+title: { en: "Traffic fine: notice of a decision to impose a fine" }
+hebrew_title: "הודעה על החלטה להטיל קנס"
+priority_score: 5
+markers:
+  sender_names: ["משטרת ישראל", "עיריית", "העירייה", "מועצה מקומית", "הרשות המקומית", "רשות שדות התעופה"]
+  headings: ["הודעה על החלטה להטיל קנס", "הודעה על ההחלטה להטיל קנס"]
+  supporting: ["חוק הפרות תעבורה מינהליות", "הפרת התעבורה", "הפרת תעבורה", "כפל קנס", "זכות עיון", "תוספת פיגור", "השגה", "ערר"]
+  # Old-style parking tickets ("דוח חניה", AR-07; a new-regime notice for parking, e.g. from the Airports Authority, is this entry), later collection letters from the Fines Collection Center
+  # (TF-03) and the traffic tribunal's own papers (CT-04) are other entries.
+  exclude: ["דוח חניה", "דוח חנייה", "דרישה לתשלום חוב", "דרישה נוספת לתשלום חוב", "העורר", "העוררת"]
+meaning:
+  en: "Since February 8, 2026, many traffic violations are handled as administrative fines instead of criminal fines. This notice says that a police officer, a city inspector or another authorized inspector decided to fine you for a traffic violation. It names the violation, where and when it happened, the amount, the last day to pay, and any penalty points. If it was based on a camera photo, the photo is attached or the notice says how to get it. If the notice says a double fine (kefel knas) was imposed, the amount was doubled because this fine is 500 shekels or more and you had at least three earlier traffic fines or convictions (not for parking) in the three years before."
+action:
+  en: "Write down the day you received the notice: the time limits count from it. A notice sent by registered mail counts as received 15 days after it was mailed, unless you show you did not get it for reasons outside your control. Then choose one way: pay the fine, file an objection (hasaga) with the body that fined you, or appeal (arar) to the traffic tribunal. You have the right to see the material about the violation."
+deadline:
+  kind: days
+  days: 30
+  counts_from: delivery
+  hard: true
+  text: { en: "To object, you have 30 days from the day you received the notice (90 days if someone else was driving). To pay, or to appeal to the traffic tribunal, you have 90 days." }
+consequences:
+  en: "If you neither pay nor object or appeal in time, the decision becomes final. A fine not paid by its date grows by 30 percent, plus interest and late charges until it is paid. Fines from the police are then collected by the Fines Collection Center; fines from a city's inspectors are collected by the city."
+respond:
+  en: "Objection: send it to whoever fined you within 30 days (90 days if your reason is that someone else was driving). For a police fine, use the police's national drivers' inquiries center; for a city's fine, follow the instructions on the notice or the city's website; for an Airports Authority fine, follow its website. The answer should come within 45 days; if the objection is turned down, you can appeal within 30 days of that answer, or pay within 30 days of it. Appeal: file it online at the traffic tribunal (on the Ministry of Justice's tribunals site, choose the traffic tribunal and open a case) within 90 days of receiving the notice. Attach a copy of the notice, a copy of your ID and any documents you rely on. The tribunal usually decides on the papers, without a hearing; service centers around the country can help with the online system. Once you appeal, you can no longer object. You can appeal even after paying, as long as the time has not run out. City parking tickets cannot be appealed to the traffic tribunal."
+contacts:
+  - name: { en: "Police national drivers' inquiries center (for police fines)" }
+    phone: "*9666"
+  - name: { en: "Traffic tribunal call center (for appeals)" }
+    phone: "*2317"
+  - name: { en: "For a city's fine: the city's website or the contact details on the notice" }
+verification: unverified
+verified_by: null
+last_verified: null
+historical_dates: ["February 8, 2026"]
+sources:
+  - id: law_admin_traffic
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A4%D7%A8%D7%95%D7%AA_%D7%AA%D7%A2%D7%91%D7%95%D7%A8%D7%94_%D7%9E%D7%99%D7%A0%D7%94%D7%9C%D7%99%D7%95%D7%AA"
+    title: "חוק הפרות תעבורה מינהליות, התשפ״ד–2024"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-08-26
+    fetched: 2026-12-12
+  - id: regs_fine_notice_form
+    # The notice form, regulations of the Minister of Justice, hosted on Hebrew Wikisource.
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A4%D7%A8%D7%95%D7%AA_%D7%AA%D7%A2%D7%91%D7%95%D7%A8%D7%94_%D7%9E%D7%99%D7%A0%D7%94%D7%9C%D7%99%D7%95%D7%AA_(%D7%94%D7%95%D7%93%D7%A2%D7%94_%D7%A2%D7%9C_%D7%94%D7%97%D7%9C%D7%98%D7%94_%D7%9C%D7%94%D7%98%D7%99%D7%9C_%D7%A7%D7%A0%D7%A1)"
+    title: "תקנות הפרות תעבורה מינהליות (הודעה על החלטה להטיל קנס), התשפ״ו–2025"
+    publisher: gov_justice
+    kind: law
+    language: he
+    last_updated: 2025-10-23
+    fetched: 2026-12-12
+  - id: kz_traffic_appeal
+    url: "https://www.kolzchut.org.il/he/%D7%A2%D7%A8%D7%A2%D7%95%D7%A8_%D7%A2%D7%9C_%D7%93%D7%95%D7%97_%D7%AA%D7%A0%D7%95%D7%A2%D7%94_%D7%9C%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%A7%D7%A0%D7%A1"
+    title: "ערעור על דוח תנועה לתשלום קנס"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-08-10
+    fetched: 2026-12-12
+fact_sources:
+  sender: [law_admin_traffic, kz_traffic_appeal]
+  title: [law_admin_traffic, regs_fine_notice_form]
+  hebrew_title: [law_admin_traffic, regs_fine_notice_form, kz_traffic_appeal]
+  markers: [law_admin_traffic, regs_fine_notice_form, kz_traffic_appeal]
+  meaning: [law_admin_traffic, regs_fine_notice_form, kz_traffic_appeal]
+  action: [law_admin_traffic, regs_fine_notice_form, kz_traffic_appeal]
+  deadline: [law_admin_traffic, regs_fine_notice_form, kz_traffic_appeal]
+  consequences: [law_admin_traffic, regs_fine_notice_form]
+  respond: [law_admin_traffic, kz_traffic_appeal]
+  contacts: [kz_traffic_appeal]
+notes_for_review:
+  - fact: markers
+    issue: "L3 review: parking-word excludes dropped (except 'דוח חניה'), so a new-regime notice for parking (Kol Zchut: Airports Authority notices go to the traffic tribunal) matches here; heading variant 'הודעה על ההחלטה להטיל קנס' (Tel Aviv-Yafo's wording) added. Whether cities send parking fines under the new law is not confirmed."
+  - fact: markers
+    issue: "no real notice seen. The heading is the law's and the form's name for the notice (law s. 4, regulations' schedule); the form has no sender line, so who appears as sender on a real notice (police, a city, the Airports Authority) is not confirmed. A city's parking ticket issued under this law may carry the same heading: parking phrases are excluded so that it goes to the parking entry (AR-07), which is a guess about the printed wording."
+  - fact: consequences
+    issue: "the 30 percent late addition, interest and late charges, the decision becoming final and who collects (law ss. 9-11, and the form's footnote) rest on law text only; Kol Zchut says only that an unpaid fine gathers interest and that payment is due 30 days after an objection is turned down"
+    values:
+      - { value: "30 percent late addition plus interest and late charges; collected by the Fines Collection Center, or by the city for its inspectors' fines", source: law_admin_traffic }
+  - fact: contacts
+    issue: "single source: the phone numbers *9666 (drivers' inquiries center) and *2317 (traffic tribunal) are from Kol Zchut only; gov.il pages (police, traffic tribunal) answered 403 (bot protection) and the archive copies were refused (429)"
+    values:
+      - { value: "*9666 drivers' inquiries center; *2317 traffic tribunal", source: kz_traffic_appeal }
+  - fact: respond
+    issue: "where to file an objection (police drivers' inquiries center, city per the notice, Airports Authority per its website), the tribunal's online filing steps and attachments, and the service centers are from Kol Zchut only; the law gives the time limits (ss. 8, 19), the online system and service stations (s. 20) and the bar on objecting after an appeal (s. 8(d)). That city parking tickets cannot go to the tribunal is Kol Zchut's; the law excludes parking only from the double fine"
+  - fact: meaning
+    issue: "the phase-in (fines of 100-500 shekels from February 8, 2026; 750-1,500 shekels and speeding six months later, law s. 47(c)) is not shown; violations committed before the start date stay under the old option-to-stand-trial rules (s. 48(a)). The double-fine rule (s. 3(c)) also needs final decisions on the earlier fines and does not apply to car rental companies; the text gives only the main condition"
