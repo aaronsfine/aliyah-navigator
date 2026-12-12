@@ -1,0 +1,345 @@
+// L5 test letters for the held-back entries (see docs/blockers.md "L5 blocked"). Fictional.
+// Move back into tests/letters/fixtures/letters.ts with the entries.
+
+  {
+    name: "real overlap: a bank's own notice of a restricted account (BK-02, in the catalog since L5)",
+    expect: "bank_restricted_account_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק בדיקה בע"מ, סניף בדיקה-ים
+הודעה על הגבלת חשבון ולקוח לפי חוק שיקים ללא כיסוי
+לכבוד פלוני בדיקה
+בחשבונך סורבו עשרה שיקים מסיבת אין כיסוי מספיק בתוך שנים עשר חודשים. החשבון וההגבלה יחולו בתום 15 ימים ממשלוח הודעה זו.
+לקוח מוגבל לא יפתח חשבון. ניתן לערער לבית משפט השלום.`,
+  },
+  {
+    name: "real catalog: bank_returned_checks_warning",
+    expect: "bank_returned_checks_warning",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק בדיקה לישראל בע"מ
+סניף 123 - רחוב הדוגמה 1, עיר בדיקה
+לכבוד: פלוני בדיקה
+חשבון מס' 123-4567
+תאריך משלוח: 05/01/2027
+הנדון: התראה לפי חוק שיקים ללא כיסוי, התשמ"א-1981
+הננו להודיעך כי הבנק סירב לפרוע חמישה שיקים שנמשכו על החשבון שבנדון, מהסיבה "אין כיסוי מספיק".
+אם יסורבו במשך 12 חודשים עשרה שיקים או יותר, יוטלו על החשבון ובעליו הגבלות למשך שנה אחת.
+פרטי השיקים: שיק 101 על סך 450 ש"ח, שיק 102 על סך 1,200 ש"ח, שיק 104, שיק 107, שיק 110.
+פרטים בכתב או בעל פה ניתן לקבל במחלקת העו"ש בסניף.`,
+  },
+  {
+    name: "real catalog: bank_returned_checks_warning (2) short heading, digits, quotes the law",
+    expect: "bank_returned_checks_warning",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק בדיקה - סניף מרכז העיר (מס' 45)
+פלונית בדיקה, רחוב הניסוי 3, עיר בדיקה
+מספר חשבון: 45-678-90
+התראה
+לקוח נכבד, עד היום סורבו 5 שיקים בחשבונך מחמת אין כיסוי מספיק.
+לפי סעיף 2(א) לחוק, חשבון יהיה מוגבל (להלן - חשבון מוגבל) ובעליו יהיה מוגבל (להלן - לקוח מוגבל) אם סורבו במשך שנים עשר חודשים עשרה שיקים או יותר.
+לקוח מוגבל לא יפתח חשבון. לא ימשוך אדם שיק על חשבון מוגבל.`,
+  },
+  {
+    name: "real catalog: bank_restricted_account_notice",
+    expect: "bank_restricted_account_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק בדיקה בע"מ, סניף 45
+לכבוד: פלוני בדיקה ואלמונית בדיקה
+חשבון מספר 45-6789
+יום משלוח ההודעה: 10/02/2027
+הנדון: הודעה על הגבלת חשבון לפי חוק שיקים ללא כיסוי, התשמ"א-1981
+הרינו להודיעכם כי בחשבון שבנדון סורבו 11 שיקים בתוך 12 חודשים, ולכן החשבון יהיה חשבון מוגבל ובעליו לקוחות מוגבלים.
+תאריך תחילת ההגבלה: 25/02/2027. תאריך סיום ההגבלה: 24/02/2028.
+פרטי השיקים שסורבו: מספר השיק, סכומו והתאריך שבו סורב - ראו טבלה מצורפת.
+סעיף 10 לחוק: לקוח מוגבל או לקוח מוגבל חמור רשאים לבקש מבית משפט השלום שיבטל הבאת שיק במנין השיקים שסורבו. לא יהוו עילה לערעור פגם שנפל בהתראה או אי קבלת התראה, ובלבד שהבנק שלח התראה.
+לסדרי הדין ראו תקנות שיקים ללא כיסוי (סדרי דין).`,
+  },
+  {
+    name: "real catalog: bank_restricted_account_notice (2) the regulations' title, names the earlier warning",
+    expect: "bank_restricted_account_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק הדואר בדיקה - סניף עיר בדיקה
+אל: פלונית בדיקה, מיופת כוח בחשבון 12-345
+הודעת בנק על הגבלה
+בהמשך להתראה ששלחנו אליך, הננו להודיעך כי התמלאו התנאים להגבלת החשבון בשל שיקים שסורבו מחמת אין כיסוי מספיק.
+תחילת ההגבלה: 01/03/2027. סיום ההגבלה: 29/02/2028. החל מתחילת ההגבלה הבנק לא יפרע שיקים שנמשכו על החשבון.
+בנק ישראל רשאי לפרסם את מספרי החשבונות המוגבלים.
+כל הודעה אחרת שתישלח אליך לפי החוק תוסיף על הודעת הבנק ולא תגרע ממנה.`,
+  },
+  {
+    name: "adversarial: a restriction notice that names the earlier warning (\"further to the warning under the law\")",
+    expect: "bank_restricted_account_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק בדיקה - סניף 9
+לכבוד פלוני בדיקה, חשבון 9-8765
+הודעה על הגבלה
+בהמשך להתראה לפי חוק שיקים ללא כיסוי ששלחנו אליך, סורבו בחשבונך 10 שיקים ויותר. החשבון יהיה חשבון מוגבל. תחילת ההגבלה: 01/06/2027.
+פרטי השיקים מצורפים.`,
+  },
+  {
+    name: "adversarial: a warning that says a restriction notice will follow",
+    expect: "bank_returned_checks_warning",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק בדיקה - סניף 9
+לכבוד פלונית בדיקה, חשבון 9-1234
+התראה על שיקים שסורבו
+סורבו 5 שיקים בחשבונך מחמת אין כיסוי מספיק. אם יסורבו עשרה שיקים בתוך 12 חודשים, תישלח אליך הודעה על הגבלה והחשבון יוגבל לשנה.`,
+  },
+  {
+    name: "real catalog: small_claim_filed",
+    expect: "small_claim_filed",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית המשפט לתביעות קטנות בעיר בדיקה
+ת"ק TEST-12-34
+התובעת: פלונית בדיקה
+נגד
+הנתבע: פלוני בדיקה
+הזמנה לדין
+מצורף בזה העתק כתב תביעה שהוגש נגדך. הנך מוזמן להגיש כתב הגנה תוך 30 יום מיום המצאת הזמנה זו, ולהתייצב לדיון במועד שנקבע.`,
+  },
+  {
+    name: "real catalog: small_claim_filed (2)",
+    expect: "small_claim_filed",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+לכבוד בית משפט לתביעות קטנות בבדיקה
+תיק מס' TEST-56
+כתב תביעה
+התובע: פלוני בדיקה, רחוב הבדיקה 1
+הנתבעת: חברת בדיקה בע"מ
+מקום המעשה: עיר בדיקה
+הסעד המבוקש: החזר של 1,800 ש"ח בגין מוצר פגום.
+נימוקי התביעה: המוצר לא סופק כפי שהובטח.`,
+  },
+  {
+    name: "real catalog: small_claims_judgment",
+    expect: "small_claims_judgment",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית משפט לתביעות קטנות בעיר בדיקה
+ת"ק TEST-78-90
+התובע: פלוני בדיקה
+נגד
+הנתבעת: חברת בדיקה בע"מ
+פסק דין
+לאחר ששמעתי את הצדדים, אני מקבל את התביעה בחלקה. הנתבעת תשלם לתובע 1,200 ש"ח והוצאות משפט בסך 300 ש"ח.
+ניתן להגיש בקשת רשות ערעור לבית המשפט המחוזי בתוך 30 ימים.`,
+  },
+  {
+    name: "real catalog: small_claims_judgment (2), given without a defense",
+    expect: "small_claims_judgment",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית המשפט לתביעות קטנות בבדיקה
+ת"ק TEST-21-43
+התובעת: פלונית בדיקה נגד הנתבע: פלוני בדיקה
+פסק דין
+הנתבע לא הגיש כתב הגנה במועד. לפיכך ניתן פסק דין בהעדר הגנה על יסוד כתב התביעה: הנתבע ישלם לתובעת 2,500 ש"ח.`,
+  },
+  {
+    name: "real catalog: purchase_tax_assessment",
+    expect: "purchase_tax_assessment",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל - מיסוי מקרקעין בדיקה
+מספר שומה: TEST-77
+לכבוד: פלוני בדיקה (הרוכש)
+הודעת שומה
+לאחר בדיקת הצהרת הרוכש נערכה שומה לפי מיטב השפיטה. מס רכישה לתשלום: 12,345 ש"ח.
+ניתן להגיש השגה בטופס 7013 בתוך 30 ימים מיום קבלת הודעה זו.`,
+  },
+  {
+    name: "real catalog: purchase_tax_assessment (2), self-assessment notice",
+    expect: "purchase_tax_assessment",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+מנהל מיסוי מקרקעין בדיקה
+הודעה בדבר סכום המס
+לכבוד: פלונית בדיקה
+בהתאם להצהרתך (שומה עצמית), סכום מס הרכישה שהנך חייבת בו הוא 8,900 ש"ח.`,
+  },
+  {
+    name: "real catalog: betterment_tax_assessment",
+    expect: "betterment_tax_assessment",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים - משרד מיסוי מקרקעין בדיקה
+מספר שומה: TEST-88
+לכבוד: פלוני בדיקה (המוכר)
+הודעת שומה
+סכום השבח שנקבע: 150,000 ש"ח. מס שבח לתשלום: 37,500 ש"ח.
+אם אינך מסכים, ניתן להגיש השגה בתוך 30 ימים.`,
+  },
+  {
+    name: "real catalog: betterment_tax_assessment (2), self-assessment notice",
+    expect: "betterment_tax_assessment",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+מיסוי מקרקעין בדיקה
+הודעה בדבר סכום המס
+לכבוד: פלונית בדיקה
+לפי הצהרת המוכר ושומתך העצמית, מס השבח שהנך חייבת בו הוא 4,200 ש"ח.`,
+  },
+  {
+    name: "near-miss: a purchase-tax notice that quotes the seller's betterment assessment (reader picks)",
+    expect: null,
+    candidates: ["purchase_tax_assessment", "betterment_tax_assessment"],
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+מיסוי מקרקעין בדיקה
+הודעת שומה
+לכבוד: פלוני בדיקה (הרוכש)
+מס רכישה לתשלום: 9,100 ש"ח. שווי המכירה נקבע כפי שנקבע בשומת מס השבח של המוכר.
+ניתן להגיש השגה בטופס 7013.`,
+  },
+  {
+    name: "real catalog: Small claims judgment, appeal wording with prefix, quotes claim",
+    expect: "small_claims_judgment",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית המשפט לתביעות קטנות בחיפה
+ת"ק 555-01-26
+התובעת: פלונית בדיקה  הנתבע: אלמוני בדיקה
+פסק דין
+התובעת הגישה כתב תביעה בגין נזק לרכבה. לאחר ששמעתי את הצדדים אני מקבל את התביעה.
+הנתבע ישלם לתובעת 3,000 ש"ח.
+הצדדים רשאים להגיש בקשה לרשות ערעור לבית המשפט המחוזי בתוך 30 יום.`,
+  },
+  {
+    name: "real overlap: Small claim summons warning of judgment without defense",
+    expect: null,
+    candidates: ["small_claim_filed", "small_claims_judgment"],
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית משפט לתביעות קטנות בירושלים
+הזמנה לדין
+הנתבע: אלמוני בדיקה
+הוגש נגדך כתב תביעה. עליך להגיש כתב הגנה תוך 30 יום. אם לא תגיש כתב הגנה, רשאי בית המשפט לתת פסק דין בהעדר הגנה.`,
+  },
+  {
+    name: "real catalog: small claims summons signed 'ניתנה היום' by the clerk (L5 review N1)",
+    expect: "small_claim_filed",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית משפט לתביעות קטנות בבדיקה
+ת"ק 1-01-27
+הזמנה לדין
+הנתבע: אלמוני בדיקה  התובע: פלוני בדיקה
+מצורף כתב תביעה. עליך להגיש כתב הגנה תוך 30 יום מיום ההמצאה ולהתייצב לדיון ביום 1.3.2027.
+ניתנה היום 5.1.2027, מזכירות בית המשפט.`,
+  },
+  {
+    name: "real catalog: checks-law notice: 'לקוח המבקש לקבל פרטים' (L5 review N6)",
+    expect: "bank_restricted_account_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק בדיקה בע"מ, סניף 12
+הודעה על הגבלת חשבון לפי חוק שיקים ללא כיסוי
+תחילת ההגבלה: 1.3.2027. סיום ההגבלה: 29.2.2028.
+לקוח המבקש לקבל פרטים נוספים על השיקים שסורבו יפנה למחלקת העו"ש בסניף.`,
+  },
+  {
+    name: "real catalog: checks-law notice quoting s.4 with 'לקוח מוגבל מיוחד' (L5 review N8)",
+    expect: "bank_restricted_account_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק בדיקה בע"מ, סניף 12
+הודעה על הגבלה
+חוק שיקים ללא כיסוי סעיף 4: לקוח מוגבל, לקוח מוגבל חמור או לקוח מוגבל מיוחד לא יפתח חשבון.
+תחילת ההגבלה: 1.3.2027.`,
+  },
+  {
+    name: "real catalog: purchase tax assessment explaining appeal path (ועדת ערר, בהשגה) (L5 review N11)",
+    expect: "purchase_tax_assessment",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+מיסוי מקרקעין בדיקה
+הודעת שומה - מס רכישה
+הרוכש: פלוני בדיקה. סכום המס: 80,000 ש"ח.
+על שומה זו ניתן להגיש השגה תוך 30 יום. על ההחלטה בהשגה ניתן לערור לוועדת ערר.`,
+  },
+  {
+    name: "real catalog: betterment assessment with 'ועדת ערר' in rights text (L5 review N12)",
+    expect: "betterment_tax_assessment",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+מנהל מיסוי מקרקעין בדיקה
+הודעת שומה
+מס שבח - המוכר: אלמוני בדיקה.
+זכויותיך: השגה תוך 30 יום; ערר לוועדת ערר תוך 30 יום מקבלת ההחלטה.`,
+  },
+  {
+    name: "real catalog: small claims judgment with 'ניתן היום' and appeal words, given in Execution-less text (L5 review N13)",
+    expect: "small_claims_judgment",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית המשפט לתביעות קטנות בבדיקה
+פסק דין
+הנתבע ישלם לתובע 2,000 ש"ח. ניתן להגיש בקשת רשות ערעור לבית המשפט המחוזי תוך 30 יום.
+ניתן היום 1.2.2027 בהעדר הצדדים.`,
+  },
+  {
+    name: "real catalog: small claims judgment noting a judgment is enforceable at Execution Office (L5 review N14)",
+    expect: "small_claims_judgment",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית המשפט לתביעות קטנות בבדיקה
+פסק דין
+הנתבע ישלם לתובע 2,000 ש"ח תוך 30 יום, שאם לא כן ניתן יהיה לפתוח תיק בהוצאה לפועל. רשות ערעור לבית המשפט המחוזי תוך 30 יום.`,
+  },
+  {
+    name: "real catalog: checks warning noting holders may go to the Execution Office (L5 review N15)",
+    expect: "bank_returned_checks_warning",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק בדיקה, סניף 3
+התראה על שיקים שסורבו
+הבנק סירב לפרוע 5 שיקים. אם יסורבו 10 שיקים ב-12 חודשים החשבון יוגבל. מחזיק בשיק רשאי לפנות להוצאה לפועל.`,
+  },
+  {
+    name: "real overlap: income tax 'הודעת שומה' from real estate tax? (שומת מס הכנסה with מיסוי מקרקעין office name) (L5 review W10)",
+    expect: null,
+    candidates: ["betterment_tax_assessment","purchase_tax_assessment"],
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים - מיסוי מקרקעין בדיקה
+הודעת שומה - מס שבח ומס רכישה
+המוכר: אלמוני בדיקה  הרוכש: פלוני בדיקה`,
+  },
+  {
+    name: "real catalog: seller notice 'מס שבח ומס רכישה' (L5 review R8)",
+    expect: "betterment_tax_assessment",
+    alsoFits: ["purchase_tax_assessment"],
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+מיסוי מקרקעין בדיקה
+הודעת שומה
+המוכר: אלמוני בדיקה. שומת מס שבח ומס רכישה לעסקה ברחוב הבדיקה.`,
+  },
+  {
+    name: "real catalog: buyer notice 'מס רכישה ומס שבח' (both named) (L5 review R9)",
+    expect: "purchase_tax_assessment",
+    alsoFits: ["betterment_tax_assessment"],
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+מיסוי מקרקעין בדיקה
+הודעת שומה
+הרוכש: פלוני בדיקה. שומת מס רכישה ומס שבח לעסקה.`,
+  },
+  {
+    name: "real overlap: small claims judgment given in absence after a summons quoting 'הזמנה לדין' (L5 review R10)",
+    expect: null,
+    candidates: ["small_claim_filed","small_claims_judgment"],
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית משפט לתביעות קטנות בבדיקה
+פסק דין
+הנתבע קיבל הזמנה לדין ולא הגיש כתב הגנה. ניתן פסק דין בהעדר הגנה. ניתן להגיש בקשה לביטול תוך 30 יום.`,
+  },

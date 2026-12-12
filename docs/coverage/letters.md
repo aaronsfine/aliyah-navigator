@@ -216,7 +216,7 @@ open site exist; more where the second publisher is on gov.il and needs the owne
 | L2 | ID-01, IP-01, MA-01 (held back), MA-02, WA-01, WA-02, WA-03, TX-06 (held back), TX-07, AR-06 (for the two held back see `docs/blockers.md` "L2 decisions") | Score 5-6, first-year letters; NBN, KZ, municipal sites | 250-350k |
 | L3 | TF-01, TF-02, TF-03, TF-04 (merged into TF-01's entry: 7 entries), AR-07, TR-01, TR-02, CT-04 | Driving: fines, parking, licenses (second publisher mostly gov.il) | 250-350k |
 | L4 | EX-01, EX-02, EX-03, EX-04, EX-05, EX-06, EX-07, BK-04, TF-05 (9 types in 7 entries: EX-02 merged into EX-01, BK-04 into EX-04; only TF-05 is in the catalog, the six Execution Office entries are held back: `docs/blockers.md` "L4 blocked") | Execution Office family (second publisher: law text on Knesset/Nevo, or gov.il) | 250-350k |
-| L5 | BK-01, BK-02, BK-03, CT-01, CT-02, CT-03, TX-01, TX-02 | Banks (BOI readable), courts, land taxes | 200-300k |
+| L5 | BK-01, BK-02, BK-03, CT-01, CT-02, CT-03, TX-01, TX-02 (in the catalog: BK-03, CT-03; the other six held back: `docs/blockers.md` "L5 blocked") | Banks (BOI readable), courts, land taxes | 200-300k |
 | L6 | TX-03, TX-04, TX-05, TX-08, TX-09, TX-10, TX-11, BL-07, BL-08, BL-09 | Income tax and VAT (gov.il heavy), Bituach Leumi enforcement | 300-400k |
 | L7 | AR-05, AR-08, AR-09, AR-10, HF-01, HF-02, HF-03, PA-01, PA-02, ID-02 | Gaps: mostly unsourced today; needs new sources or owner samples first | 250-350k |
 

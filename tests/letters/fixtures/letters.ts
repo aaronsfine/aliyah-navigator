@@ -1161,17 +1161,6 @@ WARNING TEST
   },
   // Near-misses.
   {
-    name: "real near-miss: a bank's own notice of a restricted account (BK-02, not in the catalog)",
-    expect: null,
-    catalog: "real",
-    text: `TEST - מכתב בדיקה, לא אמיתי
-בנק בדיקה בע"מ, סניף בדיקה-ים
-הודעה על הגבלת חשבון ולקוח לפי חוק שיקים ללא כיסוי
-לכבוד פלוני בדיקה
-בחשבונך סורבו עשרה שיקים מסיבת אין כיסוי מספיק בתוך שנים עשר חודשים. החשבון וההגבלה יחולו בתום 15 ימים ממשלוח הודעה זו.
-לקוח מוגבל לא יפתח חשבון. ניתן לערער לבית משפט השלום.`,
-  },
-  {
     name: "real near-miss: Fines Collection Center demand that mentions installment requests; it is fines_center_demand",
     expect: "fines_center_demand",
     catalog: "real",
@@ -1233,6 +1222,701 @@ WARNING TEST
 תיק הוצאה לפועל מספר TEST-9
 לכבוד פלוני בדיקה
 נפתח נגדך תיק לביצוע פסק דין. עליך לשלם את החוב או להגיש התנגדות תוך 30 יום.`,
+  },
+  // L5 part A (bank check restrictions).
+  {
+    name: "real catalog: bank_aggravated_restriction_notice",
+    expect: "bank_aggravated_restriction_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק ישראל - הפיקוח על הבנקים
+מדור חשבונות מוגבלים, ת"ד 780 ירושלים
+לכבוד: פלוני בדיקה, מספר זהות 123-456-78
+תאריך משלוח ההודעה: 15/03/2027
+הנדון: הודעת המפקח על הבנקים על הגבלה בנסיבות מחמירות
+חשבונך מס' 12-345 בבנק בדיקה, סניף 67, הוגבל בשנית בתוך שלוש שנים מתום תקופת הגבלה קודמת, ולכן הנך לקוח מוגבל חמור לפי סעיף 3 לחוק שיקים ללא כיסוי.
+כל חשבונותיך יוגבלו לתקופה של שנתיים. תאריך תחילת ההגבלה: 01/04/2027. תאריך סיום ההגבלה: 31/03/2029.
+בנק ישראל רשאי לפרסם את שמך, אלא אם הגשת ערעור לבית משפט השלום והודעת לבנק ישראל על כך בדואר רשום, בצירוף העתק, תוך 60 ימים מיום משלוח הודעה זו.`,
+  },
+  {
+    name: "real catalog: bank_aggravated_restriction_notice (2) to a joint owner, names the bank's notice",
+    expect: "bank_aggravated_restriction_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק ישראל
+המפקח על הבנקים
+אל: אלמונית בדיקה, שותפה בחשבון 34-567 בבנק בדיקה
+הודעת מפקח על הגבלה - חשבון משותף
+שותפך לחשבון, פלוני בדיקה, הוא לקוח מוגבל חמור, בעקבות הודעה על הגבלה שנשלחה אליו מהבנק. לכן החשבון המשותף יוגבל במשיכת שיקים בלבד.
+את רשאית לפתוח חשבון אחר. תאריכי תחילה וסיום של ההגבלה: 01/05/2027 - 30/04/2029.`,
+  },
+  // Near-misses: other letters about checks, restrictions or bank accounts.
+  {
+    name: "near-miss: Execution Office restriction warning that cites the checks law (no entry)",
+    expect: null,
+    catalog: "real",
+    candidates: [],
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות האכיפה והגבייה - לשכת ההוצאה לפועל בדוגמה
+תיק מספר 12-345-67
+התראה על הטלת הגבלה
+החייב: פלוני בדיקה
+רשם ההוצאה לפועל החליט להגביל אותך כלקוח מוגבל מיוחד לפי חוק שיקים ללא כיסוי. ההגבלה תיכנס לתוקף בתום 30 ימים מיום המצאת ההתראה, ובנק ישראל יעודכן על כך.
+בתקופת ההגבלה לא תוכל למשוך שיקים, וחשבונך יהיה חשבון מוגבל.`,
+  },
+  {
+    name: "near-miss: a bank account statement listing a returned check",
+    expect: null,
+    catalog: "real",
+    candidates: [],
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק בדיקה בע"מ - סניף 12
+דף חשבון עו"ש לחודש ינואר 2027
+בעל החשבון: פלוני בדיקה. מספר חשבון 12-3456
+05/01 החזרת שיק 118 - אין כיסוי מספיק 1,500.00
+07/01 עמלת החזרת שיק 20.00
+יתרה לסוף התקופה: -2,350.00. מסגרת אשראי: 3,000.00`,
+  },
+  {
+    name: "near-miss: a bank's overdraft letter warning that checks may be returned",
+    expect: null,
+    catalog: "real",
+    candidates: [],
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק בדיקה - סניף הדוגמה
+לכבוד פלונית בדיקה
+הנדון: חריגה ממסגרת האשראי בחשבון
+יתרת החשבון חורגת מהמסגרת שאושרה. אם לא תסדירי את החריגה, ייתכן שהבנק יסרב לפרוע שיקים והוראות קבע, ושיקים שיסורבו מחמת אין כיסוי מספיק עלולים להביא להגבלת החשבון לפי חוק שיקים ללא כיסוי.
+הבנק רשאי להגביל את הפעילות בכרטיס האשראי.`,
+  },
+  {
+    name: "near-miss: Bituach Leumi demand after the reader's check bounced (the BTL entry)",
+    expect: "btl_payment_demand",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי - סניף בדיקה
+לכבוד פלוני בדיקה
+דרישת תשלום
+השיק ששלחת לתשלום דמי ביטוח חזר מסיבת אין כיסוי מספיק. יתרת החוב בדמי ביטוח, כולל הפרשי הצמדה וקנסות: 1,840 ש"ח.
+אם החוב לא ישולם, ננקוט הליכי גבייה.`,
+  },
+  {
+    name: "near-miss: a credit-data notice that lists bank restrictions (no entry)",
+    expect: null,
+    catalog: "real",
+    candidates: [],
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק ישראל - מאגר נתוני אשראי
+לכבוד פלוני בדיקה
+הנדון: הודעה על הכללת נתונים במאגר נתוני האשראי
+בהתאם לחוק נתוני אשראי, נתונים עליך ייכללו במאגר, ובהם מידע על הגבלות לפי חוק שיקים ללא כיסוי (חשבון מוגבל, לקוח מוגבל, הגבלה בנסיבות מחמירות) אם הוטלו.
+באפשרותך לעיין בנתונים ולבקש לתקנם.`,
+  },
+  {
+    name: "near-miss: the bank's same-day deposit notice for a check (no entry)",
+    expect: null,
+    catalog: "real",
+    candidates: [],
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק בדיקה
+הודעה בדבר הצורך בהפקדת כספים בחשבון
+לקוח יקר, שיק 215 על סך 900 ש"ח הוצג לפירעון ואין בחשבון יתרה מספקת. כדי למנוע את סירוב השיק יש להפקיד כספים עד השעה 13:30 היום. שיק שיסורב ייכלל במניין השיקים לפי חוק שיקים ללא כיסוי.`,
+  },
+  // Adversarial: letters that name these headings in passing.
+  {
+    name: "adversarial: a bank's annual banking ID statement listing restriction fields (no entry)",
+    expect: null,
+    catalog: "real",
+    candidates: [],
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק בדיקה בע"מ
+תעודת זהות בנקאית לשנת 2026
+בעל החשבון: פלוני בדיקה, חשבון 3-4567
+שיקים שסורבו ב-12 החודשים האחרונים: 0
+חשבון מוגבל: לא. לקוח מוגבל בנסיבות מחמירות: לא.
+התראה לפי חוק שיקים ללא כיסוי: לא נשלחה.`,
+  },
+  {
+    name: "adversarial: Banking Supervision's answer to a complaint about an aggravated restriction (no entry)",
+    expect: null,
+    catalog: "real",
+    candidates: [],
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק ישראל - הפיקוח על הבנקים
+היחידה לפניות הציבור
+לכבוד פלוני בדיקה
+הנדון: תשובה לפנייתך
+בפנייתך טענת כי הוגבלת בנסיבות מחמירות שלא כדין. בדקנו ומצאנו כי חשבונך הוגבל שנית בתוך שלוש שנים, ולכן הנך לקוח מוגבל חמור. הודעת המפקח על ההגבלה נשלחה אליך כדין. באפשרותך לפנות לבית משפט השלום.`,
+  },
+  {
+    name: "adversarial: a lawyer's demand letter for a bounced check (no entry)",
+    expect: null,
+    catalog: "real",
+    candidates: [],
+    text: `TEST - מכתב בדיקה, לא אמיתי
+משרד עורכי דין בדיקה
+לכבוד פלוני בדיקה
+הנדון: התראה לפני נקיטת הליכים - שיק שסורב
+מרשתי קיבלה ממך שיק על סך 3,000 ש"ח שסורב מחמת אין כיסוי מספיק בבנק בדיקה. אם לא תשלם תוך 7 ימים, נגיש את השיק לביצוע בלשכת ההוצאה לפועל.
+לידיעתך, שיקים שסורבו עלולים להביא להגבלת חשבונך לפי חוק שיקים ללא כיסוי.`,
+  },
+  {
+    name: "adversarial: Execution Office warning on a check file that quotes the bank's notice (no entry)",
+    expect: null,
+    catalog: "real",
+    candidates: [],
+    text: `TEST - מכתב בדיקה, לא אמיתי
+לשכת ההוצאה לפועל בדוגמה
+אזהרה
+החייב: פלונית בדיקה. תיק 98-765-43
+הזוכה הגיש לביצוע שיק שסורב מחמת אין כיסוי מספיק. לבקשה צורפה הודעה על הגבלה שקיבלת מהבנק לפי חוק שיקים ללא כיסוי.
+באפשרותך להגיש התנגדות בתוך 30 ימים.`,
+  },
+  // L5 part B (courts, land taxes).
+  {
+    name: "real catalog: civil_claim_filed",
+    expect: "civil_claim_filed",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית משפט השלום בעיר בדיקה
+ת"א TEST-11-22
+התובע: פלוני בדיקה
+נגד
+הנתבעת: פלונית בדיקה
+כתב תביעה
+סוג התביעה: כספית. הסעד המבוקש: 60,000 ש"ח.
+תמצית הטענות: הנתבעת לא שילמה עבור עבודות שבוצעו.
+הזמנה לדין: הנך מוזמן להגיש כתב הגנה בתוך המועד הקבוע בתקנות.`,
+  },
+  {
+    name: "real catalog: civil_claim_filed (2), district court",
+    expect: "civil_claim_filed",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית המשפט המחוזי בבדיקה
+ת"א TEST-33-44
+התובעת: חברת בדיקה בע"מ
+נגד
+הנתבע: פלוני בדיקה
+הזמנה לדין
+הואיל והתובעת הגישה נגדך כתב תביעה, הנך מוזמן להגיש כתב הגנה בתוך שישים ימים מיום שהומצאה לך הזמנה זו.`,
+  },
+  {
+    name: "near-miss: a traffic court summons (criminal) is not a civil claim",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית משפט השלום לתעבורה בבדיקה
+תת"ע TEST-5-6
+מדינת ישראל נגד הנאשם: פלוני בדיקה
+הזמנה לדין
+הנך מוזמן להתייצב לדיון בכתב אישום שהוגש נגדך בגין עבירת תנועה.`,
+  },
+  {
+    name: "near-miss: a traffic tribunal decision",
+    expect: "traffic_tribunal_decision",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית הדין לתעבורה
+ערר מספר TEST-CD-8
+העורר: פלוני בדיקה
+המשיבה: משטרת ישראל
+החלטה בערר
+הערר נדחה וההחלטה להטיל קנס עומדת בעינה. על החלטה זו ניתן לערער לבית משפט השלום לתעבורה.`,
+  },
+  {
+    name: "near-miss: an Execution Office warning quoting a small claims judgment",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+מדינת ישראל - רשות האכיפה והגבייה
+לשכת ההוצאה לפועל בבדיקה
+תיק TEST-9-9
+אזהרה
+הזוכה פתח נגדך תיק לביצוע פסק דין שניתן בבית המשפט לתביעות קטנות בבדיקה בהעדר הגנה (ת"ק TEST-21-43).
+עליך לשלם את החוב או להגיש בקשה בתוך 20 ימים.`,
+  },
+  {
+    name: "near-miss: an arnona objection answer",
+    expect: "arnona_objection_answer",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה - מנהל הארנונה
+הנדון: תשובה להשגה
+לכבוד: פלוני בדיקה
+השגתך בעניין חיוב הארנונה נבחנה ונדחתה. ניתן להגיש ערר לוועדת הערר בתוך 30 ימים, ועל החלטתה ניתן לערער לבית המשפט לעניינים מנהליים.`,
+  },
+  {
+    name: "near-miss: a Bituach Leumi claim decision that mentions a labor court claim",
+    expect: "btl_benefit_claim_decision",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+לכבוד: פלוני בדיקה
+פקיד התביעות החליט: תביעתך לדמי אבטלה נדחתה.
+אם אינך מסכים, ניתן להגיש כתב תביעה לבית הדין האזורי לעבודה בתוך 12 חודשים.`,
+  },
+  // L5 review: letters that quote these titles (court judgments and decisions, lawyers, Execution Office, bank and tax letters).
+  {
+    name: "real near-miss: Magistrate's court judgment (regular civil)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית משפט השלום בתל אביב
+ת"א AB-05-26
+התובע: פלוני בדיקה
+הנתבע: אלמוני בדיקה
+פסק דין
+ביום 1.5.2026 הגיש התובע כתב תביעה נגד הנתבע לתשלום ארבעים אלף ש"ח. הנתבע הגיש כתב הגנה.
+לאחר שמיעת הראיות, התביעה מתקבלת. הנתבע ישלם לתובע את הסכום והוצאות משפט.
+ניתן היום בהעדר הצדדים.`,
+  },
+  {
+    name: "real near-miss: Pre-suit demand letter threatening small claim",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+לכבוד אלמוני בדיקה
+הנדון: התראה לפני נקיטת הליכים
+אם לא תשיב לי את סכום הפיקדון בסך 4,000 ש"ח תוך 14 ימים, אגיש נגדך כתב תביעה לבית המשפט לתביעות קטנות ללא התראה נוספת.
+בכבוד רב, פלוני בדיקה`,
+  },
+  {
+    name: "real near-miss: Lawyer letter threatening Magistrate's claim",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+משרד עורכי דין בדיקה
+לכבוד אלמוני בדיקה
+הנדון: מכתב התראה
+מרשתי תגיש נגדך כתב תביעה לבית משפט השלום, ותחויב בהוצאות. ככל שתבחר להתגונן תידרש להגיש כתב הגנה.`,
+  },
+  {
+    name: "real near-miss: Labor court claim",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית הדין האזורי לעבודה בתל אביב
+כתב תביעה
+התובע: פלוני בדיקה  הנתבעת: חברת בדיקה בע"מ
+הזמנה לדין: עליך להגיש כתב הגנה תוך 30 יום.`,
+  },
+  {
+    name: "real near-miss: Family court claim (part of Magistrate's)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית משפט השלום לענייני משפחה בבדיקה
+תמ"ש 1-1-26
+כתב תביעה למזונות
+התובעת: פלונית בדיקה  הנתבע: אלמוני בדיקה
+הזמנה לדין`,
+  },
+  {
+    name: "real near-miss: Execution Office (no article) quoting small claims judgment",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+הוצאה לפועל - לשכת הוצאה לפועל בדיקה
+אזהרה
+הזוכה: פלוני בדיקה  החייב: אלמוני בדיקה
+הוגשה בקשה לביצוע פסק דין של בית המשפט לתביעות קטנות שניתן בהעדר הגנה נגד הנתבע.`,
+  },
+  {
+    name: "real near-miss: Execution Office special-restricted decision with dates",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+לשכת ההוצאה לפועל בדיקה
+החלטה: הודעה על הגבלה - לקוח מוגבל מיוחד
+החייב הוכרז לקוח מוגבל מיוחד. תחילת ההגבלה: 1.2.2027. בנק ישראל יעודכן. חוק שיקים ללא כיסוי.`,
+  },
+  {
+    name: "real near-miss: Court decision delaying a check restriction",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית משפט השלום בבדיקה
+ב"ש 1-1-27  המבקש: פלוני בדיקה  המשיב: בנק בדיקה בע"מ
+החלטה
+המבקש הגיש ערעור לפי סעיף 10 לחוק שיקים ללא כיסוי על הודעה על הגבלה שקיבל מהבנק. אני מורה על עיכוב תחילת ההגבלה עד להחלטה בערעור.`,
+  },
+  {
+    name: "real near-miss: KYC restriction letter from bank",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק בדיקה בע"מ - סניף 12
+הודעה על הגבלת חשבון
+בהעדר מסמכי זיהוי מעודכנים, הבנק יגביל את הפעילות בחשבונך. תחילת ההגבלה: 1.3.2027. ההגבלה תוסר עם המצאת המסמכים.`,
+  },
+  {
+    name: "real near-miss: Real-estate tax objection decision (שומה בהשגה)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים - מיסוי מקרקעין תל אביב
+הודעת שומה בהשגה
+מס שבח - המוכר: פלוני בדיקה
+לאחר דיון בהשגתך, נקבעה שומה בסך חמישים אלף ש"ח. רשאי אתה לערור לוועדת ערר תוך 30 יום.`,
+  },
+  {
+    name: "real near-miss: Income tax assessment mentioning betterment tax",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל - משרד השומה בדיקה
+הודעת שומה לשנת המס 2025 (שומה לפי מיטב השפיטה)
+בהכנסותיך נכלל רווח ממכירת דירה שחויב במס שבח במיסוי מקרקעין. ניתן להגיש השגה תוך 30 יום.`,
+  },
+  {
+    name: "real near-miss: Appeals committee decision (real estate)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+ועדת ערר לפי חוק מיסוי מקרקעין שליד בית המשפט המחוזי
+המערער: פלוני בדיקה  המשיב: מנהל מיסוי מקרקעין
+פסק דין
+הערר על הודעת שומה במס רכישה נדחה.`,
+  },
+  {
+    name: "real near-miss: Lawyer letter to buyer about purchase tax",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+משרד עורכי דין בדיקה
+לכבוד פלוני בדיקה
+הנדון: מס רכישה - רכישת דירה ברחוב הבדיקה
+קיבלנו ממיסוי מקרקעין הודעת שומה על מס הרכישה. מצ"ב העתק. אנא העבר את התשלום עד 15 יום.`,
+  },
+  {
+    name: "real near-miss: Bank statement/annual report mentioning restriction notice dates",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק בדיקה - סניף 7
+דוח שנתי מרוכז
+הודעה על הגבלה: לא נשלחה. תקופת ההגבלה: אין.`,
+  },
+  {
+    name: "real near-miss: Labor court judgment",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית הדין האזורי לעבודה בבדיקה
+פסק דין
+התובע הגיש כתב תביעה. הנתבעת תשלם. ניתן להגיש בקשת רשות ערעור.`,
+  },
+  {
+    name: "real near-miss: Magistrate's judgment 'without defense' in civil",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית משפט השלום בבדיקה
+פסק דין בהעדר הגנה
+הנתבע לא הגיש כתב הגנה במועד. על פי כתב התביעה הנתבע ישלם. בקשה לביטול תוגש תוך 30 יום.`,
+  },
+  {
+    name: "real near-miss: Execution Office 'אזהרה' on Magistrate's judgment (no article)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+הוצאה לפועל בדיקה
+אזהרה בתיק פסק דין
+בית משפט השלום בבדיקה - פסק דין שניתן נגד הנתבע בתביעה. הוגש כתב תביעה ...`,
+  },
+  {
+    name: "real near-miss: Restricted notice from Execution Office worded without 'התראה'",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות האכיפה והגבייה
+הודעה על הגבלה - לקוח מוגבל מיוחד
+תקופת ההגבלה: 5 שנים. בנק ישראל. חוק שיקים ללא כיסוי.`,
+  },
+  {
+    name: "real near-miss: Supervisor's answer to complaint naming notice",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק ישראל - הפיקוח על הבנקים - פניות הציבור
+הנדון: תלונתך בעניין הודעת המפקח על הגבלה
+בדקנו את טענתך שלפיה אינך לקוח מוגבל חמור. הבנק פעל כדין.`,
+  },
+  // L5 review round 2: the reviewer's probes, with the outcome now given.
+  {
+    name: "real catalog: civil claim summons signed 'ניתנה היום' (L5 review N2)",
+    expect: "civil_claim_filed",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית משפט השלום בבדיקה
+ת"א 1-01-27
+הזמנה לדין
+הנתבע: אלמוני בדיקה  התובע: פלוני בדיקה
+הוגש נגדך כתב תביעה. עליך להגיש כתב הגנה תוך 60 ימים מיום שהומצאה לך הזמנה זו.
+ניתנה היום 5.1.2027, מזכיר בית המשפט.`,
+  },
+  {
+    name: "real near-miss: civil claim by a guarantor naming 'החייב' the principal debtor (L5 review N3)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית משפט השלום בבדיקה
+כתב תביעה
+התובע: בנק בדיקה בע"מ  הנתבע: אלמוני בדיקה (ערב)
+הנתבע ערב לחוב של החייב העיקרי, פלוני בדיקה. הסעד המבוקש: 50,000 ש"ח. סוג התביעה: כספית.`,
+  },
+  {
+    name: "real catalog: civil claim mentioning a prior Execution Office file (L5 review N4)",
+    expect: "civil_claim_filed",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית משפט השלום בבדיקה
+כתב תביעה
+התובעת: חברת בדיקה בע"מ  הנתבע: אלמוני בדיקה
+בעבר נפתח נגד הנתבע תיק בהוצאה לפועל שנסגר. הסעד המבוקש: 20,000 ש"ח. עליך להגיש כתב הגנה.`,
+  },
+  {
+    name: "real near-miss: civil summons warning of 'פסק דין בהעדר הגנה' (L5 review N5)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית משפט השלום בבדיקה
+הזמנה לדין
+הנתבע: אלמוני בדיקה  התובע: פלוני בדיקה
+עליך להגיש כתב הגנה תוך 60 ימים. אם לא תגיש כתב הגנה, רשאי התובע לבקש פסק דין בהעדר הגנה.`,
+  },
+  {
+    name: "real near-miss: checks-law notice: footer mentions הוצאה לפועל (L5 review N7)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק בדיקה בע"מ, סניף 12
+הודעה על הגבלה
+לפי חוק שיקים ללא כיסוי, החשבון מוגבל. תחילת ההגבלה: 1.3.2027. תקופת ההגבלה: שנה.
+מחזיק בשיק שסורב רשאי לפנות להוצאה לפועל או להגיש תביעה. (נוסח: הוצאה לפועל)`,
+  },
+  {
+    name: "real catalog: aggravated notice: 'המבקש לערער' wording (L5 review N9)",
+    expect: "bank_aggravated_restriction_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק ישראל - המפקח על הבנקים
+הודעת המפקח על הגבלה
+הנך לקוח מוגבל חמור לפי חוק שיקים ללא כיסוי. תחילת ההגבלה 1.4.2027, לתקופה של שנתיים.
+לקוח המבקש לערער יגיש ערעור לבית משפט השלום ויודיע לבנק ישראל בדואר רשום תוך 60 ימים.`,
+  },
+  {
+    name: "real catalog: aggravated notice: 'פנייתך' in a contact line (L5 review N10)",
+    expect: "bank_aggravated_restriction_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק ישראל - הפיקוח על הבנקים
+הודעה על הגבלה בנסיבות מחמירות
+הנך לקוח מוגבל חמור. תחילת ההגבלה 1.4.2027.
+לבירורים ניתן לפנות למדור חשבונות מוגבלים; פנייתך תיענה תוך 14 ימים.`,
+  },
+  {
+    name: "real near-miss: lawyer demand letter quoting 'הודעה על הגבלה' + checks law with dates (not a bank) (L5 review W1)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+משרד עורכי דין בדיקה
+לכבוד אלמוני בדיקה
+הנדון: הודעה על הגבלה שקיבל מרשי מהבנק
+מרשי קיבל מהבנק הודעה על הגבלה לפי חוק שיקים ללא כיסוי, בשל השיק שלך. תחילת ההגבלה 1.3.2027. אנו דורשים פיצוי.`,
+  },
+  {
+    name: "real near-miss: bank letter lifting a restriction after mistake (L5 review W2)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק בדיקה, סניף 12
+הודעה על ביטול הודעה על הגבלה
+הבנק מצא כי נפלה טעות. ההגבלה לפי חוק שיקים ללא כיסוי בוטלה. תחילת ההגבלה שנקבעה בטלה.`,
+  },
+  {
+    name: "real near-miss: BoI status certificate (L5 review W3)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק ישראל - מדור חשבונות מוגבלים
+אישור מצב הגבלות
+לקוח מוגבל חמור: לא. הודעת המפקח על הגבלה: לא נשלחה. חוק שיקים ללא כיסוי.`,
+  },
+  {
+    name: "real near-miss: credit report listing restriction (L5 review W4)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+דוח אשראי - לשכת אשראי בדיקה
+נתונים מהבנק: הודעה על הגבלה מיום 1.1.2025, חוק שיקים ללא כיסוי, תקופת ההגבלה שנה. סניף 12.`,
+  },
+  {
+    name: "real near-miss: district court civil appeal judgment (L5 review W5)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית המשפט המחוזי בבדיקה
+ע"א 1-01-27  המערער: פלוני בדיקה  המשיב: אלמוני בדיקה
+פסק דין
+הערעור על פסק הדין של בית משפט השלום (כתב תביעה שהגיש התובע נגד הנתבע) נדחה.`,
+  },
+  {
+    name: "real near-miss: District court ruling on small claims permission to appeal (L5 review W6)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית המשפט המחוזי בבדיקה
+רת"ק 1-01-27 המבקש: אלמוני בדיקה המשיב: פלוני בדיקה
+החלטה
+בקשת רשות ערעור על פסק דין של בית המשפט לתביעות קטנות. הבקשה נדחית. הנתבע ישלם הוצאות משפט.`,
+  },
+  {
+    name: "real near-miss: small claims hearing notice (not a summons) after defense filed (L5 review W7)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית משפט לתביעות קטנות בבדיקה
+הודעה על מועד דיון
+התובע: פלוני בדיקה הנתבע: אלמוני בדיקה
+הדיון בכתב תביעה זה נקבע ליום 1.3.2027.`,
+  },
+  {
+    name: "real near-miss: counterclaim served on the claimant in small claims (L5 review W8)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית משפט לתביעות קטנות בבדיקה
+כתב הגנה וכתב תביעה שכנגד
+הנתבע: אלמוני בדיקה  התובע: פלוני בדיקה
+התובע רשאי להשיב לתביעה שכנגד תוך 30 יום.`,
+  },
+  {
+    name: "real near-miss: municipal betterment levy (היטל השבחה) assessment (L5 review W9)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה - הוועדה המקומית לתכנון ובנייה
+הודעת שומה - היטל השבחה
+חוק התכנון והבנייה. ניתן להגיש ערר לוועדת ערר או לבקש שמאי מכריע.`,
+  },
+  {
+    name: "real near-miss: Supreme Court leave to appeal decision real estate (L5 review W11)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית המשפט העליון
+ע"א 1/27 המערער: פלוני בדיקה נגד מנהל מיסוי מקרקעין
+פסק דין: ערעור על החלטת ועדת הערר בעניין מס שבח.`,
+  },
+  {
+    name: "real near-miss: small claims court decision requiring the plaintiff to respond, quoting the defense (L5 review W12)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית משפט לתביעות קטנות בבדיקה
+החלטה
+התובע: פלוני בדיקה  הנתבע: אלמוני בדיקה
+הוגש כתב הגנה. התובע יגיב תוך 10 ימים. ניתנה היום.`,
+  },
+  {
+    name: "real near-miss: Bank letter: restriction for KYC naming checks law in passing (L5 review W13)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק בדיקה, סניף 4
+הודעה על הגבלת חשבון
+בשל אי המצאת מסמכים, החשבון יוגבל. אין לבלבל עם הגבלה לפי חוק שיקים ללא כיסוי. תחילת ההגבלה 1.3.2027.`,
+  },
+  {
+    name: "real near-miss: Labor court claim against employer (reader is employer) (L5 review W14)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית הדין האזורי לעבודה בבדיקה
+כתב תביעה
+התובע: פלוני בדיקה  הנתבעת: אלמונית בדיקה
+עליך להגיש כתב הגנה תוך 30 יום. בית משפט השלום אינו מוסמך.`,
+  },
+  {
+    name: "real near-miss: Execution Office letter written as 'ההוצאה לפועל' only (L5 review W15)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+מערכת ההוצאה לפועל בדיקה
+אזהרה
+פסק דין של בית המשפט לתביעות קטנות. רשות ערעור לא הוגשה. הנתבע לשלם.`,
+  },
+  {
+    name: "real near-miss: Magistrate's judgment closing 'ניתן והודע היום במעמד הצדדים' (L5 review R1)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית משפט השלום בבדיקה
+ת"א 1234-05-26
+התובע: פלוני בדיקה  הנתבע: אלמוני בדיקה
+פסק דין
+התובע הגיש כתב תביעה. הנתבע הגיש כתב הגנה. התביעה מתקבלת והנתבע ישלם הוצאות משפט.
+ניתן והודע היום 1.2.2027 במעמד הצדדים.`,
+  },
+  {
+    name: "real near-miss: Magistrate's judgment closing 'ניתן ביום' (L5 review R2)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית משפט השלום בבדיקה
+התובע: פלוני בדיקה  הנתבע: אלמוני בדיקה
+פסק דין
+בכתב תביעה שהגיש התובע נטען כי הנתבע חב לו כסף. התביעה נדחית.
+ניתן ביום 1.2.2027, בהעדר הצדדים.`,
+  },
+  {
+    name: "real near-miss: District court judgment on small-claims leave to appeal (L5 review R3)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית המשפט המחוזי בבדיקה
+רת"ק 1-01-27  המבקש: אלמוני בדיקה  המשיב: פלוני בדיקה
+פסק דין
+לפניי בקשת רשות ערעור על פסק הדין של בית המשפט לתביעות קטנות בבדיקה. הבקשה נדחית. המבקש ישלם הוצאות משפט.
+ניתן היום 1.3.2027.`,
+  },
+  {
+    name: "real near-miss: District court decision 'פסק דינו של בית משפט לתביעות קטנות' (L5 review R4)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית המשפט המחוזי בבדיקה
+החלטה
+בקשת רשות ערעור על פסק דין שנתן בית משפט לתביעות קטנות. המבקש: אלמוני בדיקה. הבקשה נדחית.`,
+  },
+  {
+    name: "real near-miss: creditor lawyer letter after small-claims judgment (L5 review R5)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+משרד עורכי דין בדיקה
+לכבוד אלמוני בדיקה
+הנדון: תשלום לפי פסק דין
+ביום 1.2.2027 ניתן נגדך פסק דין בבית המשפט לתביעות קטנות. המועד להגשת בקשת רשות ערעור חלף. אם לא תשלם תוך 7 ימים נפתח תיק בהוצאה לפועל.`,
+  },
+  {
+    name: "real near-miss: bank cancellation 'ביטול הודעה על הגבלה' (L5 review R6)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק בדיקה בע"מ, סניף 12
+הנדון: ביטול הודעה על הגבלה
+הבנק מצא כי אחד השיקים שסורבו נכלל בטעות. לפי חוק שיקים ללא כיסוי ההגבלה בטלה, ואינך לקוח מוגבל.`,
+  },
+  {
+    name: "real near-miss: same-day deposit notice mentioning checks law (L5 review R7)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק בדיקה - הודעה
+שיק שהוצג לפירעון בחשבונך אינו מכוסה. לפי חוק שיקים ללא כיסוי, ניתן להפקיד עד השעה 13:30. אם השיק יסורב הוא ייכלל במניין השיקים שסורבו לצורך הודעה על הגבלה.`,
   },
   // Near-misses: none may match with confidence.
   {

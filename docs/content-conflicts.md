@@ -1028,6 +1028,32 @@ from abroad; the Population Authority in Israel). `apply_for_aliyah` says the tw
 - Shown: no address; the reader is told the ways to send an objection. Open.
 - Affects: `fines_center_installment_decision` (open note on respond).
 
+### LET-50. What the checks-law appeal deadlines count from [L5]
+- Values: 20 days from service of the bank's restriction notice, and for an aggravated customer 20
+  days from service of the bank's notice or 10 days from service of the Supervisor's, whichever is
+  later (Checks Without Cover (Procedure) Regulations, reg. 5) vs the same periods counted from the
+  day each notice was sent (Bank of Israel guide to restricted accounts, 2024-09-09).
+- Settled: law wins (from service, i.e. delivery). The deadline text names the guide's reading and
+  advises counting from the date on the notice to be safe.
+- Affects: `bank_restricted_account_notice`, `bank_aggravated_restriction_notice` (resolved notes,
+  `law_wins`, shown in the deadline).
+
+### LET-60. The late-payment fine rate in real estate taxation [L5]
+- Values: half a percent per week of delay (Real Estate Taxation Law s. 94B(a), Wikisource page
+  revision 2026-09-30) vs 0.2 percent per week (the Tax Authority's guide for sellers and buyers,
+  April 2026).
+- Shown: no rate; the reader is told a weekly fine can be added. Open: the Wikisource text may
+  predate an amendment, or the guide may be wrong; no third source read.
+- Affects: `purchase_tax_assessment`, `betterment_tax_assessment` (open notes on consequences).
+
+### LET-61. How long the real estate taxation office has to decide an objection [L5]
+- Values: 8 months from the objection (or 30 days after all documents arrived, whichever is later),
+  extendable to a year (Real Estate Taxation Law s. 87(d); the Tax Authority's 2026 guide; Kol
+  Zchut's betterment page, 2026-12-09) vs within a year (Kol Zchut's purchase-tax page, 2026-12-06).
+- Shown: the law's (8 months, up to a year in some cases), in "How to respond". Law text wins; kept
+  open in the notes only because the item is unverified for other reasons.
+- Affects: `purchase_tax_assessment` (note on respond).
+
 ## Per-organization differences (not conflicts)
 
 Per owner decision, each organization's own rule is recorded for that organization and no winner is

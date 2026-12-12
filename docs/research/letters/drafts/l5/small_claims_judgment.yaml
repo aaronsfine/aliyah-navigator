@@ -1,0 +1,94 @@
+# Letter CT-02 (docs/coverage/letters.md): a small claims court judgment, including one given in
+# your absence. Research notes: docs/research/letters/l5-b.md. The regulations require a judgment to
+# say how it can be challenged and by when (reg. 15(c)), so the topic is the challenge wording (leave
+# to appeal, or a judgment given without a defense or without attending), which a claim never has.
+id: small_claims_judgment
+sender: courts
+title: { en: "Small claims court: the judgment in your case" }
+hebrew_title: "פסק דין (תביעה קטנה)"
+priority_score: 5
+markers:
+  sender_names: ["בית משפט לתביעות קטנות", "בית המשפט לתביעות קטנות"]
+  headings: ["פסק דין"]
+  # Required: how to challenge the judgment (reg. 15(c), reg. 16), or the words for a judgment given
+  # without a defense or attendance (regs 10-12). Without them "פסק דין" alone is too common
+  # (a claim's summons or a mediation letter can mention a judgment).
+  topic: ["רשות ערעור", "לרשות ערעור", "בקשה לרשות ערעור", "בקשת רשות ערעור", "רשות לערער", "בהעדר הגנה", "בהיעדר הגנה", "בהעדר התייצבות", "בהיעדר התייצבות"]
+  supporting: ["הנתבע", "הנתבעת", "התובע", "התובעת", "הוצאות משפט"]
+  # Execution Office letters quote the judgment and the court (often "given without a defense").
+  exclude: ["כתב אישום", "לשכת ההוצאה לפועל", "רשות האכיפה והגבייה", "הוצאה לפועל", "ההוצאה לפועל", "לשכת הוצאה לפועל", "הזוכה", "החייב", "רת\"ק", "המבקש", "המשיב", "המבקשת", "המשיבה", "בקשת רשות ערעור על פסק הדין"]
+  # (L5 review) The District Court's decision on a request for leave to appeal names the parties as
+  # applicant and respondent; it is another letter.
+meaning:
+  en: "This is the small claims court's decision in a case between you and someone else. It says who must pay whom, how much, and usually what costs the losing side pays. It may have been given after a hearing, or without you: when no defense was filed in time, or when the defendant did not come to the hearing, the court can decide on the claim alone. The judgment must explain briefly why, and must say how and by when it can be challenged."
+action:
+  en: "Read what the court decided and what it says about challenging it. If you must pay, pay as the judgment says. If the judgment was given without you (no defense, or you missed the hearing), you can ask the same court to cancel it. If you disagree with a judgment given after a hearing, there is no automatic appeal: you must ask the district court for permission to appeal (bakasha lereshut ir'ur), and pay a fee. A judgment given by agreement under a settlement the court proposed cannot be appealed."
+deadline:
+  kind: on_letter
+  text: { en: "The judgment states the deadline for challenging it. To cancel a judgment given without you, apply within 30 days of the day it was delivered to you. To ask permission to appeal, the time is 30 days for cases opened from April 11, 2025, counted from the day the judgment was given if you were there, otherwise from the day it was delivered to you; for older cases it is 15 days from the day the judgment was given." }
+consequences:
+  en: "A judgment that is not paid can be enforced against you through the Execution Office. Missing the deadlines usually means the judgment stays as it is."
+respond:
+  en: "To cancel a judgment given without you, file a request with the small claims court that gave it within 30 days of receiving it; the court may cancel it on conditions, for example paying costs. To appeal a judgment given after a hearing, or the court's refusal to cancel, file a request for permission to appeal with the district court in that district. Court recess days count toward these periods in cases opened from April 11, 2025, unless the court orders otherwise. Get legal advice if you can."
+contacts:
+  - name: { en: "Courts' national information and service center" }
+    phone: "*3852"
+verification: unverified
+verified_by: null
+last_verified: null
+historical_dates: ["April 11, 2025"]
+sources:
+  - id: regs_small_claims
+    # Regulations of the Minister of Justice, hosted on Hebrew Wikisource.
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%A9%D7%99%D7%A4%D7%95%D7%98_%D7%91%D7%AA%D7%91%D7%99%D7%A2%D7%95%D7%AA_%D7%A7%D7%98%D7%A0%D7%95%D7%AA_(%D7%A1%D7%93%D7%A8%D7%99_%D7%93%D7%99%D7%9F)"
+    title: "תקנות שיפוט בתביעות קטנות (סדרי דין), תשל״ז–1976"
+    publisher: gov_justice
+    kind: law
+    language: he
+    last_updated: 2026-03-09
+    fetched: 2026-12-13
+  - id: courts_defense_form
+    url: "https://www.gov.il/BlobFolder/service/statement_of_defense_in_small_claims/he/statement_of_defense_in_small_claims.pdf"
+    title: "כתב הגנה (בית המשפט לתביעות קטנות)"
+    publisher: gov_courts
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+  - id: kz_small_claim
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%92%D7%A9%D7%AA_%D7%AA%D7%91%D7%99%D7%A2%D7%94_%D7%A7%D7%98%D7%A0%D7%94"
+    title: "הגשת תביעה קטנה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-07-01
+    fetched: 2026-12-13
+fact_sources:
+  sender: [regs_small_claims, courts_defense_form, kz_small_claim]
+  title: [regs_small_claims]
+  hebrew_title: [regs_small_claims, kz_small_claim]
+  markers: [regs_small_claims, courts_defense_form]
+  meaning: [regs_small_claims, kz_small_claim]
+  action: [regs_small_claims, kz_small_claim]
+  deadline: [regs_small_claims, kz_small_claim]
+  consequences: [kz_small_claim]
+  respond: [regs_small_claims, kz_small_claim]
+  contacts: [kz_small_claim]
+notes_for_review:
+  - fact: markers
+    issue: "L5 review: the District Court's decision on a request for leave to appeal is excluded (applicant/respondent titles, 'רת\"ק'); Execution Office words are excluded too, so a judgment that says it can be enforced there by those words would not match."
+  - fact: markers
+    issue: "no real judgment seen. 'פסק דין' is the regulations' word (reg. 15); the required topic words are our reading of reg. 15(c) (the judgment must say how to challenge it) and regs 10-12 (judgment without a defense or attendance). A judgment that states neither the appeal route nor 'בהעדר/בהיעדר הגנה/התייצבות' will not match. An Execution Office letter that names the small claims court and quotes those words would match."
+  - fact: deadline
+    issue: "cancellation: the regulations (reg. 12) count 30 days from the day the decision was delivered; Kol Zchut says 30 days from the day the judgment was given. Law text wins (from delivery); not resolved because the deadline stays 'on the letter'."
+    values:
+      - { value: "30 days from delivery of the decision", source: regs_small_claims }
+      - { value: "30 days from the day the judgment was given", source: kz_small_claim }
+  - fact: consequences
+    issue: "'enforced through the Execution Office' and 'the judgment stays' are our plain reading; Kol Zchut says only that the loser usually pays costs. No source on the small claims pages states enforcement; the Execution Law (read in L4) covers judgments generally."
+  - fact: respond
+    issue: "the district court as the place to ask for permission to appeal, the fee, and no appeal from a settlement judgment (Courts Law s. 79A) are from Kol Zchut only; the Courts Law page was not fetched (Wikisource rate limit)."
+  - fact: contacts
+    issue: "single source: *3852 is from Kol Zchut only; the Judicial Authority's gov.il pages answered 403 (bot protection)."
+    values:
+      - { value: "*3852", source: kz_small_claim }

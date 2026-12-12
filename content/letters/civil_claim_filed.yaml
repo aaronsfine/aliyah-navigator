@@ -1,0 +1,92 @@
+# Letter CT-03 (docs/coverage/letters.md): a civil claim filed against you in a Magistrate's or
+# District Court (not small claims). Research notes: docs/research/letters/l5-b.md. Markers are the
+# Civil Procedure Regulations 2018 names (reg. 9: the claim; reg. 10(13) and Form 2: the summons) and
+# the courts' names; small claims and criminal papers are ruled out by their own names.
+id: civil_claim_filed
+sender: courts
+title: { en: "Magistrate's or District Court: a civil claim filed against you" }
+hebrew_title: "כתב תביעה והזמנה לדין"
+priority_score: 4
+markers:
+  sender_names: ["בית משפט השלום", "בית המשפט השלום", "בית המשפט המחוזי", "בית משפט מחוזי"]
+  headings: ["כתב תביעה", "הזמנה לדין"]
+  # The defendant's side: criminal papers say "הנאשם" instead.
+  topic: ["הנתבע", "הנתבעת", "הנתבעים", "כתב הגנה", "כתב ההגנה"]
+  supporting: ["התובע", "התובעת", "תמצית הטענות", "פירוט הטענות", "הסעד המבוקש", "סוג התביעה"]
+  # The small claims court's own claim (small_claim_filed) and criminal charge sheets.
+  exclude: ["בית משפט לתביעות קטנות", "בית המשפט לתביעות קטנות", "לתביעות קטנות", "בתביעות קטנות", "תביעות קטנות", "כתב אישום", "לשכת ההוצאה לפועל", "רשות האכיפה והגבייה", "הוצאה לפועל", "ההוצאה לפועל", "לשכת הוצאה לפועל", "הזוכה", "החייב", "ניתן היום", "ניתן והודע היום", "ניתנה והודעה היום", "ניתן והודע", "ניתנה והודעה", "רשות ערעור", "לרשות ערעור", "בקשת רשות ערעור", "בקשה לרשות ערעור", "פסק דין בהעדר הגנה", "לענייני משפחה", "המערער", "המערערת", "ע\"א", "בית הדין לעבודה", "בית הדין האזורי לעבודה"]
+  # (L4/L5 review) Words only a judgment has, and the family court (its procedure was not researched).
+meaning:
+  en: "Someone has filed a civil lawsuit against you in a Magistrate's Court or a District Court. You received the claim (ktav tviah) and a summons (hazmana ladin) that calls on you to answer it. A claim has three parts: a heading with the court, the parties and the remedy asked for; a short summary of the claims; and the detailed claims. This is a full court case, with stricter rules than small claims."
+action:
+  en: "Write down the day you received the claim: your time counts from then. Get legal advice quickly; in these courts a lawyer usually handles the case. To defend yourself you must file a written defense (ktav hagana) by the deadline. Any fact in the claim that your defense does not deny clearly and in detail is treated as admitted."
+deadline:
+  kind: days
+  days: 30
+  counts_from: delivery
+  hard: true
+  text: { en: "File your written defense in time, counted from the day the claim was delivered to you: 30 days in a suit to evict you from a rented home; 45 days in the fast track (claims up to 75,000 shekels); 60 days in other claims (120 in medical malpractice). If you are not sure which applies, count 30 days and get advice at once." }
+consequences:
+  en: "If you don't file a defense in time, the court may give a judgment against you based on the claim alone, or ask the claimant for further proof. If you ask within 30 days of receiving a judgment given without you, the court may cancel it, on conditions it sets."
+respond:
+  en: "Answer in a written defense with the same three parts as the claim: a heading (the court, the case number, the parties and the last day for filing it), a short summary of your defense, and the detailed facts. Deny each claim you dispute, clearly and in detail. The court can extend the time if there is good reason, but ask before the deadline. If a judgment is given against you, you can appeal within 60 days of receiving it."
+contacts:
+  - name: { en: "Courts' national information and service center" }
+    phone: "*3852"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: regs_civil_procedure
+    # Regulations of the Minister of Justice, hosted on Hebrew Wikisource.
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%A1%D7%93%D7%A8_%D7%94%D7%93%D7%99%D7%9F_%D7%94%D7%90%D7%96%D7%A8%D7%97%D7%99"
+    title: "תקנות סדר הדין האזרחי, התשע״ט–2018"
+    publisher: gov_justice
+    kind: law
+    language: he
+    last_updated: 2026-10-09
+    fetched: 2026-12-13
+  - id: courts_civil_qa
+    url: "https://www.gov.il/BlobFolder/guide/guide_to_civil_procedure_01012021/he/commonqa.pdf"
+    title: "שאלות ותשובות - תקנות סדר הדין האזרחי החדשות 1.1.2021"
+    publisher: gov_courts
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+  - id: kz_small_claim
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%92%D7%A9%D7%AA_%D7%AA%D7%91%D7%99%D7%A2%D7%94_%D7%A7%D7%98%D7%A0%D7%94"
+    title: "הגשת תביעה קטנה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-07-01
+    fetched: 2026-12-13
+fact_sources:
+  sender: [regs_civil_procedure, courts_civil_qa]
+  title: [regs_civil_procedure, courts_civil_qa]
+  hebrew_title: [regs_civil_procedure]
+  markers: [regs_civil_procedure, courts_civil_qa]
+  meaning: [regs_civil_procedure, courts_civil_qa]
+  action: [regs_civil_procedure]
+  deadline: [regs_civil_procedure, courts_civil_qa]
+  consequences: [regs_civil_procedure]
+  respond: [regs_civil_procedure, courts_civil_qa]
+  contacts: [kz_small_claim]
+notes_for_review:
+  - fact: markers
+    issue: "L5 review: excludes for letters that quote a claim (judgments' closing lines, appeals, Execution Office words, labor and family courts). Known misses: a claim that names 'החייב' (e.g. against a guarantor) or warns of 'פסק דין בהעדר הגנה' matches nothing. Not checked against the real form 2 text."
+  - fact: markers
+    issue: "no real claim or summons seen; the body of Form 2 (the summons) is not on Wikisource, so the summons' own wording is unknown. 'כתב תביעה' (reg. 9) and 'הזמנה לדין' (reg. 10(13), Form 2) are generic court words: the topic requires a defendant word, and small claims and charge-sheet names are excluded. Form 4A (a summons attached to a request that opens a proceeding) has the same title and would match too. The courts' names are the regulations' and the Q&A's; what a real letterhead prints was not seen (gov.il service page 'ordinaty-procedure-filing-a-statement-of-claim' answered 403)."
+  - fact: deadline
+    issue: "the defense period depends on the kind of claim (regs 9(b), 80(a), 81(b)): 30 days for eviction from a rented home, 45 in the fast track, 60 otherwise, 120 for medical malpractice. The shown deadline is the earliest (30), as the reader may not know the track; the regulations and the courts' Q&A agree on all four. The Q&A is dated 1.1.2021 and is otherwise undated."
+  - fact: action
+    issue: "'in these courts a lawyer usually handles the case' is our reading; no source says it. The Q&A says only that some steps (the preliminary meeting) apply to represented parties."
+  - fact: consequences
+    issue: "law only (regs 130-131); no second publisher read for the judgment without a defense or the 30 days to cancel."
+  - fact: respond
+    issue: "the 60-day appeal period is in the regulations (reg. 137(a)) and the courts' Q&A; extensions (reg. 9(b)) are in the regulations only. The Q&A predates later amendments."
+  - fact: contacts
+    issue: "single source: *3852 is from Kol Zchut's small claims page, which names it as the courts' national information center; the Judicial Authority's gov.il pages answered 403 (bot protection)."
+    values:
+      - { value: "*3852", source: kz_small_claim }

@@ -1,0 +1,134 @@
+# Letter BK-03 (docs/coverage/letters.md): the Supervisor of Banks' notice that you are a
+# "restricted customer in aggravated circumstances" (Checks Without Cover Law ss. 3, 3A(b);
+# regulations 10-11, "הודעת המפקח"). Research notes: docs/research/letters/l5-a.md. The sender is
+# the Bank of Israel's Banking Supervision Department, not your bank. Headings join the regulations'
+# name for the notice ("הודעת המפקח") or the law's notice wording to the restriction; an aggravated-restriction word is required, so the
+# Supervisor's other letters do not match.
+id: bank_aggravated_restriction_notice
+sender: bank
+title: { en: "Supervisor of Banks: notice of an aggravated restriction (returned checks)" }
+hebrew_title: "הודעת המפקח על לקוח מוגבל חמור"
+priority_score: 5
+markers:
+  sender_names: ["המפקח על הבנקים", "הפיקוח על הבנקים", "בנק ישראל", "מדור חשבונות מוגבלים"]
+  headings:
+    - "הודעת המפקח על הגבלה"
+    - "הודעת מפקח על הגבלה"
+    - "הודעת המפקח על הבנקים על הגבלה"
+    - "הודעת המפקח על לקוח מוגבל חמור"
+    - "הודעה על הגבלה בנסיבות מחמירות"
+    - "הודעה על הגבלת לקוח בנסיבות מחמירות"
+  topic:
+    - "לקוח מוגבל חמור"
+    - "מוגבל חמור"
+    - "בנסיבות מחמירות"
+  supporting:
+    - "חוק שיקים ללא כיסוי"
+    - "תחילת ההגבלה"
+    - "סיום ההגבלה"
+    - "תאריך תחילת ההגבלה"
+    - "תאריך סיום ההגבלה"
+    - "בית משפט השלום"
+    - "בדואר רשום"
+    - "60 ימים"
+    - "שנתיים"
+  # The Execution Office's restriction warning is another letter.
+  # Execution Office letters, and the Banking Supervision's answers to complaints (L5 review).
+  exclude: ["התראה על הטלת הגבלה", "לשכת ההוצאה לפועל", "רשות האכיפה והגבייה", "הוצאה לפועל", "פניות הציבור", "תלונתך", "תשובה לפנייתך", "ב\"ש", "אני מורה", "אישור מצב", "לא נשלחה", "לא נשלחו"]
+meaning:
+  en: "The Supervisor of Banks (part of the Bank of Israel) is telling you that you are now a \"restricted customer in aggravated circumstances\". This happens when another of your accounts is restricted for returned checks while you are already a restricted customer, or when you are restricted again within three years after an earlier restriction ended. The notice names the account whose restriction caused this and gives the dates the aggravated restriction starts and ends. It comes on top of the bank's own restriction notice, not instead of it. If you only share an account with, or hold power of attorney from, the person restricted, you may get a version of this notice about that account."
+action:
+  en: "Note the start date. Tell everyone holding your checks and pay them another way: from the start date you can't write a check on any account. Read which account caused the restriction: if a check on it was refused by mistake or for another reason the law accepts, see below, and act quickly because the time is short. If someone with an aggravated restriction holds your power of attorney on your account, you can lift the restriction on your account by telling your bank that you cancel that power of attorney."
+deadline:
+  kind: days
+  days: 10
+  counts_from: delivery
+  hard: true
+  text: { en: "To appeal to the Magistrate's Court, file within 10 days of receiving this notice, or within 20 days of receiving the bank's restriction notice if that ends later. The Bank of Israel's guide counts both from the day each notice was sent, so count from the dates on the notices to be safe." }
+consequences:
+  en: "For two years all your checking accounts are restricted, including accounts you share with others and accounts where you hold power of attorney (but not accounts where you are only an authorized signer). You can't write a check on any account, open a checking account at any bank, or become an attorney or signer on one; drawing a check while restricted is a crime. People who share an account with you can't write checks on that account, but may open other accounts. The Bank of Israel may publish your name, ID number, address and the restriction's end date, unless you appeal and tell it so (see below). The restriction shows on your credit report during it and for three years after."
+respond:
+  en: "The appeal goes to the Magistrate's Court nearest the bank branch of the account with the refused checks, and asks it to take checks out of the count. The grounds and the procedure are the same as for the bank's restriction notice: a bank mistake, a seizure order, good reason to think the bank had to pay, hostile action, an emergency, or no same-day notice to deposit money. If you appeal, also send the Bank of Israel a notice of the appeal with a copy of it by registered mail within 60 days of the day this notice was sent; otherwise it may publish your name. If the bank that restricted the account admits a mistake, the restriction on that account is void without court."
+contacts:
+  - name: { en: "Bank of Israel, Restricted Accounts Unit (sends this notice; PO Box 780, Jerusalem)" }
+    phone: "*9086"
+    url: "https://boi.org.il/information/restricted_accounts/"
+  - name: { en: "The bank branch of the account whose restriction caused this" }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_checks
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A9%D7%99%D7%A7%D7%99%D7%9D_%D7%9C%D7%9C%D7%90_%D7%9B%D7%99%D7%A1%D7%95%D7%99"
+    title: "חוק שיקים ללא כיסוי, התשמ״א–1981"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-09-03
+    fetched: 2026-12-13
+  - id: regs_checks
+    # Regulations of the Minister of Justice: regs. 8-11 (the restriction notice), 12 (how it is sent).
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%A9%D7%99%D7%A7%D7%99%D7%9D_%D7%9C%D7%9C%D7%90_%D7%9B%D7%99%D7%A1%D7%95%D7%99"
+    title: "תקנות שיקים ללא כיסוי, התשמ״א–1981"
+    publisher: gov_justice
+    kind: law
+    language: he
+    last_updated: 2025-05-13
+    fetched: 2026-12-13
+  - id: regs_checks_procedure
+    # Regulations of the Minister of Justice on the appeal to the Magistrate's Court (regs. 1-5, 17, 19).
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%A9%D7%99%D7%A7%D7%99%D7%9D_%D7%9C%D7%9C%D7%90_%D7%9B%D7%99%D7%A1%D7%95%D7%99_%28%D7%A1%D7%93%D7%A8%D7%99_%D7%93%D7%99%D7%9F%29"
+    title: "תקנות שיקים ללא כיסוי (סדרי דין), התשמ״ב–1981"
+    publisher: gov_justice
+    kind: law
+    language: he
+    last_updated: 2025-12-29
+    fetched: 2026-12-13
+  - id: boi_restricted_guide
+    url: "https://boi.org.il/information/bank-paymnts/guide/restricted_accounts"
+    title: "המדריך לחשבונות מוגבלים"
+    publisher: boi
+    kind: official
+    language: he
+    last_updated: 2024-09-09
+    fetched: 2026-12-13
+  - id: boi_restricted_accounts
+    url: "https://boi.org.il/information/restricted_accounts/"
+    title: "חשבונות ולקוחות מוגבלים"
+    publisher: boi
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+fact_sources:
+  sender: [law_checks, regs_checks, boi_restricted_guide]
+  title: [law_checks, regs_checks, boi_restricted_guide]
+  hebrew_title: [regs_checks, law_checks]
+  markers: [law_checks, regs_checks, boi_restricted_guide]
+  meaning: [law_checks, regs_checks, boi_restricted_guide]
+  action: [law_checks, boi_restricted_guide]
+  deadline: [regs_checks_procedure, boi_restricted_guide]
+  consequences: [law_checks, regs_checks, boi_restricted_guide]
+  respond: [law_checks, regs_checks, regs_checks_procedure, boi_restricted_guide]
+  contacts: [boi_restricted_guide, boi_restricted_accounts]
+notes_for_review:
+  - fact: markers
+    issue: "no real notice seen. Headings join the regulations' term 'הודעת המפקח' (regs. 1, 10, 11) or the law's wording (s. 3A(b): the Supervisor notifies of an aggravated restricted customer; s. 3(a): 'לקוח מוגבל בנסיבות מחמירות') to the restriction; none is a confirmed printed title. Bare 'הודעת המפקח' and 'הגבלה בנסיבות מחמירות' are not headings: a credit report, a bank's notice or an answer to a complaint may name them in passing. A required aggravated-restriction word keeps the Supervisor's other letters out. The bank's restriction notice excludes these titles. A notice headed differently will not match (no answer). An answer to a complaint that names the notice by one of these headings would be read as the notice. Sender names: the Supervisor (law s. 1), the Bank of Israel and its Restricted Accounts Unit (the guide and the unit's page)"
+  - fact: deadline
+    issue: "what the 10 and 20 days count from: procedure reg. 5 counts from service of the Supervisor's and the bank's notices; the Bank of Israel guide says from the day each was sent. Law wins (delivery); the deadline text names the guide's reading and advises counting from the notices' dates (LET-50). The 'whichever ends later' rule is the same in both"
+    resolved: true
+    rule: law_wins
+    shown_in: deadline
+    values:
+      - { value: "10 days from service of the Supervisor's notice (or 20 from the bank's, whichever later)", source: regs_checks_procedure }
+      - { value: "10 days from the day the Supervisor's notice was sent (or 20 from the bank's, whichever later)", source: boi_restricted_guide }
+  - fact: meaning
+    issue: "who receives a version of the notice (joint owners, attorneys, signers) is reg. 10(b) and s. 3A(b); the guide says notices go to all owners, attorneys and signers on every account the restriction covers. The start date: the law says at least 15 days after the notice was sent (s. 3B(c)); reg. 11 says no later than 24 days after the Bank of Israel received the bank's report, and the notice is sent within 9 days of it. The text gives neither number: the notice prints the dates"
+  - fact: consequences
+    issue: "publication (s. 14(b), reg. 13A: name, ID number, registered address, start and end dates) is law; the credit report for three years after is the Bank of Israel guide only. The guide adds that it doesn't publish aggravated customers before 60 days from the start, or those who appealed. Accounts where the person is a signer for a company: s. 3(b) and the guide"
+  - fact: respond
+    issue: "the 60 days and registered mail are law (s. 14(b)(1)) and reg. 10(a)(7); the guide agrees. Where to file: procedure reg. 1 names the branch on which the check under appeal was drawn; 'the account with the refused checks' is our wording. No source says whether the Supervisor's own notice can be challenged other than by this appeal; a bank mistake voids the bank's restriction (s. 9) and the text does not say what then happens to the aggravated one"
+  - fact: contacts
+    issue: "that the Restricted Accounts Unit sends aggravated-restriction notices is the guide; its phone and PO Box are the unit's page only (one publisher)"
+    values:
+      - { value: "*9086; PO Box 780, Jerusalem", source: boi_restricted_accounts }

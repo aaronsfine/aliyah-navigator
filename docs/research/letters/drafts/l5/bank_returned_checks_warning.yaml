@@ -1,0 +1,153 @@
+# Letter BK-01 (docs/coverage/letters.md): the bank's warning after five checks drawn on the account
+# were refused for lack of funds (Checks Without Cover Law s. 2(a1); regulations 6-7). Research
+# notes: docs/research/letters/l5-a.md. "התראה" alone is generic (the bank's restriction notice
+# quotes s. 10 of the law, which uses it, and the Execution Office's restriction warning starts with
+# it), so the headings are multi-word: the regulations' title for this warning and the statement the
+# regulations require it to make (the bank refused five checks), plus a required restriction word.
+id: bank_returned_checks_warning
+sender: bank
+title: { en: "Bank: warning after returned checks" }
+hebrew_title: "התראה על שיקים שסורבו"
+priority_score: 5
+markers:
+  sender_names: ["בנק", "הבנק", "סניף", "בנק הדואר"]
+  headings:
+    - "התראה על שיקים שסורבו"
+    - "התראה בדבר שיקים שסורבו"
+    - "סירב לפרוע חמישה שיקים"
+    - "סירב לפרוע 5 שיקים"
+    - "סורבו חמישה שיקים"
+    - "סורבו 5 שיקים"
+    - "חמישה שיקים שנמשכו על החשבון"
+  topic: ["הגבלה", "הגבלות", "יוגבל", "יוגבלו", "חשבון מוגבל", "לקוח מוגבל"]
+  supporting:
+    - "חוק שיקים ללא כיסוי"
+    - "אין כיסוי מספיק"
+    - "שנים עשר חודשים"
+    - "12 חודשים"
+    - "עשרה שיקים"
+    - "10 שיקים"
+    - "למשך שנה אחת"
+    - "פרטי השיקים"
+    - "פרטי החשבון"
+  # The Execution Office's restriction warning (its form title) is another letter.
+  exclude: ["התראה על הטלת הגבלה", "לשכת ההוצאה לפועל", "רשות האכיפה והגבייה", "הוצאה לפועל"]
+meaning:
+  en: "Your bank refused to pay five checks drawn on this account because there wasn't enough money in it. The law requires the bank to warn every owner of the account, and anyone with power of attorney or signing rights on it, within five business days of the fifth refused check. The account is not restricted yet. The letter lists the five checks and says where at the bank you can get details about them."
+action:
+  en: "Check the list of refused checks against your own records, and ask the branch named in the letter about any you don't recognize or think the bank refused by mistake. Make sure the account has enough money for every check still to be cashed. When a check is presented and the balance is too low, the bank must tell you so that you can deposit money the same business day, up to two and a half hours before the end of the business day: make sure the bank has your current phone number and email. If you were called up for emergency reserve duty when a check was refused, tell the bank and give it the army's certificate of your service: such checks are taken out of the count."
+deadline:
+  kind: none
+consequences:
+  en: "If ten or more checks on the account are refused within twelve months (with at least 15 days between the first and the last), the bank restricts the account and its owners for one year: no checks can be drawn on it, and the owners can't open a new checking account at any bank. The bank sends a separate notice when that happens. Not receiving this warning, or a mistake in it, is not a reason to cancel a later restriction, as long as the bank sent it."
+respond:
+  en: "If the bank refused a check by mistake, ask the branch to correct it in writing and keep a copy of your request and its answer: you would need them for an appeal to the court if the account is later restricted. This warning itself can't be appealed."
+contacts:
+  - name: { en: "Your bank branch (the letter names where to ask about the refused checks)" }
+  - name: { en: "Bank of Israel, Restricted Accounts Unit (answers questions; it can't overrule the bank)" }
+    phone: "*9086"
+    url: "https://boi.org.il/information/restricted_accounts/"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_checks
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A9%D7%99%D7%A7%D7%99%D7%9D_%D7%9C%D7%9C%D7%90_%D7%9B%D7%99%D7%A1%D7%95%D7%99"
+    title: "חוק שיקים ללא כיסוי, התשמ״א–1981"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-09-03
+    fetched: 2026-12-13
+  - id: regs_checks
+    # Regulations of the Minister of Justice: regs. 6-7 (the warning), 12 (how it is sent).
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%A9%D7%99%D7%A7%D7%99%D7%9D_%D7%9C%D7%9C%D7%90_%D7%9B%D7%99%D7%A1%D7%95%D7%99"
+    title: "תקנות שיקים ללא כיסוי, התשמ״א–1981"
+    publisher: gov_justice
+    kind: law
+    language: he
+    last_updated: 2025-05-13
+    fetched: 2026-12-13
+  - id: regs_checks_procedure
+    # Regulations of the Minister of Justice on the appeal to the Magistrate's Court (regs. 1-5, 17, 19).
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%A9%D7%99%D7%A7%D7%99%D7%9D_%D7%9C%D7%9C%D7%90_%D7%9B%D7%99%D7%A1%D7%95%D7%99_%28%D7%A1%D7%93%D7%A8%D7%99_%D7%93%D7%99%D7%9F%29"
+    title: "תקנות שיקים ללא כיסוי (סדרי דין), התשמ״ב–1981"
+    publisher: gov_justice
+    kind: law
+    language: he
+    last_updated: 2025-12-29
+    fetched: 2026-12-13
+  - id: regs_checks_war_2025
+    # A temporary regulation whose section 4 is titled with the warning's name; used only for that name.
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%A9%D7%99%D7%A7%D7%99%D7%9D_%D7%9C%D7%9C%D7%90_%D7%9B%D7%99%D7%A1%D7%95%D7%99_%28%D7%A1%D7%99%D7%99%D7%92%D7%99%D7%9D_%D7%9C%D7%AA%D7%97%D7%95%D7%9C%D7%AA_%D7%94%D7%97%D7%95%D7%A7%29_%28%D7%9E%D7%9C%D7%97%D7%9E%D7%AA_%D7%94%D7%AA%D7%A7%D7%95%D7%9E%D7%94%29_%28%D7%94%D7%95%D7%A8%D7%90%D7%AA_%D7%A9%D7%A2%D7%94%29"
+    title: "תקנות שיקים ללא כיסוי (סייגים לתחולת החוק) (מלחמת התקומה) (הוראת שעה), התשפ״ו–2025"
+    publisher: gov_justice
+    kind: law
+    language: he
+    last_updated: 2025-11-26
+    fetched: 2026-12-13
+  - id: regs_checks_reserve
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%A9%D7%99%D7%A7%D7%99%D7%9D_%D7%9C%D7%9C%D7%90_%D7%9B%D7%99%D7%A1%D7%95%D7%99_%28%D7%A1%D7%99%D7%99%D7%92%D7%99%D7%9D_%D7%9C%D7%AA%D7%97%D7%95%D7%9C%D7%AA_%D7%94%D7%97%D7%95%D7%A7_%E2%80%93_%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%97%D7%99%D7%A8%D7%95%D7%9D%29"
+    title: "תקנות שיקים ללא כיסוי (סייגים לתחולת החוק – שירות חירום), התשמ״ב–1982"
+    publisher: gov_justice
+    kind: law
+    language: he
+    last_updated: 2024-07-12
+    fetched: 2026-12-13
+  - id: rules_checks
+    # Rules of the Supervisor of Banks: how a refused check is marked ("אין כיסוי מספיק").
+    url: "https://he.wikisource.org/wiki/%D7%9B%D7%9C%D7%9C%D7%99_%D7%A9%D7%99%D7%A7%D7%99%D7%9D_%D7%9C%D7%9C%D7%90_%D7%9B%D7%99%D7%A1%D7%95%D7%99"
+    title: "כללי שיקים ללא כיסוי, התשנ״ב–1992"
+    publisher: boi
+    kind: law
+    language: he
+    last_updated: 2025-05-13
+    fetched: 2026-12-13
+  - id: boi_restricted_guide
+    url: "https://boi.org.il/information/bank-paymnts/guide/restricted_accounts"
+    title: "המדריך לחשבונות מוגבלים"
+    publisher: boi
+    kind: official
+    language: he
+    last_updated: 2024-09-09
+    fetched: 2026-12-13
+  - id: boi_restricted_accounts
+    url: "https://boi.org.il/information/restricted_accounts/"
+    title: "חשבונות ולקוחות מוגבלים"
+    publisher: boi
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+  - id: kz_check_emergency
+    url: "https://www.kolzchut.org.il/he/%D7%91%D7%99%D7%98%D7%95%D7%9C_%D7%94%D7%92%D7%91%D7%9C%D7%AA_%D7%97%D7%A9%D7%91%D7%95%D7%9F_%D7%91%D7%92%D7%99%D7%9F_%D7%A6%27%D7%A7_%D7%A9%D7%97%D7%96%D7%A8_%D7%91%D7%A9%D7%9C_%D7%9E%D7%A6%D7%91_%D7%97%D7%99%D7%A8%D7%95%D7%9D_%D7%90%D7%95_%D7%9E%D7%A6%D7%91_%D7%9E%D7%99%D7%95%D7%97%D7%93_%D7%91%D7%A2%D7%95%D7%A8%D7%A3"
+    title: "ביטול הגבלת חשבון בגין צ'ק שחזר בשל מצב חירום או מצב מיוחד בעורף"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-07-06
+    fetched: 2026-12-13
+fact_sources:
+  sender: [law_checks, regs_checks, boi_restricted_guide]
+  title: [regs_checks, boi_restricted_guide]
+  hebrew_title: [regs_checks_war_2025, regs_checks]
+  markers: [law_checks, regs_checks, regs_checks_war_2025, rules_checks]
+  meaning: [law_checks, regs_checks, boi_restricted_guide]
+  action: [regs_checks, law_checks, boi_restricted_guide, regs_checks_reserve, kz_check_emergency]
+  deadline: [law_checks, regs_checks]
+  consequences: [law_checks, regs_checks, boi_restricted_guide]
+  respond: [law_checks, regs_checks_procedure, boi_restricted_guide]
+  contacts: [regs_checks, boi_restricted_accounts]
+notes_for_review:
+  - fact: markers
+    issue: "no real warning seen. Headings come from law text: 'התראה על שיקים שסורבו' is the title of s. 4 of the 2025 temporary regulations ('בדבר' a common variant); the others are the statement reg. 7(a) requires the warning to make (the bank refused five checks drawn on the account), in words and in digits (the digit forms are our guess at how a bank prints it). 'התראה' joined to the law's name was tried and dropped: a bank statement or banking ID that lists 'warning under the law: none sent' would be read as the warning (L5 probe). 'התראה' alone is not a heading: the bank's restriction notice quotes s. 10, which uses it, and the Execution Office's restriction warning starts with it. A warning worded differently will not match (no answer rather than a wrong one). Sender names are generic ('בנק', 'הבנק', 'סניף'): the law and regulations name the sender only as the bank and its branch; no bank's letterhead was seen. A restriction notice that mentions 'the warning on refused checks' by one of these headings fits both entries (the reader picks)"
+  - fact: deadline
+    issue: "'none' is our reading: the law and regs. 6-7 set no period to reply to or act on the warning, and s. 10 lets only a restricted customer appeal. No source says in so many words that there is no deadline"
+  - fact: action
+    issue: "the same-day deposit notice (s. 7A) is law text and the Bank of Israel guide (which adds that the bank sends it by 8:00 on the next business day); keeping contact details current is our advice from s. 10(a)(6) (a notice sent to details that don't match what the customer gave). The reserve-duty rule rests on the 1982 regulations (reg. 2: called up on the day the check was refused or within the 30 days before, or less than 15 days after release; reg. 5(a): not when a joint owner who is not a spouse was not called up; reg. 6: a military certificate) and Kol Zchut; the text leaves out the conditions in detail"
+  - fact: respond
+    issue: "keeping the request to the bank and its answer rests on procedure reg. 4(3) (an appeal attaches them) and the Bank of Israel guide (a bank that admits a mistake cancels the restriction without court). 'This warning can't be appealed' is our reading of s. 10 (only a restricted customer may ask the court) and s. 10(b)"
+  - fact: contacts
+    issue: "the Restricted Accounts Unit's phone (*9086, also 02-6552680, Sunday to Thursday 9:00-13:00) and its role are from the Bank of Israel's pages only (one publisher); the guide says the unit can't intervene in a bank's decision"
+    values:
+      - { value: "*9086", source: boi_restricted_accounts }

@@ -304,3 +304,24 @@ None.
   text, to set markers from; or a decision to match "אזהרה" only when it is the letter's own title
   line (a matcher change: headings counted only in the first lines). The drafts, research notes
   and 22 test letters are kept in `docs/research/letters/drafts/l4/` (`fixtures.ts.txt`).
+
+## L5 blocked in part: small claims, bank check restrictions, land taxes (held back after 3 rounds)
+
+- **Kept in the catalog:** `civil_claim_filed` (CT-03) and `bank_aggravated_restriction_notice`
+  (BK-03): no reviewer finding against either in the last round.
+- **Held back** in `docs/research/letters/drafts/l5/` (with 30 test letters in `fixtures.ts.txt`):
+  `small_claim_filed`, `small_claims_judgment` (CT-01, CT-02), `bank_returned_checks_warning`,
+  `bank_restricted_account_notice` (BK-01, BK-02), `purchase_tax_assessment`,
+  `betterment_tax_assessment` (TX-01, TX-02). Each pair is held back together: the problems are
+  between the two letters of a pair (a judgment that quotes the claim; a restriction notice that
+  names the earlier warning; a notice about one tax that names the other).
+- **What blocks them:** after round 3 the reviewer still found confident wrong single answers
+  (a restriction notice mentioning the earlier warning read as the warning; a court decision
+  warning that a judgment "will be given" read as the judgment; a purchase-tax notice to "הקונה"
+  naming the seller's betterment tax read as betterment tax) and a regression (the judgment's
+  required closing line about leave to appeal was excluded). Each round's excludes fixed the
+  probes and broke other wording: the printed forms are not online, so the markers can't be set
+  against real letters.
+- **What is needed from you:** redacted real letters of these kinds, or a matcher change so a
+  heading counts only on the letter's own title lines (the same decision as "L4 blocked"; with
+  it, a letter that quotes another letter's title in its body would no longer match that title).

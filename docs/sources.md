@@ -2360,6 +2360,78 @@ the gov.il debtors' guide (archive copies only from 2022-2023).
   titles 5, 20, 22, 29).
 
 
+### Added in L5 (2026-12-13)
+
+L5 part B (small claim, small claims judgment, civil claim, purchase tax and betterment tax
+assessments; notes in `docs/research/letters/l5-b.md`). All fetched 2026-12-13. Unreadable: gov.il
+service pages for small claims, civil claims and form 7013 (Cloudflare 403; not worked around); the
+gov.il small claim form PDF (404); Kol Zchut's API (Cloudflare challenge; pages read as ordinary
+pages through a web fetcher); Wikisource's Courts Law page (API rate limit, not retried).
+
+- **תקנות שיפוט בתביעות קטנות (סדרי דין), תשל״ז–1976** (`gov_justice`, law, he, last updated: page revision 2026-03-09)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%A9%D7%99%D7%A4%D7%95%D7%98_%D7%91%D7%AA%D7%91%D7%99%D7%A2%D7%95%D7%AA_%D7%A7%D7%98%D7%A0%D7%95%D7%AA_(%D7%A1%D7%93%D7%A8%D7%99_%D7%93%D7%99%D7%9F)>  
+  Used by: small_claim_filed, small_claims_judgment (regs 1-16A, schedule form titles)
+- **תקנות סדר הדין האזרחי, התשע״ט–2018** (`gov_justice`, law, he, last updated: page revision 2026-10-09)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%A1%D7%93%D7%A8_%D7%94%D7%93%D7%99%D7%9F_%D7%94%D7%90%D7%96%D7%A8%D7%97%D7%99>  
+  Used by: civil_claim_filed (regs 9-14, 30, 78-81, 129-137, 179; form titles 2, 4A)
+- **חוק מיסוי מקרקעין (שבח ורכישה), התשכ״ג–1963** (`knesset`, law, he, last updated: page revision 2026-09-30)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%9E%D7%99%D7%A1%D7%95%D7%99_%D7%9E%D7%A7%D7%A8%D7%A7%D7%A2%D7%99%D7%9F_(%D7%A9%D7%91%D7%97_%D7%95%D7%A8%D7%9B%D7%99%D7%A9%D7%94)>  
+  Used by: purchase_tax_assessment, betterment_tax_assessment (ss. 9(e), 73, 78-94B; LET-60, LET-61)
+- **כתב הגנה (בית המשפט לתביעות קטנות)** (`gov_courts`, official, he, last updated: none shown)  
+  <https://www.gov.il/BlobFolder/service/statement_of_defense_in_small_claims/he/statement_of_defense_in_small_claims.pdf>  
+  Used by: small_claim_filed, small_claims_judgment (the court's printed name)
+- **שאלות ותשובות - תקנות סדר הדין האזרחי החדשות 1.1.2021** (`gov_courts`, official, he, last updated: none shown)  
+  <https://www.gov.il/BlobFolder/guide/guide_to_civil_procedure_01012021/he/commonqa.pdf>  
+  Used by: civil_claim_filed
+- **נספח א׳: הליך הגישור בבית המשפט לתביעות קטנות** (`gov_courts`, official, he, last updated: none shown)  
+  <https://www.gov.il/BlobFolder/generalpage/mediation_department_appendix/he/attachment1smallclaim.pdf>  
+  Used by: none (a probe letter for small_claims_judgment's markers)
+- **דע זכויותיך וחובותיך – מדריך למוכר/רוכש זכות במקרקעין 2026** (`gov_tax`, official, he, last updated: April 2026, recorded as 2026-04-01)  
+  <https://www.gov.il/BlobFolder/generalpage/guide-for-seller-right-in-land/he/Guides_knowrightinland_2026.pdf>  
+  Used by: purchase_tax_assessment, betterment_tax_assessment (LET-60, LET-61)
+- **הגשת תביעה קטנה** (`kol_zchut`, kol_zchut, he, last updated: 2026-07-01)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%92%D7%A9%D7%AA_%D7%AA%D7%91%D7%99%D7%A2%D7%94_%D7%A7%D7%98%D7%A0%D7%94>  
+  Used by: small_claim_filed, small_claims_judgment, civil_claim_filed (contact only)
+- **שומת מס רכישה** (`kol_zchut`, kol_zchut, he, last updated: 2026-12-06)  
+  <https://www.kolzchut.org.il/he/%D7%A9%D7%95%D7%9E%D7%AA_%D7%9E%D7%A1_%D7%A8%D7%9B%D7%99%D7%A9%D7%94>  
+  Used by: purchase_tax_assessment (LET-61)
+- **שומת מס שבח** (`kol_zchut`, kol_zchut, he, last updated: 2026-12-09)  
+  <https://www.kolzchut.org.il/he/%D7%A9%D7%95%D7%9E%D7%AA_%D7%9E%D7%A1_%D7%A9%D7%91%D7%97>  
+  Used by: betterment_tax_assessment
+
+L5 part A (bank restriction letters under the Checks Without Cover Law; notes in
+`docs/research/letters/l5-a.md`). All fetched 2026-12-13. Unreadable: Kol Zchut pages guessed by
+title (404; no general page on restricted accounts exists).
+
+- **חוק שיקים ללא כיסוי, התשמ״א–1981** (`knesset`, law, he, last updated: page revision 2026-09-03)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A9%D7%99%D7%A7%D7%99%D7%9D_%D7%9C%D7%9C%D7%90_%D7%9B%D7%99%D7%A1%D7%95%D7%99>  
+  Used by: bank_returned_checks_warning, bank_restricted_account_notice, bank_aggravated_restriction_notice
+- **תקנות שיקים ללא כיסוי, התשמ״א–1981** (`gov_justice`, law, he, last updated: page revision 2025-05-13)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%A9%D7%99%D7%A7%D7%99%D7%9D_%D7%9C%D7%9C%D7%90_%D7%9B%D7%99%D7%A1%D7%95%D7%99>  
+  Used by: all three bank entries (regs. 6-13A: warning, bank's notice, Supervisor's notice)
+- **תקנות שיקים ללא כיסוי (סדרי דין), התשמ״ב–1981** (`gov_justice`, law, he, last updated: page revision 2025-12-29)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%A9%D7%99%D7%A7%D7%99%D7%9D_%D7%9C%D7%9C%D7%90_%D7%9B%D7%99%D7%A1%D7%95%D7%99_%28%D7%A1%D7%93%D7%A8%D7%99_%D7%93%D7%99%D7%9F%29>  
+  Used by: all three bank entries (appeal to the Magistrate's Court; LET-50)
+- **תקנות שיקים ללא כיסוי (סייגים לתחולת החוק – שירות חירום), התשמ״ב–1982** (`gov_justice`, law, he, last updated: page revision 2024-07-12)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%A9%D7%99%D7%A7%D7%99%D7%9D_%D7%9C%D7%9C%D7%90_%D7%9B%D7%99%D7%A1%D7%95%D7%99_%28%D7%A1%D7%99%D7%99%D7%92%D7%99%D7%9D_%D7%9C%D7%AA%D7%97%D7%95%D7%9C%D7%AA_%D7%94%D7%97%D7%95%D7%A7_%E2%80%93_%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%97%D7%99%D7%A8%D7%95%D7%9D%29>  
+  Used by: bank_returned_checks_warning, bank_restricted_account_notice (reserve duty)
+- **תקנות שיקים ללא כיסוי (סייגים לתחולת החוק) (מלחמת התקומה) (הוראת שעה), התשפ״ו–2025** (`gov_justice`, law, he, last updated: page revision 2025-11-26)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%A9%D7%99%D7%A7%D7%99%D7%9D_%D7%9C%D7%9C%D7%90_%D7%9B%D7%99%D7%A1%D7%95%D7%99_%28%D7%A1%D7%99%D7%99%D7%92%D7%99%D7%9D_%D7%9C%D7%AA%D7%97%D7%95%D7%9C%D7%AA_%D7%94%D7%97%D7%95%D7%A7%29_%28%D7%9E%D7%9C%D7%97%D7%9E%D7%AA_%D7%94%D7%AA%D7%A7%D7%95%D7%9E%D7%94%29_%28%D7%94%D7%95%D7%A8%D7%90%D7%AA_%D7%A9%D7%A2%D7%94%29>  
+  Used by: bank_returned_checks_warning (the warning's name, s. 4 title only)
+- **כללי שיקים ללא כיסוי, התשנ״ב–1992** (`boi`, law, he, last updated: page revision 2025-05-13)  
+  <https://he.wikisource.org/wiki/%D7%9B%D7%9C%D7%9C%D7%99_%D7%A9%D7%99%D7%A7%D7%99%D7%9D_%D7%9C%D7%9C%D7%90_%D7%9B%D7%99%D7%A1%D7%95%D7%99>  
+  Used by: bank_returned_checks_warning, bank_restricted_account_notice (how a refused check is marked)
+- **המדריך לחשבונות מוגבלים** (`boi`, official, he, last updated: 2024-09-09)  
+  <https://boi.org.il/information/bank-paymnts/guide/restricted_accounts>  
+  Used by: all three bank entries (BOI-RESTRICT in `docs/coverage/letters.md`; LET-50)
+- **חשבונות ולקוחות מוגבלים** (`boi`, official, he, last updated: none shown)  
+  <https://boi.org.il/information/restricted_accounts/>  
+  Used by: all three bank entries (the Restricted Accounts Unit's contact details)
+- **ביטול הגבלת חשבון בגין צ'ק שחזר בשל מצב חירום או מצב מיוחד בעורף** (`kol_zchut`, kol_zchut, he, last updated: revision 2026-07-06)  
+  <https://www.kolzchut.org.il/he/%D7%91%D7%99%D7%98%D7%95%D7%9C_%D7%94%D7%92%D7%91%D7%9C%D7%AA_%D7%97%D7%A9%D7%91%D7%95%D7%9F_%D7%91%D7%92%D7%99%D7%9F_%D7%A6%27%D7%A7_%D7%A9%D7%97%D7%96%D7%A8_%D7%91%D7%A9%D7%9C_%D7%9E%D7%A6%D7%91_%D7%97%D7%99%D7%A8%D7%95%D7%9D_%D7%90%D7%95_%D7%9E%D7%A6%D7%91_%D7%9E%D7%99%D7%95%D7%97%D7%93_%D7%91%D7%A2%D7%95%D7%A8%D7%A3>  
+  Used by: bank_returned_checks_warning, bank_restricted_account_notice (reserve duty)
+
+
 ## Dead links
 
 Pages that answered 404, 500, redirected away, or were removed. None of them is used as a source.
