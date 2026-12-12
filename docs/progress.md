@@ -222,4 +222,14 @@ content the merge brings in). If `master` gets the merge, `auto/run-5` still mer
 - L3 token cost: research 500,316 (part A 270,674, part B 229,642); review 140,891 + 71,255;
   total 712,462 subagent tokens.
 
-**Next step:** L4, the Execution Office batch (item 25), per `docs/coverage/letters.md`.
+- L4 blocked in part (batch 4 of item 25): `fines_center_installment_decision` (TF-05; objection
+  within 30 days, law) is in the catalog (25 letter types). The six Execution Office entries (9
+  catalog types with two merges) are held back in `docs/research/letters/drafts/l4/` after 3 review
+  rounds: the first warning's one-word title "אזהרה" gives confident wrong answers between
+  Execution Office letters, and the forms' printed text isn't online to test against. Details and
+  what is needed under "L4 blocked" in `docs/blockers.md`.
+- L4 token cost: research 590,570 (part A 294,918, part B 295,652); review 150,020 + 53,474 +
+  67,627; total 861,691 subagent tokens.
+
+**Next step:** L5 (banks, courts, land taxes: BK-01..03, CT-01..03, TX-01, TX-02), per
+`docs/coverage/letters.md`. L4's Execution Office entries wait for the owner (see blockers).
