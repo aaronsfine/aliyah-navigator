@@ -281,6 +281,12 @@ Those that change a deadline, who is eligible, or money.
 - Shown: all three, the official line first.
 - Affects: `housing_rent_assistance_olim`.
 
+### MOIA-14. Ministry of Aliyah information center hours [H1]
+- Values: Sunday-Thursday 8:30-16:00 (Kol Zchut, 2025-08-14) vs 8 am-8 pm (NBN emergency page,
+  2025-06-17).
+- Shown: no hours in `emergency_numbers_and_alerts`; `moia_open_file` shows 8:30-16:00. Open.
+- Affects: `emergency_numbers_and_alerts`, `moia_open_file`.
+
 ## Bituach Leumi (bituach-leumi.md)
 
 ### BTL-1. National insurance exemption for olim who don't work
@@ -316,6 +322,15 @@ Those that change a deadline, who is eligible, or money.
   Zchut 2025-03-02; BTL residency page).
 - Shown: nothing; returning residents are future work (owner decision).
 - Affects: none in v1.
+
+### BTL-6. When the health waiting period applies after time abroad [H1]
+- Values: two years in a row with 182 or more days abroad in each, periods paid up not counted
+  (National Health Insurance Law s.58) vs 18 months in a row abroad plus 12 months unpaid (Bituach
+  Leumi, undated; Kol Zchut, 2026-10-13).
+- Shown: the law's wording, with Bituach Leumi's named in a note. Settled by law text (`law_wins`).
+- Affects: `btl_report_stay_abroad`.
+- Not a conflict: NBN advises reporting any trip of a month or more; Bituach Leumi says to report
+  before leaving and gives no minimum.
 
 ## Health (health.md, pending-for-sources.md)
 
@@ -363,6 +378,13 @@ Those that change a deadline, who is eligible, or money.
 
 Not conflicts (health C7, C8): the 2-month minimum waiting period is consistent with the law; Kol
 Zchut and the funds on medical records on switching are compatible in practice.
+
+### HEALTH-7. Meuhedet's quarterly co-payment ceiling [H1]
+- Values: NIS 292.57, or 146.28 for an oleh family in its first year (Ministry of Health payments
+  circular 2/2026, in force from 1 April 2026) vs NIS 290 / 145 (Meuhedet's page, undated).
+- Shown: the circular's figures, with Meuhedet's in a source note. Settled by procedure text
+  (`law_wins`).
+- Affects: `health_oleh_copay_ceiling`.
 
 ## Tax (tax.md)
 
@@ -457,6 +479,33 @@ Zchut 2026-08-17, shown with its year). Affects `tax_open_business_file`.
   pages; Shivat Zion). Possibly compatible (the guide may simply not mention the 3 months).
 - Shown: both, advising the stricter.
 - Affects: `customs_prepare_vehicle_import`, `customs_buy_car_with_oleh_benefit`.
+
+### CUSTOMS-7. Cash limit at the Allenby crossing [H1]
+- Values: 2,000 Jordanian dinars, about NIS 10,000 (Kol Zchut, 2025-03-02) vs the law's list of land
+  crossings with the NIS 12,000 limit, which does not name Allenby (Prohibition on Money Laundering
+  Law, 4th schedule). Kol Zchut also lists Erez where the law lists Rafah (same limit).
+- Shown: the reader is told to ask customs at Allenby; Kol Zchut's figure is in a source note. Open.
+- Affects: `customs_declare_cash_on_arrival`.
+
+### CUSTOMS-8. "Above" or "at least" NIS 50,000 [H1]
+- Values: NIS 50,000 or more (the law) vs above NIS 50,000 (2023 Ministry of Aliyah guide; NBN,
+  2026-06-04).
+- Shown: the law's wording. The note stays open because the other wording is not named where the
+  reader sees it.
+- Affects: `customs_declare_cash_on_arrival`.
+
+### CUSTOMS-9. What counts as money for the declaration [H1]
+- Values: cash, bank and travelers' checks, bearer securities, negotiable bills and stored-value
+  payment cards (law s.1) vs cash and two kinds of check (2001 reporting regulations) vs Kol Zchut's
+  reading of the cards as immediate-debit cards.
+- Shown: the law's list. Open in the task (the other lists are not named where the reader sees them).
+- Affects: `customs_declare_cash_on_arrival`.
+
+### CUSTOMS-10. NBN's cash cap on aliyah flights [H1]
+- Values: NBN gives NIS 1,250,000 as a cap on cash carried on an aliyah flight; no law, regulation or
+  official page found gives such a cap.
+- Shown: not shown.
+- Affects: `customs_declare_cash_on_arrival`.
 
 ## Transport (transport.md)
 
@@ -623,6 +672,13 @@ Wording differences, not logged as conflicts: the start of the 24-month arnona w
 as an oleh in the law and Kol Zchut, "after aliyah" in NBN and the Jewish Agency; the law wording is
 used) and the start of the 15-year mortgage window (aliyah day vs Teudat Oleh date). Both are usually
 the same day. Affects `housing_arnona_oleh_discount`, `housing_mortgage_eligibility_certificate`.
+
+### HOUSING-3. Which short leases the residential-lease rules exclude [H1]
+- Values: leases of up to 3 months with no option to extend are excluded (Rental and Borrowing Law
+  s.25O(a)(2), Wikisource 2026-09-30; Kol Zchut's guarantee-cap page, 2026-11-24) vs the rules apply
+  from 3 months (four other Kol Zchut pages, 2025-03-02 to 2026-11-25).
+- Shown: the law's wording. Open in the task (the other wording is not named where the reader sees it).
+- Affects: `housing_rental_lease_check`.
 
 ## Banking (banking.md)
 
@@ -898,6 +954,10 @@ picked.
 - **Health funds, membership card and documents:** Maccabi (Teudat Zehut and Teudat Oleh), Clalit
   (card mailed within 3 weeks), Leumit (card by mail). Maccabi's own advice to register within 10
   days is left out (single source). Affects `health_activate_membership`, `health_register_fund`.
+- **Health funds, quarterly co-payment ceiling for an oleh family in its first year (2026):** Clalit
+  125, Maccabi 132, Meuhedet 146, Leumit 157 NIS (Ministry of Health circular 2/2026; the funds'
+  pages round). Maccabi alone advises paying by standing order and lists the olim medication
+  discount. Affects `health_oleh_copay_ceiling`.
 - **Municipalities, arnona discount:** Tel Aviv-Yafo 50% (from 01.07.2024) vs the national maximum of
   90%; NBN says 50-90% is customary. Jerusalem's rate, form and deadline are TODO (site blocked).
   Affects `housing_arnona_oleh_discount`, `housing_arnona_register_payer`,

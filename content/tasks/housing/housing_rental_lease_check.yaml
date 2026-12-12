@@ -1,0 +1,170 @@
+# Written from docs/research/h1/renting.md (H1, renting an apartment; facts F1-F11). Law text: the
+# Rental and Borrowing Law, chapter on residential leases (ss. 25A-25O and the two schedules), read on
+# Hebrew Wikisource. Kol Zchut's renter pages agree with it. The Ministry of Aliyah's 2023 guide and
+# NBN add the practical advice (Hebrew contract, lawyer, guarantees, inspection). Not legal advice:
+# the task only repeats what the law and the sources say.
+id: housing_rental_lease_check
+title: { en: "Before you sign a lease, check it against your rights as a tenant" }
+category: housing
+summary:
+  en: "Most olim rent at first. The lease is usually for a year and written in Hebrew. Israeli law sets some tenant rights that a lease cannot take away: a written contract with set contents, a home fit to live in, a limit on the guarantees you can be asked for, and which bills are yours. Check the lease against them before you sign."
+steps:
+  - { en: "Don't sign a lease you don't fully understand. It is usually in Hebrew: the Ministry of Aliyah suggests a lawyer to negotiate and draft it for you (a paid service) and to translate it into your language. It says free or low-cost legal advice may be available from the Ministry of Justice or from nonprofits, which it lists on its website." }
+  - { en: "Make sure the lease is in writing, signed by you and the landlord, and that you get a signed copy." }
+  - { en: "Check that it states: the address; both sides' names, ID numbers and addresses; a description of the apartment and of the furniture and appliances included (and any storage room or parking that comes with it); the period, any option to extend and any right to cancel, with their terms; the rent, when and how it is paid; any other payments you must make and how much; and any significant defect or nuisance the landlord knows of." }
+  - { en: "NBN says an Israeli lease includes very little by default, not even an oven, fridge or light fixtures: list in the lease everything you expect to find in the apartment, and its condition." }
+  - { en: "Check the guarantees. The landlord may ask for guarantors, a promissory note (shtar chov) or a security check. Guarantees that cost you money (a cash deposit, a bank guarantee or one from another provider) may not add up to more than the lower of 3 months' rent or the rent for one third of the lease period." }
+  - { en: "Check the payments. You pay the rent, arnona, water, electricity, gas and heating, and the building's regular maintenance fee (vaad bayit). The landlord may not make you pay for the building's insurance, for buying or upgrading fixed systems in the apartment (unless you asked for the change), or the fee of a broker who worked for the landlord. You pay a broker only if you signed an agreement with that broker." }
+  - { en: "Check the apartment before you move in. By law it must have drainage and sewage, electricity and lighting, drinking water, windows and doors (with a lockable front door), a toilet separated from the rest of the home, and no unreasonable risk to your safety or health. NBN also suggests testing the taps and drains, looking for damp in the ceiling corners, and walking through with the landlord to record defects on video. Write down the gas, electricity and water meter readings on the day you move in." }
+# Olim (the v1 statuses) who rent. The residential-lease rules apply to every residential lease within
+# the law's limits (see notes_if); the guide says olim usually rent at first.
+applies_if:
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    - { "==": [{ "var": "housing_situation" }, "renting"] }
+priority: important
+# No legal deadline: the check happens before signing. The 0-60 day window from arrival is our reading
+# of "at first" (guide); see notes_for_review.
+timing:
+  anchor: arrival
+  offset_days: { from: 0, to: 60 }
+  hard_deadline: false
+requires: []
+documents: []
+cost:
+  en: "NBN says a broker and a lawyer each usually charge about one month's rent plus VAT, and an engineer, if you hire one to inspect the apartment, a fixed fee."
+notes_if:
+  - when: true
+    text: { en: "These checks apply to any lease you sign, including later moves, not only your first apartment." }
+  - when: true
+    text: { en: "Repairs: the landlord must fix, at the landlord's cost, any defect that is not minor and was not caused by unreasonable use, within a reasonable time and no later than 30 days after you ask (3 days if the defect makes the home unlivable). You fix damage from unreasonable use and minor defects. A lease cannot change this against you." }
+  - when: true
+    text: { en: "Getting your guarantee back: when the lease ends, the landlord returns the guarantee (or what is left of it, with any interest it earned) within 60 days of you handing the apartment back, or of your debts under the lease being paid, whichever is later. The landlord may use it only for unpaid rent, unpaid bills that are yours, repairs that were yours, or not leaving on time, and must warn you first and give you time to put it right." }
+  - when: true
+    text: { en: "Ending or extending the lease: a clause that lets only the landlord cancel without a breach has no effect; if both sides may cancel, the landlord must give at least 90 days' notice and you at least 60. If the landlord has an option to extend, the landlord must tell you at least 90 days before the end; if you have one, you must tell the landlord at least 60 days before." }
+  - when: true
+    text: { en: "These rules do not cover every rental: not a lease of 3 months or less with no option to extend, one longer than 10 years that the landlord cannot end earlier, rent above NIS 20,000 a month, a hotel or holiday rental, student or worker dormitories, sheltered housing, or a home under the old protected-tenancy law. Some of them also do not bind a landlord who is a close relative." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: rental_law
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A9%D7%9B%D7%99%D7%A8%D7%95%D7%AA_%D7%95%D7%94%D7%A9%D7%90%D7%99%D7%9C%D7%94"
+    title: "חוק השכירות והשאילה, תשל״א–1971"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-09-30
+    fetched: 2026-12-12
+  - id: moia_guide_new_immigrant_2023
+    # 9th edition (2023), p.33-34 (housing; renting an apartment). The owner's copy, extracted in
+    # .fetch-cache/g1/. Older than the other sources; a newer source wins where they differ.
+    url: "https://www.gov.il/BlobFolder/generalpage/information_olim_tuota/he/guide-for-the-new-immigrant-HE.PDF"
+    title: "Guide for the New Immigrant, 9th edition, 2023 (Ministry of Aliyah and Integration, Hebrew)"
+    publisher: gov_aliyah
+    kind: official
+    language: he
+    last_updated: 2023-11-08
+    fetched: 2026-12-12
+  - id: kz_lease_contract
+    url: "https://www.kolzchut.org.il/he/%D7%97%D7%95%D7%96%D7%94_%D7%A9%D7%9B%D7%99%D7%A8%D7%95%D7%AA_%D7%9C%D7%9E%D7%92%D7%95%D7%A8%D7%99%D7%9D"
+    title: "חוזה שכירות למגורים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-11-24
+    fetched: 2026-12-12
+  - id: kz_guarantee_cap
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%92%D7%91%D7%9C%D7%AA_%D7%A1%D7%9B%D7%95%D7%9D_%D7%94%D7%A2%D7%A8%D7%95%D7%91%D7%94_%D7%A9%D7%9E%D7%95%D7%AA%D7%A8_%D7%9C%D7%93%D7%A8%D7%95%D7%A9_%D7%9E%D7%A9%D7%95%D7%9B%D7%A8_%D7%93%D7%99%D7%A8%D7%94"
+    title: "הגבלת סכום הערובה שמותר לדרוש משוכר דירה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-11-24
+    fetched: 2026-12-12
+  - id: kz_guarantee_use
+    url: "https://www.kolzchut.org.il/he/%D7%9E%D7%99%D7%9E%D7%95%D7%A9_%D7%A2%D7%A8%D7%95%D7%91%D7%94_%D7%A2%D7%9C-%D7%99%D7%93%D7%99_%D7%9E%D7%A9%D7%9B%D7%99%D7%A8_%D7%93%D7%99%D7%A8%D7%94"
+    title: "מימוש ערובה על-ידי משכיר דירה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-11-24
+    fetched: 2026-12-12
+  - id: kz_forbidden_payments
+    url: "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9E%D7%99%D7%9D_%D7%A9%D7%90%D7%A1%D7%95%D7%A8_%D7%9C%D7%94%D7%98%D7%99%D7%9C_%D7%A2%D7%9C_%D7%A9%D7%95%D7%9B%D7%A8_%D7%93%D7%99%D7%A8%D7%94"
+    title: "תשלומים שאסור להטיל על שוכר דירה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-03-02
+    fetched: 2026-12-12
+  - id: kz_broker_fee
+    url: "https://www.kolzchut.org.il/he/%D7%90%D7%99%D7%A1%D7%95%D7%A8_%D7%A2%D7%9C_%D7%9E%D7%A9%D7%9B%D7%99%D7%A8_%D7%93%D7%99%D7%A8%D7%94_%D7%9C%D7%93%D7%A8%D7%95%D7%A9_%D7%9E%D7%A9%D7%95%D7%9B%D7%A8_%D7%93%D7%99%D7%A8%D7%94_%D7%9C%D7%A9%D7%9C%D7%9D_%D7%93%D7%9E%D7%99_%D7%AA%D7%99%D7%95%D7%95%D7%9A_%D7%9C%D7%9E%D7%AA%D7%95%D7%95%D7%9A_%D7%A9%D7%A4%D7%A2%D7%9C_%D7%9E%D7%98%D7%A2%D7%9D_%D7%9E%D7%A9%D7%9B%D7%99%D7%A8_%D7%94%D7%93%D7%99%D7%A8%D7%94"
+    title: "איסור על משכיר דירה לדרוש משוכר דירה לשלם דמי תיווך למתווך שפעל מטעם משכיר הדירה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-07-28
+    fetched: 2026-12-12
+  - id: kz_fit_dwelling
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%A9%D7%9B%D7%A8%D7%AA_%D7%93%D7%99%D7%A8%D7%94_%D7%A8%D7%90%D7%95%D7%99%D7%94_%D7%9C%D7%9E%D7%92%D7%95%D7%A8%D7%99%D7%9D"
+    title: "השכרת דירה ראויה למגורים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-11-25
+    fetched: 2026-12-12
+  - id: kz_repairs
+    url: "https://www.kolzchut.org.il/he/%D7%AA%D7%99%D7%A7%D7%95%D7%9F_%D7%9C%D7%99%D7%A7%D7%95%D7%99%D7%99%D7%9D_%D7%91%D7%93%D7%99%D7%A8%D7%94_%D7%9E%D7%95%D7%A9%D7%9B%D7%A8%D7%AA"
+    title: "תיקון ליקויים בדירה מושכרת"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-03-02
+    fetched: 2026-12-12
+  - id: kz_cancel
+    url: "https://www.kolzchut.org.il/he/%D7%91%D7%99%D7%98%D7%95%D7%9C_%D7%97%D7%93-%D7%A6%D7%93%D7%93%D7%99_%D7%A9%D7%9C_%D7%97%D7%95%D7%96%D7%94_%D7%A9%D7%9B%D7%99%D7%A8%D7%95%D7%AA_%D7%A9%D7%9C%D7%90_%D7%A2%D7%A7%D7%91_%D7%94%D7%A4%D7%A8%D7%AA%D7%95"
+    title: "ביטול חד-צדדי של חוזה שכירות שלא עקב הפרתו"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-11-24
+    fetched: 2026-12-12
+  - id: kz_extension
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%90%D7%A8%D7%9B%D7%AA_%D7%AA%D7%A7%D7%95%D7%A4%D7%AA_%D7%94%D7%A9%D7%9B%D7%99%D7%A8%D7%95%D7%AA_(%D7%90%D7%95%D7%A4%D7%A6%D7%99%D7%94_%D7%9C%D7%94%D7%90%D7%A8%D7%9B%D7%AA_%D7%94%D7%A9%D7%9B%D7%99%D7%A8%D7%95%D7%AA)"
+    title: "הארכת תקופת השכירות (אופציה להארכת השכירות)"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-11-24
+    fetched: 2026-12-12
+  - id: nbn_renting
+    url: "https://www.nbn.org.il/life-in-israel/community-and-housing/buying-and-renting/renting-in-israel/"
+    title: "Renting an Apartment in Israel"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2025-05-07
+    fetched: 2026-12-12
+fact_sources:
+  applies_if: [rental_law, moia_guide_new_immigrant_2023, kz_lease_contract]
+  timing: [moia_guide_new_immigrant_2023]
+  steps: [rental_law, moia_guide_new_immigrant_2023, kz_lease_contract, kz_guarantee_cap, kz_forbidden_payments, kz_broker_fee, kz_fit_dwelling, nbn_renting]
+  cost: [nbn_renting]
+  notes_if: [rental_law, kz_repairs, kz_guarantee_cap, kz_guarantee_use, kz_cancel, kz_extension, kz_fit_dwelling, nbn_renting]
+notes_for_review:
+  - fact: notes_if
+    issue: "sources disagree on which short leases the rules exclude (HOUSING-3): the law excludes leases of 3 months or less with no option to extend; four Kol Zchut pages say the rules apply from 3 months. The law's wording is shown; kept open because the other wording is not named where the reader sees it"
+    values:
+      - { value: "excluded: a lease of up to and including 3 months with no option to extend", source: rental_law }
+      - { value: "the rules apply to leases from 3 months", source: kz_fit_dwelling }
+  - fact: timing
+    issue: "no legal deadline: the check happens before signing a lease. The 0-60 day window from arrival is our reading of the guide's 'at first, olim usually rent'; olim who sign a lease later will see it as passed"
+  - fact: cost
+    issue: "single source (NBN, a guest article by a lawyer, 2025): broker and lawyer fees of about one month's rent plus VAT, engineer a fixed fee. The guide says only that a lawyer is a paid service"
+  - fact: steps
+    issue: "single source for the practical tips: what an Israeli lease includes by default, testing taps and drains, damp, video walk-through and meter readings are NBN only (a guest article); free or low-cost legal advice from the Ministry of Justice or nonprofits is the 2023 guide only (no current list was read)"
+  - fact: steps
+    issue: "pointer only: a government search result lists draft 2026 regulations for a standard residential lease (תקנות השכירות והשאילה (חוזה שכירות למגורים מצוי)) on tazkirim.gov.il. Not fetched and not in force as far as any fetched source shows; if adopted, the standard lease fills in terms a written lease leaves out (law s.25D). Recheck the law text"
+  - fact: notes_if
+    issue: "the NIS 20,000 rent ceiling is indexed every 1 January by law (s.25O(a)(4)); the law text on Wikisource and Kol Zchut give 20,000 and no fetched source gives an updated figure"

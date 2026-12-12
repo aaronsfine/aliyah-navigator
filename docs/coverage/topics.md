@@ -72,7 +72,7 @@ score is a judgment, not a fact. Licensed professions are mapped on their own in
 |---|---|---|---|---|---|---|---|---|
 | Opening a bank account | 13 | FS; `opening-a-bank-account-in-israel`, `a-guide-to-navigating-the-israeli-banking-system-some-practical-tips` | - | full: `banking_open_account` | 3 | 3 | 2 | 8 |
 | Moving money to Israel; converting currency | - | `money-transfer-and-currency-conversion`, `when-to-convert-your-foreign-currency-in-shekels`, `money-changers-in-israel-are-they-safe`, `is-your-currency-broker-abroad-secure` | - | full: `banking_transfer_funds_from_abroad` | 3 | 2 | 1 | 6 |
-| Reporting cash carried into or out of Israel | 20 | - | - | none | 2 | 3 | 1 | 6 |
+| Reporting cash carried into or out of Israel | 20 | - | - | full: `customs_declare_cash_on_arrival` (H1) | 2 | 3 | 1 | 6 |
 | Investments and accounts abroad | - | four pages under `finances/investments` | - | partial: `tax_foreign_income_reporting` (reporting only) | 2 | 3 | 1 | 6 |
 | Wills, inheritance and trusts | - | `wills-inheritance-where-theres-a-will-theres-a-way`, `israeli-trust-law` | - | none | 2 | 2 | 1 | 5 |
 | Foreign-currency deposit declaration (form 2402) | - | - | - | full: `tax_fx_deposit_declaration` | 2 | 2 | 0 | 4 |
@@ -110,7 +110,7 @@ score is a judgment, not a fact. Licensed professions are mapped on their own in
 | Health-insurance exemption at Bituach Leumi and what follows it | 20 | FS (Bituach Leumi) | פטור מתשלום דמי ביטוח לאומי לעולים חדשים | full: `btl_health_exemption_extension`, `btl_report_not_working` | 3 | 3 | 3 | 9 |
 | Pregnancy and birth | - | `pregnancy-and-birth` | תשלום הבטחת קיום לעולה בהיריון (income support only) | partial: income support for pregnant olim in `moia_dmei_kiyum` and `btl_income_support_after_first_year` | 2 | 3 | 2 | 7 |
 | Supplementary and private health insurance | - | `private-health-insurance-in-israel`, `the-advantages-of-private-health-insurance` | - | full: `health_supplementary_insurance` | 3 | 2 | 1 | 6 |
-| Oleh discount on health-fund charges | 67 | - | הפחתה בתקרת התשלום לעולים חדשים עבור שירותי בריאות בקופות החולים | none | 2 | 2 | 2 | 6 |
+| Oleh discount on health-fund charges | 67 | - | הפחתה בתקרת התשלום לעולים חדשים עבור שירותי בריאות בקופות החולים | full: `health_oleh_copay_ceiling` (H1) | 2 | 2 | 2 | 6 |
 | Child development, tipat chalav, vaccinations | 67 | `tipat-chalav`, `childhood-vaccinations-flu-shots`, `child-healthcare` | - | none | 2 | 2 | 2 | 6 |
 | Disability: allowances, parking cards, services | - | `parking-cards-for-disabled-individuals`, `government-offices-assisting-disabled-individuals` | קצבת שירותים מיוחדים וקצבת נכות לעולים; דירות נכסי רכישה (נ"ר) לנכים | none | 1 | 3 | 2 | 6 |
 | Dental care | - | `dental-care` | - | none | 3 | 1 | 1 | 5 |
@@ -126,7 +126,7 @@ score is a judgment, not a fact. Licensed professions are mapped on their own in
 | Topic | G | N | K | Coverage | R | C | A | Score |
 |---|---|---|---|---|---|---|---|---|
 | Rent assistance | 35 | `rental-assistance`, `rent-subsidy-offices` | סיוע בשכר דירה לעולים; מוקד סיוע בשכר דירה לעולים | full: `housing_rent_assistance_olim` | 3 | 3 | 3 | 9 |
-| Renting an apartment (finding one, the lease, guarantees) | 34 | `renting-in-israel`, `your-new-home-in-israel-rent-buy-where`, `online-resources-for-housing` | - | none (`doc_lease_or_purchase_contract` is only proof of address) | 3 | 3 | 2 | 8 |
+| Renting an apartment (finding one, the lease, guarantees) | 34 | `renting-in-israel`, `your-new-home-in-israel-rent-buy-where`, `online-resources-for-housing` | - | full: `housing_rental_lease_check` (H1) | 3 | 3 | 2 | 8 |
 | Oleh mortgage | 35 | `mortgage-benefits-in-israel`, `a-guide-to-different-types-of-mortgages-in-israel`, `aliyah-when-to-take-out-a-mortgage` | סיוע ברכישת דירה (משכנתא) לעולים | full: `housing_mortgage_eligibility_certificate` | 2 | 3 | 3 | 8 |
 | Arnona (municipal tax) and the oleh discount | 21† | FS; `arnona-reduced-municipal-tax` | הנחה בארנונה לעולים חדשים | full: `housing_arnona_oleh_discount`, `housing_arnona_register_payer` | 3 | 2 | 3 | 8 |
 | Buying an apartment (the process, buying off plan, registering ownership) | 34 | `a-10-step-guide-to-purchasing-an-apartment-in-israel`, `buying-an-apartment-on-paper-protect-your-money`, `when-do-i-really-own-my-home`, `ownership-structure-of-homes-in-israel` | - | partial: question `home_purchase`, `tax_purchase_tax_oleh`, `housing_mortgage_eligibility_certificate` | 2 | 3 | 2 | 7 |
@@ -263,14 +263,14 @@ Hebrew for children at school is under section 11.
 
 | Topic | G | N | K | Coverage | R | C | A | Score |
 |---|---|---|---|---|---|---|---|---|
-| Bituach Leumi online account, updating details, reporting travel abroad, monthly payments | 20, 71 | FS; `create-a-bituach-leumi-account`, `update-personal-details-in-bituach-leumi`, `notify-bituach-leumi-of-travel`, `set-up-monthly-payments` | המוסד לביטוח לאומי | partial: `btl_report_not_working`, `btl_health_exemption_extension` | 3 | 2 | 3 | 8 |
+| Bituach Leumi online account, updating details, reporting travel abroad, monthly payments | 20, 71 | FS; `create-a-bituach-leumi-account`, `update-personal-details-in-bituach-leumi`, `notify-bituach-leumi-of-travel`, `set-up-monthly-payments` | המוסד לביטוח לאומי | full: `btl_online_account`, `btl_report_stay_abroad` (H1); also `btl_report_not_working`, `btl_health_exemption_extension` | 3 | 2 | 3 | 8 |
 | Income support after the first year | - | - | - | full: `btl_income_support_after_first_year` | 1 | 3 | 0 | 4 |
 
 ## 19. Everyday life, safety and rights
 
 | Topic | G | N | K | Coverage | R | C | A | Score |
 |---|---|---|---|---|---|---|---|---|
-| Emergency numbers and hotlines in other languages | 68, 70 | FS (emergency situations); `emergency-resources` | - | none | 3 | 2 | 2 | 7 |
+| Emergency numbers and hotlines in other languages | 68, 70 | FS (emergency situations); `emergency-resources` | - | full: `emergency_numbers_and_alerts` (H1) | 3 | 2 | 2 | 7 |
 | Voting | - | `israeli-elections-2026-what-every-oleh-should-know`, `the-israeli-elections` | - | none | 3 | 1 | 1 | 5 |
 | Consumer rights | 84 | - | ביטול עסקה שנעשתה באינטרנט או בטלפון | none | 2 | 1 | 2 | 5 |
 | Welfare services | 71, 71 | - | - | none | 1 | 2 | 1 | 4 |
@@ -297,7 +297,8 @@ Hebrew for children at school is under section 11.
 
 ## Summary
 
-- 156 topics in 21 life areas. Coverage: 52 full, 21 partial, 83 none. Every "full" topic is
+- 156 topics in 21 life areas. Coverage: 52 full, 21 partial, 83 none (as built in G1; H1,
+  2026-12-12, then covered its five topics: 57 full, 20 partial, 79 none). Every "full" topic is
   still an `unverified` draft.
 - Uncovered or partly covered topics scoring 6 or more:
 

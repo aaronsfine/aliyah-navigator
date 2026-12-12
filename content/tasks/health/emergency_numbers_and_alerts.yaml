@@ -1,0 +1,127 @@
+# From docs/research/h1/emergency-numbers.md (F1-F8). Shown to everyone as advice in the first
+# days. Phone numbers come from the Ministry of Aliyah's 2023 Hebrew guide, NBN, Shivat Zion and
+# an archive copy of Magen David Adom's Hebrew page; the police, fire and Home Front Command sites
+# could not be read (see the research note).
+id: emergency_numbers_and_alerts
+title:
+  en: "Save Israel's emergency numbers and set up alerts"
+category: health
+summary:
+  en: "Israel uses short numbers for the police, ambulance and fire services, and the Home Front Command sends alerts for your area through its official app. Save the numbers and set up the app in your first days, along with two lines that answer in English."
+steps:
+  - en: "Save the emergency numbers in your phone: police 100, ambulance (Magen David Adom) 101, fire and rescue 102."
+  - en: "Also save 104 for the Home Front Command, which guides the public in national emergencies such as rocket fire and earthquakes, and 106 for your local municipality or regional council's hotline."
+  - en: "Install the Home Front Command's official app. It sends alerts and safety instructions for your location and the areas you choose, and it works in English, Hebrew, Arabic and Russian."
+  - en: "On an iPhone, turn off \"Offload Unused Apps\" in your phone's App Store settings, so the alerts app isn't removed when you haven't opened it for a while."
+  - en: "If someone in your household is deaf or hard of hearing: Magen David Adom takes emergency requests by text message or WhatsApp at 052-7000-101. Give your full name, exact address (street, house number, floor, apartment, city) and what happened."
+  - en: "For questions about your rights as an oleh, call the Ministry of Aliyah's information center at *2994 (or 03-9733333). It answers in English and several other languages."
+  - en: "For emotional support, the Ministry of Aliyah runs a hotline for olim with Eran at *3201, Sunday to Thursday, 4 to 9 pm, in English and other languages."
+applies_if: { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+priority: important
+timing:
+  # Our reading of NBN listing emergency contacts among the first steps after arrival: the first week.
+  anchor: arrival
+  offset_days: { from: 0, to: 7 }
+  hard_deadline: false
+requires: []
+documents: []
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: moia_guide_2023
+    url: "https://www.gov.il/BlobFolder/generalpage/information_olim_tuota/he/guide-for-the-new-immigrant-HE.PDF"
+    title: "מדריך לעולה (Guide for the New Immigrant), 2023"
+    publisher: gov_aliyah
+    kind: official
+    language: he
+    last_updated: 2023-11-08
+    fetched: 2026-12-12
+  - id: kz_moia
+    url: "https://www.kolzchut.org.il/he/%D7%9E%D7%A9%D7%A8%D7%93_%D7%94%D7%A2%D7%9C%D7%99%D7%99%D7%94_%D7%95%D7%94%D7%A7%D7%9C%D7%99%D7%98%D7%94"
+    title: "משרד העלייה והקליטה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-08-14
+    fetched: 2026-12-12
+  - id: nbn_emergency_resources
+    url: "https://www.nbn.org.il/life-in-israel/emergency-resources-life-in-israel-2/emergency-resources/"
+    title: "Emergency Resources & Preparedness"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2025-06-17
+    fetched: 2026-12-12
+  - id: nbn_first_steps
+    url: "https://www.nbn.org.il/your-first-steps-after-making-aliyah/"
+    title: "Your First Steps After Making Aliyah"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-11-16
+    fetched: 2026-12-12
+  - id: shivat_zion_emergency
+    url: "https://shivatzion-support.freshdesk.com/en/support/solutions/articles/501000348767-emergency-resources-information-links"
+    title: "Emergency Resources: Information & Links"
+    publisher: shivat_zion
+    kind: organization
+    language: en
+    last_updated: null
+    fetched: 2026-12-12
+  - id: mda_101_he
+    url: "https://web.archive.org/web/20261003134347id_/https://www.mdais.org/101"
+    title: "101 הזעקת עזרה"
+    publisher: mda
+    kind: organization
+    language: he
+    last_updated: 2026-10-03
+    fetched: 2026-12-12
+    archived_from: "https://www.mdais.org/101"
+    translation_url: "https://www.mdais.org/en/101/call-for-help"
+  - id: mda_call_for_help_en
+    url: "https://web.archive.org/web/20261002155222id_/https://www.mdais.org/en/101/call-for-help"
+    title: "Call for help - for the deaf only"
+    publisher: mda
+    kind: organization
+    language: en
+    last_updated: 2026-10-02
+    fetched: 2026-12-12
+    archived_from: "https://www.mdais.org/en/101/call-for-help"
+  - id: hfc_app_store
+    url: "https://apps.apple.com/us/app/id1542010719"
+    title: "Israel Home Front Command"
+    publisher: home_front_command
+    kind: official
+    language: en
+    last_updated: 2026-10-06
+    fetched: 2026-12-12
+fact_sources:
+  applies_if: [nbn_first_steps, moia_guide_2023]
+  timing: [nbn_first_steps]
+  steps: [moia_guide_2023, nbn_emergency_resources, shivat_zion_emergency, mda_101_he, mda_call_for_help_en, hfc_app_store, kz_moia]
+notes_for_review:
+  - fact: steps
+    issue: "police 100, fire 102, Home Front Command 104 and municipal hotline 106 rest on the Ministry of Aliyah's 2023 guide, NBN and Shivat Zion; no police, fire-service or Home Front Command page could be read (police.gov.il and 102.gov.il did not connect, oref.org.il answers 403 and its archive copies are 403 too)"
+    values:
+      - { value: "police 100, fire and rescue 102, Home Front Command 104, municipal hotline 106", source: moia_guide_2023 }
+      - { value: "police 100, fire and rescue 102, Home Front Command 104, municipal hotline 106", source: nbn_emergency_resources }
+      - { value: "police 100, fire and rescue 102, Home Front Command 104, municipal hotline 106", source: shivat_zion_emergency }
+  - fact: steps
+    issue: "the app's languages, location alerts and the iPhone 'Offload Unused Apps' advice come only from the Home Front Command's own App Store listing (one publisher); NBN links to the app but gives none of these details; oref.org.il could not be read"
+    values:
+      - { value: "official app with alerts by location, in Hebrew, Arabic, Russian and English; turn off Offload Unused Apps on iPhone", source: hfc_app_store }
+  - fact: steps
+    issue: "information center *2994: the Ministry of Aliyah's 2023 guide, Kol Zchut and NBN agree on the number; the hours differ (not shown in the step), and the answer languages rest on Kol Zchut alone (the gov.il appointment page, seen only as a search snippet, lists six languages without Portuguese)"
+    values:
+      - { value: "Sunday to Thursday 8:30-16:00, in Hebrew, Russian, English, French, Spanish, Portuguese and Amharic", source: kz_moia }
+      - { value: "Sunday to Thursday 8 am to 8 pm", source: nbn_emergency_resources }
+  - fact: steps
+    issue: "*3201 olim support hotline: number and hours agree in the 2023 guide and NBN (2025); the languages (English, Russian, Amharic, French, Spanish) and the age limit (olim 18 and over) are only in the older 2023 guide"
+    values:
+      - { value: "Sunday to Thursday 4 to 9 pm, in English, Russian, Amharic, French and Spanish, for olim 18 and over", source: moia_guide_2023 }
+      - { value: "Sunday to Thursday 4 to 9 pm", source: nbn_emergency_resources }
+  - fact: timing
+    issue: "no source gives a number of days: the first week after arrival is our reading of NBN listing emergency contacts among the first steps"
+  - fact: applies_if
+    issue: "shown to everyone as advice; the general guides (NBN first steps, the 2023 guide) address all olim, but no source states who must do this"

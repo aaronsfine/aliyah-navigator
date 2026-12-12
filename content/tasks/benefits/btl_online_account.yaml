@@ -1,0 +1,111 @@
+# Facts from docs/research/h1/bituach-leumi-account.md (btl_online_account F1-F9).
+id: btl_online_account
+title: { en: "Open your Bituach Leumi online account and check your details" }
+category: benefits
+summary:
+  en: "Bituach Leumi (National Insurance) has a personal online account where you can see your allowances, payments and letters, download confirmations, send documents to your branch and update your personal details. Opening it early makes later steps easier, such as reporting a stay abroad or setting up payments."
+steps:
+  - { en: "On Bituach Leumi's personal service website, order a user code and password. They are sent to your mobile phone and/or email. If you prefer, you can get them at your nearest Bituach Leumi branch instead." }
+  - { en: "Log in and check the personal details Bituach Leumi has for you: your address, phone number, email and the bank account your allowances are paid into." }
+  - { en: "If the bank account is wrong or changes, update it with Bituach Leumi's online bank-details service. The change takes effect only after Bituach Leumi has checked the account with your bank." }
+  - { en: "Your address at Bituach Leumi follows the population registry, so report a move to the Population Authority (see the step about reporting address changes)." }
+# The personal code can be ordered from age 16 (BTL code page). Measured each day (today).
+age_on: today
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - { ">=": [{ var: age }, 16] }
+priority: optional
+# No source gives a time. The guide (p.20) says to contact Bituach Leumi on arrival; the account
+# needs details from the teudat zehut (NBN). The 0-60 day window is our reading.
+timing:
+  anchor: arrival
+  offset_days: { from: 0, to: 60 }
+  hard_deadline: false
+requires: []
+documents: []
+where:
+  office: { en: "Bituach Leumi's personal service website, or your nearest Bituach Leumi branch. Bituach Leumi's phone line is *6050." }
+  online_url: "https://ps.btl.gov.il/"
+notes_if:
+  - when: true
+    text: { en: "The Ministry of Aliyah's 2023 guide advises against changing your bank account in your first years after aliyah, because your aid and allowances are paid into it. If you have to change it, tell the Ministry of Aliyah right away as well as Bituach Leumi." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: btl_personal_code
+    url: "https://www.btl.gov.il/About/KodSodi/Pages/default.aspx"
+    title: "הזמנת קוד לאתר האישי וקוד סודי"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: btl_bank_update
+    url: "https://b2b.btl.gov.il/BTL.ILG.Payments/BankAllInfo.aspx"
+    title: "עדכון פרטי חשבון בנק"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: btl_address_circular
+    url: "https://www.btl.gov.il/Insurance/HozrimBituah/Bituah/Pages/%D7%97%D7%95%D7%A7%20%D7%A2%D7%93%D7%9B%D7%95%D7%9F%20%D7%9B%D7%AA%D7%95%D7%91%D7%AA.aspx"
+    title: "חוק עדכון כתובת, התשס\"ה-2005 (חוזר ביטוח/1332)"
+    publisher: btl
+    kind: law
+    language: he
+    last_updated: 2006-08-24
+    fetched: 2026-12-12
+  - id: nbn_create_account
+    url: "https://www.nbn.org.il/life-in-israel/government-services/bituach-leumi/create-a-bituach-leumi-account/"
+    title: "Create a Bituach Leumi Account"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-05-12
+    fetched: 2026-12-12
+  - id: nbn_update_details
+    url: "https://www.nbn.org.il/life-in-israel/government-services/update-personal-details-in-bituach-leumi/"
+    title: "Update Personal Details in Bituach Leumi"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2023-05-23
+    fetched: 2026-12-12
+  - id: moia_guide_2023
+    url: "https://www.gov.il/BlobFolder/generalpage/information_olim_tuota/he/guide-for-the-new-immigrant-HE.PDF"
+    title: "מדריך לעולה (2023), pp. 13, 20"
+    publisher: gov_aliyah
+    kind: official
+    language: he
+    last_updated: 2023-11-08
+    fetched: 2026-12-12
+fact_sources:
+  applies_if: [btl_personal_code]
+  timing: [moia_guide_2023, nbn_create_account]
+  steps: [btl_personal_code, btl_bank_update, btl_address_circular, nbn_create_account, nbn_update_details]
+  where: [btl_personal_code, nbn_create_account, moia_guide_2023]
+  notes_if: [moia_guide_2023, btl_bank_update]
+notes_for_review:
+  - fact: applies_if
+    issue: "the age-16 minimum for the personal code is on the Bituach Leumi Hebrew page only; no second publisher fetched"
+    values:
+      - { value: "code and password can be ordered from age 16 by anyone without an active user code", source: btl_personal_code }
+  - fact: timing
+    issue: "no source gives a time for opening the account; the 0-60 day window from arrival is our reading (the guide says to contact Bituach Leumi on arrival; NBN says the account needs teudat zehut details)"
+    values:
+      - { value: "contact Bituach Leumi on arrival to arrange contributions and check allowances", source: moia_guide_2023 }
+  - fact: where
+    issue: "*6050 is on Bituach Leumi's pages and the 2023 guide. NBN gives a separate tech-support number for the online account (04-881-2245) that differs from Bituach Leumi's national line (04-8812345); left out until confirmed"
+    values:
+      - { value: "04-881-2245 (online account tech support)", source: nbn_create_account }
+  - fact: steps
+    issue: "address rule rests on a 2006 Bituach Leumi circular on the Address Update Law (mail goes by the population-registry address; another mailing address only on a written request). Old; a current page was not found"
+    values:
+      - { value: "address differing from the registry changed only on the person's written request", source: btl_address_circular }
+  - fact: notes_if
+    issue: "the advice not to change the bank account is the 2023 Ministry of Aliyah guide only (older source); that Bituach Leumi must also be told is our reading of its bank-update service"
+    values:
+      - { value: "avoid changing the account in the first years; if changed, tell the Ministry of Aliyah at once", source: moia_guide_2023 }

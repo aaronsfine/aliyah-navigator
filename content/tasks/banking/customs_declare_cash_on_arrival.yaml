@@ -1,0 +1,128 @@
+# Written from docs/research/h1/cash-declaration.md (H1). Duty to declare money carried into
+# Israel: Prohibition on Money Laundering Law s.9, 4th schedule; reporting-method regulations 2001.
+id: customs_declare_cash_on_arrival
+title: { en: "If you bring NIS 50,000 or more in cash or checks, declare it to customs when you land" }
+category: banking
+summary:
+  en: "Anyone entering or leaving Israel with cash, checks or similar money worth NIS 50,000 or more must declare it to customs at the border. If you are carrying that much, declare it at the airport when you arrive. Money you move through a bank does not need this declaration."
+steps:
+  - { en: "Before you travel, add up everything of this kind you will carry: cash in any currency, bank checks, travelers' checks, bearer securities and other negotiable instruments, and prepaid cards that hold money. If the total is NIS 50,000 or more, you must declare it." }
+  - { en: "Traveling with family does not remove your own duty. If family members each carry part of money you own together, the parts count together." }
+  - { en: "When you land, collect your bags and go through the red channel. Give the customs officer form 84, filled in completely. Don't use the green channel: going through it with this money counts as not declaring." }
+  - { en: "You can get form 84 at the border crossing, and it is available in English. If you are not sure whether you need to declare, ask the customs staff there." }
+# Everyone entering Israel has this duty; it matters only to someone carrying that much money.
+# Shown to every covered status as an optional step rather than adding a question about cash
+# (see the research note, "Questions needed"). not_covered selects nothing.
+applies_if: { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+priority: optional
+# The regulations (reg. 2(a)) require the declaration at the time of entry: the window is the
+# arrival day. hard_deadline is our reading of that legal duty (see notes_for_review).
+timing:
+  anchor: arrival
+  offset_days: { from: 0, to: 0 }
+  hard_deadline: true
+requires: []
+documents: []
+where:
+  office: { en: "Customs at the border crossing: at the airport, the red channel in the arrivals hall, after baggage claim." }
+notes_if:
+  - when: true
+    text: { en: "Not declaring is a criminal offense: the penalty can be a fine or prison. Customs officers or the police can also seize the money above the limit." }
+  - when: true
+    text: { en: "The same duty applies when you leave Israel with this much money, and to money you send into or out of Israel by mail or courier." }
+  - when: true
+    text: { en: "If you enter Israel by land, the limit is lower: NIS 12,000 at the Taba, Yitzhak Rabin, Jordan River, Nitzana and Rafah crossings, and when coming from Gaza. If you cross at Allenby, ask customs there which limit applies." }
+  - when: true
+    source_note: true
+    text: { en: "Kol Zchut gives a separate limit for the Allenby crossing (2,000 Jordanian dinars, about NIS 10,000). The law's list of land crossings does not name Allenby." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: aml_law
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%90%D7%99%D7%A1%D7%95%D7%A8_%D7%94%D7%9C%D7%91%D7%A0%D7%AA_%D7%94%D7%95%D7%9F"
+    title: "Prohibition on Money Laundering Law 2000, secs. 1, 9-11, 15 and 4th schedule"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-10-12
+    fetched: 2026-12-12
+  - id: aml_border_reporting_regs
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%90%D7%99%D7%A1%D7%95%D7%A8_%D7%94%D7%9C%D7%91%D7%A0%D7%AA_%D7%94%D7%95%D7%9F_(%D7%93%D7%A8%D7%9B%D7%99_%D7%93%D7%99%D7%95%D7%95%D7%97_%D7%A2%D7%9C_%D7%9B%D7%A1%D7%A4%D7%99%D7%9D_%D7%91%D7%A2%D7%AA_%D7%94%D7%9B%D7%A0%D7%99%D7%A1%D7%94_%D7%9C%D7%99%D7%A9%D7%A8%D7%90%D7%9C_%D7%90%D7%95_%D7%94%D7%99%D7%A6%D7%99%D7%90%D7%94_%D7%9E%D7%9E%D7%A0%D7%94)"
+    title: "Prohibition on Money Laundering Regulations (ways of reporting money on entering or leaving Israel) 2001, regs. 1-6"
+    publisher: gov_finance
+    kind: law
+    language: he
+    last_updated: 2025-05-13
+    fetched: 2026-12-12
+  - id: kz_cash_border
+    url: "https://www.kolzchut.org.il/he/%D7%93%D7%99%D7%95%D7%95%D7%97_%D7%A2%D7%9C_%D7%94%D7%95%D7%A6%D7%90%D7%AA_%D7%90%D7%95_%D7%94%D7%9B%D7%A0%D7%A1%D7%AA_%D7%9B%D7%A1%D7%A4%D7%99%D7%9D_%D7%9C%D7%99%D7%A9%D7%A8%D7%90%D7%9C"
+    title: "דיווח על הוצאת או הכנסת כספים לישראל"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-03-02
+    fetched: 2026-12-12
+  - id: moia_guide_2023
+    url: "https://www.gov.il/BlobFolder/generalpage/information_olim_tuota/he/guide-for-the-new-immigrant-HE.PDF"
+    title: "מדריך לעולה (p. 20)"
+    publisher: gov_aliyah
+    kind: official
+    language: he
+    last_updated: 2023-11-08
+    fetched: 2026-12-12
+  - id: nbn_customs_benefits
+    url: "https://www.nbn.org.il/life-in-israel/government-services/rights-and-benefits/understanding-customs-benefits/"
+    title: "Understanding Your Customs Benefits"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-06-04
+    fetched: 2026-12-12
+fact_sources:
+  applies_if: [aml_law, aml_border_reporting_regs, kz_cash_border, moia_guide_2023, nbn_customs_benefits]
+  timing: [aml_border_reporting_regs, kz_cash_border, moia_guide_2023]
+  steps: [aml_law, aml_border_reporting_regs, kz_cash_border, moia_guide_2023]
+  where: [aml_border_reporting_regs, kz_cash_border]
+  notes_if: [aml_law, aml_border_reporting_regs, kz_cash_border]
+notes_for_review:
+  - fact: steps
+    issue: "single publisher: that money moved through a bank needs no declaration comes from the law alone (sec. 9(d))"
+    values:
+      - { value: "money transferred through a bank is exempt from the declaration", source: aml_law }
+  - fact: applies_if
+    issue: "threshold wording: the law's 4th schedule says NIS 50,000 or more (aml_law); the 2023 guide and NBN say above NIS 50,000. Law text wins, so the task says 'NIS 50,000 or more'. Not named in a visible field, so kept open"
+    values:
+      - { value: "NIS 50,000 or more", source: aml_law }
+      - { value: "above NIS 50,000", source: moia_guide_2023 }
+      - { value: "above NIS 50,000", source: nbn_customs_benefits }
+  - fact: applies_if
+    issue: "NBN says up to NIS 1,250,000 in cash is allowed on an aliyah flight. No cap appears in the law, the regulations or Kol Zchut; not shown. Single source"
+    values:
+      - { value: "up to NIS 1,250,000 cash allowed on an aliyah flight", source: nbn_customs_benefits }
+  - fact: steps
+    issue: "what counts as money: the law (sec. 1) includes cash, bank checks, travelers' checks, bearer securities, negotiable bills and stored-value payment cards usable by anyone; Kol Zchut describes the cards as immediate-debit cards, not credit cards; the 2001 regulations (reg. 1) define only cash, bank checks and travelers' checks (written before the law's definition was widened). The task shows the law's list"
+    values:
+      - { value: "cash, bank checks, travelers' checks, bearer securities, negotiable bills, stored-value payment cards", source: aml_law }
+      - { value: "as the law, with 'payment cards' read as immediate-debit cards", source: kz_cash_border }
+      - { value: "cash, bank checks, travelers' checks", source: aml_border_reporting_regs }
+  - fact: steps
+    issue: "single source: the rule that family members' jointly owned money counts together comes only from the 2023 Ministry of Aliyah guide (p.20). Kol Zchut says to add up all the money one person holds"
+    values:
+      - { value: "jointly owned money carried by several travelers counts together", source: moia_guide_2023 }
+  - fact: timing
+    issue: "our reading: the regulations require the declaration at the time of entry, so the window is the arrival day and hard_deadline is true because the duty is set in law and breaking it is an offense. No source frames it as a deadline"
+  - fact: notes_if
+    issue: "sources disagree on the Allenby crossing: Kol Zchut (2025-03-02) gives 2,000 Jordanian dinars (about NIS 10,000); the law's 4th schedule names Rafah, Nitzana, Taba, Jordan River and Yitzhak Rabin as land crossings (NIS 12,000) and does not name Allenby (so NIS 50,000 on its text). The gov.il Allenby online-reporting service page could not be read (403). Reader told to ask customs at Allenby"
+    values:
+      - { value: "2,000 Jordanian dinars (about NIS 10,000) at Allenby", source: kz_cash_border }
+      - { value: "Allenby not among the listed land crossings", source: aml_law }
+  - fact: notes_if
+    issue: "Kol Zchut lists the Erez crossing among the NIS 12,000 land crossings; the law instead applies NIS 12,000 to entry from or exit to Gaza and lists Rafah, not Erez. Same limit; the task follows the law's wording"
+    values:
+      - { value: "Nitzana, Erez, Jordan River, Yitzhak Rabin, Taba", source: kz_cash_border }
+      - { value: "Rafah, Nitzana, Taba, Jordan River, Yitzhak Rabin, and Gaza", source: aml_law }
+  - fact: notes_if
+    issue: "single publisher: seizure of the money above the limit comes only from the law (sec. 11). The offense (prison or fine) is in the law (sec. 10) and Kol Zchut"
+  - fact: where
+    issue: "the Tax Authority's form 84 service page (gov.il/he/service/customs-84) could not be read (403, Cloudflare); it would confirm where and how to file, the form's languages, and the current thresholds as Customs states them"

@@ -1586,6 +1586,173 @@ per-publisher lists. Sources already listed above are not repeated.
   organization, en; last updated: 2025-11-11; fetched: 2026-12-10  
   Used by: `work_license_dietitian`
 
+### Added in H1 (2026-12-12)
+
+Sources added by the H1 research (renting, the Bituach Leumi account and stays abroad, emergency
+numbers, declaring cash at the border, the oleh co-payment ceiling; notes in `docs/research/h1/`).
+Not yet merged into the per-publisher lists. Sources already listed above are not repeated.
+
+- **חוק השכירות והשאילה, תשל״א–1971** (`knesset`)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A9%D7%9B%D7%99%D7%A8%D7%95%D7%AA_%D7%95%D7%94%D7%A9%D7%90%D7%99%D7%9C%D7%94>  
+  law, he; last updated: 2026-09-30; fetched: 2026-12-12  
+  Used by: `housing_rental_lease_check`
+- **חוזה שכירות למגורים** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%97%D7%95%D7%96%D7%94_%D7%A9%D7%9B%D7%99%D7%A8%D7%95%D7%AA_%D7%9C%D7%9E%D7%92%D7%95%D7%A8%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2026-11-24; fetched: 2026-12-12  
+  Used by: `housing_rental_lease_check`
+- **הגבלת סכום הערובה שמותר לדרוש משוכר דירה** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%92%D7%91%D7%9C%D7%AA_%D7%A1%D7%9B%D7%95%D7%9D_%D7%94%D7%A2%D7%A8%D7%95%D7%91%D7%94_%D7%A9%D7%9E%D7%95%D7%AA%D7%A8_%D7%9C%D7%93%D7%A8%D7%95%D7%A9_%D7%9E%D7%A9%D7%95%D7%9B%D7%A8_%D7%93%D7%99%D7%A8%D7%94>  
+  kol_zchut, he; last updated: 2026-11-24; fetched: 2026-12-12  
+  Used by: `housing_rental_lease_check`
+- **מימוש ערובה על-ידי משכיר דירה** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%9E%D7%99%D7%9E%D7%95%D7%A9_%D7%A2%D7%A8%D7%95%D7%91%D7%94_%D7%A2%D7%9C-%D7%99%D7%93%D7%99_%D7%9E%D7%A9%D7%9B%D7%99%D7%A8_%D7%93%D7%99%D7%A8%D7%94>  
+  kol_zchut, he; last updated: 2026-11-24; fetched: 2026-12-12  
+  Used by: `housing_rental_lease_check`
+- **תשלומים שאסור להטיל על שוכר דירה** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9E%D7%99%D7%9D_%D7%A9%D7%90%D7%A1%D7%95%D7%A8_%D7%9C%D7%94%D7%98%D7%99%D7%9C_%D7%A2%D7%9C_%D7%A9%D7%95%D7%9B%D7%A8_%D7%93%D7%99%D7%A8%D7%94>  
+  kol_zchut, he; last updated: 2025-03-02; fetched: 2026-12-12  
+  Used by: `housing_rental_lease_check`
+- **איסור על משכיר דירה לדרוש משוכר דירה לשלם דמי תיווך למתווך שפעל מטעם משכיר הדירה** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%90%D7%99%D7%A1%D7%95%D7%A8_%D7%A2%D7%9C_%D7%9E%D7%A9%D7%9B%D7%99%D7%A8_%D7%93%D7%99%D7%A8%D7%94_%D7%9C%D7%93%D7%A8%D7%95%D7%A9_%D7%9E%D7%A9%D7%95%D7%9B%D7%A8_%D7%93%D7%99%D7%A8%D7%94_%D7%9C%D7%A9%D7%9C%D7%9D_%D7%93%D7%9E%D7%99_%D7%AA%D7%99%D7%95%D7%95%D7%9A_%D7%9C%D7%9E%D7%AA%D7%95%D7%95%D7%9A_%D7%A9%D7%A4%D7%A2%D7%9C_%D7%9E%D7%98%D7%A2%D7%9D_%D7%9E%D7%A9%D7%9B%D7%99%D7%A8_%D7%94%D7%93%D7%99%D7%A8%D7%94>  
+  kol_zchut, he; last updated: 2026-07-28; fetched: 2026-12-12  
+  Used by: `housing_rental_lease_check`
+- **השכרת דירה ראויה למגורים** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%A9%D7%9B%D7%A8%D7%AA_%D7%93%D7%99%D7%A8%D7%94_%D7%A8%D7%90%D7%95%D7%99%D7%94_%D7%9C%D7%9E%D7%92%D7%95%D7%A8%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2026-11-25; fetched: 2026-12-12  
+  Used by: `housing_rental_lease_check`
+- **תיקון ליקויים בדירה מושכרת** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%AA%D7%99%D7%A7%D7%95%D7%9F_%D7%9C%D7%99%D7%A7%D7%95%D7%99%D7%99%D7%9D_%D7%91%D7%93%D7%99%D7%A8%D7%94_%D7%9E%D7%95%D7%A9%D7%9B%D7%A8%D7%AA>  
+  kol_zchut, he; last updated: 2025-03-02; fetched: 2026-12-12  
+  Used by: `housing_rental_lease_check`
+- **ביטול חד-צדדי של חוזה שכירות שלא עקב הפרתו** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%91%D7%99%D7%98%D7%95%D7%9C_%D7%97%D7%93-%D7%A6%D7%93%D7%93%D7%99_%D7%A9%D7%9C_%D7%97%D7%95%D7%96%D7%94_%D7%A9%D7%9B%D7%99%D7%A8%D7%95%D7%AA_%D7%A9%D7%9C%D7%90_%D7%A2%D7%A7%D7%91_%D7%94%D7%A4%D7%A8%D7%AA%D7%95>  
+  kol_zchut, he; last updated: 2026-11-24; fetched: 2026-12-12  
+  Used by: `housing_rental_lease_check`
+- **הארכת תקופת השכירות (אופציה להארכת השכירות)** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%90%D7%A8%D7%9B%D7%AA_%D7%AA%D7%A7%D7%95%D7%A4%D7%AA_%D7%94%D7%A9%D7%9B%D7%99%D7%A8%D7%95%D7%AA_(%D7%90%D7%95%D7%A4%D7%A6%D7%99%D7%94_%D7%9C%D7%94%D7%90%D7%A8%D7%9B%D7%AA_%D7%94%D7%A9%D7%9B%D7%99%D7%A8%D7%95%D7%AA)>  
+  kol_zchut, he; last updated: 2026-11-24; fetched: 2026-12-12  
+  Used by: `housing_rental_lease_check`
+- **Renting an Apartment in Israel** (`nbn`)  
+  <https://www.nbn.org.il/life-in-israel/community-and-housing/buying-and-renting/renting-in-israel/>  
+  organization, en; last updated: 2025-05-07; fetched: 2026-12-12  
+  Used by: `housing_rental_lease_check`
+- **הזמנת קוד לאתר האישי וקוד סודי** (`btl`)  
+  <https://www.btl.gov.il/About/KodSodi/Pages/default.aspx>  
+  official, he; last updated: none shown; fetched: 2026-12-12  
+  Used by: `btl_online_account`
+- **עדכון פרטי חשבון בנק** (`btl`)  
+  <https://b2b.btl.gov.il/BTL.ILG.Payments/BankAllInfo.aspx>  
+  official, he; last updated: none shown; fetched: 2026-12-12  
+  Used by: `btl_online_account`
+- **חוק עדכון כתובת, התשס"ה-2005 (חוזר ביטוח/1332)** (`btl`)  
+  <https://www.btl.gov.il/Insurance/HozrimBituah/Bituah/Pages/%D7%97%D7%95%D7%A7%20%D7%A2%D7%93%D7%9B%D7%95%D7%9F%20%D7%9B%D7%AA%D7%95%D7%91%D7%AA.aspx>  
+  law, he; last updated: 2006-08-24; fetched: 2026-12-12  
+  Used by: `btl_online_account`
+- **Create a Bituach Leumi Account** (`nbn`)  
+  <https://www.nbn.org.il/life-in-israel/government-services/bituach-leumi/create-a-bituach-leumi-account/>  
+  organization, en; last updated: 2026-05-12; fetched: 2026-12-12  
+  Used by: `btl_online_account`
+- **Update Personal Details in Bituach Leumi** (`nbn`)  
+  <https://www.nbn.org.il/life-in-israel/government-services/update-personal-details-in-bituach-leumi/>  
+  organization, en; last updated: 2023-05-23; fetched: 2026-12-12  
+  Used by: `btl_online_account`
+- **כיצד מדווחים על יציאה לחוץ לארץ?** (`btl`)  
+  <https://www.btl.gov.il/Insurance/Living_abroad/Pages/keitzadmedavhimaletziyalehutzlaaretz.aspx>  
+  official, he; last updated: none shown; fetched: 2026-12-12; other language: <https://www.btl.gov.il/English%20Homepage/Insurance/An%20Insured%20Person%20Residing%20Abroad/Pages/HowToReport.aspx>  
+  Used by: `btl_report_stay_abroad`
+- **How to report your travel abroad?** (`btl`)  
+  <https://www.btl.gov.il/English%20Homepage/Insurance/An%20Insured%20Person%20Residing%20Abroad/Pages/HowToReport.aspx>  
+  official, en; last updated: none shown; fetched: 2026-12-12; other language: <https://www.btl.gov.il/Insurance/Living_abroad/Pages/keitzadmedavhimaletziyalehutzlaaretz.aspx>  
+  Used by: `btl_report_stay_abroad`
+- **תשלום דמי ביטוח בזמן השהות בחו"ל** (`btl`)  
+  <https://www.btl.gov.il/Insurance/Living_abroad/Pages/tashlumdmeibituah.aspx>  
+  official, he; last updated: none shown; fetched: 2026-12-12  
+  Used by: `btl_report_stay_abroad`
+- **מי נחשב לתושב ישראל** (`btl`)  
+  <https://www.btl.gov.il/Insurance/Living_abroad/Pages/minehshavletoshavisrael.aspx>  
+  official, he; last updated: none shown; fetched: 2026-12-12  
+  Used by: `btl_report_stay_abroad`
+- **תקופת המתנה לקבלת שירותים רפואיים** (`btl`)  
+  <https://www.btl.gov.il/Insurance/Living_abroad/Pages/chishuvTkufatHamtana.aspx>  
+  official, he; last updated: none shown; fetched: 2026-12-12  
+  Used by: `btl_report_stay_abroad`
+- **למי שאינם עובדים, סטודנטים ותלמידי ישיבות (דרכים לתשלום דמי ביטוח)** (`btl`)  
+  <https://www.btl.gov.il/Insurance/WaysToPay/Pages/%d7%9c%d7%9e%d7%99%20%d7%a9%d7%90%d7%99%d7%a0%d7%9d%20%d7%a2%d7%95%d7%91%d7%93%d7%99%d7%9d%20%d7%a1%d7%98%d7%95%d7%93%d7%a0%d7%98%d7%99%d7%9d%20%d7%95%d7%aa%d7%9c%d7%9e%d7%99%d7%93%d7%99%20%d7%99%d7%a9%d7%99%d7%91%d7%95%d7%aa.aspx>  
+  official, he; last updated: none shown; fetched: 2026-12-12  
+  Used by: `btl_report_stay_abroad`
+- **דמי ביטוח לאומי ודמי ביטוח בריאות לתושב ישראל השוהה בחו"ל (הליך)** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%93%D7%9E%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99_%D7%95%D7%93%D7%9E%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_%D7%9C%D7%AA%D7%95%D7%A9%D7%91_%D7%99%D7%A9%D7%A8%D7%90%D7%9C_%D7%94%D7%A9%D7%95%D7%94%D7%94_%D7%91%D7%97%D7%95%22%D7%9C>  
+  kol_zchut, he; last updated: 2026-10-13; fetched: 2026-12-12  
+  Used by: `btl_report_stay_abroad`
+- **How to Notify Bituach Leumi of Travel** (`nbn`)  
+  <https://www.nbn.org.il/life-in-israel/government-services/bituach-leumi/notify-bituach-leumi-of-travel/>  
+  organization, en; last updated: 2026-06-04; fetched: 2026-12-12  
+  Used by: `btl_report_stay_abroad`
+- **Set Up Monthly Bituach Leumi Payments** (`nbn`)  
+  <https://www.nbn.org.il/life-in-israel/government-services/bituach-leumi/set-up-monthly-payments/>  
+  organization, en; last updated: 2026-07-02; fetched: 2026-12-12  
+  Used by: `btl_report_stay_abroad`
+- **Emergency Resources & Preparedness** (`nbn`)  
+  <https://www.nbn.org.il/life-in-israel/emergency-resources-life-in-israel-2/emergency-resources/>  
+  organization, en; last updated: 2025-06-17; fetched: 2026-12-12  
+  Used by: `emergency_numbers_and_alerts`
+- **Emergency Resources: Information & Links** (`shivat_zion`)  
+  <https://shivatzion-support.freshdesk.com/en/support/solutions/articles/501000348767-emergency-resources-information-links>  
+  organization, en; last updated: none shown; fetched: 2026-12-12  
+  Used by: `emergency_numbers_and_alerts`
+- **101 הזעקת עזרה** (`mda`)  
+  <https://web.archive.org/web/20261003134347id_/https://www.mdais.org/101>  
+  organization, he; last updated: 2026-10-03; fetched: 2026-12-12; other language: <https://www.mdais.org/en/101/call-for-help>; archived from: <https://www.mdais.org/101>  
+  Used by: `emergency_numbers_and_alerts`
+- **Call for help - for the deaf only** (`mda`)  
+  <https://web.archive.org/web/20261002155222id_/https://www.mdais.org/en/101/call-for-help>  
+  organization, en; last updated: 2026-10-02; fetched: 2026-12-12; archived from: <https://www.mdais.org/en/101/call-for-help>  
+  Used by: `emergency_numbers_and_alerts`
+- **Israel Home Front Command** (`home_front_command`)  
+  <https://apps.apple.com/us/app/id1542010719>  
+  official, en; last updated: 2026-10-06; fetched: 2026-12-12  
+  Used by: `emergency_numbers_and_alerts`
+- **Prohibition on Money Laundering Law 2000, secs. 1, 9-11, 15 and 4th schedule** (`knesset`)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%90%D7%99%D7%A1%D7%95%D7%A8_%D7%94%D7%9C%D7%91%D7%A0%D7%AA_%D7%94%D7%95%D7%9F>  
+  law, he; last updated: 2026-10-12; fetched: 2026-12-12  
+  Used by: `customs_declare_cash_on_arrival`
+- **Prohibition on Money Laundering Regulations (ways of reporting money on entering or leaving Israel) 2001, regs. 1-6** (`gov_finance`)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%90%D7%99%D7%A1%D7%95%D7%A8_%D7%94%D7%9C%D7%91%D7%A0%D7%AA_%D7%94%D7%95%D7%9F_(%D7%93%D7%A8%D7%9B%D7%99_%D7%93%D7%99%D7%95%D7%95%D7%97_%D7%A2%D7%9C_%D7%9B%D7%A1%D7%A4%D7%99%D7%9D_%D7%91%D7%A2%D7%AA_%D7%94%D7%9B%D7%A0%D7%99%D7%A1%D7%94_%D7%9C%D7%99%D7%A9%D7%A8%D7%90%D7%9C_%D7%90%D7%95_%D7%94%D7%99%D7%A6%D7%99%D7%90%D7%94_%D7%9E%D7%9E%D7%A0%D7%94)>  
+  law, he; last updated: 2025-05-13; fetched: 2026-12-12  
+  Used by: `customs_declare_cash_on_arrival`
+- **דיווח על הוצאת או הכנסת כספים לישראל** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%93%D7%99%D7%95%D7%95%D7%97_%D7%A2%D7%9C_%D7%94%D7%95%D7%A6%D7%90%D7%AA_%D7%90%D7%95_%D7%94%D7%9B%D7%A0%D7%A1%D7%AA_%D7%9B%D7%A1%D7%A4%D7%99%D7%9D_%D7%9C%D7%99%D7%A9%D7%A8%D7%90%D7%9C>  
+  kol_zchut, he; last updated: 2025-03-02; fetched: 2026-12-12  
+  Used by: `customs_declare_cash_on_arrival`
+- **חוזר סמנכ"ל לפיקוח על קופות החולים ושירותי בריאות נוספים 2/2026: עדכון תשלומים בעד שירותי בריאות ותרופות לשנת 2026** (`gov_health`)  
+  <https://www.gov.il/BlobFolder/policy/sbn02-2026/he/files_circulars_sbn_sbn02-2026.pdf>  
+  law, he; last updated: 2026-09-23; fetched: 2026-12-12  
+  Used by: `health_oleh_copay_ceiling`
+- **הפחתה בתקרת התשלום לעולים חדשים עבור שירותי בריאות בקופות החולים** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%A4%D7%97%D7%AA%D7%94_%D7%91%D7%AA%D7%A7%D7%A8%D7%AA_%D7%94%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D_%D7%A2%D7%91%D7%95%D7%A8_%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_%D7%91%D7%A7%D7%95%D7%A4%D7%95%D7%AA_%D7%94%D7%97%D7%95%D7%9C%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2025-03-02; fetched: 2026-12-12  
+  Used by: `health_oleh_copay_ceiling`
+- **תקרת תשלום משפחתית בקופות החולים** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%AA%D7%A7%D7%A8%D7%AA_%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%9E%D7%A9%D7%A4%D7%97%D7%AA%D7%99%D7%AA_%D7%91%D7%A7%D7%95%D7%A4%D7%95%D7%AA_%D7%94%D7%97%D7%95%D7%9C%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2026-08-03; fetched: 2026-12-12  
+  Used by: `health_oleh_copay_ceiling`
+- **אגרות עבור שירותים ותקרות תשלום** (`clalit`)  
+  <https://www.clalit.co.il/he/info/about_site/Pages/sherutim_betashlum.aspx>  
+  organization, he; last updated: 2026-06-30; fetched: 2026-12-12  
+  Used by: `health_oleh_copay_ceiling`
+- **ריכוז הסברים על תשלומים והשתתפויות עצמיות** (`maccabi`)  
+  <https://www.maccabi4u.co.il/contact-us/payments/>  
+  organization, he; last updated: 2026-07-29; fetched: 2026-12-12  
+  Used by: `health_oleh_copay_ceiling`
+- **שירותים רפואיים | מידע ללקוח - מאוחדת** (`meuhedet`)  
+  <https://www.meuhedet.co.il/%D7%9E%D7%99%D7%93%D7%A2-%D7%9C%D7%9C%D7%A7%D7%95%D7%97/%D7%94%D7%A9%D7%AA%D7%AA%D7%A4%D7%95%D7%99%D7%95%D7%AA-%D7%95%D7%A4%D7%98%D7%95%D7%A8%D7%99%D7%9D/%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D-%D7%A8%D7%A4%D7%95%D7%90%D7%99%D7%99%D7%9D/>  
+  organization, he; last updated: none shown; fetched: 2026-12-12  
+  Used by: `health_oleh_copay_ceiling`
+- **השתתפויות עצמיות, היטלים, תקרות, מחירים, עלויות ופטורים של שירותי רפואה בלאומית** (`leumit`)  
+  <https://www.leumit.co.il/insurance-policies/health-basket/health-basket-deductables/>  
+  organization, he; last updated: 2026-07-01; fetched: 2026-12-12  
+  Used by: `health_oleh_copay_ceiling`
+
 ## Reliability notes
 
 From the "Hebrew vs English" sections of the notes files, plus the site-wide notes in
@@ -1777,6 +1944,26 @@ A/1 procedure, ARLI procedures 4.1.0001 and 4.1.0006.
   the regulations (`index.justice.gov.il/Units/RashamHamtavchim/...`) is dead (archive copies since
   2025 are 404s).
 - Kol Zchut has no Hebrew page on licensing for any of the five R2 professions.
+
+### Unreadable in H1 (2026-12-12)
+
+- gov.il, 403 (bot protection), not tried or not bypassed: customs `/he/service/customs-84` (and
+  `/en/`), `/he/service/online-reporting-allenby-border-crossing`, the Ministry of Aliyah personal
+  area `/he/service/private-area-new-immigrants-and-returning-residents`, `contact-moia-service`,
+  `scheduling_an_appointment_to_the_ministry_of_aliyah_and_integration`,
+  `/he/Departments/General/health_call_center`; the PDF `firststeps_guides/he/lan lifnot -he.pdf`
+  (no archive copy).
+- tazkirim.gov.il draft standard-lease regulations (2026): a search result only, not fetched.
+- oref.org.il (`/eng`, `/heb`, `12490-17343-en/pakar.aspx`): 403 to plain and headless fetches;
+  archive copies also 403. police.gov.il and 102.gov.il: no connection, no usable archive copy.
+  mdais.org: bot challenge live; read through archive copies of October 2026.
+- ps.btl.gov.il (Bituach Leumi personal service): a JavaScript app with no readable text.
+- NBN "Update Personal Details in Bituach Leumi" (2023) links
+  `b2b.btl.gov.il/BTL.ILG.Payments/DigitalContactNForm.aspx`, which now opens the personal-service
+  app (stale, not dead). NBN's support number 04-881-2245 differs from Bituach Leumi's; not used.
+- Dead: call.gov.il `GE41` (Ministry of Health co-payment ceilings, both URL forms; connection
+  refused; no recent archive copy); the old health.gov.il `BikurRofe.aspx` link that two Kol Zchut
+  pages use (redirects there); Leumit's English deductibles page (404).
 
 ## Dead links
 

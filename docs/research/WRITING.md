@@ -29,6 +29,8 @@ consistently:
 | Yad L'Olim | `yad_lolim` | organization |
 | Blue & White Finance | `bluewhite_finance` | organization |
 | Easy Aliyah | `easy_aliyah` | organization |
+| Magen David Adom | `mda` | organization |
+| Home Front Command (IDF) | `home_front_command` | official |
 
 Note: a law hosted on Nevo and the same law on the Knesset site are one publisher (`knesset`).
 Kol Zchut summarising a law is a different publisher from the law itself.

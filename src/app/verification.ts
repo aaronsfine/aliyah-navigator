@@ -108,6 +108,8 @@ const PUBLISHER_NAMES: Record<string, string> = {
   gov_finance: "the Ministry of Finance",
   gov_capital_market: "the Capital Market, Insurance and Savings Authority",
   gov_isa: "the Israel Securities Authority",
+  mda: "Magen David Adom",
+  home_front_command: "the Home Front Command",
   btl: "Bituach Leumi",
   idf: "the IDF",
   tel_aviv_muni: "the Tel Aviv-Yafo municipality",

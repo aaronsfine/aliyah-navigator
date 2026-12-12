@@ -1,0 +1,201 @@
+# Facts from docs/research/h1/bituach-leumi-account.md (btl_report_stay_abroad F1-F12). Replaces
+# the candidate btl_notify_travel_abroad in docs/research/bituach-leumi.md.
+id: btl_report_stay_abroad
+title: { en: "Before a long stay abroad, tell Bituach Leumi and keep your contributions up to date" }
+category: benefits
+summary:
+  en: "If you go abroad for a while but your life stays centered in Israel (studies, a long trip, temporary work, visiting family), you remain insured, and you keep paying national insurance and health insurance contributions while you are away. (Olim with no work and very low income are exempt for up to their first 12 months; see the step on reporting \"not working\" if it applies to you.) Bituach Leumi asks you to report before you leave, on every long trip, not only in your first year. NBN advises doing this for any trip of a month or more; Bituach Leumi's own page gives no minimum length."
+steps:
+  - { en: "Before you leave, fill in Bituach Leumi's multi-year report form (form 6101) and give it to the insurance and collection department of your nearest branch, or send it with Bituach Leumi's online send-documents service." }
+  - { en: "If you have a Bituach Leumi online account, NBN describes another way: send a message from the account under the insurance and collection topic. Give each traveler's name and ID number, your aliyah date, why you are going, your departure and planned return dates, and say that Israel remains your center of life." }
+  - { en: "If you already pay contributions, keep paying while you are away. A standing order avoids missed payments: set one up at your bank (a direct debit form sent to your bank branch, or beneficiary code 28900 on your bank's website) or with a credit card on Bituach Leumi's payments website. A standing order does not pay off an existing debt; pay that separately." }
+  - { en: "If you are moving your life abroad rather than staying temporarily, Bituach Leumi asks for its residency questionnaire for people living abroad instead of the report form." }
+# Contributions are owed by residents aged 18 and over (guide p.71; NBN payments page). Measured
+# each day (today).
+age_on: today
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - { ">=": [{ var: age }, 18] }
+priority: optional
+# The real time is "before each departure" (BTL). There is no date to put on it, so the step is a
+# year-long window from arrival (long_running). Our reading.
+timing:
+  anchor: arrival
+  offset_days: { from: 0, to: 365 }
+  hard_deadline: false
+requires: []
+documents: [doc_btl_form_6101]
+where:
+  office: { en: "The insurance and collection department of your nearest Bituach Leumi branch, or Bituach Leumi's online send-documents service" }
+  online_url: "https://b2b.btl.gov.il/BTL.ILG.Payments/DocumentsInfo.aspx"
+cost: { en: "Unless you are still within the oleh exemption: if you have no work and no income while abroad, you pay the minimum contribution, NIS 266 a month in 2026, for each month you are away. A month in which you work even one day counts as a working month." }
+notes_if:
+  - when: true
+    text: { en: "Bituach Leumi generally keeps treating you as an Israeli resident for your first 5 years abroad, but it can check your residency earlier if it has information that you have moved your life abroad. After 5 years you must show that your stay is still temporary. Telling Bituach Leumi about your trip does not guarantee that your residency will not be questioned." }
+  - when: true
+    text: { en: "Falling behind on health insurance contributions while abroad can delay your health care when you come back. By law, if you spend 182 days or more abroad in each of two years in a row, and you are more than 12 months behind on health insurance contributions for that time, you wait one month for each such year (up to 6 months) before Israeli health services resume. The wait can be bought out with a special payment. Bituach Leumi's page puts the condition more simply, as 18 months or more in a row abroad; we show the law's wording." }
+  - when: true
+    text: { en: "If you get a Bituach Leumi allowance, tell Bituach Leumi before you leave: the Ministry of Aliyah's 2023 guide warns that leaving without reporting can create debts you would have to pay back. NBN suggests meeting your branch before a trip of 3 months or more to learn whether payments stop and how to restart them." }
+  - when: { "some": [{ "var": "children" }, true] }
+    text: { en: "Child allowance stops from the 4th month a child spends abroad, with some exceptions." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: btl_report_abroad_he
+    url: "https://www.btl.gov.il/Insurance/Living_abroad/Pages/keitzadmedavhimaletziyalehutzlaaretz.aspx"
+    title: "כיצד מדווחים על יציאה לחוץ לארץ?"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+    translation_url: "https://www.btl.gov.il/English%20Homepage/Insurance/An%20Insured%20Person%20Residing%20Abroad/Pages/HowToReport.aspx"
+  - id: btl_report_abroad_en
+    url: "https://www.btl.gov.il/English%20Homepage/Insurance/An%20Insured%20Person%20Residing%20Abroad/Pages/HowToReport.aspx"
+    title: "How to report your travel abroad?"
+    publisher: btl
+    kind: official
+    language: en
+    last_updated: null
+    fetched: 2026-12-12
+    translation_url: "https://www.btl.gov.il/Insurance/Living_abroad/Pages/keitzadmedavhimaletziyalehutzlaaretz.aspx"
+  - id: btl_abroad_payments
+    url: "https://www.btl.gov.il/Insurance/Living_abroad/Pages/tashlumdmeibituah.aspx"
+    title: "תשלום דמי ביטוח בזמן השהות בחו\"ל"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: btl_residency
+    url: "https://www.btl.gov.il/Insurance/Living_abroad/Pages/minehshavletoshavisrael.aspx"
+    title: "מי נחשב לתושב ישראל"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: btl_waiting_period
+    url: "https://www.btl.gov.il/Insurance/Living_abroad/Pages/chishuvTkufatHamtana.aspx"
+    title: "תקופת המתנה לקבלת שירותים רפואיים"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: btl_ways_to_pay_not_working
+    url: "https://www.btl.gov.il/Insurance/WaysToPay/Pages/%d7%9c%d7%9e%d7%99%20%d7%a9%d7%90%d7%99%d7%a0%d7%9d%20%d7%a2%d7%95%d7%91%d7%93%d7%99%d7%9d%20%d7%a1%d7%98%d7%95%d7%93%d7%a0%d7%98%d7%99%d7%9d%20%d7%95%d7%aa%d7%9c%d7%9e%d7%99%d7%93%d7%99%20%d7%99%d7%a9%d7%99%d7%91%d7%95%d7%aa.aspx"
+    title: "למי שאינם עובדים, סטודנטים ותלמידי ישיבות (דרכים לתשלום דמי ביטוח)"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: kz_abroad
+    url: "https://www.kolzchut.org.il/he/%D7%93%D7%9E%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99_%D7%95%D7%93%D7%9E%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_%D7%9C%D7%AA%D7%95%D7%A9%D7%91_%D7%99%D7%A9%D7%A8%D7%90%D7%9C_%D7%94%D7%A9%D7%95%D7%94%D7%94_%D7%91%D7%97%D7%95%22%D7%9C"
+    title: "דמי ביטוח לאומי ודמי ביטוח בריאות לתושב ישראל השוהה בחו\"ל (הליך)"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-10-13
+    fetched: 2026-12-12
+  - id: kz_child_allowance
+    url: "https://www.kolzchut.org.il/he/%D7%A7%D7%A6%D7%91%D7%AA_%D7%99%D7%9C%D7%93%D7%99%D7%9D"
+    title: "קצבת ילדים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-09-22
+    fetched: 2026-12-12
+  - id: health_insurance_law
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_%D7%9E%D7%9E%D7%9C%D7%9B%D7%AA%D7%99"
+    title: "חוק ביטוח בריאות ממלכתי, התשנ\"ד-1994 (sec. 58)"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: nbn_notify_travel
+    url: "https://www.nbn.org.il/life-in-israel/government-services/bituach-leumi/notify-bituach-leumi-of-travel/"
+    title: "How to Notify Bituach Leumi of Travel"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-06-04
+    fetched: 2026-12-12
+  - id: nbn_bituach_leumi
+    url: "https://www.nbn.org.il/life-in-israel/government-services/bituach-leumi/bituach-leumi/"
+    title: "Bituach Leumi"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-05-09
+    fetched: 2026-12-12
+  - id: nbn_monthly_payments
+    url: "https://www.nbn.org.il/life-in-israel/government-services/bituach-leumi/set-up-monthly-payments/"
+    title: "Set Up Monthly Bituach Leumi Payments"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-07-02
+    fetched: 2026-12-12
+  - id: moia_guide_2023
+    url: "https://www.gov.il/BlobFolder/generalpage/information_olim_tuota/he/guide-for-the-new-immigrant-HE.PDF"
+    title: "מדריך לעולה (2023), pp. 71-72, 77"
+    publisher: gov_aliyah
+    kind: official
+    language: he
+    last_updated: 2023-11-08
+    fetched: 2026-12-12
+fact_sources:
+  applies_if: [btl_report_abroad_he, btl_abroad_payments, kz_abroad, nbn_bituach_leumi, moia_guide_2023]
+  timing: [btl_report_abroad_he, btl_report_abroad_en, kz_abroad]
+  steps: [btl_report_abroad_he, btl_report_abroad_en, kz_abroad, nbn_notify_travel, btl_ways_to_pay_not_working, nbn_monthly_payments]
+  documents: [btl_report_abroad_he, kz_abroad]
+  cost: [btl_abroad_payments, kz_abroad]
+  where: [btl_report_abroad_he, kz_abroad]
+  notes_if: [btl_residency, nbn_bituach_leumi, nbn_notify_travel, health_insurance_law, btl_waiting_period, kz_abroad, moia_guide_2023, kz_child_allowance]
+notes_for_review:
+  - fact: cost
+    issue: "gap: no cited page on stays abroad (Bituach Leumi's payment and abroad pages, Kol Zchut's abroad page) says whether the oleh exemption from contributions (up to 12 months; see btl_report_not_working) continues while the oleh is abroad. The cost and summary are worded for after the exemption ends; ask Bituach Leumi"
+  - fact: timing
+    issue: "Bituach Leumi and Kol Zchut say to report before leaving; there is no date to anchor on, so the 0-365 day window from arrival (long-running) is our reading. NBN's one-month threshold is NBN only and is shown in the summary as NBN's advice"
+    values:
+      - { value: "before leaving, for a temporary stay (no minimum length given)", source: btl_report_abroad_he }
+      - { value: "inform Bituach Leumi for travel of one month or more", source: nbn_bituach_leumi }
+  - fact: steps
+    issue: "the personal-account message route (topic, details to include) is NBN only"
+    values:
+      - { value: "message from the online account under insurance and collection, with traveler details", source: nbn_notify_travel }
+  - fact: notes_if
+    resolved: true
+    rule: law_wins
+    shown_in: notes_if
+    issue: "when the health waiting period applies: the law counts absence years (182+ days abroad in 12 months, two in a row, not counting time paid up without a debt over 12 months late); Bituach Leumi and Kol Zchut say 18 consecutive months abroad plus 12 months unpaid. The law's wording is shown and Bituach Leumi's is named"
+    values:
+      - { value: "two consecutive absence years of 182+ days abroad; paid-up resident periods (no debt over 12 months late) not counted; 1 month per year, max 6", source: health_insurance_law }
+      - { value: "18 consecutive months abroad and 12 months of health contributions unpaid; 2 to 6 months", source: btl_waiting_period }
+      - { value: "18 consecutive months abroad and 12+ months behind; up to 6 months", source: kz_abroad }
+  - fact: notes_if
+    issue: "Bituach Leumi's waiting-period page lists an oleh under the Law of Return (and ezrach oleh, katin chozer) as exempt from the waiting period. The law excludes only time before becoming an oleh, so this most likely covers the first arrival, not later stays abroad. Not shown; ask Bituach Leumi"
+    values:
+      - { value: "oleh, ezrach oleh, katin chozer exempt from the waiting period", source: btl_waiting_period }
+  - fact: notes_if
+    issue: "the 5-year residency rule is Bituach Leumi (Hebrew) and NBN; that reporting does not guarantee residency is NBN only"
+    values:
+      - { value: "notifying does not guarantee residency is unaffected", source: nbn_notify_travel }
+  - fact: notes_if
+    issue: "allowance recipients: the warning about debts is from the 2023 guide for the special old-age benefit, applied here to allowances in general (our reading); NBN's 3-month advice is about special pensions"
+    values:
+      - { value: "special old-age benefit recipients must report going abroad; otherwise debts", source: moia_guide_2023 }
+      - { value: "meet your branch before 3+ months abroad if you get a special pension", source: nbn_bituach_leumi }
+  - fact: notes_if
+    issue: "the 4th-month child-allowance rule is Kol Zchut only in this research (also in btl_child_allowance_check)"
+    values:
+      - { value: "allowance stops from the 4th month abroad, with exceptions", source: kz_child_allowance }
+  - fact: cost
+    issue: "NIS 266 is a 2026 figure and changes every year. The one-working-day rule is on the Bituach Leumi page only"
+    values:
+      - { value: "NIS 266 a month from 2026-01-01; one working day makes the month a working month", source: btl_abroad_payments }

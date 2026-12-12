@@ -1,0 +1,171 @@
+# From docs/research/h1/health-fund-discount.md (F1-F10). The ceiling is automatic (Kol Zchut); no
+# source says so for the medication discount;
+# the task is a light check: be recorded as an oleh at the fund, and check the quarterly statement
+# and pharmacy charges in the first year. The 2026 amounts come from the Ministry of Health's
+# payments circular 2/2026 (in force from 1 April 2026) and each fund's own page; they are updated
+# from time to time, so recheck them after the next yearly circular.
+id: health_oleh_copay_ceiling
+title:
+  en: "Check that your health fund gives you the oleh discounts"
+category: health
+summary:
+  en: "In the first 12 months after aliyah, an oleh family's quarterly ceiling on health-fund co-payments is half the normal one, and olim get 50% off medications from the health basket. Kol Zchut says the ceiling is applied automatically. Your part is to make sure the fund knows you are an oleh and to check what you are charged, including at the pharmacy."
+steps:
+  - en: "Know what the ceiling covers: co-payments for specialist visits (including psychiatrists, dietitians and podiatrists), hospital outpatient clinics, and imaging and testing institutes. Visits to a primary doctor (a general practitioner, or a family doctor, pediatrician, internist or gynecologist) have no co-payment."
+  - en: "Show your fund the Teudat Oleh of each family member, so the fund records everyone as olim."
+  - en: "Once your family's co-payments reach the ceiling in a calendar quarter (January to March, April to June, and so on), the fund should stop charging for these services until the quarter ends."
+  - en: "Check the quarterly statement your fund sends: it shows what your family paid that quarter. If you were charged beyond the halved ceiling, ask your fund to correct it."
+  - en: "At the pharmacy, check that you pay half the usual co-payment for medications from the health basket during your first 12 months after aliyah. If not, ask your fund."
+applies_if: { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+priority: optional
+timing:
+  # The discounts last for the first 12 months after aliyah (law s.8(a1)(2)(c)(8); circular 2/2026
+  # ss.17.8.1.1, 18.2). No source gives a time to check; the window is that year.
+  anchor: arrival
+  offset_days: { from: 0, to: 365 }
+  hard_deadline: false
+requires: [health_register_fund]
+documents: [doc_teudat_oleh]
+notes_if:
+  - when: true
+    text:
+      en: "The ceiling differs by fund. In 2026 the halved quarterly ceiling for a family with a new oleh in the first year is about NIS 125 at Clalit (normal NIS 251), NIS 132 at Maccabi (normal NIS 266), NIS 146 at Meuhedet (normal NIS 293) and NIS 157 at Leumit (normal NIS 313). The amounts are updated from time to time; your fund's website gives the current one."
+  - source_note: true
+    when: true
+    text:
+      en: "Meuhedet's own page still shows NIS 145 for olim (normal NIS 290). The amounts above follow the Ministry of Health's 2026 rules."
+  - when: { "==": [{ "var": "health_fund" }, "maccabi"] }
+    text:
+      en: "Maccabi advises paying co-payments by a standing order on your bank account or credit card, so that the family's quarterly ceiling is counted automatically."
+  - when: true
+    text:
+      en: "If you receive income support (havtachat hachnasa) from Bituach Leumi, the 50% discount on medications continues from the 13th to the 36th month after aliyah. Maccabi gives this to members under retirement age."
+  - when: { "in": [{ "var": "aliyah_basis" }, ["ezrach_oleh", "katin_chozer"]] }
+    text:
+      en: "The Ministry of Health's rules define an oleh as someone who received an oleh visa or a Teudat Oleh under the Law of Return. Ask your fund whether the discounts also apply to you as an ezrach oleh or katin chozer."
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: moh_payments_circular_2026
+    # Procedure text: circular of the Deputy Director General for supervision of the health funds,
+    # updating all member payments for 2026 (from 1 April 2026). Plain fetch worked.
+    url: "https://www.gov.il/BlobFolder/policy/sbn02-2026/he/files_circulars_sbn_sbn02-2026.pdf"
+    title: "חוזר סמנכ\"ל לפיקוח על קופות החולים ושירותי בריאות נוספים 2/2026: עדכון תשלומים בעד שירותי בריאות ותרופות לשנת 2026"
+    publisher: gov_health
+    kind: law
+    language: he
+    last_updated: 2026-09-23
+    fetched: 2026-12-12
+  - id: nhi_law
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_%D7%9E%D7%9E%D7%9C%D7%9B%D7%AA%D7%99"
+    title: "חוק ביטוח בריאות ממלכתי, התשנ\"ד-1994"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-09-09
+    fetched: 2026-12-12
+  - id: kz_oleh_ceiling
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%A4%D7%97%D7%AA%D7%94_%D7%91%D7%AA%D7%A7%D7%A8%D7%AA_%D7%94%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D_%D7%A2%D7%91%D7%95%D7%A8_%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_%D7%91%D7%A7%D7%95%D7%A4%D7%95%D7%AA_%D7%94%D7%97%D7%95%D7%9C%D7%99%D7%9D"
+    title: "הפחתה בתקרת התשלום לעולים חדשים עבור שירותי בריאות בקופות החולים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-03-02
+    fetched: 2026-12-12
+  - id: kz_family_ceiling
+    url: "https://www.kolzchut.org.il/he/%D7%AA%D7%A7%D7%A8%D7%AA_%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%9E%D7%A9%D7%A4%D7%97%D7%AA%D7%99%D7%AA_%D7%91%D7%A7%D7%95%D7%A4%D7%95%D7%AA_%D7%94%D7%97%D7%95%D7%9C%D7%99%D7%9D"
+    title: "תקרת תשלום משפחתית בקופות החולים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-08-03
+    fetched: 2026-12-12
+  - id: moia_guide_new_immigrant_2023
+    # 9th edition (2023), p.67. The content owner's copy (docs/research/gov-il-pass-3.md). Older
+    # than the other sources: a newer source wins where they differ.
+    url: "https://www.gov.il/BlobFolder/generalpage/information_olim_tuota/he/guide-for-the-new-immigrant-HE.PDF"
+    title: "Guide for the New Immigrant, 9th edition, 2023 (Ministry of Aliyah and Integration, Hebrew)"
+    publisher: gov_aliyah
+    kind: official
+    language: he
+    last_updated: 2023-11-08
+    fetched: 2026-12-12
+  - id: clalit_fees
+    url: "https://www.clalit.co.il/he/info/about_site/Pages/sherutim_betashlum.aspx"
+    title: "אגרות עבור שירותים ותקרות תשלום"
+    publisher: clalit
+    kind: organization
+    language: he
+    last_updated: 2026-06-30
+    fetched: 2026-12-12
+  - id: maccabi_payments
+    url: "https://www.maccabi4u.co.il/contact-us/payments/"
+    title: "ריכוז הסברים על תשלומים והשתתפויות עצמיות"
+    publisher: maccabi
+    kind: organization
+    language: he
+    last_updated: 2026-07-29
+    fetched: 2026-12-12
+  - id: maccabi_olim
+    url: "https://www.maccabi4u.co.il/contact-us/join_maccabi/new_immigrants/"
+    title: "עולים חדשים"
+    publisher: maccabi
+    kind: organization
+    language: he
+    last_updated: 2026-05-18
+    fetched: 2026-12-12
+  - id: meuhedet_copay
+    url: "https://www.meuhedet.co.il/%D7%9E%D7%99%D7%93%D7%A2-%D7%9C%D7%9C%D7%A7%D7%95%D7%97/%D7%94%D7%A9%D7%AA%D7%AA%D7%A4%D7%95%D7%99%D7%95%D7%AA-%D7%95%D7%A4%D7%98%D7%95%D7%A8%D7%99%D7%9D/%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D-%D7%A8%D7%A4%D7%95%D7%90%D7%99%D7%99%D7%9D/"
+    title: "שירותים רפואיים | מידע ללקוח - מאוחדת"
+    publisher: meuhedet
+    kind: organization
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: leumit_deductibles
+    url: "https://www.leumit.co.il/insurance-policies/health-basket/health-basket-deductables/"
+    title: "השתתפויות עצמיות, היטלים, תקרות, מחירים, עלויות ופטורים של שירותי רפואה בלאומית"
+    publisher: leumit
+    kind: organization
+    language: he
+    last_updated: 2026-07-01
+    fetched: 2026-12-12
+fact_sources:
+  # Who: a family with a new oleh in the first 12 months (law, circular, Kol Zchut x2, guide, Maccabi).
+  applies_if: [nhi_law, moh_payments_circular_2026, kz_oleh_ceiling, kz_family_ceiling, moia_guide_new_immigrant_2023, maccabi_olim]
+  # First 12 months after aliyah (law, circular, Kol Zchut, guide, Maccabi).
+  timing: [nhi_law, moh_payments_circular_2026, kz_oleh_ceiling, moia_guide_new_immigrant_2023, maccabi_olim]
+  # Services covered, calendar quarter, automatic, quarterly statement, Teudat Oleh, medications.
+  steps: [moh_payments_circular_2026, kz_oleh_ceiling, kz_family_ceiling, maccabi_olim, maccabi_payments]
+  documents: [maccabi_olim]
+  notes_if: [moh_payments_circular_2026, clalit_fees, maccabi_payments, maccabi_olim, meuhedet_copay, leumit_deductibles]
+notes_for_review:
+  - fact: notes_if
+    resolved: true
+    rule: law_wins
+    shown_in: notes_if
+    issue: "Meuhedet ceiling: the Ministry of Health circular 2/2026 (in force from 1 April 2026) gives 292.57 / 146.28; Meuhedet's own page (no date shown) gives 290 / 145. The procedure text is shown, rounded; the page's figure is named in a source note."
+    values:
+      - { value: "NIS 146.28 per quarter for a family with an oleh in the first year (normal NIS 292.57)", source: moh_payments_circular_2026 }
+      - { value: "NIS 145 per quarter for olim in the first year (normal NIS 290)", source: meuhedet_copay }
+  - fact: notes_if
+    issue: "2026 amounts: they change with each yearly payments update (circular 2/2026 applies from 1 April 2026). Recheck after the next circular. The fund pages round the circular's figures (Clalit 250/125 vs 250.77/125.39; Maccabi 266/132 vs 266.15/132.41; Leumit 313.40/156.70 vs 313.46/156.73)."
+  - fact: steps
+    issue: "the 50% medication discount for olim in the first 12 months is in circular 2/2026 s.17.8.1.1 and on Maccabi's olim page only; Clalit's and Leumit's fee pages don't list it, and no source says whether it is applied automatically"
+    values:
+      - { value: "50% off medications for the first 12 months after aliyah", source: moh_payments_circular_2026 }
+      - { value: "50% off basket medications for a year from aliyah", source: maccabi_olim }
+  - fact: steps
+    issue: "showing each family member's Teudat Oleh at the fund, and paying by standing order so the ceiling is counted, are Maccabi's advice only; the quarterly statement is Kol Zchut only"
+  - fact: documents
+    issue: "single source: only Maccabi asks to show a Teudat Oleh for each family member to secure the olim rights"
+  - fact: notes_if
+    issue: "unclear whether ezrach oleh and katin chozer get the discounts: circular 2/2026 s.16.5 defines an oleh as someone with an oleh visa or oleh certificate under the Law of Return; the law (s.8(a1)(2)(c)(8)) says only 'a new oleh'. No source addresses them."
+  - fact: notes_if
+    issue: "income-support extension (months 13-36): circular 2/2026 s.17.8.1.2.2 and Maccabi only; Maccabi adds 'under retirement age', the circular doesn't say this for olim"
+    values:
+      - { value: "income-support recipients: 50% off medications from month 13 to month 36 after aliyah", source: moh_payments_circular_2026 }
+      - { value: "income-support recipients under retirement age: 50% off medications for up to 3 years from aliyah", source: maccabi_olim }
+  - fact: timing
+    issue: "no source gives a time to check; the window is the 12-month discount period, our reading"

@@ -202,3 +202,13 @@ Not on gov.il, but official pages that an automated client could not read. Ranke
 | 9 | meyda.education.gov.il/files/MinhalPedagogy/amchi/rishumganeytaspah.pdf and rishumyesoditashpah.pdf | gov_education | Fetched; Hebrew text not extractable (needs a human read) | 2027/28 registration dates | `edu_register_next_year` | 1 |
 | 10 | <https://fs.knesset.gov.il/globaldocs/MMM/6f5797aa-638b-ed11-8151-005056aac6c3/2_6f5797aa-638b-ed11-8151-005056aac6c3_11_20023.pdf> | knesset (research centre) | Fetched; Hebrew text not extractable | Official second source on housing-loan criteria | `housing_mortgage_eligibility_certificate` | 1 |
 | 11 | <https://itur.mof.gov.il/> | Ministry of Finance | JavaScript app | Finding old pension savings | (none in v1); dropped `pension_find_old_savings` | 0 |
+
+## Added in H1 (2026-12-12)
+
+| Page | Would confirm | Ids it would upgrade |
+|---|---|---|
+| <https://www.gov.il/he/service/customs-84> | Declaring money at entry and exit; the form | `customs_declare_cash_on_arrival` |
+| <https://www.gov.il/he/service/online-reporting-allenby-border-crossing> | The Allenby limit (CUSTOMS-7) | `customs_declare_cash_on_arrival` |
+| <https://www.gov.il/he/service/private-area-new-immigrants-and-returning-residents> | Changing the bank account the Ministry of Aliyah pays into | `btl_online_account` |
+| gov.il `contact-moia-service`, `scheduling_an_appointment_to_the_ministry_of_aliyah_and_integration` | Information center hours and languages (MOIA-14) | `emergency_numbers_and_alerts`, `moia_open_file` |
+| <https://www.gov.il/he/Departments/General/health_call_center> | Ministry of Health hotline (low value) | `health_oleh_copay_ceiling` |
