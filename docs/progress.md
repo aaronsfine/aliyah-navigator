@@ -110,6 +110,19 @@ content the merge brings in). If `master` gets the merge, `auto/run-5` still mer
   marked "none" though a task covers it) and three mediums, all fixed; round 2 no high or medium,
   its low fixed. Review cost 187,495 subagent tokens.
 
-**Next step:** wait for the owner: answer the G1 questions in `docs/blockers.md` (scope of
-before-aliyah and returning residents; approve or reorder H1-H3), then run H1. The R1 and R2
-questions are still open too.
+- 2026-12-12: owner's G1 decisions recorded in `docs/blockers.md` (Resolved); backlog H1, PRE1,
+  H2, H3 added (`477d3e8`).
+- H1 done: research notes `b6633a2` (`docs/research/h1/`), drafts in the next commit. Six unverified
+  tasks: `housing_rental_lease_check`, `btl_online_account`, `btl_report_stay_abroad`,
+  `emergency_numbers_and_alerts`, `customs_declare_cash_on_arrival`, `health_oleh_copay_ceiling`.
+  Publisher names `mda`, `home_front_command`. Conflicts MOIA-14, BTL-6, HEALTH-7, CUSTOMS-7 to 10,
+  HOUSING-3. Owner questions under "H1 decisions still open" in `docs/blockers.md`. Reviewer:
+  round 1 one high (stay-abroad cost ignored the oleh exemption) and five mediums, fixed; round 2
+  no high, its medium and low fixed.
+- H1 token cost (subagent tokens as reported): research 880,096 (renting 166,533; Bituach Leumi
+  206,196; emergency numbers 152,928; cash 140,212; health-fund ceiling 214,227), review 302,690
+  (round 1 145,343; round 2 157,347); total 1,182,786, plus the main session's own work (not
+  measured). Estimate was about 1.0M-1.5M.
+
+**Next step:** PRE1 (one light "before you make aliyah" step; backlog item 20), then H2. The owner
+can answer the H1, R1 and R2 questions in `docs/blockers.md` at any time.

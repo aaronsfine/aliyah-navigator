@@ -187,7 +187,7 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
    housing, health, US tax, ...). No research yet: build the map, and propose the first three
    content batches with token estimates. Owner decisions go to `docs/blockers.md`.
 
-19. [ ] **H1: content batch, everyone's first months** (owner, 2026-12-12; `docs/coverage/topics.md`):
+19. [x] **H1: content batch, everyone's first months** (owner, 2026-12-12; `docs/coverage/topics.md`):
    research and unverified drafts for renting an apartment; the Bituach Leumi account, updating
    details and reporting travel abroad; emergency numbers and hotlines in other languages;
    reporting cash carried into or out of Israel; the oleh discount on health-fund charges. Like R1
