@@ -13,13 +13,18 @@ import { dayCount, homeView } from "./home";
 import { canSkip, visibleQuestions } from "./questions";
 import type { AppState } from "./state";
 import { NO_SITE, issuesUrl, reportUrl, type SiteInfo } from "./site";
-import { languageName, plainSourceNotes, siteOf, verificationView } from "./verification";
+import { plainSourceNotes, verificationView } from "./verification";
 import type { Verification } from "../content/types";
+import { verificationDetails } from "./verification-details";
+import { savedLettersSection } from "./letter";
+import type { LetterType } from "../letters/types";
 
 export interface AppContent {
   questions: Question[];
   tasks: Task[];
   documents: ContentDocument[];
+  /** The letter catalog ("Explain a letter"); absent in content that has none. */
+  letters?: LetterType[];
 }
 
 const PRIVACY = html`
@@ -199,22 +204,6 @@ function reportLink(ctx: Ctx, kind: "step" | "document", item: { id: string; tit
 }
 
 
-function verificationDetails(v: Verification): Html {
-  const view = verificationView(v);
-  return html`<details class="verification">
-    <summary>${view.label}</summary>
-    <div class="verification-body">
-      <p>${view.levelText}</p>
-      ${view.sources.length
-        ? html`<h4>Sources (${view.sourceCount} ${view.sourceCount === 1 ? "publisher" : "publishers"}, ${view.pageCount} ${view.pageCount === 1 ? "page" : "pages"})</h4>
-          <ul class="sources">${view.sources.map(
-            (s) => html`<li>${extLink(s.url, s.title)}
-              <span class="meta">${siteOf(s)} · ${languageName(s.language)}${s.last_updated ? ` · page updated ${formatDate(s.last_updated)}` : ""} · read ${formatDate(s.fetched)}${s.archived_from ? " · archived copy" : ""}</span></li>`,
-          )}</ul>`
-        : null}
-    </div>
-  </details>`;
-}
 
 /**
  * The collapsed "Source notes": notes about the sources from the content (source_note), then the
@@ -637,7 +626,9 @@ export function renderHome(content: AppContent, state: AppState, today: string, 
       ${home.noRush ? homeLine("sec-norush", "No rush", `${count(home.noRush, "step is", "steps are")} open for a year or more.`, "sec-long_running", "See them") : null}
       ${home.whenever ? homeLine("sec-whenever-line", "Whenever it applies", wheneverText(plan), "sec-whenever", "See them") : null}
       ${home.unplaced ? homeLine("sec-unplaced-line", "Not yet scheduled", `${count(home.unplaced, "step needs", "steps need")} more answers or research before it can be dated.`, "sec-unplaced", "See them") : null}
-      <p class="all-steps no-print"><button type="button" class="primary" data-action="open-list">All ${checklist.items.length} steps</button></p>
+      ${savedLettersSection(content.letters ?? [], state, today)}
+      <p class="all-steps no-print"><button type="button" class="primary" data-action="open-list">All ${checklist.items.length} steps</button>
+        ${content.letters?.length ? html`<button type="button" data-action="open-letter">Explain a letter</button>` : null}</p>
       ${PRIVACY}
       ${DISCLAIMER}
       ${siteFooter(site)}
@@ -678,6 +669,7 @@ export function renderBuiltChecklist(content: AppContent, built: Checklist, stat
           .map(([id, n]) => html`<li><button type="button" class="chip" data-action="jump" data-target="${id}">${CHIP_LABELS[id] ?? id} <span class="count">${n}</span></button></li>`)}</ul></nav>
       </div>
       ${reviewSections(plan, ctx)}
+      ${savedLettersSection(content.letters ?? [], state, today)}
       ${section("sec-now", "To do now", "Open now, or opening in the next two weeks. Anything with a deadline in the next two weeks comes first.", plan.now, ctx, null, true)}
       ${plan.groups.map((g) => section(`sec-${g.phase}`, PHASE_TITLES[g.phase], PHASE_INTROS[g.phase] ?? null, g.items, ctx, null, true))}
       ${documentsSection(ctx)}
@@ -758,6 +750,16 @@ export function renderAbout(content: AppContent, site: SiteInfo = NO_SITE): Html
       no analytics and no cookies, and loads nothing from other sites. Like any website, the hosting
       service may keep ordinary access logs of visits. <strong>Clear my data</strong> on the start screen
       removes everything the site saved.</p>
+
+      <h2>Explain a letter</h2>
+      <p>Explanations of letters come from a list of letter types we wrote up from official sources; nothing
+      is made up for your letter. A photo is read by a text reader that runs in your browser, with
+      its Hebrew model served from this site: the photo and the text never leave your device and are
+      not saved. If you add a letter to your checklist, only its type and dates are saved, in this
+      browser. If a letter doesn't match any type we know, we say so rather than guess.</p>
+      <p class="meta">The text reader is Tesseract (tesseract.js, Apache License 2.0) with its Hebrew
+      model packaged as @tesseract.js-data/heb (MIT License). The Inter font is under the SIL Open Font
+      License 1.1.</p>
 
       <h2>Contact and corrections</h2>
       ${site.repo

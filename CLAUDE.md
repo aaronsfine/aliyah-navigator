@@ -209,3 +209,9 @@ npm run ui-personas      # build, open each personas/*.json checklist at 390x844
 - "Report a problem" links (`src/app/site.ts`) carry only the content task's id and title, never
   answers or item ids (`task@year` holds a child's birth year). Never follow them in ui-smoke.
 - The site is deployed only by the workflow after all checks pass; never deploy by hand (see Pushing).
+- "Explain a letter" (`#letter`, `#letter/<id>`, `src/app/letter.ts`): explanations come only from the
+  validated catalog (`content/letters`, bundled by `vite.config.ts`). The letter's text and photo stay in
+  memory; only `state.letters` (type, dates, done) is stored. OCR (`web/ocr.ts`) loads tesseract.js,
+  its engine and the Hebrew model from `dist/ocr/` (copied by the `ocrPlugin`), never a CDN:
+  `workerBlobURL: false`, `cacheMethod: "none"`. Two matches with the same confidence give no single
+  answer (`bestLetter`); the reader picks.

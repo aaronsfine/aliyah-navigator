@@ -16,7 +16,9 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { build, preview } from "vite";
 import { chromium } from "playwright";
-import { loadContent } from "./lib/load-content";
+import { AxeBuilder } from "@axe-core/playwright";
+import { loadContent, loadLetters } from "./lib/load-content";
+import { validateLetters } from "../src/letters/validate";
 import { findInternalText, internalNames, schemaFieldNames } from "./lib/page-text";
 import { parseState, STATE_VERSION, STORAGE_KEY } from "../src/app/state";
 import { buildChecklist } from "../src/engine";
@@ -37,7 +39,8 @@ const content = {
   tasks: bundle.tasks.map((f) => f.data as Task),
   documents: bundle.documents.map((f) => f.data as ContentDocument),
 };
-const ids = [...content.questions, ...content.tasks, ...content.documents].map((x) => x.id);
+const letters = validateLetters(loadLetters(join(root, "content")).files).letters;
+const ids = [...content.questions, ...content.tasks, ...content.documents, ...letters].map((x) => x.id);
 const fields = new Set<string>();
 for (const f of readdirSync(join(root, "schema"))) schemaFieldNames(JSON.parse(readFileSync(join(root, "schema", f), "utf8")), fields);
 const names = internalNames(ids, fields);
@@ -178,6 +181,30 @@ async function check(p: Persona, stored: string, vp: { width: number; height: nu
   if (items !== expected.rows) why.push(`full list has ${items} rows, expected ${expected.rows} (one per step)`);
   const text = await pageText("full list");
   for (const t of p.expectText) if (!text.includes(t)) why.push(`expected text not shown: "${t}"`);
+  // L-app: the letter screen and every letter type's explanation, with this persona's data stored.
+  const axe = async (where: string) => {
+    const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"]).analyze();
+    for (const v of r.violations) why.push(`${where}: axe ${v.id} (${v.nodes.length})`);
+  };
+  await page.evaluate(() => (location.hash = "#letter"));
+  try {
+    await page.waitForSelector(".letter-view #letter-form", { timeout: 5000 });
+    await axe("letter screen");
+    await pageText("letter screen");
+  } catch {
+    why.push("the letter screen did not open");
+  }
+  for (const [i, l] of letters.entries()) {
+    await page.evaluate((id) => (location.hash = `#letter/${id}`), l.id);
+    try {
+      await page.waitForSelector(`.letter-card #letter-add-${l.id}`, { timeout: 5000 });
+    } catch {
+      why.push(`letter ${l.id}: the explanation did not open`);
+      continue;
+    }
+    if (i === 0) await axe(`letter ${l.id}`);
+    await pageText(`letter ${l.id}`);
+  }
   if (foreign.length) why.push(`requests to other sites: ${foreign.join(", ")}`);
   if (errors.length) why.push(`page errors: ${errors.join("; ")}`);
   await context.close();

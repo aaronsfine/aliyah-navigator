@@ -248,3 +248,24 @@ None.
   browser read of the Ministry of Aliyah page (C4b, `docs/research/gov-il-pass-4.md`); weights
   kept; batches set (V1, R1, R2); the profession question gets the full list with a search box
   (Q1).
+
+## L-app decisions (owner to confirm)
+
+- **What is stored.** Only the letter type, the date the reader confirmed (or a date typed from the
+  letter), and the day it was marked done, in `localStorage` with the rest of the state. The text
+  and the photo are never stored; they are gone on reload. At most 50 saved letters.
+- **Deadline arithmetic.** For "N days from X", the starting day counts as day 1, so the date shown
+  is from + N - 1: never later than the real deadline under any reading. The reader is told this.
+  A date in the future can't be entered as the letter's or delivery date.
+- **Where saved letters show.** A "Letters you're dealing with" section on Next up and the full
+  list, separate from the steps (they are not checklist tasks and don't count in the progress ring).
+- **OCR size.** The text reader adds about 4 MB (one of three engine builds, chosen by the browser)
+  plus the 0.6 MB Hebrew model, loaded only when a photo is chosen. Photos are read as they are (no
+  cropping or rotation); the reader is asked to check and fix the text before explaining it.
+- **Unverified letters.** All 17 letter types are unverified drafts; the card shows the usual
+  neutral verification label and sources, and a line to follow the letter itself.
+
+- **Left from review (low).** "What this letter means" for a type already saved still offers Add
+  (duplicates possible); ui-personas runs axe on the empty letter screen and the first letter type
+  only (ui-smoke covers the explained card and saved letters at both sizes). Before the
+  questionnaire is finished, letters can be explained but not added.

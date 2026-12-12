@@ -3,8 +3,10 @@
 
 import { defineConfig, type Plugin } from "vite";
 import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { loadContent } from "./scripts/lib/load-content";
+import { loadContent, loadLetters } from "./scripts/lib/load-content";
+import { validateLetters } from "./src/letters/validate";
 import { validateContent } from "./src/content/validate";
 import { cleanSite, repoFromRemote } from "./src/app/site";
 
@@ -18,17 +20,48 @@ function contentPlugin(): Plugin {
     load(id) {
       if (id !== "\0" + CONTENT_ID) return undefined;
       const { bundle, problems } = loadContent(contentDir);
-      const errors = [...problems, ...validateContent(bundle).errors];
+      const letterLoad = loadLetters(contentDir);
+      const letterResult = validateLetters(letterLoad.files);
+      const errors = [...problems, ...validateContent(bundle).errors, ...letterLoad.problems, ...letterResult.errors];
       if (errors.length) {
         throw new Error(`content has errors; run npm run validate\n${errors.map((e) => `  ${e.file}: ${e.message}`).join("\n")}`);
       }
-      for (const f of [...bundle.questions, ...bundle.tasks, ...bundle.documents]) this.addWatchFile(join(contentDir, f.file));
+      for (const f of [...bundle.questions, ...bundle.tasks, ...bundle.documents, ...letterLoad.files]) this.addWatchFile(join(contentDir, f.file));
       const data = {
         questions: bundle.questions.map((f) => f.data),
         tasks: bundle.tasks.map((f) => f.data),
         documents: bundle.documents.map((f) => f.data),
+        letters: letterResult.letters,
       };
       return `export default ${JSON.stringify(data)};`;
+    },
+  };
+}
+
+/** OCR files served from this site (L-app): tesseract.js's worker, its engine and the Hebrew model. */
+const OCR_FILES: Record<string, string> = {
+  "ocr/worker.min.js": "node_modules/tesseract.js/dist/worker.min.js",
+  "ocr/core/tesseract-core-lstm.wasm.js": "node_modules/tesseract.js-core/tesseract-core-lstm.wasm.js",
+  "ocr/core/tesseract-core-simd-lstm.wasm.js": "node_modules/tesseract.js-core/tesseract-core-simd-lstm.wasm.js",
+  "ocr/core/tesseract-core-relaxedsimd-lstm.wasm.js": "node_modules/tesseract.js-core/tesseract-core-relaxedsimd-lstm.wasm.js",
+  "ocr/lang/heb.traineddata.gz": "node_modules/@tesseract.js-data/heb/4.0.0_best_int/heb.traineddata.gz",
+};
+
+function ocrPlugin(): Plugin {
+  const file = (rel: string) => join(import.meta.dirname, rel);
+  return {
+    name: "aliyah-ocr",
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const path = (req.url ?? "").split("?")[0]!.replace(/^\//, "");
+        const src = OCR_FILES[path];
+        if (!src) return next();
+        res.setHeader("Content-Type", path.endsWith(".js") ? "text/javascript" : "application/octet-stream");
+        res.end(readFileSync(file(src)));
+      });
+    },
+    generateBundle() {
+      for (const [fileName, src] of Object.entries(OCR_FILES)) this.emitFile({ type: "asset", fileName, source: readFileSync(file(src)) });
     },
   };
 }
@@ -54,7 +87,7 @@ export default defineConfig({
   define: { __SITE__: JSON.stringify(site) },
   root: "web",
   base: "./",
-  plugins: [contentPlugin()],
+  plugins: [contentPlugin(), ocrPlugin()],
   // The bundle is mostly the content itself (about 145 kB gzipped); one file keeps the app offline-simple.
   build: { outDir: "../dist", emptyOutDir: true, chunkSizeWarningLimit: 2000 },
 });
