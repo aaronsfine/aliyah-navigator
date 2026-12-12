@@ -216,7 +216,7 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
    tests. Decisions provisional in `docs/blockers.md`. The explanation always comes from the
    curated, sourced catalog, never generated text; nothing leaves the device.
 
-24. [ ] **L-test: matcher test scaffolding**: synthetic, clearly fictional letter texts (made-up
+24. [x] **L-test: matcher test scaffolding**: synthetic, clearly fictional letter texts (made-up
    names, invalid-format ID numbers, "TEST" in the header) as test fixtures only; each matches
    exactly one catalog entry; near-misses that must not match.
 

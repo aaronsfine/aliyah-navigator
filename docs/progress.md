@@ -169,6 +169,15 @@ content the merge brings in). If `master` gets the merge, `auto/run-5` still mer
 - L0 token cost: research map 229,287; review 86,488 + 62,863; total 378,638 subagent tokens.
 - W1 review round 2 was 45,059 subagent tokens.
 
-**Next step:** L-test (item 24): the matcher (`src/letters/match.ts`, drafted in the session
-scratchpad), a synthetic test catalog and fictional letters (TEST header, invalid ID format) that
-each match exactly one entry, plus near-misses that match none.
+- L-test done: `src/letters/match.ts` (`matchLetter`: a heading is required, the sender's name
+  makes it medium, a supporting phrase or form number makes it high, an excluded phrase rules it out;
+  `bestLetter`: one medium or high answer, or none on a tie), `tests/letters/fixtures/` (a synthetic
+  catalog and fictional letters with TEST headers and impossible ID numbers, near-misses included),
+  `tests/letters/match.test.ts` (each fixture matches exactly one entry or none; every real entry
+  in `content/letters` must have a fixture; the app never imports the fixtures). Reviewer: no high;
+  two mediums (test gaps) and lows fixed.
+- L-test token cost: review 36,643 subagent tokens.
+
+**Next step:** L1 (item 25): the first research batch (BL-01..BL-06, AR-01..AR-04 in
+`docs/coverage/letters.md`), as unverified drafts in `content/letters/`, each with a fixture letter
+in `tests/letters/fixtures/letters.ts` (catalog "real").
