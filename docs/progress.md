@@ -135,4 +135,12 @@ content the merge brings in). If `master` gets the merge, `auto/run-5` still mer
   session scratchpad (229,287 subagent tokens) and goes into `docs/coverage/letters.md` on
   `auto/letters-1`.
 
-**Next step:** W1 (backlog item 21) on `auto/run-6`, then U1 (item 22) on `auto/ui-1`.
+- W1 done: `timing.anchor: whenever` with a `trigger` (schema, validator, engine phase
+  "whenever", app section "Whenever it applies": never passed, overdue, urgent or done, no
+  checkbox; a stored done date is ignored). `housing_rental_lease_check` and
+  `btl_report_stay_abroad` converted. Tests in `tests/engine/whenever.test.ts`,
+  `tests/app/whenever.test.ts`, validator. Reviewer: round 1 one high (a stored done date still
+  showed as done) and two mediums, fixed; round 2 no high or medium. Review cost about 67,198 +
+  round 2 subagent tokens (main-session build work not measured).
+
+**Next step:** U1 (item 22) on `auto/ui-1`, from `auto/run-6`; spec `docs/specs/u1-ui.md`.

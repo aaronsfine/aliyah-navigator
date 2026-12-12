@@ -198,7 +198,7 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
    Jewish Agency, plus the document list, reusing the existing documents. Light: link to their
    process, don't duplicate it.
 
-21. [ ] **W1: "Whenever it applies" steps** (owner, 2026-12-12): a step kind with no date
+21. [x] **W1: "Whenever it applies" steps** (owner, 2026-12-12): a step kind with no date
    (`timing.anchor: whenever` with a `trigger`), in its own section "Whenever it applies", always
    available, never passed or overdue. Convert `housing_rental_lease_check` and
    `btl_report_stay_abroad`. Tests. On `auto/run-6`.
