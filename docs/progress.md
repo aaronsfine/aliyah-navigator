@@ -124,5 +124,15 @@ content the merge brings in). If `master` gets the merge, `auto/run-5` still mer
   (round 1 145,343; round 2 157,347); total 1,182,786, plus the main session's own work (not
   measured). Estimate was about 1.0M-1.5M.
 
-**Next step:** PRE1 (one light "before you make aliyah" step; backlog item 20), then H2. The owner
-can answer the H1, R1 and R2 questions in `docs/blockers.md` at any time.
+- PRE1 done: `apply_for_aliyah` (unverified; window 300 to 30 days before arrival; reuses four
+  documents; ezrach oleh and katin chozer notes). Conflict PRE-1 (UK applicants). Provisional
+  answers under "PRE1 decisions" in `docs/blockers.md`. Reviewer: round 1 no high, five mediums
+  fixed; round 2 no high, one medium (the guide covers the katin chozer too) and lows fixed.
+  Cost: research 172,288, review 140,712 (85,493 + 55,219); total 312,999 subagent tokens.
+- 2026-12-12 evening: the owner's order is PRE1, then W1 ("Whenever it applies"), then U1 on
+  `auto/ui-1` (from `auto/run-6`; spec `docs/specs/u1-ui.md`), then the letter explainer (L0,
+  L-test, L1..., L-app) on `auto/letters-1` from `auto/ui-1`. L0's research map was drafted in the
+  session scratchpad (229,287 subagent tokens) and goes into `docs/coverage/letters.md` on
+  `auto/letters-1`.
+
+**Next step:** W1 (backlog item 21) on `auto/run-6`, then U1 (item 22) on `auto/ui-1`.
