@@ -231,5 +231,14 @@ content the merge brings in). If `master` gets the merge, `auto/run-5` still mer
 - L4 token cost: research 590,570 (part A 294,918, part B 295,652); review 150,020 + 53,474 +
   67,627; total 861,691 subagent tokens.
 
-**Next step:** L5 (banks, courts, land taxes: BK-01..03, CT-01..03, TX-01, TX-02), per
-`docs/coverage/letters.md`. L4's Execution Office entries wait for the owner (see blockers).
+- L5 blocked in part (batch 5 of item 25): `civil_claim_filed` (CT-03; defense within 30 days of
+  delivery) and `bank_aggravated_restriction_notice` (BK-03) are in the catalog (27 letter types).
+  Six entries are held back in pairs in `docs/research/letters/drafts/l5/` after 3 review rounds
+  (small claim and its judgment; the returned-checks warning and the bank's restriction notice;
+  purchase and betterment tax): each round's excludes fixed the probes and broke other real
+  wording. Details and what is needed under "L5 blocked" in `docs/blockers.md`.
+- L5 token cost: research 531,737 (part A 267,279, part B 264,458); review 131,886 + 92,659 +
+  73,570; total 829,852 subagent tokens.
+
+**Next step:** L6 (income tax, VAT, Bituach Leumi enforcement: TX-03, TX-04, TX-05, TX-08..11,
+BL-07..09), per `docs/coverage/letters.md`. L4's and L5's held-back entries wait for the owner.
