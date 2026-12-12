@@ -4,7 +4,7 @@ id: btl_report_stay_abroad
 title: { en: "Before a long stay abroad, tell Bituach Leumi and keep your contributions up to date" }
 category: benefits
 summary:
-  en: "If you go abroad for a while but your life stays centered in Israel (studies, a long trip, temporary work, visiting family), you remain insured, and you keep paying national insurance and health insurance contributions while you are away. (Olim with no work and very low income are exempt for up to their first 12 months; see the step on reporting \"not working\" if it applies to you.) Bituach Leumi asks you to report before you leave, on every long trip, not only in your first year. NBN advises doing this for any trip of a month or more; Bituach Leumi's own page gives no minimum length."
+  en: "If you go abroad for a while but your life stays centered in Israel (studies, a long trip, temporary work, visiting family), you remain insured, and you keep paying national insurance and health insurance contributions while you are away. (Olim with no work and very low income are exempt for up to their first 12 months; see the step on reporting \"not working\" if it applies to you.) Bituach Leumi asks you to report before you leave. NBN advises doing this for any trip of a month or more; Bituach Leumi's own page gives no minimum length."
 steps:
   - { en: "Before you leave, fill in Bituach Leumi's multi-year report form (form 6101) and give it to the insurance and collection department of your nearest branch, or send it with Bituach Leumi's online send-documents service." }
   - { en: "If you have a Bituach Leumi online account, NBN describes another way: send a message from the account under the insurance and collection topic. Give each traveler's name and ID number, your aliyah date, why you are going, your departure and planned return dates, and say that Israel remains your center of life." }
@@ -18,12 +18,10 @@ applies_if:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
     - { ">=": [{ var: age }, 18] }
 priority: optional
-# The real time is "before each departure" (BTL). There is no date to put on it, so the step is a
-# year-long window from arrival (long_running). Our reading.
+# The real time is "before each departure" (BTL): a "whenever" step (owner decision 2026-12-12).
 timing:
-  anchor: arrival
-  offset_days: { from: 0, to: 365 }
-  hard_deadline: false
+  anchor: whenever
+  trigger: { en: "Before each long stay abroad" }
 requires: []
 documents: [doc_btl_form_6101]
 where:
@@ -161,7 +159,7 @@ notes_for_review:
   - fact: cost
     issue: "gap: no cited page on stays abroad (Bituach Leumi's payment and abroad pages, Kol Zchut's abroad page) says whether the oleh exemption from contributions (up to 12 months; see btl_report_not_working) continues while the oleh is abroad. The cost and summary are worded for after the exemption ends; ask Bituach Leumi"
   - fact: timing
-    issue: "Bituach Leumi and Kol Zchut say to report before leaving; there is no date to anchor on, so the 0-365 day window from arrival (long-running) is our reading. NBN's one-month threshold is NBN only and is shown in the summary as NBN's advice"
+    issue: "Bituach Leumi and Kol Zchut say to report before leaving; the step is a 'whenever' step with no date ('before each long stay abroad'); 'long' has no minimum in Bituach Leumi's pages. NBN's one-month threshold is NBN only and is shown in the summary as NBN's advice"
     values:
       - { value: "before leaving, for a temporary stay (no minimum length given)", source: btl_report_abroad_he }
       - { value: "inform Bituach Leumi for travel of one month or more", source: nbn_bituach_leumi }

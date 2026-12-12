@@ -20,6 +20,8 @@ export const PHASES = [
   { id: "later", lastDay: Infinity },
   // Open for a year or more: no rush (essential ones first, by the usual order).
   { id: "long_running", lastDay: NaN },
+  // No date: applies each time its trigger comes up (timing.anchor "whenever").
+  { id: "whenever", lastDay: NaN },
   // Window cannot be placed relative to arrival (see UnplacedReason).
   { id: "unplaced", lastDay: NaN },
 ] as const;
@@ -53,7 +55,11 @@ export type UnplacedReason =
   | "no_arrival_date" // has fixed dates, but they cannot be placed relative to an unknown arrival
   | "no_birth_year"; // timed from a birthday, but that person's birth year was not given
 
-export type Placement = { window: Window; unplaced?: undefined } | { window: Window | null; unplaced: UnplacedReason };
+export type Placement =
+  | { window: Window; unplaced?: undefined; whenever?: undefined }
+  | { window: Window | null; unplaced: UnplacedReason; whenever?: undefined }
+  // timing.anchor "whenever": no window at all, by design.
+  | { window: null; unplaced?: undefined; whenever: true };
 
 export interface ScheduleContext {
   /** Tasks on the checklist (applies or might apply), by id. */
@@ -97,7 +103,8 @@ export function placeTasks(ctx: ScheduleContext): Map<string, Placement> {
 
   const resolve = (task: Task): Placement => {
     const { anchor, offset_days, fixed_date } = task.timing;
-    const { from, to } = offset_days;
+    if (anchor === "whenever") return { window: null, whenever: true };
+    const { from, to } = offset_days ?? {};
     if (typeof from !== "number" || typeof to !== "number") return { window: null, unplaced: "timing_todo" };
 
     if (anchor === "arrival") {
@@ -156,6 +163,7 @@ export function placeTasks(ctx: ScheduleContext): Map<string, Placement> {
 }
 
 export function phaseOf(p: Placement, priority?: string): Phase {
+  if (p.whenever) return "whenever";
   const w = p.window;
   if (p.unplaced || !w || w.fromDay === null || w.toDay === null) return "unplaced";
   if (w.toDay - w.fromDay >= LONG_WINDOW_DAYS) return "long_running";

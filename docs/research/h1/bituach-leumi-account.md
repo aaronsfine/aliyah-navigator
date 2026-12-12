@@ -146,3 +146,6 @@ optional and long-running instead.
   (would upgrade btl_online_account's bank-account note).
 - Publisher ids: all used ids (btl, nbn, kol_zchut, knesset, gov_aliyah) are already in
   PUBLISHER_NAMES. No new ids.
+
+Update (W1, 2026-12-12): the step's window from arrival was replaced by a "whenever" step with no
+date (timing.anchor `whenever`), on the owner's decision.

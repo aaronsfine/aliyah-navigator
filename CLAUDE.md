@@ -180,6 +180,8 @@ npm run ui-personas      # build, open each personas/*.json checklist at 390x844
 - Phases go by when a step is due (its window's last day), not when it opens; a window of 365+
   days goes in `long_running`; an essential step opening on arrival and due by day 90 goes in
   `first_month` at the latest (`phaseOf` in `src/engine/schedule.ts`). Approved by the owner in B1.
+- A `whenever` task (timing.anchor `whenever`, a `trigger` instead of offsets) has no window and
+  goes in the `whenever` phase; nothing may be timed from it (the validator rejects it).
 - A `birthday` task becomes several items (`<task>@<year>`, `<task>@unknown`) after selection;
   item ids are not always content task ids (completion is keyed by item id).
 
@@ -192,6 +194,8 @@ npm run ui-personas      # build, open each personas/*.json checklist at 390x844
 - "Clear my data" must not save again afterwards. Stored state is re-checked against the content
   on every load (`parseState`); never trust it.
 - A passed window is never shown as overdue (see `src/app/plan.ts`); every item is in one section.
+- "Whenever it applies" steps always stay in their own section: never passed, overdue, urgent or
+  done, and no checkbox (`src/app/plan.ts`, `itemCard`).
 - Passed Optional and `information_only` steps ask "Handled, or didn't need it?"; "mark all" marks
   them `handled`, never done with a date, so nothing implies what the reader did.
 - Readers never see `notes_for_review[].issue` (reviewers' text with internal ids): Source notes are

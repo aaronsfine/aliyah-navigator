@@ -7,6 +7,8 @@
 // year or more that don't end within LONG_ENDING_SOON_DAYS: those stay in their own section.
 // Only tasks whose window is open now (or opens within URGENT_DAYS) can be urgent.
 // Every item appears in exactly one section.
+// "Whenever it applies" steps (no date) always stay in their own section: they are never passed,
+// overdue, urgent or done, because they come up again (each lease, each stay abroad).
 
 import { byStartThenPriority, type Checklist, type ChecklistItem, type Phase } from "../engine";
 import { daysBetween } from "../engine/dates";
@@ -57,6 +59,10 @@ export function planChecklist(c: Checklist, state: Pick<AppState, "review">, tod
   for (const g of c.groups) {
     for (const item of g.items) {
       const w = item.window;
+      if (g.phase === "whenever") {
+        byPhase.set(g.phase, [...(byPhase.get(g.phase) ?? []), { item, passed: false, review: null, urgent: false }]);
+        continue;
+      }
       const passed = !item.completedOn && w?.toDate != null && w.toDate < today;
       const review = passed ? (state.review[item.task.id] ?? null) : null;
       const long = w?.fromDay != null && w.toDay != null && w.toDay - w.fromDay >= LONG_WINDOW_DAYS;

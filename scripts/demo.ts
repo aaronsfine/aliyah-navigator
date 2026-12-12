@@ -29,6 +29,7 @@ const PHASE_TITLES: Record<string, string> = {
   first_months: "MONTHS 2–6 (due by day 182)",
   later: "LATER (due after day 182)",
   long_running: "OPEN FOR A YEAR OR MORE",
+  whenever: "WHENEVER IT APPLIES",
   unplaced: "NOT YET SCHEDULED",
 };
 
@@ -61,6 +62,7 @@ export function parseInputFile(text: string, defaultToday: string): Input {
 }
 
 function windowText(i: ChecklistItem): string {
+  if (i.phase === "whenever") return `${i.trigger?.en ?? "whenever it applies"} · no date`;
   const w = i.window;
   const parts: string[] = [];
   if (w?.fromDay != null && w.toDay != null) parts.push(`day ${w.fromDay} to ${w.toDay}`);

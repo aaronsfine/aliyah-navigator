@@ -98,8 +98,14 @@ export type AnswerValue = string | string[] | boolean | number | (number | null)
 export type Answers = Record<string, AnswerValue | undefined>;
 
 export interface Timing {
-  /** "arrival" | "fixed_date" | "birthday" | `task:${id}` */
+  /**
+   * "arrival" | "fixed_date" | "birthday" | "whenever" | `task:${id}`. "whenever": no date; the
+   * step applies each time `trigger` comes up (before any lease, before a stay abroad). It has no
+   * offset_days or hard_deadline, goes in the "whenever" phase, and is never passed or overdue.
+   */
   anchor: string;
+  /** anchor "whenever" only: when the step applies, shown instead of dates. */
+  trigger?: Localized;
   /**
    * anchor "birthday": one item per birth year in a year_list answer (e.g. children), timed
    * from 1 January of the year that person reaches `age` (only birth years are asked). People
@@ -113,9 +119,10 @@ export interface Timing {
    * years. E.g. { month_day: "04-30", years_ahead: 1 } = 30 April of the year after arrival.
    */
   fixed_date?: string | ArrivalRelativeDate | Todo;
-  /** Signed day offsets from the anchor; negative = before it. */
-  offset_days: { from: number | Todo; to: number | Todo };
-  hard_deadline: boolean | Todo;
+  /** Signed day offsets from the anchor; negative = before it. Absent only for "whenever". */
+  offset_days?: { from: number | Todo; to: number | Todo };
+  /** Absent only for "whenever". */
+  hard_deadline?: boolean | Todo;
   /**
    * Set when the dates are an estimate, not this year's real dates (e.g. last year's season
    * repeated): says what they are based on. The window is then shown as estimated.

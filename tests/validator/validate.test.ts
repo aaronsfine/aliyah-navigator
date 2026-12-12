@@ -772,6 +772,11 @@ describe("TODO placeholders in text readers see (B1.1)", () => {
     expect(msgs).toEqual(["title.en", "steps[1].en", "where.office.en", "where.online_url", "cost.en", "notes_if[0].text.en"]);
   });
 
+  it("are errors in a whenever step's trigger", () => {
+    const r = validateContent(bundle([task("t1", { timing: { anchor: "whenever", trigger: { en: "TODO: when" } } })]));
+    expect(r.errors.filter((e) => e.id === "t1").map((e) => e.message.split(" ")[0])).toEqual(["timing.trigger.en"]);
+  });
+
   it("are fine in review notes", () => {
     const r = validateContent(bundle([task("t1", { notes_for_review: [{ fact: "steps", issue: "TODO: find the form" }] })]));
     expect(r.errors).toEqual([]);
@@ -831,3 +836,23 @@ describe("arrival date question", () => {
     expect(messages(validateContent(missing))).toContain('a date question with id "arrival_date" is required (timing.anchor "arrival" uses it)');
   });
 });
+
+describe("whenever steps (timing.anchor whenever)", () => {
+  const w = (id: string, timing: Record<string, unknown> = { anchor: "whenever", trigger: { en: "Before you sign any lease" } }) => task(id, { timing });
+  it("accepts a trigger with no offsets or deadline", () => {
+    expect(messages(validateContent(bundle([w("w1")])))).toEqual([]);
+  });
+  it("needs a trigger, and takes no offsets or deadline", () => {
+    expect(validateContent(bundle([w("w1", { anchor: "whenever" })])).errors.length).toBeGreaterThan(0);
+    expect(validateContent(bundle([w("w1", { anchor: "whenever", trigger: { en: "x" }, offset_days: { from: 0, to: 1 }, hard_deadline: false })])).errors.length).toBeGreaterThan(0);
+  });
+  it("a dated step needs offsets and a deadline flag, and no trigger", () => {
+    expect(validateContent(bundle([task("t1", { timing: { anchor: "arrival" } })])).errors.length).toBeGreaterThan(0);
+    expect(validateContent(bundle([task("t1", { timing: { anchor: "arrival", offset_days: { from: 0, to: 1 }, hard_deadline: false, trigger: { en: "x" } } })])).errors.length).toBeGreaterThan(0);
+  });
+  it("rejects a timing anchor on a whenever step", () => {
+    const r = validateContent(bundle([w("w1"), task("t1", { timing: { anchor: "task:w1", offset_days: { from: 0, to: 1 }, hard_deadline: false } })]));
+    expect(messages(r).some((m) => m.includes('which has no date ("whenever")'))).toBe(true);
+  });
+});
+

@@ -166,7 +166,13 @@ const PHASE_TITLES: Record<Phase, string> = {
   long_running: "Open for a year or more",
   first_months: "Months 2 to 6",
   later: "Later (after 6 months)",
+  whenever: "Whenever it applies",
   unplaced: "Not yet scheduled",
+};
+
+/** Introductions for phase sections that need one. */
+const PHASE_INTROS: Partial<Record<Phase, string>> = {
+  whenever: "These have no date. Each one applies every time its situation comes up, so they stay here.",
 };
 
 interface Ctx {
@@ -310,7 +316,8 @@ function itemCard(p: PlannedItem, ctx: Ctx): Html {
     p.urgent ? "Due soon" : null,
   ].filter(Boolean) as string[];
   const finished = p.review === "handled" || p.review === "not_needed";
-  const showCheckbox = !(p.passed && p.review === null);
+  // A "whenever" step is never checked off: it comes up again.
+  const showCheckbox = i.phase !== "whenever" && !(p.passed && p.review === null);
   // The instructions come first; notes about the sources (disagreements, gaps) go in the
   // collapsed "Source notes". A timing disagreement keeps a short visible pointer (CLAUDE.md:
   // a deadline conflict needs a visible note that the date may differ).
@@ -433,7 +440,7 @@ export function renderBuiltChecklist(content: AppContent, checklist: Checklist, 
       )}
       ${section("sec-missed", "You may have missed these", "Each one says what to do now.", plan.missed, ctx)}
       ${section("sec-now", "To do now", "Open now, or opening in the next two weeks. Anything with a deadline in the next two weeks comes first.", plan.now, ctx)}
-      ${plan.groups.map((g) => section(`sec-${g.phase}`, PHASE_TITLES[g.phase], null, g.items, ctx))}
+      ${plan.groups.map((g) => section(`sec-${g.phase}`, PHASE_TITLES[g.phase], PHASE_INTROS[g.phase] ?? null, g.items, ctx))}
       ${documentsSection(ctx)}
       ${plan.done.length
         ? html`<section class="done-list" aria-labelledby="done-title"><details>

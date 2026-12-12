@@ -113,16 +113,14 @@
     "timing": {
       "type": "object",
       "required": [
-        "anchor",
-        "offset_days",
-        "hard_deadline"
+        "anchor"
       ],
       "additionalProperties": false,
       "properties": {
         "anchor": {
           "type": "string",
-          "pattern": "^(arrival|fixed_date|birthday|task:[a-z][a-z0-9_]*)$",
-          "description": "arrival = the user's arrival date; task:<id> = completion of another task; fixed_date = timing.fixed_date; birthday = one item per birth year in timing.birthday.question, from 1 January of the year the person reaches timing.birthday.age."
+          "pattern": "^(arrival|fixed_date|birthday|whenever|task:[a-z][a-z0-9_]*)$",
+          "description": "arrival = the user's arrival date; task:<id> = completion of another task; fixed_date = timing.fixed_date; birthday = one item per birth year in timing.birthday.question, from 1 January of the year the person reaches timing.birthday.age. whenever = no date: the step applies each time its trigger comes up (e.g. before signing any lease); shown in its own section, never passed or overdue."
         },
         "birthday": {
           "type": "object",
@@ -222,6 +220,10 @@
         "estimate": {
           "$ref": "common.schema.json#/definitions/localized",
           "description": "Set when the dates are an estimate (e.g. last year's dates repeated): what they are based on. Shown with the window."
+        },
+        "trigger": {
+          "$ref": "common.schema.json#/definitions/localized",
+          "description": "anchor whenever only: when the step applies, shown to the reader in place of dates (e.g. \"Before you sign any lease\")."
         }
       },
       "allOf": [
@@ -263,6 +265,60 @@
             "not": {
               "required": [
                 "birthday"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "anchor": {
+                "const": "whenever"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "trigger"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "offset_days"
+                  ]
+                },
+                {
+                  "required": [
+                    "hard_deadline"
+                  ]
+                },
+                {
+                  "required": [
+                    "fixed_date"
+                  ]
+                },
+                {
+                  "required": [
+                    "birthday"
+                  ]
+                },
+                {
+                  "required": [
+                    "estimate"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "offset_days",
+              "hard_deadline"
+            ],
+            "not": {
+              "required": [
+                "trigger"
               ]
             }
           }

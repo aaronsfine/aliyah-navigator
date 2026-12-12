@@ -114,6 +114,11 @@ unverified with the conflict in `notes_for_review` (open), unless law text settl
   the first days", use a short window starting at day 0 and say in `notes_for_review` that the
   window is our reading of that wording.
 - `timing.hard_deadline: true` only when a source states a legal deadline or a loss of rights.
+- A step that comes up again whenever its situation does (before any lease, before each long stay
+  abroad) uses `timing: { anchor: whenever, trigger: { en: "Before you sign any lease" } }`, with no
+  `offset_days` or `hard_deadline` (owner decision 2026-12-12). It shows under "Whenever it
+  applies", with the trigger instead of dates, and is never passed, overdue or checked off. Don't
+  use it to avoid finding a date for a one-time step.
 - `timing.offset_days` is relative to arrival unless anchored to another task or a fixed date.
   Use `age_on` when the source measures age on a date other than arrival.
 - `applies_if` uses only question ids that exist (see `content/questions/`). Write rules for

@@ -63,8 +63,10 @@ export interface ChecklistItem extends AgeReference {
   phase: Phase;
   window: Window | null;
   unplaced?: UnplacedReason;
-  /** null while the content still has a TODO here. */
+  /** null while the content still has a TODO here. false for "whenever" steps. */
   hardDeadline: boolean | null;
+  /** timing.anchor "whenever": when the step applies, shown instead of dates. */
+  trigger?: Localized;
   /** The window's dates are an estimate (e.g. last year's dates); what they are based on. */
   dateEstimate?: Localized;
   completedOn: string | null;
@@ -201,7 +203,7 @@ export function buildChecklist(content: EngineContent, input: ChecklistInput): C
     for (const y of years) {
       const { birthday: _, ...timing } = task.timing;
       const year = y + b.age;
-      const { from, to } = timing.offset_days;
+      const { from, to } = timing.offset_days!;
       const shift = (d: number | string) =>
         typeof d === "number" && isLeapYear(year) && d >= LEAP_DAY_OF_YEAR ? d + 1 : d;
       const offset_days = { from: shift(from), to: shift(to) } as Task["timing"]["offset_days"];
@@ -233,7 +235,8 @@ export function buildChecklist(content: EngineContent, input: ChecklistInput): C
     const task = selected.get(id)!;
     const r = results.get(id)!;
     const p = placements.get(id)!;
-    const completedOn = completed[id] ?? null;
+    // A "whenever" step is never done (it comes up again): a stored date for it is ignored.
+    const completedOn = p.whenever ? null : (completed[id] ?? null);
     const notes: ChecklistNote[] = [];
     for (const n of task.notes_if ?? []) {
       const nr = evaluateRule(n.when, contextOn(ageRefs.get(id)!.ageReferenceDate));
@@ -249,7 +252,8 @@ export function buildChecklist(content: EngineContent, input: ChecklistInput): C
       phase: phaseOf(p, task.priority),
       window: p.window,
       ...(p.unplaced ? { unplaced: p.unplaced } : {}),
-      hardDeadline: typeof task.timing.hard_deadline === "boolean" ? task.timing.hard_deadline : null,
+      hardDeadline: p.whenever ? false : typeof task.timing.hard_deadline === "boolean" ? task.timing.hard_deadline : null,
+      ...(p.whenever && task.timing.trigger ? { trigger: task.timing.trigger } : {}),
       ...(task.timing.estimate ? { dateEstimate: task.timing.estimate } : {}),
       completedOn,
       overdue: !completedOn && p.window?.toDate != null && p.window.toDate < today,
@@ -272,7 +276,8 @@ export function buildChecklist(content: EngineContent, input: ChecklistInput): C
   for (const i of items) {
     for (const pre of i.after) {
       const p = byId.get(pre)!;
-      if (i.phase !== "unplaced" && p.phase !== "unplaced" && phaseIndex(p.phase) > phaseIndex(i.phase)) {
+      const undated = (ph: Phase) => ph === "unplaced" || ph === "whenever";
+      if (!undated(i.phase) && !undated(p.phase) && phaseIndex(p.phase) > phaseIndex(i.phase)) {
         warnings.push(`"${i.task.id}" (${i.phase}) needs "${pre}" first, but "${pre}" is scheduled later (${p.phase})`);
       }
     }

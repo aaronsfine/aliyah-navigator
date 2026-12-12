@@ -227,3 +227,6 @@ or payment of debts, whichever is later. The task uses the law's wording.
 - Publisher ids used: `knesset`, `gov_aliyah`, `kol_zchut`, `nbn`. All already in `PUBLISHER_NAMES`;
   none to add.
 - `npm run validate`: OK (no errors); the task warns "unverified (5 open notes for review)".
+
+Update (W1, 2026-12-12): the step's window from arrival was replaced by a "whenever" step with no
+date (timing.anchor `whenever`), on the owner's decision.

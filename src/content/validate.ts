@@ -203,6 +203,7 @@ export function validateContent(bundle: ContentBundle, opts: VerificationOptions
   // 3. Tasks: rules, references, timing.
   const edges = new Map<string, string[]>();
   const birthdayTasks = new Set(tasks.filter((x) => x.data.timing?.anchor === "birthday").map((x) => x.data.id));
+  const wheneverTasks = new Set(tasks.filter((x) => x.data.timing?.anchor === "whenever").map((x) => x.data.id));
   for (const { file, data: t } of tasks) {
     for (const p of checkRule(t.applies_if, qById)) err("task", file, t.id, `applies_if ${p.path}: ${p.message}`);
     (t.notes_if ?? []).forEach((n, i) => {
@@ -245,6 +246,8 @@ export function validateContent(bundle: ContentBundle, opts: VerificationOptions
       else if (!taskIds.has(anchorId)) err("task", file, t.id, `timing.anchor refers to unknown task "${anchorId}"`);
       else if (birthdayTasks.has(anchorId)) {
         err("task", file, t.id, `timing.anchor refers to "${anchorId}", which is timed per birthday (one item per person); not supported`);
+      } else if (wheneverTasks.has(anchorId)) {
+        err("task", file, t.id, `timing.anchor refers to "${anchorId}", which has no date ("whenever"); not supported`);
       }
       prereqs.push(anchorId);
     }
@@ -259,7 +262,7 @@ export function validateContent(bundle: ContentBundle, opts: VerificationOptions
       if (!docIds.has(d)) err("task", file, t.id, `documents references unknown document "${d}"`);
     }
 
-    const { from, to } = t.timing.offset_days;
+    const { from, to } = t.timing.offset_days ?? {};
     if (typeof from === "number" && typeof to === "number" && from > to) {
       err("task", file, t.id, `timing.offset_days.from (${from}) is after to (${to})`);
     }

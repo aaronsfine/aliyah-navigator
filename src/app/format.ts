@@ -74,12 +74,13 @@ const UNPLACED_TEXT: Record<string, string> = {
 export interface TimingText {
   /** e.g. "1 Mar – 31 Mar 2027", "day 0 to day 30 after arrival". */
   when: string;
-  /** "Deadline", "Suggested time", or "Timing not confirmed". */
+  /** "Deadline", "Suggested time", "Timing not confirmed", or "When" (a "whenever" step). */
   kind: string;
   estimated: boolean;
 }
 
 export function timingText(i: ChecklistItem): TimingText {
+  if (i.phase === "whenever") return { when: i.trigger?.en ?? "Each time it comes up", kind: "When", estimated: false };
   const w = i.window;
   let when: string;
   if (w?.fromDate && w.toDate) when = formatRange(w.fromDate, w.toDate);

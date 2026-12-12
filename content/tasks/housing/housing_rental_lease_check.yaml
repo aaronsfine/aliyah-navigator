@@ -23,19 +23,16 @@ applies_if:
     - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
     - { "==": [{ "var": "housing_situation" }, "renting"] }
 priority: important
-# No legal deadline: the check happens before signing. The 0-60 day window from arrival is our reading
-# of "at first" (guide); see notes_for_review.
+# No date: the check happens before signing any lease (owner decision 2026-12-12: a "whenever"
+# step, not a window from arrival).
 timing:
-  anchor: arrival
-  offset_days: { from: 0, to: 60 }
-  hard_deadline: false
+  anchor: whenever
+  trigger: { en: "Before you sign any lease" }
 requires: []
 documents: []
 cost:
   en: "NBN says a broker and a lawyer each usually charge about one month's rent plus VAT, and an engineer, if you hire one to inspect the apartment, a fixed fee."
 notes_if:
-  - when: true
-    text: { en: "These checks apply to any lease you sign, including later moves, not only your first apartment." }
   - when: true
     text: { en: "Repairs: the landlord must fix, at the landlord's cost, any defect that is not minor and was not caused by unreasonable use, within a reasonable time and no later than 30 days after you ask (3 days if the defect makes the home unlivable). You fix damage from unreasonable use and minor defects. A lease cannot change this against you." }
   - when: true
@@ -148,7 +145,7 @@ sources:
     fetched: 2026-12-12
 fact_sources:
   applies_if: [rental_law, moia_guide_new_immigrant_2023, kz_lease_contract]
-  timing: [moia_guide_new_immigrant_2023]
+  timing: [rental_law, kz_lease_contract, moia_guide_new_immigrant_2023]
   steps: [rental_law, moia_guide_new_immigrant_2023, kz_lease_contract, kz_guarantee_cap, kz_forbidden_payments, kz_broker_fee, kz_fit_dwelling, nbn_renting]
   cost: [nbn_renting]
   notes_if: [rental_law, kz_repairs, kz_guarantee_cap, kz_guarantee_use, kz_cancel, kz_extension, kz_fit_dwelling, nbn_renting]
@@ -158,8 +155,6 @@ notes_for_review:
     values:
       - { value: "excluded: a lease of up to and including 3 months with no option to extend", source: rental_law }
       - { value: "the rules apply to leases from 3 months", source: kz_fit_dwelling }
-  - fact: timing
-    issue: "no legal deadline: the check happens before signing a lease. The 0-60 day window from arrival is our reading of the guide's 'at first, olim usually rent'; olim who sign a lease later will see it as passed"
   - fact: cost
     issue: "single source (NBN, a guest article by a lawyer, 2025): broker and lawyer fees of about one month's rent plus VAT, engineer a fixed fee. The guide says only that a lawyer is a paid service"
   - fact: steps

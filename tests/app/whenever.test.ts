@@ -1,0 +1,65 @@
+// "Whenever it applies" in the app: its own section, never passed, overdue, urgent or done, no
+// checkbox; the repo's lease and stay-abroad steps use it (owner decision 2026-12-12).
+
+import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+import { loadContent } from "../../scripts/lib/load-content";
+import type { Answers, ContentDocument, Question, Task } from "../../src/content/types";
+import { buildChecklist } from "../../src/engine";
+import { planChecklist } from "../../src/app/plan";
+import { renderChecklist } from "../../src/app/render";
+import { timingText } from "../../src/app/format";
+import { emptyState } from "../../src/app/state";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
+const { bundle } = loadContent(join(root, "content"));
+const repo = {
+  questions: bundle.questions.map((f) => f.data as Question),
+  tasks: bundle.tasks.map((f) => f.data as Task),
+  documents: bundle.documents.map((f) => f.data as ContentDocument),
+};
+const persona = (name: string) => JSON.parse(readFileSync(join(root, "personas", `${name}.json`), "utf8")) as { answers: Answers; today: string };
+const WHENEVER = ["housing_rental_lease_check", "btl_report_stay_abroad"];
+
+describe("whenever steps in the app", () => {
+  it("the lease check and the stay-abroad report are whenever steps", () => {
+    for (const id of WHENEVER) expect(repo.tasks.find((t) => t.id === id)!.timing.anchor).toBe("whenever");
+  });
+
+  it.each(["couple_2023", "family"])("stay in Whenever it applies, for an old and a future arrival: %s", (name) => {
+    const p = persona(name);
+    for (const today of [p.today, "2036-01-01"]) {
+      const plan = planChecklist(buildChecklist(repo, { answers: p.answers, today }), { review: {} }, today);
+      const group = plan.groups.find((g) => g.phase === "whenever")!;
+      expect(group.items.map((x) => x.item.task.id).sort()).toEqual([...WHENEVER].sort());
+      for (const x of group.items) expect(x).toMatchObject({ passed: false, review: null, urgent: false });
+      const elsewhere = [...plan.review, ...plan.missed, ...plan.now, ...plan.done].map((x) => x.item.task.id);
+      for (const id of WHENEVER) expect(elsewhere).not.toContain(id);
+    }
+  });
+
+  it("stay in their section even if stored as done or answered", () => {
+    const p = persona("couple_2023");
+    const completed = { housing_rental_lease_check: "2024-01-01" };
+    const plan = planChecklist(buildChecklist(repo, { answers: p.answers, today: p.today, completed }), { review: { btl_report_stay_abroad: "handled" } }, p.today);
+    expect(plan.groups.find((g) => g.phase === "whenever")!.items).toHaveLength(2);
+    expect(plan.done.map((x) => x.item.task.id)).not.toContain("housing_rental_lease_check");
+    const out = renderChecklist(repo, { ...emptyState(), answers: p.answers, completed, finished: true }, p.today).value;
+    const card = out.slice(out.indexOf('id="item-housing_rental_lease_check"'));
+    expect(card.slice(0, card.indexOf("</li>"))).not.toMatch(/item done|· done /);
+  });
+
+  it("render as a section with the trigger and no checkbox", () => {
+    const p = persona("family");
+    const out = renderChecklist(repo, { ...emptyState(), answers: p.answers, finished: true }, p.today).value;
+    expect(out).toContain('id="sec-whenever"');
+    expect(out).toContain("Whenever it applies");
+    expect(out).toContain("<strong>When:</strong> Before you sign any lease");
+    expect(out).not.toContain('id="done-housing_rental_lease_check"');
+    expect(out).not.toContain('id="done-btl_report_stay_abroad"');
+    const c = buildChecklist(repo, { answers: p.answers, today: p.today });
+    expect(timingText(c.items.find((i) => i.task.id === "btl_report_stay_abroad")!)).toEqual({ when: "Before each long stay abroad", kind: "When", estimated: false });
+  });
+});
