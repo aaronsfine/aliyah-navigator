@@ -101,7 +101,7 @@ fact_sources:
   contacts: [btl_achifa, btl_debt_self_nonworking, kz_btl_debt]
 notes_for_review:
   - fact: markers
-    issue: "Owner-reversible safety rule (final re-review): no garnishment entry is in the catalog, and garnishment orders and cancellations cite the bill or demand they collect, so any letter that mentions seizure (the root ע-ק-ל) gets no single answer from this entry. A real letter of this type that warns of a seizure gets 'not sure'. The top-lines matcher decision (docs/blockers.md, L4 blocked) would let this rule go."
+    issue: "Owner-reversible stopgap (final re-review): no garnishment entry is in the catalog, and garnishment orders and cancellations cite the bill or demand they collect, so this entry excludes a list of whole-word forms of the seizure root (ע-ק-ל). It is partial: other inflections, prefixed forms (והעיקול, שהעיקול) and seizure worded without the root (הקפאת כספים, תפיסת רכב, שעבוד) still match. A real letter of this type that warns of a seizure gets 'not sure'. The top-lines matcher decision (docs/blockers.md, L4 blocked) would let this rule go."
   - fact: markers
     issue: "L5-L7 re-review: garnishment-order and cancellation wording is excluded (the garnishment entries are held back as drafts); a letter of this type that warns of a garnishment order in those words matches nothing."
   - fact: markers

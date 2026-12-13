@@ -78,7 +78,7 @@ fact_sources:
   contacts: [kz_traffic_appeal]
 notes_for_review:
   - fact: markers
-    issue: "Owner-reversible safety rule (final re-review): no garnishment entry is in the catalog, and garnishment orders and cancellations cite the bill or demand they collect, so any letter that mentions seizure (the root ע-ק-ל) gets no single answer from this entry. A real letter of this type that warns of a seizure gets 'not sure'. The top-lines matcher decision (docs/blockers.md, L4 blocked) would let this rule go."
+    issue: "Owner-reversible stopgap (final re-review): no garnishment entry is in the catalog, and garnishment orders and cancellations cite the bill or demand they collect, so this entry excludes a list of whole-word forms of the seizure root (ע-ק-ל). It is partial: other inflections, prefixed forms (והעיקול, שהעיקול) and seizure worded without the root (הקפאת כספים, תפיסת רכב, שעבוד) still match. A real letter of this type that warns of a seizure gets 'not sure'. The top-lines matcher decision (docs/blockers.md, L4 blocked) would let this rule go."
   - fact: markers
     issue: "Final re-review: garnishment-order, cancellation and Execution Office wording is excluded (no garnishment entry is in the catalog); a letter of this type that uses that wording matches nothing, and an order worded outside the list may still be read as this letter until the top-lines matcher decision."
   - fact: markers

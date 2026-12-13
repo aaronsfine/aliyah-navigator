@@ -264,6 +264,12 @@ content the merge brings in). If `master` gets the merge, `auto/run-5` still mer
   owner's matcher decision: "Letters: garnishment documents ..." in `docs/blockers.md`. Review cost:
   111,524 + 72,589 = 184,113 subagent tokens.
 
+- Seizure rule (508af2e) and a final review: the review found 37 confident wrong answers in 51 new
+  letters across most of the 25 types. The cause is structural (a heading counts anywhere in the
+  text), so exclusion lists can't close it. Recorded with options under "Letters: garnishment
+  documents ..." in `docs/blockers.md`; the merge of `auto/letters-1` should wait for that decision.
+  Review cost: 72,589 + the final pass (not reported).
+
 **Next step:** wait for the owner. The letter items in this run's goal (U1 through L-app and the
 letter batches) are each done or recorded in `docs/blockers.md`. Decisions waiting: the matcher
 change asked for under "L4 blocked" (senders and headings count only on a letter's top lines), or

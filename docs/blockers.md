@@ -431,9 +431,25 @@ None.
   drafts in `docs/research/letters/drafts/` can return, and most of these exclusions can go.
   Until then, consider this before merging `auto/letters-1` to `master`.
 
-- **Update (seizure rule):** to close what remained, the 14 bill, demand, ticket and decision entries
-  whose sender can garnish now exclude every form of the root ע-ק-ל (עיקול, לעקל, עוקל, מעוקלים, ...).
-  Any letter that mentions seizure gets no single answer from them; the reader picks or contacts the
-  sender. The cost: a real demand, reminder or decision that warns of a seizure also gets "not sure"
-  (8 test letters record this as "seizure rule"). This is reversible: with the top-lines decision,
-  the rule and most exclusions can go, and the garnishment drafts can return.
+- **Update (seizure rule, a partial stopgap):** the 14 bill, demand, ticket and decision entries whose
+  sender can garnish exclude a list of whole-word forms of the root ע-ק-ל (עיקול, לעקל, עוקל,
+  מעוקלים, ...). Real demands, reminders and decisions that warn of a seizure now get "not sure" (8 test
+  letters marked "seizure rule"), a large recall loss on the main debt entries.
+- **It does not close the gap.** The last review (51 new fictional letters, 37 confident wrong single
+  answers) showed:
+  - other inflections and prefixed forms (העיקולים, והעיקול, תעוקל, מעוקלת) and seizure worded
+    without the root (הקפאת כספים, עיכוב כספים, תפיסת רכב, שעבוד, הליכי אכיפה) still match;
+  - the cause is wider than garnishment: a heading counts anywhere in the text, so any letter that
+    mentions a catalog title is read as that entry: a court claim or summons citing an arnona demand
+    or a parking ticket, an appeals committee decision, a reply rejecting a ticket cancellation, a
+    police answer to an objection, a tax assessment citing Form 106, an IDF exemption mentioning
+    tzav rishon, an Execution Office warning with Bituach Leumi as creditor;
+  - three more entries from garnishing senders (`arnona_objection_answer`,
+    `arnona_oleh_discount_decision`, `btl_benefit_claim_decision`) have no seizure rule.
+- **So the committed letter catalog (25 types from L1-L3) gives confident wrong answers on letters
+  that quote a catalog title.** Exclusion lists don't converge (every review round since L4 found new
+  wording). **Do not merge `auto/letters-1` to `master` without deciding this.**
+- **Options for you:** (a) the top-lines matcher change ("L4 blocked"): senders and headings count only
+  on the letter's first lines; (b) show letter matches only as "possible types" for the reader to
+  confirm, never as one confident answer; (c) hide "Explain a letter" until real letters are tested.
+  Each is a product decision, so I have not made it.
