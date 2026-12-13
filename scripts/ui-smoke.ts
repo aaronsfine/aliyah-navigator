@@ -10,8 +10,19 @@
 import { build, preview } from "vite";
 import { chromium, type Page } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
+import { join } from "node:path";
+import { loadContent } from "./lib/load-content";
+import { landingStats } from "../src/app/landing";
+import type { ContentDocument, Question, Task } from "../src/content/types";
 
 const TODAY = new Date("2026-12-09T10:00:00");
+// N1: the start screen's numbers must be the ones counted from the content.
+const { bundle } = loadContent(join(import.meta.dirname, "..", "content"));
+const STATS = landingStats({
+  questions: bundle.questions.map((f) => f.data as Question),
+  tasks: bundle.tasks.map((f) => f.data as Task),
+  documents: bundle.documents.map((f) => f.data as ContentDocument),
+});
 const ARRIVAL = "2026-09-01"; // three months before TODAY: early windows have passed
 
 const failures: string[] = [];
@@ -54,6 +65,47 @@ async function axe(page: Page, where: string): Promise<void> {
   const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"]).analyze();
   const found = r.violations.map((v) => `${v.id} (${v.nodes.length}: ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(" | ")})`);
   check(found.length === 0, `axe finds no problems on ${where}${found.length ? `: ${found.join("; ")}` : ""}`);
+}
+
+/**
+ * N1: the start screen for a first-time visitor: its numbers are the content's, the privacy line
+ * and disclaimer show, it fits the width, axe passes; then the example checklist: read-only,
+ * nothing stored, and "Back to the start" returns.
+ */
+async function startScreen(page: Page, vp: { width: number }): Promise<void> {
+  const text = (await page.textContent("body"))!;
+  check(await page.locator("h1", { hasText: "Skip the line." }).isVisible(), "start screen: the Take a number page is shown");
+  check(text.includes("Nothing is sent anywhere."), "start screen shows the privacy line");
+  check(text.includes("A planning aid, not official advice."), "start screen shows the disclaimer");
+  check(text.includes(`Answer up to ${STATS.questions} questions`), `start screen: question count is the content's (${STATS.questions})`);
+  check((await page.locator(".board-number").textContent()) === String(STATS.steps).padStart(4, "0"), `start screen: Now serving is the step count (${STATS.steps})`);
+  check((await page.locator(".ticket-number").textContent())?.trim() === String(STATS.areas), `start screen: the ticket shows the life areas (${STATS.areas})`);
+  check((await page.locator(".stamp strong").textContent())?.trim() === String(STATS.sources), `start screen: the stamp shows the cited sources (${STATS.sources})`);
+  check(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `start screen fits the width at ${vp.width}`);
+  check(await page.evaluate(() => document.fonts.check('700 20px "Space Grotesk"') && document.fonts.check('16px "Share Tech Mono"')), "start screen: its fonts are bundled and loaded");
+  await axe(page, "the start screen");
+
+  await page.click("[data-action=example]");
+  check(await page.locator(".example-banner").isVisible(), "example: the banner says it is an example");
+  check(await page.locator("h1", { hasText: "Next up" }).isVisible(), "example: opens on Next up");
+  const changing = "input[data-action=toggle-done]:enabled, button[data-action=mark-done]:enabled, button[data-action=clear]:enabled, button[data-action=edit-answers]:enabled, button[data-action=goto-question]:enabled, button[data-action^=review-]:enabled";
+  const enabled = await page.locator(changing).count();
+  check(enabled === 0, `example: controls that change anything are disabled (${enabled} enabled)`);
+  await axe(page, "the example checklist");
+  await page.click("[data-action=open-list]");
+  check(await page.locator(".example-banner").isVisible() && (await page.locator("input[data-action=toggle-done]").count()) > 0, "example: the full list opens");
+  check((await page.locator(changing).count()) === 0, "example: the full list is read-only (Answer this included)");
+  const exampleText = (await page.textContent("body"))!;
+  check(!/TODO|notes_for_review|applies_if/.test(exampleText), "example: no TODO or internal field names");
+  await page.goBack(); // to #example
+  await page.waitForFunction(() => location.hash === "#example", undefined, { timeout: 5000 }).catch(() => undefined);
+  await page.reload();
+  await page.waitForSelector(".example-banner", { timeout: 5000 }).catch(() => undefined);
+  check(await page.locator(".example-banner").isVisible(), "example: a reload on #example stays in the example");
+  check((await page.evaluate(() => Object.keys(localStorage))).length === 0, "example: nothing is stored");
+  await page.click("[data-action=example-leave]");
+  check(await page.locator("h1", { hasText: "Skip the line." }).isVisible(), "example: Back to the start returns to the start screen");
+  check((await page.evaluate(() => Object.keys(localStorage))).length === 0, "example: still nothing stored after leaving");
 }
 
 /** WCAG contrast ratio of the first match's text color against its nearest opaque background. */
@@ -107,8 +159,8 @@ async function flow(vp: { width: number; height: number }): Promise<void> {
   page.on("dialog", (d) => void d.accept());
 
   await page.goto(url);
-  check((await page.textContent("body"))!.includes("never sent anywhere"), "start screen shows the privacy statement");
-  await page.click("text=Start");
+  await startScreen(page, vp);
+  await page.click("[data-action=start]");
 
   let skipped = 0;
   for (let i = 0; i < 60; i++) {
@@ -339,9 +391,28 @@ async function flow(vp: { width: number; height: number }): Promise<void> {
   check(!(await page.locator("[data-action=clear]").isVisible()), "print view hides the buttons");
   await page.emulateMedia({ media: "screen" });
 
+  // N1: a returning visitor opens the example from the address, then Back: their own Next up again.
+  await page.goto(`${url}#example`);
+  await page.waitForSelector(".example-banner", { timeout: 5000 }).catch(() => undefined);
+  check(await page.locator(".example-banner").isVisible(), "a returning visitor can open #example");
+  await page.goBack();
+  await page.waitForFunction(() => !document.querySelector(".example-banner"), undefined, { timeout: 5000 }).catch(() => undefined);
+  check((await page.locator(".example-banner").count()) === 0 && (await page.locator("input[data-action=toggle-done]:enabled").count()) > 0, "Back from the example shows the reader's own checklist again");
+  check((await page.evaluate(() => Object.keys(localStorage))).length === 1, "the example left the reader's stored state alone");
+
+  // N1: "Start screen" on Next up opens the start screen without clearing anything.
+  await page.click('a[href="#start"]');
+  await page.waitForSelector("[data-action=show-checklist]", { timeout: 5000 }).catch(() => undefined);
+  check((await page.locator("[data-action=show-checklist]").count()) === 1, "Start screen opens the start screen, with See my checklist");
+  check((await page.evaluate(() => Object.keys(localStorage))).length === 1, "Start screen alone clears nothing");
+  await axe(page, "the start screen for a returning visitor");
+  await page.goBack();
+  await page.waitForSelector("h1:has-text('Next up')", { timeout: 5000 }).catch(() => undefined);
+  check(await page.locator("h1", { hasText: "Next up" }).isVisible(), "Back from the start screen returns to Next up");
+
   await page.click("[data-action=clear]");
   check((await page.evaluate(() => Object.keys(localStorage))).length === 0, "Clear my data leaves nothing stored");
-  check((await body()).includes("Start"), "after clearing, the start screen is shown");
+  check((await body()).includes("Take a number"), "after clearing, the start screen is shown");
 
   check(foreign.length === 0, `no requests to other sites${foreign.length ? `: ${foreign.join(", ")}` : ""}`);
   check(errors.length === 0, `no errors in the page${errors.length ? `: ${errors.join("; ")}` : ""}`);

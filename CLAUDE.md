@@ -221,6 +221,14 @@ npm run ui-personas      # build, open each personas/*.json checklist at 390x844
 - "Report a problem" links (`src/app/site.ts`) carry only the content task's id and title, never
   answers or item ids (`task@year` holds a child's birth year). Never follow them in ui-smoke.
 - The site is deployed only by the workflow after all checks pass; never deploy by hand (see Pushing).
+- N1 start screen ("Take a number", `renderStart`, `src/app/landing.ts`; design
+  `docs/specs/n1-take-a-number.html`): shown to visitors with no finished checklist; returning
+  visitors open on Next up and reach it with "Start screen" (`#start`, which clears nothing; its
+  "Clear and start over" button clears). Every number on it comes from `landingStats` (steps, distinct cited
+  source pages, life areas, questions): never type a figure into it. "See an example checklist"
+  (`#example`) shows `personas/family.json` moved to today (`exampleState`): never saved (`save()`
+  does nothing while `example` is on) and its changing controls are disabled. Space Grotesk and
+  Share Tech Mono are bundled (`@fontsource/*`), like Inter.
 - "Explain a letter" (`#letter`, `#letter/<id>`, `src/app/letter.ts`): explanations come only from the
   validated catalog (`content/letters`, bundled by `vite.config.ts`). The letter's text and photo stay in
   memory; only `state.letters` (type, dates, done) is stored. OCR (`web/ocr.ts`) loads tesseract.js,

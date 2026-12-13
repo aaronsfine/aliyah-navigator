@@ -2,11 +2,16 @@
 // src/app/render.ts and handles their buttons. Nothing is sent anywhere.
 
 import "@fontsource-variable/inter"; // bundled with the site: no request to a font service
+// The start screen's display and board fonts (N1), bundled too: Latin only, the weights it uses.
+import "@fontsource/space-grotesk/latin-700.css";
+import "@fontsource/share-tech-mono/latin-400.css";
+import familyPersona from "../personas/family.json";
 import content from "virtual:content";
 import type { AnswerValue } from "../src/content/types";
 import { localToday } from "../src/app/format";
 import { nextQuestion, previousQuestion, readAnswer, type FormValues } from "../src/app/questions";
-import { renderAbout, renderChecklist, renderHome, renderQuestion, renderStart, renderStep, ROWS_SHOWN, type QuestionView } from "../src/app/render";
+import { EXAMPLE_BANNER, renderAbout, renderChecklist, renderHome, renderQuestion, renderStart, renderStep, ROWS_SHOWN, type QuestionView } from "../src/app/render";
+import { exampleState, landingStats } from "../src/app/landing";
 import { cleanSite } from "../src/app/site";
 import { NEW_SESSION, renderLetter, renderLetterType, type LetterSession } from "../src/app/letter";
 import { isIsoDate } from "../src/letters/deadline";
@@ -70,6 +75,7 @@ function load(): AppState {
 }
 
 function save(): void {
+  if (example) return; // the example checklist is never saved
   try {
     localStorage.setItem(STORAGE_KEY, serializeState(state));
   } catch {
@@ -79,6 +85,39 @@ function save(): void {
 
 let state = load();
 let screen: Screen = state.finished ? { name: "checklist" } : { name: "start" };
+
+// N1: the start screen's numbers, counted once from the content bundled at build time.
+const stats = landingStats(content);
+
+/**
+ * The example checklist (N1, "See an example checklist"): the family persona, moved to today. While
+ * it is on screen, `state` is the example and `saved` the reader's own state; save() does nothing,
+ * and controls that would change anything are disabled (EXAMPLE_ACTIONS).
+ */
+let example = false;
+let saved: AppState | null = null;
+const EXAMPLE_ACTIONS = new Set([
+  "toggle-done", "mark-done", "review-yes", "review-all-yes", "review-handled", "review-not-needed", "review-no",
+  "review-not-sure", "edit-answers", "clear", "letter-done", "letter-remove", "open-letter", "goto-question",
+]);
+
+function enterExample(): void {
+  if (example) return;
+  saved = state;
+  state = exampleState(familyPersona, content, today);
+  example = true;
+  expanded.clear();
+  showAll.clear();
+}
+
+function leaveExample(): void {
+  if (!example) return;
+  example = false;
+  state = saved ?? load();
+  saved = null;
+  expanded.clear();
+  showAll.clear();
+}
 
 // ------------------------------------------------------------------ rendering
 
@@ -93,7 +132,7 @@ function render(opts: { newScreen: boolean; focus?: string } = { newScreen: true
   const scroll = window.scrollY;
   const markup =
     screen.name === "start"
-      ? renderStart(state, site)
+      ? renderStart(state, site, stats, today)
       : screen.name === "question"
         ? renderQuestion(view, state, today, content.questions.find((q) => q.id === (screen as { id: string }).id)!, screen.view)
         : screen.name === "about"
@@ -107,12 +146,20 @@ function render(opts: { newScreen: boolean; focus?: string } = { newScreen: true
                 : screen.name === "letter-type"
                   ? renderLetterType(letters, state, today, screen.id, letterSession)
                   : renderHome(view, state, today, site, { expanded, showAll });
-  app.innerHTML = markup.value;
+  app.innerHTML = (example ? EXAMPLE_BANNER.value : "") + markup.value;
+  document.body.classList.toggle("on-landing", screen.name === "start");
+  if (example) {
+    for (const el of app.querySelectorAll<HTMLButtonElement | HTMLInputElement>("button[data-action], input[data-action]")) {
+      if (EXAMPLE_ACTIONS.has(el.dataset.action!)) el.disabled = true;
+    }
+  }
   if (opts.newScreen) {
     window.scrollTo(0, 0);
     (app.querySelector("h1") as HTMLElement | null)?.focus();
     document.title =
-      screen.name === "checklist"
+      example && screen.name !== "about"
+        ? "Example checklist · Aliyah Navigator"
+        : screen.name === "checklist"
         ? "Next up · Aliyah Navigator"
         : screen.name === "list"
           ? "All steps · Aliyah Navigator"
@@ -218,6 +265,9 @@ function keepFocus(place: StepPlace): void {
 function hashOf(s: Screen): string {
   if (s.name === "letter") return "#letter";
   if (s.name === "letter-type") return `#letter/${encodeURIComponent(s.id)}`;
+  if (s.name === "checklist" && example) return "#example";
+  // The start screen has its own address only for someone who has a checklist (Start over).
+  if (s.name === "start" && state.finished) return "#start";
   return s.name === "list" ? "#list" : s.name === "step" ? `#step/${encodeURIComponent(s.id)}` : s.name === "about" ? "#about" : "";
 }
 
@@ -401,6 +451,7 @@ app.addEventListener("change", (e) => {
     void readPhoto(el);
     return;
   }
+  if (example && EXAMPLE_ACTIONS.has(el.dataset.action ?? "")) return;
   if (el.dataset.action === "letter-done") {
     const key = el.dataset.key!;
     state = setLetterDone(state, key, el.checked ? today : null);
@@ -426,6 +477,7 @@ app.addEventListener("click", (e) => {
   const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("button[data-action]");
   if (!btn) return;
   const { action, id } = btn.dataset;
+  if (example && EXAMPLE_ACTIONS.has(action!)) return; // read-only (the buttons are disabled too)
   const place = stepPlace(btn);
   switch (action) {
     case "start": {
@@ -444,6 +496,30 @@ app.addEventListener("click", (e) => {
     case "show-checklist":
       go({ name: "checklist" });
       return;
+    case "example":
+      enterExample();
+      go({ name: "checklist" });
+      return;
+    case "example-leave": {
+      // Not go(): leaving the example saves nothing (a first-time visitor still has nothing stored).
+      leaveExample();
+      const next: Screen = { name: "start" };
+      pushHash(next);
+      screen = next;
+      render();
+      return;
+    }
+    case "example-take": {
+      leaveExample();
+      if (state.finished) {
+        // Someone with a checklist: the start screen, where they can see it or start over.
+        go({ name: "start" });
+        return;
+      }
+      const first = state.currentQuestion ?? nextQuestion(content.questions, state.answers, today, null)?.id;
+      if (first) showQuestion(first);
+      return;
+    }
     case "open-list":
       jumpTo = btn.dataset.target ?? null;
       go({ name: "list" });
@@ -597,16 +673,33 @@ function safeDecode(s: string): string {
 function syncHash(): void {
   const h = location.hash;
   let next: Screen | null = null;
-  if (h === "#about") next = screen.name === "about" ? null : { name: "about", back: screen };
+  // The example checklist (N1) has the address #example; its full list and steps use #list and
+  // #step/<id>. Any other address of the app (the start, #about excepted) leaves it.
+  const inExample = h === "#example" || h === "#list" || h.startsWith("#step/") || h === "#about";
+  if (example && !inExample) {
+    // Always redraw: the example's own screen may have the same name as the next one (Next up).
+    leaveExample();
+    screen = h === "#start" || !state.finished ? { name: "start" } : { name: "checklist" };
+    render();
+    return;
+  } else if (h === "#example") {
+    enterExample();
+    next = screen.name === "checklist" ? null : { name: "checklist" };
+  } else if (h === "#start") next = screen.name === "start" ? null : { name: "start" };
+  else if (h === "#about") next = screen.name === "about" ? null : { name: "about", back: screen };
   else if (state.finished && h === "#list") next = { name: "list" };
   else if (state.finished && h.startsWith("#step/")) next = { name: "step", id: safeDecode(h.slice("#step/".length)) };
   else if (h === "#letter" && letters.length) next = { name: "letter" };
   else if (h.startsWith("#letter/") && letters.length) next = { name: "letter-type", id: safeDecode(h.slice("#letter/".length)) };
   else if (h === "" || h === "#") {
     if (screen.name === "about") next = screen.back;
+    else if (screen.name === "start" && state.finished) next = { name: "checklist" };
     else if (screen.name === "list" || screen.name === "step" || screen.name === "letter" || screen.name === "letter-type") next = { name: state.finished ? "checklist" : "start" };
   } else if (screen.name === "about") next = screen.back;
-  if (!next) return;
+  if (!next) {
+    if (h === "#example") render(); // entered from another address: draw the example
+    return;
+  }
   if (next.name === screen.name && ((next.name !== "step" && next.name !== "letter-type") || (screen as { id: string }).id === next.id)) return;
   screen = next;
   render();

@@ -83,6 +83,7 @@ const origin = new URL(url).origin;
 const browser = await chromium.launch();
 
 try {
+  for (const vp of VIEWPORTS) line(...(await startAndExample(vp)));
   for (const p of personas) {
     const stored = JSON.stringify({
       version: STATE_VERSION,
@@ -115,6 +116,37 @@ try {
 
 console.log(failures ? `\nFAILED: ${failures} persona check(s)` : `\nAll ${personas.length} personas pass at ${VIEWPORTS.length} sizes.`);
 process.exit(failures ? 1 : 0);
+
+/**
+ * N1: the start screen and the example checklist (#example, the family persona) for a visitor with
+ * nothing stored: no overflow, no page errors, no other-origin requests, no TODO or internal field
+ * names, and nothing stored afterwards.
+ */
+async function startAndExample(vp: { width: number; height: number }): Promise<[boolean, string, string[]]> {
+  const label = `[start screen and example ${vp.width}x${vp.height}]`;
+  const why: string[] = [];
+  const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
+  const page = await context.newPage();
+  await page.clock.setFixedTime(new Date(`${DEFAULT_TODAY}T10:00:00`));
+  const errors: string[] = [];
+  page.on("request", (r) => {
+    if (!r.url().startsWith(origin)) why.push(`request to another site: ${r.url()}`);
+  });
+  page.on("pageerror", (e) => errors.push(String(e)));
+  for (const [where, hash] of [["start screen", ""], ["example", "#example"], ["example full list", "#list"]] as const) {
+    if (hash === "") await page.goto(url);
+    else await page.evaluate((h) => (location.hash = h), hash);
+    await page.waitForTimeout(200);
+    const text = (await page.textContent("body")) ?? "";
+    if (/TODO|notes_for_review|applies_if|fact_sources/.test(text)) why.push(`${where}: TODO or an internal field name in the text`);
+    if (!(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1))) why.push(`${where}: wider than the screen`);
+    if (hash && !(await page.locator(".example-banner").isVisible())) why.push(`${where}: no example banner`);
+  }
+  if ((await page.evaluate(() => Object.keys(localStorage))).length) why.push("something was stored");
+  if (errors.length) why.push(`page errors: ${errors.join("; ")}`);
+  await context.close();
+  return [why.length === 0, label, why];
+}
 
 interface Expected {
   /** The hero step's title, or null when nothing is open. */

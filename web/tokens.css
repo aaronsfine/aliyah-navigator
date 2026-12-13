@@ -20,6 +20,23 @@
   --hero: #1a1a1a;
   --hero-text: #ffffff;
   --hero-badge: #fbbf24;
+  /* The start screen (N1, docs/specs/n1-take-a-number.html): paper, ink, the ticket red and the
+     queue board. Text pairs: --ink, --ink-2 and --ink-3 on --paper or --card (7:1 or more);
+     --ticket-red on --paper (5.9:1); white on --ticket-red (6.5:1); --board-text and
+     --board-label on --board (10:1 and 7:1). */
+  --paper: #fbf7ee;
+  --paper-shadow: #e7dcc6;
+  --ink: #1c1917;
+  --ink-2: #44403c;
+  --ink-3: #57534e;
+  --ticket-red: #b91c1c;
+  --ticket-red-dark: #7f1d1d;
+  --board: #111111;
+  --board-edge: #2a2a2a;
+  --board-text: #fbbf24;
+  --board-label: #a8a29e;
+  --font-display: "Space Grotesk", var(--font);
+  --font-board: "Share Tech Mono", ui-monospace, monospace;
   /* Type, shape, size */
   --font: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --radius: 12px;

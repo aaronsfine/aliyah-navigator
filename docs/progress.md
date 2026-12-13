@@ -324,3 +324,21 @@ say whether to run a fourth review round on the round-3 fixes or accept them (it
 
 **Next step:** run 7 is finished: U2, H2 and H3 done, N1 blocked (not defined). Wait for the owner:
 review and merge `auto/run-7`, answer "N1", "H2 decisions" and "H3 decisions" in `docs/blockers.md`.
+
+## Run 8 (branch `auto/run-8`, from `master` at `25e9e36`)
+
+- 2026-12-13: the owner approved fast-forwarding `master` to `auto/run-7` (`25e9e36`); pushed, deploy
+  run 49128060791 green. Owner decisions on H2, H3 and N1 recorded in `docs/blockers.md` (Resolved,
+  "Owner decisions, 2026-12-13, H2/H3/N1"); backlog N1 defined (item 30) and D2 added (item 31).
+- N1 done: the "Take a number" start screen (`renderStart`, `src/app/landing.ts`, design
+  `docs/specs/n1-take-a-number.html`). Numbers from the content: steps (Now serving), life areas
+  (the ticket; the mockup's "001" dropped as made up), distinct cited source pages (the stamp says
+  "Cited", not "Checked": only 2 items are source_checked), questions ("up to N"). The example
+  checklist (`#example`) is the family persona moved to today, read-only and never saved. Next up's
+  toolbar has "Start screen" (`#start`); the start screen's "Clear and start over" clears. Space
+  Grotesk and Share Tech Mono bundled. ui-smoke and ui-personas cover the start screen and the
+  example at 390 and 1280 (axe included). Reviewer: no high; five mediums (Back from the example,
+  "Answer this" in the example, a sources claim, two "Start over" labels, missing checks) and
+  three lows fixed. Review cost 89,325 subagent tokens.
+
+**Next step:** D2 (backlog item 31).

@@ -232,3 +232,77 @@ fieldset.option-group > legend { font-weight: 600; padding: 0; margin-bottom: va
 .candidate .row-title { margin: 0; font-size: 1rem; }
 .candidate.lead { border-width: 2px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------------------------------------------------------------- N1: the start screen
+   "Take a number" (docs/specs/n1-take-a-number.html): full width on paper, a queue board, a
+   ticket, three windows. Only tokens from tokens.css. */
+body.on-landing { background: var(--paper); }
+body.on-landing main { max-width: none; padding: 0; }
+.landing { min-height: 100vh; display: flex; flex-direction: column; color: var(--ink); background: var(--paper); }
+.landing-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-4) var(--space-4); border-bottom: 2px solid var(--ink); }
+.brand { display: flex; align-items: center; gap: var(--space-3); color: var(--ticket-red); }
+.brand-name { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--ink); }
+.landing-nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); }
+.landing-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
+.landing-nav a { display: inline-flex; align-items: center; min-height: var(--touch); color: var(--ink); text-decoration: none; font-size: 0.95rem; }
+.landing-nav a:hover { text-decoration: underline; }
+.board { margin: 0; display: flex; align-items: baseline; gap: var(--space-2); padding: var(--space-2) 0.875rem; border-radius: 6px; background: var(--board); box-shadow: inset 0 0 0 2px var(--board-edge); }
+.board-label { font-family: var(--font-board); font-size: 0.7rem; color: var(--board-label); letter-spacing: 0.08em; text-transform: uppercase; }
+.board-number { font-family: var(--font-board); font-size: 1.6rem; line-height: 1; color: var(--board-text); letter-spacing: 0.12em; }
+.landing-hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); padding: var(--space-6) var(--space-4); align-items: center; }
+.landing-copy { display: flex; flex-direction: column; gap: 1.375rem; }
+.landing-copy > * { margin: 0; }
+.kicker { font-family: var(--font-board); font-size: 0.875rem; color: var(--ticket-red); letter-spacing: 0.08em; text-transform: uppercase; }
+.landing h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.75rem, 9vw, 4rem); line-height: 1.02; letter-spacing: -0.02em; margin: 0; }
+.landing-lead { font-size: 1.25rem; line-height: 1.5; color: var(--ink-2); max-width: 32.5rem; }
+.landing-buttons { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.landing-buttons button { font-size: 1.0625rem; border-radius: 10px; padding: var(--space-4) var(--space-5); }
+.landing-buttons .take { background: var(--ticket-red); border: none; color: var(--card); font-weight: 700; box-shadow: 0 4px 0 var(--ticket-red-dark); }
+.landing-buttons .take:hover { background: var(--ticket-red-dark); }
+.landing-buttons .example { background: var(--card); border: 2px solid var(--ink); color: var(--ink); font-weight: 600; padding: 0.875rem 1.375rem; }
+.landing-privacy, .landing-over { font-size: 0.875rem; color: var(--ink-3); }
+.ticket-wrap { display: flex; justify-content: center; padding: var(--space-4) 3rem 7.5rem var(--space-4); overflow: hidden; }
+.ticket { position: relative; width: min(23.75rem, 100%); transform: rotate(-4deg); }
+.ticket-card { background: var(--card); border: 2px solid var(--ink); border-radius: 14px; padding: 1.75rem 1.875rem 1.875rem; display: flex; flex-direction: column; gap: 0.875rem; box-shadow: 10px 12px 0 var(--paper-shadow); }
+.ticket-top { display: flex; justify-content: space-between; font-family: var(--font-board); font-size: 0.8125rem; color: var(--ink-3); letter-spacing: 0.08em; text-transform: uppercase; }
+.ticket-number { font-family: var(--font-board); font-size: clamp(4.5rem, 22vw, 7rem); line-height: 1; letter-spacing: 0.04em; }
+.ticket-caption { font-family: var(--font-board); font-size: 0.8125rem; color: var(--ink-3); letter-spacing: 0.08em; text-transform: uppercase; margin-top: -0.5rem; }
+.ticket-rule { border-top: 2px dashed var(--faint); }
+.ticket-rows { margin: 0; display: flex; flex-direction: column; gap: var(--space-2); font-size: 0.9375rem; }
+.ticket-rows div { display: flex; justify-content: space-between; gap: var(--space-3); }
+.ticket-rows dt { color: var(--ink-3); }
+.ticket-rows dd { margin: 0; font-weight: 600; text-align: right; }
+.ticket-notch { position: absolute; top: 8rem; width: 26px; height: 26px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); }
+.ticket-notch.left { left: -14px; }
+.ticket-notch.right { right: -14px; }
+.stamp { position: absolute; right: -2.25rem; bottom: -6.75rem; width: 8.25rem; height: 8.25rem; border-radius: 50%; border: 4px solid var(--ticket-red); display: flex; align-items: center; justify-content: center; transform: rotate(14deg); background: color-mix(in srgb, var(--paper) 60%, transparent); }
+.stamp-inner { width: 7rem; height: 7rem; border-radius: 50%; border: 1.5px solid var(--ticket-red); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--ticket-red); }
+.stamp-inner span { font-family: var(--font-board); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.stamp-inner strong { font-family: var(--font-display); font-size: 1.625rem; line-height: 1; }
+.windows { padding: 0 var(--space-4) var(--space-6); display: flex; flex-direction: column; gap: var(--space-5); }
+.windows h2 { font-family: var(--font-display); font-weight: 700; font-size: 1.875rem; margin: 0; }
+.window-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+.window { border: 2px solid var(--ink); border-radius: var(--radius); overflow: hidden; background: var(--card); }
+.window-label { margin: 0; background: var(--ink); color: var(--board-text); padding: 0.625rem var(--space-4); font-family: var(--font-board); font-size: 0.9375rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.window-body { padding: 1.125rem 1.125rem 1.375rem; display: flex; flex-direction: column; gap: var(--space-2); }
+.window-body h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; }
+.window-body p { margin: 0; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-2); }
+.landing-foot { margin-top: auto; border-top: 2px solid var(--ink); padding: var(--space-4); font-size: 0.875rem; color: var(--ink-3); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2) var(--space-5); }
+.landing-foot > * { margin: 0; }
+.landing-foot .disclaimer { color: var(--ink-3); flex: 1 1 24rem; }
+.landing-foot .site-footer a { color: var(--accent); }
+@media (min-width: 900px) {
+  .landing-bar { padding: 1.375rem 4rem; }
+  .landing-hero { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; padding: 4.5rem 4rem 3.5rem; }
+  .windows { padding: 0 4rem 4rem; }
+  .window-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .landing-foot { padding: 1.25rem 4rem; }
+}
+/* The example checklist's banner (N1). */
+.example-banner { border: 2px solid var(--ink); border-radius: var(--radius); background: var(--paper); padding: var(--space-3) var(--space-4); margin-bottom: var(--space-5); }
+.example-banner p { margin: 0; }
+.example-banner .buttons { margin: var(--space-3) 0 0; }
+button:disabled { cursor: not-allowed; opacity: 0.6; }
+input:disabled { cursor: not-allowed; }
+@media print { .landing-bar, .ticket-wrap { display: none; } }
+.landing-foot .site-footer { margin: 0; padding: 0; border: 0; }

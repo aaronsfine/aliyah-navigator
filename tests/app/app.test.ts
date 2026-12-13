@@ -13,8 +13,9 @@ import { verificationView } from "../../src/app/verification";
 import { emptyState, markDone, markNotDone, parseState, serializeState, setReview, STATE_VERSION } from "../../src/app/state";
 import { planChecklist } from "../../src/app/plan";
 import { nextQuestion, previousQuestion, readAnswer, visibleQuestions, type FormValues } from "../../src/app/questions";
+import { landingStats } from "../../src/app/landing";
 import { renderAbout, renderChecklist, renderQuestion, renderStart, renderStep } from "../../src/app/render";
-import { cleanSite, repoFromRemote, reportUrl } from "../../src/app/site";
+import { cleanSite, NO_SITE, repoFromRemote, reportUrl } from "../../src/app/site";
 import { content as fixture } from "../engine/fixture-content";
 
 const { bundle } = loadContent(join(dirname(fileURLToPath(import.meta.url)), "../../content"));
@@ -271,7 +272,7 @@ describe("publishing: report links and the About page", () => {
     expect(out).toContain('href="https://github.com/example-owner/aliyah-navigator/issues"');
     expect(out).toContain('href="mailto:help@example.org"');
     expect(out).toContain("Version abc1234.");
-    expect(renderStart(emptyState(), site).value).toContain('href="#about"');
+    expect(renderStart(emptyState(), site, landingStats(repo), TODAY).value).toContain('href="#about"');
   });
 });
 
@@ -312,7 +313,7 @@ describe("questionnaire", () => {
     expect(optional).toContain('data-action="skip"');
     expect(optional).toContain("stays on this device");
   });
-  it("shows the privacy statement on the start screen", () => {
-    expect(renderStart(emptyState()).value).toContain("never sent anywhere");
+  it("shows the privacy line on the start screen", () => {
+    expect(renderStart(emptyState(), NO_SITE, landingStats(repo), TODAY).value).toContain("Nothing is sent anywhere.");
   });
 });

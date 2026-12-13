@@ -12,6 +12,7 @@ import { asksHandled, planChecklist, type Plan, type PlannedItem } from "./plan"
 import { dayCount, homeView, type HomeView } from "./home";
 import { canSkip, visibleQuestions } from "./questions";
 import type { AppState } from "./state";
+import type { LandingStats } from "./landing";
 import { NO_SITE, issuesUrl, reportUrl, type SiteInfo } from "./site";
 import { plainSourceNotes, verificationView } from "./verification";
 import type { Verification } from "../content/types";
@@ -52,23 +53,82 @@ function siteFooter(site: SiteInfo, onAbout = false): Html {
   </footer>`;
 }
 
-export function renderStart(state: AppState, site: SiteInfo = NO_SITE): Html {
+/** A number on the "Now serving" board: four digits, like a queue display (0116). */
+const boardDigits = (n: number) => String(n).padStart(4, "0");
+
+/** The three "windows" (how it works) on the start screen. */
+const WINDOWS: [string, string][] = [
+  ["Answer a few questions", "Your status, your arrival date, your family and your work. Skip anything personal you'd rather not answer."],
+  ["Get your dated checklist", "What's due this week, this month and later, with real deadlines kept apart from suggestions."],
+  ["Check the sources", "Every step links to the pages it comes from. Where sources disagree, we say so."],
+];
+
+/**
+ * The start screen (N1, "Take a number"; docs/specs/n1-take-a-number.html). First-time visitors
+ * see it on arrival; returning visitors reach it from "Start over" on Next up. Every number on it is
+ * counted from the content (landingStats); the ticket's date is today's.
+ */
+export function renderStart(state: AppState, site: SiteInfo, stats: LandingStats, today: string): Html {
   const started = Object.keys(state.answers).length > 0;
+  const buttons = state.finished
+    ? html`<button type="button" class="take" data-action="show-checklist">See my checklist</button>
+           <button type="button" class="example" data-action="edit-answers">Change my answers</button>`
+    : html`<button type="button" class="take" data-action="start">${started ? "Continue your answers" : "Take a number"}</button>
+           <button type="button" class="example" data-action="example">See an example checklist</button>`;
   return html`
-    <section class="start">
-      <h1 tabindex="-1">Aliyah Navigator</h1>
-      <p class="lead">Answer a few questions and get a personal checklist of the official steps
-      after making aliyah: what to do, when, where, and what to bring.</p>
-      ${privacy(started)}
-      <div class="buttons">
-        ${state.finished
-          ? html`<button type="button" class="primary" data-action="show-checklist">See my checklist</button>
-                 <button type="button" data-action="edit-answers">Change my answers</button>`
-          : html`<button type="button" class="primary" data-action="start">${started ? "Continue" : "Start"}</button>`}
+    <div class="landing">
+      <header class="landing-bar">
+        <div class="brand"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="17" cy="17" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 17l4 4 8-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="brand-name">Aliyah Navigator</span></div>
+        <div class="landing-nav">
+          <nav aria-label="About this site" class="landing-links"><a href="#how">How it works</a>
+          <a href="#about">About and sources</a></nav>
+          <p class="board"><span class="board-label">Now serving</span> <span class="board-number" aria-hidden="true">${boardDigits(stats.steps)}</span><span class="visually-hidden">${stats.steps}</span> <span class="board-label">steps</span></p>
+        </div>
+      </header>
+      <div class="landing-hero">
+        <div class="landing-copy">
+          <p class="kicker">For new olim · Free · No account</p>
+          <h1 tabindex="-1">Skip the line.</h1>
+          <p class="landing-lead">Answer up to ${stats.questions} questions and get the steps of your aliyah paperwork in
+          order: when to do it, where to go, what to bring, and the sources behind each step.</p>
+          <div class="landing-buttons no-print">${buttons}</div>
+          <p class="landing-privacy">Your answers stay on your device. Nothing is sent anywhere.</p>
+          ${started ? html`<p class="landing-over no-print"><button type="button" class="link" data-action="clear">Clear and start over</button> removes your answers and progress from this browser.</p>` : null}
+        </div>
+        <div class="ticket-wrap" aria-hidden="true">
+          <div class="ticket">
+            <div class="ticket-card">
+              <div class="ticket-top"><span>Your ticket</span><span>${formatDate(today)}</span></div>
+              <div class="ticket-number">${stats.areas}</div>
+              <div class="ticket-caption">Life areas covered</div>
+              <div class="ticket-rule"></div>
+              <dl class="ticket-rows">
+                <div><dt>Counter</dt><dd>All of them, in order</dd></div>
+                <div><dt>Estimated wait</dt><dd>None</dd></div>
+                <div><dt>Bring</dt><dd>We'll tell you, per step</dd></div>
+              </dl>
+            </div>
+            <div class="ticket-notch left"></div>
+            <div class="ticket-notch right"></div>
+            <div class="stamp"><div class="stamp-inner"><span>Sources</span><strong>${stats.sources}</strong><span>Cited</span></div></div>
+          </div>
+        </div>
       </div>
-      ${DISCLAIMER}
-      ${siteFooter(site)}
-    </section>`;
+      <p class="visually-hidden">This guide has ${stats.steps} steps in ${stats.areas} life areas, built from ${stats.sources} cited source pages.</p>
+      <section class="windows" id="how" aria-labelledby="how-title" tabindex="-1">
+        <h2 id="how-title">Three windows, no waiting</h2>
+        <ol class="window-list">
+          ${WINDOWS.map(([title, text], i) => html`<li class="window"><p class="window-label">Window ${i + 1}</p>
+            <div class="window-body"><h3>${title}</h3><p>${text}</p></div></li>`)}
+        </ol>
+      </section>
+      <footer class="landing-foot">
+        ${DISCLAIMER}
+        <p class="landing-credit">Made by Aaron Fine</p>
+        ${siteFooter(site)}
+      </footer>
+    </div>`;
 }
 
 // ---------------------------------------------------------------- questions
@@ -507,7 +567,19 @@ function arrivalLine(state: AppState, today: string): Html {
 const TOOLBAR = html`<div class="buttons toolbar no-print">
   <button type="button" data-action="edit-answers">Change my answers</button>
   <button type="button" data-action="print">Print</button>
+  <a class="button" href="#start">Start screen</a>
 </div>`;
+
+/**
+ * Above every screen of the example checklist (N1): what it is, that nothing is saved, and the way
+ * out. Its controls that would change anything are disabled by web/main.ts.
+ */
+export const EXAMPLE_BANNER = html`<aside class="example-banner no-print" aria-labelledby="example-title">
+  <p id="example-title"><strong>Example checklist.</strong> This is a made-up family: a married couple with
+  children, arriving in a few months. It's read-only, and nothing here is saved.</p>
+  <p class="buttons"><button type="button" class="primary" data-action="example-take">Take a number</button>
+  <button type="button" data-action="example-leave">Back to the start</button></p>
+</aside>`;
 
 function reviewSections(plan: Plan, ctx: Ctx, limit = false): Html {
   return html`${section(
@@ -778,8 +850,9 @@ export function renderAbout(content: AppContent, site: SiteInfo = NO_SITE): Html
       <h2>Your privacy</h2>
       <p>Your answers are saved only in this browser and are never sent anywhere. The site has no accounts,
       no analytics and no cookies, and loads nothing from other sites. Like any website, the hosting
-      service may keep ordinary access logs of visits. <strong>Clear my data</strong> on the start screen
-      removes everything the site saved.</p>
+      service may keep ordinary access logs of visits. <strong>Clear my data</strong> (in "Your privacy" on
+      Next up) or <strong>Clear and start over</strong> on the start screen removes everything the site saved. The example checklist on
+      the start screen is never saved.</p>
 
       ${content.letters?.length
         ? html`<h2>Explain a letter</h2>
@@ -793,7 +866,7 @@ export function renderAbout(content: AppContent, site: SiteInfo = NO_SITE): Html
       <p class="meta">The text reader is Tesseract (tesseract.js, Apache License 2.0) with its Hebrew
       model packaged as @tesseract.js-data/heb (MIT License).</p>`
         : null}
-      <p class="meta">The Inter font is under the SIL Open Font License 1.1.</p>
+      <p class="meta">The Inter, Space Grotesk and Share Tech Mono fonts are under the SIL Open Font License 1.1, and are served from this site.</p>
 
       <h2>Contact and corrections</h2>
       ${site.repo

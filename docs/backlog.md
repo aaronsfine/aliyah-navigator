@@ -275,7 +275,7 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
 
 ## Run 8 (owner decisions of 2026-12-13)
 
-30. [ ] **N1: the "Take a number" landing page** (owner, 2026-12-13; was blocked in run 7 for lack of
+30. [x] **N1: the "Take a number" landing page** (owner, 2026-12-13; was blocked in run 7 for lack of
    a definition). Design: `docs/specs/n1-take-a-number.html` (an HTML mockup: layout, copy, fonts,
    colors).
    - The start screen for first-time visitors (no saved answers). Returning visitors go straight to
