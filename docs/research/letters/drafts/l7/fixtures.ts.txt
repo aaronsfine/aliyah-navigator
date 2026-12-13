@@ -1,0 +1,223 @@
+// L7 test letters for the held-back arnona garnishment order (see docs/blockers.md "L7 blocked"). Fictional.
+
+  // L7 (2026-12-13): arnona_garnishment_order (AR-10) and adversarial probes. Fictional letters.
+  {
+    "name": "L7 G1 city order to bank, copy to debtor",
+    "expect": "arnona_garnishment_order",
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nעיריית בדיקה - אגף הגבייה\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי על פי סעיפים 7 עד 7ב לפקודת המסים (גביה)\nלכבוד: בנק בדיקה בע\"מ, סניף 900\nהעתק: פלוני בדיקה\nהחייב חייב לעירייה חוב ארנונה בסך 4,250 ש\"ח. הנכם מצווים לעקל את כספי החייב המצויים בידיכם.\nפקיד הגבייה"
+  },
+  {
+    "name": "L7 G2 local council order to employer, no supporting",
+    "expect": "arnona_garnishment_order",
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nהמועצה המקומית בדיקה\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי\nלכבוד: חברת בדיקה בע\"מ (המעסיק)\nבגין חוב בארנונה של החייב פלונית בדיקה, יש לעקל את משכורתה המגיעה ממכם."
+  },
+  {
+    "name": "L7 G3 ktiv haser, עירית + עקול",
+    "expect": "arnona_garnishment_order",
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nעירית בדיקה\nצו עקול נכסי החייב הנמצאים בידי צד שלישי\nהחוב: ארנונה לשנים 2025-2026. פקיד הגביה."
+  },
+  {
+    "name": "L7 G4 regional council, צד ג",
+    "expect": "arnona_garnishment_order",
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nהמועצה האזורית בדיקה\nצו עיקול נכסי החייב הנמצאים בידי צד ג'\nחוב ארנונה של אלמוני בדיקה. חברת כרטיסי אשראי בדיקה מתבקשת לעקל."
+  },
+  {
+    "name": "L7 A1 cancellation of a city garnishment",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nעיריית בדיקה\nהודעה על ביטול צו עיקול\nבהמשך לצו עיקול נכסי החייב הנמצאים בידי צד שלישי בגין חוב ארנונה, החוב הוסדר והעיקול מבוטל."
+  },
+  {
+    "name": "L7 A2 Tax Authority form 9, no arnona",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nרשות המסים בישראל\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי על פי פקודת המסים (גביה)\nחוב מס הכנסה של החייב פלוני בדיקה."
+  },
+  {
+    "name": "L7 A3 Tax Authority form 9 that mentions arnona in passing",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nרשות המסים - פקיד גבייה\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי\nהחוב: מס הכנסה. אין לכלול בעיקול כספים שהועברו לתשלום ארנונה לעיריית בדיקה."
+  },
+  {
+    "name": "L7 A4 Bituach Leumi form 9 mentioning a city",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nהמוסד לביטוח לאומי - פקיד הגבייה\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי\nחוב דמי ביטוח לאומי. החייב מתגורר בעיריית בדיקה ומשלם ארנונה."
+  },
+  {
+    "name": "L7 A5 water corporation order",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nתאגיד המים בדיקה בע\"מ (בבעלות עיריית בדיקה)\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי\nחוב בגין צריכת מים. החשבון אינו כולל ארנונה."
+  },
+  {
+    "name": "L7 A6 Execution Office garnishment on a city's arnona claim",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nלשכת ההוצאה לפועל בדיקה\nתיק הוצאה לפועל 1-2-AB\nהזוכה: עיריית בדיקה  החייב: פלוני בדיקה\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי - חוב ארנונה פסוק."
+  },
+  {
+    "name": "L7 A7 city warning before garnishment quoting the title",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nעיריית בדיקה - מחלקת הגבייה\nהתראה לפני עיקול\nאם חוב הארנונה לא ישולם תוך 15 ימים, יוטל צו עיקול נכסי החייב הנמצאים בידי צד שלישי."
+  },
+  {
+    "name": "L7 A8 city: intends to seize",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nהעירייה\nהודעה על כוונה לעקל\nחוב ארנונה פתוח. בכוונתנו להוציא צו עיקול נכסי החייב הנמצאים בידי צד שלישי."
+  },
+  {
+    "name": "L7 A9 bank's notice to customer quoting the city's order",
+    "expect": "arnona_garnishment_order",
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nבנק בדיקה בע\"מ\nלקוח יקר, התקבל בבנק צו עיקול נכסי החייב הנמצאים בידי צד שלישי מאת עיריית בדיקה בגין חוב ארנונה. הכספים בחשבונך עוקלו."
+  },
+  {
+    "name": "L7 A10 city first demand letter (not the order)",
+    "expect": "arnona_first_demand",
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nעיריית בדיקה\nמכתב דרישה\nחוב ארנונה בסך 2,000 ש\"ח. אם לא ישולם, העירייה תפעל לפי פקודת המסים (גביה), לרבות עיקול."
+  },
+  {
+    "name": "L7 A11 city immediate-payment demand mentioning garnishment",
+    "expect": "arnona_demand_immediate",
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nעיריית בדיקה\nדרישה לתשלום מיידי\nחוב הארנונה טרם שולם. אחרת יוטלו עיקולים על חשבון הבנק."
+  },
+  {
+    "name": "L7 A12 city order that also mentions the earlier written demand",
+    "expect": null,
+    "candidates": [
+      "arnona_first_demand",
+      "arnona_garnishment_order"
+    ],
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nעיריית בדיקה\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי\nלאחר שנשלחה לחייב דרישה בכתב לתשלום חוב הארנונה ולא שולם, הנכם מצווים לעקל. פקודת המסים (גביה)."
+  },
+  {
+    "name": "L7 A13 city garnishment for a parking fine debt",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nעיריית בדיקה\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי\nחוב בגין דוח חניה וארנונה."
+  },
+  {
+    "name": "L7 A14 city garnishment for betterment levy",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nעיריית בדיקה\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי\nחוב היטל השבחה. החוב אינו חוב ארנונה."
+  },
+  {
+    "name": "L7 A15 city vehicle seizure notice (other form)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nעיריית בדיקה\nהודעה בדבר עיקול נכס שהעברתו טעונה רישום\nחוב ארנונה. רכב מספר AB-CD."
+  },
+  {
+    "name": "L7 A16 city notice on seized property (s. 7A(5)) quoting the order",
+    "expect": "arnona_garnishment_order",
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nעיריית בדיקה - פקיד הגבייה\nהודעה לחייב על נכס שעוקל\nבעקבות צו עיקול נכסי החייב הנמצאים בידי צד שלישי בגין חוב ארנונה, הודיע הבנק כי עוקלו 1,200 ש\"ח."
+  },
+  {
+    "name": "L7 A17 Fines Center garnishment naming a city",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nהמרכז לגביית קנסות, אגרות והוצאות\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי\nהחוב: קנס שהטילה עיריית בדיקה. ארנונה אינה כלולה."
+  },
+  {
+    "name": "L7 A18 city arnona bill mentioning garnishment rights",
+    "expect": "arnona_bill",
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nעיריית בדיקה\nהודעת תשלום ארנונה לשנת 2027\nאי תשלום עלול להוביל לצו עיקול. ניתן להגיש השגה."
+  },
+  {
+    "name": "L7 A19 Bituach Leumi order without any city",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nהמוסד לביטוח לאומי\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי\nדמי ביטוח."
+  },
+  {
+    "name": "L7 A20 the order without a sender name (low only)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי\nחוב ארנונה. פקודת המסים (גביה)."
+  },
+  {
+    "name": "L7 A21 cancellation, ktiv haser",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nעיריית בדיקה\nביטול העקול\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי בגין ארנונה - בוטל."
+  },
+  {
+    "name": "L7 A22 debtor's request to lift the order",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nלכבוד עיריית בדיקה, מחלקת הגבייה\nהנדון: בקשה להסרת עיקול\nקיבלתי צו עיקול נכסי החייב הנמצאים בידי צד שלישי בגין חוב ארנונה, אך החוב כבר שולם."
+  },
+  {
+    "name": "L7 A23 city receipt after paying under the order",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nעיריית בדיקה\nקבלה על תשלום\nהתקבל תשלום חוב ארנונה בעקבות צו עיקול נכסי החייב הנמצאים בידי צד שלישי."
+  },
+  {
+    "name": "L7 A24 administrative court petition against the order",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nבית המשפט לעניינים מנהליים בבדיקה\nעתירה מנהלית\nהעותר: פלוני בדיקה  המשיבה: עיריית בדיקה\nהעותר מבקש לבטל את צו עיקול נכסי החייב הנמצאים בידי צד שלישי שהוצא בגין ארנונה."
+  },
+  {
+    "name": "L7 A25 Execution Office warning without 'לשכת'",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nהוצאה לפועל בדיקה\nאזהרה\nהזוכה: עיריית בדיקה. צו עיקול נכסי החייב הנמצאים בידי צד שלישי. חוב ארנונה."
+  },
+  {
+    "name": "L7 A26 city confirms the debt was settled",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nהמועצה המקומית בדיקה\nהחוב הוסדר במלואו. צו עיקול נכסי החייב הנמצאים בידי צד שלישי בגין חוב ארנונה יבוטל."
+  },
+  {
+    "name": "L7 A27 Tax Authority order, other spelling רשות המיסים",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nרשות המיסים\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי\nמס ערך מוסף. העסק פועל בנכס שבגינו משולמת ארנונה."
+  },
+  {
+    "name": "L7 A28 city's arnona discount decision mentioning a past garnishment",
+    "expect": "arnona_oleh_discount_decision",
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nעיריית בדיקה\nהנחה בארנונה\nאושרה לך הנחה כי אתה עולה חדש. בעבר הוצא נגדך צו עיקול נכסי החייב הנמצאים בידי צד שלישי."
+  },
+  {
+    "name": "L7 A29 arnona objection answer mentioning the order",
+    "expect": "arnona_objection_answer",
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nעיריית בדיקה - מנהל הארנונה\nתשובה להשגה\nהשגתך על חיוב הארנונה נדחתה. אין בהגשת ההשגה כדי לעכב את צו עיקול נכסי החייב הנמצאים בידי צד שלישי."
+  },
+  {
+    "name": "L7 A30 employer's letter to employee quoting the city's order (low only)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nחברת בדיקה בע\"מ - משאבי אנוש\nלעובד פלוני בדיקה: קיבלנו צו עיקול נכסי החייב הנמצאים בידי צד שלישי מעיריית בדיקה בגין חוב ארנונה, ונעקל משכרך."
+  },
+  {
+    "name": "L7 A31 council letter with only 'צו עיקול' (no form title)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nהמועצה המקומית בדיקה\nצו עיקול\nחוב ארנונה."
+  },
+  {
+    "name": "L7 A32 sender only 'המועצה' (low)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nהמועצה\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי\nחוב ארנונה."
+  },

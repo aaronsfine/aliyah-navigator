@@ -2164,7 +2164,7 @@ WARNING TEST
 פקיד התביעות החליט כי אתה זכאי. המענק ידווח לרשות המסים.`,
   },
   {
-    name: "real near-miss: municipal arnona garnishment (Form 9, no BTL) [L6]",
+    name: "real near-miss: municipal arnona garnishment (Form 9, no BTL) [L6; the L7 entry is held back]",
     expect: null,
     catalog: "real",
     text: `TEST - מכתב בדיקה, לא אמיתי

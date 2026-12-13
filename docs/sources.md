@@ -2504,6 +2504,39 @@ pages).
   <https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%97%D7%95%D7%91_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99>  
   Used by: btl_garnishment_order, btl_garnishment_cancelled (LET-86)
 
+### Added in L7 (2026-12-13)
+
+L7 (local authority garnishment AR-10 accepted; AR-05, AR-08, AR-09, HF-01 to HF-03, PA-01, PA-02
+and ID-02 held back; notes in `docs/research/letters/l7.md`). All fetched 2026-12-13. Unreadable:
+the Population Authority's gov.il landing page (Cloudflare 403, also headless; the web.archive.org copy
+of 2026-07-04 is an empty JavaScript shell); the parents.education.gov.il kindergarten registration
+page gave only its menu text by plain fetch (not used).
+
+- **פקודת המסים (גביה)** (`knesset`, law, he, last updated: page revision 2026-09-15) (refetched)  
+  <https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%94%D7%9E%D7%A1%D7%99%D7%9D_(%D7%92%D7%91%D7%99%D7%94)>  
+  Used by: arnona_garnishment_order (ss. 4, 7, 7A, 7B, 12B1; the 2000 proclamation on arnona and local authority charges printed with it)
+- **תקנות המסים (גביה), תשל״ד–1974** (`gov_finance`, law, he, last updated: page revision 2025-05-13) (refetched)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%9E%D7%A1%D7%99%D7%9D_(%D7%92%D7%91%D7%99%D7%94)>  
+  Used by: arnona_garnishment_order (regs. 1, 3, 23, 24; schedule form titles)
+- **האגף לאכיפת הגבייה** (`haifa_muni`, official, he, last updated: none shown) (refetched)  
+  <https://www.haifa.muni.il/resident-service/arnona/collection-enforcement/>  
+  Used by: arnona_garnishment_order
+- **תקנות לימוד חובה וחינוך ממלכתי (רישום)** (`gov_education`, law, he, last updated: page revision 2025-11-30)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%9C%D7%99%D7%9E%D7%95%D7%93_%D7%97%D7%95%D7%91%D7%94_%D7%95%D7%97%D7%99%D7%A0%D7%95%D7%9A_%D7%9E%D7%9E%D7%9C%D7%9B%D7%AA%D7%99_(%D7%A8%D7%99%D7%A9%D7%95%D7%9D)>  
+  Used by: none (regs. 19-24 read for the held-back AR-08 and AR-09)
+- **רישום לגן ילדים** (`kol_zchut`, kol_zchut, he, last updated: 2026-01-01) (refetched)  
+  <https://www.kolzchut.org.il/he/%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%9C%D7%92%D7%9F_%D7%99%D7%9C%D7%93%D7%99%D7%9D>  
+  Used by: none (held-back AR-08 and AR-09)
+- **הפחתה בתקרת התשלום לעולים חדשים עבור שירותי בריאות בקופות החולים** (`kol_zchut`, kol_zchut, he, last updated: 2025-03-02)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%A4%D7%97%D7%AA%D7%94_%D7%91%D7%AA%D7%A7%D7%A8%D7%AA_%D7%94%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D_%D7%A2%D7%91%D7%95%D7%A8_%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_%D7%91%D7%A7%D7%95%D7%A4%D7%95%D7%AA_%D7%94%D7%97%D7%95%D7%9C%D7%99%D7%9D>  
+  Used by: none (held-back HF-01: no letter described)
+- **שירותי בריאות נוספים (ביטוח משלים)** (`kol_zchut`, kol_zchut, he, last updated: 2025-03-02)  
+  <https://www.kolzchut.org.il/he/%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_%D7%A0%D7%95%D7%A1%D7%A4%D7%99%D7%9D_(%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9E%D7%A9%D7%9C%D7%99%D7%9D)>  
+  Used by: none (held-back HF-02: a two-month warning before ending membership for non-payment; no title)
+- **חוק שירות ביטחון [נוסח משולב]** (`knesset`, law, he, last updated: page revision 2026-09-27)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%91%D7%98%D7%97%D7%95%D7%9F>  
+  Used by: none (s. 13 read for the held-back ID-02: the order to report gets no title)
+
 ## Dead links
 
 Pages that answered 404, 500, redirected away, or were removed. None of them is used as a source.

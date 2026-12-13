@@ -359,3 +359,34 @@ None.
   asked for under "L4 blocked" (headings and senders count only on the letter's own top lines).
 - **Also changed for the hold-back:** Bituach Leumi's existing debt letters now exclude phrases
   only a garnishment order or its cancellation has, so an order is not read as a payment demand.
+
+## L7 rows held back (no official marker)
+
+- **AR-05** (warning before garnishment): no official title; the law's step before seizure is the
+  s. 4 written demand (form 1), which is `arnona_first_demand`. "התראה לפני עיקול" comes only from a
+  search snippet.
+- **AR-08, AR-09** (kindergarten placement; notice to register late): the registration regulations
+  cover both (placement appeal within 7 days, reg. 21(a); register within 7 days of the notice,
+  reg. 24(a)), but call each only "a written notice": no title to match on.
+- **HF-01, HF-02, HF-03** (health fund letters): no source names or describes these letters.
+- **PA-01, PA-02** (Population Authority notices): gov.il 403 to plain fetch and headless; the
+  web.archive copy is an empty JavaScript shell.
+- **ID-02** (IDF enlistment date): the Defense Service Law gives the order no title; NBN's page has
+  no heading. The IDF recruitment site was not tried.
+- **Needed from you:** redacted real letters or official samples of these kinds. Notes in
+  `docs/research/letters/l7.md`.
+
+## L7 blocked: municipal arnona garnishment order (AR-10)
+
+- **Held back** in `docs/research/letters/drafts/l7/` (with its 36 test letters in
+  `fixtures.ts.txt`): `arnona_garnishment_order`. Its title is form 9's official title (Taxes
+  (Collection) Regulations), and its facts were checked by the reviewer.
+- **What blocks it:** review round 1 found 21 confident wrong answers, all this entry: income tax,
+  VAT, Bituach Leumi, Execution Office, Fines Center and water company orders that name a city as the
+  third party or creditor; cancellations in other wording; arnona bills and decisions that warn of
+  an order; city orders for other debts that mention arnona. Every collector uses form 9 and the
+  matcher finds a sender anywhere in the text, so the same failure held back L6's Bituach Leumi
+  order. More excludes did not converge in L4-L6, so it was held back after round 1, not patched.
+- **What is needed from you:** the matcher decision asked for under "L4 blocked" (senders and
+  headings count only on the letter's top lines). With it, this entry and L6's garnishment entries
+  are likely to work as drafted.
