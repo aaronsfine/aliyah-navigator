@@ -8,14 +8,20 @@ import { localToday } from "../src/app/format";
 import { nextQuestion, previousQuestion, readAnswer, type FormValues } from "../src/app/questions";
 import { renderAbout, renderChecklist, renderHome, renderQuestion, renderStart, renderStep, ROWS_SHOWN, type QuestionView } from "../src/app/render";
 import { cleanSite } from "../src/app/site";
+import { NEW_SESSION, renderLetter, renderLetterType, type LetterSession } from "../src/app/letter";
+import { isIsoDate } from "../src/letters/deadline";
 import {
+  addLetter,
   emptyState,
   markAllDone,
   markDone,
   markNotDone,
+  newLetterKey,
   parseState,
+  removeLetter,
   serializeState,
   setAnswer,
+  setLetterDone,
   setReview,
   STORAGE_KEY,
   type AppState,
@@ -32,7 +38,22 @@ type Screen =
   | { name: "checklist" }
   | { name: "list" }
   | { name: "step"; id: string }
-  | { name: "about"; back: Screen };
+  | { name: "about"; back: Screen }
+  // L-app: "Explain a letter" (#letter) and one letter type's explanation (#letter/<id>).
+  | { name: "letter" }
+  | { name: "letter-type"; id: string };
+
+/**
+ * "Explain a letter" is behind a flag until the owner has tested it with real letters (owner
+ * decision 2026-12-13): it shows only when the page's address has ?letters=1. Without the flag the
+ * screens draw with no letter catalog (no button, no #letter screens, no saved-letters section);
+ * stored letters are still read against the full catalog, so nothing saved is dropped.
+ */
+const lettersOn = new URLSearchParams(location.search).get("letters") === "1";
+const view = lettersOn ? content : { ...content, letters: [] };
+const letters = view.letters ?? [];
+/** The letter being explained: this visit only, never stored (the text and photo stay in memory). */
+let letterSession: LetterSession = NEW_SESSION();
 
 /** Full-list rows expanded in place and sections showing all rows: this visit only, never stored. */
 const expanded = new Set<string>();
@@ -74,14 +95,18 @@ function render(opts: { newScreen: boolean; focus?: string } = { newScreen: true
     screen.name === "start"
       ? renderStart(state, site)
       : screen.name === "question"
-        ? renderQuestion(content, state, today, content.questions.find((q) => q.id === (screen as { id: string }).id)!, screen.view)
+        ? renderQuestion(view, state, today, content.questions.find((q) => q.id === (screen as { id: string }).id)!, screen.view)
         : screen.name === "about"
-          ? renderAbout(content, site)
+          ? renderAbout(view, site)
           : screen.name === "list"
-            ? renderChecklist(content, state, today, site, { expanded, showAll })
+            ? renderChecklist(view, state, today, site, { expanded, showAll })
             : screen.name === "step"
-              ? renderStep(content, state, today, screen.id, site)
-              : renderHome(content, state, today, site, { expanded, showAll });
+              ? renderStep(view, state, today, screen.id, site)
+              : screen.name === "letter"
+                ? renderLetter(letters, state, today, letterSession)
+                : screen.name === "letter-type"
+                  ? renderLetterType(letters, state, today, screen.id, letterSession)
+                  : renderHome(view, state, today, site, { expanded, showAll });
   app.innerHTML = markup.value;
   if (opts.newScreen) {
     window.scrollTo(0, 0);
@@ -91,8 +116,10 @@ function render(opts: { newScreen: boolean; focus?: string } = { newScreen: true
         ? "Next up · Aliyah Navigator"
         : screen.name === "list"
           ? "All steps · Aliyah Navigator"
-          : screen.name === "step"
+          : screen.name === "step" || screen.name === "letter-type"
             ? `${(app.querySelector("h1")?.textContent ?? "Step").trim()} · Aliyah Navigator`
+            : screen.name === "letter"
+              ? "Explain a letter · Aliyah Navigator"
             : screen.name === "about"
               ? "About · Aliyah Navigator"
               : "Aliyah Navigator";
@@ -189,6 +216,8 @@ function keepFocus(place: StepPlace): void {
 
 /** A screen's address (U1): the home has none, the full list #list, a step #step/<id>. */
 function hashOf(s: Screen): string {
+  if (s.name === "letter") return "#letter";
+  if (s.name === "letter-type") return `#letter/${encodeURIComponent(s.id)}`;
   return s.name === "list" ? "#list" : s.name === "step" ? `#step/${encodeURIComponent(s.id)}` : s.name === "about" ? "#about" : "";
 }
 
@@ -254,7 +283,65 @@ app.addEventListener("submit", (e) => {
   e.preventDefault();
   const form = e.target as HTMLFormElement;
   if (form.id === "question-form") submitQuestion(form);
+  else if (form.id === "letter-form") explainLetter(form);
+  else if (form.classList.contains("letter-add")) addLetterToChecklist(form);
 });
+
+// ------------------------------------------------------------------ letters (L-app)
+
+/** Matches the text in the box against the catalog and shows the result (nothing leaves the page). */
+function explainLetter(form: HTMLFormElement): void {
+  const text = (form.querySelector<HTMLTextAreaElement>("#letter-text")?.value ?? "").slice(0, 20_000);
+  letterSession = { ...letterSession, text, explained: true, chosen: null, added: null };
+  render({ newScreen: false, focus: "#letter-card-title, #letter-none-title, #letter-candidates-title" });
+}
+
+/** "Add to my checklist": saves the letter type and the dates only. */
+function addLetterToChecklist(form: HTMLFormElement): void {
+  const id = form.dataset.letter!;
+  const letter = letters.find((l) => l.id === id);
+  if (!letter) return;
+  const value = (name: string) => form.querySelector<HTMLInputElement>(`input[name="${name}"]`)?.value ?? "";
+  const from = value("from");
+  const due = value("due");
+  if (letter.deadline.kind === "days" && (!isIsoDate(from) || from > today)) {
+    form.querySelector<HTMLInputElement>('input[name="from"]')?.focus();
+    return;
+  }
+  const key = newLetterKey(state, today);
+  state = addLetter(state, {
+    key,
+    letter: id,
+    from: letter.deadline.kind === "days" ? from : null,
+    due: letter.deadline.kind !== "days" && isIsoDate(due) ? due : null,
+    done: null,
+  });
+  save();
+  letterSession = { ...letterSession, added: key };
+  render({ newScreen: false, focus: ".added" });
+}
+
+/** A photo of the letter: read on this device (src/app's OCR module is loaded only now). */
+async function readPhoto(input: HTMLInputElement): Promise<void> {
+  const file = input.files?.[0];
+  if (!file) return;
+  const status = (s: LetterSession["ocr"]) => {
+    const stageChanged = s.status !== letterSession.ocr.status;
+    letterSession = { ...letterSession, ocr: s };
+    // The status line is a live region: change it only when the stage changes, not every percent.
+    const el = app.querySelector(".ocr-status");
+    if (el && stageChanged) el.textContent = s.status === "loading" ? "Getting the text reader ready on this device…" : "Reading the letter on this device…";
+  };
+  try {
+    const { readLetterImage } = await import("./ocr");
+    const text = await readLetterImage(file, (st, p) => status({ status: st, progress: p }));
+    letterSession = { ...letterSession, text: text.trim(), explained: false, chosen: null, added: null, ocr: { status: "done", progress: 1 } };
+  } catch {
+    letterSession = { ...letterSession, ocr: { status: "error", progress: 0 } };
+  }
+  input.value = "";
+  if (screen.name === "letter") render({ newScreen: false, focus: "#letter-text" });
+}
 
 /**
  * The search box of a grouped question: hides options whose label doesn't contain the text
@@ -284,6 +371,8 @@ function filterOptions(input: HTMLInputElement): void {
 app.addEventListener("input", (e) => {
   const el = e.target as HTMLElement;
   if (el instanceof HTMLInputElement && el.dataset.filter === "options") filterOptions(el);
+  // The letter's text: kept in memory only, so choosing a type or a re-render keeps the edits.
+  if (el instanceof HTMLTextAreaElement && el.id === "letter-text") letterSession = { ...letterSession, text: el.value.slice(0, 20_000) };
 });
 
 // Enter in the search box filters; it must not submit the question.
@@ -307,6 +396,17 @@ app.addEventListener("change", (e) => {
   if (el.type === "date" && el.value) {
     const u = el.form?.querySelector<HTMLInputElement>('input[name="unknown"]');
     if (u) u.checked = false;
+  }
+  if (el.id === "letter-photo") {
+    void readPhoto(el);
+    return;
+  }
+  if (el.dataset.action === "letter-done") {
+    const key = el.dataset.key!;
+    state = setLetterDone(state, key, el.checked ? today : null);
+    save();
+    render({ newScreen: false, focus: `[data-action="letter-done"][data-key="${CSS.escape(key)}"]` });
+    return;
   }
   if (el.dataset.action === "toggle-done") {
     const id = el.dataset.id!;
@@ -348,6 +448,22 @@ app.addEventListener("click", (e) => {
       jumpTo = btn.dataset.target ?? null;
       go({ name: "list" });
       return;
+    case "open-letter":
+      go({ name: "letter" });
+      return;
+    case "letter-choose":
+      letterSession = { ...letterSession, chosen: id!, added: null };
+      render({ newScreen: false, focus: "#letter-card-title, #letter-none-title, #letter-candidates-title" });
+      return;
+    case "letter-reset":
+      letterSession = NEW_SESSION();
+      render({ newScreen: false, focus: "#letter-text" });
+      return;
+    case "letter-remove":
+      state = removeLetter(state, btn.dataset.key!);
+      save();
+      render({ newScreen: false, focus: "#sec-letters, h1" });
+      return;
     case "jump": {
       const target = document.getElementById(btn.dataset.target!);
       target?.scrollIntoView({ block: "start" });
@@ -385,6 +501,7 @@ app.addEventListener("click", (e) => {
         }
         // Not go(): that would save the empty state again; nothing may stay stored.
         state = emptyState();
+        letterSession = NEW_SESSION();
         expanded.clear();
         showAll.clear();
         history.replaceState(null, "", location.pathname + location.search);
@@ -468,18 +585,29 @@ window.addEventListener("afterprint", () => {
 // Screens have addresses (U1): #list, #step/<id> and #about, so links work and the browser's Back
 // returns to the screen before. Other #fragments are in-page links (documents) and leave the
 // screen alone.
+/** A decoded id from the address; a mangled one becomes an id that matches nothing. */
+function safeDecode(s: string): string {
+  try {
+    return decodeURIComponent(s);
+  } catch {
+    return "";
+  }
+}
+
 function syncHash(): void {
   const h = location.hash;
   let next: Screen | null = null;
   if (h === "#about") next = screen.name === "about" ? null : { name: "about", back: screen };
   else if (state.finished && h === "#list") next = { name: "list" };
-  else if (state.finished && h.startsWith("#step/")) next = { name: "step", id: decodeURIComponent(h.slice("#step/".length)) };
+  else if (state.finished && h.startsWith("#step/")) next = { name: "step", id: safeDecode(h.slice("#step/".length)) };
+  else if (h === "#letter" && letters.length) next = { name: "letter" };
+  else if (h.startsWith("#letter/") && letters.length) next = { name: "letter-type", id: safeDecode(h.slice("#letter/".length)) };
   else if (h === "" || h === "#") {
     if (screen.name === "about") next = screen.back;
-    else if (screen.name === "list" || screen.name === "step") next = { name: "checklist" };
+    else if (screen.name === "list" || screen.name === "step" || screen.name === "letter" || screen.name === "letter-type") next = { name: state.finished ? "checklist" : "start" };
   } else if (screen.name === "about") next = screen.back;
   if (!next) return;
-  if (next.name === screen.name && (next.name !== "step" || (screen as { id: string }).id === next.id)) return;
+  if (next.name === screen.name && ((next.name !== "step" && next.name !== "letter-type") || (screen as { id: string }).id === next.id)) return;
   screen = next;
   render();
 }

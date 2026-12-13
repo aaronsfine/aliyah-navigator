@@ -953,6 +953,125 @@ the same day. Affects `housing_arnona_oleh_discount`, `housing_mortgage_eligibil
 Not a conflict: translation of civil certificates differs by procedure (NBN for the application
 from abroad; the Population Authority in Israel). `apply_for_aliyah` says the two can differ.
 
+## Letters (letters/l1-btl.md, letters/l1-arnona.md)
+
+### LET-1. When the 12 months to appeal a Bituach Leumi decision start [L1]
+- Values: from the day the decision was delivered (the 1969 National Insurance regulations on
+  claim deadlines, s. 1(b); Kol Zchut) vs from the date on the letter (Bituach Leumi's claims
+  committee page).
+- Settled: law wins (delivery); the text tells readers to count from the letter's date to be safe.
+- Affects: `btl_benefit_claim_decision` (resolved note, `law_wins`, shown in "How to respond").
+
+### LET-2. Who receives an arnona objection [L1]
+- Values: the arnona manager (the Arnona Objection Law) vs the city treasurer (Kol Zchut).
+- Shown: the arnona manager (law text). The note stays open until a second publisher agrees.
+- Affects: `arnona_bill`, `arnona_first_demand`.
+
+### LET-3. Objecting to an oleh arnona discount decision [L1]
+- Values: object within 90 days of the bill (Kol Zchut) vs the law's grounds for an objection,
+  which do not list discounts (the Arnona Objection Law, s. 3(a)); the discount regulations let
+  each council set its own dates.
+- Shown: no deadline; readers are told to ask the city how and by when (the 90 days is not shown:
+  it rests on Kol Zchut only). Owner to decide.
+- Affects: `arnona_oleh_discount_decision`.
+
+### LET-4. When the 30 days before a water cut start [L2]
+- Values: from when the water company sent the approval notice (the Water Authority's service
+  rules, s. 14) vs from when you receive it (the rules' own Form 8).
+- Shown: from the date on the letter (the earlier reading); the text mentions the other. One
+  publisher, so the note stays open.
+- Affects: `water_disconnection_decision`.
+
+### LET-5. When to send the IDF medical questionnaire [L2]
+- Values: about two weeks before the first-order appointment (IDF recruitment site) vs within 14
+  days of receiving it (NBN).
+- Shown: the IDF's. Open.
+- Affects: `idf_tzav_rishon`.
+
+### LET-20. Which drivers under 70 still renew their license [L3]
+- Values: a private-car license is renewed when the two-year new-driver period ends, then for 5
+  years, then until age 70 (Ministry of Transport renewal page, web.archive.org copy 2026-08-31)
+  vs drivers under 70 whose license was issued from 2021-10-01 don't renew except when the first
+  license ends, with a refresher course after 5 years (Kol Zchut, 2026-10-26).
+- Shown: the Ministry's sequence, in "What it means". Open: no law text (Traffic Regulations) read.
+- Affects: `license_renewal_fee_slip`.
+
+### LET-30. How long a check-file debtor has to ask for a payment order [L4]
+- Values: 20 days from delivery of the warning to ask for a payment order, and 21 days for an "I
+  paid" claim, unless the warning sets another period (Execution Law s. 7A(a); Execution
+  Regulations reg. 12A(e)(3)) vs 30 days for both in check and promissory-note files (Kol Zchut's
+  guide for debtors in a check file, 2026-04-09). The regulations' 30 days (reg. 109יב) cover only
+  fixed-sum files; the 30 days to object to a check are the same in all sources.
+- Settled: law wins (20 days); "How to respond" names Kol Zchut's 30 days.
+- Affects: `execution_warning` (resolved note, `law_wins`, shown in "How to respond").
+
+### LET-40. How a debtor gets a means investigation after a restriction warning [L4]
+- Values: the restriction does not take effect if, within the 30 days, the debtor appears for a
+  means investigation at the office handling the file or the one at the Magistrate's Court for
+  where they live and persuades the registrar (Execution Law s. 66C(b); Execution Regulations reg.
+  12A(a1), 22B(b)) vs the debtor files a request for a means investigation (form 400, code 159)
+  with questionnaire form 529, documents and a first payment of at least 150 shekels within 30 days
+  of the warning (Kol Zchut, 2026-03-25).
+- Shown: the law's wording (appear within the 30 days); the form numbers and the 150 shekels are not
+  shown. Open: one may be the office's practice for the other; no second official source.
+- Affects: `execution_restriction_notice` (open note on action).
+
+### LET-41. The fee for a creditor's bring-in request [L4]
+- Values: 192 shekels (the Authority's service page, web.archive.org copy 2026-03-14) vs 203
+  shekels "for 2026" (Kol Zchut, 2026-04-13).
+- Shown: neither (a creditor's fee; the reader is the debtor). Recorded only.
+- Affects: none (`execution_arrest_warning` research).
+
+### LET-42. Where to hand in a Fines Center request or objection in Jerusalem [L4]
+- Values: Hartom St. 17 (the Center's objection form, version 07.2024) vs HaSadna St. 19 (Kol
+  Zchut's installment page, 2026-10-28).
+- Shown: no address; the reader is told the ways to send an objection. Open.
+- Affects: `fines_center_installment_decision` (open note on respond).
+
+### LET-50. What the checks-law appeal deadlines count from [L5]
+- Values: 20 days from service of the bank's restriction notice, and for an aggravated customer 20
+  days from service of the bank's notice or 10 days from service of the Supervisor's, whichever is
+  later (Checks Without Cover (Procedure) Regulations, reg. 5) vs the same periods counted from the
+  day each notice was sent (Bank of Israel guide to restricted accounts, 2024-09-09).
+- Settled: law wins (from service, i.e. delivery). The deadline text names the guide's reading and
+  advises counting from the date on the notice to be safe.
+- Affects: `bank_restricted_account_notice`, `bank_aggravated_restriction_notice` (resolved notes,
+  `law_wins`, shown in the deadline).
+
+### LET-60. The late-payment fine rate in real estate taxation [L5]
+- Values: half a percent per week of delay (Real Estate Taxation Law s. 94B(a), Wikisource page
+  revision 2026-09-30) vs 0.2 percent per week (the Tax Authority's guide for sellers and buyers,
+  April 2026).
+- Shown: no rate; the reader is told a weekly fine can be added. Open: the Wikisource text may
+  predate an amendment, or the guide may be wrong; no third source read.
+- Affects: `purchase_tax_assessment`, `betterment_tax_assessment` (open notes on consequences).
+
+### LET-61. How long the real estate taxation office has to decide an objection [L5]
+- Values: 8 months from the objection (or 30 days after all documents arrived, whichever is later),
+  extendable to a year (Real Estate Taxation Law s. 87(d); the Tax Authority's 2026 guide; Kol
+  Zchut's betterment page, 2026-12-09) vs within a year (Kol Zchut's purchase-tax page, 2026-12-06).
+- Shown: the law's (8 months, up to a year in some cases), in "How to respond". Law text wins; kept
+  open in the notes only because the item is unverified for other reasons.
+- Affects: `purchase_tax_assessment` (note on respond).
+
+### LET-85. How long a Bituach Leumi garnishment order covers money [L6]
+- Values: property the third party holds when the order is served, and property that reaches it
+  within three months of service (Taxes (Collection) Ordinance s. 7(1), s. 7A(2), Wikisource page
+  revision 2026-09-15; applies to contributions by National Insurance Law s. 367(a)) vs the order is
+  valid 90 days from the day it was sent (Bituach Leumi's enforcement page, undated).
+- Shown: both, in "What it means" (the law's three months from service first, Bituach Leumi's 90
+  days from sending in brackets). Not a reader deadline. Open: law text would win, but the item is
+  unverified for other reasons.
+- Affects: `btl_garnishment_order` (open note on meaning).
+
+### LET-86. When Bituach Leumi cancels a garnishment [L6]
+- Values: once the debt is settled in any way, the third party hands over the full amount, or the
+  debt is zeroed (Bituach Leumi's enforcement page, undated) vs once the debtor signs an approved
+  payment plan and pays its first payment slip (Kol Zchut, תשלום חוב לביטוח לאומי, 2026-08-06).
+- Shown: both, in "What to do" (order) and "What it means" (cancellation). The two may not conflict
+  (a signed plan may count as settling the debt); open until Bituach Leumi confirms. No law text on it.
+- Affects: `btl_garnishment_order` (note on action), `btl_garnishment_cancelled` (note on meaning).
+
 ## Per-organization differences (not conflicts)
 
 Per owner decision, each organization's own rule is recorded for that organization and no winner is

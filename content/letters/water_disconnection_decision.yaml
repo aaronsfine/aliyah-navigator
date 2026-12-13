@@ -1,0 +1,106 @@
+# Letter WA-02 (docs/coverage/letters.md): the water company's notice that the Water Authority's
+# head approved cutting off a home's water. Research notes: docs/research/letters/l2-a.md.
+# Markers come from Form 8 in the first schedule of the Water Authority's service-standards rules
+# (s. 115) and the disconnection rules s. 14.
+id: water_disconnection_decision
+sender: water_corporation
+title: { en: "Water company: notice that cutting off your water was approved" }
+hebrew_title: "הודעה על החלטת מנהל הרשות"
+priority_score: 5
+markers:
+  sender_names: ["תאגיד המים והביוב", "תאגיד המים", "התאגיד", "מי כרמל"]
+  # Form 8 has no heading: its header carries the caption s. 120(d) requires (Form 4 carries it too),
+  # and its decision phrases are in its first item, so they are required anywhere (topic).
+  headings: ["התראה לפני ביצוע פעולת ניתוק אספקת מים"]
+  topic: ["החליט מנהל הרשות", "החלטת מנהל הרשות", "המלצת הוועדה המייעצת"]
+  supporting: ["בית המשפט הגבוה לצדק", "לעתור", "המחלקה לשירותים חברתיים", "הסדר תשלומים"]
+  # The earlier warning (Form 4) and the general manager's notice (Form 6); the notice left on the
+  # door after a cut-off (Form 9).
+  exclude: ["בקשה למנהל הרשות", "הודעת המנהל הכללי", "החלטתי להעביר", "ביצענו", "חיברנו"]
+meaning:
+  en: "The head of the Government Water and Sewage Authority has accepted the advisory committee's recommendation and approved your water company's request to cut off the water to your home over unpaid bills. The company is telling you that it may now carry out the cut-off. The Authority's head also sends you the reasons for the decision."
+action:
+  en: "Act now. To stop the cut-off, pay the debt with the payment slip in the letter or by the other ways it lists, or call the company's customer service and agree on a payment plan. If you think the decision is wrong, get legal advice right away about going to court (see below). The company plans to tell your city's social services department before the cut-off; if you do not want that, tell the company within 7 days."
+deadline:
+  kind: days
+  days: 30
+  counts_from: letter_date
+  hard: true
+  text: { en: "The company may cut off your water once 30 days have passed since it sent this notice. Pay or agree on a payment plan before then. The rules' own notice form counts the 30 days from when you receive it, but to be safe, count from the date on the letter." }
+consequences:
+  en: "After the 30 days the company may cut off the water, only from Sunday to Wednesday between 8:00 and 17:00, and not on the eve of a holiday, on a holiday or during the intermediate days of a holiday of your religion. It may also not cut off the water while you are sitting in mourning at home, if you have told the company. The first cut-off lasts up to 30 days; then the water is reconnected for a few days so you can pay. If you still do not pay, the company may cut it off again for longer periods. The debt keeps growing with late interest, and you also pay fees for the cut-off and the reconnection."
+respond:
+  en: "You can petition the High Court of Justice (Bagatz) against the decision of the Authority's head; the letter must tell you about this right. The time limit is short, so speak to a lawyer at once. If you pay the debt or agree on a payment plan and pay the reconnection fee, the company must reconnect the water: within 6 hours if you settle by 18:00, or by 10:00 the next morning if you settle later."
+contacts:
+  - name: { en: "Your water company's customer service (the number is on the letter)" }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: rules_water_service
+    # Nevo redirects law_html/Law01/500_559.htm here; the page shows its text current to 2026-07-12.
+    url: "https://www.nevo.co.il/law_html/law00/90988.htm"
+    title: "כללי תאגידי מים וביוב (אמות מידה לשירות), תשע\"א-2011"
+    publisher: gov_water
+    kind: law
+    language: he
+    last_updated: 2026-07-12
+    fetched: 2026-12-12
+  - id: rules_water_disconnection
+    # Nevo redirects law_html/law01/501_206.htm here; the page shows its text current to 2025-09-07.
+    url: "https://www.nevo.co.il/law_html/law00/136142.htm"
+    title: "כללי תאגידי מים וביוב (ניתוק אספקת מים וביוב), תשע\"ה-2015"
+    publisher: gov_water
+    kind: law
+    language: he
+    last_updated: 2025-09-07
+    fetched: 2026-12-12
+  - id: kz_water_cut
+    url: "https://www.kolzchut.org.il/he/%D7%A0%D7%99%D7%AA%D7%95%D7%A7_%D7%90%D7%A1%D7%A4%D7%A7%D7%AA_%D7%94%D7%9E%D7%99%D7%9D_%D7%9C%D7%A6%D7%A8%D7%9B%D7%9F_%D7%91%D7%99%D7%AA%D7%99_%D7%91%D7%A9%D7%9C_%D7%90%D7%99_%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%97%D7%95%D7%91"
+    title: "ניתוק אספקת המים לצרכן ביתי בשל אי תשלום חוב"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-03-17
+    fetched: 2026-12-12
+  - id: mei_carmel_home
+    url: "https://www.mei-carmel.co.il/"
+    title: "עמוד הבית - מי כרמל"
+    publisher: mei_carmel
+    kind: organization
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+fact_sources:
+  sender: [rules_water_disconnection, rules_water_service, kz_water_cut]
+  title: [rules_water_disconnection, kz_water_cut]
+  hebrew_title: [rules_water_disconnection, kz_water_cut]
+  markers: [rules_water_service, rules_water_disconnection, mei_carmel_home]
+  meaning: [rules_water_disconnection, rules_water_service, kz_water_cut]
+  action: [rules_water_service, rules_water_disconnection, kz_water_cut]
+  deadline: [rules_water_disconnection, rules_water_service, kz_water_cut]
+  consequences: [rules_water_disconnection, rules_water_service, kz_water_cut]
+  respond: [rules_water_disconnection, rules_water_service, kz_water_cut]
+  contacts: [rules_water_service, kz_water_cut]
+notes_for_review:
+  - fact: deadline
+    issue: "what the 30 days count from: the disconnection rules s. 14 count from the day the company sent the notice (Kol Zchut agrees); Form 8 in the service-standards rules says from the day the notice is received. Both are rules of the same publisher, so law_wins does not settle it; the deadline shows the earlier start (the letter's date) and the text names the other."
+    values:
+      - { value: "30 days from the day the company sent the notice", source: rules_water_disconnection }
+      - { value: "30 days from the day the notice is received", source: rules_water_service }
+      - { value: "30 days after the company sent the notice", source: kz_water_cut }
+  - fact: respond
+    issue: "time limit for the High Court petition: Kol Zchut says 45 days from when the decision was announced; the rules say only that the notice names the right to petition within the period the law sets, if one is set. No law text giving the period was fetched, so the text gives no number."
+    values:
+      - { value: "within 45 days of being told of the decision", source: kz_water_cut }
+  - fact: markers
+    issue: "no real letter seen. Form 8 as published on Nevo has no heading of its own; 'החליט מנהל הרשות' and 'המלצת הוועדה המייעצת' are fixed phrases of its first item, 'החלטת מנהל הרשות' is the disconnection rules' term (s. 14). 'הודעה על החלטת מנהל הרשות' (hebrew_title) is Kol Zchut's name for the notice, matching s. 14's wording. Since the owner's header rule (2026-12-13) a title counts only in a letter's header, so the caption s. 120(d) requires is the heading (Form 4 carries it too; the warning entry excludes this form's decision phrases) and the decision phrases must appear anywhere."
+  - fact: action
+    issue: "the 7 days to refuse the social services notice are in Form 8 and Kol Zchut; the rules s. 14 say the company informs the department at least 15 days before the cut-off."
+  - fact: consequences
+    issue: "later cut-offs (45, then 60 days, with 5 business days between) and the reconnection window are from the disconnection rules s. 18 and Kol Zchut; the text says 'a few days' for the reconnection between cut-offs because Form 8 says 5 days in a row and the rules say 5 business days."
+    values:
+      - { value: "reconnected for 5 days in a row", source: rules_water_service }
+      - { value: "5 further business days", source: rules_water_disconnection }
+  - fact: contacts
+    issue: "no Water Authority or court contact page was fetched (gov.il is behind bot protection); only the company's customer service is given."

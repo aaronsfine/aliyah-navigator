@@ -1,0 +1,122 @@
+# L1 (BL-03). Research notes: docs/research/letters/l1-btl.md. No official sample letter seen;
+# markers rest on the names Bituach Leumi's collection page gives its letters.
+id: btl_debt_reminder
+sender: btl
+title: { en: "Bituach Leumi: reminder about a debt" }
+hebrew_title: "תזכורת"
+priority_score: 6
+markers:
+  sender_names: ["המוסד לביטוח לאומי", "המוסד לביטוח הלאומי", "הביטוח הלאומי", "ביטוח לאומי"]
+  headings: ["תזכורת"]
+  # Header-rule review (2026-12-13): a debt word, not just "contributions" (a reminder about a
+  # standing order is not a debt reminder).
+  topic: ["חוב", "החוב", "חובך", "יתרת חוב", "חוב בדמי ביטוח"]
+  supporting: ["יתרת חוב", "חוב בדמי ביטוח", "דמי ביטוח", "קנסות", "הפרשי הצמדה"]
+  # "Reminder" is a common word: the demand, benefit debts, claims letters and the booklet rule it out.
+  # Header-rule review (2026-12-13): a lawyer's letter for the collector is another letter.
+  # Header-rule review round 1 (2026-12-13): a reminder that says there is no debt.
+  exclude: ["דרישת תשלום", "דרישה לתשלום חוב", "דרישת חוב", "תשלום יתר", "תשלומי יתר", "חוב בקצבאות", "פקיד התביעות", "פקיד תביעות", "פנקס מקדמות", "תביעתך", "להמציא", "מסמכים חסרים", "המסמכים החסרים", "בא כוח", "באת כוח", "באי כוח", "משרד עורכי דין", "עורכי דין", "עורך דין", "עורכת דין", "אין עליך חוב", "אין לך חוב", "אין חוב", "לא קיים חוב", "אינך חייב"]
+meaning:
+  en: "A reminder that Bituach Leumi's records show you owe insurance contributions (national insurance and health insurance). It usually follows an earlier notice of the debt balance. If the debt stays unpaid, Bituach Leumi can send a formal demand for payment and then use legal steps to collect it."
+action:
+  en: "Check what the debt is for: in your personal account on the Bituach Leumi website, or with the insurance and collection department at your branch. If it covers months when you worked as an employee, send Bituach Leumi your payslips for those months or the Form 106 from your employer; Bituach Leumi says it then cancels the debt. If you owe the money, pay it: with a credit card in the personal account or on the payments site, by bank transfer on the payments site, by phone, with a payment slip at the Postal Bank, or at a branch. If you can't pay all at once, ask for a payment plan. Bituach Leumi advises settling a debt soon, so it does not keep growing."
+deadline:
+  kind: unknown
+consequences:
+  en: "The debt grows: unpaid contributions add fines and are linked to the price index. If you are more than 12 months behind and have no payment plan, Bituach Leumi can cut a benefit it pays you. After the reminders, a demand for payment and legal collection can follow, such as orders to seize money from your bank account or salary."
+respond:
+  en: "If you think the debt is wrong, contact the insurance and collection department at your Bituach Leumi branch and explain why. You can ask Bituach Leumi to cancel or reduce the fines, and sometimes the index linkage, for special reasons such as health or money problems; the reduction applies only after you pay the rest of the debt. While you keep to a signed payment plan, no fines are added and no collection steps are taken."
+contacts:
+  - name: { en: "Bituach Leumi national phone line" }
+    phone: "*6050"
+  - name: { en: "Bituach Leumi national phone line (regular number)" }
+    phone: "04-8812345"
+  - name: { en: "Bituach Leumi phone line for paying a contributions debt" }
+    phone: "08-6509911"
+  - name: { en: "Bituach Leumi personal account (debt details and payment)" }
+    url: "https://ps.btl.gov.il/"
+  - name: { en: "Bituach Leumi payments site" }
+    url: "https://b2b.btl.gov.il/BTL.ILG.Payments/HomePage.aspx"
+  - name: { en: "Bituach Leumi branches" }
+    url: "https://www.btl.gov.il/snifim/Pages/default.aspx"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: btl_achifa
+    url: "https://www.btl.gov.il/Insurance/Achifa/Pages/achifa-misradit.aspx"
+    title: "ביצוע פעולות אכיפה- עיקולים"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: btl_contrib_debt
+    url: "https://www.btl.gov.il/Insurance/payments/Pages/default.aspx"
+    title: "חוב בדמי ביטוח"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: btl_debt_self_nonworking
+    url: "https://www.btl.gov.il/Insurance/payments/Pages/chovatsmaLoved.aspx"
+    title: "חובות עובדים עצמאיים ומי שאינם עובדים"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: btl_debt_employees
+    url: "https://www.btl.gov.il/Insurance/payments/Pages/scirimHov.aspx"
+    title: "שכירים"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: kz_btl_debt
+    url: "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%97%D7%95%D7%91_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99"
+    title: "תשלום חוב לביטוח לאומי"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-08-06
+    fetched: 2026-12-12
+  - id: law_national_insurance
+    url: "https://www.nevo.co.il/law_html/law01/039_002.htm"
+    title: "חוק הביטוח הלאומי [נוסח משולב], תשנ\"ה-1995"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+fact_sources:
+  sender: [btl_achifa, kz_btl_debt, law_national_insurance]
+  title: [btl_achifa]
+  hebrew_title: [btl_achifa]
+  markers: [btl_achifa]
+  meaning: [btl_achifa]
+  action: [kz_btl_debt, btl_debt_self_nonworking, btl_debt_employees, btl_contrib_debt]
+  consequences: [law_national_insurance, kz_btl_debt, btl_contrib_debt, btl_achifa]
+  respond: [btl_debt_self_nonworking, kz_btl_debt]
+  contacts: [btl_achifa, btl_debt_self_nonworking, kz_btl_debt]
+notes_for_review:
+  - fact: markers
+    issue: "no official sample letter seen. 'תזכורת' is the plural on Bituach Leumi's collection page made singular, and is a common word: the entry relies on the sender name and on excludes. A real reminder's heading, and whether it names the earlier notice or the coming demand, is not confirmed (a reminder that says 'דרישת תשלום' would be read as the demand)"
+    values:
+      - { value: "notices of a debt balance, reminders and a demand for payment", source: btl_achifa }
+  - fact: meaning
+    issue: "the order (balance notice, then reminders, then demand) is our reading of the order in which Bituach Leumi's collection page lists them, with phone calls before legal collection; no source states the sequence outright"
+    values:
+      - { value: "after sending the reminders and notices by mail and several phone calls, BTL may take legal steps", source: btl_achifa }
+  - fact: deadline
+    issue: "no fetched source gives a time to pay or reply to the reminder"
+  - fact: action
+    issue: "single publisher: cancelling a debt for months as an employee on payslips or Form 106 is only on Bituach Leumi's page for employees"
+    values:
+      - { value: "send payslips or Form 106 for the months worked and the debt is cancelled", source: btl_debt_employees }
+  - fact: contacts
+    issue: "04-8812345 is in Bituach Leumi's page header only among this item's sources; the branches page is linked from Bituach Leumi only"
+    values:
+      - { value: "04-8812345", source: btl_achifa }

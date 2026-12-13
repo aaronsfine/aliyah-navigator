@@ -9,8 +9,8 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadContent } from "./lib/load-content";
-import type { ContentBundle, Source } from "../src/content/types";
+import { loadContent, loadLetters } from "./lib/load-content";
+import type { ContentBundle, ContentFile, Source } from "../src/content/types";
 
 export const USER_AGENT = "aliyah-navigator-link-checker/0.1";
 export const PER_HOST_DELAY_MS = 1000;
@@ -33,10 +33,10 @@ export interface LinkReport {
 // ---------------------------------------------------------------------------
 // Pure helpers (unit tested)
 
-/** URLs to check: content sources (url + translation_url) and links in a markdown file. */
-export function collectUrls(bundle: ContentBundle, markdown = ""): { content: Set<string>; docs: Set<string> } {
+/** URLs to check: content and letter sources (url + translation_url) and links in a markdown file. */
+export function collectUrls(bundle: ContentBundle, markdown = "", letters: ContentFile[] = []): { content: Set<string>; docs: Set<string> } {
   const content = new Set<string>();
-  for (const f of [...bundle.tasks, ...bundle.documents]) {
+  for (const f of [...bundle.tasks, ...bundle.documents, ...letters]) {
     const sources = ((f.data as { sources?: Source[] }).sources ?? []) as Source[];
     for (const s of sources) {
       // archived_from is the original of an archive copy: usually dead or blocked by design.
@@ -232,7 +232,8 @@ async function main() {
   const { bundle } = loadContent(join(root, "content"));
   const sourcesMd = join(root, "docs", "sources.md");
   const md = !contentOnly && existsSync(sourcesMd) ? readFileSync(sourcesMd, "utf8") : "";
-  const { content, docs } = collectUrls(bundle, md);
+  const { files: letters } = loadLetters(join(root, "content"));
+  const { content, docs } = collectUrls(bundle, md, letters);
   const all = [...new Set([...content, ...docs])];
   console.log(`Checking ${all.length} links (${content.size} from content, ${docs.size} from docs/sources.md)...`);
   const results = await checkAll(all, fetch, PER_HOST_DELAY_MS, (r) => {

@@ -1,0 +1,112 @@
+# Letter EX-06 (docs/coverage/letters.md): a garnishment (ikul, a lien) in an Execution Office file,
+# as the debtor learns of it. Research notes: docs/research/letters/l4-a.md. Headings are the titles
+# of the regulations' forms (11, 12, 14, 15) and the regulations' names for the notice to the
+# debtor (reg. 63) and the seizure report (reg. 46).
+id: execution_garnishment
+sender: enforcement_authority
+title: { en: "Execution Office: notice of a garnishment (lien) on your property" }
+hebrew_title: "הודעה על עיקול (הוצאה לפועל)"
+priority_score: 5
+markers:
+  sender_names: ["לשכת ההוצאה לפועל", "רשות האכיפה והגבייה", "רשות האכיפה והגביה", "מערכת ההוצאה לפועל", "רשם ההוצאה לפועל", "מנהל לשכת ההוצאה לפועל"]
+  headings:
+    - "הודעה בדבר עיקול נכס שהעברתו טעונה רישום"
+    - "צו עיקול מקרקעין"
+    - "צו עיקול על כלל נכסי החייב"
+    - "עיקול על נכס מסוים שבידי צד שלישי"
+    - "עיקול על נכס מסויים שבידי צד שלישי"
+    - "הודעת עיקול"
+    - "הודעה על העיקול"
+    - "דוח עיקול"
+    - "דוח העיקול"
+  # A garnishment by another collector (Bituach Leumi, a city, the Fines Collection Center) is not
+  # an Execution Office file: the letter must name the office's file, creditor or judgment debt.
+  topic: ["ההוצאה לפועל", "הוצאה לפועל", "הזוכה", "החוב הפסוק"]
+  # The Fines Collection Center (part of the same Authority) garnishes under its own law.
+  exclude: ["המרכז לגביית קנסות", "המרכז לגביית קנסות אגרות והוצאות"]
+  supporting: ["רשם ההוצאה לפועל", "תיק הוצאה לפועל", "מספר תיק", "צד שלישי", "הזוכה", "מעוקל", "המעוקלים", "ביטול עיקול", "ביטול העיקול"]
+meaning:
+  en: "At the creditor's request, the Execution Office (hotza'ah lapoal) has ordered a garnishment (ikul, a lien) on property of yours in a collection file. What you receive depends on the property: a copy of the notice sent to a registry (for example the vehicle registry, for a car); a notice that land registered in your name was garnished; or a seizure report left where goods were seized. A garnishment of money that others hold for you, such as a bank account or salary, is ordered to the bank or employer: they must tell the office within 10 days what they hold, and the garnishment also covers what reaches them in the next three months. While a lien on land stands, no deal in it can be registered without the court's permission, except paying off a mortgage."
+action:
+  en: "Check which file and which property the notice is about. You can see the garnishments against you in the Execution Office personal area on the Enforcement and Collection Authority's site (with the national digital login), or by phone. If you can, pay the debt or reach a payment plan: the registrar generally cancels a garnishment of a bank account, salary or car once you have a monthly payment order and made the first payment, or reached an arrangement with the creditor. The law protects some property from seizure, such as the household's furniture, clothing, beds, kitchen items, medical equipment and medicines, and a month's food; ask the office, or a legal aid office, if you think something protected was seized."
+deadline:
+  kind: days
+  days: 7
+  counts_from: delivery
+  hard: true
+  text: { en: "If the order was made without hearing you, a request to cancel or change it is due within 7 days of the day you learned of it (usually the day this notice reached you). A request to lift the garnishment for other reasons, such as a payment order, has no set deadline." }
+consequences:
+  en: "If the debt isn't paid, the garnished property can be used to pay it. A bank, employer or anyone else holding garnished money or property must hand it to the Execution Office as the registrar orders. Seized goods can be sold if the debt is still unpaid 14 days after the seizure. Land can be ordered sold if the debt is still unpaid 30 days after the lien was registered; a home in which you live can be sold only after a hearing, and only if you and your family will have somewhere reasonable to live."
+respond:
+  en: "Ask the registrar to cancel the garnishment on the Authority's form 214 (request to cancel, stay or renew proceedings and restrictions), marking which garnishment it is. For a bank account, attach the last three months of statements and a confirmation that you hold the account; for a salary, your employer's details; attach a court decision if you have one. Submit it in the personal area online, by email, fax or mail to the office running the file, or in person by appointment. The decision comes by mail within 45 days, unless you sign up for decisions by email or text message. If the garnished property belongs to someone else, that person can ask to stop the proceedings and go to court."
+contacts:
+  - name: { en: "Enforcement and Collection Authority information line (Execution Office)" }
+    phone: "*35592"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_execution
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C"
+    title: "חוק ההוצאה לפועל, תשכ״ז–1967"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-10-29
+    fetched: 2026-12-12
+  - id: regs_execution
+    # Regulations of the Minister of Justice (form titles in the first schedule), on Hebrew Wikisource.
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C"
+    title: "תקנות ההוצאה לפועל, תש״ם–1979"
+    publisher: gov_justice
+    kind: law
+    language: he
+    last_updated: 2026-10-28
+    fetched: 2026-12-12
+  - id: eca_form_214
+    # The Authority's form to cancel, stay or renew proceedings, with its explanation page.
+    url: "https://www.gov.il/BlobFolder/generalpage/eca-digital-forms2/he/Forms_form214.docx"
+    title: "בקשה לביטול / עיכוב / חידוש הליכים והגבלות (טופס 214)"
+    publisher: gov_eca
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: kz_ex_garnish
+    url: "https://www.kolzchut.org.il/he/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_%D7%9C%D7%97%D7%99%D7%99%D7%91_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C_%D7%A9%D7%99%D7%A9_%D7%A2%D7%99%D7%A7%D7%95%D7%9C%D7%99%D7%9D_%D7%A2%D7%9C%D7%99%D7%95_%D7%90%D7%95_%D7%A2%D7%9C_%D7%A8%D7%9B%D7%95%D7%A9%D7%95"
+    title: "מדריך לחייב בהוצאה לפועל שיש עיקולים עליו או על רכושו"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-04-21
+    fetched: 2026-12-12
+  - id: kz_cancel_decision
+    url: "https://www.kolzchut.org.il/he/%D7%91%D7%A7%D7%A9%D7%94_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%9C_%D7%94%D7%97%D7%9C%D7%98%D7%94_%D7%90%D7%95_%D7%A6%D7%95_%D7%A9%D7%9C_%D7%A8%D7%A9%D7%9D_%D7%94%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C_%D7%A9%D7%A0%D7%99%D7%AA%D7%A0%D7%95_%D7%9C%D7%9C%D7%90_%D7%A9%D7%9E%D7%99%D7%A2%D7%AA_%D7%94%D7%A6%D7%93_%D7%94%D7%A0%D7%A4%D7%92%D7%A2"
+    title: "בקשה לביטול החלטה או צו של רשם ההוצאה לפועל שניתנו ללא שמיעת הצד הנפגע"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-04-18
+    fetched: 2026-12-12
+fact_sources:
+  sender: [law_execution, kz_ex_garnish]
+  title: [law_execution, regs_execution]
+  hebrew_title: [regs_execution]
+  markers: [regs_execution, eca_form_214]
+  meaning: [law_execution, regs_execution, kz_ex_garnish]
+  action: [kz_ex_garnish, law_execution]
+  deadline: [regs_execution, kz_cancel_decision]
+  consequences: [law_execution, regs_execution, kz_ex_garnish]
+  respond: [eca_form_214, kz_ex_garnish]
+  contacts: [eca_form_214, kz_ex_garnish]
+notes_for_review:
+  - fact: markers
+    issue: "no real notice seen, and no source says which document the debtor gets for a bank or salary garnishment. The regulations send the debtor a copy of the registry notice (form 11, reg. 43(b)), a notice of a land lien by registered mail (reg. 63), and a seizure report (reg. 46); forms 14 and 15 go to the third party (reg. 73). Headings are those form titles and the regulations' own words ('הודעת עיקול', 'הודעה על העיקול', 'דוח העיקול'); the printed wording is not confirmed. The topic group keeps garnishments by other collectors (Bituach Leumi, a city, the Fines Collection Center) out; a Fines Center garnishment that names the Execution Office could still match"
+  - fact: action
+    issue: "the personal area, the cases in which the registrar generally cancels a garnishment, and that some property may not be seized are from Kol Zchut only; the protected household items are from the law (s. 22(a)), shortened. 'Ask the office or a legal aid office' is our wording; Kol Zchut names legal aid for Execution Office debtors"
+  - fact: deadline
+    issue: "the 7 days count from the day the person learned of the order (reg. 27(b); Kol Zchut agrees); the app counts from delivery, the nearest choice, and the text says so. Whether a garnishment is always an order made without hearing the debtor is not stated by any source read"
+  - fact: consequences
+    issue: "handing over garnished assets (s. 47), the land sale after 30 days (s. 36, reg. 63) and the home protections (s. 38) are law text; the 14 days before seized goods can be sold are law text (s. 21(a)(3)); Kol Zchut confirms sale of a home only after the protections"
+  - fact: respond
+    issue: "the documents to attach and the ways to submit are from Kol Zchut and the Authority's form 214 (form 214 gives the 45 days); that a third-party owner can go to court is Kol Zchut only"

@@ -1,0 +1,179 @@
+# Letter AR-10 (docs/coverage/letters.md): a local authority's order seizing a resident's money or
+# property held by a third party (a bank, an employer) for an arnona debt. Research notes:
+# docs/research/letters/l7.md. No real order or official sample seen: the headings are the title of
+# form 9 in the schedule to the Taxes (Collection) Regulations (reg. 23), which every collector uses,
+# so a municipal sender and an arnona topic are both required.
+id: arnona_garnishment_order
+sender: municipality
+title: { en: "City or local council: order seizing your money held by others (arnona debt)" }
+hebrew_title: "צו עיקול נכסי החייב הנמצאים בידי צד שלישי (ארנונה)"
+priority_score: 4
+markers:
+  # Municipal names only: a collection department's name alone is used by every collector.
+  sender_names: ["עיריית", "עירית", "העירייה", "העיריה", "עיריה", "מועצה מקומית", "המועצה המקומית", "מועצה אזורית", "המועצה האזורית", "הרשות המקומית"]
+  # Form 9's title (regs. 23 and the schedule), with the regulation's own wording and spelling variants.
+  headings:
+    - "צו עיקול נכסי החייב הנמצאים בידי צד שלישי"
+    - "צו עיקול נכסי חייב הנמצאים בידי צד שלישי"
+    - "צו לעיקול נכסים של החייב הנמצאים בידי צד שלישי"
+    - "צו עיקול נכסים של החייב הנמצאים בידי צד שלישי"
+    - "צו עקול נכסי החייב הנמצאים בידי צד שלישי"
+    - "צו עיקול נכסי החייב הנמצאים בידי צד ג"
+  # The same form is used by the Tax Authority, Bituach Leumi, water companies and others: only arnona orders.
+  topic: ["ארנונה", "הארנונה", "בארנונה", "לארנונה", "מארנונה", "וארנונה", "והארנונה", "ארנונות"]
+  supporting: ["פקודת המסים", "חוב ארנונה", "פקיד הגבייה", "פקיד הגביה"]
+  # Other letters: the cancellation or lifting of the order; receipts; a court petition against it;
+  # Execution Office orders (cities also collect there);
+  # water companies' orders; other collectors named as the sender; warnings that an order may come;
+  # the sibling arnona letters' headings and other subjects (parking, betterment levy); a resident's
+  # own letter to the council.
+  exclude:
+    - "ביטול העיקול"
+    - "לביטול העיקול"
+    - "ביטול עיקול"
+    - "לביטול עיקול"
+    - "ביטול צו העיקול"
+    - "ביטול צו עיקול"
+    - "העיקול בוטל"
+    - "העיקול מבוטל"
+    - "ביטול העקול"
+    - "לביטול העקול"
+    - "ביטול עקול"
+    - "הסרת עיקול"
+    - "הסרת העיקול"
+    - "להסרת עיקול"
+    - "להסרת העיקול"
+    - "לכבוד עיריית"
+    - "לכבוד עירית"
+    - "לכבוד העירייה"
+    - "לכבוד המועצה"
+    - "הנחה בארנונה"
+    - "הנחה מארנונה"
+    - "חשבון הארנונה"
+    - "שובר ארנונה"
+    - "תלוש ארנונה"
+    - "תשובת מנהל הארנונה"
+    - "תשובה להשגה"
+    - "שחרור עיקול"
+    - "שחרור העיקול"
+    - "החוב שולם"
+    - "החוב הוסדר"
+    - "אישור תשלום"
+    - "קבלה על תשלום"
+    - "עתירה מנהלית"
+    - "בית המשפט לעניינים מנהליים"
+    - "ההוצאה לפועל"
+    - "הוצאה לפועל"
+    - "רשות האכיפה והגבייה"
+    - "תיק הוצאה לפועל"
+    - "תיק ההוצאה לפועל"
+    - "החוב הפסוק"
+    - "תאגיד המים"
+    - "תאגיד מים"
+    - "צריכת מים"
+    - "חשבון המים"
+    - "חוב מים"
+    - "המוסד לביטוח לאומי"
+    - "דמי ביטוח לאומי"
+    - "רשות המסים"
+    - "רשות המיסים"
+    - "המרכז לגביית קנסות"
+    - "התראה לפני"
+    - "לפני הטלת"
+    - "כוונה להטיל"
+    - "כוונה לעקל"
+    - "יוטל עיקול"
+    - "יוטל צו"
+    - "דוח חניה"
+    - "היטל השבחה"
+    # Header-rule review (2026-12-13): other cancellation spellings, other city debts, other collectors.
+    - "בטול"
+    - "בטול צו"
+    - "מבוטל"
+    - "הצו מבוטל"
+    - "מבוטל בזאת"
+    - "דוח חנייה"
+    - "היטל ביוב"
+    - "גן ילדים"
+    - "גני ילדים"
+    - "מס הכנסה"
+    - "הביטוח הלאומי"
+    - "מים וביוב"
+    - "המכס"
+    - "אגף המכס"
+meaning:
+  en: "Your city or local council says you owe arnona and has ordered someone who holds money or property of yours, such as your bank or your employer, to hold it for the council. A local authority can do this itself, without going to court: the law on tax collection (the Taxes (Collection) Ordinance) applies to arnona. The order covers what the third party holds when it gets the order and what reaches it in the following three months. After the third party reports what it holds, the council must send you a notice about what was seized."
+action:
+  en: "Check that the debt in the order is yours and that the amount is right. Contact the council's collection department as soon as you can, with the order in hand. Paying the debt, or reaching an agreement with the council on how to pay it, stops the seized property from being handed over. If you have several things seized, you can ask the council which one should be used to pay the debt."
+deadline:
+  kind: none
+  text: { en: "The order gives you no deadline. Money in your account can be handed to the council soon after the order. For other property, the council can order it handed over 14 days after it sends you a notice about what was seized." }
+consequences:
+  en: "The third party must hold on to what was seized: if it releases it knowingly, the council can make it pay the debt. Cash, and money already due to you, can be handed straight to the council. For other property, if you don't pay or reach an agreement within 14 days of the council's notice about what was seized, the council can order it handed over to pay the debt."
+respond:
+  en: "If you think the debt is wrong, already paid, or not yours, write to the council's collection department, explain why and attach documents (for example, receipts). Ask in writing for the seizure to be lifted. If you can't pay all at once, ask for a payment arrangement."
+contacts:
+  - name: { en: "Your local authority's collection department (its details are on the order)" }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: ord_tax_collection
+    url: "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%94%D7%9E%D7%A1%D7%99%D7%9D_(%D7%92%D7%91%D7%99%D7%94)"
+    title: "פקודת המסים (גביה)"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-09-15
+    fetched: 2026-12-13
+  - id: regs_tax_collection
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%9E%D7%A1%D7%99%D7%9D_(%D7%92%D7%91%D7%99%D7%94)"
+    title: "תקנות המסים (גביה), תשל״ד–1974"
+    publisher: gov_finance
+    kind: law
+    language: he
+    last_updated: 2025-05-13
+    fetched: 2026-12-13
+  - id: haifa_enforcement
+    url: "https://www.haifa.muni.il/resident-service/arnona/collection-enforcement/"
+    title: "האגף לאכיפת הגבייה"
+    publisher: haifa_muni
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+fact_sources:
+  sender: [ord_tax_collection, haifa_enforcement]
+  title: [regs_tax_collection, haifa_enforcement]
+  hebrew_title: [regs_tax_collection]
+  markers: [regs_tax_collection]
+  meaning: [ord_tax_collection, haifa_enforcement]
+  action: [ord_tax_collection]
+  deadline: [ord_tax_collection]
+  consequences: [ord_tax_collection]
+  respond: [ord_tax_collection, haifa_enforcement]
+  contacts: [haifa_enforcement]
+notes_for_review:
+  - fact: markers
+    issue: "no real order or official sample seen. The headings are form 9's title (Taxes (Collection) Regulations, reg. 23 and the schedule); the form's text is not on the page, so the printed heading is not confirmed. Every collector (Tax Authority, Bituach Leumi, water companies, local authorities) uses this form: a municipal sender is needed for a medium or high match and an arnona word is required. L6 held back Bituach Leumi's order on the same form for this reason (docs/blockers.md)"
+    values:
+      - { value: "form 9: order seizing the debtor's property held by a third party, under ss. 7 to 7B of the Ordinance", source: regs_tax_collection }
+  - fact: markers
+    issue: "a bank's or employer's letter to the reader that quotes the order's full title, names the city and arnona reads as this entry: the same event, but the letter is not the order itself. A city's order that also says it was sent after a written demand ('דרישה בכתב') ties with arnona_first_demand (no single answer)"
+  - fact: sender
+    issue: "the Ordinance applying to arnona and other local authority charges rests on the proclamation printed with the Ordinance (Taxes (Collection) Proclamation, arnona and local authority charges, 2000) and on the Ordinance's rule on appointing collection officers for local authorities; Haifa's page confirms bank and third-party seizures for one city only"
+    values:
+      - { value: "the Ordinance (except s. 10) applies to general arnona and local authority charges", source: ord_tax_collection }
+      - { value: "after payment demands, the enforcement teams seize money in bank accounts and credit cards, at third parties, salaries, vehicles and belongings", source: haifa_enforcement }
+  - fact: meaning
+    issue: "single source: the three-month reach of the order and the notice to the debtor after the third party reports are in the Ordinance only (ss. 7, 7A(2), 7A(5))"
+  - fact: action
+    issue: "single source: paying or reaching an agreement before handover, and asking which seized item pays, are in the Ordinance only (s. 7A(5)(b)); Haifa's page mentions its policy on paying debts in installments but no details were read"
+  - fact: deadline
+    issue: "single source: the 14 days from the notice and the immediate handover of cash and debts due are in the Ordinance only (ss. 7A(5), 7B). No source gives the debtor a deadline from the order itself"
+  - fact: consequences
+    issue: "single source: the Ordinance only (ss. 7A(5), 7B)"
+  - fact: respond
+    issue: "no source describes how to dispute a municipal garnishment; the reader is told to write to the collection department. The Ordinance lets the collection officer lift a seizure in some cases (s. 7A(4) covers a third party that holds nothing)"
+  - fact: contacts
+    issue: "no source gives one contact for all local authorities; the reader is pointed to the details on the order"

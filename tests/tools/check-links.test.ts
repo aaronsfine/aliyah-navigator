@@ -67,6 +67,13 @@ describe("collectUrls", () => {
     expect([...docs]).toEqual(["https://c.example/page", "https://d.example/x", "https://e.example/y"]);
   });
 
+  it("collects letter sources too", () => {
+    // Synthetic letter file (example.org URLs).
+    const letters = [{ file: "letters/fake_one.yaml", data: { sources: [{ url: "https://f.example/he", translation_url: "https://f.example/en" }] } }];
+    const { content } = collectUrls({ questions: [], documents: [], tasks: [] }, "", letters);
+    expect([...content]).toEqual(["https://f.example/he", "https://f.example/en"]);
+  });
+
   it("keeps balanced parentheses inside urls (Wikisource / Kol Zchut titles)", () => {
     const law = "https://he.example/wiki/Rules_(Service)_(Fees)";
     const geresh = "https://kz.example/he/Vouchers_(Vouch'ers)_for_olim";

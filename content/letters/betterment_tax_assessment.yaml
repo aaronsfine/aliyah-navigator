@@ -1,0 +1,88 @@
+# Letter TX-02 (docs/coverage/letters.md): the Real Estate Taxation office's notice of the
+# betterment (capital gains) tax you owe on property you sold. Research notes:
+# docs/research/letters/l5-b.md. Headings are the Real Estate Taxation Law's names for the notices
+# (s. 78(a), s. 86, ss. 78(b)(2) and 82); the topic is betterment tax.
+id: betterment_tax_assessment
+sender: tax_authority
+title: { en: "Tax Authority (real estate taxation): betterment tax assessment" }
+hebrew_title: "הודעת שומה (מס שבח)"
+priority_score: 5
+markers:
+  sender_names: ["מיסוי מקרקעין", "מנהל מיסוי מקרקעין", "משרד מיסוי מקרקעין"]
+  headings: ["הודעת שומה", "הודעה בדבר סכום המס", "שומה לפי מיטב השפיטה", "שומה בהעדר הצהרה"]
+  topic: ["מס שבח", "מס השבח", "במס שבח", "למס שבח", "ממס שבח", "ומס שבח", "ומס השבח"]
+  supporting: ["חוק מיסוי מקרקעין", "המוכר", "הצהרת המוכר", "סכום השבח", "שומה עצמית", "השגה"]
+  form_numbers: ["7013"]
+  # The director's decision on an objection and the appeals committee's decision (which names the
+  # appellant) are later steps; income tax letters come from the assessing officer.
+  exclude: ["החלטה בהשגה", "החלטת המנהל בהשגה", "העורר", "העוררת", "פקיד השומה", "פקיד שומה", "פסק דין", "ועדת ערר לפי", "המערער", "המשיב", "שומה בהשגה", "בהשגתך"]
+meaning:
+  en: "This notice from the Tax Authority's real estate taxation office (Misui Mekarkein) tells you how much betterment tax (mas shevach), the tax on the gain from selling real estate, you owe on property you sold. It is one of two kinds. Within 20 days of your declaration on the sale, the office sends a notice of the tax you owe according to your own calculation (self-assessment); by law it counts as an assessment. Within 8 months of the declaration, the office may instead set the gain and the tax by its best judgment, after inviting you to give your side and explaining how it calculated them, and send an assessment notice listing the deductions, the values and the tax. If no declaration was filed, the office can set the tax on its own."
+action:
+  en: "Check the sale and purchase values, the dates, the deductions and any exemption you asked for against your declaration. Write down the day you received the notice: the time to pay and to object counts from then. If you agree, pay. If you disagree, object in time, and still pay the part you don't dispute."
+deadline:
+  kind: days
+  days: 15
+  counts_from: delivery
+  hard: true
+  text: { en: "If the office set the tax and there is an amount left to pay, pay it within 15 days of receiving the notice. To object, you have 30 days from receiving it, and you still pay the part you don't dispute within those 30 days. Tax according to your own declaration is due 60 days after the sale date in most cases." }
+consequences:
+  en: "Tax not paid within 60 days of the sale date grows with linkage to the price index and interest until it is paid, and a weekly fine for late payment can be added. Unpaid tax is collected under the Taxes (Collection) Ordinance, which allows seizure of property. If you don't object within 30 days, the assessment stays as it is."
+respond:
+  en: "To object, file a detailed, reasoned objection on form 7013 within 30 days of receiving the notice, stating the amount you don't dispute and how you calculated it, with supporting documents. It is filed online, on the Tax Authority's website or by a lawyer through the Shevach.net system. If you could not object in time because you were abroad, ill or for another reasonable cause, you can ask the office to extend the time. The office must invite you to make your case and answer in writing within 8 months (up to a year in some cases); if it doesn't answer in time, your objection counts as accepted. If you disagree with its decision, you can appeal to the appeals committee at the district court within 30 days of receiving the decision, and you pay a fee. Separately, within 4 years an assessment can be corrected for new facts, a wrong declaration or a mistake (form 7085)."
+contacts:
+  - name: { en: "Real estate taxation information center (Tax Authority), extension 2" }
+    phone: "*4954"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_real_estate_tax
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%9E%D7%99%D7%A1%D7%95%D7%99_%D7%9E%D7%A7%D7%A8%D7%A7%D7%A2%D7%99%D7%9F_(%D7%A9%D7%91%D7%97_%D7%95%D7%A8%D7%9B%D7%99%D7%A9%D7%94)"
+    title: "חוק מיסוי מקרקעין (שבח ורכישה), התשכ״ג–1963"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-09-30
+    fetched: 2026-12-13
+  - id: tax_guide_land_2026
+    url: "https://www.gov.il/BlobFolder/generalpage/guide-for-seller-right-in-land/he/Guides_knowrightinland_2026.pdf"
+    title: "דע זכויותיך וחובותיך – מדריך למוכר/רוכש זכות במקרקעין 2026"
+    publisher: gov_tax
+    kind: official
+    language: he
+    last_updated: 2026-04-01
+    fetched: 2026-12-13
+  - id: kz_betterment_assessment
+    url: "https://www.kolzchut.org.il/he/%D7%A9%D7%95%D7%9E%D7%AA_%D7%9E%D7%A1_%D7%A9%D7%91%D7%97"
+    title: "שומת מס שבח"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-12-09
+    fetched: 2026-12-13
+fact_sources:
+  sender: [law_real_estate_tax, tax_guide_land_2026, kz_betterment_assessment]
+  title: [law_real_estate_tax, tax_guide_land_2026]
+  hebrew_title: [law_real_estate_tax, tax_guide_land_2026, kz_betterment_assessment]
+  markers: [law_real_estate_tax, tax_guide_land_2026]
+  meaning: [law_real_estate_tax, tax_guide_land_2026, kz_betterment_assessment]
+  action: [law_real_estate_tax, tax_guide_land_2026]
+  deadline: [law_real_estate_tax, tax_guide_land_2026]
+  consequences: [law_real_estate_tax, tax_guide_land_2026]
+  respond: [law_real_estate_tax, tax_guide_land_2026, kz_betterment_assessment]
+  contacts: [tax_guide_land_2026, kz_betterment_assessment]
+notes_for_review:
+  - fact: markers
+    issue: "no real notice seen. The headings are the law's names (ss. 78(a), 86, 82) and the Tax Authority guide's; whether a printed notice uses 'הודעת שומה' as its title is not confirmed. 'הודעת שומה' is also the income tax word, so the betterment-tax topic is required. A notice that covers both betterment and purchase tax, or a purchase-tax letter that quotes a betterment assessment, matches both entries: the reader picks. The director's decision on an objection is excluded by its name ('החלטה בהשגה'); an assessment whose rights paragraph uses those exact words would be missed. The sender names were not seen on a real notice ('רשות המסים' is left out: income tax letters carry it too). Income tax letters ('פקיד השומה') and appeals committee decisions ('העורר') are excluded; a real notice that names the assessing officer, e.g. about offsetting losses, would be missed."
+  - fact: consequences
+    issue: "late-payment fine rate: the law on Wikisource (s. 94B(a)) gives half a percent per week; the Tax Authority's 2026 guide gives 0.2 percent per week. Neither rate is shown (see docs/content-conflicts.md LET-60). 'The assessment stays as it is' is our reading of the 30-day limit (s. 87(a)); no source states it."
+    values:
+      - { value: "1/2 percent per week of delay", source: law_real_estate_tax }
+      - { value: "0.2 percent per week of delay", source: tax_guide_land_2026 }
+  - fact: respond
+    issue: "the law (s. 87(d)), the Tax Authority's 2026 guide and Kol Zchut's betterment page agree on 8 months, extendable (Kol Zchut: by 4 months; up to a year for an assessment without a declaration). Online-only filing (since 2020-09-01) and Shevach.net are from the guide only."
+  - fact: deadline
+    issue: "the self-assessment due date (60 days from the sale, s. 90A) can be postponed when s. 51 applies; not shown in detail. The 2023 wartime extension law changed some periods; not checked against current notices."
+  - fact: contacts
+    issue: "*4954 extension 2 is the guide's real estate taxation information center; Kol Zchut gives *4954 for the Tax Authority. The guide also lists 02-5656400 and 1-2222-4954."

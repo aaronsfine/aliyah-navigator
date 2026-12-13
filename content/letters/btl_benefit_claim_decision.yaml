@@ -1,0 +1,140 @@
+# L1 (BL-05). Research notes: docs/research/letters/l1-btl.md. No official sample letter seen.
+# The appeal period is in months (regulations), which the deadline schema cannot hold: see notes.
+id: btl_benefit_claim_decision
+sender: btl
+title: { en: "Bituach Leumi: decision on your benefit claim" }
+hebrew_title: "החלטת פקיד התביעות"
+priority_score: 7
+markers:
+  sender_names: ["המוסד לביטוח לאומי", "המוסד לביטוח הלאומי", "הביטוח הלאומי", "ביטוח לאומי"]
+  headings: ["פקיד התביעות", "פקיד תביעות"]
+  # A decision says so; letters from the claims officer that only ask for documents do not.
+  topic: ["החלטה", "החלטת", "הוחלט", "החליט", "אושרה", "נדחתה", "זכאי", "זכאית", "זכאותך"]
+  supporting: ["ועדת התביעות", "ועדת תביעות", "בית הדין האזורי לעבודה", "בית הדין לעבודה"]
+  # A decision that you were overpaid is the repayment entry.
+  exclude: ["תשלום יתר", "תשלומי יתר", "חוב בקצבאות", "להמציא", "מסמכים חסרים", "המסמכים החסרים", "המסמכים הבאים", "נא לשלוח"]
+meaning:
+  en: "Bituach Leumi's claims officer, the official who decides whether you are entitled to a benefit, has decided on a claim you made, such as child allowance, unemployment, maternity or old-age benefits. The letter tells you whether the claim was approved or rejected."
+action:
+  en: "Read the decision and check the details. Write down the date you received the letter: the time to appeal counts from the day the decision reached you. If the claim was rejected or you disagree with the decision, see below for how to ask for a review or appeal, and act within the time limits."
+deadline:
+  kind: unknown
+consequences:
+  en: "If you disagree and do nothing, the decision stays as it is. The law sets a time limit for appealing to the labor court (see below)."
+respond:
+  en: "You can appeal to the regional labor court within 12 months of the day the decision was delivered to you. One Bituach Leumi page counts the 12 months from the date on the letter, so to be safe, count from that date. For a decision on child support payments (mezonot), Bituach Leumi gives 6 months. You can ask the Ministry of Justice's legal aid offices for free legal help with the appeal, whatever your income. For many benefits (including child allowance, maternity, old age, unemployment and work injury), if the claims officer rejected your claim, you can also ask Bituach Leumi's claims committee to look at it again: fill in the request form (BL/910) and hand it in at a branch, or send it through the website's document service, within 6 months of the date on the rejection letter. The committee does not meet you and only makes a recommendation, and asking it does not stop the 12 months for the labor court. It does not handle medical decisions, work capacity, residency or income support. Decisions by medical committees have other routes and shorter time limits (often 60 days): follow the instructions in that letter."
+contacts:
+  - name: { en: "Bituach Leumi national phone line" }
+    phone: "*6050"
+  - name: { en: "Bituach Leumi national phone line (regular number)" }
+    phone: "04-8812345"
+  - name: { en: "Bituach Leumi personal account" }
+    url: "https://ps.btl.gov.il/"
+  - name: { en: "Bituach Leumi branches" }
+    url: "https://www.btl.gov.il/snifim/Pages/default.aspx"
+  - name: { en: "Courts information center (labor courts)" }
+    phone: "*3852"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: btl_claims_committee
+    url: "https://www.btl.gov.il/benefits/%d7%a2%d7%a8%d7%a2%d7%95%d7%a8%20%d7%a2%d7%9c%20%d7%94%d7%97%d7%9c%d7%98%d7%95%d7%aa%20%d7%94%d7%9e%d7%95%d7%a1%d7%93%20%d7%9c%d7%91%d7%99%d7%98%d7%95%d7%97%20%d7%9c%d7%90%d7%95%d7%9e%d7%99/Pages/vadatviot.aspx"
+    title: "ועדת תביעות לבדיקה מחודשת של החלטת פקיד התביעות"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: btl_labor_court
+    url: "https://www.btl.gov.il/benefits/%d7%a2%d7%a8%d7%a2%d7%95%d7%a8%20%d7%a2%d7%9c%20%d7%94%d7%97%d7%9c%d7%98%d7%95%d7%aa%20%d7%94%d7%9e%d7%95%d7%a1%d7%93%20%d7%9c%d7%91%d7%99%d7%98%d7%95%d7%97%20%d7%9c%d7%90%d7%95%d7%9e%d7%99/Pages/%d7%91%d7%aa%d7%99%20%d7%94%d7%93%d7%99%d7%9f%20%d7%94%d7%90%d7%96%d7%95%d7%a8%d7%99%d7%99%d7%9d%20%d7%9c%d7%a2%d7%91%d7%95%d7%93%d7%94.aspx"
+    title: "ערעור לבית הדין לעבודה"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: kz_btl_appeal
+    url: "https://www.kolzchut.org.il/he/%D7%A2%D7%A8%D7%A2%D7%95%D7%A8_%D7%A2%D7%9C_%D7%94%D7%97%D7%9C%D7%98%D7%AA_%D7%94%D7%9E%D7%95%D7%A1%D7%93_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99"
+    title: "ערעור על החלטת המוסד לביטוח לאומי"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-01-12
+    fetched: 2026-12-12
+  - id: kz_claims_committee
+    url: "https://www.kolzchut.org.il/he/%D7%95%D7%A2%D7%93%D7%AA_%D7%AA%D7%91%D7%99%D7%A2%D7%95%D7%AA_%D7%9C%D7%93%D7%99%D7%95%D7%9F_%D7%A0%D7%95%D7%A1%D7%A3_%D7%91%D7%AA%D7%91%D7%99%D7%A2%D7%94_%D7%9C%D7%9E%D7%95%D7%A1%D7%93_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99"
+    title: "ועדת תביעות לדיון נוסף בתביעה למוסד לביטוח לאומי"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-07-08
+    fetched: 2026-12-12
+  - id: regs_claims_deadlines
+    # Hosted on Hebrew Wikisource; last_updated is the page's last revision.
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%94%D7%9C%D7%90%D7%95%D7%9E%D7%99_(%D7%9E%D7%95%D7%A2%D7%93%D7%99%D7%9D_%D7%9C%D7%94%D7%92%D7%A9%D7%AA_%D7%AA%D7%95%D7%91%D7%A2%D7%A0%D7%95%D7%AA)"
+    title: "תקנות הביטוח הלאומי (מועדים להגשת תובענות), התש\"ל-1969"
+    publisher: gov_justice
+    kind: law
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: regs_medical_appeals
+    # Nevo redirects law01/039_077.htm here; the page shows its text current to 2025-03-19.
+    url: "https://www.nevo.co.il/law_html/law00/74530.htm"
+    title: "תקנות הביטוח הלאומי (מועד להגשת ערעור על החלטות מסוימות), תשל\"ז-1977"
+    publisher: gov_welfare
+    kind: law
+    language: he
+    last_updated: 2025-03-19
+    fetched: 2026-12-12
+fact_sources:
+  sender: [btl_claims_committee, kz_btl_appeal]
+  title: [btl_claims_committee, kz_btl_appeal]
+  hebrew_title: [btl_claims_committee]
+  markers: [btl_claims_committee, kz_btl_appeal]
+  meaning: [btl_claims_committee, kz_btl_appeal]
+  action: [regs_claims_deadlines, btl_labor_court, kz_btl_appeal]
+  deadline: [regs_claims_deadlines, btl_labor_court, kz_btl_appeal]
+  consequences: [regs_claims_deadlines, kz_btl_appeal]
+  respond: [regs_claims_deadlines, btl_labor_court, btl_claims_committee, kz_btl_appeal, kz_claims_committee, regs_medical_appeals]
+  contacts: [btl_claims_committee, btl_labor_court, kz_claims_committee]
+notes_for_review:
+  - fact: deadline
+    issue: "the appeal period is 12 months from delivery of the decision (regulations s.1(b); Bituach Leumi and Kol Zchut agree), but the deadline schema holds only a number of days, so the deadline is left 'unknown' and the 12 months are shown in the respond text. Owner's decision needed: add a months unit to the schema, or keep it in the text. Converting to 365 days was not done (no source gives days)"
+    values:
+      - { value: "12 months from the day the notice of the decision was delivered", source: regs_claims_deadlines }
+      - { value: "12 months from the day the decision was delivered to you", source: btl_labor_court }
+      - { value: "12 months from the day the written notice was received", source: kz_btl_appeal }
+  - fact: respond
+    issue: "what the 12 months count from: the regulations, Bituach Leumi's labor-court page and Kol Zchut say from delivery or receipt; Bituach Leumi's claims-committee page says from the date on the rejection letter. Law wins (delivery); the text tells the reader that one page counts from the letter's date and advises counting from it to be safe"
+    resolved: true
+    rule: law_wins
+    shown_in: respond
+    values:
+      - { value: "from the day the notice was delivered", source: regs_claims_deadlines }
+      - { value: "from the date on the rejection letter", source: btl_claims_committee }
+  - fact: respond
+    issue: "claims committee: 6 months from the date on the rejection letter (Bituach Leumi) or from when the rejection is received (Kol Zchut); no law text fetched. The text shows the earlier start (the letter's date)"
+    values:
+      - { value: "6 months from the date on the rejection letter", source: btl_claims_committee }
+      - { value: "6 months from when the claims officer's rejection is received", source: kz_claims_committee }
+  - fact: respond
+    issue: "single source: 6 months for appealing a child-support (mezonot) decision is on Bituach Leumi's labor-court page only; 'often 60 days' for medical committees rests on Kol Zchut and the 1977 regulations, which set 60 days for medical appeal committee decisions; the list of topics the claims committee does not handle is shortened from Bituach Leumi's page"
+    values:
+      - { value: "mezonot appeals within 6 months of receiving the decision", source: btl_labor_court }
+      - { value: "60 days from delivery of a medical appeal committee's decision", source: regs_medical_appeals }
+  - fact: markers
+    issue: "no official sample letter seen. 'פקיד התביעות' is the decision-maker Bituach Leumi's claims-committee page names; whether decision letters print it is not confirmed. Other Bituach Leumi letters may name the claims officer too (e.g. asking for documents), which would match here"
+    values:
+      - { value: "the claims officer decides whether to approve or reject a claim", source: btl_claims_committee }
+  - fact: hebrew_title
+    issue: "no source gives the letter's own heading; 'החלטת פקיד התביעות' is the term on Bituach Leumi's page, and Kol Zchut calls the letter 'ההודעה הכתובה' of Bituach Leumi"
+  - fact: consequences
+    issue: "'the decision stays as it is' is our plain reading: no source states what happens if the reader does nothing; the regulations set the 12-month limit"
+  - fact: respond
+    issue: "free legal aid regardless of income: Kol Zchut says no economic criteria apply; Bituach Leumi's page says only that the aid is free"
+  - fact: contacts
+    issue: "the courts information center number (*3852, also 077-270-3333) is on Bituach Leumi's labor-court page only"
+    values:
+      - { value: "077-270-3333 or *3852", source: btl_labor_court }

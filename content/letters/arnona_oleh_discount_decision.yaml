@@ -1,0 +1,98 @@
+# Letter AR-02 (docs/coverage/letters.md): the city's decision on an oleh arnona discount request.
+# Research notes: docs/research/letters/l1-arnona.md. No source describes the decision letter
+# itself or gives its heading; see notes_for_review.
+id: arnona_oleh_discount_decision
+sender: municipality
+title: { en: "Municipality: decision on your oleh arnona discount" }
+hebrew_title: "הנחה בארנונה"
+priority_score: 6
+markers:
+  sender_names: ["עיריית", "העירייה", "עיריה", "מועצה מקומית", "המועצה המקומית", "הרשות המקומית", "מנהל הארנונה", "אגף הגבייה"]
+  headings: ["הנחה בארנונה", "הנחה מארנונה"]
+  # The heading already names arnona; the topic words make sure the letter is about olim.
+  topic: ["עולה", "עולים", "עולה חדש", "עולים חדשים", "תעודת עולה", "אזרח עולה", "חוק השבות"]
+  supporting: ["עולים חדשים", "תעודת עולה", "אזרח עולה", "חוק השבות"]
+  # A bill or a demand may mention a discount; a "no discount" certificate is a different letter.
+  # Header-rule review round 1 (2026-12-13): a garnishment of the discount refund is another letter (in the body these only make the match weak).
+  exclude: ["הודעת תשלום", "הודעת התשלום", "בהודעת התשלום", "מכתב דרישה", "דרישה בכתב", "דרישה לתשלום חוב", "דרישה לתשלום מיידי", "לתשלום מיידי", "לשלם מיד", "היעדר הנחה", "נכה", "נכים", "לנכים", "אזרח ותיק", "אזרחים ותיקים", "מבחן הכנסה", "עיקול", "העיקול", "צו עיקול", "מעוקל", "מעוקלת", "מעוקלים", "עוקל", "עוקלה"]
+meaning:
+  en: "This letter answers your request for the arnona discount for new olim. By national rules, an oleh, or someone with an ezrach oleh certificate (from the Ministry of Aliyah, for some citizens returning to Israel), can get up to 90% off arnona on the first 100 square meters of the home. The discount lasts 12 months, taken within the 24 months after you were registered as an oleh. Each city decides its own rate, so yours may be lower."
+action:
+  en: "Check the rate, the months it covers and the home it applies to. Then check that the discount appears on your next arnona bill. Keep paying the rest of the arnona on time. If the answer is not what you expected, ask the city's arnona department to explain it."
+consequences:
+  en: "If the year's arnona is not paid in full by December 31, the discount is canceled and the amount is added back to what you owe. The right to the discount also ends 24 months after you were registered as an oleh, so fix any problem with it early."
+respond:
+  en: "If you think the decision is wrong, contact the city's arnona department as soon as you can. Ask how to challenge the decision and by what date. Keep paying in the meantime."
+deadline:
+  kind: unknown
+contacts:
+  - name: { en: "Your city's arnona department (its details are on the letter)" }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_arnona_discount_regs
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A1%D7%93%D7%A8%D7%99%D7%9D_%D7%91%D7%9E%D7%A9%D7%A7_%D7%94%D7%9E%D7%93%D7%99%D7%A0%D7%94_(%D7%94%D7%A0%D7%97%D7%94_%D7%9E%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94)"
+    title: "תקנות הסדרים במשק המדינה (הנחה מארנונה), התשנ\"ג-1993"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: law_arnona_objection
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A8%D7%A9%D7%95%D7%99%D7%95%D7%AA_%D7%94%D7%9E%D7%A7%D7%95%D7%9E%D7%99%D7%95%D7%AA_(%D7%A2%D7%A8%D7%A8_%D7%A2%D7%9C_%D7%A7%D7%91%D7%99%D7%A2%D7%AA_%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%9B%D7%9C%D7%9C%D7%99%D7%AA)"
+    title: "חוק הרשויות המקומיות (ערר על קביעת ארנונה כללית), תשל״ו–1976"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: kz_arnona_olim
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%97%D7%94_%D7%91%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D"
+    title: "הנחה בארנונה לעולים חדשים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-03-02
+    fetched: 2026-12-12
+  - id: kz_arnona_disability
+    # Its "ערעור" section is the one embedded in the olim discount page above.
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%97%D7%94_%D7%91%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%9C%D7%A0%D7%9B%D7%99%D7%9D"
+    title: "הנחה בארנונה לנכים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-03-17
+    fetched: 2026-12-12
+  - id: ta_private_discounts
+    url: "https://www.tel-aviv.gov.il/Residents/Arnona/Pages/PrivateDiscounts.aspx"
+    title: "הנחות אישיות למגורים"
+    publisher: tel_aviv_muni
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+fact_sources:
+  sender: [law_arnona_discount_regs, kz_arnona_olim]
+  title: [kz_arnona_olim, ta_private_discounts]
+  hebrew_title: [kz_arnona_olim, ta_private_discounts]
+  markers: [kz_arnona_olim, law_arnona_discount_regs, ta_private_discounts]
+  meaning: [law_arnona_discount_regs, kz_arnona_olim]
+  action: [law_arnona_discount_regs, ta_private_discounts, kz_arnona_disability]
+  consequences: [law_arnona_discount_regs, ta_private_discounts, kz_arnona_disability, kz_arnona_olim]
+  respond: [kz_arnona_olim, kz_arnona_disability]
+  contacts: [kz_arnona_olim, ta_private_discounts]
+notes_for_review:
+  - fact: markers
+    issue: "No official sample of a discount decision was seen, and no fetched source gives the letter's heading (the map lists none). Headings are the discount's name in the sources: 'הנחה בארנונה' (Kol Zchut, Tel Aviv) and 'הנחה מארנונה' (the regulations' title, Tel Aviv). Supporting words are the status terms in the regulations and Kol Zchut. Sender names as in arnona_bill (generic municipal forms). Excludes the bill and demand headings, so a decision letter that mentions the bill ('הודעת התשלום') would match only arnona_bill; and 'היעדר הנחה' (Tel Aviv's certificate that no discount was given, a different letter)."
+  - fact: meaning
+    issue: "No source describes the decision letter itself (what it contains, how it is sent). The text describes the discount (regulations 2(6), Kol Zchut) and calls the letter the city's answer to the request; regulation 21 says each council sets a date for deciding requests."
+  - fact: deadline
+    issue: "No deadline to answer or challenge a discount decision was found in law text or on an official page. Kol Zchut (the appeal section embedded in the olim discount page) says an objection to the local authority's arnona decision can be filed within 90 days of receiving the bill. But the objection law (s. 3(a)) lists only four grounds (zone; type, size or use; not the holder; business control), and a discount decision is not among them. Regulation 21 leaves request and decision dates to each council. Needs an official page or law text on challenging a discount refusal, or the owner's decision."
+    values:
+      - { value: "objection within 90 days of receiving the arnona bill", source: kz_arnona_disability }
+      - { value: "objection grounds do not include a discount decision (s. 3(a))", source: law_arnona_objection }
+  - fact: respond
+    issue: "Single source (Kol Zchut) for challenging a discount decision; see the deadline note. The text does not give the 90 days (owner rule: deadlines from law or an official page); it tells the reader to ask the city how and by when."
+    values:
+      - { value: "object within 90 days of receiving the bill", source: kz_arnona_olim }

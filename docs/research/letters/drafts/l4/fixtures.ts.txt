@@ -1,0 +1,249 @@
+// L4 Execution Office test letters, held back with their entries (see docs/blockers.md "L4 blocked").
+// Fictional (TEST header, made-up names). Move back into tests/letters/fixtures/letters.ts with the entries.
+
+  {
+    name: "real catalog: execution_warning",
+    expect: "execution_warning",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות האכיפה והגבייה
+לשכת ההוצאה לפועל בדוגמה
+תיק מספר 12-345-67
+אזהרה
+אל: פלוני בדיקה
+הוגשה נגדך בקשת ביצוע של פסק דין. עליך לשלם את החוב הפסוק לפי השובר המצורף בתוך 20 ימים מיום המצאת האזהרה, או להגיש בקשה לצו תשלומים.
+אם אין ביכולתך לשלם, עליך להתייצב לחקירת יכולת בלשכת ההוצאה לפועל בתוך 21 ימים.`,
+  },
+  {
+    name: "real catalog: execution_warning (2) a check file",
+    expect: "execution_warning",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+לשכת ההוצאה לפועל בדוגמה
+אזהרה
+החייב: פלוני בדיקה. תיק הוצאה לפועל 98-765-43
+הזוכה הגיש בקשה לביצוע שטר (שיק). פרטי השטר מצורפים.
+באפשרותך להגיש התנגדות בתוך 30 ימים מיום המצאת האזהרה.`,
+  },
+  {
+    name: "real catalog: execution_warning_fixed_sum",
+    expect: "execution_warning_fixed_sum",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות האכיפה והגבייה - לשכת ההוצאה לפועל בדוגמה
+אזהרה בתיק לביצוע תביעה על סכום קצוב
+הנתבע: פלוני בדיקה. מספר תיק 11-222-33
+מצורף העתק כתב התביעה והמסמכים התומכים בו. באפשרותך להגיש התנגדות בצירוף תצהיר בתוך 30 ימים מיום המצאת האזהרה.
+אם אין ביכולתך לשלם, באפשרותך להגיש בקשה לצו תשלומים או להתייצב לחקירת יכולת.`,
+  },
+  {
+    name: "real catalog: execution_warning_fixed_sum (2) quotes the creditor's earlier notice",
+    expect: "execution_warning_fixed_sum",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+לשכת ההוצאה לפועל בדוגמה
+אזהרה בתיק לביצוע תביעה על סכום קצוב
+אל פלוני בדיקה
+התובע צירף לבקשה את ההתראה ששלח אליך בדואר רשום ואת כתב התביעה. סכום התביעה: 4,200 ש"ח.
+יש לך 30 ימים מיום המצאת האזהרה להגיש התנגדות.`,
+  },
+  {
+    name: "real catalog: execution_garnishment",
+    expect: "execution_garnishment",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות האכיפה והגבייה
+לשכת ההוצאה לפועל בדוגמה
+הודעה בדבר עיקול נכס שהעברתו טעונה רישום
+החייב: פלוני בדיקה. תיק הוצאה לפועל 44-555-66
+לבקשת הזוכה ציווה רשם ההוצאה לפועל על עיקול הרכב שמספרו 12-345-67 ברישום בלבד.`,
+  },
+  {
+    name: "real overlap: a land lien that mentions the earlier warning (reader picks)",
+    expect: null,
+    candidates: ["execution_garnishment", "execution_warning"],
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+לשכת ההוצאה לפועל בדוגמה
+הודעה על העיקול
+החייב: פלוני בדיקה. לאחר שהומצאה לך אזהרה ולא שילמת את החוב הפסוק, נרשם עיקול על המקרקעין הרשומים על שמך.
+אם החוב לא ישולם בתוך 30 ימים מיום רישום העיקול, ייתכן שהמקרקעין יוצאו למכירה.`,
+  },
+  {
+    name: "real overlap: a means summons that warns and names the debt (reader picks)",
+    expect: null,
+    candidates: ["execution_means_investigation", "execution_warning"],
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+לשכת ההוצאה לפועל בדוגמה
+הזמנה לחקירת יכולת
+החייב: פלוני בדיקה. עליך להתייצב לחקירת יכולת בפני רשם ההוצאה לפועל בתאריך הנקוב.
+אזהרה: אם לא תתייצב, יראו אותך כחייב המשתמט מתשלום החוב הפסוק.`,
+  },
+  {
+    name: "real near-miss: a restriction notice that mentions the warning (part B's entry)",
+    expect: "execution_restriction_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+לשכת ההוצאה לפועל בדוגמה
+התראה על הטלת הגבלה
+החייב: פלוני בדיקה. האזהרה הומצאה לך ולא שילמת את החוב הפסוק ולא התייצבת לחקירת יכולת.
+רשם ההוצאה לפועל שוקל להטיל עליך הגבלה של עיכוב יציאה מן הארץ.`,
+  },
+  {
+    name: "real catalog: execution_restriction_notice",
+    expect: "execution_restriction_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות האכיפה והגבייה - לשכת ההוצאה לפועל בדיקה-ים
+תיק מס' AB-12-CD
+לכבוד פלוני בדיקה
+התראה על הטלת הגבלה
+הנך מתבקש לדעת כי רשם ההוצאה לפועל הטיל עליך הגבלה: עיכוב יציאה מן הארץ, הגבלה כלקוח מוגבל מיוחד.
+ההגבלה תיכנס לתוקף בתום 30 ימים מיום המצאת התראה זו, אלא אם כן ייפרע החוב או שתתייצב לחקירת יכולת.
+יראו אותך כבעל יכולת המשתמט מתשלום חובותיו.`,
+  },
+  {
+    name: "real catalog: execution_restriction_notice (2)",
+    expect: "execution_restriction_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+לשכת ההוצאה לפועל
+התראה בדבר הגבלה
+חייב: פלונית בדיקה
+הוחלט להגביל אותך מקבל דרכון ישראלי ומשימוש בכרטיס חיוב.
+בעבר הומצאה לך אזהרה בתיק זה ולא פעלת לפיה; החוב הפסוק טרם שולם.
+ניתן להתייצב לחקירת יכולת בלשכה שבה מתנהל התיק.`,
+  },
+  {
+    name: "real catalog: execution_arrest_warning",
+    expect: "execution_arrest_warning",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+מדינת ישראל - רשות האכיפה והגבייה
+לשכת ההוצאה לפועל בדיקה-ים
+התראה בדבר הבאה
+לכבוד פלוני בדיקה
+הואיל ולא התייצבת לחקירת יכולת שאליה הוזמנת, הורה רשם ההוצאה לפועל על הבאתך.
+צו ההבאה יועבר לביצוע משטרת ישראל ויבוצע לא לפני 14 ימים מיום המצאת התראה זו, אלא אם כן ייפרע החוב.`,
+  },
+  {
+    name: "real catalog: execution_arrest_warning (2)",
+    expect: "execution_arrest_warning",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+לשכת ההוצאה לפועל
+התראה בדבר הבאה
+החייבת פלונית בדיקה לא הופיעה לבירור לאחר שהומצאה לה הזמנה לבירור.
+אם לא תפרעי את החוב או לא תינתן החלטה אחרת, ניתן יהיה לבצע צו הבאה.
+יראו אותך כבעל יכולת המשתמט מתשלום חובותיו וניתן יהיה להטיל עליך הגבלות.`,
+  },
+  {
+    name: "real catalog: execution_means_investigation",
+    expect: "execution_means_investigation",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות האכיפה והגבייה
+לשכת ההוצאה לפועל בדיקה-ים
+הזמנה לחקירה
+לכבוד פלוני בדיקה
+רשם ההוצאה לפועל ציווה על חקירת יכולת בעניינך. עליך להתייצב לפני רשם ההוצאה לפועל ביום ובשעה הנקובים מטה.
+עליך להביא את המסמכים המפורטים ולמלא שאלון וכתב ויתור על סודיות.
+אם לא תתייצב, יראו אותך כבעל יכולת המשתמט מתשלום חובותיו וניתן יהיה לנקוט נגדך בהליכי הבאה ומאסר.`,
+  },
+  {
+    name: "real catalog: execution_means_investigation (2)",
+    expect: "execution_means_investigation",
+    alsoFits: ["execution_warning"],
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+לשכת ההוצאה לפועל
+הזמנה לחקירת יכולת
+החייב: פלוני בדיקה
+הנך מוזמן לחקירת יכולת בלשכה המקורית בשעות קבלת הקהל. בעקבות החקירה יינתן צו תשלומים.
+בתיק זה הומצאה לך אזהרה בעבר.`,
+  },
+  {
+    name: "real near-miss: Execution Office first warning that names restrictions and a bring-in order; not part B's entries",
+    expect: "execution_warning",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות האכיפה והגבייה
+לשכת ההוצאה לפועל בדיקה-ים
+אזהרה
+לכבוד פלוני בדיקה
+נפתח נגדך תיק לביצוע פסק דין. עליך לשלם את החוב הפסוק בתוך 20 ימים, או להגיש בקשה לצו תשלומים.
+אם אין ביכולתך לשלם, עליך להתייצב לחקירת יכולת בתוך 21 ימים.
+אם לא תעשה כן יראו אותך כבעל יכולת המשתמט מתשלום חובותיו, ניתן יהיה להטיל עליך הגבלות כגון עיכוב יציאה מן הארץ והגבלה כלקוח מוגבל מיוחד, ולנקוט נגדך הליכי צו הבאה ומאסר.`,
+  },
+  {
+    name: "real near-miss: Execution Office bank garnishment notice that mentions a means investigation; not part B's entries",
+    expect: "execution_garnishment",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+לשכת ההוצאה לפועל בדיקה-ים
+הודעה על העיקול
+החייב: פלוני בדיקה
+הוטל עיקול על כספים בחשבונך בבנק בדיקה לטובת הזוכה בתיק הוצאה לפועל זה.
+ניתן להגיש בקשה לביטול העיקול. אם אינך יכול לשלם, באפשרותך לבקש חקירת יכולת.`,
+  },
+  {
+    name: "real overlap: a first warning that says a garnishment notice may follow (reader picks)",
+    expect: null,
+    candidates: ["execution_garnishment", "execution_warning"],
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+לשכת ההוצאה לפועל
+אזהרה
+החוב הפסוק לפי פסק הדין. אם לא תשלם, הזוכה רשאי לבקש שתישלח הודעת עיקול לבנק. פלוני בדיקה`,
+  },
+  {
+    name: "real overlap: a first warning that names the means summons (reader picks)",
+    expect: null,
+    candidates: ["execution_means_investigation", "execution_warning"],
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+לשכת ההוצאה לפועל
+אזהרה
+החוב הפסוק לפי פסק הדין. ניתן לבקש חקירת יכולת; אחרת תישלח אליך הזמנה לחקירת יכולת.`,
+  },
+  {
+    name: "real overlap: a means summons that names the restriction notice (reader picks)",
+    expect: null,
+    candidates: ["execution_means_investigation", "execution_restriction_notice"],
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+לשכת ההוצאה לפועל
+הזמנה לחקירת יכולת
+בעקבות התראה על הטלת הגבלה שנשלחה אליך, הנך מוזמן לחקירת יכולת.`,
+  },
+  {
+    name: "real catalog: a bring-in warning that names the restriction notice",
+    expect: "execution_arrest_warning",
+    alsoFits: ["execution_restriction_notice"],
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+לשכת ההוצאה לפועל
+התראה בדבר הבאה
+לאחר התראה על הטלת הגבלה, ניתן צו הבאה. משטרת ישראל.`,
+  },
+  {
+    name: "real overlap: a means summons with a file number that also says 'warning' (reader picks)",
+    expect: null,
+    candidates: ["execution_means_investigation", "execution_warning"],
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+לשכת ההוצאה לפועל בדיקה
+הזמנה לחקירת יכולת
+מספר תיק: AB-CD. הזוכה: פלוני בדיקה. אזהרה: אם לא תתייצב לחקירת יכולת, יראו אותך כחייב המשתמט.`,
+  },
+  {
+    name: "real catalog: a means summons quoting the fixed-sum warning's title",
+    expect: "execution_means_investigation",
+    alsoFits: ["execution_warning_fixed_sum"],
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+לשכת ההוצאה לפועל בדיקה
+הזמנה לחקירת יכולת
+מספר תיק: AB-CD. הזוכה: פלוני בדיקה. לאחר שהומצאה לך אזהרה בתיק לביצוע תביעה על סכום קצוב, עליך להתייצב לחקירת יכולת.`,
+  },

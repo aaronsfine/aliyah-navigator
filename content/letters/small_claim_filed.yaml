@@ -1,0 +1,93 @@
+# Letter CT-01 (docs/coverage/letters.md): a small claim filed against you, with the court's summons
+# (hazmana ladin). Research notes: docs/research/letters/l5-b.md. Markers are the regulations' names
+# for the documents (regs 3-4: the claim and Form 2, the summons) and the court's name as printed on
+# the official defense form.
+id: small_claim_filed
+sender: courts
+title: { en: "Small claims court: a claim filed against you, with a summons" }
+hebrew_title: "כתב תביעה והזמנה לדין (תביעה קטנה)"
+priority_score: 5
+markers:
+  sender_names: ["בית משפט לתביעות קטנות", "בית המשפט לתביעות קטנות"]
+  # The claim's and the summons' own names. A judgment names the claim only with the article
+  # ("כתב התביעה"), which does not match.
+  headings: ["כתב תביעה", "הזמנה לדין"]
+  topic: ["לתביעות קטנות", "בתביעות קטנות", "תביעות קטנות", "תביעה קטנה", "בתביעה קטנה"]
+  supporting: ["כתב הגנה", "להגיש כתב הגנה", "הנתבע", "הנתבעת", "התובע", "התובעת"]
+  # A criminal summons (e.g. a traffic court's) is not a civil claim.
+  # Execution Office letters quote the court and the claim.
+  # A judgment quotes the claim: words only a judgment has rule this entry out (L5 review).
+  exclude: ["כתב אישום", "לשכת ההוצאה לפועל", "רשות האכיפה והגבייה", "הוצאה לפועל", "ההוצאה לפועל", "לשכת הוצאה לפועל", "הזוכה", "החייב", "בית הדין לעבודה", "בית הדין האזורי לעבודה", "ניתן היום", "ניתן והודע היום", "ניתנה והודעה היום", "ניתן והודע", "ניתנה והודעה", "רשות ערעור", "לרשות ערעור", "בקשת רשות ערעור", "בקשה לרשות ערעור"]
+meaning:
+  en: "Someone has sued you in the small claims court, a Magistrate's Court that hears smaller money claims in a simpler way. You received the claim (ktav tviah), with the documents the claimant relies on, and a summons (hazmana ladin) from the court. The summons invites you to file a written defense (ktav hagana) and gives the date of the hearing. Usually each side speaks for itself; a lawyer may represent someone only in special cases or with the court's permission."
+action:
+  en: "Write down the day you received the claim: your time counts from then. Read the claim and its documents, then file your written defense with the court, with the documents you want to rely on. You can file online on the court system's site or at the court. If you want to, you can file your own claim against the claimant together with your defense. Keep the hearing date and come to it."
+deadline:
+  kind: days
+  days: 30
+  counts_from: delivery
+  hard: true
+  text: { en: "File your written defense within 30 days of the day you received the claim and summons." }
+consequences:
+  en: "If you don't file a defense in time, the court may give a judgment against you based on the claim alone, though it may still invite both sides to a hearing. If you filed a defense but don't come to the hearing, the court can give a judgment against you based on the claim."
+respond:
+  en: "Answer in a written defense: your response to the claim, your reasons, the documents you rely on and the witnesses you want to bring. For claims opened from April 11, 2025, the defense must also include a statement that what it says is true to the best of your knowledge, and its body may not be longer than five pages. You can file a claim of your own against the claimant with the defense; the claimant then has 30 days to answer it. If you think someone else should pay part or all of any amount the court awards against you, you can file a notice against that third party. The courts' volunteer help desks can help with the wording, and a judgment given against you in your absence can later be challenged."
+contacts:
+  - name: { en: "Courts' national information and service center" }
+    phone: "*3852"
+verification: unverified
+verified_by: null
+last_verified: null
+historical_dates: ["April 11, 2025"]
+sources:
+  - id: regs_small_claims
+    # Regulations of the Minister of Justice, hosted on Hebrew Wikisource.
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%A9%D7%99%D7%A4%D7%95%D7%98_%D7%91%D7%AA%D7%91%D7%99%D7%A2%D7%95%D7%AA_%D7%A7%D7%98%D7%A0%D7%95%D7%AA_(%D7%A1%D7%93%D7%A8%D7%99_%D7%93%D7%99%D7%9F)"
+    title: "תקנות שיפוט בתביעות קטנות (סדרי דין), תשל״ז–1976"
+    publisher: gov_justice
+    kind: law
+    language: he
+    last_updated: 2026-03-09
+    fetched: 2026-12-13
+  - id: courts_defense_form
+    url: "https://www.gov.il/BlobFolder/service/statement_of_defense_in_small_claims/he/statement_of_defense_in_small_claims.pdf"
+    title: "כתב הגנה (בית המשפט לתביעות קטנות)"
+    publisher: gov_courts
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+  - id: kz_small_claim
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%92%D7%A9%D7%AA_%D7%AA%D7%91%D7%99%D7%A2%D7%94_%D7%A7%D7%98%D7%A0%D7%94"
+    title: "הגשת תביעה קטנה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-07-01
+    fetched: 2026-12-13
+fact_sources:
+  sender: [regs_small_claims, courts_defense_form, kz_small_claim]
+  title: [regs_small_claims]
+  hebrew_title: [regs_small_claims]
+  markers: [regs_small_claims, courts_defense_form]
+  meaning: [regs_small_claims, kz_small_claim]
+  action: [regs_small_claims, kz_small_claim]
+  deadline: [regs_small_claims, kz_small_claim]
+  consequences: [regs_small_claims, kz_small_claim]
+  respond: [regs_small_claims, kz_small_claim]
+  contacts: [kz_small_claim]
+notes_for_review:
+  - fact: markers
+    issue: "L5 review: a summons warning of a judgment 'בהעדר הגנה' ties with the judgment entry, and a judgment given in absence that quotes 'הזמנה לדין' ties with this one: the reader picks."
+  - fact: markers
+    issue: "no real claim or summons seen. 'כתב תביעה' and 'הזמנה לדין' are the regulations' names (regs 3-4, Form 2 title only; the form's body is not on Wikisource); the court's name is as printed on the official defense form (old Form 3, gov.il PDF). The gov.il claim form and service pages were unreadable (404 and Cloudflare 403). A claim whose letterhead says only 'בית משפט השלום' and never names small claims would match the civil claim entry instead. A judgment that quotes 'כתב תביעה' or 'הזמנה לדין' without the article matches this entry too."
+  - fact: deadline
+    issue: "the regulations (reg. 4(b)) count the 30 days from service of the summons; Kol Zchut says from receiving the claim. Same in practice; no second official page read (gov.il service page 403)."
+  - fact: respond
+    issue: "the five-page limit and the truth statement apply to proceedings opened from April 11, 2025 (regs 5 as amended, 2025); older cases keep the old form. Online filing and the volunteer help desks are from Kol Zchut only."
+  - fact: consequences
+    issue: "Kol Zchut adds that the court usually doesn't grant a judgment for a missing defense and lets the defendant argue at the hearing; the regulations (reg. 10) only say the court may do either. Not shown as a rule."
+  - fact: contacts
+    issue: "single source: *3852 is from Kol Zchut only; the Judicial Authority's gov.il pages answered 403 (bot protection)."
+    values:
+      - { value: "*3852", source: kz_small_claim }

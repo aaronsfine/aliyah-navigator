@@ -1,0 +1,92 @@
+# Letter AR-04 (docs/coverage/letters.md): a further demand to pay an arnona debt immediately,
+# sent when the first demand was not paid. Research notes: docs/research/letters/l1-arnona.md.
+id: arnona_demand_immediate
+sender: municipality
+title: { en: "Municipality: demand to pay an arnona debt immediately" }
+hebrew_title: "דרישה לתשלום מיידי"
+priority_score: 6
+markers:
+  sender_names: ["עיריית", "העירייה", "עיריה", "מועצה מקומית", "המועצה המקומית", "הרשות המקומית", "מנהל הארנונה", "אגף הגבייה", "מחלקת הגבייה"]
+  headings: ["דרישה לתשלום מיידי", "לתשלום מיידי"]
+  topic: ["ארנונה", "הארנונה", "בארנונה", "לארנונה", "מארנונה", "וארנונה", "והארנונה", "ארנונות"]
+  supporting: ["פקודת המסים", "חוב ארנונה", "עיקול", "לשלם מיד"]
+  # Header-rule review (2026-12-13): a lawyer's letter for the collector is another letter.
+  exclude: ["קנס", "דוח חניה", "היטל השבחה", "צריכת מים", "בא כוח", "באת כוח", "באי כוח", "משרד עורכי דין", "עורכי דין", "עורך דין", "עורכת דין"]
+meaning:
+  en: "This is a further demand from the city about unpaid arnona, sent because an earlier demand was not paid. It asks you to pay the whole debt right away. If you don't, the city's collection official can take steps to seize your property."
+action:
+  en: "The letter asks you to pay at once. Pay the debt now, or contact the city's arnona collection department today to arrange payment. If you believe you do not owe it, tell the department in writing right away and attach proof."
+deadline:
+  kind: unknown
+consequences:
+  en: "If you don't pay, the city can seize your belongings and sell them, freeze money in your bank account or on your credit cards, take part of your salary, seize your car, or register a warning note on property you own. You also pay the costs of these steps. Interest and linkage keep growing until you pay."
+respond:
+  en: "If you think you do not owe this debt, write to the city's arnona collection department at once, explain why and attach proof. If the debt is more than 7 years old and the city took no steps to collect it in all that time, you can ask the collection department to cancel it. Kol Zchut suggests getting a lawyer's advice before taking this to court."
+contacts:
+  - name: { en: "Your city's arnona collection department (its details are on the letter)" }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_taxes_collection
+    url: "https://www.nevo.co.il/law_html/Law01/262_001.htm"
+    title: "פקודת המסים (גביה)"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: kz_arnona_limit
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%AA%D7%99%D7%99%D7%A9%D7%A0%D7%95%D7%AA_%D7%97%D7%95%D7%91_%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%91%D7%97%D7%9C%D7%95%D7%A3_7_%D7%A9%D7%A0%D7%99%D7%9D"
+    title: "התיישנות חוב ארנונה בחלוף 7 שנים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-03-17
+    fetched: 2026-12-12
+  - id: ta_payments
+    url: "https://www.tel-aviv.gov.il/Residents/Arnona/Pages/ArnonaPayments.aspx"
+    title: "אפשרויות תשלום ארנונה"
+    publisher: tel_aviv_muni
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: haifa_enforcement
+    url: "https://www.haifa.muni.il/resident-service/arnona/collection-enforcement/"
+    title: "האגף לאכיפת הגבייה"
+    publisher: haifa_muni
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: haifa_collection_rules
+    url: "https://www.haifa.muni.il/wp-content/uploads/2023/05/%D7%9B%D7%9C%D7%9C%D7%99%D7%9D-%D7%9C%D7%92%D7%91%D7%99%D7%99%D7%AA-%D7%97%D7%95%D7%91%D7%95%D7%AA_%D7%A0%D7%92%D7%99%D7%A9.pdf"
+    title: "כללים לגביית חובות"
+    publisher: haifa_muni
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+fact_sources:
+  sender: [law_taxes_collection, kz_arnona_limit, haifa_enforcement]
+  title: [kz_arnona_limit, law_taxes_collection]
+  hebrew_title: [kz_arnona_limit]
+  markers: [kz_arnona_limit, law_taxes_collection]
+  meaning: [kz_arnona_limit, law_taxes_collection]
+  action: [law_taxes_collection, kz_arnona_limit]
+  consequences: [law_taxes_collection, haifa_enforcement, haifa_collection_rules, ta_payments]
+  respond: [kz_arnona_limit]
+  contacts: [kz_arnona_limit, haifa_enforcement]
+notes_for_review:
+  - fact: markers
+    issue: "No official sample of this letter was seen; the map gives its name only descriptively. Headings: 'דרישה לתשלום מיידי' (Kol Zchut: a further letter demanding immediate payment) and 'לשלם מיד' (Taxes (Collection) Ordinance s. 4(1): the collection warrant orders the collector to demand that the debtor pay at once). Whether the letter prints either phrase is not confirmed. 'מיידי' is matched as Kol Zchut spells it; the variant 'מידי' is not listed. Sender names as in arnona_first_demand."
+  - fact: deadline
+    issue: "The letter asks for payment at once (ordinance s. 4(1), Kol Zchut); no source gives a number of days before seizure starts. Kept as unknown; the action text tells the reader the letter asks for immediate payment."
+    values:
+      - { value: "pay immediately", source: law_taxes_collection }
+      - { value: "demand for immediate payment", source: kz_arnona_limit }
+  - fact: meaning
+    issue: "Kol Zchut is the only source that describes the second letter as a stage of its own (citing the Attorney General's guideline 7.1002, which could not be read). The ordinance describes the collection warrant and the demand to pay at once, not a letter."
+  - fact: respond
+    issue: "Single source (Kol Zchut) for the 7-year limitation and for asking the collection department to cancel the debt; see arnona_first_demand."

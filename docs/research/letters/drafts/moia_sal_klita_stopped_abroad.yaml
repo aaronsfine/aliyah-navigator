@@ -1,0 +1,54 @@
+# L2 (MA-01). HELD BACK, not loaded: no fetched source says the Ministry of Aliyah sends any letter
+# when absorption-basket payments stop because of travel abroad. Kol Zchut describes the rule only
+# (payments stop while you are abroad; resume on return within the first year; ask at the branch
+# with your passport; usually a 14-day wait). The ministry's pages (gov.il) were behind bot
+# protection. Its procedure 14.211 (PDF, dated 2020) downloaded, but its Hebrew text has no text
+# layer that could be extracted, so it was not read. No heading or sender line can be sourced.
+# Research notes: docs/research/letters/l2-b.md. Needed: confirmation that such a letter exists
+# (a ministry page, the procedure read in a browser, or a redacted sample).
+id: moia_sal_klita_stopped_abroad
+sender: moia
+title: { en: "Ministry of Aliyah: absorption basket payments stopped (travel abroad)" }
+hebrew_title: "סל קליטה"
+priority_score: 6
+markers:
+  sender_names: ["משרד העלייה והקליטה"]
+  headings: ["סל קליטה", "סל הקליטה"]
+  supporting: ["יציאה לחו\"ל"]
+meaning:
+  en: "Absorption basket (sal klita) payments stop while you are abroad. They start again only if you come back within your first year of aliyah."
+action:
+  en: "After you come back, go to the Ministry of Aliyah and Integration branch where you live with your passport showing the date you entered Israel, and ask to restart the payments. There is usually a wait of about 14 days before they restart."
+deadline:
+  kind: unknown
+consequences:
+  en: "If you come back after your first year of aliyah ends, the payments do not restart."
+respond:
+  en: "Ask at your local branch of the Ministry of Aliyah and Integration."
+contacts:
+  - name: { en: "Ministry of Aliyah and Integration phone line" }
+    phone: "*2994"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: kz_sal_klita
+    url: "https://www.kolzchut.org.il/he/%D7%A1%D7%9C_%D7%A7%D7%9C%D7%99%D7%98%D7%94"
+    title: "סל קליטה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-10-21
+    fetched: 2026-12-12
+fact_sources:
+  meaning: [kz_sal_klita]
+  action: [kz_sal_klita]
+  consequences: [kz_sal_klita]
+  contacts: [kz_sal_klita]
+notes_for_review:
+  - fact: markers
+    issue: "no source confirms that a letter is sent at all; the markers are placeholders (a generic heading that would match any ministry letter about the basket). Not loadable"
+  - fact: deadline
+    issue: "no fetched source gives a time limit beyond 'within the first year of aliyah'"
+  - fact: consequences
+    issue: "single source (Kol Zchut); the procedure it cites (14.211) could not be read"

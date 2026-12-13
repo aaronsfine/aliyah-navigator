@@ -1,0 +1,95 @@
+# Letter AR-06 (docs/coverage/letters.md): the arnona manager's answer to an objection (hasaga).
+# Research notes: docs/research/letters/l2-a.md. Headings are the law's and the procedure
+# regulations' names for the answer (law s. 4 title, regs s. 2(3)) and Tel Aviv-Yafo's page.
+id: arnona_objection_answer
+sender: municipality
+title: { en: "Municipality: the arnona manager's answer to your objection" }
+hebrew_title: "תשובת מנהל הארנונה"
+priority_score: 5
+markers:
+  sender_names: ["עיריית", "העירייה", "עיריה", "מועצה מקומית", "המועצה המקומית", "הרשות המקומית", "מנהל הארנונה", "אגף הגבייה"]
+  # Not "תשובת המנהל": bills must explain the right to appeal, in words that can include it.
+  headings: ["תשובת מנהל הארנונה", "תשובה להשגה"]
+  topic: ["ארנונה", "הארנונה", "בארנונה", "לארנונה", "מארנונה", "וארנונה", "והארנונה", "ארנונות"]
+  supporting: ["השגה", "ההשגה", "ועדת הערר", "ועדת ערר", "ערר"]
+  # The appeals committee's own decision, collection letters and other city charges.
+  exclude: ["החלטת ועדת הערר", "מכתב דרישה", "דרישה לתשלום מיידי", "לתשלום מיידי", "דוח חניה", "צריכת מים", "זימון לדיון", "דיון בערר"]
+meaning:
+  en: "This letter is the city's answer to the objection (hasaga) you filed against your arnona bill. The arnona manager, the city official in charge of arnona charges, has decided whether to accept your objection in full, in part, or not at all. By law the manager must answer within 60 days of receiving the objection; the appeals committee can extend this by up to 30 days. If no answer came in time, the objection counts as accepted."
+action:
+  en: "Read the decision and write down the date you received the letter: the time to appeal counts from that day. If your objection was accepted, check that your next arnona bill shows the change. Keep paying arnona in the meantime: an objection does not stop the payments, and unpaid amounts keep growing with interest and linkage to the price index."
+deadline:
+  kind: days
+  days: 30
+  counts_from: delivery
+  hard: true
+  text: { en: "If you disagree, you have 30 days from the day you received the answer to appeal to the city's arnona appeals committee." }
+consequences:
+  en: "If you do not appeal within 30 days, the answer stands. Any arnona you still owe is collected as usual, with interest and linkage to the price index."
+respond:
+  en: "If you disagree, file a written appeal (arar) with your city's arnona appeals committee (vaadat arar) within 30 days of receiving the answer. The appeal must give your name, occupation and address for mail; the property's details; the date you received the manager's answer; your reasons; and whether you want to appear before the committee. Sign it and hand it in at the committee's office or send it by registered mail. The regulations ask for four copies, and some cities ask for more (Tel Aviv-Yafo asks for five, with your objection and the answer attached): check your city's website. Haifa counts an appeal as filed only when its committee's office receives it, so don't send it at the last minute. If you disagree with the committee's decision, you can then appeal to the administrative court; get legal advice for that step."
+contacts:
+  - name: { en: "Your city's arnona department and arnona appeals committee (details on the city's website)" }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_arnona_objection
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A8%D7%A9%D7%95%D7%99%D7%95%D7%AA_%D7%94%D7%9E%D7%A7%D7%95%D7%9E%D7%99%D7%95%D7%AA_(%D7%A2%D7%A8%D7%A8_%D7%A2%D7%9C_%D7%A7%D7%91%D7%99%D7%A2%D7%AA_%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%9B%D7%9C%D7%9C%D7%99%D7%AA)"
+    title: "חוק הרשויות המקומיות (ערר על קביעת ארנונה כללית), תשל״ו–1976"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: regs_arnona_appeal
+    # Regulations of the Minister of Justice, hosted on Hebrew Wikisource.
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A8%D7%A9%D7%95%D7%99%D7%95%D7%AA_%D7%94%D7%9E%D7%A7%D7%95%D7%9E%D7%99%D7%95%D7%AA_(%D7%A2%D7%A8%D7%A8_%D7%A2%D7%9C_%D7%A7%D7%91%D7%99%D7%A2%D7%AA_%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%9B%D7%9C%D7%9C%D7%99%D7%AA)_(%D7%A1%D7%93%D7%A8%D7%99_%D7%93%D7%99%D7%9F_%D7%91%D7%95%D7%95%D7%A2%D7%93%D7%AA_%D7%A2%D7%A8%D7%A8)"
+    title: "תקנות הרשויות המקומיות (ערר על קביעת ארנונה כללית) (סדרי דין בוועדת ערר), התשל״ז–1977"
+    publisher: gov_justice
+    kind: law
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: ta_appeal
+    url: "https://www.tel-aviv.gov.il/Residents/Arnona/Pages/Appeal.aspx"
+    title: "השגה וערר"
+    publisher: tel_aviv_muni
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: haifa_appeal
+    url: "https://www.haifa.muni.il/resident-service/arnona/appeal/"
+    title: "הגשת השגה וערר"
+    publisher: haifa_muni
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+fact_sources:
+  sender: [law_arnona_objection, ta_appeal, haifa_appeal]
+  title: [law_arnona_objection, ta_appeal]
+  hebrew_title: [law_arnona_objection]
+  markers: [law_arnona_objection, regs_arnona_appeal, ta_appeal]
+  meaning: [law_arnona_objection, ta_appeal, haifa_appeal]
+  action: [law_arnona_objection, ta_appeal, haifa_appeal]
+  deadline: [law_arnona_objection, ta_appeal, haifa_appeal]
+  consequences: [law_arnona_objection, ta_appeal]
+  respond: [law_arnona_objection, regs_arnona_appeal, ta_appeal, haifa_appeal]
+  contacts: [ta_appeal, haifa_appeal]
+notes_for_review:
+  - fact: markers
+    issue: "no real letter seen. 'תשובת מנהל הארנונה' is the title of the law's s. 4 and Tel Aviv-Yafo's wording; 'תשובה להשגה' is Tel Aviv-Yafo's; 'תשובת המנהל' is the procedure regulations' (s. 2(3)). What a real answer prints as its heading is not confirmed. An answer that also quotes the payment notice ('הודעת התשלום') with arnona words matches the arnona bill entry too, which lists 'השגה' and 'ועדת הערר' as supporting phrases; a bill whose rights paragraph names 'תשובת מנהל הארנונה' matches this entry too. Neither entry excludes the other: when both match equally well the app gives no single answer and lets the reader pick (L2 review)."
+  - fact: respond
+    issue: "number of copies: the regulations (s. 3) and Haifa say four; Tel Aviv-Yafo asks for five, with the objection and the answer attached. Rules differ per city, so both are shown, with the regulations first."
+    values:
+      - { value: "four copies", source: regs_arnona_appeal }
+      - { value: "four copies", source: haifa_appeal }
+      - { value: "five copies, with the objection and the answer attached", source: ta_appeal }
+  - fact: respond
+    issue: "single source: Haifa counts an appeal as filed only when its committee's office stamps it received. Tel Aviv-Yafo gives 60 days from the committee's decision to go to the administrative court; no law text giving that period was fetched, so the text gives no number."
+    values:
+      - { value: "60 days from receiving the appeals committee's decision", source: ta_appeal }
+  - fact: consequences
+    issue: "'the answer stands' is our plain reading of the law's 30-day limit (s. 6(a)); no source states it. Linkage and interest on unpaid arnona during an objection: Tel Aviv-Yafo's page; Haifa says only that an objection does not delay payment."

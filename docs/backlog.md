@@ -208,7 +208,7 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
    "Whenever it applies" section to the full list and as a single line on the home screen. Branch
    `auto/ui-1` from `auto/run-6` (owner: so it includes H1, PRE1 and W1).
 
-23. [ ] **L0: letters scope and catalog map** (owner, 2026-12-12; "Explain this letter", branch
+23. [x] **L0: letters scope and catalog map** (owner, 2026-12-12; "Explain this letter", branch
    `auto/letters-1` from `auto/ui-1` once U1 is pushed): agencies olim get letters from and their
    common letter types with a priority score in `docs/coverage/letters.md`; the content schema
    (`content/letters/*.yaml`: sender, type, identifying markers, meaning, action, deadline rule and
@@ -216,20 +216,33 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
    tests. Decisions provisional in `docs/blockers.md`. The explanation always comes from the
    curated, sourced catalog, never generated text; nothing leaves the device.
 
-24. [ ] **L-test: matcher test scaffolding**: synthetic, clearly fictional letter texts (made-up
+24. [x] **L-test: matcher test scaffolding**: synthetic, clearly fictional letter texts (made-up
    names, invalid-format ID numbers, "TEST" in the header) as test fixtures only; each matches
    exactly one catalog entry; near-misses that must not match.
 
-25. [ ] **L1, L2, ...: letter research batches**: down the catalog by priority, 8-10 letter types
+25. [blocked] **L1, L2, ...: letter research batches**: down the catalog by priority, 8-10 letter types
    per batch, unverified drafts. Markers from official sources or official sample forms; deadlines
    and appeal periods from law or an official page. Commit and push after each batch; token cost
    per batch in `docs/progress.md`.
+   All seven planned batches (L1-L7, `docs/coverage/letters.md`) were researched and reviewed.
+   After the owner's decision of 2026-12-13 (header rule, candidates, flag: item 26a) the 20 L4-L7
+   entries held back for matching are back: 45 letter types in the catalog. Still blocked: the rows
+   with no official marker (L6, L7) and the three drafts whose markers are on Kol Zchut only (L1,
+   L2); they need real letters or official samples (`docs/blockers.md`).
 
-26. [ ] **L-app: the letter explainer screen** (after L1 and L2): from the home screen; photo or
+26. [x] **L-app: the letter explainer screen** (after L1 and L2): from the home screen; photo or
    pasted text; OCR on the device (tesseract.js, Hebrew model bundled, no network); matcher;
    explanation card in the new UI style; "Add to my checklist" with the deadline from a letter date
    the user confirms; a clear privacy line; what matched and how confident; pick another type or
    "none of these". ui-personas and accessibility at 390 and 1280.
+
+26a. [blocked] **Letters: owner decision of 2026-12-13** ("Letters: garnishment documents ..." in
+   `docs/blockers.md`): (a) senders and titles count only in the header (top lines and subject
+   line); body mentions don't match and lower a close fit; (b) never one settled answer: up to 3
+   candidates and "None of these", the reader picks before the explanation and deadline show;
+   (c) "Explain a letter" only with `?letters=1` until the owner says otherwise. Rerun the review
+   with the 51 problem letters plus new ones, drop the seizure-word stopgap, return the held-back
+   drafts that pass.
 
 27. [ ] **H2: content batch, work and money** (owner-approved; after H1): see
    `docs/coverage/topics.md`.

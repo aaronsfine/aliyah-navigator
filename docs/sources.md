@@ -1987,6 +1987,556 @@ A/1 procedure, ARLI procedures 4.1.0001 and 4.1.0006.
   refused; no recent archive copy); the old health.gov.il `BikurRofe.aspx` link that two Kol Zchut
   pages use (redirects there); Leumit's English deductibles page (404).
 
+### Added in L1 (2026-12-12)
+
+Sources for the first letter types (`content/letters/`; notes in `docs/research/letters/l1-btl.md`
+and `l1-arnona.md`). All fetched 2026-12-12. Unreadable: the Attorney General's guideline 7.1002 on
+administrative collection (justice.gov.il no response, Nevo copy 404, only a 2017 archive
+snapshot); jerusalem.muni.il (bot challenge, not worked around); a Bituach Leumi payment-methods
+page linked from Kol Zchut (404).
+
+- **חוק הרשויות המקומיות (ערר על קביעת ארנונה כללית), תשל״ו–1976** (`knesset`, law, he, last updated: none shown)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A8%D7%A9%D7%95%D7%99%D7%95%D7%AA_%D7%94%D7%9E%D7%A7%D7%95%D7%9E%D7%99%D7%95%D7%AA_(%D7%A2%D7%A8%D7%A8_%D7%A2%D7%9C_%D7%A7%D7%91%D7%99%D7%A2%D7%AA_%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%9B%D7%9C%D7%9C%D7%99%D7%AA)>  
+  Used by: arnona_bill, arnona_first_demand, arnona_oleh_discount_decision
+- **פקודת המסים (גביה)** (`knesset`, law, he, last updated: none shown)  
+  <https://www.nevo.co.il/law_html/Law01/262_001.htm>  
+  Used by: arnona_bill, arnona_demand_immediate, arnona_first_demand
+- **תקנות הסדרים במשק המדינה (הנחה מארנונה), התשנ"ג-1993** (`knesset`, law, he, last updated: none shown)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A1%D7%93%D7%A8%D7%99%D7%9D_%D7%91%D7%9E%D7%A9%D7%A7_%D7%94%D7%9E%D7%93%D7%99%D7%A0%D7%94_(%D7%94%D7%A0%D7%97%D7%94_%D7%9E%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94)>  
+  Used by: arnona_bill, arnona_oleh_discount_decision
+- **הנחה בארנונה לעולים חדשים** (`kol_zchut`, kol_zchut, he, last updated: 2025-03-02)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%97%D7%94_%D7%91%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D>  
+  Used by: arnona_bill, arnona_oleh_discount_decision
+- **הנחה בארנונה לנכים** (`kol_zchut`, kol_zchut, he, last updated: 2026-03-17)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%97%D7%94_%D7%91%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%9C%D7%A0%D7%9B%D7%99%D7%9D>  
+  Used by: arnona_bill, arnona_oleh_discount_decision
+- **השגה וערר** (`tel_aviv_muni`, official, he, last updated: none shown)  
+  <https://www.tel-aviv.gov.il/Residents/Arnona/Pages/Appeal.aspx>  
+  Used by: arnona_bill, arnona_first_demand
+- **אפשרויות תשלום ארנונה** (`tel_aviv_muni`, official, he, last updated: none shown)  
+  <https://www.tel-aviv.gov.il/Residents/Arnona/Pages/ArnonaPayments.aspx>  
+  Used by: arnona_bill, arnona_demand_immediate, arnona_first_demand
+- **הנחות אישיות למגורים** (`tel_aviv_muni`, official, he, last updated: none shown)  
+  <https://www.tel-aviv.gov.il/Residents/Arnona/Pages/PrivateDiscounts.aspx>  
+  Used by: arnona_bill, arnona_oleh_discount_decision
+- **הגשת השגה וערר** (`haifa_muni`, official, he, last updated: none shown)  
+  <https://www.haifa.muni.il/resident-service/arnona/appeal/>  
+  Used by: arnona_bill
+- **האגף לאכיפת הגבייה** (`haifa_muni`, official, he, last updated: none shown)  
+  <https://www.haifa.muni.il/resident-service/arnona/collection-enforcement/>  
+  Used by: arnona_bill, arnona_demand_immediate, arnona_first_demand
+- **התיישנות חוב ארנונה בחלוף 7 שנים** (`kol_zchut`, kol_zchut, he, last updated: 2026-03-17)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%AA%D7%99%D7%99%D7%A9%D7%A0%D7%95%D7%AA_%D7%97%D7%95%D7%91_%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%91%D7%97%D7%9C%D7%95%D7%A3_7_%D7%A9%D7%A0%D7%99%D7%9D>  
+  Used by: arnona_demand_immediate, arnona_first_demand
+- **כללים לגביית חובות** (`haifa_muni`, official, he, last updated: none shown)  
+  <https://www.haifa.muni.il/wp-content/uploads/2023/05/%D7%9B%D7%9C%D7%9C%D7%99%D7%9D-%D7%9C%D7%92%D7%91%D7%99%D7%99%D7%AA-%D7%97%D7%95%D7%91%D7%95%D7%AA_%D7%A0%D7%92%D7%99%D7%A9.pdf>  
+  Used by: arnona_demand_immediate, arnona_first_demand
+- **ארנונה** (`kol_zchut`, kol_zchut, he, last updated: 2026-07-07)  
+  <https://www.kolzchut.org.il/he/%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94>  
+  Used by: arnona_first_demand
+- **ועדת תביעות לבדיקה מחודשת של החלטת פקיד התביעות** (`btl`, official, he, last updated: none shown)  
+  <https://www.btl.gov.il/benefits/%d7%a2%d7%a8%d7%a2%d7%95%d7%a8%20%d7%a2%d7%9c%20%d7%94%d7%97%d7%9c%d7%98%d7%95%d7%aa%20%d7%94%d7%9e%d7%95%d7%a1%d7%93%20%d7%9c%d7%91%d7%99%d7%98%d7%95%d7%97%20%d7%9c%d7%90%d7%95%d7%9e%d7%99/Pages/vadatviot.aspx>  
+  Used by: btl_benefit_claim_decision
+- **ערעור לבית הדין לעבודה** (`btl`, official, he, last updated: none shown)  
+  <https://www.btl.gov.il/benefits/%d7%a2%d7%a8%d7%a2%d7%95%d7%a8%20%d7%a2%d7%9c%20%d7%94%d7%97%d7%9c%d7%98%d7%95%d7%aa%20%d7%94%d7%9e%d7%95%d7%a1%d7%93%20%d7%9c%d7%91%d7%99%d7%98%d7%95%d7%97%20%d7%9c%d7%90%d7%95%d7%9e%d7%99/Pages/%d7%91%d7%aa%d7%99%20%d7%94%d7%93%d7%99%d7%9f%20%d7%94%d7%90%d7%96%d7%95%d7%a8%d7%99%d7%99%d7%9d%20%d7%9c%d7%a2%d7%91%d7%95%d7%93%d7%94.aspx>  
+  Used by: btl_benefit_claim_decision
+- **ערעור על החלטת המוסד לביטוח לאומי** (`kol_zchut`, kol_zchut, he, last updated: 2026-01-12)  
+  <https://www.kolzchut.org.il/he/%D7%A2%D7%A8%D7%A2%D7%95%D7%A8_%D7%A2%D7%9C_%D7%94%D7%97%D7%9C%D7%98%D7%AA_%D7%94%D7%9E%D7%95%D7%A1%D7%93_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99>  
+  Used by: btl_benefit_claim_decision
+- **ועדת תביעות לדיון נוסף בתביעה למוסד לביטוח לאומי** (`kol_zchut`, kol_zchut, he, last updated: 2025-07-08)  
+  <https://www.kolzchut.org.il/he/%D7%95%D7%A2%D7%93%D7%AA_%D7%AA%D7%91%D7%99%D7%A2%D7%95%D7%AA_%D7%9C%D7%93%D7%99%D7%95%D7%9F_%D7%A0%D7%95%D7%A1%D7%A3_%D7%91%D7%AA%D7%91%D7%99%D7%A2%D7%94_%D7%9C%D7%9E%D7%95%D7%A1%D7%93_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99>  
+  Used by: btl_benefit_claim_decision
+- **תקנות הביטוח הלאומי (מועדים להגשת תובענות), התש"ל-1969** (`gov_justice`, law, he, last updated: none shown)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%94%D7%9C%D7%90%D7%95%D7%9E%D7%99_(%D7%9E%D7%95%D7%A2%D7%93%D7%99%D7%9D_%D7%9C%D7%94%D7%92%D7%A9%D7%AA_%D7%AA%D7%95%D7%91%D7%A2%D7%A0%D7%95%D7%AA)>  
+  Used by: btl_benefit_claim_decision
+- **תקנות הביטוח הלאומי (מועד להגשת ערעור על החלטות מסוימות), תשל"ז-1977** (`gov_welfare`, law, he, last updated: 2025-03-19)  
+  <https://www.nevo.co.il/law_html/law00/74530.htm>  
+  Used by: btl_benefit_claim_decision
+- **דמי ביטוח לאומי למי שלא עובד** (`kol_zchut`, kol_zchut, he, last updated: 2026-08-10)  
+  <https://www.kolzchut.org.il/he/%D7%93%D7%9E%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99_%D7%9C%D7%9E%D7%99_%D7%A9%D7%9C%D7%90_%D7%A2%D7%95%D7%91%D7%93>  
+  Used by: btl_debt_balance_notice
+- **תשלום חוב לביטוח לאומי** (`kol_zchut`, kol_zchut, he, last updated: 2026-08-06)  
+  <https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%97%D7%95%D7%91_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99>  
+  Used by: btl_debt_balance_notice, btl_debt_reminder, btl_overpaid_benefit_repayment, btl_payment_demand
+- **סכום דמי הביטוח ואופן התשלום - לא עובד** (`btl`, official, he, last updated: none shown)  
+  <https://www.btl.gov.il/Insurance/National%20Insurance/type_list/NotWorking/Pages/ScomNotWorking.aspx>  
+  Used by: btl_contributions_booklet (draft held back; docs/research/letters/drafts/)
+- **חוב בדמי ביטוח** (`btl`, official, he, last updated: none shown)  
+  <https://www.btl.gov.il/Insurance/payments/Pages/default.aspx>  
+  Used by: btl_debt_balance_notice, btl_debt_reminder, btl_payment_demand
+- **שכירים** (`btl`, official, he, last updated: none shown)  
+  <https://www.btl.gov.il/Insurance/payments/Pages/scirimHov.aspx>  
+  Used by: btl_debt_balance_notice, btl_debt_reminder, btl_payment_demand
+- **Registration to HMO and payment of insurance contributions - New Olim** (`btl`, official, en, last updated: none shown)  
+  <https://www.btl.gov.il/English%20Homepage/%D7%9E%D7%99%D7%93%D7%A2%20%D7%9C%D7%A7%D7%94%D7%9C%20%D7%99%D7%A2%D7%93/NewOlim/Pages/HMO_Contributions.aspx>  
+  Used by: btl_debt_balance_notice
+- **חוק הביטוח הלאומי [נוסח משולב], תשנ"ה-1995** (`knesset`, law, he, last updated: none shown)  
+  <https://www.nevo.co.il/law_html/law01/039_002.htm>  
+  Used by: btl_debt_balance_notice, btl_debt_reminder, btl_overpaid_benefit_repayment, btl_payment_demand
+- **ביצוע פעולות אכיפה- עיקולים** (`btl`, official, he, last updated: none shown)  
+  <https://www.btl.gov.il/Insurance/Achifa/Pages/achifa-misradit.aspx>  
+  Used by: btl_debt_balance_notice, btl_debt_reminder, btl_payment_demand
+- **חובות עובדים עצמאיים ומי שאינם עובדים** (`btl`, official, he, last updated: none shown)  
+  <https://www.btl.gov.il/Insurance/payments/Pages/chovatsmaLoved.aspx>  
+  Used by: btl_debt_balance_notice, btl_debt_reminder, btl_payment_demand
+- **חוב בקצבאות** (`btl`, official, he, last updated: none shown)  
+  <https://www.btl.gov.il/benefits/Pages/chovKitsbaot.aspx>  
+  Used by: btl_overpaid_benefit_repayment
+- **תשלום חובות** (`btl`, official, he, last updated: none shown)  
+  <https://www.btl.gov.il/Pages/HovGeneral.aspx>  
+  Used by: btl_overpaid_benefit_repayment
+- **החזר סכומים ששילם המוסד לביטוח לאומי בטעות** (`kol_zchut`, kol_zchut, he, last updated: 2025-03-02)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%97%D7%96%D7%A8_%D7%A1%D7%9B%D7%95%D7%9E%D7%99%D7%9D_%D7%A9%D7%A9%D7%99%D7%9C%D7%9D_%D7%94%D7%9E%D7%95%D7%A1%D7%93_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99_%D7%91%D7%98%D7%A2%D7%95%D7%AA>  
+  Used by: btl_overpaid_benefit_repayment
+- **ועדה לבחינת חובות במוסד לביטוח לאומי** (`kol_zchut`, kol_zchut, he, last updated: 2025-11-09)  
+  <https://www.kolzchut.org.il/he/%D7%95%D7%A2%D7%93%D7%94_%D7%9C%D7%91%D7%97%D7%99%D7%A0%D7%AA_%D7%97%D7%95%D7%91%D7%95%D7%AA_%D7%91%D7%9E%D7%95%D7%A1%D7%93_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99>  
+  Used by: btl_overpaid_benefit_repayment
+- **התיישנות חוב בגין אי תשלום דמי ביטוח לאומי** (`kol_zchut`, kol_zchut, he, last updated: 2026-03-17)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%AA%D7%99%D7%99%D7%A9%D7%A0%D7%95%D7%AA_%D7%97%D7%95%D7%91_%D7%91%D7%92%D7%99%D7%9F_%D7%90%D7%99_%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%93%D7%9E%D7%99_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99>  
+  Used by: btl_overpaid_benefit_repayment, btl_payment_demand
+
+### Added in L2 (2026-12-12)
+
+Sources for the second letter batch (notes in `docs/research/letters/l2-a.md` and `l2-b.md`). All
+fetched 2026-12-12. Unreadable: gov.il (Tax Authority Form 106 page, customs, the Water
+Authority; bot protection), israelpost.co.il and doar.israelpost.co.il (403), hagihon.co.il (bot
+protection), meiavivim.co.il (no response), the Form 106 PDF linked from Kol Zchut (404), the
+Ministry of Aliyah's procedure 14.211 PDF (no extractable text), web.archive.org (503 at the time).
+
+- **חוק הרשויות המקומיות (ערר על קביעת ארנונה כללית), תשל״ו–1976** (`knesset`, law, he, last updated: none shown)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A8%D7%A9%D7%95%D7%99%D7%95%D7%AA_%D7%94%D7%9E%D7%A7%D7%95%D7%9E%D7%99%D7%95%D7%AA_(%D7%A2%D7%A8%D7%A8_%D7%A2%D7%9C_%D7%A7%D7%91%D7%99%D7%A2%D7%AA_%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%9B%D7%9C%D7%9C%D7%99%D7%AA)>  
+  Used by: arnona_objection_answer
+- **תקנות הרשויות המקומיות (ערר על קביעת ארנונה כללית) (סדרי דין בוועדת ערר), התשל״ז–1977** (`gov_justice`, law, he, last updated: none shown)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A8%D7%A9%D7%95%D7%99%D7%95%D7%AA_%D7%94%D7%9E%D7%A7%D7%95%D7%9E%D7%99%D7%95%D7%AA_(%D7%A2%D7%A8%D7%A8_%D7%A2%D7%9C_%D7%A7%D7%91%D7%99%D7%A2%D7%AA_%D7%90%D7%A8%D7%A0%D7%95%D7%A0%D7%94_%D7%9B%D7%9C%D7%9C%D7%99%D7%AA)_(%D7%A1%D7%93%D7%A8%D7%99_%D7%93%D7%99%D7%9F_%D7%91%D7%95%D7%95%D7%A2%D7%93%D7%AA_%D7%A2%D7%A8%D7%A8)>  
+  Used by: arnona_objection_answer
+- **השגה וערר** (`tel_aviv_muni`, official, he, last updated: none shown)  
+  <https://www.tel-aviv.gov.il/Residents/Arnona/Pages/Appeal.aspx>  
+  Used by: arnona_objection_answer
+- **הגשת השגה וערר** (`haifa_muni`, official, he, last updated: none shown)  
+  <https://www.haifa.muni.il/resident-service/arnona/appeal/>  
+  Used by: arnona_objection_answer
+- **איך להתכונן לצו הראשון?** (`idf`, official, he, last updated: 2021-11-01)  
+  <https://www.mitgaisim.idf.il/%D7%9B%D7%AA%D7%91%D7%95%D7%AA/%D7%9B%D7%AA%D7%91%D7%95%D7%AA-%D7%A6%D7%99%D7%A8-%D7%94%D7%96%D7%9E%D7%9F/%D7%A6%D7%95-%D7%A8%D7%90%D7%A9%D7%95%D7%9F/%D7%90%D7%99%D7%9A-%D7%9C%D7%94%D7%AA%D7%9B%D7%95%D7%A0%D7%9F-%D7%9C%D7%A6%D7%95-%D7%94%D7%A8%D7%90%D7%A9%D7%95%D7%9F/>  
+  Used by: idf_tzav_rishon
+- **שאלות ותשובות** (`idf`, official, he, last updated: none shown)  
+  <https://www.mitgaisim.idf.il/faq/>  
+  Used by: idf_tzav_rishon
+- **חוק שירות בטחון [נוסח משולב], התשמ"ו-1986** (`knesset`, law, he, last updated: 2026-09-27)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%91%D7%98%D7%97%D7%95%D7%9F>  
+  Used by: idf_tzav_rishon, post_registered_mail_notice
+- **Tzav Rishon (First Notice) and IDF Draft** (`nbn`, organization, en, last updated: 2023-03-30)  
+  <https://www.nbn.org.il/nbnlsp/joining-the-israeli-army-tzav-rishon-first-notice-and-drafting/>  
+  Used by: idf_tzav_rishon
+- **רישום לקופת חולים ותשלום דמי ביטוח** (`btl`, official, he, last updated: none shown)  
+  <https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/rishum.aspx>  
+  Used by: moia_subsistence_certificate
+- **Registration to HMO and payment of insurance contributions - New Olim** (`btl`, official, en, last updated: none shown)  
+  <https://www.btl.gov.il/English%20Homepage/%D7%9E%D7%99%D7%93%D7%A2%20%D7%9C%D7%A7%D7%94%D7%9C%20%D7%99%D7%A2%D7%93/NewOlim/Pages/HMO_Contributions.aspx>  
+  Used by: moia_subsistence_certificate
+- **סל קליטה** (`kol_zchut`, kol_zchut, he, last updated: 2026-10-21)  
+  <https://www.kolzchut.org.il/he/%D7%A1%D7%9C_%D7%A7%D7%9C%D7%99%D7%98%D7%94>  
+  Used by: moia_subsistence_certificate
+- **חוק הדואר, התשמ"ו-1986** (`knesset`, law, he, last updated: 2026-10-29)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%93%D7%95%D7%90%D7%A8>  
+  Used by: post_registered_mail_notice
+- **המצאה (מסירת מסמך רשמי לנמען) במסגרת הליכי הוצאה לפועל** (`kol_zchut`, kol_zchut, he, last updated: 2026-03-22)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%9E%D7%A6%D7%90%D7%94_(%D7%9E%D7%A1%D7%99%D7%A8%D7%AA_%D7%9E%D7%A1%D7%9E%D7%9A_%D7%A8%D7%A9%D7%9E%D7%99_%D7%9C%D7%A0%D7%9E%D7%A2%D7%9F)_%D7%91%D7%9E%D7%A1%D7%92%D7%A8%D7%AA_%D7%94%D7%9C%D7%99%D7%9B%D7%99_%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C>  
+  Used by: post_registered_mail_notice
+- **זכותון בנושא יבוא אישי (חבילות מחו"ל)** (`kol_zchut`, kol_zchut, he, last updated: 2026-11-09)  
+  <https://www.kolzchut.org.il/he/%D7%96%D7%9B%D7%95%D7%AA%D7%95%D7%9F_%D7%91%D7%A0%D7%95%D7%A9%D7%90_%D7%99%D7%91%D7%95%D7%90_%D7%90%D7%99%D7%A9%D7%99_(%D7%97%D7%91%D7%99%D7%9C%D7%95%D7%AA_%D7%9E%D7%97%D7%95%22%D7%9C)>  
+  Used by: post_registered_mail_notice
+- **תקנות מס הכנסה (ניכוי ממשכורת ומשכר עבודה), תשנ"ג-1993** (`gov_finance`, law, he, last updated: none shown)  
+  <https://www.nevo.co.il/law_html/law01/255_163.htm>  
+  Used by: salary_certificate_form_106
+- **טופס 106** (`kol_zchut`, kol_zchut, he, last updated: 2026-10-14)  
+  <https://www.kolzchut.org.il/he/%D7%98%D7%95%D7%A4%D7%A1_106>  
+  Used by: salary_certificate_form_106
+- **כיצד נרשמים בביטוח לאומי? - עובד שכיר** (`btl`, official, he, last updated: none shown)  
+  <https://www.btl.gov.il/Insurance/National%20Insurance/type_list/OvesSacir/Pages/RisomOvedSacir.aspx>  
+  Used by: salary_certificate_form_106
+- **כללי תאגידי מים וביוב (אמות מידה לשירות), תשע"א-2011** (`gov_water`, law, he, last updated: 2026-07-12)  
+  <https://www.nevo.co.il/law_html/law00/90988.htm>  
+  Used by: water_bill, water_disconnection_decision, water_disconnection_warning
+- **חשבון מים** (`kol_zchut`, kol_zchut, he, last updated: 2026-04-06)  
+  <https://www.kolzchut.org.il/he/%D7%97%D7%A9%D7%91%D7%95%D7%9F_%D7%9E%D7%99%D7%9D>  
+  Used by: water_bill
+- **דיווח לתאגיד המים על מספר הנפשות המתגוררות בדירה** (`kol_zchut`, kol_zchut, he, last updated: 2025-03-02)  
+  <https://www.kolzchut.org.il/he/%D7%93%D7%99%D7%95%D7%95%D7%97_%D7%9C%D7%AA%D7%90%D7%92%D7%99%D7%93_%D7%94%D7%9E%D7%99%D7%9D_%D7%A2%D7%9C_%D7%9E%D7%A1%D7%A4%D7%A8_%D7%94%D7%A0%D7%A4%D7%A9%D7%95%D7%AA_%D7%94%D7%9E%D7%AA%D7%92%D7%95%D7%A8%D7%A8%D7%95%D7%AA_%D7%91%D7%93%D7%99%D7%A8%D7%94>  
+  Used by: water_bill
+- **הסבר על חשבון המים** (`mei_carmel`, organization, he, last updated: none shown)  
+  <https://www.mei-carmel.co.il/%d7%9e%d7%99%d7%93%d7%a2-%d7%9c%d7%aa%d7%95%d7%a9%d7%91/%d7%94%d7%a1%d7%91%d7%a8-%d7%a2%d7%9c-%d7%97%d7%a9%d7%91%d7%95%d7%9f-%d7%94%d7%9e%d7%99%d7%9d/>  
+  Used by: water_bill
+- **בירור חשבון תקופתי** (`mei_carmel`, organization, he, last updated: none shown)  
+  <https://www.mei-carmel.co.il/%d7%9e%d7%99%d7%93%d7%a2-%d7%9c%d7%aa%d7%95%d7%a9%d7%91/%d7%91%d7%99%d7%a8%d7%95%d7%a8-%d7%97%d7%a9%d7%91%d7%95%d7%9f-%d7%aa%d7%a7%d7%95%d7%a4%d7%aa%d7%99/>  
+  Used by: water_bill
+- **מדיניות הגביה והאכיפה בתאגיד מי כרמל** (`mei_carmel`, organization, he, last updated: none shown)  
+  <https://www.mei-carmel.co.il/%d7%97%d7%a9%d7%91%d7%95%d7%a0%d7%95%d7%aa-%d7%95%d7%aa%d7%a9%d7%9c%d7%95%d7%9e%d7%99%d7%9d/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%94%d7%92%d7%91%d7%99%d7%94-%d7%95%d7%94%d7%90%d7%9b%d7%99%d7%a4%d7%94-%d7%91%d7%aa%d7%90%d7%92%d7%99%d7%93-%d7%9e%d7%99-%d7%9b%d7%a8%d7%9e%d7%9c/>  
+  Used by: water_bill
+- **כללי תאגידי מים וביוב (ניתוק אספקת מים וביוב), תשע"ה-2015** (`gov_water`, law, he, last updated: 2025-09-07)  
+  <https://www.nevo.co.il/law_html/law00/136142.htm>  
+  Used by: water_disconnection_decision, water_disconnection_warning
+- **ניתוק אספקת המים לצרכן ביתי בשל אי תשלום חוב** (`kol_zchut`, kol_zchut, he, last updated: 2025-03-17)  
+  <https://www.kolzchut.org.il/he/%D7%A0%D7%99%D7%AA%D7%95%D7%A7_%D7%90%D7%A1%D7%A4%D7%A7%D7%AA_%D7%94%D7%9E%D7%99%D7%9D_%D7%9C%D7%A6%D7%A8%D7%9B%D7%9F_%D7%91%D7%99%D7%AA%D7%99_%D7%91%D7%A9%D7%9C_%D7%90%D7%99_%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%97%D7%95%D7%91>  
+  Used by: water_disconnection_decision, water_disconnection_warning
+- **עמוד הבית - מי כרמל** (`mei_carmel`, organization, he, last updated: none shown)  
+  <https://www.mei-carmel.co.il/>  
+  Used by: water_disconnection_decision, water_disconnection_warning
+
+### Added in L3 (2026-12-12)
+
+L3 part B (parking ticket, driver's license fee slip, vehicle license fee; notes in
+`docs/research/letters/l3-b.md`). All fetched 2026-12-12. Unreadable: gov.il pages (Cloudflare
+403; read through web.archive.org copies under 12 months old instead, not worked around); the
+Ministry of Transport's fee-table page (the archive copy has no text); Kfar Saba municipality PDFs
+(redirect, not read); no Jerusalem or Haifa parking page found.
+
+- **חוק סדר הדין הפלילי [נוסח משולב], התשמ"ב-1982** (`knesset`, law, he, last updated: page revision 2026-08-25)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A1%D7%93%D7%A8_%D7%94%D7%93%D7%99%D7%9F_%D7%94%D7%A4%D7%9C%D7%99%D7%9C%D7%99>  
+  Used by: municipal_parking_ticket (ss. 228-230)
+- **בקשות בנוגע לדוחות** (`tel_aviv_muni`, official, he, last updated: none shown)  
+  <https://www.tel-aviv.gov.il/About/Pages/CancelReports.aspx>  
+  Used by: municipal_parking_ticket
+- **תשלום דוחות** (`tel_aviv_muni`, official, he, last updated: none shown)  
+  <https://www.tel-aviv.gov.il/Residents/Transportation/Pages/Tickets.aspx>  
+  Used by: municipal_parking_ticket
+- **ערעור על דוח תנועה לתשלום קנס** (`kol_zchut`, kol_zchut, he, last updated: 2026-08-10)  
+  <https://www.kolzchut.org.il/he/%D7%A2%D7%A8%D7%A2%D7%95%D7%A8_%D7%A2%D7%9C_%D7%93%D7%95%D7%97_%D7%AA%D7%A0%D7%95%D7%A2%D7%94_%D7%9C%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%A7%D7%A0%D7%A1>  
+  Used by: municipal_parking_ticket
+- **ביטול דוחות חניה לנהג שהוציא תו חניה אזורי בתל אביב** (`kol_zchut`, kol_zchut, he, last updated: 2026-03-17)  
+  <https://www.kolzchut.org.il/he/%D7%91%D7%99%D7%98%D7%95%D7%9C_%D7%93%D7%95%D7%97%D7%95%D7%AA_%D7%97%D7%A0%D7%99%D7%94_%D7%9C%D7%A0%D7%94%D7%92_%D7%A9%D7%94%D7%95%D7%A6%D7%99%D7%90_%D7%AA%D7%95_%D7%97%D7%A0%D7%99%D7%94_%D7%90%D7%96%D7%95%D7%A8%D7%99_%D7%91%D7%AA%D7%9C_%D7%90%D7%91%D7%99%D7%91>  
+  Used by: municipal_parking_ticket
+- **חידוש רישיון נהיגה** (`gov_transport`, official, he, web.archive.org snapshot 2026-08-31 of <https://www.gov.il/he/service/driving_license_renewal>; the page says updated 2026-07-22)  
+  <https://web.archive.org/web/20260831125133/https://www.gov.il/he/service//driving_license_renewal>  
+  Used by: license_renewal_fee_slip
+- **TemporaryLicenseExample.png** (sample image of the fee slip / temporary license) (`gov_transport`, official, he, last updated: none shown)  
+  <https://www.gov.il/blobFolder/service/obtaining-permanent-driver-license-new/he/TemporaryLicenseExample.png>  
+  Used by: license_renewal_fee_slip
+- **חידוש רישיון נהיגה** (`kol_zchut`, kol_zchut, he, last updated: 2026-10-26)  
+  <https://www.kolzchut.org.il/he/%D7%97%D7%99%D7%93%D7%95%D7%A9_%D7%A8%D7%99%D7%A9%D7%99%D7%95%D7%9F_%D7%A0%D7%94%D7%99%D7%92%D7%94>  
+  Used by: license_renewal_fee_slip
+- **חידוש רישיון רכב** (`gov_transport`, official, he, web.archive.org snapshot 2026-09-22 of <https://www.gov.il/he/service/car_licence_renewal>; the page says updated 2026-08-20)  
+  <https://web.archive.org/web/20260922084947/https://www.gov.il/he/service/car_licence_renewal>  
+  Used by: vehicle_license_fee
+- **תשלום חוב במרכז לגביית קנסות, אגרות והוצאות** (`kol_zchut`, kol_zchut, he, last updated: 2026-07-19)  
+  <https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%97%D7%95%D7%91_%D7%91%D7%9E%D7%A8%D7%9B%D7%96_%D7%9C%D7%92%D7%91%D7%99%D7%99%D7%AA_%D7%A7%D7%A0%D7%A1%D7%95%D7%AA%2C_%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%95%D7%94%D7%95%D7%A6%D7%90%D7%95%D7%AA>  
+  Used by: vehicle_license_fee
+- **החזר אגרת רישוי לרכב** (`kol_zchut`, kol_zchut, he, last updated: 2025-07-23)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%97%D7%96%D7%A8_%D7%90%D7%92%D7%A8%D7%AA_%D7%A8%D7%99%D7%A9%D7%95%D7%99_%D7%9C%D7%A8%D7%9B%D7%91>  
+  Used by: vehicle_license_fee
+
+
+L3 part A (traffic fine notice, option-to-stand-trial ticket, Fines Collection Center demand, traffic
+tribunal decision; notes in `docs/research/letters/l3-a.md`). All fetched 2026-12-12. Also used, listed
+above: the Criminal Procedure Law (ss. 225A-230), Kol Zchut's traffic appeal page and its Fines Center
+payment page. Unreadable: gov.il service pages (traffic fine, traffic tribunal, Fines Collection Center;
+Cloudflare 403); their web.archive.org copies (429, refused as bot traffic; not worked around);
+eca.gov.il and police.gov.il (connection timeout); the Fines Center debtor brochure PDF linked from Kol
+Zchut (404).
+
+- **חוק הפרות תעבורה מינהליות, התשפ״ד–2024** (`knesset`, law, he, last updated: page revision 2026-08-26)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A4%D7%A8%D7%95%D7%AA_%D7%AA%D7%A2%D7%91%D7%95%D7%A8%D7%94_%D7%9E%D7%99%D7%A0%D7%94%D7%9C%D7%99%D7%95%D7%AA>  
+  Used by: traffic_fine_notice, traffic_fine_trial_option, traffic_tribunal_decision
+- **תקנות הפרות תעבורה מינהליות (הודעה על החלטה להטיל קנס), התשפ״ו–2025** (`gov_justice`, law, he, last updated: page revision 2025-10-23)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A4%D7%A8%D7%95%D7%AA_%D7%AA%D7%A2%D7%91%D7%95%D7%A8%D7%94_%D7%9E%D7%99%D7%A0%D7%94%D7%9C%D7%99%D7%95%D7%AA_(%D7%94%D7%95%D7%93%D7%A2%D7%94_%D7%A2%D7%9C_%D7%94%D7%97%D7%9C%D7%98%D7%94_%D7%9C%D7%94%D7%98%D7%99%D7%9C_%D7%A7%D7%A0%D7%A1)>  
+  Used by: traffic_fine_notice (the notice form)
+- **תקנות הפרות תעבורה מינהליות (סדרי הדין והמינהל בבית דין לתעבורה), התשפ״ו–2026** (`gov_justice`, law, he, last updated: page revision 2026-01-07)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%A4%D7%A8%D7%95%D7%AA_%D7%AA%D7%A2%D7%91%D7%95%D7%A8%D7%94_%D7%9E%D7%99%D7%A0%D7%94%D7%9C%D7%99%D7%95%D7%AA_(%D7%A1%D7%93%D7%A8%D7%99_%D7%94%D7%93%D7%99%D7%9F_%D7%95%D7%94%D7%9E%D7%99%D7%A0%D7%94%D7%9C_%D7%91%D7%91%D7%99%D7%AA_%D7%93%D7%99%D7%9F_%D7%9C%D7%AA%D7%A2%D7%91%D7%95%D7%A8%D7%94)>  
+  Used by: traffic_tribunal_decision
+- **חוק העונשין, התשל״ז–1977** (`knesset`, law, he, last updated: page revision 2026-10-13)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%A2%D7%95%D7%A0%D7%A9%D7%99%D7%9F>  
+  Used by: traffic_fine_trial_option (s. 67)
+- **חוק המרכז לגביית קנסות, אגרות והוצאות, התשנ״ה–1995** (`knesset`, law, he, last updated: page revision 2026-10-29)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%9E%D7%A8%D7%9B%D7%96_%D7%9C%D7%92%D7%91%D7%99%D7%99%D7%AA_%D7%A7%D7%A0%D7%A1%D7%95%D7%AA%2C_%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%95%D7%94%D7%95%D7%A6%D7%90%D7%95%D7%AA>  
+  Used by: fines_center_demand
+- **תקנות המרכז לגביית קנסות, אגרות והוצאות, התשנ״ו–1996** (`gov_justice`, law, he, last updated: page revision 2025-05-13)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%9E%D7%A8%D7%9B%D7%96_%D7%9C%D7%92%D7%91%D7%99%D7%99%D7%AA_%D7%A7%D7%A0%D7%A1%D7%95%D7%AA%2C_%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%95%D7%94%D7%95%D7%A6%D7%90%D7%95%D7%AA>  
+  Used by: fines_center_demand (forms 2 and 3)
+- **השגה על החלטת המרכז לגביית קנסות לבקשה (form, version 07.2024)** (`gov_eca`, official, he, last updated: none shown)  
+  <https://www.gov.il/BlobFolder/generalpage/forms-eca-new-format-3/he/Forms_objection-request-fines.pdf>  
+  Used by: fines_center_demand (excludes only)
+- **בקשה לפריסה לתשלומים של חוב במרכז לגביית קנסות, אגרות והוצאות (הסדר חוב)** (`kol_zchut`, kol_zchut, he, last updated: 2026-10-28)  
+  <https://www.kolzchut.org.il/he/%D7%91%D7%A7%D7%A9%D7%94_%D7%9C%D7%A4%D7%A8%D7%99%D7%A1%D7%94_%D7%9C%D7%AA%D7%A9%D7%9C%D7%95%D7%9E%D7%99%D7%9D_%D7%A9%D7%9C_%D7%97%D7%95%D7%91_%D7%91%D7%9E%D7%A8%D7%9B%D7%96_%D7%9C%D7%92%D7%91%D7%99%D7%99%D7%AA_%D7%A7%D7%A0%D7%A1%D7%95%D7%AA%2C_%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%95%D7%94%D7%95%D7%A6%D7%90%D7%95%D7%AA_(%D7%94%D7%A1%D7%93%D7%A8_%D7%97%D7%95%D7%91)>  
+  Used by: fines_center_demand
+- **המרכז לגביית קנסות אגרות והוצאות (גורם ממשל)** (`kol_zchut`, kol_zchut, he, last updated: 2026-05-20)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%9E%D7%A8%D7%9B%D7%96_%D7%9C%D7%92%D7%91%D7%99%D7%99%D7%AA_%D7%A7%D7%A0%D7%A1%D7%95%D7%AA_%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%95%D7%94%D7%95%D7%A6%D7%90%D7%95%D7%AA>  
+  Used by: fines_center_demand
+
+### Added in L4 (2026-12-12)
+
+L4 part A (Execution Office warning, fixed-sum warning, garnishment notice; notes in
+`docs/research/letters/l4-a.md`). All fetched 2026-12-12. Unreadable:
+gov.il Enforcement and Collection Authority guide and procedure pages (Cloudflare 403; not worked
+around; no web.archive.org copy under 12 months old found); Kol Zchut's API (Cloudflare challenge;
+page dates were read from the pages instead).
+
+- **חוק ההוצאה לפועל, תשכ״ז–1967** (`knesset`, law, he, last updated: page revision 2026-10-29)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C>  
+  Used by: execution_warning, execution_warning_fixed_sum, execution_garnishment (ss. 7-7A2, 19, 21-22, 34-48, 81A-81A1)
+- **תקנות ההוצאה לפועל, תש״ם–1979** (`gov_justice`, law, he, last updated: page revision 2026-10-28)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C>  
+  Used by: execution_warning, execution_warning_fixed_sum, execution_garnishment (regs 12-12B, 27, 43, 46, 63, 72-74, 105-109, 109א-109יב; form titles 2, 2A, 11, 12, 14, 15)
+- **טופס לבקשת התנגדות לביצוע שטר או תובענה (טופס 218)** (`gov_eca`, official, he, last updated: none shown)  
+  <https://www.gov.il/BlobFolder/generalpage/eca-digital-forms2/he/Forms_form218.docx>  
+  Used by: execution_warning, execution_warning_fixed_sum
+- **בקשה לביטול / עיכוב / חידוש הליכים והגבלות (טופס 214)** (`gov_eca`, official, he, last updated: none shown)  
+  <https://www.gov.il/BlobFolder/generalpage/eca-digital-forms2/he/Forms_form214.docx>  
+  Used by: execution_garnishment
+- **אזהרה לחייב בהוצאה לפועל** (`kol_zchut`, kol_zchut, he, last updated: 2026-08-31)  
+  <https://www.kolzchut.org.il/he/%D7%90%D7%96%D7%94%D7%A8%D7%94_%D7%9C%D7%97%D7%99%D7%99%D7%91_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C>  
+  Used by: execution_warning, execution_warning_fixed_sum
+- **המצאה (מסירת מסמך רשמי לנמען) במסגרת הליכי הוצאה לפועל** (`kol_zchut`, kol_zchut, he, last updated: 2026-03-22)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%9E%D7%A6%D7%90%D7%94_%28%D7%9E%D7%A1%D7%99%D7%A8%D7%AA_%D7%9E%D7%A1%D7%9E%D7%9A_%D7%A8%D7%A9%D7%9E%D7%99_%D7%9C%D7%A0%D7%9E%D7%A2%D7%9F%29_%D7%91%D7%9E%D7%A1%D7%92%D7%A8%D7%AA_%D7%94%D7%9C%D7%99%D7%9B%D7%99_%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C>  
+  Used by: execution_warning
+- **מדריך לחייב שנפתח נגדו תיק לביצוע פסק דין כספי בהוצאה לפועל** (`kol_zchut`, kol_zchut, he, last updated: 2026-03-30)  
+  <https://www.kolzchut.org.il/he/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_%D7%9C%D7%97%D7%99%D7%99%D7%91_%D7%A9%D7%A0%D7%A4%D7%AA%D7%97_%D7%A0%D7%92%D7%93%D7%95_%D7%AA%D7%99%D7%A7_%D7%9C%D7%91%D7%99%D7%A6%D7%95%D7%A2_%D7%A4%D7%A1%D7%A7_%D7%93%D7%99%D7%9F_%D7%9B%D7%A1%D7%A4%D7%99_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C>  
+  Used by: execution_warning
+- **התנגדות לביצוע שטר בהוצאה לפועל** (`kol_zchut`, kol_zchut, he, last updated: 2026-04-09)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%AA%D7%A0%D7%92%D7%93%D7%95%D7%AA_%D7%9C%D7%91%D7%99%D7%A6%D7%95%D7%A2_%D7%A9%D7%98%D7%A8_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C>  
+  Used by: execution_warning
+- **מדריך לחייב שנפתח נגדו תיק לביצוע שטר או המחאה (צ'ק) בהוצאה לפועל** (`kol_zchut`, kol_zchut, he, last updated: 2026-04-09)  
+  <https://www.kolzchut.org.il/he/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_%D7%9C%D7%97%D7%99%D7%99%D7%91_%D7%A9%D7%A0%D7%A4%D7%AA%D7%97_%D7%A0%D7%92%D7%93%D7%95_%D7%AA%D7%99%D7%A7_%D7%9C%D7%91%D7%99%D7%A6%D7%95%D7%A2_%D7%A9%D7%98%D7%A8_%D7%90%D7%95_%D7%94%D7%9E%D7%97%D7%90%D7%94_%28%D7%A6%27%D7%A7%29_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C>  
+  Used by: execution_warning (LET-30)
+- **התנגדות לתביעה על סכום קצוב בהוצאה לפועל** (`kol_zchut`, kol_zchut, he, last updated: 2026-03-25)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%AA%D7%A0%D7%92%D7%93%D7%95%D7%AA_%D7%9C%D7%AA%D7%91%D7%99%D7%A2%D7%94_%D7%A2%D7%9C_%D7%A1%D7%9B%D7%95%D7%9D_%D7%A7%D7%A6%D7%95%D7%91_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C>  
+  Used by: execution_warning_fixed_sum
+- **מדריך לחייב שנפתח נגדו תיק תביעה על סכום קצוב בהוצאה לפועל** (`kol_zchut`, kol_zchut, he, last updated: 2026-03-24)  
+  <https://www.kolzchut.org.il/he/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_%D7%9C%D7%97%D7%99%D7%99%D7%91_%D7%A9%D7%A0%D7%A4%D7%AA%D7%97_%D7%A0%D7%92%D7%93%D7%95_%D7%AA%D7%99%D7%A7_%D7%AA%D7%91%D7%99%D7%A2%D7%94_%D7%A2%D7%9C_%D7%A1%D7%9B%D7%95%D7%9D_%D7%A7%D7%A6%D7%95%D7%91_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C>  
+  Used by: execution_warning_fixed_sum
+- **מדריך לחייב בהוצאה לפועל שיש עיקולים עליו או על רכושו** (`kol_zchut`, kol_zchut, he, last updated: 2026-04-21)  
+  <https://www.kolzchut.org.il/he/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_%D7%9C%D7%97%D7%99%D7%99%D7%91_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C_%D7%A9%D7%99%D7%A9_%D7%A2%D7%99%D7%A7%D7%95%D7%9C%D7%99%D7%9D_%D7%A2%D7%9C%D7%99%D7%95_%D7%90%D7%95_%D7%A2%D7%9C_%D7%A8%D7%9B%D7%95%D7%A9%D7%95>  
+  Used by: execution_garnishment
+- **בקשה לביטול החלטה או צו של רשם ההוצאה לפועל שניתנו ללא שמיעת הצד הנפגע** (`kol_zchut`, kol_zchut, he, last updated: 2026-04-18)  
+  <https://www.kolzchut.org.il/he/%D7%91%D7%A7%D7%A9%D7%94_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%9C_%D7%94%D7%97%D7%9C%D7%98%D7%94_%D7%90%D7%95_%D7%A6%D7%95_%D7%A9%D7%9C_%D7%A8%D7%A9%D7%9D_%D7%94%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C_%D7%A9%D7%A0%D7%99%D7%AA%D7%A0%D7%95_%D7%9C%D7%9C%D7%90_%D7%A9%D7%9E%D7%99%D7%A2%D7%AA_%D7%94%D7%A6%D7%93_%D7%94%D7%A0%D7%A4%D7%92%D7%A2>  
+  Used by: execution_garnishment
+
+L4 part B (Execution Office restriction warning, bring-in warning, means-investigation summons; the
+Fines Center's installment decision; notes in `docs/research/letters/l4-b.md`). All fetched
+2026-12-12. Also used, listed above: the Execution Law and Regulations (L4 part A), the Fines Center
+law, regulations, objection form and Kol Zchut installment page (L3). Unreadable: gov.il service
+pages for restrictions, means investigation and bring-in orders (Cloudflare 403, also to
+`npm run fetch-rendered`; not worked around; read from web.archive.org copies of 2026-03 instead);
+the gov.il debtors' guide (archive copies only from 2022-2023).
+
+- **חוק שיקים ללא כיסוי, התשמ״א–1981** (`knesset`, law, he, last updated: page revision 2026-09-03)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A9%D7%99%D7%A7%D7%99%D7%9D_%D7%9C%D7%9C%D7%90_%D7%9B%D7%99%D7%A1%D7%95%D7%99>  
+  Used by: execution_restriction_notice (ss. 3-3C, 4; BK-04 merged)
+- **חשבונות מוגבלים ולקוחות מוגבלים** (`boi`, official, he, last updated: 2024-09-09)  
+  <https://boi.org.il/information/bank-paymnts/guide/restricted_accounts>  
+  Used by: execution_restriction_notice
+- **בקשה להטלת הגבלות על חייבים בהוצאה לפועל** (`gov_eca`, official, he, web.archive.org snapshot 2026-03-14 of <https://www.gov.il/he/service/imposition_of_restrictions>)  
+  <https://web.archive.org/web/20260314011435/https://www.gov.il/he/service/imposition_of_restrictions>  
+  Used by: execution_restriction_notice
+- **בקשה לצו הבאה בהוצאה לפועל** (`gov_eca`, official, he, web.archive.org snapshot 2026-03-14 of <https://www.gov.il/he/service/subpoena>)  
+  <https://web.archive.org/web/20260314040551/https://www.gov.il/he/service/subpoena>  
+  Used by: execution_arrest_warning, fines_center_installment_decision (information center number only)
+- **חקירת יכולת כלכלית של חייבים בהוצאה לפועל** (`gov_eca`, official, he, web.archive.org snapshot 2026-03-13 of <https://www.gov.il/he/service/ability_investigation>; the page says updated 2024-11-27; only its contact box is readable)  
+  <https://web.archive.org/web/20260313211805/https://www.gov.il/he/service/ability_investigation>  
+  Used by: execution_means_investigation (contacts)
+- **הגבלת חייב בהוצאה לפועל כלקוח מוגבל מיוחד** (`kol_zchut`, kol_zchut, he, last updated: 2026-04-20)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%92%D7%91%D7%9C%D7%AA_%D7%97%D7%99%D7%99%D7%91_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C_%D7%9B%D7%9C%D7%A7%D7%95%D7%97_%D7%9E%D7%95%D7%92%D7%91%D7%9C_%D7%9E%D7%99%D7%95%D7%97%D7%93>  
+  Used by: execution_restriction_notice
+- **חקירת יכולת של חייב בהוצאה לפועל לפני הטלת הגבלה** (`kol_zchut`, kol_zchut, he, last updated: 2026-03-25)  
+  <https://www.kolzchut.org.il/he/%D7%97%D7%A7%D7%99%D7%A8%D7%AA_%D7%99%D7%9B%D7%95%D7%9C%D7%AA_%D7%A9%D7%9C_%D7%97%D7%99%D7%99%D7%91_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C_%D7%9C%D7%A4%D7%A0%D7%99_%D7%94%D7%98%D7%9C%D7%AA_%D7%94%D7%92%D7%91%D7%9C%D7%94>  
+  Used by: execution_restriction_notice (LET-40)
+- **בקשה לביטול הגבלה שהטיל רשם ההוצאה לפועל** (`kol_zchut`, kol_zchut, he, last updated: 2026-04-23)  
+  <https://www.kolzchut.org.il/he/%D7%91%D7%A7%D7%A9%D7%94_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%9C_%D7%94%D7%92%D7%91%D7%9C%D7%94_%D7%A9%D7%94%D7%98%D7%99%D7%9C_%D7%A8%D7%A9%D7%9D_%D7%94%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C>  
+  Used by: execution_restriction_notice
+- **ערעור על החלטות רשם בהוצאה לפועל** (`kol_zchut`, kol_zchut, he, last updated: 2026-03-26)  
+  <https://www.kolzchut.org.il/he/%D7%A2%D7%A8%D7%A2%D7%95%D7%A8_%D7%A2%D7%9C_%D7%94%D7%97%D7%9C%D7%98%D7%95%D7%AA_%D7%A8%D7%A9%D7%9D_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C>  
+  Used by: execution_restriction_notice, execution_arrest_warning
+- **צו הבאה נגד חייב בהוצאה לפועל** (`kol_zchut`, kol_zchut, he, last updated: 2026-04-13)  
+  <https://www.kolzchut.org.il/he/%D7%A6%D7%95_%D7%94%D7%91%D7%90%D7%94_%D7%A0%D7%92%D7%93_%D7%97%D7%99%D7%99%D7%91_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C>  
+  Used by: execution_arrest_warning, execution_means_investigation (LET-41)
+- **בקשה לביטול צו הבאה של חייב בהוצאה לפועל** (`kol_zchut`, kol_zchut, he, last updated: 2026-04-16)  
+  <https://www.kolzchut.org.il/he/%D7%91%D7%A7%D7%A9%D7%94_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%9C_%D7%A6%D7%95_%D7%94%D7%91%D7%90%D7%94_%D7%A9%D7%9C_%D7%97%D7%99%D7%99%D7%91_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C>  
+  Used by: execution_arrest_warning
+- **חקירת יכולת בהוצאה לפועל** (`kol_zchut`, kol_zchut, he, last updated: 2026-03-23)  
+  <https://www.kolzchut.org.il/he/%D7%97%D7%A7%D7%99%D7%A8%D7%AA_%D7%99%D7%9B%D7%95%D7%9C%D7%AA_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C>  
+  Used by: execution_means_investigation
+- The Fines Center law (ss. 5B, 5C, 7A), its regulations (regs. 16-18), its objection form and Kol
+  Zchut's installment page (all listed under L3) are also used by fines_center_installment_decision
+  (LET-42); the Execution Law and Regulations (listed above under L4 part A) by all three Execution
+  Office entries (ss. 7C, 66A-66D, 67-68, 69יא-69יג, 70-71; regs. 12A, 22A-22C, 110-114A, form
+  titles 5, 20, 22, 29).
+
+
+### Added in L5 (2026-12-13)
+
+L5 part B (small claim, small claims judgment, civil claim, purchase tax and betterment tax
+assessments; notes in `docs/research/letters/l5-b.md`). All fetched 2026-12-13. Unreadable: gov.il
+service pages for small claims, civil claims and form 7013 (Cloudflare 403; not worked around); the
+gov.il small claim form PDF (404); Kol Zchut's API (Cloudflare challenge; pages read as ordinary
+pages through a web fetcher); Wikisource's Courts Law page (API rate limit, not retried).
+
+- **תקנות שיפוט בתביעות קטנות (סדרי דין), תשל״ז–1976** (`gov_justice`, law, he, last updated: page revision 2026-03-09)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%A9%D7%99%D7%A4%D7%95%D7%98_%D7%91%D7%AA%D7%91%D7%99%D7%A2%D7%95%D7%AA_%D7%A7%D7%98%D7%A0%D7%95%D7%AA_(%D7%A1%D7%93%D7%A8%D7%99_%D7%93%D7%99%D7%9F)>  
+  Used by: small_claim_filed, small_claims_judgment (regs 1-16A, schedule form titles)
+- **תקנות סדר הדין האזרחי, התשע״ט–2018** (`gov_justice`, law, he, last updated: page revision 2026-10-09)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%A1%D7%93%D7%A8_%D7%94%D7%93%D7%99%D7%9F_%D7%94%D7%90%D7%96%D7%A8%D7%97%D7%99>  
+  Used by: civil_claim_filed (regs 9-14, 30, 78-81, 129-137, 179; form titles 2, 4A)
+- **חוק מיסוי מקרקעין (שבח ורכישה), התשכ״ג–1963** (`knesset`, law, he, last updated: page revision 2026-09-30)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%9E%D7%99%D7%A1%D7%95%D7%99_%D7%9E%D7%A7%D7%A8%D7%A7%D7%A2%D7%99%D7%9F_(%D7%A9%D7%91%D7%97_%D7%95%D7%A8%D7%9B%D7%99%D7%A9%D7%94)>  
+  Used by: purchase_tax_assessment, betterment_tax_assessment (ss. 9(e), 73, 78-94B; LET-60, LET-61)
+- **כתב הגנה (בית המשפט לתביעות קטנות)** (`gov_courts`, official, he, last updated: none shown)  
+  <https://www.gov.il/BlobFolder/service/statement_of_defense_in_small_claims/he/statement_of_defense_in_small_claims.pdf>  
+  Used by: small_claim_filed, small_claims_judgment (the court's printed name)
+- **שאלות ותשובות - תקנות סדר הדין האזרחי החדשות 1.1.2021** (`gov_courts`, official, he, last updated: none shown)  
+  <https://www.gov.il/BlobFolder/guide/guide_to_civil_procedure_01012021/he/commonqa.pdf>  
+  Used by: civil_claim_filed
+- **נספח א׳: הליך הגישור בבית המשפט לתביעות קטנות** (`gov_courts`, official, he, last updated: none shown)  
+  <https://www.gov.il/BlobFolder/generalpage/mediation_department_appendix/he/attachment1smallclaim.pdf>  
+  Used by: none (a probe letter for small_claims_judgment's markers)
+- **דע זכויותיך וחובותיך – מדריך למוכר/רוכש זכות במקרקעין 2026** (`gov_tax`, official, he, last updated: April 2026, recorded as 2026-04-01)  
+  <https://www.gov.il/BlobFolder/generalpage/guide-for-seller-right-in-land/he/Guides_knowrightinland_2026.pdf>  
+  Used by: purchase_tax_assessment, betterment_tax_assessment (LET-60, LET-61)
+- **הגשת תביעה קטנה** (`kol_zchut`, kol_zchut, he, last updated: 2026-07-01)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%92%D7%A9%D7%AA_%D7%AA%D7%91%D7%99%D7%A2%D7%94_%D7%A7%D7%98%D7%A0%D7%94>  
+  Used by: small_claim_filed, small_claims_judgment, civil_claim_filed (contact only)
+- **שומת מס רכישה** (`kol_zchut`, kol_zchut, he, last updated: 2026-12-06)  
+  <https://www.kolzchut.org.il/he/%D7%A9%D7%95%D7%9E%D7%AA_%D7%9E%D7%A1_%D7%A8%D7%9B%D7%99%D7%A9%D7%94>  
+  Used by: purchase_tax_assessment (LET-61)
+- **שומת מס שבח** (`kol_zchut`, kol_zchut, he, last updated: 2026-12-09)  
+  <https://www.kolzchut.org.il/he/%D7%A9%D7%95%D7%9E%D7%AA_%D7%9E%D7%A1_%D7%A9%D7%91%D7%97>  
+  Used by: betterment_tax_assessment
+
+L5 part A (bank restriction letters under the Checks Without Cover Law; notes in
+`docs/research/letters/l5-a.md`). All fetched 2026-12-13. Unreadable: Kol Zchut pages guessed by
+title (404; no general page on restricted accounts exists).
+
+- **חוק שיקים ללא כיסוי, התשמ״א–1981** (`knesset`, law, he, last updated: page revision 2026-09-03)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A9%D7%99%D7%A7%D7%99%D7%9D_%D7%9C%D7%9C%D7%90_%D7%9B%D7%99%D7%A1%D7%95%D7%99>  
+  Used by: bank_returned_checks_warning, bank_restricted_account_notice, bank_aggravated_restriction_notice
+- **תקנות שיקים ללא כיסוי, התשמ״א–1981** (`gov_justice`, law, he, last updated: page revision 2025-05-13)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%A9%D7%99%D7%A7%D7%99%D7%9D_%D7%9C%D7%9C%D7%90_%D7%9B%D7%99%D7%A1%D7%95%D7%99>  
+  Used by: all three bank entries (regs. 6-13A: warning, bank's notice, Supervisor's notice)
+- **תקנות שיקים ללא כיסוי (סדרי דין), התשמ״ב–1981** (`gov_justice`, law, he, last updated: page revision 2025-12-29)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%A9%D7%99%D7%A7%D7%99%D7%9D_%D7%9C%D7%9C%D7%90_%D7%9B%D7%99%D7%A1%D7%95%D7%99_%28%D7%A1%D7%93%D7%A8%D7%99_%D7%93%D7%99%D7%9F%29>  
+  Used by: all three bank entries (appeal to the Magistrate's Court; LET-50)
+- **תקנות שיקים ללא כיסוי (סייגים לתחולת החוק – שירות חירום), התשמ״ב–1982** (`gov_justice`, law, he, last updated: page revision 2024-07-12)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%A9%D7%99%D7%A7%D7%99%D7%9D_%D7%9C%D7%9C%D7%90_%D7%9B%D7%99%D7%A1%D7%95%D7%99_%28%D7%A1%D7%99%D7%99%D7%92%D7%99%D7%9D_%D7%9C%D7%AA%D7%97%D7%95%D7%9C%D7%AA_%D7%94%D7%97%D7%95%D7%A7_%E2%80%93_%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%97%D7%99%D7%A8%D7%95%D7%9D%29>  
+  Used by: bank_returned_checks_warning, bank_restricted_account_notice (reserve duty)
+- **תקנות שיקים ללא כיסוי (סייגים לתחולת החוק) (מלחמת התקומה) (הוראת שעה), התשפ״ו–2025** (`gov_justice`, law, he, last updated: page revision 2025-11-26)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%A9%D7%99%D7%A7%D7%99%D7%9D_%D7%9C%D7%9C%D7%90_%D7%9B%D7%99%D7%A1%D7%95%D7%99_%28%D7%A1%D7%99%D7%99%D7%92%D7%99%D7%9D_%D7%9C%D7%AA%D7%97%D7%95%D7%9C%D7%AA_%D7%94%D7%97%D7%95%D7%A7%29_%28%D7%9E%D7%9C%D7%97%D7%9E%D7%AA_%D7%94%D7%AA%D7%A7%D7%95%D7%9E%D7%94%29_%28%D7%94%D7%95%D7%A8%D7%90%D7%AA_%D7%A9%D7%A2%D7%94%29>  
+  Used by: bank_returned_checks_warning (the warning's name, s. 4 title only)
+- **כללי שיקים ללא כיסוי, התשנ״ב–1992** (`boi`, law, he, last updated: page revision 2025-05-13)  
+  <https://he.wikisource.org/wiki/%D7%9B%D7%9C%D7%9C%D7%99_%D7%A9%D7%99%D7%A7%D7%99%D7%9D_%D7%9C%D7%9C%D7%90_%D7%9B%D7%99%D7%A1%D7%95%D7%99>  
+  Used by: bank_returned_checks_warning, bank_restricted_account_notice (how a refused check is marked)
+- **המדריך לחשבונות מוגבלים** (`boi`, official, he, last updated: 2024-09-09)  
+  <https://boi.org.il/information/bank-paymnts/guide/restricted_accounts>  
+  Used by: all three bank entries (BOI-RESTRICT in `docs/coverage/letters.md`; LET-50)
+- **חשבונות ולקוחות מוגבלים** (`boi`, official, he, last updated: none shown)  
+  <https://boi.org.il/information/restricted_accounts/>  
+  Used by: all three bank entries (the Restricted Accounts Unit's contact details)
+- **ביטול הגבלת חשבון בגין צ'ק שחזר בשל מצב חירום או מצב מיוחד בעורף** (`kol_zchut`, kol_zchut, he, last updated: revision 2026-07-06)  
+  <https://www.kolzchut.org.il/he/%D7%91%D7%99%D7%98%D7%95%D7%9C_%D7%94%D7%92%D7%91%D7%9C%D7%AA_%D7%97%D7%A9%D7%91%D7%95%D7%9F_%D7%91%D7%92%D7%99%D7%9F_%D7%A6%27%D7%A7_%D7%A9%D7%97%D7%96%D7%A8_%D7%91%D7%A9%D7%9C_%D7%9E%D7%A6%D7%91_%D7%97%D7%99%D7%A8%D7%95%D7%9D_%D7%90%D7%95_%D7%9E%D7%A6%D7%91_%D7%9E%D7%99%D7%95%D7%97%D7%93_%D7%91%D7%A2%D7%95%D7%A8%D7%A3>  
+  Used by: bank_returned_checks_warning, bank_restricted_account_notice (reserve duty)
+
+
+### Added in L6 (2026-12-13)
+
+L6 part A (income tax notice of assessment, covering TX-04 and TX-08; TX-03, TX-05 and TX-11 held
+back; notes in `docs/research/letters/l6-a.md`). All fetched 2026-12-13. Unreadable: the gov.il
+pages for the annual return, form 135 and advance payments (Cloudflare 403, also headless; read from
+web.archive.org copies no older than 12 months); the gov.il guides for opening a business and the
+income tax rights booklet (only copies older than 12 months exist; not used); the form 2216a PDF
+(fetched, but its text is in a font that does not extract).
+
+- **פקודת מס הכנסה [נוסח חדש]** (`knesset`, law, he, last updated: page revision 2026-09-06)  
+  <https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94>  
+  Used by: income_tax_assessment_notice (ss. 131, 145, 149-153, 159A, 160, 175, 183, 184, 188)
+- **חוק מס ערך מוסף, התשל״ו–1975** (`knesset`, law, he, last updated: page revision 2026-07-09)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%9E%D7%A1_%D7%A2%D7%A8%D7%9A_%D7%9E%D7%95%D7%A1%D7%A3>  
+  Used by: none (ss. 67, 76-83, 94-96 read for the held-back VAT row and for the excludes of income_tax_assessment_notice)
+- **תקנות מס הכנסה (קביעת מקדמות על פי מחזור), התשמ״ב–1982** (`gov_finance`, law, he, last updated: none recorded)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_(%D7%A7%D7%91%D7%99%D7%A2%D7%AA_%D7%9E%D7%A7%D7%93%D7%9E%D7%95%D7%AA_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%9E%D7%97%D7%96%D7%95%D7%A8)>  
+  Used by: none (read for the held-back advance-payment booklet row)
+- **דיווח ותשלום - דוח מס שנתי 2025 ליחידים ובעלי עסקים שאינם חברה (טופס 1301)** (`gov_tax`, official, he, web.archive.org copy of 2026-05-17; the page says it was last updated 2026-03-12)  
+  <https://web.archive.org/web/20260517152152/https://www.gov.il/he/service/reporting-and-payment-2025-annual-tax-report-for-individuals>  
+  Used by: income_tax_assessment_notice
+- **בקשה להחזר מס - דו"ח מקוצר למס הכנסה עבור יחידים המבקשים החזר מס (טופס 135)** (`gov_tax`, official, he, web.archive.org copy of 2026-01-14; page last updated 2025-08-04)  
+  <https://web.archive.org/web/20260114184131/https://www.gov.il/he/service/itc135>  
+  Used by: income_tax_assessment_notice
+- **דיווח ותשלום מקדמות מס הכנסה באופן מקוון** (`gov_tax`, official, he, web.archive.org copy of 2026-01-27; page last updated 2024-05-13)  
+  <https://web.archive.org/web/20260127223305/https://www.gov.il/he/service/itc-payment-online-incometax>  
+  Used by: income_tax_assessment_notice (call center number only)
+- **הגשת דו"ח שנתי למס הכנסה** (`kol_zchut`, kol_zchut, he, last updated: 2026-04-26)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%92%D7%A9%D7%AA_%D7%93%D7%95%22%D7%97_%D7%A9%D7%A0%D7%AA%D7%99_%D7%9C%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94>  
+  Used by: income_tax_assessment_notice
+- **החזר מס הכנסה** (`kol_zchut`, kol_zchut, he, last updated: 2026-03-17)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%97%D7%96%D7%A8_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94>  
+  Used by: income_tax_assessment_notice
+- **תשלום מקדמות של עסק עצמאי למס הכנסה** (`kol_zchut`, kol_zchut, he, last updated: 2026-04-29)  
+  <https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%9E%D7%A7%D7%93%D7%9E%D7%95%D7%AA_%D7%A9%D7%9C_%D7%A2%D7%A1%D7%A7_%D7%A2%D7%A6%D7%9E%D7%90%D7%99_%D7%9C%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94>  
+  Used by: none (read for the held-back advance-payment booklet row)
+- **הגשת דו"חות תקופתיים ותשלום מס ערך מוסף** (`kol_zchut`, kol_zchut, he, last updated: 2026-08-23)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%92%D7%A9%D7%AA_%D7%93%D7%95%22%D7%97%D7%95%D7%AA_%D7%AA%D7%A7%D7%95%D7%A4%D7%AA%D7%99%D7%99%D7%9D_%D7%95%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%9E%D7%A1_%D7%A2%D7%A8%D7%9A_%D7%9E%D7%95%D7%A1%D7%A3>  
+  Used by: none (read for the held-back VAT row)
+
+L6 part B (work grant decision and repayment demand; Bituach Leumi garnishment order and its
+cancellation; notes in `docs/research/letters/l6-b.md`). All fetched 2026-12-13. Unreadable: the
+Tax Authority's gov.il work grant service pages (Cloudflare 403 by plain fetch and by
+`fetch-rendered`; one read as a web.archive.org copy, July 2026); the gov.il work grant guides
+(no archive copy within 12 months); Kol Zchut's API (Cloudflare challenge; pages read as ordinary
+pages).
+
+- **חוק להגדלת שיעור ההשתתפות בכוח העבודה ולצמצום פערים חברתיים (מענק עבודה), התשס״ח–2007** (`knesset`, law, he, last updated: page revision 2026-09-09)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%9C%D7%94%D7%92%D7%93%D7%9C%D7%AA_%D7%A9%D7%99%D7%A2%D7%95%D7%A8_%D7%94%D7%94%D7%A9%D7%AA%D7%AA%D7%A4%D7%95%D7%AA_%D7%91%D7%9B%D7%95%D7%97_%D7%94%D7%A2%D7%91%D7%95%D7%93%D7%94_%D7%95%D7%9C%D7%A6%D7%9E%D7%A6%D7%95%D7%9D_%D7%A4%D7%A2%D7%A8%D7%99%D7%9D_%D7%97%D7%91%D7%A8%D7%AA%D7%99%D7%99%D7%9D_(%D7%9E%D7%A2%D7%A0%D7%A7_%D7%A2%D7%91%D7%95%D7%93%D7%94)>  
+  Used by: tax_work_grant_decision, tax_work_grant_repayment_demand (ss. 7, 9-13, 16, 17, 22)
+- **מענק עבודה (מענק הכנסה, מס הכנסה שלילי)** (`kol_zchut`, kol_zchut, he, last updated: 2026-07-06)  
+  <https://www.kolzchut.org.il/he/%D7%9E%D7%A2%D7%A0%D7%A7_%D7%A2%D7%91%D7%95%D7%93%D7%94_(%D7%9E%D7%A2%D7%A0%D7%A7_%D7%94%D7%9B%D7%A0%D7%A1%D7%94,_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_%D7%A9%D7%9C%D7%99%D7%9C%D7%99)>  
+  Used by: tax_work_grant_decision, tax_work_grant_repayment_demand
+- **הגשת בקשה למענק עבודה** (`gov_tax`, official, he, last updated: snapshot 2026-07-16; the page says it was updated 2026-01-06)  
+  <https://web.archive.org/web/20260716074850/https://www.gov.il/he/service/submitting-an-online-claim-for-job-grant> (archived from <https://www.gov.il/he/service/submitting-an-online-claim-for-job-grant>)  
+  Used by: tax_work_grant_decision, tax_work_grant_repayment_demand (decision timing, contacts)
+- **פקודת המסים (גביה)** (`knesset`, law, he, last updated: page revision 2026-09-15)  
+  <https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%94%D7%9E%D7%A1%D7%99%D7%9D_(%D7%92%D7%91%D7%99%D7%94)>  
+  Used by: btl_garnishment_order, tax_work_grant_repayment_demand (ss. 4-5, 7-7D; LET-85)
+- **תקנות המסים (גביה), תשל״ד–1974** (`gov_finance`, law, he, last updated: page revision 2025-05-13)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%9E%D7%A1%D7%99%D7%9D_(%D7%92%D7%91%D7%99%D7%94)>  
+  Used by: btl_garnishment_order (reg. 23 and form 9's title; the forms' text is not on the page)
+- **חוק הביטוח הלאומי [נוסח משולב], התשנ״ה–1995** (`knesset`, law, he, last updated: page revision 2026-11-22)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%94%D7%9C%D7%90%D7%95%D7%9E%D7%99>  
+  Used by: btl_garnishment_order, btl_garnishment_cancelled (ss. 303, 312, 366-368)
+- **ביצוע פעולות אכיפה- עיקולים** (`btl`, official, he, last updated: none shown) — refetched  
+  <https://www.btl.gov.il/Insurance/Achifa/Pages/achifa-misradit.aspx>  
+  Used by: btl_garnishment_order, btl_garnishment_cancelled (LET-85, LET-86)
+- **תשלום חוב לביטוח לאומי** (`kol_zchut`, kol_zchut, he, last updated: 2026-08-06) — refetched  
+  <https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%97%D7%95%D7%91_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99>  
+  Used by: btl_garnishment_order, btl_garnishment_cancelled (LET-86)
+
+### Added in L7 (2026-12-13)
+
+L7 (local authority garnishment AR-10 accepted; AR-05, AR-08, AR-09, HF-01 to HF-03, PA-01, PA-02
+and ID-02 held back; notes in `docs/research/letters/l7.md`). All fetched 2026-12-13. Unreadable:
+the Population Authority's gov.il landing page (Cloudflare 403, also headless; the web.archive.org copy
+of 2026-07-04 is an empty JavaScript shell); the parents.education.gov.il kindergarten registration
+page gave only its menu text by plain fetch (not used).
+
+- **פקודת המסים (גביה)** (`knesset`, law, he, last updated: page revision 2026-09-15) (refetched)  
+  <https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%94%D7%9E%D7%A1%D7%99%D7%9D_(%D7%92%D7%91%D7%99%D7%94)>  
+  Used by: arnona_garnishment_order (ss. 4, 7, 7A, 7B, 12B1; the 2000 proclamation on arnona and local authority charges printed with it)
+- **תקנות המסים (גביה), תשל״ד–1974** (`gov_finance`, law, he, last updated: page revision 2025-05-13) (refetched)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%9E%D7%A1%D7%99%D7%9D_(%D7%92%D7%91%D7%99%D7%94)>  
+  Used by: arnona_garnishment_order (regs. 1, 3, 23, 24; schedule form titles)
+- **האגף לאכיפת הגבייה** (`haifa_muni`, official, he, last updated: none shown) (refetched)  
+  <https://www.haifa.muni.il/resident-service/arnona/collection-enforcement/>  
+  Used by: arnona_garnishment_order
+- **תקנות לימוד חובה וחינוך ממלכתי (רישום)** (`gov_education`, law, he, last updated: page revision 2025-11-30)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%9C%D7%99%D7%9E%D7%95%D7%93_%D7%97%D7%95%D7%91%D7%94_%D7%95%D7%97%D7%99%D7%A0%D7%95%D7%9A_%D7%9E%D7%9E%D7%9C%D7%9B%D7%AA%D7%99_(%D7%A8%D7%99%D7%A9%D7%95%D7%9D)>  
+  Used by: none (regs. 19-24 read for the held-back AR-08 and AR-09)
+- **רישום לגן ילדים** (`kol_zchut`, kol_zchut, he, last updated: 2026-01-01) (refetched)  
+  <https://www.kolzchut.org.il/he/%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%9C%D7%92%D7%9F_%D7%99%D7%9C%D7%93%D7%99%D7%9D>  
+  Used by: none (held-back AR-08 and AR-09)
+- **הפחתה בתקרת התשלום לעולים חדשים עבור שירותי בריאות בקופות החולים** (`kol_zchut`, kol_zchut, he, last updated: 2025-03-02)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%A4%D7%97%D7%AA%D7%94_%D7%91%D7%AA%D7%A7%D7%A8%D7%AA_%D7%94%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%97%D7%93%D7%A9%D7%99%D7%9D_%D7%A2%D7%91%D7%95%D7%A8_%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_%D7%91%D7%A7%D7%95%D7%A4%D7%95%D7%AA_%D7%94%D7%97%D7%95%D7%9C%D7%99%D7%9D>  
+  Used by: none (held-back HF-01: no letter described)
+- **שירותי בריאות נוספים (ביטוח משלים)** (`kol_zchut`, kol_zchut, he, last updated: 2025-03-02)  
+  <https://www.kolzchut.org.il/he/%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_%D7%A0%D7%95%D7%A1%D7%A4%D7%99%D7%9D_(%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9E%D7%A9%D7%9C%D7%99%D7%9D)>  
+  Used by: none (held-back HF-02: a two-month warning before ending membership for non-payment; no title)
+- **חוק שירות ביטחון [נוסח משולב]** (`knesset`, law, he, last updated: page revision 2026-09-27)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%91%D7%98%D7%97%D7%95%D7%9F>  
+  Used by: none (s. 13 read for the held-back ID-02: the order to report gets no title)
+
 ## Dead links
 
 Pages that answered 404, 500, redirected away, or were removed. None of them is used as a source.

@@ -1,0 +1,92 @@
+# Letter TR-01 (docs/coverage/letters.md): the driver's license renewal fee slip. Research notes:
+# docs/research/letters/l3-b.md. Markers come from the Ministry of Transport's sample image of the
+# slip (the temporary license) and its renewal page (web.archive.org copy; gov.il blocks scripts).
+id: license_renewal_fee_slip
+sender: transport_ministry
+title: { en: "Ministry of Transport: driver's license renewal fee slip" }
+hebrew_title: "ספח לתשלום אגרת רישיון נהיגה"
+priority_score: 5
+markers:
+  sender_names: ["משרד התחבורה והבטיחות בדרכים", "משרד התחבורה", "אגף הרישוי", "רשות הרישוי"]
+  # "היתרים והגבלות" is a field printed on the slip; the others are the Ministry's names for it.
+  headings: ["ספח לתשלום אגרת רישיון נהיגה", "ספח לתשלום אגרת רשיון נהיגה", "היתרים והגבלות", "אגרת חידוש רישיון נהיגה", "אגרת חידוש רשיון נהיגה", "חידוש רישיון נהיגה", "חידוש רשיון נהיגה"]
+  supporting: ["בתוקף עד", "הסכום לתשלום", "תחנות הצילום", "רישיון נהיגה זמני", "רשיון נהיגה זמני", "דרגות"]
+  # The medical-exam form sent before some renewals, and the Fines Collection Center's demands.
+  exclude: ["טופס בדיקות רפואיות", "הבדיקות הרפואיות", "המרכז לגביית קנסות", "דרישה לתשלום חוב", "דרישה נוספת לתשלום חוב", "דרישה ראשונה", "דרישה שנייה", "דרישה שניה"]
+meaning:
+  en: "Your driver's license is about to expire, and the Ministry of Transport has sent the slip for paying the renewal fee. It comes by mail about a month before the license expires. Paying the fee renews the license: you don't need a new test. For a private-car license, renewal comes when the two-year 'new driver' period ends, again five years later, and then at age 70; older drivers and some professional license types renew more often."
+action:
+  en: "Pay the renewal fee before your current license expires. You can pay online on the Ministry of Transport's site or in your personal area on the government site, in payment apps, at self-service machines, by phone at *4515, by bank transfer, or at a post office (a post office payment takes about 14 days to show in the Ministry's system). After paying online you get a temporary license by email. If the slip says the Ministry has no photo of you, go to an approved photo station before the permanent license is issued. You don't have to wait for the slip: you can pay as soon as renewal is due."
+deadline:
+  kind: unknown
+  text: { en: "Pay before your current license expires. The expiry date is on your current driver's license." }
+consequences:
+  en: "Driving without a valid license is against the law. According to Kol Zchut, a license that is not renewed for more than two years expires on its own, and if you wait a year or more you may have to pass the theory test again."
+respond:
+  en: "There is nothing to object to on the slip itself. If it didn't arrive about a month before your license expires, call the Ministry of Transport at *4515 (from abroad +972-3-9695678), or go to a licensing office by appointment. Kol Zchut says a licensing office adds a small service charge and that, if the permanent license hasn't arrived 30 days after you paid, you can call 08-9949700."
+contacts:
+  - name: { en: "Ministry of Transport call center" }
+    phone: "*4515"
+  - name: { en: "Ministry of Transport, from abroad" }
+    phone: "+972-3-9695678"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: mot_dl_renewal
+    url: "https://web.archive.org/web/20260831125133/https://www.gov.il/he/service//driving_license_renewal"
+    archived_from: "https://www.gov.il/he/service/driving_license_renewal"
+    title: "חידוש רישיון נהיגה"
+    publisher: gov_transport
+    kind: official
+    language: he
+    last_updated: 2026-08-31
+    fetched: 2026-12-12
+  - id: mot_temp_license_sample
+    url: "https://www.gov.il/blobFolder/service/obtaining-permanent-driver-license-new/he/TemporaryLicenseExample.png"
+    title: "TemporaryLicenseExample (sample image of the fee slip / temporary license)"
+    publisher: gov_transport
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: kz_renew_license
+    url: "https://www.kolzchut.org.il/he/%D7%97%D7%99%D7%93%D7%95%D7%A9_%D7%A8%D7%99%D7%A9%D7%99%D7%95%D7%9F_%D7%A0%D7%94%D7%99%D7%92%D7%94"
+    title: "חידוש רישיון נהיגה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-10-26
+    fetched: 2026-12-12
+fact_sources:
+  sender: [mot_dl_renewal, mot_temp_license_sample]
+  title: [mot_dl_renewal, kz_renew_license]
+  hebrew_title: [mot_dl_renewal, kz_renew_license]
+  markers: [mot_temp_license_sample, mot_dl_renewal]
+  meaning: [mot_dl_renewal, kz_renew_license]
+  action: [mot_dl_renewal, kz_renew_license, mot_temp_license_sample]
+  deadline: [mot_dl_renewal, kz_renew_license]
+  consequences: [mot_dl_renewal, kz_renew_license]
+  respond: [mot_dl_renewal, kz_renew_license]
+  contacts: [mot_dl_renewal, kz_renew_license]
+notes_for_review:
+  - fact: markers
+    issue: "the sample image is cropped: it shows the Ministry's name, 'אגף הרישוי', 'בתוקף עד', 'הסכום לתשלום', 'היתרים והגבלות' and the photo-station line, but no title line. 'ספח לתשלום אגרת רישיון נהיגה' is the Ministry's page's name for the slip, not confirmed as printed. 'בתוקף עד' on the slip may be the temporary license's own validity, not the old license's expiry, so the deadline does not rely on it. The gov.il page is read from a web.archive.org copy (2026-08-31; gov.il blocks automated reads)"
+  - fact: deadline
+    issue: "no fixed number of days: both sources say to pay before the license expires and that the slip comes about a month before; the expiry date is on the current license. Kept as 'not known yet' with the plain rule shown"
+    values:
+      - { value: "slip sent a month before expiry; driving without a valid license is forbidden", source: mot_dl_renewal }
+      - { value: "slip sent about a month before expiry; pay before expiry", source: kz_renew_license }
+  - fact: consequences
+    issue: "automatic expiry after more than two years and the theory test after a year or more are on Kol Zchut only (shown as Kol Zchut's); no law text read (Traffic Regulations not fetched)"
+    values:
+      - { value: "expires on its own after more than two years unrenewed; theory test again after a year or more", source: kz_renew_license }
+  - fact: respond
+    issue: "the licensing-office service charge and the 08-9949700 line for a license that did not arrive are on Kol Zchut only; the Ministry page instead offers changing the delivery and asking about a missing license online"
+    values:
+      - { value: "service charge at a licensing office; call 08-9949700 if no license 30 days after paying", source: kz_renew_license }
+  - fact: meaning
+    issue: "who must renew: the Ministry page (shown) gives renewal at the end of the two-year new-driver period, then for 5 years, then until 70 for private licenses; Kol Zchut says drivers under 70 with a license issued from 2021-10-01 don't renew except at the end of the first license (and mentions a refresher course after 5 years). Not settled; to check against the Traffic Regulations"
+    values:
+      - { value: "new-driver period, then 5 years, then until 70", source: mot_dl_renewal }
+      - { value: "under 70, licenses from 2021-10-01: no renewal after the first", source: kz_renew_license }

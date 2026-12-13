@@ -1,0 +1,103 @@
+# Letter TX-09 (docs/coverage/letters.md): the Tax Authority's decision on a work grant claim (מענק
+# עבודה, "negative income tax"). Research notes: docs/research/letters/l6-b.md. No official sample
+# letter seen: the heading is the law's name for the decision (s. 9 "קביעת זכאות") or Kol Zchut's
+# wording, and the grant's name is required as the topic, so the Tax Authority's other letters don't fit.
+id: tax_work_grant_decision
+sender: tax_authority
+title: { en: "Tax Authority: decision on your work grant claim" }
+hebrew_title: "קביעת זכאות למענק עבודה"
+priority_score: 4
+markers:
+  sender_names: ["רשות המסים", "רשות המסים בישראל", "רשות המיסים", "רשות המיסים בישראל"]
+  headings: ["קביעת זכאות", "קביעת הזכאות", "קביעה על זכאות", "הקביעה על זכאות", "קביעת זכאותך", "קביעה על זכאותך", "הקביעה על זכאותך"]
+  # Only letters about the work grant.
+  topic: ["מענק עבודה", "למענק עבודה", "מענק העבודה", "למענק העבודה", "במענק עבודה"]
+  supporting: ["סכום המענק", "השגה", "הודעת השגה", "בית המשפט המחוזי", "תביעה לקבלת מענק"]
+  # The repayment demand (tax_work_grant_repayment_demand, by the law's terms for the excess) and the
+  # decision on an objection, which quote this decision, are other letters. "A demand for repayment"
+  # alone is not excluded: a decision may say one can follow (the two then tie). Bituach Leumi's
+  # grant for "preferred work" is excluded too (its name contains the words "מענק עבודה"), and an income tax assessment that mentions the grant.
+  exclude: ["סכום היתר", "תשלום ביתר", "החלטה בהשגה", "ההחלטה בהשגה", "החלטת המנהל בהשגה", "החלטה מנומקת בהשגה", "עבודה מועדפת", "הודעת שומה", "הודעת השומה", "השגתך", "בהשגתך", "לצורך קביעת", "להמציא", "נא להמציא", "אישור קבלת", "פקיד התביעות", "פקיד תביעות", "הבטחת הכנסה", "נא להמציא מידע נוסף", "להמציא מידע נוסף", "התביעה תיבדק", "תביעתך תיבדק", "נקודות זיכוי", "נקודות הזיכוי", "לנקודות זיכוי", "לנקודות הזיכוי", "בנקודות זיכוי"]
+  # (L6 review) Objection decisions, requests for documents and claim acknowledgments use the same words.
+meaning:
+  en: "This is the Tax Authority's decision on the work grant you claimed: whether you are entitled to the grant for that tax year, and how much. The work grant is extra money for low-wage employees and self-employed people who meet the conditions. By law the Tax Authority decides within 90 days of your claim, or by July 15 of the year after the tax year, whichever is later; if it asked you for more information, within 180 days of your giving it. If you are entitled, the grant is paid into the bank account you gave in your claim."
+action:
+  en: "Read the decision and check the amount against your income for that year. Write down the day you received it: your time to object counts from then. If you agree, you don't need to do anything. If you disagree, send a written objection in time. The Tax Authority can also correct its own decision within 3 years if new facts come to light or it finds a mistake; you can ask it to."
+deadline:
+  kind: days
+  days: 30
+  counts_from: delivery
+  hard: true
+  text: { en: "If you disagree, object in writing within 30 days of the day you received the decision. The Tax Authority may allow more time if it thinks that is fair." }
+consequences:
+  en: "If you don't object in time, the decision stands, and you can't take it to court later. If you are entitled, the grant is paid into your bank account, in installments (a grant of 950 NIS or less is paid in one payment). Money from a work grant can't be seized for your debts while the Tax Authority still holds it, or for 90 days after it reaches your bank account (except for child or spousal support ordered by a court)."
+respond:
+  en: "Object in a written letter that explains why the decision is wrong, and attach what supports it (for example, payslips). Kol Zchut says to send it to the assessing officer (pkid shuma) for the area where you live. If you ask, the Tax Authority must hear you in person before rejecting your objection. It must send a written, reasoned decision within 90 days of getting your objection, or of getting all the documents it asked for, whichever is later; if it doesn't decide in that time, your objection counts as accepted. If you disagree with the decision on your objection, you can appeal to the District Court for the area where you live."
+contacts:
+  - name: { en: "Tax Authority information center (work grant)" }
+    phone: "*4954"
+  - name: { en: "Tax Authority information center (regular number)" }
+    phone: "02-5656400"
+  - name: { en: "Tax Authority: contact form about the work grant" }
+    url: "https://go.gov.il/MaanakAvoda"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_work_grant
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%9C%D7%94%D7%92%D7%93%D7%9C%D7%AA_%D7%A9%D7%99%D7%A2%D7%95%D7%A8_%D7%94%D7%94%D7%A9%D7%AA%D7%AA%D7%A4%D7%95%D7%AA_%D7%91%D7%9B%D7%95%D7%97_%D7%94%D7%A2%D7%91%D7%95%D7%93%D7%94_%D7%95%D7%9C%D7%A6%D7%9E%D7%A6%D7%95%D7%9D_%D7%A4%D7%A2%D7%A8%D7%99%D7%9D_%D7%97%D7%91%D7%A8%D7%AA%D7%99%D7%99%D7%9D_(%D7%9E%D7%A2%D7%A0%D7%A7_%D7%A2%D7%91%D7%95%D7%93%D7%94)"
+    title: "חוק להגדלת שיעור ההשתתפות בכוח העבודה ולצמצום פערים חברתיים (מענק עבודה), התשס״ח–2007"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-09-09
+    fetched: 2026-12-13
+  - id: kz_work_grant
+    url: "https://www.kolzchut.org.il/he/%D7%9E%D7%A2%D7%A0%D7%A7_%D7%A2%D7%91%D7%95%D7%93%D7%94_(%D7%9E%D7%A2%D7%A0%D7%A7_%D7%94%D7%9B%D7%A0%D7%A1%D7%94,_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_%D7%A9%D7%9C%D7%99%D7%9C%D7%99)"
+    title: "מענק עבודה (מענק הכנסה, מס הכנסה שלילי)"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-07-06
+    fetched: 2026-12-13
+  - id: tax_work_grant_claim
+    # The Tax Authority's service page (web.archive.org copy; gov.il blocks automated reads).
+    url: "https://web.archive.org/web/20260716074850/https://www.gov.il/he/service/submitting-an-online-claim-for-job-grant"
+    archived_from: "https://www.gov.il/he/service/submitting-an-online-claim-for-job-grant"
+    title: "הגשת בקשה למענק עבודה"
+    publisher: gov_tax
+    kind: official
+    language: he
+    last_updated: 2026-07-16
+    fetched: 2026-12-13
+fact_sources:
+  sender: [law_work_grant, kz_work_grant, tax_work_grant_claim]
+  title: [law_work_grant, kz_work_grant]
+  hebrew_title: [law_work_grant, kz_work_grant]
+  markers: [law_work_grant, kz_work_grant]
+  meaning: [law_work_grant, kz_work_grant, tax_work_grant_claim]
+  action: [law_work_grant, kz_work_grant]
+  deadline: [law_work_grant, kz_work_grant]
+  consequences: [law_work_grant, kz_work_grant]
+  respond: [law_work_grant, kz_work_grant]
+  contacts: [tax_work_grant_claim, kz_work_grant]
+notes_for_review:
+  - fact: markers
+    issue: "L6 review 2: the closing line 'לקבלת מידע נוסף' and rights text no longer rule a decision out; tax-credit (נקודות זיכוי) decisions are excluded. A decision that also contains the repayment demand's words is read as the demand, with the decision as a lower alternative."
+  - fact: markers
+    issue: "L6 review: objection decisions, requests for more information and claim acknowledgments are excluded. A heading such as 'הודעה על החלטה בתביעה למענק עבודה' is not a marker (not in an official source)."
+  - fact: markers
+    issue: "no real decision letter or official sample seen. Headings are the law's name for the decision (s. 9 'קביעת זכאות') and Kol Zchut's wording ('הקביעה על זכאותם'); the printed heading is not confirmed. The grant's name is required as the topic. A letter that quotes the decision while deciding an objection, or demanding repayment, is excluded by those letters' own terms (law ss. 10(b), 13(a))"
+    values:
+      - { value: "the director determines entitlement and amount (s. 9, 'קביעת זכאות')", source: law_work_grant }
+      - { value: "objection to 'the determination of entitlement to the grant'", source: kz_work_grant }
+  - fact: respond
+    issue: "single source: sending the objection to the assessing officer for the area where you live is only on Kol Zchut (the law says the objection goes to the director). The 'hear you in person' rule and the 3-year correction (ss. 9(b), 10(c)) are in the law only"
+    values:
+      - { value: "file the objection with the assessing officer in your area of residence", source: kz_work_grant }
+  - fact: consequences
+    issue: "that an unobjected decision can't be appealed is an inference from the law (s. 11 allows an appeal only from the decision on an objection); no source says it in words. The 180 days after more information (s. 9(a1)(1)) and the single payment for a grant of 950 NIS or less (s. 12(3a)) rest on the law text alone (single source)."
+  - fact: contacts
+    issue: "02-5656400 and the contact-form link are on the Tax Authority's page only (archived copy, July 2026); *4954 is also on Kol Zchut"
+    values:
+      - { value: "02-5656400; go.gov.il/MaanakAvoda", source: tax_work_grant_claim }

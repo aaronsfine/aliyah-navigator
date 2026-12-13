@@ -312,6 +312,8 @@ async function flow(vp: { width: number; height: number }): Promise<void> {
     "Back returns to the checklist",
   );
 
+  await letterFlow(page, vp);
+
   await page.reload();
   check((await page.locator(`section[aria-labelledby=sec-missed] [id="${ids[1]}"]`).count()) === 1, "progress is kept after a reload");
 
@@ -326,6 +328,102 @@ async function flow(vp: { width: number; height: number }): Promise<void> {
   check(foreign.length === 0, `no requests to other sites${foreign.length ? `: ${foreign.join(", ")}` : ""}`);
   check(errors.length === 0, `no errors in the page${errors.length ? `: ${errors.join("; ")}` : ""}`);
   await context.close();
+}
+
+/**
+ * L-app: "Explain a letter", behind the ?letters=1 flag (owner decision 2026-12-13). Without the flag
+ * there is no button and #letter shows nothing of it. With it, a pasted (fictional) arnona bill gets
+ * candidates first ("This looks like ..."), no explanation until the reader picks; the picked type is
+ * explained from the catalog, adds its deadline to the checklist, and only the type and dates are
+ * stored; "None of these" gives the honest no-match card. On the desktop size, a photo is read by the
+ * bundled OCR (worker, engine and Hebrew model all from this site: the foreign-request check covers it).
+ */
+async function letterFlow(page: Page, vp: { width: number; height: number }): Promise<void> {
+  const fitsWidth = () => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
+  const body = () => page.textContent("body").then((t) => t ?? "");
+  await page.evaluate(() => { location.hash = ""; });
+  await page.locator(".checklist.home").waitFor();
+  check((await page.locator("[data-action=open-letter]").count()) === 0, "without ?letters=1 there is no Explain a letter button");
+  await page.evaluate(() => { location.hash = "#letter"; });
+  await page.locator(".checklist.home").waitFor();
+  check((await page.locator(".letter-view").count()) === 0, "without ?letters=1, #letter does not open the letter screen");
+  await page.goto(`${url}?letters=1`);
+  await page.locator(".checklist.home").waitFor();
+  await page.click("[data-action=open-letter]");
+  await page.locator(".letter-view h1").waitFor();
+  check(new URL(page.url()).hash === "#letter", "Explain a letter opens from Next up (#letter)");
+  check(/stays on this device/.test(await page.locator(".letter-privacy").textContent() ?? ""), "the letter screen says the letter stays on the device");
+  await axe(page, "the letter screen");
+  const secret = "פלונית בדיקה";
+  await page.fill("#letter-text", `TEST - מכתב בדיקה, לא אמיתי\nעיריית בדיקה\nהודעת תשלום ארנונה כללית\nלכבוד ${secret}\nסכום לתשלום: בדיקה`);
+  await page.click("#letter-form button[type=submit]");
+  await page.locator("#letter-candidates-title").waitFor();
+  const lead = (await page.locator("#letter-candidates-title").textContent()) ?? "";
+  check(/^This looks like:/.test(lead) && /arnona/i.test(lead), `a pasted arnona bill is offered as a candidate first (${lead})`);
+  check(await page.evaluate(() => document.activeElement?.id === "letter-candidates-title"), "focus moves to the candidates heading");
+  check((await page.locator(".letter-card").count()) === 0 && (await page.locator(".letter-add").count()) === 0, "no explanation or deadline before the reader picks a type");
+  const cands = await page.locator(".candidate").count();
+  check(cands >= 1 && cands <= 3 && (await page.locator(".letter-candidates [data-action=letter-choose][data-id=none]").count()) === 1, `at most 3 candidates and a None of these button (${cands})`);
+  check(await fitsWidth(), "the candidates fit the screen width");
+  await axe(page, "the letter candidates");
+  await page.click(".candidate.lead [data-action=letter-choose]");
+  await page.locator("#letter-card-title").waitFor();
+  check((await page.locator("#letter-card-title").textContent())?.includes("arnona") ?? false, `the chosen type is explained (${await page.locator("#letter-card-title").textContent()})`);
+  check(/You chose this type/.test(await page.locator(".letter-card").textContent() ?? "") && (await page.locator(".letter-card .match-info").count()) === 1, "the card says the reader chose it and what fit");
+  check(await fitsWidth(), "the letter card fits the screen width");
+  const small = await smallTargets(page);
+  check(small.length === 0, `letter screen: every control is at least 44px tall${small.length ? `: ${small.join("; ")}` : ""}`);
+  await axe(page, "the letter explanation");
+  const from = page.locator(".letter-add input[name=from]");
+  await from.fill((await from.getAttribute("max"))!);
+  await page.click(".letter-add button[type=submit]");
+  await page.locator(".added").waitFor();
+  check(/last day to respond/.test((await page.locator(".added").textContent()) ?? ""), "Add to my checklist gives the last day to respond");
+  check(await page.evaluate(() => document.activeElement?.classList.contains("added") ?? false), "focus moves to the Added confirmation");
+  const stored = await page.evaluate(() => Object.values(localStorage).join(" "));
+  check(stored.includes("arnona_bill") && !stored.includes(secret) && !stored.includes("הודעת"), "only the letter type and dates are stored, never the text");
+  await page.click("[data-action=letter-choose][data-id=none]");
+  await page.locator("#letter-none-title").waitFor();
+  check(/won't guess/.test(await body()), "None of these gives the honest no-match card");
+  await page.click(".letter-view .back-link");
+  await page.locator(".checklist.home").waitFor();
+  const row = page.locator(".saved-letters .letter-row");
+  check((await row.count()) === 1 && /arnona/i.test((await row.textContent()) ?? ""), "the added letter is on Next up");
+  await page.goto(url);
+  await page.locator(".checklist.home").waitFor();
+  check((await page.locator(".saved-letters").count()) === 0, "without the flag, saved letters are not shown");
+  await page.goto(`${url}?letters=1`);
+  await page.locator(".checklist.home").waitFor();
+  check((await row.count()) === 1, "a saved letter is kept when the site is opened without the flag");
+  await axe(page, "Next up with a saved letter");
+  await row.locator("[data-action=letter-remove]").click();
+  check((await page.locator(".saved-letters").count()) === 0, "Remove takes the letter off the checklist");
+
+  if (vp.width < 1000) {
+    await page.goto(url);
+    await page.locator(".checklist.home").waitFor();
+    return;
+  }
+  // OCR: a picture of a short Hebrew line, drawn in the page. The exact text isn't checked (that
+  // depends on the model); the reader must finish and fill the box, with no outside requests.
+  await page.click("[data-action=open-letter]");
+  await page.locator(".letter-view h1").waitFor();
+  const png = await page.evaluate(() => {
+    const c = document.createElement("canvas");
+    c.width = 900; c.height = 200;
+    const g = c.getContext("2d")!;
+    g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+    g.fillStyle = "#000"; g.font = "48px sans-serif"; g.direction = "rtl"; g.textAlign = "right";
+    g.fillText("הודעת תשלום ארנונה", 860, 110);
+    return c.toDataURL("image/png").split(",")[1]!;
+  });
+  await page.setInputFiles("#letter-photo", { name: "letter.png", mimeType: "image/png", buffer: Buffer.from(png, "base64") });
+  await page.waitForFunction(() => /Done\.|couldn't read/.test(document.querySelector(".ocr-status")?.textContent ?? ""), null, { timeout: 120_000 });
+  const status = (await page.locator(".ocr-status").textContent()) ?? "";
+  const read = await page.locator("#letter-text").inputValue();
+  check(status.startsWith("Done") && read.trim().length > 0, `a photo is read on the device (${read.trim().slice(0, 40)})`);
+  await page.goto(url);
+  await page.locator(".checklist.home").waitFor();
 }
 
 /**

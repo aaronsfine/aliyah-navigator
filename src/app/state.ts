@@ -5,6 +5,7 @@
 import { validateAnswers } from "../content/answers";
 import type { Answers, Question, Task } from "../content/types";
 import { buildChecklist, InvalidAnswersError } from "../engine";
+import { isIsoDate } from "../letters/deadline";
 
 export const STORAGE_KEY = "aliyah-navigator";
 export const STATE_VERSION = 1;
@@ -29,7 +30,29 @@ export interface AppState {
   currentQuestion: string | null;
   /** True once the questionnaire has been finished at least once. */
   finished: boolean;
+  /**
+   * Letters added from "Explain a letter" (L-app): only the letter type and dates, never the
+   * letter's text or photo. Optional so states saved before L-app still load.
+   */
+  letters?: SavedLetter[];
 }
+
+/** A letter on the checklist: its catalog type and the dates the reader gave. */
+export interface SavedLetter {
+  /** Unique within the state. */
+  key: string;
+  /** The catalog id (content/letters). */
+  letter: string;
+  /** The date the deadline counts from, as the reader confirmed it (for "days" deadlines). */
+  from: string | null;
+  /** A deadline the reader typed from the letter (for other deadlines). */
+  due: string | null;
+  /** The day the reader marked it done. */
+  done: string | null;
+}
+
+/** At most this many saved letters (older ones are dropped when reading stored data). */
+export const MAX_LETTERS = 50;
 
 export const emptyState = (): AppState => ({
   version: STATE_VERSION,
@@ -38,12 +61,13 @@ export const emptyState = (): AppState => ({
   review: {},
   currentQuestion: null,
   finished: false,
+  letters: [],
 });
 
 const isObj = (x: unknown): x is Record<string, unknown> => typeof x === "object" && x !== null && !Array.isArray(x);
 
 /** Reads stored JSON into a valid state for the current content. Bad or foreign data gives an empty state. */
-export function parseState(json: string | null, content: { questions: Question[]; tasks: Task[] }, today: string): AppState {
+export function parseState(json: string | null, content: { questions: Question[]; tasks: Task[]; letters?: { id: string }[] }, today: string): AppState {
   if (!json) return emptyState();
   let data: unknown;
   try {
@@ -70,6 +94,7 @@ export function parseState(json: string | null, content: { questions: Question[]
   }
   if (typeof data.currentQuestion === "string" && qids.has(data.currentQuestion)) state.currentQuestion = data.currentQuestion;
   state.finished = data.finished === true;
+  state.letters = parseLetters(data.letters, new Set((content.letters ?? []).map((l) => l.id)));
 
   // Completion ids and dates: let the engine decide what is valid, and drop the rest.
   try {
@@ -84,7 +109,43 @@ export function parseState(json: string | null, content: { questions: Question[]
   return state;
 }
 
+/** Saved letters that still fit the catalog: known type, real dates, unique keys. */
+function parseLetters(data: unknown, known: Set<string>): SavedLetter[] {
+  if (!Array.isArray(data)) return [];
+  const out: SavedLetter[] = [];
+  const keys = new Set<string>();
+  for (const x of data.slice(-MAX_LETTERS)) {
+    if (!isObj(x) || typeof x.key !== "string" || !/^[a-z0-9-]{1,40}$/.test(x.key) || keys.has(x.key)) continue;
+    if (typeof x.letter !== "string" || !known.has(x.letter)) continue;
+    const date = (v: unknown) => (isIsoDate(v) ? v : null);
+    keys.add(x.key);
+    out.push({ key: x.key, letter: x.letter, from: date(x.from), due: date(x.due), done: date(x.done) });
+  }
+  return out;
+}
+
 export const serializeState = (s: AppState): string => JSON.stringify(s);
+
+/** A new key for a saved letter, not used in the state yet. */
+export function newLetterKey(s: AppState, today: string): string {
+  const used = new Set((s.letters ?? []).map((l) => l.key));
+  for (let n = 1; ; n++) {
+    const key = `l${today.replace(/-/g, "")}-${n}`;
+    if (!used.has(key)) return key;
+  }
+}
+
+export function addLetter(s: AppState, saved: SavedLetter): AppState {
+  return { ...s, letters: [...(s.letters ?? []), saved].slice(-MAX_LETTERS) };
+}
+
+export function removeLetter(s: AppState, key: string): AppState {
+  return { ...s, letters: (s.letters ?? []).filter((l) => l.key !== key) };
+}
+
+export function setLetterDone(s: AppState, key: string, done: string | null): AppState {
+  return { ...s, letters: (s.letters ?? []).map((l) => (l.key === key ? { ...l, done } : l)) };
+}
 
 // State changes (pure: each returns a new state).
 

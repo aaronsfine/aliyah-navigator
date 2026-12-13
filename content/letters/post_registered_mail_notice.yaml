@@ -1,0 +1,92 @@
+# L2 (IP-01). Research notes: docs/research/letters/l2-b.md. No sample notice seen (Israel Post's
+# site blocks automated reading); the heading is the term the Postal Law defines (s.56A).
+id: post_registered_mail_notice
+sender: israel_post
+title: { en: "Israel Post: notice that a registered item is waiting for you" }
+hebrew_title: "הודעת דואר רשום"
+priority_score: 6
+markers:
+  # Only the name the Postal Law uses; "דואר ישראל" is on Kol Zchut only (see notes).
+  sender_names: ["חברת דואר לישראל"]
+  headings: ["הודעת דואר רשום"]
+  supporting: ["דבר דואר רשום", "חזקת מסירה", "מדינת ישראל"]
+  # A notice about a parcel that owes import taxes is a different letter (not in the catalog yet).
+  exclude: ["מכס", "מסי יבוא"]
+meaning:
+  en: "Someone sent you a registered item, and the mail carrier could not hand it to you against your signature at your address. This notice invites you to come and collect it. By law, the notice must clearly show who sent the item: a government office, the police, a court or another state body appears as the State of Israel (מדינת ישראל), without an address. It must also say whether, under some law, the item may count as delivered to you even if you don't collect it."
+action:
+  en: "Look at the sender's name on the notice. Collect the item at the place and within the time the notice gives. If the sender is the State of Israel or another official body, treat it as urgent: it may be a demand, an order or a court document with its own deadline."
+deadline:
+  kind: unknown
+consequences:
+  en: "Not collecting the item does not always stop it from counting. When the notice says that a presumption of delivery may apply, a law can treat the item as delivered even if you never pick it up. For example, an IDF call-up order mailed by registered mail to your registered address counts as received 72 hours after it was mailed, and refusing to accept an Execution Office document counts as if it had been handed to you. Time limits in the letter can then start without you knowing what it says."
+respond:
+  en: "There is nothing to answer on the notice itself. If you can't collect the item in time, contact the sender named on the notice and ask what they sent you."
+contacts:
+  - name: { en: "Israel Post website" }
+    url: "https://www.israelpost.co.il/"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_postal
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%93%D7%95%D7%90%D7%A8"
+    title: "חוק הדואר, התשמ\"ו-1986"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-10-29
+    fetched: 2026-12-12
+  - id: law_defence_service
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%91%D7%98%D7%97%D7%95%D7%9F"
+    title: "חוק שירות בטחון [נוסח משולב], התשמ\"ו-1986"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-09-27
+    fetched: 2026-12-12
+  - id: kz_service_execution
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%9E%D7%A6%D7%90%D7%94_(%D7%9E%D7%A1%D7%99%D7%A8%D7%AA_%D7%9E%D7%A1%D7%9E%D7%9A_%D7%A8%D7%A9%D7%9E%D7%99_%D7%9C%D7%A0%D7%9E%D7%A2%D7%9F)_%D7%91%D7%9E%D7%A1%D7%92%D7%A8%D7%AA_%D7%94%D7%9C%D7%99%D7%9B%D7%99_%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C"
+    title: "המצאה (מסירת מסמך רשמי לנמען) במסגרת הליכי הוצאה לפועל"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-03-22
+    fetched: 2026-12-12
+  - id: kz_personal_import
+    url: "https://www.kolzchut.org.il/he/%D7%96%D7%9B%D7%95%D7%AA%D7%95%D7%9F_%D7%91%D7%A0%D7%95%D7%A9%D7%90_%D7%99%D7%91%D7%95%D7%90_%D7%90%D7%99%D7%A9%D7%99_(%D7%97%D7%91%D7%99%D7%9C%D7%95%D7%AA_%D7%9E%D7%97%D7%95%22%D7%9C)"
+    title: "זכותון בנושא יבוא אישי (חבילות מחו\"ל)"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-11-09
+    fetched: 2026-12-12
+fact_sources:
+  sender: [law_postal, kz_service_execution]
+  title: [law_postal]
+  hebrew_title: [law_postal]
+  markers: [law_postal, kz_service_execution, kz_personal_import]
+  meaning: [law_postal]
+  action: [law_postal]
+  consequences: [law_postal, law_defence_service, kz_service_execution]
+  respond: [law_postal]
+  contacts: [kz_personal_import]
+notes_for_review:
+  - fact: markers
+    issue: "no sample notice seen; israelpost.co.il answered 403 (blocked page) and was not worked around. 'הודעת דואר רשום' is the Postal Law's term (s.56A(d)); whether Israel Post prints it as the heading is not confirmed. The law names the company 'חברת דואר לישראל'; 'דואר ישראל' is the name Kol Zchut uses (not an official source), so it is not a marker (L2 review): a notice that prints only that name matches with low confidence and the reader picks the type. Other postal licensees can also deliver registered mail under the law; their names are not covered"
+    values:
+      - { value: "a registered-mail notice invites the addressee to collect an item that could not be delivered against signature", source: law_postal }
+  - fact: deadline
+    issue: "no fetched source gives how long Israel Post keeps a registered item or what happens when the time ends; the reader is told to follow the time on the notice"
+  - fact: action
+    issue: "where and how to collect (branch, ID needed) is not in any fetched source: Israel Post's pages were blocked. The action only points to the notice"
+  - fact: consequences
+    issue: "the Execution Office example rests on Kol Zchut; the law gives the 72-hour rule for IDF orders (s.55(e)(2)) and the notice's 'presumption of delivery' line (s.56A(a)(3)). That time limits may start unseen is our reading of these rules"
+    values:
+      - { value: "refusing to accept an Execution Office document counts as full delivery", source: kz_service_execution }
+  - fact: respond
+    issue: "contacting the sender is our advice, not a sourced step"
+  - fact: contacts
+    issue: "the Israel Post home page could not be read (403); Kol Zchut links to an Israel Post page on its domain. No Israel Post phone number was found in a fetched source"
+    values:
+      - { value: "doar.israelpost.co.il (linked for fees)", source: kz_personal_import }

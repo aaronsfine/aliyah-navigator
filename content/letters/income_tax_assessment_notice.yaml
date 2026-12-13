@@ -1,0 +1,132 @@
+# Letters TX-04 and TX-08 (docs/coverage/letters.md): the income tax notice of assessment, sent after
+# an annual return (form 1301) or a refund request (form 135), or to someone who did not file. TX-08
+# ("refund decision") is the same letter: the Tax Authority's form 135 page says a notice of assessment
+# is sent after the request. Research notes: docs/research/letters/l6-a.md. Markers: the Income Tax
+# Ordinance's name for the notice (s. 149 "הודעת שומה", s. 183) and what s. 149 says it must state
+# (taxable income); the Tax Authority's form 1301 and 135 pages (web.archive.org copies). VAT and real
+# estate tax assessments, which are also called notices of assessment, are ruled out by their own words.
+id: income_tax_assessment_notice
+sender: tax_authority
+title: { en: "Tax Authority: income tax notice of assessment (tax to pay or a refund)" }
+hebrew_title: "הודעת שומה"
+priority_score: 5
+markers:
+  sender_names: ["פקיד השומה", "פקיד שומה", "רשות המסים", "רשות המסים בישראל", "רשות המיסים"]
+  headings: ["הודעת שומה", "הודעת השומה"]
+  # What s. 149 says the notice states (taxable income), the s. 145 self-assessment, and the
+  # Tax Authority's "calculation of the tax": VAT and real estate notices don't speak of taxable income.
+  topic: ["הכנסה חייבת", "ההכנסה החייבת", "הכנסתו החייבת", "שומה עצמית", "חישוב המס"]
+  supporting: ["שנת המס", "פקודת מס הכנסה", "השגה", "הודעת השגה", "סעיף 150", "סעיף 149", "יתרת המס", "החזר מס", "מיטב שפיטתו", "מיטב השפיטה", "סכום המס"]
+  # The outcome of an objection (s. 152: an agreed amended notice or the officer's order), VAT
+  # assessments (VAT Law s. 77) and real estate tax assessments are other letters; so are Bituach
+  # Leumi, accountants' and lawyers' letters that quote the notice (probe; more forms after the
+  # header-rule review, 2026-12-13).
+  exclude: ["החלטה בהשגה", "ההחלטה בהשגה", "צו לפי סעיף 152", "הודעת שומה מתוקנת", "מס ערך מוסף", "מס תשומות", "מיסוי מקרקעין", "מנהל מיסוי מקרקעין", "מס שבח", "מס רכישה", "המוסד לביטוח לאומי", "משרד רואי חשבון", "משרד עורכי דין", "יועצי מס", "יועץ מס", "יועצת מס", "רו\"ח", "רואה חשבון", "רואת חשבון", "לקוח יקר", "לקוחה יקרה", "מע\"מ", "מס עסקאות", "דוח תקופתי", "הדוח התקופתי", "השגתך", "בהשגתך", "צו עיקול", "פקיד הגבייה", "פקיד גבייה", "קביעת מקדמות", "פנקס מקדמות", "הודעה על קיזוז", "קוזז כנגד", "התראה לפני נקיטת הליכי גבייה", "התראה לפני הליכי גבייה", "צו שומה לפי סעיף 152", "עורך דין", "עורכת דין", "עורכי דין", "בא כוחך", "באת כוחך", "בשמך", "מרשי", "מרשתי", "מרשנו", "לקוחנו", "לקוחותינו", "מקרקעין", "מסוי מקרקעין", "מס השבח", "מס הרכישה", "בהשגה", "החלטת פקיד השומה", "לקוחתנו", "ללקוחתנו", "ללקוחנו", "מרשתנו", "ממרשתנו", "ממרשנו", "רואי חשבון", "בא כוח", "באת כוח", "באי כוח", "בכ הנישום"]
+meaning:
+  en: "This is the income tax office's notice of assessment (hodaat shuma) for one tax year. It is sent after you file an annual return (form 1301) or a refund request (form 135), and it lists your income, the tax worked out on it, and your rights if you disagree. It shows either tax you still owe or a refund. A return you filed counts as your own assessment; within four years after the end of the year you filed it, the assessing officer may check it and set your income by best judgment if there is reason to think it is wrong. If you did not file a return, the officer may also assess you by best judgment."
+action:
+  en: "Check the income and the tax against your return and your documents (Form 106, bank and pension statements). If it shows a refund, the money goes to the bank account you gave the Tax Authority. If it shows tax to pay, pay within 15 days of receiving the notice. If you disagree, file an objection within 30 days (see below). You can also print the notice from your personal area on the Tax Authority's website."
+deadline:
+  kind: days
+  days: 15
+  counts_from: delivery
+  hard: true
+  text: { en: "If the notice shows tax to pay, pay it within 15 days of receiving it (the notice also prints the last date for payment). If you disagree with the assessment, file an objection within 30 days of receiving the notice. If it shows only a refund, nothing is due." }
+consequences:
+  en: "Tax not paid on time has interest and index-linking added. If you don't object within 30 days, the assessment stands; the assessing officer may allow a late objection only if you show you could not file in time, for example because you were abroad or ill."
+respond:
+  en: "To object, write to the assessing officer within 30 days of receiving the notice, and explain exactly why you disagree. Someone other than the person who made the assessment decides it, and the office may ask you for documents or to come in. If you reach an agreement, the assessment is corrected; if not, the officer issues a written order, which you can appeal to the District Court. If the officer does not decide within the time the law sets, the objection is treated as accepted; the time is longer for people assessed without having filed a return, so check it with the assessing office. If you were assessed because you did not file a return, only filing the return counts as an objection. While you object, pay the part of the tax you don't dispute within the 15 days. Refunds: after an annual return the law sets 90 days from filing, or July 31 of the next year if later; after a refund request, within a year of the assessment or two years after the end of the tax year, whichever is later. Refunds are paid with index-linking and 4% interest a year."
+contacts:
+  - name: { en: "The assessing office (pkid shuma) named on the notice" }
+  - name: { en: "Israel Tax Authority call center" }
+    phone: "*4954"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_income_tax
+    url: "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94"
+    title: "פקודת מס הכנסה [נוסח חדש]"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-09-06
+    fetched: 2026-12-13
+  - id: itc_annual_report_page
+    # Tax Authority service page for the 2025 annual return (form 1301); gov.il blocks automated reads.
+    url: "https://web.archive.org/web/20260517152152/https://www.gov.il/he/service/reporting-and-payment-2025-annual-tax-report-for-individuals"
+    archived_from: "https://www.gov.il/he/service/reporting-and-payment-2025-annual-tax-report-for-individuals"
+    title: "דיווח ותשלום - דוח מס שנתי 2025 ליחידים ובעלי עסקים שאינם חברה (טופס 1301)"
+    publisher: gov_tax
+    kind: official
+    language: he
+    last_updated: 2026-05-17
+    fetched: 2026-12-13
+  - id: itc_135_page
+    # Tax Authority service page for the refund request (form 135); gov.il blocks automated reads.
+    url: "https://web.archive.org/web/20260114184131/https://www.gov.il/he/service/itc135"
+    archived_from: "https://www.gov.il/he/service/itc135"
+    title: "בקשה להחזר מס - דו\"ח מקוצר למס הכנסה עבור יחידים המבקשים החזר מס (טופס 135)"
+    publisher: gov_tax
+    kind: official
+    language: he
+    last_updated: 2026-01-14
+    fetched: 2026-12-13
+  - id: itc_advance_payment_page
+    # Tax Authority service page, used only for its call center number; gov.il blocks automated reads.
+    url: "https://web.archive.org/web/20260127223305/https://www.gov.il/he/service/itc-payment-online-incometax"
+    archived_from: "https://www.gov.il/he/service/itc-payment-online-incometax"
+    title: "דיווח ותשלום מקדמות מס הכנסה באופן מקוון"
+    publisher: gov_tax
+    kind: official
+    language: he
+    last_updated: 2026-01-27
+    fetched: 2026-12-13
+  - id: kz_annual_report
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%92%D7%A9%D7%AA_%D7%93%D7%95%22%D7%97_%D7%A9%D7%A0%D7%AA%D7%99_%D7%9C%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94"
+    title: "הגשת דו\"ח שנתי למס הכנסה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-04-26
+    fetched: 2026-12-13
+  - id: kz_tax_refund
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%97%D7%96%D7%A8_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94"
+    title: "החזר מס הכנסה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-03-17
+    fetched: 2026-12-13
+fact_sources:
+  sender: [law_income_tax, itc_annual_report_page]
+  title: [law_income_tax, itc_annual_report_page, itc_135_page]
+  hebrew_title: [law_income_tax, itc_annual_report_page]
+  markers: [law_income_tax, itc_annual_report_page, itc_135_page]
+  meaning: [law_income_tax, itc_annual_report_page, itc_135_page, kz_annual_report]
+  action: [law_income_tax, itc_annual_report_page, itc_135_page]
+  deadline: [law_income_tax, itc_annual_report_page]
+  consequences: [law_income_tax, itc_annual_report_page]
+  respond: [law_income_tax, kz_tax_refund, kz_annual_report]
+  contacts: [kz_annual_report, itc_advance_payment_page]
+notes_for_review:
+  - fact: markers
+    issue: "L6 review 2: 'מס הכנסה' is no longer a sender (letters quoting the notice name it); lawyers' and representatives' letters are excluded. Known misses: a notice that lists an allowance paid by 'המוסד לביטוח לאומי', or contains the word 'רוח', matches nothing; a lawyer's letter signed only with the abbreviation for lawyer that names the assessing officer may still be read as the notice."
+  - fact: markers
+    issue: "L6 review: excludes for VAT (מע\"מ), objection outcomes, collection, garnishment, offsets, advance-payment notices and professionals' letters. Known misses: a notice that names the reader's representative as רו\"ח or יועץ מס, or that has no taxable-income wording, matches nothing."
+  - fact: markers
+    issue: "no real notice seen and no sample published. 'הודעת שומה' is the Ordinance's name (ss. 145(a)(1), 149, 183) and the Tax Authority's (form 1301 and 135 pages). It is generic: VAT (VAT Law s. 77(c)) and real estate tax notices use it too, so the topic requires what s. 149 says the notice states (taxable income), the self-assessment term (s. 145) or the 1301 page's 'חישוב המס', and VAT and real estate words are excluded. The objection outcome (s. 152: an agreed amended notice, 'הודעת שומה מתוקנת' in s. 184, or the officer's order under s. 152(b)) is excluded by those names; an amended notice after a corrected return may also be headed that way and then gets no answer. Letters that quote the notice are kept out only by names on their letterhead (Bituach Leumi's name, 'משרד רואי חשבון', 'משרד עורכי דין', the accountant's title 'רו\"ח' and 'יועץ מס'): a notice that names its representative that way gets no answer, and a professional's letter without those words, or any other letter that names the notice and taxable income with a Tax Authority name, is read as the notice (probe in the research note). The sender names are the Ordinance's ('פקיד השומה') and the Tax Authority's; 'מס הכנסה' is broad and relies on the topic."
+  - fact: deadline
+    issue: "the 30 days to object (s. 150(a), from delivery of the notice) is law only: no Kol Zchut page on income tax objections exists (search), and the Tax Authority's objection pages found are for real estate tax. The 15 days to pay (s. 183) is the law and the form 1301 page, which adds 'at the latest by the date printed on the notice'."
+    values:
+      - { value: "object within 30 days of delivery", source: law_income_tax }
+  - fact: consequences
+    issue: "interest and index-linking on late payment: the form 1301 page and s. 187 (not quoted in full). That the assessment stands without an objection is our reading of s. 150; the extension grounds are s. 150(a). Collection steps (offsetting refunds, garnishment, liens) are on Kol Zchut's advance-payment page only and are not shown."
+  - fact: respond
+    issue: "objection, decision, order, appeal and the deemed acceptance are law (ss. 150-153, 150A, 151, 152(c)); the non-filer rule is s. 150(b); paying the undisputed part is s. 183. The appeal period to the District Court is in court procedure regulations that were not read (Wikisource title guessed wrongly), so no number of days is shown. Refund timing and the 4% interest: ss. 159A, 160 and Kol Zchut's refund page agree."
+  - fact: meaning
+    issue: "'sent after a form 135 request' is the Tax Authority's 135 page (a notice of assessment is sent to the address in the Population Registry once the request is complete). The four-year check and best-judgment assessment are s. 145(a)(2), with Kol Zchut's annual return page agreeing; assessment of a non-filer is s. 145(b)."
+  - fact: action
+    issue: "checking the figures against the return and documents is our advice. The personal-area copy is the 135 page only (one publisher)."
+  - fact: contacts
+    issue: "*4954 is on Kol Zchut's annual return and VAT pages and on the Tax Authority's advance payment page (a 2026-01-27 copy, page last updated 2024-05-13); no source says this line handles assessment questions."

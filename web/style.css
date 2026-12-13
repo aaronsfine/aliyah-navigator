@@ -189,3 +189,30 @@ fieldset.option-group { border: 0; margin: var(--space-3) 0 0; padding: 0; }
 fieldset.option-group > legend { font-weight: 600; padding: 0; margin-bottom: var(--space-1); }
 .options.grouped .search input { width: 100%; max-width: 24rem; }
 .options.grouped [hidden] { display: none; }
+
+/* ---- Explain a letter (L-app) ---- */
+.letter-privacy { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space-3); }
+.letter-form { display: grid; gap: var(--space-2); margin-block: var(--space-4); }
+.letter-form textarea { width: 100%; box-sizing: border-box; font: inherit; padding: var(--space-2); border: 1px solid var(--border); border-radius: var(--radius-small); background: var(--card); color: var(--text); }
+.letter-form .buttons { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.visually-hidden-file { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.file-button { display: inline-flex; align-items: center; justify-content: center; min-height: var(--touch); padding: 0 var(--space-4); border: 1px solid var(--accent); border-radius: var(--pill); color: var(--accent); background: var(--card); cursor: pointer; justify-self: start; }
+.visually-hidden-file:focus-visible + * , .file-button:has(+ .visually-hidden-file:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.letter-card, .letter-none { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space-4); margin-block: var(--space-4); }
+.letter-card h3, .letter-none h3 { margin-block: var(--space-3) var(--space-1); font-size: 1rem; }
+.match-info { color: var(--secondary); }
+.letter-add { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
+.letter-add input[type="date"] { min-height: var(--touch); font: inherit; justify-self: start; }
+.added { color: var(--done); font-weight: 600; }
+.choose-list { list-style: none; padding: 0; display: grid; gap: var(--space-1); }
+.choose-list .meta { margin-inline-start: var(--space-2); }
+.letter-chooser summary { min-height: var(--touch); display: flex; align-items: center; cursor: pointer; color: var(--accent); }
+.saved-letters { margin-block: var(--space-5); }
+.saved-letters .items { list-style: none; padding: 0; }
+.letter-row.done .row-title { color: var(--secondary); text-decoration: line-through; }
+.letter-others { margin-top: var(--space-4); }
+.candidate-list { list-style: none; padding: 0; display: grid; gap: var(--space-3); margin-block: var(--space-3); }
+.candidate { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space-4); }
+.candidate .row-title { margin: 0; font-size: 1rem; }
+.candidate.lead { border-width: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -26,21 +26,29 @@ function listYaml(dir: string): string[] {
   return out;
 }
 
+function readAll(contentDir: string, sub: string, problems: LoadProblem[]): ContentFile[] {
+  return listYaml(join(contentDir, sub)).flatMap((full) => {
+    const file = relative(contentDir, full).replace(/\\/g, "/");
+    try {
+      return [{ file, data: parse(readFileSync(full, "utf8")) }];
+    } catch (e) {
+      problems.push({ file, message: `YAML parse error: ${(e as Error).message}` });
+      return [];
+    }
+  });
+}
+
 export function loadContent(contentDir: string): { bundle: ContentBundle; problems: LoadProblem[] } {
   const problems: LoadProblem[] = [];
-  const read = (sub: string): ContentFile[] =>
-    listYaml(join(contentDir, sub)).flatMap((full) => {
-      const file = relative(contentDir, full).replace(/\\/g, "/");
-      try {
-        return [{ file, data: parse(readFileSync(full, "utf8")) }];
-      } catch (e) {
-        problems.push({ file, message: `YAML parse error: ${(e as Error).message}` });
-        return [];
-      }
-    });
-
+  const read = (sub: string) => readAll(contentDir, sub, problems);
   return {
     bundle: { questions: read("questions"), tasks: read("tasks"), documents: read("documents") },
     problems,
   };
+}
+
+/** content/letters/*.yaml: the letter catalog ("Explain this letter"), validated separately. */
+export function loadLetters(contentDir: string): { files: ContentFile[]; problems: LoadProblem[] } {
+  const problems: LoadProblem[] = [];
+  return { files: readAll(contentDir, "letters", problems), problems };
 }

@@ -1,0 +1,156 @@
+# Letters EX-01 and EX-02 (docs/coverage/letters.md): the Execution Office's warning (azhara) that a
+# collection file was opened, on a court judgment or on a check or promissory note. Research notes:
+# docs/research/letters/l4-a.md. One entry for both: the regulations print both on the same form
+# (form 2, regs 12(a) and 105), so no marker can tell them apart. The fixed-sum warning (form 2A)
+# is its own entry.
+id: execution_warning
+sender: enforcement_authority
+title: { en: "Execution Office: warning that a collection file was opened against you" }
+hebrew_title: "אזהרה (תיק הוצאה לפועל)"
+priority_score: 5
+markers:
+  sender_names: ["לשכת ההוצאה לפועל", "רשות האכיפה והגבייה", "רשות האכיפה והגביה", "מערכת ההוצאה לפועל", "רשם ההוצאה לפועל", "מנהל לשכת ההוצאה לפועל"]
+  headings: ["אזהרה"]
+  # The form's one-word title is generic: the letter must also be about a judgment, a check or note,
+  # or the debt the law calls החוב הפסוק.
+  topic: ["החוב הפסוק", "פסק הדין", "פסק דין", "לביצוע שטר", "ביצוע שטר", "חקירת יכולת", "לחקירת יכולת", "צו תשלומים", "לצו תשלומים", "צו התשלומים"]
+  supporting: ["תיק הוצאה לפועל", "מספר תיק", "שובר", "שובר תשלום", "המצאת האזהרה", "פרעתי", "התנגדות", "בקשת ביצוע", "הזוכה"]
+  # Other Execution Office letters that may mention the warning: the fixed-sum warning (form 2A),
+  # garnishment notices (forms 11, 12, 14, 15; the seizure report), and the headings of the
+  # restriction notice, the means-investigation summons and the bring-in and arrest warnings
+  # (forms 5, 20, 22, 29).
+  exclude:
+    # The Fines Collection Center shares the Authority's letterhead.
+    - "המרכז לגביית קנסות"
+    - "המרכז לגביית קנסות אגרות והוצאות"
+    - "אזהרה בתיק לביצוע תביעה על סכום קצוב"
+    - "הודעה בדבר עיקול נכס שהעברתו טעונה רישום"
+    - "צו עיקול מקרקעין"
+    - "צו עיקול על כלל נכסי החייב"
+    - "עיקול על נכס מסוים שבידי צד שלישי"
+    - "עיקול על נכס מסויים שבידי צד שלישי"
+    - "התראה על הטלת הגבלה"
+    - "התראה על הטלת הגבלות"
+    - "התראה בדבר הגבלה"
+    - "התראה בדבר הבאה"
+    - "התראה בדבר מאסר"
+    # The file type of form 2A, in case its long heading is misread.
+    - "סכום קצוב"
+    - "תביעה על סכום קצוב"
+meaning:
+  en: "A creditor has opened a collection file against you at the Execution Office (hotza'ah lapoal), the state office that enforces court judgments and some other debts. This warning is the first official letter in the file. It is sent when the file rests on a court judgment, or on a check or promissory note that was not paid: the law lets a check or note be enforced like a judgment. The warning names the office and the file number, and comes with a copy of the judgment, check or note, a payment slip, and often a payment schedule. In most cases no collection step may be taken until the warning has been delivered to you and its period has passed. It usually comes by registered mail; refusing to accept it can count as receiving it."
+action:
+  en: "Check which office and file it is, and that the debt is yours. Write down the day the warning reached you: the periods count from delivery. Then, within the period in the warning, choose one: pay the whole debt with the attached slip (a file paid through the office closes by itself within a few days); or, if you can't pay at once, ask the registrar for a payment order (installments), with a statement of your finances backed by documents and a signed waiver of confidentiality; or go to a means investigation at any Execution Office you choose, during its public hours."
+deadline:
+  kind: days
+  days: 20
+  counts_from: delivery
+  hard: true
+  text: { en: "Within 20 days of the day the warning was delivered to you: pay, or ask for a payment order. You have 21 days to go to a means investigation, and 30 days to object if the file is for a check or promissory note. If the warning gives other periods, follow the warning." }
+consequences:
+  en: "When the period ends, the creditor can ask the office for collection steps, such as a garnishment (lien) on your bank account, salary, car or other property. If you neither pay nor go to a means investigation, you can be treated as a debtor who evades payment: the registrar can then order information about you from other bodies, place restrictions on you (for example on leaving the country), list you in the register of evading debtors, or order that you be brought in or arrested. Interest and the creditor's legal fees keep adding to the debt; paying early saves them."
+respond:
+  en: "You can't argue with the judgment itself at the Execution Office: an appeal, or a request to cancel a judgment given without your defense, goes to the court that gave it. If you already paid all or part of the debt, file an 'I paid' claim with your proof; filed within 21 days, it also spares you the means investigation while it is pending. If the file is for a check or note and you dispute it (for example, you never got what the check paid for, the signature is forged, or it was only a security check), file an objection with a sworn statement within 30 days of delivery, on the Authority's objection form (form 218), in the Execution Office personal area online, by email, fax or mail to the office, or in person by appointment. An objection filed in time stops collection and sends the dispute to court; a late one must also ask for more time and for a stay. One Kol Zchut guide gives 30 days to ask for a payment order in a check file; the law gives 20 unless the warning says otherwise, so we show 20."
+contacts:
+  - name: { en: "Enforcement and Collection Authority information line (Execution Office)" }
+    phone: "*35592"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_execution
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C"
+    title: "חוק ההוצאה לפועל, תשכ״ז–1967"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-10-29
+    fetched: 2026-12-12
+  - id: regs_execution
+    # Regulations of the Minister of Justice (form titles in the first schedule), on Hebrew Wikisource.
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C"
+    title: "תקנות ההוצאה לפועל, תש״ם–1979"
+    publisher: gov_justice
+    kind: law
+    language: he
+    last_updated: 2026-10-28
+    fetched: 2026-12-12
+  - id: eca_form_218
+    # The Authority's objection form for check and fixed-sum files, with its explanation page.
+    url: "https://www.gov.il/BlobFolder/generalpage/eca-digital-forms2/he/Forms_form218.docx"
+    title: "טופס לבקשת התנגדות לביצוע שטר או תובענה (טופס 218)"
+    publisher: gov_eca
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: kz_azhara
+    url: "https://www.kolzchut.org.il/he/%D7%90%D7%96%D7%94%D7%A8%D7%94_%D7%9C%D7%97%D7%99%D7%99%D7%91_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C"
+    title: "אזהרה לחייב בהוצאה לפועל"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-08-31
+    fetched: 2026-12-12
+  - id: kz_service
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%9E%D7%A6%D7%90%D7%94_%28%D7%9E%D7%A1%D7%99%D7%A8%D7%AA_%D7%9E%D7%A1%D7%9E%D7%9A_%D7%A8%D7%A9%D7%9E%D7%99_%D7%9C%D7%A0%D7%9E%D7%A2%D7%9F%29_%D7%91%D7%9E%D7%A1%D7%92%D7%A8%D7%AA_%D7%94%D7%9C%D7%99%D7%9B%D7%99_%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C"
+    title: "המצאה (מסירת מסמך רשמי לנמען) במסגרת הליכי הוצאה לפועל"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-03-22
+    fetched: 2026-12-12
+  - id: kz_ex_judgment
+    url: "https://www.kolzchut.org.il/he/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_%D7%9C%D7%97%D7%99%D7%99%D7%91_%D7%A9%D7%A0%D7%A4%D7%AA%D7%97_%D7%A0%D7%92%D7%93%D7%95_%D7%AA%D7%99%D7%A7_%D7%9C%D7%91%D7%99%D7%A6%D7%95%D7%A2_%D7%A4%D7%A1%D7%A7_%D7%93%D7%99%D7%9F_%D7%9B%D7%A1%D7%A4%D7%99_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C"
+    title: "מדריך לחייב שנפתח נגדו תיק לביצוע פסק דין כספי בהוצאה לפועל"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-03-30
+    fetched: 2026-12-12
+  - id: kz_ex_note
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%AA%D7%A0%D7%92%D7%93%D7%95%D7%AA_%D7%9C%D7%91%D7%99%D7%A6%D7%95%D7%A2_%D7%A9%D7%98%D7%A8_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C"
+    title: "התנגדות לביצוע שטר בהוצאה לפועל"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-04-09
+    fetched: 2026-12-12
+  - id: kz_note_guide
+    url: "https://www.kolzchut.org.il/he/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_%D7%9C%D7%97%D7%99%D7%99%D7%91_%D7%A9%D7%A0%D7%A4%D7%AA%D7%97_%D7%A0%D7%92%D7%93%D7%95_%D7%AA%D7%99%D7%A7_%D7%9C%D7%91%D7%99%D7%A6%D7%95%D7%A2_%D7%A9%D7%98%D7%A8_%D7%90%D7%95_%D7%94%D7%9E%D7%97%D7%90%D7%94_%28%D7%A6%27%D7%A7%29_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C"
+    title: "מדריך לחייב שנפתח נגדו תיק לביצוע שטר או המחאה (צ'ק) בהוצאה לפועל"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-04-09
+    fetched: 2026-12-12
+fact_sources:
+  sender: [law_execution, kz_azhara]
+  title: [law_execution, regs_execution]
+  hebrew_title: [regs_execution]
+  markers: [regs_execution, law_execution, eca_form_218, kz_azhara]
+  meaning: [law_execution, regs_execution, kz_azhara, kz_service]
+  action: [law_execution, regs_execution, kz_ex_judgment]
+  deadline: [law_execution, regs_execution, eca_form_218, kz_azhara, kz_service, kz_ex_note]
+  consequences: [law_execution, kz_azhara, kz_ex_judgment, kz_ex_note]
+  respond: [law_execution, regs_execution, eca_form_218, kz_ex_judgment, kz_ex_note, kz_note_guide]
+  contacts: [eca_form_218, kz_ex_note]
+notes_for_review:
+  - fact: markers
+    issue: "L4 review: excludes are now only other forms' full titles (form 2A, garnishment forms 11-15, forms 5, 22, 29) plus the fixed-sum file type. A warning may say a garnishment notice (הודעת עיקול) or a means summons (הזמנה לחקירה) can follow, so those words are not excluded: such a warning can also fit those entries, and the app then lets the reader pick when they fit equally well."
+  - fact: markers
+    issue: "no real warning seen. The heading is the title of form 2 in the regulations' first schedule (reg. 12(a)); the form's text is not on Wikisource, so the printed wording is not confirmed. The one-word heading is narrowed by a topic group (words the law says the warning must carry: the judgment debt, the means investigation, a payment order; or a note file). Judgment files and check or note files get the same form (regs 12(a) and 105), so EX-01 and EX-02 are one entry. The sender line is the law's name for the office; the Authority's own form 218 prints 'לשכת ההוצאה לפועל' and 'רשות האכיפה והגביה'. Excludes are other letters' headings (form titles) only, not instruction text"
+  - fact: action
+    issue: "that a file paid through the office closes by itself within a few days is from Kol Zchut only (the judgment-file guide)"
+  - fact: consequences
+    issue: "the list of steps against a debtor who evades payment is the law's (s. 7(a1)); garnishments and the exit restriction as examples, and interest and legal fees growing, are from Kol Zchut only"
+  - fact: respond
+    issue: "the grounds for objecting to a check (no consideration, forgery, security check) and that a judgment is challenged only in the court that gave it are from Kol Zchut only (two pages, one publisher). The appeal period to the court is not given: Kol Zchut gives 60 days, but the court rules were not read"
+  - fact: deadline
+    issue: "LET-30: for check and note files, Kol Zchut's guide gives 30 days to ask for a payment order and to claim 'I paid'; the law gives 20 days for a payment order request (s. 7A(a)) and the regulations 21 days for the 'I paid' claim (reg. 12A(e)(3)), unless the warning sets another period. The 30-day period in the regulations (reg. 109יב) is only for fixed-sum files"
+    values:
+      - { value: "20 days to ask for a payment order, unless the warning sets another period", source: law_execution }
+      - { value: "30 days in check and note files", source: kz_note_guide }
+    resolved: true
+    rule: law_wins
+    shown_in: respond

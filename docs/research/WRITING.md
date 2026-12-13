@@ -21,7 +21,7 @@ consistently:
 | Ministry of Construction and Housing | `gov_housing` | official |
 | Other gov.il bodies | `gov_<short name>` | official |
 | National Insurance Institute (btl.gov.il) | `btl` | official |
-| Jerusalem / Tel Aviv-Yafo municipality | `jerusalem_muni` / `tel_aviv_muni` | official |
+| Jerusalem / Tel Aviv-Yafo / Haifa municipality | `jerusalem_muni` / `tel_aviv_muni` / `haifa_muni` | official |
 | Kol Zchut | `kol_zchut` | kol_zchut |
 | Clalit / Maccabi / Meuhedet / Leumit | `clalit` / `maccabi` / `meuhedet` / `leumit` | organization |
 | Nefesh B'Nefesh | `nbn` | organization |
@@ -31,6 +31,14 @@ consistently:
 | Easy Aliyah | `easy_aliyah` | organization |
 | Magen David Adom | `mda` | organization |
 | Home Front Command (IDF) | `home_front_command` | official |
+| IDF (recruitment site, mitgaisim) | `idf` | official |
+| Water Authority (rules it issues) | `gov_water` | law (rules) / official |
+| Ministry of Finance (regulations it issues, e.g. income tax withholding) | `gov_finance` | law |
+| Mei Carmel (Haifa-area water company) | `mei_carmel` | organization |
+| Ministry of Justice (regulations it issues, e.g. traffic-fine and Fines Collection Center rules) | `gov_justice` | law |
+| Enforcement and Collection Authority (incl. the Fines Collection Center; its forms and pages) | `gov_eca` | official |
+| Bank of Israel (its directives: law; its guides and pages: official) | `boi` | law / official |
+| Courts Administration / Judicial Authority (its forms, guides and pages; not judgments) | `gov_courts` | official |
 
 Note: a law hosted on Nevo and the same law on the Knesset site are one publisher (`knesset`).
 Kol Zchut summarising a law is a different publisher from the law itself.

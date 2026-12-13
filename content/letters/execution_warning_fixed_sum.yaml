@@ -1,0 +1,115 @@
+# Letter EX-03 (docs/coverage/letters.md): the Execution Office's warning on a claim for a fixed sum
+# filed directly at the office (tvi'a al skhum katzuv). Research notes: docs/research/letters/l4-a.md.
+# The heading is the title of form 2A in the Execution Regulations (reg. 12(a), reg. 109ו).
+id: execution_warning_fixed_sum
+sender: enforcement_authority
+title: { en: "Execution Office: warning on a fixed-sum claim filed against you" }
+hebrew_title: "אזהרה בתיק לביצוע תביעה על סכום קצוב"
+priority_score: 5
+markers:
+  sender_names: ["לשכת ההוצאה לפועל", "רשות האכיפה והגבייה", "רשות האכיפה והגביה", "מערכת ההוצאה לפועל", "רשם ההוצאה לפועל", "מנהל לשכת ההוצאה לפועל"]
+  headings: ["אזהרה בתיק לביצוע תביעה על סכום קצוב"]
+  # Not "סכום קצוב" (part of the heading itself) or the means-investigation words (later letters
+  # quote them): only words of this warning's own reply (L4 review).
+  supporting: ["התנגדות", "תובענה", "כתב התביעה", "תצהיר", "שובר"]
+  # Later Execution Office letters in a fixed-sum file have their own headings (restriction notice,
+  # means-investigation summons, bring-in and arrest warnings: forms 5, 20, 22, 29; garnishments).
+  exclude:
+    - "המרכז לגביית קנסות"
+    - "המרכז לגביית קנסות אגרות והוצאות"
+    - "התראה על הטלת הגבלה"
+    - "התראה על הטלת הגבלות"
+    - "התראה בדבר הגבלה"
+    - "התראה בדבר הבאה"
+    - "התראה בדבר מאסר"
+    - "הודעה בדבר עיקול נכס שהעברתו טעונה רישום"
+    - "צו עיקול מקרקעין"
+    - "צו עיקול על כלל נכסי החייב"
+meaning:
+  en: "A creditor has filed a claim against you directly at the Execution Office (hotza'ah lapoal), without going to court first. The law allows this for a clear sum of money, up to 75,000 shekels on the day it was filed, owed under a contract or written undertaking that has written proof, or under an express provision of law. Before filing, the creditor had to send you its own notice of this plan by registered mail, at least 30 days and no more than a year earlier. This warning is the office's first letter in the file and comes with a copy of the claim and the documents behind it. If you don't object in time, the claim is enforced like a court judgment."
+action:
+  en: "Read the claim and the documents with it, and write down the day the warning reached you. If you agree that you owe the sum, pay it with the attached slip, or, within 30 days of delivery, ask the registrar for a payment order (installments) or go to a means investigation at an Execution Office. If you dispute all or part of it, object within 30 days (see How to respond)."
+deadline:
+  kind: days
+  days: 30
+  counts_from: delivery
+  hard: true
+  text: { en: "Within 30 days of the day the warning was delivered to you: object, pay, ask for a payment order, or go to a means investigation." }
+consequences:
+  en: "If you don't object within 30 days, the claim can be enforced like a judgment: the creditor can ask for collection steps such as a garnishment (lien) on your bank account, salary or car, and for restrictions such as a ban on leaving the country. If you neither pay nor go to a means investigation, you can be treated as a debtor who evades payment, with restrictions, listing in the register of evading debtors, or orders to bring you in or arrest you. An objection filed late does not stop collection by itself."
+respond:
+  en: "File an objection with a sworn statement (signed before a lawyer or an authorized court or Execution Office employee) and copies of the documents you rely on, within 30 days of delivery. You can object to part of the sum or to all of it: on the merits (for example, the contract was canceled or you already paid), or because the claim isn't a fixed-sum claim (for example, it was over 75,000 shekels when filed, or the amount can't be worked out by simple arithmetic). Use the Authority's objection form (form 218): in the Execution Office personal area online, by email, fax or mail to the office running the file, or in person by appointment at that office or at the office next to the court that would hear the claim. An objection filed in time stops collection, and the claim goes to court. After 30 days, add a request for more time and a separate request to stop the proceedings."
+contacts:
+  - name: { en: "Enforcement and Collection Authority information line (Execution Office)" }
+    phone: "*35592"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_execution
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C"
+    title: "חוק ההוצאה לפועל, תשכ״ז–1967"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-10-29
+    fetched: 2026-12-12
+  - id: regs_execution
+    # Regulations of the Minister of Justice (form titles in the first schedule), on Hebrew Wikisource.
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C"
+    title: "תקנות ההוצאה לפועל, תש״ם–1979"
+    publisher: gov_justice
+    kind: law
+    language: he
+    last_updated: 2026-10-28
+    fetched: 2026-12-12
+  - id: eca_form_218
+    url: "https://www.gov.il/BlobFolder/generalpage/eca-digital-forms2/he/Forms_form218.docx"
+    title: "טופס לבקשת התנגדות לביצוע שטר או תובענה (טופס 218)"
+    publisher: gov_eca
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-12
+  - id: kz_azhara
+    url: "https://www.kolzchut.org.il/he/%D7%90%D7%96%D7%94%D7%A8%D7%94_%D7%9C%D7%97%D7%99%D7%99%D7%91_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C"
+    title: "אזהרה לחייב בהוצאה לפועל"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-08-31
+    fetched: 2026-12-12
+  - id: kz_ex_fixed
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%AA%D7%A0%D7%92%D7%93%D7%95%D7%AA_%D7%9C%D7%AA%D7%91%D7%99%D7%A2%D7%94_%D7%A2%D7%9C_%D7%A1%D7%9B%D7%95%D7%9D_%D7%A7%D7%A6%D7%95%D7%91_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C"
+    title: "התנגדות לתביעה על סכום קצוב בהוצאה לפועל"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-03-25
+    fetched: 2026-12-12
+  - id: kz_fixed_guide
+    url: "https://www.kolzchut.org.il/he/%D7%9E%D7%93%D7%A8%D7%99%D7%9A_%D7%9C%D7%97%D7%99%D7%99%D7%91_%D7%A9%D7%A0%D7%A4%D7%AA%D7%97_%D7%A0%D7%92%D7%93%D7%95_%D7%AA%D7%99%D7%A7_%D7%AA%D7%91%D7%99%D7%A2%D7%94_%D7%A2%D7%9C_%D7%A1%D7%9B%D7%95%D7%9D_%D7%A7%D7%A6%D7%95%D7%91_%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%94_%D7%9C%D7%A4%D7%95%D7%A2%D7%9C"
+    title: "מדריך לחייב שנפתח נגדו תיק תביעה על סכום קצוב בהוצאה לפועל"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-03-24
+    fetched: 2026-12-12
+fact_sources:
+  sender: [law_execution, kz_azhara]
+  title: [law_execution, regs_execution]
+  hebrew_title: [regs_execution]
+  markers: [regs_execution, eca_form_218, kz_ex_fixed]
+  meaning: [law_execution, regs_execution, kz_ex_fixed]
+  action: [law_execution, regs_execution, kz_fixed_guide]
+  deadline: [law_execution, regs_execution, eca_form_218, kz_azhara, kz_ex_fixed]
+  consequences: [law_execution, kz_ex_fixed]
+  respond: [law_execution, regs_execution, eca_form_218, kz_ex_fixed]
+  contacts: [eca_form_218, kz_ex_fixed]
+notes_for_review:
+  - fact: markers
+    issue: "no real warning seen. The heading is the title of form 2A in the regulations' first schedule (regs 12(a), 109ו); the form's text is not on Wikisource, so the printed wording is not confirmed. The Authority's own forms call these files 'תובענה' (form 218); a warning printed with only that word would not match. Excludes are the headings of later letters in the file (form titles), not instruction text"
+  - fact: consequences
+    issue: "enforcement like a judgment after the period is the law's (s. 81A1(a), (e)); garnishments and the exit ban as examples, and that a late objection does not stop collection, are from Kol Zchut and the Authority's form 218 (late objection only). The list of steps against an evading debtor is the law's (s. 7(a1))"
+  - fact: respond
+    issue: "the grounds for objecting (canceled contract, already paid, over 75,000 shekels, amount not simple to work out) are from Kol Zchut only. Kol Zchut's guide also gives 30 days for an 'I paid' claim in these files; the regulations' 21 days (reg. 12A(e)(3)) are for every file, but the 30-day adjustment (reg. 109יב) covers only the means investigation and the payment order. Not shown"

@@ -157,6 +157,131 @@ content the merge brings in). If `master` gets the merge, `auto/run-5` still mer
 - U1 token cost: review 138,491 subagent tokens (86,071 + 52,420); the build was the main
   session's own work (not measured by the harness).
 
-**Next step:** L0 (item 23) on `auto/letters-1`, from `auto/ui-1`: put the L0 research map
-(drafted in the session scratchpad, 229,287 subagent tokens) into `docs/coverage/letters.md`,
-propose the letter schema, validator and tests.
+## Letter explainer (branch `auto/letters-1`, from `auto/ui-1` at `b2da62a`)
+
+- L0 done: `docs/coverage/letters.md` (15 senders, 65 letter types with R+C+A scores, sources,
+  batches L1-L7, the catalog schema, open questions), `schema/letter.schema.json`,
+  `src/letters/` (types, text normalizing, validator on the shared verification helpers; run by
+  `npm run validate`), `tests/letters/validate.test.ts`. Provisional answers under "L0 decisions"
+  in `docs/blockers.md` (markers exact, prefixed forms listed; entries unverified until an official
+  source shows their markers). Reviewer: round 1 four highs (verification rules), fixed; round 2 no
+  high, two mediums and lows fixed.
+- L0 token cost: research map 229,287; review 86,488 + 62,863; total 378,638 subagent tokens.
+- W1 review round 2 was 45,059 subagent tokens.
+
+- L-test done: `src/letters/match.ts` (`matchLetter`: a heading is required, the sender's name
+  makes it medium, a supporting phrase or form number makes it high, an excluded phrase rules it out;
+  `bestLetter`: one medium or high answer, or none on a tie), `tests/letters/fixtures/` (a synthetic
+  catalog and fictional letters with TEST headers and impossible ID numbers, near-misses included),
+  `tests/letters/match.test.ts` (each fixture matches exactly one entry or none; every real entry
+  in `content/letters` must have a fixture; the app never imports the fixtures). Reviewer: no high;
+  two mediums (test gaps) and lows fixed.
+- L-test token cost: review 36,643 subagent tokens.
+
+- L1 done (batch 1 of item 25): 9 letter types in `content/letters/`, all unverified drafts:
+  Bituach Leumi debt balance notice, reminder, payment demand, benefit-claim decision, overpaid
+  benefit repayment; arnona bill (90 days to object, from the law), oleh discount decision, first
+  demand, demand to pay at once. The non-workers' payment booklet (BL-04) is held back (its name is
+  on Kol Zchut only; draft in `docs/research/letters/drafts/`). New marker group `topic` (a subject
+  word must appear). Fixture letters for each entry plus 13 near-misses and overlaps. Notes in
+  `docs/research/letters/`; decisions under "L1 decisions" in `docs/blockers.md`; conflicts
+  LET-1..3. `check-links` now covers letter sources (0 dead). Reviewer: round 1 two highs
+  (booklet markers, generic arnona markers), fixed; round 2 no high, mediums and lows fixed.
+- L1 token cost: research 466,653 (Bituach Leumi 258,614, arnona 208,039); review 105,459 +
+  69,049; total 641,161 subagent tokens.
+
+- L2 done (batch 2 of item 25): 8 letter types, all unverified drafts: water disconnection
+  warning (21 days, the Water Authority's rules and their official form texts) and decision (30
+  days), water bill, arnona objection answer (30 days to appeal, law), Form 106, IDF first order
+  (new deadline kind `on_letter`: the order gives its own date), registered mail notice, subsistence
+  certificate. Held back: sal klita stopped abroad (no source says a letter exists) and the customs
+  parcel notice (markers on Kol Zchut only). Matcher: equal-confidence matches give no single
+  answer (the reader picks). 17 letter types in the catalog. Decisions under "L2 decisions" in
+  `docs/blockers.md`; conflicts LET-4, LET-5. Reviewer: round 1 four highs, round 2 three highs
+  (caused by round-1 excludes), round 3 no high; mediums and lows fixed or recorded.
+- L2 token cost: research 494,387 (part A 247,912, part B 246,475); review 121,339 + 84,527 +
+  69,089; total 769,342 subagent tokens.
+
+- L-app done (item 26): "Explain a letter" from Next up (`#letter`, `#letter/<id>`): photo read
+  on the device (tesseract.js 7 with the Hebrew model, served from `dist/ocr/`, no CDN) or pasted
+  text; the explanation from the catalog with what matched and how sure; "Not this letter?",
+  "Choose the type yourself", "None of these" (honest no-match card with the sender's contacts);
+  "Add to my checklist" with the last day worked out from a confirmed date (from + N - 1); saved
+  letters (type and dates only) on Next up and the full list; About page section and licenses.
+  ui-smoke runs the flow at 390 and 1280 and a real OCR run; ui-personas opens every letter type.
+  Reviewer: round 1 no high, 6 mediums fixed, lows fixed or recorded ("L-app decisions").
+- L-app token cost: review 86,947 subagent tokens (the build used no subagents).
+
+- L3 done (batch 3 of item 25): 7 letter types, all unverified drafts: the new administrative
+  traffic fine notice (30 days to object, law; covers the double fine), the trial-option ticket (30
+  days to ask for cancellation, law), the Fines Collection Center demand (date on the letter), the
+  traffic tribunal decision, the city parking ticket (30 days, law), the license renewal fee slip
+  and the vehicle license fee (no fixed days). 24 letter types in the catalog. Decisions and gaps
+  under "L3 decisions" in `docs/blockers.md`; LET-20. Reviewer: round 1 one high (a traffic-court
+  summons read as a ticket), round 2 no high; mediums fixed.
+- L3 token cost: research 500,316 (part A 270,674, part B 229,642); review 140,891 + 71,255;
+  total 712,462 subagent tokens.
+
+- L4 blocked in part (batch 4 of item 25): `fines_center_installment_decision` (TF-05; objection
+  within 30 days, law) is in the catalog (25 letter types). The six Execution Office entries (9
+  catalog types with two merges) are held back in `docs/research/letters/drafts/l4/` after 3 review
+  rounds: the first warning's one-word title "אזהרה" gives confident wrong answers between
+  Execution Office letters, and the forms' printed text isn't online to test against. Details and
+  what is needed under "L4 blocked" in `docs/blockers.md`.
+- L4 token cost: research 590,570 (part A 294,918, part B 295,652); review 150,020 + 53,474 +
+  67,627; total 861,691 subagent tokens.
+
+- L5 blocked in part (batch 5 of item 25): `civil_claim_filed` (CT-03; defense within 30 days of
+  delivery) and `bank_aggravated_restriction_notice` (BK-03) are in the catalog (27 letter types).
+  Six entries are held back in pairs in `docs/research/letters/drafts/l5/` after 3 review rounds
+  (small claim and its judgment; the returned-checks warning and the bank's restriction notice;
+  purchase and betterment tax): each round's excludes fixed the probes and broke other real
+  wording. Details and what is needed under "L5 blocked" in `docs/blockers.md`.
+- L5 token cost: research 531,737 (part A 267,279, part B 264,458); review 131,886 + 92,659 +
+  73,570; total 829,852 subagent tokens.
+
+- L6 blocked in part (batch 6 of item 25): `tax_work_grant_repayment_demand` (TX-10; repay within
+  90 days, law s. 13(a)) is in the catalog (28 letter types). Held back after 3 review rounds in
+  `docs/research/letters/drafts/l6/`: the income tax assessment notice (TX-04/TX-08), the work grant
+  decision (TX-09), Bituach Leumi's garnishment order and its cancellation (BL-08, BL-09). Held back
+  for lack of an official marker: TX-03, TX-05, TX-11, BL-07. Details under "L6 rows held back" and
+  "L6 blocked" in `docs/blockers.md`.
+- L6 token cost: research 524,511 (part A 266,501, part B 258,010); review 100,508 + 87,401 +
+  68,672; total 781,092 subagent tokens.
+
+- L7 blocked (batch 7 of item 25): no new letter type. `arnona_garnishment_order` (AR-10, form 9's
+  title) was held back after review round 1 (21 confident wrong answers: other collectors' form-9
+  orders naming a city, the same overlap that held back L6's Bituach Leumi order); the other nine
+  rows have no official marker. Details under "L7 blocked" and "L7 rows held back" in
+  `docs/blockers.md`.
+- L7 token cost: research 183,811; review 79,285; total 263,096 subagent tokens.
+- Item 25 marked `[blocked]` in `docs/backlog.md`: all seven planned batches are handled.
+
+- Re-review of the committed catalog after the hold-backs (Stop-hook request): the three entries
+  kept from L5/L6 were held back too (25 letter types, all from L1-L3); every entry whose sender can
+  garnish now excludes garnishment-order, cancellation and Execution Office wording; the reviewer's
+  probes are test letters. A residual gap (orders headed only "צו עיקול" in other wording) needs the
+  owner's matcher decision: "Letters: garnishment documents ..." in `docs/blockers.md`. Review cost:
+  111,524 + 72,589 = 184,113 subagent tokens.
+
+- Seizure rule (508af2e) and a final review: the review found 37 confident wrong answers in 51 new
+  letters across most of the 25 types. The cause is structural (a heading counts anywhere in the
+  text), so exclusion lists can't close it. Recorded with options under "Letters: garnishment
+  documents ..." in `docs/blockers.md`; the merge of `auto/letters-1` should wait for that decision.
+  Review cost: 72,589 + the final pass (not reported).
+
+- Item 26a (owner decision of 2026-12-13: header rule, up to 3 candidates and "None of these",
+  `?letters=1` flag) built and **blocked after 3 review rounds**. Round 1: 8 wrong leads in 54 new
+  letters (wrapped text); round 2: 17 of 54 (titles quoted mid-sentence, body subject words);
+  round 3: 5 of 23 ("אל עיריית" recipient lines, subject lines citing another letter, "על" opener).
+  Each round's highs were fixed; the round-3 fixes are made and give 0 wrong leads on all four
+  probe sets (owner's 51, 54, 54, 23: now test fixtures), but they had no fourth review. The
+  screen leads ("This looks like") only with a good fit; possible fits are listed without a lead.
+  The seizure stopgap is gone; all 20 held-back L4-L7 drafts are back in `content/letters/` (45
+  types). The feature is hidden on the live site without `?letters=1`. Details, known gaps and
+  what's needed: "Letters: owner decision 2026-12-13 applied" in `docs/blockers.md`. Review cost:
+  112,111 + 122,689 + 158,593 = 393,393 subagent tokens (main thread not measured).
+
+**Next step:** wait for the owner: test "Explain a letter" at `?letters=1` with real letters, and
+say whether to run a fourth review round on the round-3 fixes or accept them (item 26a is
+`[blocked]`). Item 27 (H2) is next in the backlog but is outside this run's goal.
