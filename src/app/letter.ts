@@ -1,14 +1,17 @@
 // "Explain a letter" (L-app): the screens for pasting or photographing an official letter, the
-// matched explanation, and the letters saved to the checklist. Pure: HTML strings through the
-// `html` tag. Every explanation comes from the curated catalog (content/letters); the letter's
-// own text is only matched against it, never shown back as an explanation, and never saved.
+// types it may be, the explanation of the type the reader picks, and the letters saved to the
+// checklist. Pure: HTML strings through the `html` tag. Every explanation comes from the curated
+// catalog (content/letters); the letter's own text is only matched against it, never shown back as
+// an explanation, and never saved. Owner decision 2026-12-13: never one settled answer. The screen
+// offers at most 3 candidates ("This looks like ..." only for a good fit) and "None of these"; the explanation and the
+// deadline show only after the reader picks a type.
 
 import { formatDate } from "./format";
 import { html, extLink, type Html } from "./html";
 import type { AppState, SavedLetter } from "./state";
 import { verificationDetails } from "./verification-details";
 import { COUNTS_FROM_LABEL, letterDueDate } from "../letters/deadline";
-import { bestLetter, matchLetter, type LetterMatch } from "../letters/match";
+import { leadLetter, letterCandidates, matchLetter, type LetterMatch } from "../letters/match";
 import { containsPhrase, normalizeLetterText } from "../letters/normalize";
 import type { LetterSender, LetterType } from "../letters/types";
 
@@ -17,7 +20,7 @@ export interface LetterSession {
   text: string;
   /** "Explain this letter" was pressed for the current text. */
   explained: boolean;
-  /** A type the reader picked, "none" for "None of these", or null (use the best match). */
+  /** A type the reader picked, "none" for "None of these", or null (not picked yet: show the candidates). */
   chosen: string | null;
   ocr: { status: "idle" | "loading" | "reading" | "done" | "error"; progress: number };
   /** The saved letter just added from this screen, for the confirmation line. */
@@ -45,9 +48,9 @@ export const SENDER_NAMES: Record<LetterSender, string> = {
 };
 
 const CONFIDENCE: Record<LetterMatch["confidence"], string> = {
-  high: "Strong match",
-  medium: "Likely match",
-  low: "Weak match",
+  high: "Good fit",
+  medium: "Possible fit",
+  low: "Weak fit",
 };
 
 export const LETTER_PRIVACY = html`<p class="letter-privacy"><strong>Your letter stays on this device.</strong>
@@ -71,21 +74,25 @@ function dueLabel(l: LetterType): string {
   return l.deadline.kind === "days" ? "last day to respond under this letter's deadline:" : "date from the letter:";
 }
 
-/** "What we matched": the markers found, so the reader can see why. */
+/** "What we found": the markers found, so the reader can judge the fit themselves. */
 function matchInfo(m: LetterMatch): Html {
   const found = [
-    ...m.found.senderNames.map((p) => html`<li>Sender: ${he(p)}</li>`),
-    ...m.found.headings.map((p) => html`<li>Heading: ${he(p)}</li>`),
-    ...m.found.supporting.map((p) => html`<li>Also found: ${he(p)}</li>`),
+    ...m.found.senderNames.map((p) => html`<li>Sender, at the top: ${he(p)}</li>`),
+    ...m.found.headings.map((p) => html`<li>Title, at the top: ${he(p)}</li>`),
+    ...m.found.supporting.map((p) => html`<li>Also in the letter: ${he(p)}</li>`),
     ...m.found.formNumbers.map((p) => html`<li>Form number: ${p}</li>`),
+    ...m.found.citesOther.map((p) => html`<li>Also mentions another letter: ${he(p)}</li>`),
   ];
   return html`<div class="match-info">
     <p><span class="pill">${CONFIDENCE[m.confidence]}</span>
       ${m.confidence === "high"
-        ? "The sender, the heading and more details fit this type of letter."
+        ? "The sender and the title at the top of your letter, and other details in it, fit this type."
         : m.confidence === "medium"
-          ? "The sender and the heading fit this type of letter."
-          : "Only the heading fits; we couldn't find the sender's name."}</p>
+          ? "The sender and the title at the top of your letter fit this type."
+          : m.found.excludedInBody.length
+            ? "The title at the top fits, but your letter also has words this type of letter doesn't usually have."
+            : "The title at the top fits, but we couldn't find this sender's name there."}
+      ${m.found.citesOther.length ? " Your letter also mentions another kind of letter, so check that this is the letter itself and not one it refers to." : ""}</p>
     <details><summary>What we found in your letter</summary><ul>${found}</ul></details>
   </div>`;
 }
@@ -128,7 +135,8 @@ export function letterCard(l: LetterType, today: string, opts: { match?: LetterM
     <p class="hero-label">${SENDER_NAMES[l.sender]}</p>
     <h2 id="letter-card-title" tabindex="-1">${l.title.en}</h2>
     <p class="meta">In Hebrew: ${he(l.hebrew_title)}</p>
-    ${opts.match ? matchInfo(opts.match) : opts.chosenByReader ? html`<p class="meta">You chose this type.</p>` : null}
+    ${opts.chosenByReader ? html`<p class="meta">You chose this type.</p>` : null}
+    ${opts.match ? matchInfo(opts.match) : null}
     <h3>What it is</h3><p>${l.meaning.en}</p>
     <h3>What to do</h3><p>${l.action.en}</p>
     ${deadlineBlock(l, today, opts.session ?? null, opts.saved, opts.finished ?? true)}
@@ -182,7 +190,19 @@ function noMatch(text: string, letters: readonly LetterType[], pickedNone: boole
   </section>`;
 }
 
-/** The letter screen: the input, then (after "Explain") the matched explanation or an honest "no match". */
+/** The types the letter may be, each with what fits and a button to choose it. */
+function candidateList(candidates: readonly LetterMatch[], lead: string | null): Html {
+  return html`<ul class="candidate-list">${candidates.map(
+    (m) => html`<li class="candidate${m.letter.id === lead ? " lead" : ""}">
+      <h3 class="row-title">${m.letter.title.en}</h3>
+      <p class="meta">From ${SENDER_NAMES[m.letter.sender]} · In Hebrew: ${he(m.letter.hebrew_title)}</p>
+      ${matchInfo(m)}
+      <p><button type="button" class="${m.letter.id === lead ? "primary" : ""}" data-action="letter-choose" data-id="${m.letter.id}" aria-label="This is my letter: ${m.letter.title.en}">This is my letter</button></p>
+    </li>`,
+  )}</ul>`;
+}
+
+/** The letter screen: the input, then (after "Explain") the types it may be, then the chosen type's explanation or an honest "no match". */
 export function renderLetter(letters: readonly LetterType[], state: AppState, today: string, session: LetterSession): Html {
   const ocr = session.ocr;
   const ocrText =
@@ -200,33 +220,46 @@ export function renderLetter(letters: readonly LetterType[], state: AppState, to
     result = html`<p class="letter-result" role="status">Paste the letter's text in the box, or take a photo of it, then press Explain this letter.</p>`;
   } else if (session.explained) {
     const matches = matchLetter(session.text, letters);
-    const best = bestLetter(matches);
-    const chosenId = session.chosen ?? best?.letter.id ?? null;
-    const chosen = chosenId && chosenId !== "none" ? letters.find((l) => l.id === chosenId) : undefined;
-    const others = matches.filter((m) => m.letter.id !== chosen?.id);
+    const candidates = letterCandidates(matches);
+    const chosen = session.chosen && session.chosen !== "none" ? letters.find((l) => l.id === session.chosen) : undefined;
     const saved = session.added ? (state.letters ?? []).find((s) => s.key === session.added) : undefined;
-    result = html`<section class="letter-result" aria-label="Result">
-      ${chosen
-        ? letterCard(chosen, today, {
-            match: matches.find((m) => m.letter.id === chosen.id && session.chosen === null),
-            chosenByReader: session.chosen !== null,
-            session,
-            saved,
-            finished: state.finished,
-          })
-        : noMatch(session.text, letters, chosenId === "none")}
-      <section class="letter-others no-print" aria-labelledby="letter-others-title">
-        <h2 id="letter-others-title">${chosen ? "Not this letter?" : "Is it one of these?"}</h2>
-        ${others.length
-          ? html`<ul class="choose-list">${others.map(
-              (m) => html`<li><button type="button" class="link" data-action="letter-choose" data-id="${m.letter.id}">${m.letter.title.en}</button>
-                <span class="meta">${CONFIDENCE[m.confidence]}</span></li>`,
-            )}</ul>`
-          : null}
-        ${chooser(letters, chosen?.id ?? null)}
-        ${chosenId !== "none" ? html`<p><button type="button" data-action="letter-choose" data-id="none">None of these</button></p>` : null}
-      </section>
-    </section>`;
+    if (chosen) {
+      const others = candidates.filter((m) => m.letter.id !== chosen.id);
+      result = html`<section class="letter-result" aria-label="Result">
+        ${letterCard(chosen, today, {
+          match: matches.find((m) => m.letter.id === chosen.id),
+          chosenByReader: true,
+          session,
+          saved,
+          finished: state.finished,
+        })}
+        <section class="letter-others no-print" aria-labelledby="letter-others-title">
+          <h2 id="letter-others-title">Not this letter?</h2>
+          ${others.length ? candidateList(others, null) : null}
+          ${chooser(letters, chosen.id)}
+          <p><button type="button" data-action="letter-choose" data-id="none">None of these</button></p>
+        </section>
+      </section>`;
+    } else if (session.chosen === "none" || !candidates.length) {
+      result = html`<section class="letter-result" aria-label="Result">
+        ${noMatch(session.text, letters, session.chosen === "none")}
+        <section class="letter-others no-print" aria-labelledby="letter-others-title">
+          <h2 id="letter-others-title">${candidates.length ? "Or is it one of these?" : "Know which letter it is?"}</h2>
+          ${candidates.length ? candidateList(candidates, null) : null}
+          ${chooser(letters, null)}
+        </section>
+      </section>`;
+    } else {
+      const lead = leadLetter(matches);
+      result = html`<section class="letter-result letter-candidates" aria-labelledby="letter-candidates-title">
+        <h2 id="letter-candidates-title" tabindex="-1">${lead ? html`This looks like: ${lead.letter.title.en}` : "It could be one of these"}</h2>
+        <p>We compared the sender and the title at the top of your letter with the letters we know.
+        Check that ${candidates.length > 1 ? "one of these is" : "this is"} your letter: the explanation and the deadline show once you choose.</p>
+        ${candidateList(candidates, lead?.letter.id ?? null)}
+        <p><button type="button" data-action="letter-choose" data-id="none">None of these</button></p>
+        ${chooser(letters, null)}
+      </section>`;
+    }
   }
   return html`
     <section class="checklist letter-view">
@@ -272,6 +305,8 @@ export function savedLettersSection(letters: readonly LetterType[], state: AppSt
     .map((s) => ({ s, l: byId.get(s.letter), due: savedDue(byId.get(s.letter), s) }))
     .filter((r) => r.l)
     .sort((a, b) => Number(!!a.s.done) - Number(!!b.s.done) || (a.due ?? "9999").localeCompare(b.due ?? "9999") || a.s.key.localeCompare(b.s.key));
+  // Saved letters of types not in this catalog (or with the letters flag off: no catalog) aren't shown.
+  if (!rows.length) return null;
   return html`<section class="saved-letters" aria-labelledby="sec-letters">
     <h2 id="sec-letters" tabindex="-1">Letters you're dealing with</h2>
     <ul class="up-list">${rows.map(({ s, l, due }) => {

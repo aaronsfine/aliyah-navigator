@@ -87,23 +87,43 @@ describe("the letter screen", () => {
     expect(out).toContain('id="letter-photo"');
     expect(out).not.toContain("letter-result");
   });
-  it("a recognized letter: the catalog explanation, what matched, how sure, and the deadline form", () => {
+  const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/'/g, "&#39;");
+  it("a recognized letter: candidates first (This looks like ...), no explanation or deadline until the reader picks", () => {
     const out = renderLetter(letters, state, TODAY, { ...NEW_SESSION(), text: BILL, explained: true }).value;
-    expect(out).toContain(byId("arnona_bill").title.en.replace(/&/g, "&amp;").replace(/'/g, "&#39;"));
+    expect(out).toContain(`This looks like: ${esc(byId("arnona_bill").title.en)}`);
+    expect(out).toContain('id="letter-candidates-title"');
     expect(out).toContain("What we found in your letter");
-    expect(out).toMatch(/Strong match|Likely match/);
-    expect(out).toContain('name="from"');
-    expect(out).toContain(`max="${TODAY}"`);
+    expect(out).toMatch(/Good fit|Possible fit/);
+    expect(out).toContain('data-action="letter-choose" data-id="arnona_bill"');
+    expect(out).not.toContain('id="letter-card-title"');
+    expect(out).not.toContain('name="from"');
     expect(out).toContain("None of these");
     expect(out).toContain("Choose the type yourself");
   });
-  it("two types that fit equally well: no explanation is picked, both are offered", () => {
-    const text = "TEST - מכתב בדיקה, לא אמיתי\nעיריית בדיקה\nהודעת תשלום\nארנונה כללית לשנת בדיקה. אפשר לערער על תשובת מנהל הארנונה. ועדת הערר תדון בכך.";
+  it("the reader picks a type: the catalog explanation, what fit, and the deadline form", () => {
+    const out = renderLetter(letters, state, TODAY, { ...NEW_SESSION(), text: BILL, explained: true, chosen: "arnona_bill" }).value;
+    expect(out).toContain('id="letter-card-title"');
+    expect(out).toContain("You chose this type");
+    expect(out).toContain("What we found in your letter");
+    expect(out).toContain('name="from"');
+    expect(out).toContain(`max="${TODAY}"`);
+    expect(out).toContain("Not this letter?");
+  });
+  it("two types that fit equally well: no lead, both offered, at most 3 candidates", () => {
+    // Both titles in the header: a bill and an objection answer.
+    const text = "TEST - מכתב בדיקה, לא אמיתי\nעיריית בדיקה\nהודעת תשלום - תשובה להשגה\nארנונה כללית. ועדת הערר.";
     const out = renderLetter(letters, state, TODAY, { ...NEW_SESSION(), text, explained: true }).value;
     expect(out).not.toContain('id="letter-card-title"');
-    expect(out).toContain("Is it one of these?");
+    expect(out).toContain("It could be one of these");
     expect(out).toContain('data-id="arnona_bill"');
     expect(out).toContain('data-id="arnona_objection_answer"');
+    expect(out.match(/class="candidate[ "]/g)!.length).toBeLessThanOrEqual(3);
+  });
+  it("a title only in the body is not offered (owner's header rule)", () => {
+    const text = "TEST - מכתב בדיקה, לא אמיתי\nעיריית בדיקה\nהנדון: בקשתך\nשלום רב,\nבהמשך להודעת תשלום ארנונה כללית ששלחנו, הודעת תשלום ארנונה כללית מצורפת.";
+    const out = renderLetter(letters, state, TODAY, { ...NEW_SESSION(), text, explained: true }).value;
+    expect(out).not.toContain('data-id="arnona_bill" aria-label');
+    expect(out).toContain("We couldn&#39;t tell which letter this is");
   });
   it("nothing matches: says so, guesses nothing, and points to the sender found in the text", () => {
     const text = "TEST - מכתב בדיקה, לא אמיתי\nהמוסד לביטוח לאומי\nמכתב כללי על נושא אחר";
@@ -136,7 +156,7 @@ describe("the letter screen", () => {
     expect(out).not.toContain("guess");
   });
   it("before the questions are answered: explanations, but no Add (the checklist doesn't exist yet)", () => {
-    const out = renderLetter(letters, emptyState(), TODAY, { ...NEW_SESSION(), text: BILL, explained: true }).value;
+    const out = renderLetter(letters, emptyState(), TODAY, { ...NEW_SESSION(), text: BILL, explained: true, chosen: "arnona_bill" }).value;
     expect(out).toContain('id="letter-card-title"');
     expect(out).not.toContain('class="letter-add');
     expect(out).toContain("first answer the questions");
@@ -152,6 +172,10 @@ describe("the letter screen", () => {
 });
 
 describe("saved letters on the checklist", () => {
+  it("with the letters flag off (no catalog), saved letters are not shown", () => {
+    const s = addLetter({ ...emptyState(), finished: true }, { key: "l1", letter: "arnona_bill", from: null, due: null, done: null });
+    expect(savedLettersSection([], s, TODAY)).toBeNull();
+  });
   it("shows each with its due date, open ones first, and a passed date as passed", () => {
     let s = { ...emptyState(), finished: true };
     s = addLetter(s, { key: "l1", letter: "water_bill", from: null, due: null, done: "2026-12-01" });

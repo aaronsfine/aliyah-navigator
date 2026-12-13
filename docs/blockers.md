@@ -305,6 +305,9 @@ None.
   line (a matcher change: headings counted only in the first lines). The drafts, research notes
   and 22 test letters are kept in `docs/research/letters/drafts/l4/` (`fixtures.ts.txt`).
 
+- **Update 2026-12-13:** the six Execution Office entries returned to the catalog under the owner's header rule (see "Letters: owner
+  decision 2026-12-13 applied"); its test letters are back in `tests/letters/fixtures/letters.ts`.
+
 ## L5 blocked in part: small claims, bank check restrictions, land taxes (held back after 3 rounds)
 
 - **Kept in the catalog:** `civil_claim_filed` (CT-03) and `bank_aggravated_restriction_notice`
@@ -325,6 +328,9 @@ None.
 - **What is needed from you:** redacted real letters of these kinds, or a matcher change so a
   heading counts only on the letter's own title lines (the same decision as "L4 blocked"; with
   it, a letter that quotes another letter's title in its body would no longer match that title).
+
+- **Update 2026-12-13:** all six entries returned to the catalog under the owner's header rule (see "Letters: owner
+  decision 2026-12-13 applied"); its test letters are back in `tests/letters/fixtures/letters.ts`.
 
 ## L6 rows held back (no official marker)
 
@@ -360,6 +366,9 @@ None.
 - **Also changed for the hold-back:** Bituach Leumi's existing debt letters now exclude phrases
   only a garnishment order or its cancellation has, so an order is not read as a payment demand.
 
+- **Update 2026-12-13:** the four entries returned to the catalog under the owner's header rule (see "Letters: owner
+  decision 2026-12-13 applied"); its test letters are back in `tests/letters/fixtures/letters.ts`.
+
 ## L7 rows held back (no official marker)
 
 - **AR-05** (warning before garnishment): no official title; the law's step before seizure is the
@@ -391,6 +400,9 @@ None.
   headings count only on the letter's top lines). With it, this entry and L6's garnishment entries
   are likely to work as drafted.
 
+- **Update 2026-12-13:** `arnona_garnishment_order` returned to the catalog under the owner's header rule (see "Letters: owner
+  decision 2026-12-13 applied"); its test letters are back in `tests/letters/fixtures/letters.ts`.
+
 ## L5-L7 re-review: the kept entries held back too
 
 - A reviewer pass on the committed catalog after the L5-L7 hold-backs found that the three entries
@@ -412,7 +424,10 @@ None.
 - What unblocks the drafts is unchanged: real letters, or the top-lines matcher decision (see "L4
   blocked").
 
-## Letters: garnishment documents are matched as the bill or demand they cite (needs the owner)
+- **Update 2026-12-13:** the three entries are back in the catalog, and the garnishment-wording excludes
+  added to the older entries in this section and the next were removed (the header rule replaces them).
+
+## Letters: garnishment documents are matched as the bill or demand they cite (decided 2026-12-13; see below)
 
 - **What:** no garnishment order or cancellation is in the catalog (every such entry is a held-back
   draft). A final review of the committed catalog showed that an order or cancellation citing an
@@ -453,3 +468,91 @@ None.
   on the letter's first lines; (b) show letter matches only as "possible types" for the reader to
   confirm, never as one confident answer; (c) hide "Explain a letter" until real letters are tested.
   Each is a product decision, so I have not made it.
+
+## Letters: owner decision 2026-12-13 applied (header rule, candidates, flag): blocked after 3 review rounds
+
+- **Decision:** (a) senders and titles count only in the letter's header; (b) never one settled
+  answer, at most 3 candidates and "None of these", the reader picks first; (c) "Explain a letter"
+  only with `?letters=1` until the owner says otherwise. Applied on `auto/letters-1`.
+- **Header (`src/letters/header.ts`), my reading of "the first lines and the subject line":** the
+  top lines run from the first line to the first line that reads as running text, at most 10 lines,
+  ending at the subject line ("הנדון", or "בנדון:" with a colon, among those lines or right after
+  the greeting that ends them; a subject word further down is prose). A title counts only where a
+  header line, or a part of one after " - ", "|", ":" or the subject word, starts, after at most 3
+  openers such as "הודעה על" or "זימון": a title quoted mid-sentence never counts. Running text is: a greeting ("שלום רב", "א.ג.נ."); 3+ words ending in
+  a period (a recipient or party line of up to 10 words may end in one); 6+ words ending in a comma;
+  more than 20 words; 3+ words ending in a colon (a list follows); or the first of two lines that run on into each other (6+ words each, no
+  closing punctuation or digits, the second not a party, "field: value" or catalog-title line), as
+  OCR and text copied from a PDF break a paragraph. Plus the subject line ("הנדון", "בנדון", ...)
+  A sender's name doesn't count on recipient or party lines ("לכבוד", "לידי", "העתק"; "אל",
+  "הזוכה", "החייב", "המחזיק", ... only with a colon, so "אל תשלם" is a sentence), except for court papers, which are addressed to the court. Text
+  pasted as one line: its first 15 words and the 12 after the subject word. These are heuristics
+  tested only on fictional letters: **please test them on real letters**.
+- **Body mentions:** a title only in the body makes no match. Another type's title (two or more
+  words) in the body lowers a good fit to a possible fit and is listed to the reader ("Also mentions
+  another letter"). An entry's excluded phrase rules it out when it is in the header; in the body it
+  makes the match weak: still offered as a candidate, never the lead. So a body mention never hides
+  the reader's letter from the candidates.
+- **Screen:** after "Explain this letter" the reader sees "This looks like: X" (only when one
+  candidate is a good fit: sender, title and another detail of that type, and nothing else is as
+  good) or "It could be one of these" (review round 2: a possible fit never leads), up to 3 candidates with what fit,
+  "This is my letter" buttons, "None of these" and the full list. The explanation and the "Add to
+  my checklist" deadline form show only after a pick.
+- **Flag:** without `?letters=1` there is no button, `#letter` opens nothing, the About page leaves
+  the letter section out, and saved letters are not shown (they stay stored).
+- **Stopgaps removed:** the seizure-word rule (508af2e) and the garnishment-order, cancellation and
+  Execution Office excludes added to 14 older entries during the hold-backs (L6 to the final
+  re-review) are gone; those entries are back to their L5 markers plus the changes below.
+- **Returned:** the 20 entries held back for matching in L4-L7 (`docs/research/letters/drafts/l4`
+  to `l7`), with their test letters: 45 letter types, all unverified. Still held back:
+  `btl_contributions_booklet`, `moia_sal_klita_stopped_abroad`, `customs_parcel_tax_notice` (markers
+  or the letter itself not from an official source, unchanged), and the rows with no official marker
+  (L6, L7).
+- **Marker changes with the header rule:** `water_disconnection_decision` (Form 8 has no heading:
+  the caption s. 120(d) requires is the heading, the decision phrases are required anywhere);
+  `bank_returned_checks_warning` (the regulations' name "התראה" is the heading, the reg. 7(a)
+  statement is required anywhere); new excludes on `income_tax_assessment_notice` (real-estate tax
+  spellings, objection decisions, lawyers' and accountants' letters), `arnona_garnishment_order`
+  (other cancellation spellings, other city debts, other collectors), `civil_claim_filed` (a small
+  claim on a Magistrate's letterhead), `municipal_parking_ticket` (the city's answer to a
+  cancellation request), the four Bituach Leumi debt entries and the two arnona demands (a
+  lawyer's letter for the collector), `arnona_oleh_discount_decision` (seizure words: a garnishment
+  of the discount refund); `btl_debt_reminder` needs a debt word, not just "contributions", and
+  rules out "there is no debt" wording.
+- **Review round 2 (2026-12-13):** 17 wrong leads in a new batch of 54 letters (titles quoted
+  mid-sentence, "לנדון"/"בנדון זה" in the body, "אל תשלם" read as a recipient line, a list under a
+  colon line, a greeting in one long pasted line). Fixed by the title-start, subject and colon
+  rules above, and by leading only with a good fit. After the fixes, on the screen's lead: the new
+  54 give 48 right, 0 wrong, 6 no lead; round 1's 54 give 31 right, 0 wrong, 23 no lead (listed as
+  candidates); the owner's 51 give 0 wrong; older sets give 2 already-known cases (below).
+- **Known gaps (fictional test letters):** a title quoted mid-line in letterhead OCR ("עיריית בדיקה
+  אגף הגבייה הודעת תשלום ...") is not found, so that letter gets no candidate. A letter whose own title contains another type's title
+  can still lead with that type: a work grant decision titled "... - דרישה להחזר" leads with the
+  repayment demand; a city's form-9 order for a non-arnona debt that names arnona (even "not
+  arnona") leads with the arnona garnishment order. A wrapped paragraph whose second line is short,
+  or has digits, is not caught, so a title it cites can still count. The reader confirms the type,
+  and the card names what fit. **Recall losses** ("We couldn't tell" or only a weak candidate, with
+  the full list to choose from): a Bituach Leumi decision whose only marker ("פקיד התביעות") is in
+  the body; a bank's notice quoting a garnishment order; a title and a sentence on one line; a
+  letterhead line ending in a period; more than 10 letterhead lines without a subject line; a long
+  pasted line whose first 15 words are letterhead; OCR noise in the subject word; a letter whose
+  body has one of its type's excluded phrases (for example a bill that says a demand will follow);
+  seizure letters without the form's title (for example just "צו עיקול").
+- **Needed from you:** test with real (redacted) letters at `?letters=1`, then say when the flag
+  can go.
+- **Review round 3 and status (2026-12-13):** round 3 found 5 wrong good-fit leads in 23 new
+  letters: "אל עיריית ..." (a letter sent to the city) read as from the city; subject lines that
+  refer back ("בנדון: מכתב דרישה ששלחנו בעבר, החוב שולם"); "על מכתב דרישה ..." read as a title
+  behind the opener "על"; a title after " - " on a "לכבוד" line. Fixed after the round: "אל" before
+  an addressee word is a recipient line; a title part with a word that refers back (ששלחנו,
+  שנשלחה, שקיבלת, בוטל(ה), בטעות, שולם, ...) is not a title; "על", "בדבר" and "בעניין" count only
+  after "הודעה"/"הודעת"; a party line's first part is never a title; a date before a title is
+  skipped. With those fixes all four probe sets (the owner's 51; 54, 54 and 23 review letters, now
+  test fixtures) give 0 wrong leads, apart from W9 below. These fixes had no fourth review: CLAUDE.md
+  allows 3 rounds, so the item is `[blocked]`.
+  Also known: most plain catalog letters without a supporting phrase (a possible fit) get no lead
+  and are listed as candidates; letterheads of two long lines with no digits are still read as a
+  wrapped paragraph (no candidate); a letter quoted as "הנך מוזמן לחקירת יכולת" has no heading for
+  that wording.
+- **Needed from you (item 26a):** test at `?letters=1` with real letters; then either accept the
+  round-3 fixes, or ask for a fourth review round.

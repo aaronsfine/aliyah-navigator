@@ -11,15 +11,16 @@ hebrew_title: "התראה על שיקים שסורבו"
 priority_score: 5
 markers:
   sender_names: ["בנק", "הבנק", "סניף", "בנק הדואר"]
-  headings:
-    - "התראה על שיקים שסורבו"
-    - "התראה בדבר שיקים שסורבו"
+  # Owner's header rule (2026-12-13): a title counts only in the header. The regulations call the
+  # document a warning ("התראה"; s. 4 of the 2025 temporary regulations is titled "התראה על שיקים
+  # שסורבו"), and the statement reg. 7(a) requires (the bank refused five checks) must appear anywhere.
+  headings: ["התראה על שיקים שסורבו", "התראה בדבר שיקים שסורבו", "התראה"]
+  topic:
     - "סירב לפרוע חמישה שיקים"
     - "סירב לפרוע 5 שיקים"
     - "סורבו חמישה שיקים"
     - "סורבו 5 שיקים"
     - "חמישה שיקים שנמשכו על החשבון"
-  topic: ["הגבלה", "הגבלות", "יוגבל", "יוגבלו", "חשבון מוגבל", "לקוח מוגבל"]
   supporting:
     - "חוק שיקים ללא כיסוי"
     - "אין כיסוי מספיק"
@@ -140,7 +141,7 @@ fact_sources:
   contacts: [regs_checks, boi_restricted_accounts]
 notes_for_review:
   - fact: markers
-    issue: "no real warning seen. Headings come from law text: 'התראה על שיקים שסורבו' is the title of s. 4 of the 2025 temporary regulations ('בדבר' a common variant); the others are the statement reg. 7(a) requires the warning to make (the bank refused five checks drawn on the account), in words and in digits (the digit forms are our guess at how a bank prints it). 'התראה' joined to the law's name was tried and dropped: a bank statement or banking ID that lists 'warning under the law: none sent' would be read as the warning (L5 probe). 'התראה' alone is not a heading: the bank's restriction notice quotes s. 10, which uses it, and the Execution Office's restriction warning starts with it. A warning worded differently will not match (no answer rather than a wrong one). Sender names are generic ('בנק', 'הבנק', 'סניף'): the law and regulations name the sender only as the bank and its branch; no bank's letterhead was seen. A restriction notice that mentions 'the warning on refused checks' by one of these headings fits both entries (the reader picks)"
+    issue: "no real warning seen. Since the owner's header rule (2026-12-13) the headings are the regulations' name for the document (the bare word 'התראה' with the bank's name in the header) and the reg. 7(a) statement is required anywhere (topic); the restriction words formerly required are now only implied by it. Headings came from law text: 'התראה על שיקים שסורבו' is the title of s. 4 of the 2025 temporary regulations ('בדבר' a common variant); the others are the statement reg. 7(a) requires the warning to make (the bank refused five checks drawn on the account), in words and in digits (the digit forms are our guess at how a bank prints it). 'התראה' joined to the law's name was tried and dropped: a bank statement or banking ID that lists 'warning under the law: none sent' would be read as the warning (L5 probe). 'התראה' alone is not a heading: the bank's restriction notice quotes s. 10, which uses it, and the Execution Office's restriction warning starts with it. A warning worded differently will not match (no answer rather than a wrong one). Sender names are generic ('בנק', 'הבנק', 'סניף'): the law and regulations name the sender only as the bank and its branch; no bank's letterhead was seen. A restriction notice that mentions 'the warning on refused checks' by one of these headings fits both entries (the reader picks)"
   - fact: deadline
     issue: "'none' is our reading: the law and regs. 6-7 set no period to reply to or act on the warning, and s. 10 lets only a restricted customer appeal. No source says in so many words that there is no deadline"
   - fact: action

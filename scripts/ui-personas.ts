@@ -181,12 +181,14 @@ async function check(p: Persona, stored: string, vp: { width: number; height: nu
   if (items !== expected.rows) why.push(`full list has ${items} rows, expected ${expected.rows} (one per step)`);
   const text = await pageText("full list");
   for (const t of p.expectText) if (!text.includes(t)) why.push(`expected text not shown: "${t}"`);
-  // L-app: the letter screen and every letter type's explanation, with this persona's data stored.
+  // L-app: the letter screen and every letter type's explanation, with this persona's data stored
+  // (with the flag that shows them).
   const axe = async (where: string) => {
     const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"]).analyze();
     for (const v of r.violations) why.push(`${where}: axe ${v.id} (${v.nodes.length})`);
   };
-  await page.evaluate(() => (location.hash = "#letter"));
+  // "Explain a letter" is behind the ?letters=1 flag (owner decision 2026-12-13).
+  await page.goto(`${url}?letters=1#letter`);
   try {
     await page.waitForSelector(".letter-view #letter-form", { timeout: 5000 });
     await axe("letter screen");

@@ -86,6 +86,21 @@ markers:
     - "יוטל צו"
     - "דוח חניה"
     - "היטל השבחה"
+    # Header-rule review (2026-12-13): other cancellation spellings, other city debts, other collectors.
+    - "בטול"
+    - "בטול צו"
+    - "מבוטל"
+    - "הצו מבוטל"
+    - "מבוטל בזאת"
+    - "דוח חנייה"
+    - "היטל ביוב"
+    - "גן ילדים"
+    - "גני ילדים"
+    - "מס הכנסה"
+    - "הביטוח הלאומי"
+    - "מים וביוב"
+    - "המכס"
+    - "אגף המכס"
 meaning:
   en: "Your city or local council says you owe arnona and has ordered someone who holds money or property of yours, such as your bank or your employer, to hold it for the council. A local authority can do this itself, without going to court: the law on tax collection (the Taxes (Collection) Ordinance) applies to arnona. The order covers what the third party holds when it gets the order and what reaches it in the following three months. After the third party reports what it holds, the council must send you a notice about what was seized."
 action:

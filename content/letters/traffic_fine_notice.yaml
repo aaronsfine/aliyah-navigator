@@ -14,7 +14,7 @@ markers:
   supporting: ["חוק הפרות תעבורה מינהליות", "הפרת התעבורה", "הפרת תעבורה", "כפל קנס", "זכות עיון", "תוספת פיגור", "השגה", "ערר"]
   # Old-style parking tickets ("דוח חניה", AR-07; a new-regime notice for parking, e.g. from the Airports Authority, is this entry), later collection letters from the Fines Collection Center
   # (TF-03) and the traffic tribunal's own papers (CT-04) are other entries.
-  exclude: ["דוח חניה", "דוח חנייה", "דרישה לתשלום חוב", "דרישה נוספת לתשלום חוב", "העורר", "העוררת", "צו עיקול נכסי החייב הנמצאים בידי צד שלישי", "צו עיקול נכסי חייב הנמצאים בידי צד שלישי", "צו לעיקול נכסי החייב", "המצויים בידי צד שלישי", "הנמצאים בידי צד שלישי", "בידי צד שלישי", "בידי צד ג", "צו עקול", "עקול", "יש לעקל", "לעקל את כספי", "מצווים לעקל", "הנכם מצווים", "הנני מורה", "מורה לעקל", "הורה פקיד הגבייה", "הורה פקיד הגביה", "נא לעכב", "לעכב כספים", "לעכב את כספי", "מעוקלים", "מעוקלים כספי", "צו עיקול רכב", "הודעה לחייב על הטלת עיקול", "הטלת עיקול", "הוטל עיקול", "צו לביטול העיקול", "צו לביטול עיקול", "צו ביטול עיקול", "הוראת ביטול עיקול", "ביטול העיקול", "ביטול צו העיקול", "ביטול צו עיקול", "בוטל העיקול", "העיקול בוטל", "העיקול הוסר", "העיקול מבוטל", "ביטול הצו", "שחרור עיקול", "שחרור העיקול", "העיקול שוחרר", "הסרת עיקול", "הסרת העיקול", "לשכת ההוצאה לפועל", "לשכת הוצאה לפועל", "הוצאה לפועל", "ההוצאה לפועל", "בהוצאה לפועל", "רשות האכיפה והגבייה", "רשות האכיפה והגביה", "הוצל\"פ", "מערכת האכיפה", "עיקול", "העיקול", "בעיקול", "לעיקול", "ועיקול", "עיקולים", "העקול", "לעקל", "יעוקלו", "יעוקל", "עוקל", "עוקלו", "שעוקלו", "שעוקל", "מעוקל", "עיקלנו", "לעיקולים", "עיקול נכסים"]
+  exclude: ["דוח חניה", "דוח חנייה", "דרישה לתשלום חוב", "דרישה נוספת לתשלום חוב", "העורר", "העוררת"]
 meaning:
   en: "Since February 8, 2026, many traffic violations are handled as administrative fines instead of criminal fines. This notice says that a police officer, a city inspector or another authorized inspector decided to fine you for a traffic violation. It names the violation, where and when it happened, the amount, the last day to pay, and any penalty points. If it was based on a camera photo, the photo is attached or the notice says how to get it. If the notice says a double fine (kefel knas) was imposed, the amount was doubled because this fine is 500 shekels or more and you had at least three earlier traffic fines or convictions (not for parking) in the three years before."
 action:
@@ -77,10 +77,6 @@ fact_sources:
   respond: [law_admin_traffic, kz_traffic_appeal]
   contacts: [kz_traffic_appeal]
 notes_for_review:
-  - fact: markers
-    issue: "Owner-reversible stopgap (final re-review): no garnishment entry is in the catalog, and garnishment orders and cancellations cite the bill or demand they collect, so this entry excludes a list of whole-word forms of the seizure root (ע-ק-ל). It is partial: other inflections, prefixed forms (והעיקול, שהעיקול) and seizure worded without the root (הקפאת כספים, תפיסת רכב, שעבוד) still match. A real letter of this type that warns of a seizure gets 'not sure'. The top-lines matcher decision (docs/blockers.md, L4 blocked) would let this rule go."
-  - fact: markers
-    issue: "Final re-review: garnishment-order, cancellation and Execution Office wording is excluded (no garnishment entry is in the catalog); a letter of this type that uses that wording matches nothing, and an order worded outside the list may still be read as this letter until the top-lines matcher decision."
   - fact: markers
     issue: "L3 review: parking-word excludes dropped (except 'דוח חניה'), so a new-regime notice for parking (Kol Zchut: Airports Authority notices go to the traffic tribunal) matches here; heading variant 'הודעה על ההחלטה להטיל קנס' (Tel Aviv-Yafo's wording) added. Whether cities send parking fines under the new law is not confirmed."
   - fact: markers

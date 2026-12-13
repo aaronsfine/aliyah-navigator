@@ -9,9 +9,11 @@ hebrew_title: "הודעה על החלטת מנהל הרשות"
 priority_score: 5
 markers:
   sender_names: ["תאגיד המים והביוב", "תאגיד המים", "התאגיד", "מי כרמל"]
-  headings: ["החליט מנהל הרשות", "החלטת מנהל הרשות", "המלצת הוועדה המייעצת"]
-  topic: ["אספקת המים", "אספקת מים", "ניתוק אספקת המים"]
-  supporting: ["בית המשפט הגבוה לצדק", "לעתור", "המחלקה לשירותים חברתיים", "התראה לפני ביצוע פעולת ניתוק אספקת מים", "הסדר תשלומים"]
+  # Form 8 has no heading: its header carries the caption s. 120(d) requires (Form 4 carries it too),
+  # and its decision phrases are in its first item, so they are required anywhere (topic).
+  headings: ["התראה לפני ביצוע פעולת ניתוק אספקת מים"]
+  topic: ["החליט מנהל הרשות", "החלטת מנהל הרשות", "המלצת הוועדה המייעצת"]
+  supporting: ["בית המשפט הגבוה לצדק", "לעתור", "המחלקה לשירותים חברתיים", "הסדר תשלומים"]
   # The earlier warning (Form 4) and the general manager's notice (Form 6); the notice left on the
   # door after a cut-off (Form 9).
   exclude: ["בקשה למנהל הרשות", "הודעת המנהל הכללי", "החלטתי להעביר", "ביצענו", "חיברנו"]
@@ -92,7 +94,7 @@ notes_for_review:
     values:
       - { value: "within 45 days of being told of the decision", source: kz_water_cut }
   - fact: markers
-    issue: "no real letter seen. Form 8 as published on Nevo has no heading of its own; 'החליט מנהל הרשות' and 'המלצת הוועדה המייעצת' are fixed phrases of its first item, 'החלטת מנהל הרשות' is the disconnection rules' term (s. 14). 'הודעה על החלטת מנהל הרשות' (hebrew_title) is Kol Zchut's name for the notice, matching s. 14's wording. The caption s. 120(d) requires is a supporting phrase only, because Form 4 carries it too."
+    issue: "no real letter seen. Form 8 as published on Nevo has no heading of its own; 'החליט מנהל הרשות' and 'המלצת הוועדה המייעצת' are fixed phrases of its first item, 'החלטת מנהל הרשות' is the disconnection rules' term (s. 14). 'הודעה על החלטת מנהל הרשות' (hebrew_title) is Kol Zchut's name for the notice, matching s. 14's wording. Since the owner's header rule (2026-12-13) a title counts only in a letter's header, so the caption s. 120(d) requires is the heading (Form 4 carries it too; the warning entry excludes this form's decision phrases) and the decision phrases must appear anywhere."
   - fact: action
     issue: "the 7 days to refuse the social services notice are in Form 8 and Kol Zchut; the rules s. 14 say the company informs the department at least 15 days before the cut-off."
   - fact: consequences

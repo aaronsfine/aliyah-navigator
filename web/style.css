@@ -211,4 +211,8 @@ fieldset.option-group > legend { font-weight: 600; padding: 0; margin-bottom: va
 .saved-letters .items { list-style: none; padding: 0; }
 .letter-row.done .row-title { color: var(--secondary); text-decoration: line-through; }
 .letter-others { margin-top: var(--space-4); }
+.candidate-list { list-style: none; padding: 0; display: grid; gap: var(--space-3); margin-block: var(--space-3); }
+.candidate { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space-4); }
+.candidate .row-title { margin: 0; font-size: 1rem; }
+.candidate.lead { border-width: 2px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

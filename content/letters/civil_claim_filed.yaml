@@ -14,7 +14,8 @@ markers:
   topic: ["הנתבע", "הנתבעת", "הנתבעים", "כתב הגנה", "כתב ההגנה"]
   supporting: ["התובע", "התובעת", "תמצית הטענות", "פירוט הטענות", "הסעד המבוקש", "סוג התביעה"]
   # The small claims court's own claim (small_claim_filed) and criminal charge sheets.
-  exclude: ["בית משפט לתביעות קטנות", "בית המשפט לתביעות קטנות", "לתביעות קטנות", "בתביעות קטנות", "תביעות קטנות", "כתב אישום", "לשכת ההוצאה לפועל", "רשות האכיפה והגבייה", "הוצאה לפועל", "ההוצאה לפועל", "לשכת הוצאה לפועל", "הזוכה", "החייב", "ניתן היום", "ניתן והודע היום", "ניתנה והודעה היום", "ניתן והודע", "ניתנה והודעה", "רשות ערעור", "לרשות ערעור", "בקשת רשות ערעור", "בקשה לרשות ערעור", "פסק דין בהעדר הגנה", "לענייני משפחה", "המערער", "המערערת", "ע\"א", "בית הדין לעבודה", "בית הדין האזורי לעבודה"]
+  # Header-rule review (2026-12-13): a small claim on a Magistrate's Court letterhead.
+  exclude: ["בית משפט לתביעות קטנות", "בית המשפט לתביעות קטנות", "לתביעות קטנות", "בתביעות קטנות", "תביעות קטנות", "כתב אישום", "לשכת ההוצאה לפועל", "רשות האכיפה והגבייה", "הוצאה לפועל", "ההוצאה לפועל", "לשכת הוצאה לפועל", "הזוכה", "החייב", "ניתן היום", "ניתן והודע היום", "ניתנה והודעה היום", "ניתן והודע", "ניתנה והודעה", "רשות ערעור", "לרשות ערעור", "בקשת רשות ערעור", "בקשה לרשות ערעור", "פסק דין בהעדר הגנה", "לענייני משפחה", "המערער", "המערערת", "ע\"א", "בית הדין לעבודה", "בית הדין האזורי לעבודה", "תביעה קטנה", "בתביעה קטנה"]
   # (L4/L5 review) Words only a judgment has, and the family court (its procedure was not researched).
 meaning:
   en: "Someone has filed a civil lawsuit against you in a Magistrate's Court or a District Court. You received the claim (ktav tviah) and a summons (hazmana ladin) that calls on you to answer it. A claim has three parts: a heading with the court, the parties and the remedy asked for; a short summary of the claims; and the detailed claims. This is a full court case, with stricter rules than small claims."

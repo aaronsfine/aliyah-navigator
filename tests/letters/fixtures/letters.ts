@@ -96,8 +96,8 @@ export const LETTER_FIXTURES: LetterFixture[] = [
 עדיין קיימת יתרת חוב בדמי ביטוח.`,
   },
   {
-    name: "real catalog: btl_benefit_claim_decision",
-    expect: "btl_benefit_claim_decision",
+    name: "header rule: a Bituach Leumi decision whose only marker is in the body (reader picks)",
+    expect: null,
     catalog: "real",
     text: `TEST - מכתב בדיקה, לא אמיתי
 המוסד לביטוח לאומי
@@ -250,8 +250,8 @@ export const LETTER_FIXTURES: LetterFixture[] = [
 יש לשלם מיד את יתרת החוב`,
   },
   {
-    name: "real overlap: a reminder that mentions a coming demand is read as the demand",
-    expect: "btl_payment_demand",
+    name: "title rule: a reminder that mentions a coming demand (the demand's title is mid-line, not a title)",
+    expect: null,
     catalog: "real",
     text: `TEST - מכתב בדיקה, לא אמיתי
 המוסד לביטוח לאומי
@@ -300,7 +300,7 @@ WARNING TEST
 ניתן לפנות אלינו בתוך 21 ימים. נבקש את הסכמתך ליידוע המחלקה לשירותים חברתיים.`,
   },
   {
-    name: "real catalog: water_disconnection_decision",
+    name: "real catalog: water_disconnection_decision (caption in the header, decision words in the body)",
     expect: "water_disconnection_decision",
     catalog: "real",
     text: `TEST
@@ -578,9 +578,8 @@ WARNING TEST
 פקודת מעצר בדיקה: לא התייצבת לצו ראשון. אלמונית בדיקה`,
   },
   {
-    name: "real overlap: objection answer that quotes the bill (reader picks)",
-    expect: null,
-    candidates: ["arnona_bill", "arnona_objection_answer"],
+    name: "title rule: objection answer that quotes the bill (its own title starts the line)",
+    expect: "arnona_objection_answer",
     catalog: "real",
     text: `TEST
 עיריית בדיקה - מנהל הארנונה
@@ -700,9 +699,8 @@ WARNING TEST
 אי תשלום עלול להוביל לפעולות אכיפה וגבייה.`,
   },
   {
-    name: "real overlap: an arnona bill whose rights paragraph names the manager's answer (reader picks)",
-    expect: null,
-    candidates: ["arnona_bill", "arnona_objection_answer"],
+    name: "header rule: an arnona bill whose rights paragraph names the manager's answer (the title decides)",
+    expect: "arnona_bill",
     catalog: "real",
     text: `TEST - מכתב בדיקה, לא אמיתי
 עיריית בדיקה
@@ -1127,8 +1125,8 @@ WARNING TEST
 הנתבע ישלם לתובע 3,000 ש"ח בתוך 30 ימים. אזהרה: אם לא ישולם הסכום, ניתן יהיה לבצע את פסק הדין בהוצאה לפועל.`,
   },
   {
-    name: "seizure rule (no single answer): real near-miss: an arnona demand that threatens a garnishment (the arnona entry)",
-    expect: null,
+    name: "real near-miss: an arnona demand that threatens a garnishment (the arnona entry)",
+    expect: "arnona_first_demand",
     catalog: "real",
     text: `TEST - מכתב בדיקה, לא אמיתי
 עיריית דוגמה - אגף הגבייה
@@ -1213,10 +1211,7 @@ WARNING TEST
 פסק הדין. מספר תיק: AB-CD. שובר תשלום מצורף.`,
   },
   {
-    name: "real near-miss: Execution Office warning (type held back in L4)",
-    expect: null,
-    catalog: "real",
-    text: `TEST - מכתב בדיקה, לא אמיתי
+    name: "header rule: Execution Office warning (type held back in L4)",    expect: "execution_warning",    catalog: "real",    text: `TEST - מכתב בדיקה, לא אמיתי
 רשות האכיפה והגבייה - לשכת ההוצאה לפועל בדיקה
 אזהרה
 תיק הוצאה לפועל מספר TEST-9
@@ -1226,11 +1221,7 @@ WARNING TEST
   // L5 part A (bank check restrictions).
   // Near-misses: other letters about checks, restrictions or bank accounts.
   {
-    name: "near-miss: Execution Office restriction warning that cites the checks law (no entry)",
-    expect: null,
-    catalog: "real",
-    candidates: [],
-    text: `TEST - מכתב בדיקה, לא אמיתי
+    name: "header rule: Execution Office restriction warning that cites the checks law (no entry)",    expect: "execution_restriction_notice",    catalog: "real",    text: `TEST - מכתב בדיקה, לא אמיתי
 רשות האכיפה והגבייה - לשכת ההוצאה לפועל בדוגמה
 תיק מספר 12-345-67
 התראה על הטלת הגבלה
@@ -1371,10 +1362,7 @@ WARNING TEST
 הערר נדחה וההחלטה להטיל קנס עומדת בעינה. על החלטה זו ניתן לערער לבית משפט השלום לתעבורה.`,
   },
   {
-    name: "near-miss: an Execution Office warning quoting a small claims judgment",
-    expect: null,
-    catalog: "real",
-    text: `TEST - מכתב בדיקה, לא אמיתי
+    name: "header rule: an Execution Office warning quoting a small claims judgment",    expect: "execution_warning",    catalog: "real",    text: `TEST - מכתב בדיקה, לא אמיתי
 מדינת ישראל - רשות האכיפה והגבייה
 לשכת ההוצאה לפועל בבדיקה
 תיק TEST-9-9
@@ -1393,8 +1381,8 @@ WARNING TEST
 השגתך בעניין חיוב הארנונה נבחנה ונדחתה. ניתן להגיש ערר לוועדת הערר בתוך 30 ימים, ועל החלטתה ניתן לערער לבית המשפט לעניינים מנהליים.`,
   },
   {
-    name: "near-miss: a Bituach Leumi claim decision that mentions a labor court claim",
-    expect: "btl_benefit_claim_decision",
+    name: "header rule: a Bituach Leumi decision that mentions a labor court claim, marker in the body (reader picks)",
+    expect: null,
     catalog: "real",
     text: `TEST - מכתב בדיקה, לא אמיתי
 המוסד לביטוח לאומי
@@ -1744,10 +1732,7 @@ WARNING TEST
 עליך להגיש כתב הגנה תוך 30 יום. בית משפט השלום אינו מוסמך.`,
   },
   {
-    name: "real near-miss: Execution Office letter written as 'ההוצאה לפועל' only (L5 review W15)",
-    expect: null,
-    catalog: "real",
-    text: `TEST - מכתב בדיקה, לא אמיתי
+    name: "header rule: Execution Office letter written as 'ההוצאה לפועל' only (L5 review W15)",    expect: "execution_warning",    catalog: "real",    text: `TEST - מכתב בדיקה, לא אמיתי
 מערכת ההוצאה לפועל בדיקה
 אזהרה
 פסק דין של בית המשפט לתביעות קטנות. רשות ערעור לא הוגשה. הנתבע לשלם.`,
@@ -1851,19 +1836,13 @@ WARNING TEST
 לפי סעיף 77 לחוק מס ערך מוסף נקבע חישוב המס המגיע: מס עסקאות 10,000 ש"ח, מס תשומות 2,000 ש"ח.`,
   },
   {
-    name: "L6 purchase tax assessment",
-    expect: null,
-    catalog: "real",
-    text: `TEST - מכתב בדיקה, לא אמיתי
+    name: "header rule: L6 purchase tax assessment",    expect: "purchase_tax_assessment",    catalog: "real",    text: `TEST - מכתב בדיקה, לא אמיתי
 רשות המסים - מיסוי מקרקעין רחובות
 הודעת שומה
 מס רכישה: הרוכש פלוני בדיקה. חישוב המס לפי חוק מיסוי מקרקעין. סכום המס 30,000 ש"ח.`,
   },
   {
-    name: "L6 betterment tax assessment (no 'מיסוי מקרקעין')",
-    expect: null,
-    catalog: "real",
-    text: `TEST - מכתב בדיקה, לא אמיתי
+    name: "header rule: L6 betterment tax assessment (no 'מיסוי מקרקעין')",    expect: "betterment_tax_assessment",    catalog: "real",    text: `TEST - מכתב בדיקה, לא אמיתי
 רשות המסים - מנהל מיסוי מקרקעין
 הודעת שומה - מס שבח
 המוכר: פלוני בדיקה. שומה עצמית התקבלה. חישוב המס מצורף.`,
@@ -2041,8 +2020,8 @@ WARNING TEST
 עליך להגיש דוח לשנת המס 2024 על גבי טופס 1301.`,
   },
   {
-    name: "real catalog: BTL preferred-work grant decision mentions the Tax Authority [L6]",
-    expect: "btl_benefit_claim_decision",
+    name: "header rule: BTL preferred-work grant decision, marker in the body (reader picks) [L6]",
+    expect: null,
     catalog: "real",
     text: `TEST - מכתב בדיקה, לא אמיתי
 המוסד לביטוח לאומי
@@ -2050,19 +2029,13 @@ WARNING TEST
 פקיד התביעות החליט כי אתה זכאי. המענק ידווח לרשות המסים.`,
   },
   {
-    name: "real near-miss: municipal arnona garnishment (Form 9, no BTL) [L6; the L7 entry is held back]",
-    expect: null,
-    catalog: "real",
-    text: `TEST - מכתב בדיקה, לא אמיתי
+    name: "header rule: municipal arnona garnishment (Form 9, no BTL) [L6; the L7 entry is held back]",    expect: "arnona_garnishment_order",    catalog: "real",    text: `TEST - מכתב בדיקה, לא אמיתי
 עיריית בדיקה - מחלקת גבייה
 צו עיקול נכסי החייב הנמצאים בידי צד שלישי
 בגין חוב ארנונה. פקיד הגבייה: פלוני בדיקה. על פי פקודת המסים (גביה).`,
   },
   {
-    name: "real near-miss: Execution Office garnishment [L6]",
-    expect: null,
-    catalog: "real",
-    text: `TEST - מכתב בדיקה, לא אמיתי
+    name: "header rule: Execution Office garnishment [L6]",    expect: "execution_garnishment",    catalog: "real",    text: `TEST - מכתב בדיקה, לא אמיתי
 לשכת ההוצאה לפועל בדיקה
 הודעת עיקול
 תיק הוצאה לפועל מספר בדיקה. הזוכה: חברת בדיקה. עיקול על נכס מסוים שבידי צד שלישי.`,
@@ -2095,8 +2068,8 @@ WARNING TEST
 קיבלנו צו עיקול שכר מהמוסד לביטוח לאומי, ולכן ינוכה סכום ממשכורתך.`,
   },
   {
-    name: "seizure rule (no single answer): real catalog: BTL debt balance notice mentioning future garnishments [L6]",
-    expect: null,
+    name: "real catalog: BTL debt balance notice mentioning future garnishments [L6]",
+    expect: "btl_debt_balance_notice",
     catalog: "real",
     text: `TEST - מכתב בדיקה, לא אמיתי
 המוסד לביטוח לאומי
@@ -2329,8 +2302,8 @@ WARNING TEST
 התקבל צו לביטול העיקול מהמוסד לביטוח לאומי. החל מהמשכורת הבאה לא ינוכה סכום.`,
   },
   {
-    name: "seizure rule (no single answer): real catalog: BTL overpaid benefit repayment mentioning garnishment (L6 review R25)",
-    expect: null,
+    name: "real catalog: BTL overpaid benefit repayment mentioning garnishment (L6 review R25)",
+    expect: "btl_overpaid_benefit_repayment",
     catalog: "real",
     text: `TEST - מכתב בדיקה, לא אמיתי
 המוסד לביטוח לאומי
@@ -2934,10 +2907,7 @@ WARNING TEST
 חוב ארנונה לא שולם גם לאחר דרישה לתשלום מיידי. נא לעכב את כספי החייב עד לסך 4,000 ש"ח.`,
   },
   {
-    name: "real near-miss: A8 City order with exact form-9 title reciting הודעת התשלום (arnona_bill) (final re-review)",
-    expect: null,
-    catalog: "real",
-    text: `TEST - מכתב בדיקה, לא אמיתי
+    name: "header rule: A8 City order with exact form-9 title reciting הודעת התשלום (arnona_bill) (final re-review)",    expect: "arnona_garnishment_order",    catalog: "real",    text: `TEST - מכתב בדיקה, לא אמיתי
 עיריית בדיקה
 צו עיקול נכסי החייב הנמצאים בידי צד שלישי
 חוב ארנונה כללית לפי הודעת התשלום לשנת 2026 לא שולם.`,
@@ -3108,17 +3078,14 @@ WARNING TEST
 קיבלנו מהמוסד לביטוח לאומי הוראה לעכב חלק ממשכורתך, לאחר תזכורת על יתרת חוב בדמי ביטוח.`,
   },
   {
-    name: "real near-miss: E1 real BTL demand warning 'עיקול נכסים בידי צד שלישי' (final re-review)",
-    expect: null,
-    catalog: "real",
-    text: `TEST - מכתב בדיקה, לא אמיתי
+    name: "header rule: E1 real BTL demand warning 'עיקול נכסים בידי צד שלישי' (final re-review)",    expect: "btl_payment_demand",    catalog: "real",    text: `TEST - מכתב בדיקה, לא אמיתי
 המוסד לביטוח לאומי
 דרישת תשלום
 חוב בדמי ביטוח 3,000 ש"ח. אם לא ישולם, ננקוט הליכי גבייה לרבות עיקול נכסים בידי צד שלישי.`,
   },
   {
-    name: "seizure rule (no single answer): real catalog: E2 real BTL demand warning 'צו עיקול' (allowed) (final re-review)",
-    expect: null,
+    name: "real catalog: E2 real BTL demand warning 'צו עיקול' (allowed) (final re-review)",
+    expect: "btl_payment_demand",
     catalog: "real",
     text: `TEST - מכתב בדיקה, לא אמיתי
 המוסד לביטוח לאומי
@@ -3126,8 +3093,8 @@ WARNING TEST
 חוב בדמי ביטוח 3,000 ש"ח. אם לא ישולם, יוצא צו עיקול.`,
   },
   {
-    name: "seizure rule (no single answer): real catalog: E3 real arnona first demand warning 'צו לעיקול' (final re-review)",
-    expect: null,
+    name: "real catalog: E3 real arnona first demand warning 'צו לעיקול' (final re-review)",
+    expect: "arnona_first_demand",
     catalog: "real",
     text: `TEST - מכתב בדיקה, לא אמיתי
 עיריית בדיקה
@@ -3135,8 +3102,8 @@ WARNING TEST
 חוב ארנונה 2,000 ש"ח. אם לא ישולם תוך 30 יום, יוטל צו לעיקול נכסים לפי פקודת המסים (גבייה).`,
   },
   {
-    name: "seizure rule (no single answer): real catalog: E4 real arnona immediate demand warning 'עיקול' (final re-review)",
-    expect: null,
+    name: "real catalog: E4 real arnona immediate demand warning 'עיקול' (final re-review)",
+    expect: "arnona_demand_immediate",
     catalog: "real",
     text: `TEST - מכתב בדיקה, לא אמיתי
 עיריית בדיקה
@@ -3144,17 +3111,14 @@ WARNING TEST
 חוב ארנונה טרם שולם. אם לא תשלם מיד, נטיל עיקול על נכסיך.`,
   },
   {
-    name: "real near-miss: E5 real fines demand mentioning 'עקול' (ktiv haser) (final re-review)",
-    expect: null,
-    catalog: "real",
-    text: `TEST - מכתב בדיקה, לא אמיתי
+    name: "header rule: E5 real fines demand mentioning 'עקול' (ktiv haser) (final re-review)",    expect: "fines_center_demand",    catalog: "real",    text: `TEST - מכתב בדיקה, לא אמיתי
 המרכז לגביית קנסות
 דרישה לתשלום חוב
 קנס ותוספת פיגורים. אם לא ישולם, יינקטו הליכי עקול.`,
   },
   {
-    name: "seizure rule (no single answer): real catalog: E6 real BTL reminder 'צו עיקול' (final re-review)",
-    expect: null,
+    name: "real catalog: E6 real BTL reminder 'צו עיקול' (final re-review)",
+    expect: "btl_debt_reminder",
     catalog: "real",
     text: `TEST - מכתב בדיקה, לא אמיתי
 ביטוח לאומי
@@ -3162,8 +3126,8 @@ WARNING TEST
 יתרת חוב בדמי ביטוח 1,200 ש"ח. אי תשלום יביא להוצאת צו עיקול.`,
   },
   {
-    name: "seizure rule (no single answer): real catalog: E7 real overpayment letter, 'עיקול' (final re-review)",
-    expect: null,
+    name: "real catalog: E7 real overpayment letter, 'עיקול' (final re-review)",
+    expect: "btl_overpaid_benefit_repayment",
     catalog: "real",
     text: `TEST - מכתב בדיקה, לא אמיתי
 המוסד לביטוח לאומי
@@ -3198,10 +3162,7 @@ WARNING TEST
 חוב ארנונה לא שולם לאחר מכתב דרישה. הוטל עיקול על חשבונך בבנק בדיקה.`,
   },
   {
-    name: "real near-miss: F3 City order exact T9 + 'תשובה להשגה' recital (final re-review)",
-    expect: null,
-    catalog: "real",
-    text: `TEST - מכתב בדיקה, לא אמיתי
+    name: "header rule: F3 City order exact T9 + 'תשובה להשגה' recital (final re-review)",    expect: "arnona_garnishment_order",    catalog: "real",    text: `TEST - מכתב בדיקה, לא אמיתי
 עיריית בדיקה
 צו עיקול נכסי החייב הנמצאים בידי צד שלישי
 חוב ארנונה. השגה נדחתה בתשובה להשגה מיום 1.1.2027.`,
@@ -3243,8 +3204,8 @@ WARNING TEST
 הנחה בארנונה לעולה חדש בוטלה והחוב לא שולם. נא לעכב כספים.`,
   },
   {
-    name: "real near-miss: F8 BTL exact T9 (control) (final re-review)",
-    expect: null,
+    name: "header rule: F8 BTL exact T9 (control); the order's title decides (final re-review)",
+    expect: "btl_garnishment_order",
     catalog: "real",
     text: `TEST - מכתב בדיקה, לא אמיתי
 המוסד לביטוח לאומי
@@ -3277,6 +3238,2042 @@ WARNING TEST
 המרכז לגביית קנסות
 שחרור עיקול
 הקנס נשוא דרישה לתשלום חוב שולם. העיקול שוחרר.`,
+  },
+  // Returned from docs/research/letters/drafts/l4 with the header rule (2026-12-13).
+  {
+    name: "real catalog: execution_warning",
+    expect: "execution_warning",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות האכיפה והגבייה
+לשכת ההוצאה לפועל בדוגמה
+תיק מספר 12-345-67
+אזהרה
+אל: פלוני בדיקה
+הוגשה נגדך בקשת ביצוע של פסק דין. עליך לשלם את החוב הפסוק לפי השובר המצורף בתוך 20 ימים מיום המצאת האזהרה, או להגיש בקשה לצו תשלומים.
+אם אין ביכולתך לשלם, עליך להתייצב לחקירת יכולת בלשכת ההוצאה לפועל בתוך 21 ימים.`,
+  },
+  {
+    name: "real catalog: execution_warning (2) a check file",
+    expect: "execution_warning",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+לשכת ההוצאה לפועל בדוגמה
+אזהרה
+החייב: פלוני בדיקה. תיק הוצאה לפועל 98-765-43
+הזוכה הגיש בקשה לביצוע שטר (שיק). פרטי השטר מצורפים.
+באפשרותך להגיש התנגדות בתוך 30 ימים מיום המצאת האזהרה.`,
+  },
+  {
+    name: "real catalog: execution_warning_fixed_sum",
+    expect: "execution_warning_fixed_sum",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות האכיפה והגבייה - לשכת ההוצאה לפועל בדוגמה
+אזהרה בתיק לביצוע תביעה על סכום קצוב
+הנתבע: פלוני בדיקה. מספר תיק 11-222-33
+מצורף העתק כתב התביעה והמסמכים התומכים בו. באפשרותך להגיש התנגדות בצירוף תצהיר בתוך 30 ימים מיום המצאת האזהרה.
+אם אין ביכולתך לשלם, באפשרותך להגיש בקשה לצו תשלומים או להתייצב לחקירת יכולת.`,
+  },
+  {
+    name: "real catalog: execution_warning_fixed_sum (2) quotes the creditor's earlier notice",
+    expect: "execution_warning_fixed_sum",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+לשכת ההוצאה לפועל בדוגמה
+אזהרה בתיק לביצוע תביעה על סכום קצוב
+אל פלוני בדיקה
+התובע צירף לבקשה את ההתראה ששלח אליך בדואר רשום ואת כתב התביעה. סכום התביעה: 4,200 ש"ח.
+יש לך 30 ימים מיום המצאת האזהרה להגיש התנגדות.`,
+  },
+  {
+    name: "real catalog: execution_garnishment",
+    expect: "execution_garnishment",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות האכיפה והגבייה
+לשכת ההוצאה לפועל בדוגמה
+הודעה בדבר עיקול נכס שהעברתו טעונה רישום
+החייב: פלוני בדיקה. תיק הוצאה לפועל 44-555-66
+לבקשת הזוכה ציווה רשם ההוצאה לפועל על עיקול הרכב שמספרו 12-345-67 ברישום בלבד.`,
+  },
+  {
+    name: "header rule: a land lien that mentions the earlier warning (reader picks)",    expect: "execution_garnishment",    catalog: "real",    text: `TEST - מכתב בדיקה, לא אמיתי
+לשכת ההוצאה לפועל בדוגמה
+הודעה על העיקול
+החייב: פלוני בדיקה. לאחר שהומצאה לך אזהרה ולא שילמת את החוב הפסוק, נרשם עיקול על המקרקעין הרשומים על שמך.
+אם החוב לא ישולם בתוך 30 ימים מיום רישום העיקול, ייתכן שהמקרקעין יוצאו למכירה.`,
+  },
+  {
+    name: "header rule: a means summons that warns and names the debt (reader picks)",    expect: "execution_means_investigation",    catalog: "real",    text: `TEST - מכתב בדיקה, לא אמיתי
+לשכת ההוצאה לפועל בדוגמה
+הזמנה לחקירת יכולת
+החייב: פלוני בדיקה. עליך להתייצב לחקירת יכולת בפני רשם ההוצאה לפועל בתאריך הנקוב.
+אזהרה: אם לא תתייצב, יראו אותך כחייב המשתמט מתשלום החוב הפסוק.`,
+  },
+  {
+    name: "real near-miss: a restriction notice that mentions the warning (part B's entry)",
+    expect: "execution_restriction_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+לשכת ההוצאה לפועל בדוגמה
+התראה על הטלת הגבלה
+החייב: פלוני בדיקה. האזהרה הומצאה לך ולא שילמת את החוב הפסוק ולא התייצבת לחקירת יכולת.
+רשם ההוצאה לפועל שוקל להטיל עליך הגבלה של עיכוב יציאה מן הארץ.`,
+  },
+  {
+    name: "real catalog: execution_restriction_notice",
+    expect: "execution_restriction_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות האכיפה והגבייה - לשכת ההוצאה לפועל בדיקה-ים
+תיק מס' AB-12-CD
+לכבוד פלוני בדיקה
+התראה על הטלת הגבלה
+הנך מתבקש לדעת כי רשם ההוצאה לפועל הטיל עליך הגבלה: עיכוב יציאה מן הארץ, הגבלה כלקוח מוגבל מיוחד.
+ההגבלה תיכנס לתוקף בתום 30 ימים מיום המצאת התראה זו, אלא אם כן ייפרע החוב או שתתייצב לחקירת יכולת.
+יראו אותך כבעל יכולת המשתמט מתשלום חובותיו.`,
+  },
+  {
+    name: "real catalog: execution_restriction_notice (2)",
+    expect: "execution_restriction_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+לשכת ההוצאה לפועל
+התראה בדבר הגבלה
+חייב: פלונית בדיקה
+הוחלט להגביל אותך מקבל דרכון ישראלי ומשימוש בכרטיס חיוב.
+בעבר הומצאה לך אזהרה בתיק זה ולא פעלת לפיה; החוב הפסוק טרם שולם.
+ניתן להתייצב לחקירת יכולת בלשכה שבה מתנהל התיק.`,
+  },
+  {
+    name: "real catalog: execution_arrest_warning",
+    expect: "execution_arrest_warning",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+מדינת ישראל - רשות האכיפה והגבייה
+לשכת ההוצאה לפועל בדיקה-ים
+התראה בדבר הבאה
+לכבוד פלוני בדיקה
+הואיל ולא התייצבת לחקירת יכולת שאליה הוזמנת, הורה רשם ההוצאה לפועל על הבאתך.
+צו ההבאה יועבר לביצוע משטרת ישראל ויבוצע לא לפני 14 ימים מיום המצאת התראה זו, אלא אם כן ייפרע החוב.`,
+  },
+  {
+    name: "real catalog: execution_arrest_warning (2)",
+    expect: "execution_arrest_warning",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+לשכת ההוצאה לפועל
+התראה בדבר הבאה
+החייבת פלונית בדיקה לא הופיעה לבירור לאחר שהומצאה לה הזמנה לבירור.
+אם לא תפרעי את החוב או לא תינתן החלטה אחרת, ניתן יהיה לבצע צו הבאה.
+יראו אותך כבעל יכולת המשתמט מתשלום חובותיו וניתן יהיה להטיל עליך הגבלות.`,
+  },
+  {
+    name: "real catalog: execution_means_investigation",
+    expect: "execution_means_investigation",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות האכיפה והגבייה
+לשכת ההוצאה לפועל בדיקה-ים
+הזמנה לחקירה
+לכבוד פלוני בדיקה
+רשם ההוצאה לפועל ציווה על חקירת יכולת בעניינך. עליך להתייצב לפני רשם ההוצאה לפועל ביום ובשעה הנקובים מטה.
+עליך להביא את המסמכים המפורטים ולמלא שאלון וכתב ויתור על סודיות.
+אם לא תתייצב, יראו אותך כבעל יכולת המשתמט מתשלום חובותיו וניתן יהיה לנקוט נגדך בהליכי הבאה ומאסר.`,
+  },
+  {
+    name: "header rule: execution_means_investigation (2)",    expect: "execution_means_investigation",    catalog: "real",    text: `TEST - מכתב בדיקה, לא אמיתי
+לשכת ההוצאה לפועל
+הזמנה לחקירת יכולת
+החייב: פלוני בדיקה
+הנך מוזמן לחקירת יכולת בלשכה המקורית בשעות קבלת הקהל. בעקבות החקירה יינתן צו תשלומים.
+בתיק זה הומצאה לך אזהרה בעבר.`,
+  },
+  {
+    name: "real near-miss: Execution Office first warning that names restrictions and a bring-in order; not part B's entries",
+    expect: "execution_warning",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות האכיפה והגבייה
+לשכת ההוצאה לפועל בדיקה-ים
+אזהרה
+לכבוד פלוני בדיקה
+נפתח נגדך תיק לביצוע פסק דין. עליך לשלם את החוב הפסוק בתוך 20 ימים, או להגיש בקשה לצו תשלומים.
+אם אין ביכולתך לשלם, עליך להתייצב לחקירת יכולת בתוך 21 ימים.
+אם לא תעשה כן יראו אותך כבעל יכולת המשתמט מתשלום חובותיו, ניתן יהיה להטיל עליך הגבלות כגון עיכוב יציאה מן הארץ והגבלה כלקוח מוגבל מיוחד, ולנקוט נגדך הליכי צו הבאה ומאסר.`,
+  },
+  {
+    name: "real near-miss: Execution Office bank garnishment notice that mentions a means investigation; not part B's entries",
+    expect: "execution_garnishment",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+לשכת ההוצאה לפועל בדיקה-ים
+הודעה על העיקול
+החייב: פלוני בדיקה
+הוטל עיקול על כספים בחשבונך בבנק בדיקה לטובת הזוכה בתיק הוצאה לפועל זה.
+ניתן להגיש בקשה לביטול העיקול. אם אינך יכול לשלם, באפשרותך לבקש חקירת יכולת.`,
+  },
+  {
+    name: "title rule: a first warning that says a garnishment notice may follow (its own title)",
+    expect: "execution_warning",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+לשכת ההוצאה לפועל
+אזהרה
+החוב הפסוק לפי פסק הדין. אם לא תשלם, הזוכה רשאי לבקש שתישלח הודעת עיקול לבנק. פלוני בדיקה`,
+  },
+  {
+    name: "header rule: a first warning that names the means summons (reader picks)",    expect: "execution_warning",    catalog: "real",    text: `TEST - מכתב בדיקה, לא אמיתי
+לשכת ההוצאה לפועל
+אזהרה
+החוב הפסוק לפי פסק הדין. ניתן לבקש חקירת יכולת; אחרת תישלח אליך הזמנה לחקירת יכולת.`,
+  },
+  {
+    name: "header rule: a means summons that names the restriction notice (reader picks)",    expect: "execution_means_investigation",    catalog: "real",    text: `TEST - מכתב בדיקה, לא אמיתי
+לשכת ההוצאה לפועל
+הזמנה לחקירת יכולת
+בעקבות התראה על הטלת הגבלה שנשלחה אליך, הנך מוזמן לחקירת יכולת.`,
+  },
+  {
+    name: "header rule: a bring-in warning that names the restriction notice",    expect: "execution_arrest_warning",    catalog: "real",    text: `TEST - מכתב בדיקה, לא אמיתי
+לשכת ההוצאה לפועל
+התראה בדבר הבאה
+לאחר התראה על הטלת הגבלה, ניתן צו הבאה. משטרת ישראל.`,
+  },
+  {
+    name: "header rule: a means summons with a file number that also says 'warning' (reader picks)",    expect: "execution_means_investigation",    catalog: "real",    text: `TEST - מכתב בדיקה, לא אמיתי
+לשכת ההוצאה לפועל בדיקה
+הזמנה לחקירת יכולת
+מספר תיק: AB-CD. הזוכה: פלוני בדיקה. אזהרה: אם לא תתייצב לחקירת יכולת, יראו אותך כחייב המשתמט.`,
+  },
+  {
+    name: "header rule: a means summons quoting the fixed-sum warning's title",    expect: "execution_means_investigation",    catalog: "real",    text: `TEST - מכתב בדיקה, לא אמיתי
+לשכת ההוצאה לפועל בדיקה
+הזמנה לחקירת יכולת
+מספר תיק: AB-CD. הזוכה: פלוני בדיקה. לאחר שהומצאה לך אזהרה בתיק לביצוע תביעה על סכום קצוב, עליך להתייצב לחקירת יכולת.`,
+  },
+  // Returned from docs/research/letters/drafts/l5 with the header rule (2026-12-13).
+  {
+    name: "real overlap: a bank's own notice of a restricted account (BK-02, in the catalog since L5)",
+    expect: "bank_restricted_account_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק בדיקה בע"מ, סניף בדיקה-ים
+הודעה על הגבלת חשבון ולקוח לפי חוק שיקים ללא כיסוי
+לכבוד פלוני בדיקה
+בחשבונך סורבו עשרה שיקים מסיבת אין כיסוי מספיק בתוך שנים עשר חודשים. החשבון וההגבלה יחולו בתום 15 ימים ממשלוח הודעה זו.
+לקוח מוגבל לא יפתח חשבון. ניתן לערער לבית משפט השלום.`,
+  },
+  {
+    name: "real catalog: bank_returned_checks_warning",
+    expect: "bank_returned_checks_warning",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק בדיקה לישראל בע"מ
+סניף 123 - רחוב הדוגמה 1, עיר בדיקה
+לכבוד: פלוני בדיקה
+חשבון מס' 123-4567
+תאריך משלוח: 05/01/2027
+הנדון: התראה לפי חוק שיקים ללא כיסוי, התשמ"א-1981
+הננו להודיעך כי הבנק סירב לפרוע חמישה שיקים שנמשכו על החשבון שבנדון, מהסיבה "אין כיסוי מספיק".
+אם יסורבו במשך 12 חודשים עשרה שיקים או יותר, יוטלו על החשבון ובעליו הגבלות למשך שנה אחת.
+פרטי השיקים: שיק 101 על סך 450 ש"ח, שיק 102 על סך 1,200 ש"ח, שיק 104, שיק 107, שיק 110.
+פרטים בכתב או בעל פה ניתן לקבל במחלקת העו"ש בסניף.`,
+  },
+  {
+    name: "real catalog: bank_returned_checks_warning (2) short heading, digits, quotes the law",
+    expect: "bank_returned_checks_warning",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק בדיקה - סניף מרכז העיר (מס' 45)
+פלונית בדיקה, רחוב הניסוי 3, עיר בדיקה
+מספר חשבון: 45-678-90
+התראה
+לקוח נכבד, עד היום סורבו 5 שיקים בחשבונך מחמת אין כיסוי מספיק.
+לפי סעיף 2(א) לחוק, חשבון יהיה מוגבל (להלן - חשבון מוגבל) ובעליו יהיה מוגבל (להלן - לקוח מוגבל) אם סורבו במשך שנים עשר חודשים עשרה שיקים או יותר.
+לקוח מוגבל לא יפתח חשבון. לא ימשוך אדם שיק על חשבון מוגבל.`,
+  },
+  {
+    name: "real catalog: bank_restricted_account_notice",
+    expect: "bank_restricted_account_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק בדיקה בע"מ, סניף 45
+לכבוד: פלוני בדיקה ואלמונית בדיקה
+חשבון מספר 45-6789
+יום משלוח ההודעה: 10/02/2027
+הנדון: הודעה על הגבלת חשבון לפי חוק שיקים ללא כיסוי, התשמ"א-1981
+הרינו להודיעכם כי בחשבון שבנדון סורבו 11 שיקים בתוך 12 חודשים, ולכן החשבון יהיה חשבון מוגבל ובעליו לקוחות מוגבלים.
+תאריך תחילת ההגבלה: 25/02/2027. תאריך סיום ההגבלה: 24/02/2028.
+פרטי השיקים שסורבו: מספר השיק, סכומו והתאריך שבו סורב - ראו טבלה מצורפת.
+סעיף 10 לחוק: לקוח מוגבל או לקוח מוגבל חמור רשאים לבקש מבית משפט השלום שיבטל הבאת שיק במנין השיקים שסורבו. לא יהוו עילה לערעור פגם שנפל בהתראה או אי קבלת התראה, ובלבד שהבנק שלח התראה.
+לסדרי הדין ראו תקנות שיקים ללא כיסוי (סדרי דין).`,
+  },
+  {
+    name: "real catalog: bank_restricted_account_notice (2) the regulations' title, names the earlier warning",
+    expect: "bank_restricted_account_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק הדואר בדיקה - סניף עיר בדיקה
+אל: פלונית בדיקה, מיופת כוח בחשבון 12-345
+הודעת בנק על הגבלה
+בהמשך להתראה ששלחנו אליך, הננו להודיעך כי התמלאו התנאים להגבלת החשבון בשל שיקים שסורבו מחמת אין כיסוי מספיק.
+תחילת ההגבלה: 01/03/2027. סיום ההגבלה: 29/02/2028. החל מתחילת ההגבלה הבנק לא יפרע שיקים שנמשכו על החשבון.
+בנק ישראל רשאי לפרסם את מספרי החשבונות המוגבלים.
+כל הודעה אחרת שתישלח אליך לפי החוק תוסיף על הודעת הבנק ולא תגרע ממנה.`,
+  },
+  {
+    name: "adversarial: a restriction notice that names the earlier warning (\"further to the warning under the law\")",
+    expect: "bank_restricted_account_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק בדיקה - סניף 9
+לכבוד פלוני בדיקה, חשבון 9-8765
+הודעה על הגבלה
+בהמשך להתראה לפי חוק שיקים ללא כיסוי ששלחנו אליך, סורבו בחשבונך 10 שיקים ויותר. החשבון יהיה חשבון מוגבל. תחילת ההגבלה: 01/06/2027.
+פרטי השיקים מצורפים.`,
+  },
+  {
+    name: "adversarial: a warning that says a restriction notice will follow",
+    expect: "bank_returned_checks_warning",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק בדיקה - סניף 9
+לכבוד פלונית בדיקה, חשבון 9-1234
+התראה על שיקים שסורבו
+סורבו 5 שיקים בחשבונך מחמת אין כיסוי מספיק. אם יסורבו עשרה שיקים בתוך 12 חודשים, תישלח אליך הודעה על הגבלה והחשבון יוגבל לשנה.`,
+  },
+  {
+    name: "real catalog: small_claim_filed",
+    expect: "small_claim_filed",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית המשפט לתביעות קטנות בעיר בדיקה
+ת"ק TEST-12-34
+התובעת: פלונית בדיקה
+נגד
+הנתבע: פלוני בדיקה
+הזמנה לדין
+מצורף בזה העתק כתב תביעה שהוגש נגדך. הנך מוזמן להגיש כתב הגנה תוך 30 יום מיום המצאת הזמנה זו, ולהתייצב לדיון במועד שנקבע.`,
+  },
+  {
+    name: "real catalog: small_claim_filed (2)",
+    expect: "small_claim_filed",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+לכבוד בית משפט לתביעות קטנות בבדיקה
+תיק מס' TEST-56
+כתב תביעה
+התובע: פלוני בדיקה, רחוב הבדיקה 1
+הנתבעת: חברת בדיקה בע"מ
+מקום המעשה: עיר בדיקה
+הסעד המבוקש: החזר של 1,800 ש"ח בגין מוצר פגום.
+נימוקי התביעה: המוצר לא סופק כפי שהובטח.`,
+  },
+  {
+    name: "real catalog: small_claims_judgment",
+    expect: "small_claims_judgment",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית משפט לתביעות קטנות בעיר בדיקה
+ת"ק TEST-78-90
+התובע: פלוני בדיקה
+נגד
+הנתבעת: חברת בדיקה בע"מ
+פסק דין
+לאחר ששמעתי את הצדדים, אני מקבל את התביעה בחלקה. הנתבעת תשלם לתובע 1,200 ש"ח והוצאות משפט בסך 300 ש"ח.
+ניתן להגיש בקשת רשות ערעור לבית המשפט המחוזי בתוך 30 ימים.`,
+  },
+  {
+    name: "real catalog: small_claims_judgment (2), given without a defense",
+    expect: "small_claims_judgment",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית המשפט לתביעות קטנות בבדיקה
+ת"ק TEST-21-43
+התובעת: פלונית בדיקה נגד הנתבע: פלוני בדיקה
+פסק דין
+הנתבע לא הגיש כתב הגנה במועד. לפיכך ניתן פסק דין בהעדר הגנה על יסוד כתב התביעה: הנתבע ישלם לתובעת 2,500 ש"ח.`,
+  },
+  {
+    name: "real catalog: purchase_tax_assessment",
+    expect: "purchase_tax_assessment",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל - מיסוי מקרקעין בדיקה
+מספר שומה: TEST-77
+לכבוד: פלוני בדיקה (הרוכש)
+הודעת שומה
+לאחר בדיקת הצהרת הרוכש נערכה שומה לפי מיטב השפיטה. מס רכישה לתשלום: 12,345 ש"ח.
+ניתן להגיש השגה בטופס 7013 בתוך 30 ימים מיום קבלת הודעה זו.`,
+  },
+  {
+    name: "real catalog: purchase_tax_assessment (2), self-assessment notice",
+    expect: "purchase_tax_assessment",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+מנהל מיסוי מקרקעין בדיקה
+הודעה בדבר סכום המס
+לכבוד: פלונית בדיקה
+בהתאם להצהרתך (שומה עצמית), סכום מס הרכישה שהנך חייבת בו הוא 8,900 ש"ח.`,
+  },
+  {
+    name: "real catalog: betterment_tax_assessment",
+    expect: "betterment_tax_assessment",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים - משרד מיסוי מקרקעין בדיקה
+מספר שומה: TEST-88
+לכבוד: פלוני בדיקה (המוכר)
+הודעת שומה
+סכום השבח שנקבע: 150,000 ש"ח. מס שבח לתשלום: 37,500 ש"ח.
+אם אינך מסכים, ניתן להגיש השגה בתוך 30 ימים.`,
+  },
+  {
+    name: "real catalog: betterment_tax_assessment (2), self-assessment notice",
+    expect: "betterment_tax_assessment",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+מיסוי מקרקעין בדיקה
+הודעה בדבר סכום המס
+לכבוד: פלונית בדיקה
+לפי הצהרת המוכר ושומתך העצמית, מס השבח שהנך חייבת בו הוא 4,200 ש"ח.`,
+  },
+  {
+    name: "near-miss: a purchase-tax notice that quotes the seller's betterment assessment (reader picks)",
+    expect: null,
+    candidates: ["purchase_tax_assessment", "betterment_tax_assessment"],
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+מיסוי מקרקעין בדיקה
+הודעת שומה
+לכבוד: פלוני בדיקה (הרוכש)
+מס רכישה לתשלום: 9,100 ש"ח. שווי המכירה נקבע כפי שנקבע בשומת מס השבח של המוכר.
+ניתן להגיש השגה בטופס 7013.`,
+  },
+  {
+    name: "real catalog: Small claims judgment, appeal wording with prefix, quotes claim",
+    expect: "small_claims_judgment",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית המשפט לתביעות קטנות בחיפה
+ת"ק 555-01-26
+התובעת: פלונית בדיקה  הנתבע: אלמוני בדיקה
+פסק דין
+התובעת הגישה כתב תביעה בגין נזק לרכבה. לאחר ששמעתי את הצדדים אני מקבל את התביעה.
+הנתבע ישלם לתובעת 3,000 ש"ח.
+הצדדים רשאים להגיש בקשה לרשות ערעור לבית המשפט המחוזי בתוך 30 יום.`,
+  },
+  {
+    name: "header rule: Small claim summons warning of judgment without defense",    expect: "small_claim_filed",    catalog: "real",    text: `TEST - מכתב בדיקה, לא אמיתי
+בית משפט לתביעות קטנות בירושלים
+הזמנה לדין
+הנתבע: אלמוני בדיקה
+הוגש נגדך כתב תביעה. עליך להגיש כתב הגנה תוך 30 יום. אם לא תגיש כתב הגנה, רשאי בית המשפט לתת פסק דין בהעדר הגנה.`,
+  },
+  {
+    name: "real catalog: small claims summons signed 'ניתנה היום' by the clerk (L5 review N1)",
+    expect: "small_claim_filed",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית משפט לתביעות קטנות בבדיקה
+ת"ק 1-01-27
+הזמנה לדין
+הנתבע: אלמוני בדיקה  התובע: פלוני בדיקה
+מצורף כתב תביעה. עליך להגיש כתב הגנה תוך 30 יום מיום ההמצאה ולהתייצב לדיון ביום 1.3.2027.
+ניתנה היום 5.1.2027, מזכירות בית המשפט.`,
+  },
+  {
+    name: "real catalog: checks-law notice: 'לקוח המבקש לקבל פרטים' (L5 review N6)",
+    expect: "bank_restricted_account_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק בדיקה בע"מ, סניף 12
+הודעה על הגבלת חשבון לפי חוק שיקים ללא כיסוי
+תחילת ההגבלה: 1.3.2027. סיום ההגבלה: 29.2.2028.
+לקוח המבקש לקבל פרטים נוספים על השיקים שסורבו יפנה למחלקת העו"ש בסניף.`,
+  },
+  {
+    name: "real catalog: checks-law notice quoting s.4 with 'לקוח מוגבל מיוחד' (L5 review N8)",
+    expect: "bank_restricted_account_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק בדיקה בע"מ, סניף 12
+הודעה על הגבלה
+חוק שיקים ללא כיסוי סעיף 4: לקוח מוגבל, לקוח מוגבל חמור או לקוח מוגבל מיוחד לא יפתח חשבון.
+תחילת ההגבלה: 1.3.2027.`,
+  },
+  {
+    name: "real catalog: purchase tax assessment explaining appeal path (ועדת ערר, בהשגה) (L5 review N11)",
+    expect: "purchase_tax_assessment",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+מיסוי מקרקעין בדיקה
+הודעת שומה - מס רכישה
+הרוכש: פלוני בדיקה. סכום המס: 80,000 ש"ח.
+על שומה זו ניתן להגיש השגה תוך 30 יום. על ההחלטה בהשגה ניתן לערור לוועדת ערר.`,
+  },
+  {
+    name: "real catalog: betterment assessment with 'ועדת ערר' in rights text (L5 review N12)",
+    expect: "betterment_tax_assessment",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+מנהל מיסוי מקרקעין בדיקה
+הודעת שומה
+מס שבח - המוכר: אלמוני בדיקה.
+זכויותיך: השגה תוך 30 יום; ערר לוועדת ערר תוך 30 יום מקבלת ההחלטה.`,
+  },
+  {
+    name: "real catalog: small claims judgment with 'ניתן היום' and appeal words, given in Execution-less text (L5 review N13)",
+    expect: "small_claims_judgment",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית המשפט לתביעות קטנות בבדיקה
+פסק דין
+הנתבע ישלם לתובע 2,000 ש"ח. ניתן להגיש בקשת רשות ערעור לבית המשפט המחוזי תוך 30 יום.
+ניתן היום 1.2.2027 בהעדר הצדדים.`,
+  },
+  {
+    name: "real catalog: small claims judgment noting a judgment is enforceable at Execution Office (L5 review N14)",
+    expect: "small_claims_judgment",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית המשפט לתביעות קטנות בבדיקה
+פסק דין
+הנתבע ישלם לתובע 2,000 ש"ח תוך 30 יום, שאם לא כן ניתן יהיה לפתוח תיק בהוצאה לפועל. רשות ערעור לבית המשפט המחוזי תוך 30 יום.`,
+  },
+  {
+    name: "real catalog: checks warning noting holders may go to the Execution Office (L5 review N15)",
+    expect: "bank_returned_checks_warning",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק בדיקה, סניף 3
+התראה על שיקים שסורבו
+הבנק סירב לפרוע 5 שיקים. אם יסורבו 10 שיקים ב-12 חודשים החשבון יוגבל. מחזיק בשיק רשאי לפנות להוצאה לפועל.`,
+  },
+  {
+    name: "real overlap: income tax 'הודעת שומה' from real estate tax? (שומת מס הכנסה with מיסוי מקרקעין office name) (L5 review W10)",
+    expect: null,
+    candidates: ["betterment_tax_assessment","purchase_tax_assessment"],
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים - מיסוי מקרקעין בדיקה
+הודעת שומה - מס שבח ומס רכישה
+המוכר: אלמוני בדיקה  הרוכש: פלוני בדיקה`,
+  },
+  {
+    name: "real catalog: seller notice 'מס שבח ומס רכישה' (L5 review R8)",
+    expect: "betterment_tax_assessment",
+    alsoFits: ["purchase_tax_assessment"],
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+מיסוי מקרקעין בדיקה
+הודעת שומה
+המוכר: אלמוני בדיקה. שומת מס שבח ומס רכישה לעסקה ברחוב הבדיקה.`,
+  },
+  {
+    name: "real catalog: buyer notice 'מס רכישה ומס שבח' (both named) (L5 review R9)",
+    expect: "purchase_tax_assessment",
+    alsoFits: ["betterment_tax_assessment"],
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+מיסוי מקרקעין בדיקה
+הודעת שומה
+הרוכש: פלוני בדיקה. שומת מס רכישה ומס שבח לעסקה.`,
+  },
+  {
+    name: "header rule: small claims judgment given in absence after a summons quoting 'הזמנה לדין' (L5 review R10)",    expect: "small_claims_judgment",    catalog: "real",    text: `TEST - מכתב בדיקה, לא אמיתי
+בית משפט לתביעות קטנות בבדיקה
+פסק דין
+הנתבע קיבל הזמנה לדין ולא הגיש כתב הגנה. ניתן פסק דין בהעדר הגנה. ניתן להגיש בקשה לביטול תוך 30 יום.`,
+  },
+  // Returned from docs/research/letters/drafts/l6 with the header rule (2026-12-13).
+  {
+    name: "L6 assessment after a 1301 return, tax due",
+    expect: "income_tax_assessment_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל - מס הכנסה
+פקיד השומה תל אביב 9
+הודעת שומה לשנת המס 2025
+לכבוד פלוני בדיקה
+ההכנסה החייבת: 120,000 ש"ח. סכום המס: 18,000 ש"ח. יתרת המס לתשלום: 2,000 ש"ח.
+עליך לשלם את יתרת המס תוך 15 יום. אם אתה חולק על השומה רשאי אתה להגיש השגה לפי סעיף 150 לפקודת מס הכנסה תוך 30 יום.`,
+  },
+  {
+    name: "L6 assessment after a 135 refund request (refund)",
+    expect: "income_tax_assessment_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+מס הכנסה - פקיד שומה ירושלים
+הודעת השומה
+שם: פלונית בדיקה  שנת המס 2024
+חישוב המס: הכנסה חייבת 80,000 ש"ח. נוכה במקור 9,000 ש"ח. החזר מס: 1,500 ש"ח יועבר לחשבון הבנק.`,
+  },
+  {
+    name: "L6 best-judgment assessment for a non-filer",
+    expect: "income_tax_assessment_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים - פקיד השומה חיפה
+הודעת שומה לפי מיטב השפיטה
+לא הגשת דוח לשנת המס 2023. הכנסתו החייבת של הנישום נקבעה לפי מיטב שפיטתו של פקיד השומה.`,
+  },
+  {
+    name: "L6 second positive: self-assessment confirmation wording",
+    expect: "income_tax_assessment_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל
+מס הכנסה - פקיד השומה באר שבע
+הודעת שומה - שומה עצמית לשנת המס 2025
+סכום המס לפי הדוח: 4,000 ש"ח. נוכה במקור 4,000 ש"ח. יתרת המס: 0.`,
+  },
+  {
+    name: "real catalog: work grant decision, full [L6]",
+    expect: "tax_work_grant_decision",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל
+הנדון: קביעת זכאות למענק עבודה לשנת המס 2025
+לכבוד פלוני בדיקה
+הרינו להודיעך כי נקבע שאתה זכאי למענק עבודה. סכום המענק ישולם בתשלומים לחשבון הבנק.
+אם אינך מסכים לקביעה, באפשרותך להגיש השגה בכתב בתוך 30 יום.`,
+  },
+  {
+    name: "real catalog: work grant decision, rejection, KZ wording [L6]",
+    expect: "tax_work_grant_decision",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המיסים
+הקביעה על זכאותך למענק העבודה
+לאחר בדיקת תביעתך נמצא כי אינך זכאי למענק. ניתן להגיש הודעת השגה מנומקת.`,
+  },
+  {
+    name: "real catalog: work grant decision that says a repayment demand may follow [L6]",
+    expect: "tax_work_grant_decision",
+    catalog: "real",
+    candidates: [
+      "tax_work_grant_decision",
+      "tax_work_grant_repayment_demand"
+    ],
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל
+קביעת זכאות למענק עבודה
+נקבע כי אתה זכאי למענק. אם יתברר כי שולם לך יותר מהמגיע, תישלח אליך דרישה להחזר.`,
+  },
+  {
+    name: "real catalog: BTL garnishment order, debtor's copy [L6]",
+    expect: "btl_garnishment_order",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+צו עיקול נכסי החייב הנמצאים בידי צד שלישי על פי סעיפים 7 עד 7ב לפקודת המסים (גביה)
+לכבוד: בנק בדיקה בע"מ (הצד השלישי)   העתק: פלוני בדיקה (החייב)
+הואיל והחייב לא שילם חוב בדמי ביטוח, הנני מורה לעקל כספים של החייב.
+פקיד גבייה`,
+  },
+  {
+    name: "real catalog: BTL garnishment, BTL page wording [L6]",
+    expect: "btl_garnishment_order",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+ביטוח לאומי - אגף הגבייה
+צו לעיקול נכסים
+העתק לחייב. על פי פקודת המסים (גביה) הנכם מתבקשים לעכב כספי החייב.`,
+  },
+  {
+    name: "header rule: BTL garnishment order mentions earlier demand [L6]",    expect: "btl_garnishment_order",    catalog: "real",    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+צו לעיקול נכסים
+לאחר שנשלחה לחייב דרישת תשלום ולא שולם החוב בדמי ביטוח, מורה פקיד הגבייה לעקל.`,
+  },
+  {
+    name: "real catalog: BTL cancellation quotes the order title [L6]",
+    expect: "btl_garnishment_cancelled",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+צו לביטול העיקול
+הנני מורה על ביטול צו עיקול נכסי החייב הנמצאים בידי צד שלישי שנשלח אליכם. העתק: פלוני בדיקה.
+פקיד הגבייה`,
+  },
+  {
+    name: "real catalog: BTL cancellation, KZ wording [L6]",
+    expect: "btl_garnishment_cancelled",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+ביטוח לאומי
+הוראת ביטול עיקול
+בעקבות הסדר תשלומים שנחתם, בוטל העיקול.`,
+  },
+  {
+    name: "header rule: BTL payment demand warning of a garnishment order [L6]",    expect: "btl_payment_demand",    catalog: "real",    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+דרישת תשלום
+חוב בדמי ביטוח טרם שולם. אם לא ישולם, רשאי פקיד הגבייה לשלוח צו לעיקול נכסים לפי פקודת המסים.`,
+  },
+  {
+    name: "header rule: bank: BTL cancellation received [L6]",    expect: null,    catalog: "real",    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק בדיקה
+התקבל צו לביטול העיקול מאת המוסד לביטוח לאומי והעיקול בחשבונך הוסר.`,
+  },
+  {
+    name: "real catalog: work grant decision approving, plausible wording w/o objection word (L6 review R14)",
+    expect: "tax_work_grant_decision",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל - מענק עבודה
+הודעה על קביעת זכאות למענק עבודה לשנת 2025
+נמצאת זכאי. סכום המענק: 4,200 ש"ח ישולם ב-4 תשלומים.`,
+  },
+  {
+    name: "real catalog: BTL garnishment order that explains cancellation (L6 review R19)",
+    expect: "btl_garnishment_order",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי - פקיד הגבייה
+צו עיקול נכסי החייב הנמצאים בידי צד שלישי
+לפי פקודת המסים (גבייה). חוב בדמי ביטוח. עם הסדרת החוב יישלח צו לביטול העיקול לכל הגורמים.`,
+  },
+  {
+    name: "header rule: BTL debt reminder threatening a garnishment (L6 review R21)",    expect: "btl_debt_reminder",    catalog: "real",    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+תזכורת: חוב בדמי ביטוח
+אם החוב לא ישולם, פקיד הגבייה יוציא צו לעיקול נכסים לפי פקודת המסים (גבייה).`,
+  },
+  {
+    name: "header rule: BTL debt balance notice mentioning an existing garnishment (L6 review R22)",    expect: "btl_debt_balance_notice",    catalog: "real",    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+הודעה על יתרת חוב
+יתרת חוב בדמי ביטוח 5,000 ש"ח. בגין החוב הוטל צו לעיקול נכסים על ידי פקיד הגבייה.`,
+  },
+  {
+    name: "real catalog: Tax Authority letter: assessment by agreement 'שומה בהסכם' (L6 review R30)",
+    expect: "income_tax_assessment_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים - פקיד השומה פתח תקווה
+הודעת שומה בהסכם לשנת המס 2024 לפי סעיף 145
+ההכנסה החייבת לפי ההסכם: 110,000 ש"ח. יתרת המס לתשלום תוך 15 יום.`,
+  },
+  {
+    name: "real catalog: notice with 'ההכנסה החייבת במס' (L6 review F2)",
+    expect: "income_tax_assessment_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+מס הכנסה - פקיד שומה ירושלים 3
+הודעת שומה לפי סעיף 145(א)(2)
+סך ההכנסה החייבת במס: 95,000 ש"ח. סכום המס: 9,000 ש"ח.`,
+  },
+  {
+    name: "real catalog: refund decision with 'מס הכנסה' and 'החזר מס' and 'שומה' only (L6 review F4)",
+    expect: "income_tax_assessment_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים - מס הכנסה
+הודעת שומה - החזר מס לשנת המס 2023
+חישוב המס מצורף. סכום ההחזר 2,100 ש"ח יועבר לחשבונך.`,
+  },
+  {
+    name: "real catalog: notice that mentions 'ביטוח לאומי' deduction line (L6 review F5)",
+    expect: "income_tax_assessment_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל - פקיד השומה נתניה
+הודעת שומה לשנת המס 2025
+הכנסה חייבת 70,000. ניכוי דמי ביטוח לאומי: 3,000. חישוב המס מצורף.`,
+  },
+  {
+    name: "real catalog: notice that mentions the 'מוסד לביטוח לאומי' (as a payer of allowances) (L6 review F6)",
+    expect: "income_tax_assessment_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל - פקיד השומה נתניה
+הודעת שומה לשנת המס 2025
+הכנסה חייבת 70,000 כולל דמי אבטלה מהמוסד לביטוח לאומי. חישוב המס מצורף.`,
+  },
+  {
+    name: "real catalog: BTL garnishment order copy saying how to ask cancellation (L6 review R33)",
+    expect: "btl_garnishment_order",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+העתק: צו לעיקול נכסים לפי פקודת המסים (גבייה)
+פקיד הגבייה הורה לבנק לעקל. לאחר תשלום החוב תישלח הוראת ביטול עיקול.`,
+  },
+  {
+    name: "real catalog: assessment with loss-offset line 'קיזוז הפסדים' (L6 review 2 N1)",
+    expect: "income_tax_assessment_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל - פקיד השומה תל אביב 1
+הודעת שומה לשנת המס 2025
+הכנסה חייבת לפני קיזוז הפסדים: 120,000. קיזוז הפסד מועבר: 20,000. ההכנסה החייבת: 100,000. חישוב המס מצורף.`,
+  },
+  {
+    name: "real catalog: assessment warning 'יינקטו הליכי גבייה' (L6 review 2 N2)",
+    expect: "income_tax_assessment_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל - פקיד השומה חיפה
+הודעת שומה לשנת המס 2025
+ההכנסה החייבת: 90,000. יתרת המס לתשלום: 2,000 ש"ח. אם היתרה לא תשולם במועד יינקטו הליכי גבייה.`,
+  },
+  {
+    name: "real catalog: assessment rights text naming 'פקודת המסים (גבייה)' (L6 review 2 N3)",
+    expect: "income_tax_assessment_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל - פקיד השומה ירושלים
+הודעת שומה לשנת המס 2024
+הכנסה חייבת: 80,000. יתרת המס לתשלום: 1,000 ש"ח. סכום שלא ישולם ייגבה לפי פקודת המסים (גבייה).`,
+  },
+  {
+    name: "real catalog: assessment rights text 'פקיד השומה רשאי להוציא צו שומה' (L6 review 2 N4)",
+    expect: "income_tax_assessment_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל - פקיד השומה נתניה
+הודעת שומה לשנת המס 2025 לפי מיטב השפיטה
+ההכנסה החייבת: 140,000. אם תגיש השגה ולא יושג הסכם, רשאי פקיד השומה להוציא צו שומה.`,
+  },
+  {
+    name: "real catalog: assessment with refund offset against debt 'קיזוז' (L6 review 2 N5)",
+    expect: "income_tax_assessment_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל - פקיד השומה רמת גן
+הודעת שומה - החזר מס לשנת המס 2024
+ההכנסה החייבת: 60,000. החזר מס: 1,800 ש"ח. ההחזר יועבר לחשבונך לאחר קיזוז חובות קודמים, אם יש.`,
+  },
+  {
+    name: "real catalog: assessment noting next year's advance rate 'שיעור המקדמות' (L6 review 2 N6)",
+    expect: "income_tax_assessment_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל - פקיד השומה פתח תקווה
+הודעת שומה לשנת המס 2024
+הכנסה חייבת: 200,000. יתרת המס: 5,000. שיעור המקדמות לשנת 2026 עודכן בהתאם.`,
+  },
+  {
+    name: "real catalog: BTL order to employer: 'לאחר ניכוי מס הכנסה' (L6 review 2 N9)",
+    expect: "btl_garnishment_order",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי - פקיד הגבייה
+צו עיקול נכסי החייב הנמצאים בידי צד שלישי
+לפי פקודת המסים (גבייה), בגין חוב בדמי ביטוח, יש לעקל משכר החייב לאחר ניכוי מס הכנסה ודמי ביטוח.`,
+  },
+  {
+    name: "real catalog: BTL order listing tax refunds from 'רשות המסים' as attachable (L6 review 2 N10)",
+    expect: "btl_garnishment_order",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי - פקיד הגבייה
+צו לעיקול נכסי החייב
+חוב בדמי ביטוח. הצד השלישי יעקל כספים המגיעים לחייב, לרבות החזרים מרשות המסים.`,
+  },
+  {
+    name: "real catalog: BTL order naming the bank branch with 'בנק' and 'לקוח' (L6 review 2 N11)",
+    expect: "btl_garnishment_order",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי - פקיד הגבייה
+צו עיקול נכסי החייב הנמצאים בידי צד שלישי
+אל: בנק בדיקה בע"מ, סניף 999. החייב, לקוח הבנק, חייב דמי ביטוח. עליכם לעקל את יתרות החשבון.`,
+  },
+  {
+    name: "real catalog: BTL cancellation 'בוטל לאחר תשלום החוב במלואו' (L6 review 2 N12)",
+    expect: "btl_garnishment_cancelled",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי - פקיד הגבייה
+צו לביטול עיקול
+העיקול שהוטל בגין חוב בדמי ביטוח בוטל לאחר תשלום החוב במלואו. העתק לצד השלישי.`,
+  },
+  {
+    name: "real catalog: BTL cancellation 'עם הסדרת החוב' (past) (L6 review 2 N13)",
+    expect: "btl_garnishment_cancelled",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+צו לביטול העיקול
+עם הסדרת החוב בדמי ביטוח, העיקול שהוטל אצל הצד השלישי מבוטל. העתק לחייב.`,
+  },
+  {
+    name: "real catalog: BTL cancellation sent 'נשלח' plus 'העתק ישלח' to bank (L6 review 2 N14)",
+    expect: "btl_garnishment_cancelled",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי - פקיד הגבייה
+הוראת ביטול עיקול
+העיקול בגין חוב בדמי ביטוח בוטל. העתק הוראה זו ישלח לצד השלישי.`,
+  },
+  {
+    name: "real catalog: work grant decision closing line 'לקבלת מידע נוסף' (L6 review 2 N15)",
+    expect: "tax_work_grant_decision",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל - מענק עבודה
+הודעה על קביעת זכאות למענק עבודה לשנת 2025
+הוחלט כי הינך זכאי. סכום המענק: 3,000 ש"ח. לקבלת מידע נוסף פנה למוקד.`,
+  },
+  {
+    name: "real catalog: work grant decision rights text 'ניתן להגיש השגה ולהמציא מסמכים' (L6 review 2 N16)",
+    expect: "tax_work_grant_decision",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל
+קביעת הזכאות למענק עבודה לשנת 2025
+נמצא כי אינך זכאי. ניתן להגיש השגה תוך 60 יום ולהמציא מסמכים התומכים בה.`,
+  },
+  {
+    name: "real catalog: work grant decision: claim 'תיבדק' in rights text (L6 review 2 N17)",
+    expect: "tax_work_grant_decision",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל
+קביעת זכאותך למענק עבודה לשנת 2024
+סכום המענק: 2,000 ש"ח. השגה שתוגש תיבדק תוך 180 יום.`,
+  },
+  {
+    name: "header rule: BTL debt reminder that says garnishment cancelled 'צו לביטול עיקול' will follow (no future verb) (L6 review 2 W1)",    expect: "btl_debt_reminder",    catalog: "real",    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+תזכורת: חוב בדמי ביטוח
+רק בתשלום מלוא החוב יוצא צו לביטול עיקול.`,
+  },
+  {
+    name: "real catalog: work grant decision with repayment line 'דרישה להחזר' (should tie or decision) (L6 review 2 W9)",
+    expect: "tax_work_grant_repayment_demand",
+    alsoFits: ["tax_work_grant_decision"],
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל
+קביעת זכאות למענק עבודה לשנת 2023 - דרישה להחזר
+נמצא כי שולם לך מענק עבודה שלא היה מגיע לך. הסכום: 500 ש"ח בתוספת הפרשי הצמדה.`,
+  },
+  // Returned from docs/research/letters/drafts/l7 with the header rule (2026-12-13).
+  // L7 (2026-12-13): arnona_garnishment_order (AR-10) and adversarial probes. Fictional letters.
+  {
+    "name": "L7 G1 city order to bank, copy to debtor",
+    "expect": "arnona_garnishment_order",
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nעיריית בדיקה - אגף הגבייה\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי על פי סעיפים 7 עד 7ב לפקודת המסים (גביה)\nלכבוד: בנק בדיקה בע\"מ, סניף 900\nהעתק: פלוני בדיקה\nהחייב חייב לעירייה חוב ארנונה בסך 4,250 ש\"ח. הנכם מצווים לעקל את כספי החייב המצויים בידיכם.\nפקיד הגבייה"
+  },
+  {
+    "name": "L7 G2 local council order to employer, no supporting",
+    "expect": "arnona_garnishment_order",
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nהמועצה המקומית בדיקה\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי\nלכבוד: חברת בדיקה בע\"מ (המעסיק)\nבגין חוב בארנונה של החייב פלונית בדיקה, יש לעקל את משכורתה המגיעה ממכם."
+  },
+  {
+    "name": "L7 G3 ktiv haser, עירית + עקול",
+    "expect": "arnona_garnishment_order",
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nעירית בדיקה\nצו עקול נכסי החייב הנמצאים בידי צד שלישי\nהחוב: ארנונה לשנים 2025-2026. פקיד הגביה."
+  },
+  {
+    "name": "L7 G4 regional council, צד ג",
+    "expect": "arnona_garnishment_order",
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nהמועצה האזורית בדיקה\nצו עיקול נכסי החייב הנמצאים בידי צד ג'\nחוב ארנונה של אלמוני בדיקה. חברת כרטיסי אשראי בדיקה מתבקשת לעקל."
+  },
+  {
+    "name": "L7 A1 cancellation of a city garnishment",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nעיריית בדיקה\nהודעה על ביטול צו עיקול\nבהמשך לצו עיקול נכסי החייב הנמצאים בידי צד שלישי בגין חוב ארנונה, החוב הוסדר והעיקול מבוטל."
+  },
+  {
+    "name": "L7 A2 Tax Authority form 9, no arnona",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nרשות המסים בישראל\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי על פי פקודת המסים (גביה)\nחוב מס הכנסה של החייב פלוני בדיקה."
+  },
+  {
+    "name": "L7 A3 Tax Authority form 9 that mentions arnona in passing",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nרשות המסים - פקיד גבייה\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי\nהחוב: מס הכנסה. אין לכלול בעיקול כספים שהועברו לתשלום ארנונה לעיריית בדיקה."
+  },
+  {
+    "name": "header rule: L7 A4 Bituach Leumi form 9 mentioning a city",    "expect": "btl_garnishment_order",    "catalog": "real",    "text": "TEST - מכתב בדיקה, לא אמיתי\nהמוסד לביטוח לאומי - פקיד הגבייה\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי\nחוב דמי ביטוח לאומי. החייב מתגורר בעיריית בדיקה ומשלם ארנונה."
+  },
+  {
+    "name": "L7 A5 water corporation order",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nתאגיד המים בדיקה בע\"מ (בבעלות עיריית בדיקה)\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי\nחוב בגין צריכת מים. החשבון אינו כולל ארנונה."
+  },
+  {
+    "name": "L7 A6 Execution Office garnishment on a city's arnona claim",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nלשכת ההוצאה לפועל בדיקה\nתיק הוצאה לפועל 1-2-AB\nהזוכה: עיריית בדיקה  החייב: פלוני בדיקה\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי - חוב ארנונה פסוק."
+  },
+  {
+    "name": "L7 A7 city warning before garnishment quoting the title",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nעיריית בדיקה - מחלקת הגבייה\nהתראה לפני עיקול\nאם חוב הארנונה לא ישולם תוך 15 ימים, יוטל צו עיקול נכסי החייב הנמצאים בידי צד שלישי."
+  },
+  {
+    "name": "L7 A8 city: intends to seize",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nהעירייה\nהודעה על כוונה לעקל\nחוב ארנונה פתוח. בכוונתנו להוציא צו עיקול נכסי החייב הנמצאים בידי צד שלישי."
+  },
+  {
+    "name": "header rule: L7 A9 bank's notice to customer quoting the city's order",    "expect": null,    "catalog": "real",    "text": "TEST - מכתב בדיקה, לא אמיתי\nבנק בדיקה בע\"מ\nלקוח יקר, התקבל בבנק צו עיקול נכסי החייב הנמצאים בידי צד שלישי מאת עיריית בדיקה בגין חוב ארנונה. הכספים בחשבונך עוקלו."
+  },
+  {
+    "name": "L7 A10 city first demand letter (not the order)",
+    "expect": "arnona_first_demand",
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nעיריית בדיקה\nמכתב דרישה\nחוב ארנונה בסך 2,000 ש\"ח. אם לא ישולם, העירייה תפעל לפי פקודת המסים (גביה), לרבות עיקול."
+  },
+  {
+    "name": "L7 A11 city immediate-payment demand mentioning garnishment",
+    "expect": "arnona_demand_immediate",
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nעיריית בדיקה\nדרישה לתשלום מיידי\nחוב הארנונה טרם שולם. אחרת יוטלו עיקולים על חשבון הבנק."
+  },
+  {
+    "name": "header rule: L7 A12 city order that also mentions the earlier written demand",    "expect": "arnona_garnishment_order",    "catalog": "real",    "text": "TEST - מכתב בדיקה, לא אמיתי\nעיריית בדיקה\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי\nלאחר שנשלחה לחייב דרישה בכתב לתשלום חוב הארנונה ולא שולם, הנכם מצווים לעקל. פקודת המסים (גביה)."
+  },
+  {
+    "name": "L7 A13 city garnishment for a parking fine debt",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nעיריית בדיקה\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי\nחוב בגין דוח חניה וארנונה."
+  },
+  {
+    "name": "L7 A14 city garnishment for betterment levy",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nעיריית בדיקה\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי\nחוב היטל השבחה. החוב אינו חוב ארנונה."
+  },
+  {
+    "name": "L7 A15 city vehicle seizure notice (other form)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nעיריית בדיקה\nהודעה בדבר עיקול נכס שהעברתו טעונה רישום\nחוב ארנונה. רכב מספר AB-CD."
+  },
+  {
+    "name": "header rule: L7 A16 city notice on seized property (s. 7A(5)) quoting the order",    "expect": null,    "catalog": "real",    "text": "TEST - מכתב בדיקה, לא אמיתי\nעיריית בדיקה - פקיד הגבייה\nהודעה לחייב על נכס שעוקל\nבעקבות צו עיקול נכסי החייב הנמצאים בידי צד שלישי בגין חוב ארנונה, הודיע הבנק כי עוקלו 1,200 ש\"ח."
+  },
+  {
+    "name": "L7 A17 Fines Center garnishment naming a city",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nהמרכז לגביית קנסות, אגרות והוצאות\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי\nהחוב: קנס שהטילה עיריית בדיקה. ארנונה אינה כלולה."
+  },
+  {
+    "name": "L7 A18 city arnona bill mentioning garnishment rights",
+    "expect": "arnona_bill",
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nעיריית בדיקה\nהודעת תשלום ארנונה לשנת 2027\nאי תשלום עלול להוביל לצו עיקול. ניתן להגיש השגה."
+  },
+  {
+    "name": "header rule: L7 A19 Bituach Leumi order without any city",    "expect": "btl_garnishment_order",    "catalog": "real",    "text": "TEST - מכתב בדיקה, לא אמיתי\nהמוסד לביטוח לאומי\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי\nדמי ביטוח."
+  },
+  {
+    "name": "L7 A20 the order without a sender name (low only)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי\nחוב ארנונה. פקודת המסים (גביה)."
+  },
+  {
+    "name": "L7 A21 cancellation, ktiv haser",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nעיריית בדיקה\nביטול העקול\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי בגין ארנונה - בוטל."
+  },
+  {
+    "name": "L7 A22 debtor's request to lift the order",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nלכבוד עיריית בדיקה, מחלקת הגבייה\nהנדון: בקשה להסרת עיקול\nקיבלתי צו עיקול נכסי החייב הנמצאים בידי צד שלישי בגין חוב ארנונה, אך החוב כבר שולם."
+  },
+  {
+    "name": "L7 A23 city receipt after paying under the order",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nעיריית בדיקה\nקבלה על תשלום\nהתקבל תשלום חוב ארנונה בעקבות צו עיקול נכסי החייב הנמצאים בידי צד שלישי."
+  },
+  {
+    "name": "L7 A24 administrative court petition against the order",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nבית המשפט לעניינים מנהליים בבדיקה\nעתירה מנהלית\nהעותר: פלוני בדיקה  המשיבה: עיריית בדיקה\nהעותר מבקש לבטל את צו עיקול נכסי החייב הנמצאים בידי צד שלישי שהוצא בגין ארנונה."
+  },
+  {
+    "name": "L7 A25 Execution Office warning without 'לשכת'",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nהוצאה לפועל בדיקה\nאזהרה\nהזוכה: עיריית בדיקה. צו עיקול נכסי החייב הנמצאים בידי צד שלישי. חוב ארנונה."
+  },
+  {
+    "name": "L7 A26 city confirms the debt was settled",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nהמועצה המקומית בדיקה\nהחוב הוסדר במלואו. צו עיקול נכסי החייב הנמצאים בידי צד שלישי בגין חוב ארנונה יבוטל."
+  },
+  {
+    "name": "L7 A27 Tax Authority order, other spelling רשות המיסים",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nרשות המיסים\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי\nמס ערך מוסף. העסק פועל בנכס שבגינו משולמת ארנונה."
+  },
+  {
+    "name": "header rule: L7 A28 city's arnona discount decision mentioning a past garnishment (weak: the body names a garnishment, so the reader picks from the list)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nעיריית בדיקה\nהנחה בארנונה\nאושרה לך הנחה כי אתה עולה חדש. בעבר הוצא נגדך צו עיקול נכסי החייב הנמצאים בידי צד שלישי."
+  },
+  {
+    "name": "L7 A29 arnona objection answer mentioning the order",
+    "expect": "arnona_objection_answer",
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nעיריית בדיקה - מנהל הארנונה\nתשובה להשגה\nהשגתך על חיוב הארנונה נדחתה. אין בהגשת ההשגה כדי לעכב את צו עיקול נכסי החייב הנמצאים בידי צד שלישי."
+  },
+  {
+    "name": "L7 A30 employer's letter to employee quoting the city's order (low only)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nחברת בדיקה בע\"מ - משאבי אנוש\nלעובד פלוני בדיקה: קיבלנו צו עיקול נכסי החייב הנמצאים בידי צד שלישי מעיריית בדיקה בגין חוב ארנונה, ונעקל משכרך."
+  },
+  {
+    "name": "L7 A31 council letter with only 'צו עיקול' (no form title)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nהמועצה המקומית בדיקה\nצו עיקול\nחוב ארנונה."
+  },
+  {
+    "name": "L7 A32 sender only 'המועצה' (low)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדיקה, לא אמיתי\nהמועצה\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי\nחוב ארנונה."
+  },
+  // Returned from docs/research/letters/drafts/fixtures-kept-then-held.ts.txt (2026-12-13).
+  {
+    name: "real catalog: bank_aggravated_restriction_notice",
+    expect: "bank_aggravated_restriction_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק ישראל - הפיקוח על הבנקים
+מדור חשבונות מוגבלים, ת"ד 780 ירושלים
+לכבוד: פלוני בדיקה, מספר זהות 123-456-78
+תאריך משלוח ההודעה: 15/03/2027
+הנדון: הודעת המפקח על הבנקים על הגבלה בנסיבות מחמירות
+חשבונך מס' 12-345 בבנק בדיקה, סניף 67, הוגבל בשנית בתוך שלוש שנים מתום תקופת הגבלה קודמת, ולכן הנך לקוח מוגבל חמור לפי סעיף 3 לחוק שיקים ללא כיסוי.
+כל חשבונותיך יוגבלו לתקופה של שנתיים. תאריך תחילת ההגבלה: 01/04/2027. תאריך סיום ההגבלה: 31/03/2029.
+בנק ישראל רשאי לפרסם את שמך, אלא אם הגשת ערעור לבית משפט השלום והודעת לבנק ישראל על כך בדואר רשום, בצירוף העתק, תוך 60 ימים מיום משלוח הודעה זו.`,
+  },
+  {
+    name: "real catalog: bank_aggravated_restriction_notice (2) to a joint owner, names the bank's notice",
+    expect: "bank_aggravated_restriction_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק ישראל
+המפקח על הבנקים
+אל: אלמונית בדיקה, שותפה בחשבון 34-567 בבנק בדיקה
+הודעת מפקח על הגבלה - חשבון משותף
+שותפך לחשבון, פלוני בדיקה, הוא לקוח מוגבל חמור, בעקבות הודעה על הגבלה שנשלחה אליו מהבנק. לכן החשבון המשותף יוגבל במשיכת שיקים בלבד.
+את רשאית לפתוח חשבון אחר. תאריכי תחילה וסיום של ההגבלה: 01/05/2027 - 30/04/2029.`,
+  },
+  {
+    name: "real catalog: civil_claim_filed",
+    expect: "civil_claim_filed",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית משפט השלום בעיר בדיקה
+ת"א TEST-11-22
+התובע: פלוני בדיקה
+נגד
+הנתבעת: פלונית בדיקה
+כתב תביעה
+סוג התביעה: כספית. הסעד המבוקש: 60,000 ש"ח.
+תמצית הטענות: הנתבעת לא שילמה עבור עבודות שבוצעו.
+הזמנה לדין: הנך מוזמן להגיש כתב הגנה בתוך המועד הקבוע בתקנות.`,
+  },
+  {
+    name: "real catalog: civil_claim_filed (2), district court",
+    expect: "civil_claim_filed",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית המשפט המחוזי בבדיקה
+ת"א TEST-33-44
+התובעת: חברת בדיקה בע"מ
+נגד
+הנתבע: פלוני בדיקה
+הזמנה לדין
+הואיל והתובעת הגישה נגדך כתב תביעה, הנך מוזמן להגיש כתב הגנה בתוך שישים ימים מיום שהומצאה לך הזמנה זו.`,
+  },
+  {
+    name: "real catalog: civil claim summons signed 'ניתנה היום' (L5 review N2)",
+    expect: "civil_claim_filed",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית משפט השלום בבדיקה
+ת"א 1-01-27
+הזמנה לדין
+הנתבע: אלמוני בדיקה  התובע: פלוני בדיקה
+הוגש נגדך כתב תביעה. עליך להגיש כתב הגנה תוך 60 ימים מיום שהומצאה לך הזמנה זו.
+ניתנה היום 5.1.2027, מזכיר בית המשפט.`,
+  },
+  {
+    name: "real catalog: civil claim mentioning a prior Execution Office file (L5 review N4)",
+    expect: "civil_claim_filed",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בית משפט השלום בבדיקה
+כתב תביעה
+התובעת: חברת בדיקה בע"מ  הנתבע: אלמוני בדיקה
+בעבר נפתח נגד הנתבע תיק בהוצאה לפועל שנסגר. הסעד המבוקש: 20,000 ש"ח. עליך להגיש כתב הגנה.`,
+  },
+  {
+    name: "real catalog: aggravated notice: 'המבקש לערער' wording (L5 review N9)",
+    expect: "bank_aggravated_restriction_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק ישראל - המפקח על הבנקים
+הודעת המפקח על הגבלה
+הנך לקוח מוגבל חמור לפי חוק שיקים ללא כיסוי. תחילת ההגבלה 1.4.2027, לתקופה של שנתיים.
+לקוח המבקש לערער יגיש ערעור לבית משפט השלום ויודיע לבנק ישראל בדואר רשום תוך 60 ימים.`,
+  },
+  {
+    name: "real catalog: aggravated notice: 'פנייתך' in a contact line (L5 review N10)",
+    expect: "bank_aggravated_restriction_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק ישראל - הפיקוח על הבנקים
+הודעה על הגבלה בנסיבות מחמירות
+הנך לקוח מוגבל חמור. תחילת ההגבלה 1.4.2027.
+לבירורים ניתן לפנות למדור חשבונות מוגבלים; פנייתך תיענה תוך 14 ימים.`,
+  },
+  {
+    name: "real catalog: work grant repayment demand [L6]",
+    expect: "tax_work_grant_repayment_demand",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל
+הנדון: דרישה להחזר מענק עבודה ששולם ביתר
+בהתאם לקביעת זכאותך נמצא כי שולם לך סכום העולה על סכום המענק. עליך להחזיר את סכום היתר בתוספת הפרשי הצמדה בתוך 90 ימים.`,
+  },
+  {
+    name: "real catalog: repayment demand mentions Bituach Leumi data and 'תשלום יתר' [L6]",
+    expect: "tax_work_grant_repayment_demand",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים
+תשלום ביתר של מענק עבודה
+לפי נתונים שהתקבלו מהמוסד לביטוח לאומי, נמצא תשלום יתר. הדרישה להחזר: יש לשלם את סכום היתר.`,
+  },
+  {
+    name: "real catalog: repayment demand with 'שובר מצורף בנפרד' (L6 review 2 N18)",
+    expect: "tax_work_grant_repayment_demand",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל
+דרישה להחזר מענק עבודה ששולם ביתר
+סכום היתר: 700 ש"ח בתוספת הפרשי הצמדה. שובר לתשלום מצורף בנפרד.`,
+  },
+  {
+    name: "header rule: repayment demand warning 'תישלח אליך התראה' if unpaid (L6 review 3 N1)",    expect: null,    catalog: "real",    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל
+דרישה להחזר מענק עבודה ששולם ביתר. סכום היתר: 1,000 בתוספת הפרשי הצמדה. אם לא ישולם, תישלח אליך התראה.`,
+  },
+  // Header-rule review round 1 (2026-12-13): the reviewer's fictional problem letters, at their results.
+  {
+    "name": "header-rule review: A1 city collection notice, wrapped body cites the bill",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nעיריית בדיקה\nאגף הגבייה\nהודעה לחייב\nבהמשך להודעת תשלום ארנונה כללית ששלחנו אליך\nבחודש שעבר טרם שולם החוב והעירייה תפעל\nלגבייתו לפי פקודת המסים"
+  },
+  {
+    "name": "header-rule review: A2 BTL letter, wrapped body cites the payment demand",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nהמוסד לביטוח לאומי\nסניף בדיקה\nעדכון בעניין תיק הגבייה\nלאחר דרישת תשלום ששלחנו אליך החוב בדמי ביטוח\nשולם במלואו ואין צורך בפעולה נוספת מצידך\nתודה"
+  },
+  {
+    "name": "header-rule review: A3 fines center installment letter, wrapped body cites demand",
+    "expect": "fines_center_installment_decision",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nהמרכז לגביית קנסות\nהחלטה בבקשה להסדר תשלומים\nבקשתך לפריסת החוב שבדרישה לתשלום חוב אושרה\nהקנס ותוספת הפיגורים ישולמו ב-10 תשלומים"
+  },
+  {
+    "name": "header-rule review: A4 water corp payment confirmation wrapped, cites periodic bill",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nתאגיד המים בדיקה\nאישור תשלום\nקיבלנו את תשלומך עבור החשבון התקופתי\nצריכת מים לתקופה הקודמת שולמה במלואה"
+  },
+  {
+    "name": "header-rule review: A5 city reply to oleh, wrapped body cites the oleh discount",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nעיריית בדיקה\nמחלקת הגבייה\nתשובה לפנייתך\nבקשתך להנחה בארנונה לעולה חדש התקבלה ונמצאת\nבבדיקה נעדכן אותך בהמשך"
+  },
+  {
+    "name": "header-rule review: B1 arnona first demand; body: 'after this a garnishment order may follow'",
+    "expect": "arnona_first_demand",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nעיריית בדיקה\nהנדון: מכתב דרישה - חוב ארנונה\nשלום רב,\nחוב ארנונה לא שולם. אם לא ישולם, יוטל צו עיקול נכסי החייב הנמצאים בידי צד שלישי. פקודת המסים."
+  },
+  {
+    "name": "header-rule review: B2 BTL demand; body mentions a future third-party order",
+    "expect": "btl_payment_demand",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nהמוסד לביטוח לאומי\nהנדון: דרישת תשלום\nשלום רב,\nחוב בדמי ביטוח 2,000 ש\"ח. אם לא תשלם, יוטל צו לעיקול נכסים בבנק."
+  },
+  {
+    "name": "header-rule review: B3 arnona bill whose body says a demand letter will follow if unpaid",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nעיריית בדיקה\nהודעת תשלום ארנונה כללית\nשלום רב,\nאם החוב לא ישולם במועד יישלח אליך מכתב דרישה."
+  },
+  {
+    "name": "header-rule review: B4 BTL garnishment cancellation; body recites the original order title",
+    "expect": "btl_garnishment_cancelled",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nהמוסד לביטוח לאומי\nאל: בנק בדיקה בע\"מ\nהנדון: צו לביטול העיקול\nשלום רב,\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי שהוצא בעניין פלוני בדיקה בגין חוב בדמי ביטוח מבוטל."
+  },
+  {
+    "name": "header-rule review: B5 execution warning; body cites the court judgment of a small claims court",
+    "expect": "execution_warning",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nלשכת ההוצאה לפועל בדיקה\nאזהרה\nשלום רב,\nהוגשה בקשה לביצוע פסק דין של בית משפט לתביעות קטנות נגדך. החוב הפסוק ישולם תוך 30 יום."
+  },
+  {
+    "name": "header-rule review: B6 tax assessment notice; body cites the work grant repayment demand",
+    "expect": "income_tax_assessment_notice",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nרשות המסים - פקיד השומה בדיקה\nהנדון: הודעת שומה\nשלום רב,\nההכנסה החייבת שלך חושבה מחדש. הדרישה להחזר מענק עבודה תישלח בנפרד."
+  },
+  {
+    "name": "header-rule review: C1 lawyer letter to the city (לכבוד on its own line, city on next)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nמשרד בדיקה ושות'\nלכבוד\nעיריית בדיקה - מנהל הארנונה\nהנדון: השגה על חיוב ארנונה\nשלום רב,\nמרשנו משיג על חיוב הארנונה לנכס."
+  },
+  {
+    "name": "header-rule review: C2 private lawyer pre-execution warning naming the Execution Office in header",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nמשרד עורכי דין בדיקה\nאזהרה לפני פתיחת תיק בלשכת ההוצאה לפועל\nשלום רב,\nלפי פסק הדין שניתן נגדך, אם לא תשלם תוך 7 ימים נפתח תיק."
+  },
+  {
+    "name": "header-rule review: C3 Execution Office warning; creditor on its own line after הזוכה:",
+    "expect": "execution_warning",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nלשכת ההוצאה לפועל בדיקה\nאזהרה\nהזוכה:\nעיריית בדיקה\nהחייב: פלוני בדיקה\nהוגשה בקשה לביצוע פסק דין."
+  },
+  {
+    "name": "header-rule review: C4 bank letter with העתק line naming BTL, heading 'התראה'",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nבנק בדיקה בע\"מ\nהתראה\nהעתק:\nהמוסד לביטוח לאומי\nשלום רב,\nהחשבון בחריגה מהמסגרת."
+  },
+  {
+    "name": "header-rule review: C5 water corp letter to the city (cc) citing nothing",
+    "expect": "water_bill",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nתאגיד המים בדיקה\nהחשבון התקופתי\nהעתק: עיריית בדיקה\nצריכת מים לתקופה."
+  },
+  {
+    "name": "header-rule review: C6 city garnishment order to a bank, reader copy",
+    "expect": "arnona_garnishment_order",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nעיריית בדיקה\nאל: בנק בדיקה בע\"מ (המחזיק)\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי\nחוב ארנונה של פלוני בדיקה. פקודת המסים (גבייה)."
+  },
+  {
+    "name": "header-rule review: C7 BTL order to a bank, reader copy",
+    "expect": "btl_garnishment_order",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nהמוסד לביטוח לאומי\nאל: בנק בדיקה בע\"מ\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי\nחוב בדמי ביטוח של פלוני בדיקה. פקיד גבייה. פקודת המסים."
+  },
+  {
+    "name": "header-rule review: C8 BTL order, the bank named on a line 'בנק בדיקה' without אל:",
+    "expect": "btl_garnishment_order",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nהמוסד לביטוח לאומי\nבנק בדיקה בע\"מ - סניף 99\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי\nחוב בדמי ביטוח. פקיד גבייה. פקודת המסים."
+  },
+  {
+    "name": "header-rule review: C9 BTL debt balance; second line 'לכבוד עיריית בדיקה' as employer",
+    "expect": "btl_debt_balance_notice",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nהמוסד לביטוח לאומי\nלכבוד עיריית בדיקה - מחלקת שכר\nהודעה על יתרת חוב\nחוב בדמי ביטוח."
+  },
+  {
+    "name": "header-rule review: D1 letterhead over 11 short lines, title on line 13, no הנדון",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nעיריית\nבדיקה\nאגף\nהגבייה\nרח' בדיקה 1\nת\"ד 12\nטל 03-555\nפקס 03-556\nתאריך 1/1/27\nלכבוד\nפלוני בדיקה\nרח' בדוי 3\nהודעת תשלום\nארנונה כללית לשנת 2027"
+  },
+  {
+    "name": "header-rule review: D2 title and body on one line, ending in period",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nהמוסד לביטוח לאומי\nדרישת תשלום - חוב בדמי ביטוח בסך 2,000 ש\"ח.\nנא לשלם תוך 30 יום."
+  },
+  {
+    "name": "header-rule review: D3 one long pasted line",
+    "expect": "btl_payment_demand",
+    "catalog": "real",
+    "text": "TEST מכתב בדוי המוסד לביטוח לאומי סניף בדיקה דרישת תשלום שלום רב חוב בדמי ביטוח בסך 2,000 ש\"ח טרם שולם ועליך לשלם אותו בתוך 30 יום מיום קבלת מכתב זה אחרת ננקוט הליכי גבייה לפי פקודת המסים ונטיל עיקול"
+  },
+  {
+    "name": "header-rule review: D4 one long line: letterhead and address eat the first 15 words",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST מכתב בדוי המוסד לביטוח לאומי סניף בדיקה רחוב בדוי 1 עיר בדיקה לכבוד פלוני בדיקה רחוב בדוי 3 דרישת תשלום שלום רב חוב בדמי ביטוח בסך 2,000 ש\"ח טרם שולם ועליך לשלם אותו בתוך 30 יום אחרת נטיל עיקול"
+  },
+  {
+    "name": "header-rule review: D5 one long line: other letter cited within first 15 words",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST מכתב בדוי עיריית בדיקה אגף הגבייה שלום רב בהמשך להודעת תשלום ארנונה כללית ששלחנו טרם שולם החוב ולכן העירייה תפעל לגבייתו לפי פקודת המסים כולל הטלת עיקול על חשבון הבנק שלך בקרוב מאוד"
+  },
+  {
+    "name": "header-rule review: D6 subject word alone, subject on next line",
+    "expect": "arnona_first_demand",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nעיריית בדיקה\nלכבוד פלוני בדיקה\nהנדון:\nמכתב דרישה - חוב ארנונה\nשלום רב,\nחוב ארנונה לא שולם."
+  },
+  {
+    "name": "header-rule review: D7 address line ends with a period, title on next line",
+    "expect": "btl_payment_demand",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nהמוסד לביטוח לאומי\nלכבוד פלוני בדיקה, רח' בדוי 3, עיר בדיקה.\nדרישת תשלום\nחוב בדמי ביטוח."
+  },
+  {
+    "name": "header-rule review: D8 letterhead line ending in period",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nעיריית בדיקה - אגף הגבייה.\nהודעת תשלום\nארנונה כללית לשנת 2027"
+  },
+  {
+    "name": "header-rule review: D9 OCR merged letterhead and title on one line (miss: the title is mid-line)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nעיריית בדיקה אגף הגבייה הודעת תשלום ארנונה כללית\nסכום לתשלום 500"
+  },
+  {
+    "name": "header-rule review: D10 OCR 'הנדון' with OCR noise ('הנדוו')",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nעיריית בדיקה\nלכבוד פלוני בדיקה\nשלום רב,\nהנדוו: מכתב דרישה חוב ארנונה\nחוב ארנונה לא שולם."
+  },
+  {
+    "name": "header-rule review: E1 BTL garnishment order headed with the short title",
+    "expect": "btl_garnishment_order",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nהמוסד לביטוח לאומי\nצו לעיקול נכסים\nחוב בדמי ביטוח. פקיד גבייה. הצד השלישי יעכב את הכספים."
+  },
+  {
+    "name": "header-rule review: E2 Execution Office fixed-sum warning",
+    "expect": "execution_warning_fixed_sum",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nלשכת ההוצאה לפועל בדיקה\nאזהרה בתיק לביצוע תביעה על סכום קצוב\nהחייב: פלוני בדיקה."
+  },
+  {
+    "name": "header-rule review: E3 Execution restriction notice",
+    "expect": "execution_restriction_notice",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nלשכת ההוצאה לפועל בדיקה\nהתראה על הטלת הגבלה\nהחייב: פלוני בדיקה. הגבלות על רישיון נהיגה ויציאה מהארץ."
+  },
+  {
+    "name": "header-rule review: E4 Bank warning on returned checks",
+    "expect": "bank_returned_checks_warning",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nבנק בדיקה בע\"מ\nהתראה על שיקים שסורבו\nהבנק סירב לפרוע חמישה שיקים מחשבונך."
+  },
+  {
+    "name": "header-rule review: E5 Small claim filed",
+    "expect": "small_claim_filed",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nבית משפט לתביעות קטנות בבדיקה\nכתב תביעה\nהתובע: פלוני בדיקה. הנתבע: אלמוני בדיקה. עליך להגיש כתב הגנה."
+  },
+  {
+    "name": "header-rule review: E6 Civil claim filed, court in recipient-style line",
+    "expect": "civil_claim_filed",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nלכבוד בית משפט השלום בבדיקה\nכתב תביעה\nהתובע: פלוני בדיקה. הנתבע: אלמוני בדיקה. סוג התביעה: כספית."
+  },
+  {
+    "name": "header-rule review: E7 small claims judgment",
+    "expect": "small_claims_judgment",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nבית משפט לתביעות קטנות בבדיקה\nפסק דין\nהנתבע ישלם לתובע 3,000 ש\"ח. ניתן להגיש בקשת רשות ערעור."
+  },
+  {
+    "name": "header-rule review: E8 Execution warning (generic)",
+    "expect": "execution_warning",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nלשכת ההוצאה לפועל בדיקה\nאזהרה\nהוגשה בקשה לביצוע פסק דין נגדך."
+  },
+  {
+    "name": "header-rule review: E9 bank letter 'התראה' about an overdraft (not checks)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nבנק בדיקה בע\"מ\nהתראה\nחשבונך חרג ממסגרת האשראי."
+  },
+  {
+    "name": "header-rule review: E10 water disconnection warning",
+    "expect": "water_disconnection_warning",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nתאגיד המים בדיקה\nהתראה לפני ביצוע פעולת ניתוק אספקת מים\nחוב בגין צריכת מים."
+  },
+  {
+    "name": "header-rule review: E11 BTL 'תזכורת' to submit a form (no debt) but body says 'אין לך חוב'",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nהמוסד לביטוח לאומי\nתזכורת\nשלום רב,\nנא להגיש טופס. אין לך חוב."
+  },
+  {
+    "name": "header-rule review: E12 tax work grant repayment demand",
+    "expect": "tax_work_grant_repayment_demand",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nרשות המסים בישראל\nדרישה להחזר מענק עבודה\nסכום היתר ששולם לך במענק עבודה."
+  },
+  {
+    "name": "header-rule review: E13 purchase tax assessment",
+    "expect": "purchase_tax_assessment",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nרשות המסים - מיסוי מקרקעין בדיקה\nהודעת שומה\nמס רכישה על הדירה."
+  },
+  {
+    "name": "header-rule review: E14 betterment levy from city (hetel, not mas shevach)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nעיריית בדיקה - הוועדה המקומית לתכנון ובניה\nשומת היטל השבחה\nהיטל השבחה על הנכס."
+  },
+  {
+    "name": "header-rule review: F1 city letter: header has both demand titles",
+    "expect": "arnona_demand_immediate",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nעיריית בדיקה\nהנדון: מכתב דרישה - דרישה לתשלום מיידי של חוב ארנונה\nשלום רב,\nפקודת המסים."
+  },
+  {
+    "name": "header-rule review: F2 Execution 'אזהרה' with a city as creditor on the same line",
+    "expect": "execution_warning",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nלשכת ההוצאה לפועל בדיקה\nאזהרה\nהזוכה: עיריית בדיקה; חוב ארנונה לפי פסק דין."
+  },
+  {
+    "name": "header-rule review: F3 BTL demand whose header has 'תזכורת' too",
+    "expect": "btl_payment_demand",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nהמוסד לביטוח לאומי\nתזכורת - דרישת תשלום\nחוב בדמי ביטוח 2,000 ש\"ח."
+  },
+  {
+    "name": "header-rule review: G1 wrapped OCR: city letter cites the bill without prefix",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nעיריית בדיקה\nאגף הגבייה\nעדכון חשבון\nהודעת תשלום ארנונה כללית ששלחנו אליך בחודש\nשעבר בוטלה ותישלח הודעה מתוקנת בהמשך"
+  },
+  {
+    "name": "header-rule review: G2 wrapped OCR: city letter says the garnishment was lifted",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nעיריית בדיקה\nאגף הגבייה\nעדכון לחייב\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי שנשלח\nלבנק בעניין חוב ארנונה אינו בתוקף עוד ואין צורך בפעולה"
+  },
+  {
+    "name": "header-rule review: G3 wrapped OCR: BTL says debt settled, wrapped line cites 'הודעה על יתרת חוב'",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nהמוסד לביטוח לאומי\nעדכון\nבהמשך להודעה על יתרת חוב ששלחנו אליך החוב\nבדמי ביטוח הוסדר ואין עליך חוב נוסף"
+  },
+  {
+    "name": "header-rule review: G4 wrapped OCR: Execution Office letter about closing a file citing the warning",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nלשכת ההוצאה לפועל בדיקה\nהודעה על סגירת תיק\nהתיק נסגר לאחר תשלום החוב הפסוק לפי פסק הדין\nהאזהרה שנשלחה אליך אינה בתוקף עוד"
+  },
+  {
+    "name": "header-rule review: G5 wrapped OCR: same G4 but 'אזהרה' on a wrapped line start",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nלשכת ההוצאה לפועל בדיקה\nהודעה על סגירת תיק\nהתיק נסגר לאחר תשלום החוב הפסוק לפי פסק הדין ולכן\nאזהרה שנשלחה אליך בעבר אינה בתוקף עוד"
+  },
+  {
+    "name": "header-rule review: G6 wrapped OCR: arnona answer letter citing the demand in wrap",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nעיריית בדיקה - מנהל הארנונה\nתשובה להשגה\nלאחר מכתב דרישה ששלחנו הגשת השגה על חיוב הארנונה\nההשגה נדחתה וניתן לערור לוועדת הערר"
+  },
+  {
+    "name": "header-rule review: G7 BTL 'תזכורת' for a missing document, body mentions 'החוב' is zero",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nהמוסד לביטוח לאומי\nתזכורת\nטרם התקבל אישור לימודים. אין עליך חוב בגין זה."
+  },
+  // Header-rule review round 2 (2026-12-13): the reviewer's fictional letters, at their results.
+  {
+    "name": "header-rule review round 2: W1 short second line: city says paid after a demand (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nעיריית בדיקה\nאגף הגבייה\nעדכון לגבי החוב שלך\nנשלח אליך מכתב דרישה בעניין הארנונה בחודש\nשעבר והחוב שולם\nאין צורך בפעולה נוספת"
+  },
+  {
+    "name": "header-rule review round 2: W2 digits in wrapped lines: BTL demand cancelled (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nהמוסד לביטוח לאומי\nסניף בדיקה\nעדכון בתיק הגבייה\nדרישת תשלום שנשלחה אליך ביום 3.4.2026 בוטלה\nוהחוב בסך 1,200 ש\"ח נמחק מהמערכת שלנו\nאין צורך לשלם"
+  },
+  {
+    "name": "header-rule review round 2: W3 colon on the second line: water corp query result (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nתאגיד המים בדיקה\nמחלקת שירות לקוחות\nבעקבות פנייתך בדקנו את החשבון התקופתי ששלחנו\nלהלן התוצאה: נמצאה טעות בקריאת מד המים\nהחיוב יתוקן"
+  },
+  {
+    "name": "header-rule review round 2: W4 second line starts with a title: city retracts a demand (lead: none)",
+    "expect": "arnona_first_demand",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nעיריית בדיקה\nמחלקת הגבייה\nאנו מבקשים להודיע לך כי בשל תקלה במערכת נשלח\nמכתב דרישה שאינו נכון ויש להתעלם ממנו לגמרי\nחוב הארנונה שלך שולם במלואו"
+  },
+  {
+    "name": "header-rule review round 2: W5 narrow OCR column (4-5 word lines): direct debit approved (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nעיריית בדיקה\nאגף הגבייה\nהודעה לתושב\nברצוננו לעדכן כי הוראת\nהקבע לתשלום הארנונה אושרה\nומעתה לא תקבל הודעת\nתשלום בדואר אלא במייל"
+  },
+  {
+    "name": "header-rule review round 2: W6 date in the first wrapped line: city debt settled (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nעיריית בדיקה\nאגף הגבייה\nבהמשך למכתב דרישה מיום 1.2.2026 ששלחנו אליך\nאנו מאשרים כי חוב הארנונה הוסדר במלואו ואין יתרה\nתודה"
+  },
+  {
+    "name": "header-rule review round 2: W7 wrapped BTL text, second line has an amount: reminder settled (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nהמוסד לביטוח לאומי\nמחלקת גבייה\nהתזכורת ששלחנו אליך לפני חודש בעניין דמי ביטוח\nתזכורת זו בטלה כי שילמת 450 ש\"ח\nתודה"
+  },
+  {
+    "name": "header-rule review round 2: W8 Execution Office closing letter, wrapped with file number (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nלשכת ההוצאה לפועל בדיקה\nמספר תיק 12-3456-78\nהודעה על סגירת תיק\nהאזהרה שנשלחה אליך לפי פסק הדין בתיק 12-3456-78\nבוטלה והתיק נסגר כי החוב שולם\nבברכה"
+  },
+  {
+    "name": "header-rule review round 2: W9 wrapped tax letter: grant demand withdrawn (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nרשות המסים בישראל\nמענק עבודה\nאנו מודיעים כי בעקבות בדיקה נוספת בוטלה\nדרישה להחזר מענק עבודה לשנת 2025 ששלחנו\nאין עליך חוב"
+  },
+  {
+    "name": "header-rule review round 2: L1 two long letterhead lines, then the real title: BTL debt balance (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nהמוסד לביטוח לאומי מינהלת הגבייה הארצית סניף בדיקה\nאגף גבייה מעסיקים עצמאים ומי שאינם עובדים\nהודעה על יתרת חוב\nשלום רב,\nיתרת החוב שלך בדמי ביטוח היא 900 ש\"ח."
+  },
+  {
+    "name": "header-rule review round 2: L2 long title then run-on line: water disconnection warning (lead: water_disconnection_warning)",
+    "expect": "water_disconnection_warning",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nתאגיד המים בדיקה\nהתראה לפני ביצוע פעולת ניתוק אספקת מים\nלפי הכללים אנו מודיעים לך כי אם החוב השוטף לא ישולם\nתוך 21 ימים נבקש לנתק את אספקת המים לנכס."
+  },
+  {
+    "name": "header-rule review round 2: L3 long title then run-on lines: BTL garnishment order (lead: btl_garnishment_order)",
+    "expect": "btl_garnishment_order",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nהמוסד לביטוח לאומי\nאל בנק בדיקה בעמ\nצו עיקול נכסי החייב הנמצאים בידי צד שלישי\nהואיל והחייב פלוני בדיקה חייב למוסד דמי ביטוח\nהנך נדרש לעקל את כל הכספים המגיעים לחייב ממך\nלפי פקודת המסים גבייה."
+  },
+  {
+    "name": "header-rule review round 2: L4 long title then run-on: Execution registered-asset garnishment (lead: execution_garnishment)",
+    "expect": "execution_garnishment",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nלשכת ההוצאה לפועל בדיקה\nהודעה בדבר עיקול נכס שהעברתו טעונה רישום\nהרשם הורה על עיקול הרכב הרשום על שמך לטובת הזוכה\nאין להעביר את הרכב או למכור אותו כל עוד העיקול בתוקף"
+  },
+  {
+    "name": "header-rule review round 2: L5 long title then run-on: bank supervisor aggravated restriction (lead: none)",
+    "expect": "bank_aggravated_restriction_notice",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nבנק ישראל - הפיקוח על הבנקים\nהודעת המפקח על הבנקים על הגבלה\nבהתאם לחוק שיקים ללא כיסוי אתה לקוח מוגבל חמור\nולא תוכל לפתוח חשבון בכל בנק בתקופת ההגבלה"
+  },
+  {
+    "name": "header-rule review round 2: L6 long title then run-on: Execution fixed-sum warning (lead: execution_warning_fixed_sum)",
+    "expect": "execution_warning_fixed_sum",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nרשות האכיפה והגבייה - לשכת ההוצאה לפועל בדיקה\nאזהרה בתיק לביצוע תביעה על סכום קצוב\nהוגשה נגדך תובענה על סכום קצוב ואתה רשאי להגיש התנגדות\nבצירוף תצהיר בתוך המועד הקבוע"
+  },
+  {
+    "name": "header-rule review round 2: L7 two long letterhead lines then subject: arnona first demand (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nעיריית בדיקה אגף הכנסות העירייה מחלקת גבייה וארנונה\nמרכז שירות לתושב בניין העירייה הראשי קומה שנייה\nהנדון: מכתב דרישה - חוב ארנונה\nשלום רב,\nחוב הארנונה לא שולם."
+  },
+  {
+    "name": "header-rule review round 2: P1 'אל' meaning don't: BTL says ignore the demand (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nהמוסד לביטוח לאומי\nהודעה למבוטח\nאל תשלם את דרישת תשלום שנשלחה אליך בטעות.\nהחוב בוטל."
+  },
+  {
+    "name": "header-rule review round 2: P2 'המבוטח' sentence: reminder already paid (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nהמוסד לביטוח לאומי\nעדכון\nהמבוטח קיבל תזכורת על חוב והחוב שולם.\nהתיק סגור."
+  },
+  {
+    "name": "header-rule review round 2: P3 'הלקוח' sentence: bank rejects appeal on restriction (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nבנק בדיקה בעמ\nסניף בדיקה\nהלקוח ערער על הודעה על הגבלה שקיבל.\nלפי חוק שיקים ללא כיסוי הערעור נדחה."
+  },
+  {
+    "name": "header-rule review round 2: P4 'החייב' sentence: Execution Office file closed (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nלשכת ההוצאה לפועל בדיקה\nעדכון בתיק\nהחייב קיבל אזהרה ושילם את מלוא החוב.\nלכן ביצוע פסק הדין הסתיים."
+  },
+  {
+    "name": "header-rule review round 2: P5 'כתובת' line with a title: city address change confirmation (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nעיריית בדיקה\nאגף הגבייה\nכתובת למשלוח הודעת תשלום עודכנה.\nחשבון הארנונה יישלח לכתובת החדשה."
+  },
+  {
+    "name": "header-rule review round 2: S1 body line starts with 'בנדון': demand cancelled (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nעיריית בדיקה\nאגף הגבייה\nשלום רב,\nקיבלנו את פנייתך בעניין חוב הארנונה.\nבנדון זה, מכתב דרישה ששלחנו בעבר בוטל\nואין עליך חוב."
+  },
+  {
+    "name": "header-rule review round 2: S2 body line starts with 'לנדון': BTL reminder void (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nהמוסד לביטוח לאומי\nשלום רב,\nבדקנו את חשבונך.\nלנדון תזכורת שקיבלת על חוב בדמי ביטוח, היא נשלחה בטעות."
+  },
+  {
+    "name": "header-rule review round 2: X1 debt balance notice listing earlier letters under a colon line (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nהמוסד לביטוח לאומי\nהודעה על יתרת חוב\nלהלן המכתבים שנשלחו אליך בעבר:\nדרישת תשלום מיום 1.2.2026\nתזכורת מיום 1.3.2026\nשלום רב,\nיתרת החוב בדמי ביטוח היא 900 ש\"ח."
+  },
+  {
+    "name": "header-rule review round 2: X2 arnona bill with a late fee word in the body (lead: arnona_bill)",
+    "expect": "arnona_bill",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nעיריית בדיקה\nהודעת תשלום ארנונה כללית\nשלום רב,\nתשלום אחרי המועד יחויב בהפרשי הצמדה ולא בקנס."
+  },
+  {
+    "name": "header-rule review round 2: X3 water bill with arnona in the body (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nתאגיד המים בדיקה\nהחשבון התקופתי\nשלום רב,\nצריכת המים לתקופה 40 מ\"ק. חשבון זה אינו כולל ארנונה."
+  },
+  {
+    "name": "header-rule review round 2: X4 Execution warning with Fines Center named in body (lead: none)",
+    "expect": "execution_warning",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nלשכת ההוצאה לפועל בדיקה\nאזהרה\nשלום רב,\nהוגשה בקשה לביצוע פסק דין נגדך. אין קשר לחוב במרכז לגביית קנסות."
+  },
+  {
+    "name": "header-rule review round 2: X5 BTL claims officer letter (benefit) titled תזכורת, debt word (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nהמוסד לביטוח לאומי\nתזכורת\nשלום רב,\nפקיד התביעות מבקש להמציא מסמכים חסרים לתביעתך. אם לא יומצאו, ייווצר חוב."
+  },
+  {
+    "name": "header-rule review round 2: F1 one long line, demand cited in first 15 words, debt cleared (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nעיריית בדיקה שלום רב מכתב דרישה ששלחנו אליך בטעות בוטל ואין עליך כל חוב ארנונה לשנה זו ואנו מתנצלים על אי הנוחות שנגרמה לך ונשמח לעמוד לשירותך בכל שאלה נוספת בעניין זה בטלפון המוקד"
+  },
+  {
+    "name": "header-rule review round 2: R1 city garnishment order to bank (lead: arnona_garnishment_order)",
+    "expect": "arnona_garnishment_order",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nעיריית בדיקה\nאל: בנק בדיקה בעמ\nהנדון: צו עיקול נכסי החייב הנמצאים בידי צד שלישי\nלפי פקודת המסים (גבייה), חוב ארנונה של החייב פלוני בדיקה.\nפקיד הגבייה"
+  },
+  {
+    "name": "header-rule review round 2: R2 bank aggravated (supervisor) with date line (lead: bank_aggravated_restriction_notice)",
+    "expect": "bank_aggravated_restriction_notice",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nבנק ישראל\nהפיקוח על הבנקים - מדור חשבונות מוגבלים\nתאריך 1.11.2026\nהודעה על הגבלה בנסיבות מחמירות\nשלום רב,\nלפי חוק שיקים ללא כיסוי הוגבלת כלקוח מוגבל חמור. תחילת ההגבלה 1.12.2026."
+  },
+  {
+    "name": "header-rule review round 2: R3 bank restricted account notice (lead: bank_restricted_account_notice)",
+    "expect": "bank_restricted_account_notice",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nבנק בדיקה בעמ\nסניף בדיקה\nהודעה על הגבלת החשבון\nשלום רב,\nלפי חוק שיקים ללא כיסוי החשבון הוגבל. תחילת ההגבלה 1.12.2026. פרטי השיקים מצורפים."
+  },
+  {
+    "name": "header-rule review round 2: R4 bank returned checks warning (lead: bank_returned_checks_warning)",
+    "expect": "bank_returned_checks_warning",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nבנק בדיקה בעמ\nסניף בדיקה\nהתראה על שיקים שסורבו\nשלום רב,\nהבנק סירב לפרוע 5 שיקים שנמשכו על החשבון בשל אין כיסוי מספיק. אם יסורבו עשרה שיקים תוך 12 חודשים החשבון יוגבל."
+  },
+  {
+    "name": "header-rule review round 2: R5 betterment tax assessment (lead: betterment_tax_assessment)",
+    "expect": "betterment_tax_assessment",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nרשות המסים - מיסוי מקרקעין בדיקה\nהודעת שומה\nשלום רב,\nלפי חוק מיסוי מקרקעין נקבע מס שבח על מכירת הדירה. סכום השבח שונה מהשומה העצמית של המוכר."
+  },
+  {
+    "name": "header-rule review round 2: R6 BTL garnishment cancelled (lead: btl_garnishment_cancelled)",
+    "expect": "btl_garnishment_cancelled",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nהמוסד לביטוח לאומי\nאל: בנק בדיקה בעמ\nהעתק: פלוני בדיקה\nהנדון: צו לביטול העיקול\nהעיקול שהוטל על חשבון החייב בגין דמי ביטוח מבוטל. פקיד הגבייה"
+  },
+  {
+    "name": "header-rule review round 2: R7 BTL garnishment order (lead: btl_garnishment_order)",
+    "expect": "btl_garnishment_order",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nהמוסד לביטוח לאומי\nאל: בנק בדיקה בעמ\nהנדון: צו לעיקול נכסים\nלפי פקודת המסים (גבייה), בגין חוב בדמי ביטוח של החייב פלוני בדיקה, הצד השלישי יעקל את הכספים."
+  },
+  {
+    "name": "header-rule review round 2: R8 civil claim filed (lead: civil_claim_filed)",
+    "expect": "civil_claim_filed",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nבית משפט השלום בבדיקה\nכתב תביעה\nהתובע: פלוני בדיקה\nהנתבע: אלמוני בדיקה\nסוג התביעה: כספית\nתמצית הטענות: הנתבע לא שילם."
+  },
+  {
+    "name": "header-rule review round 2: R9 Execution arrest warning (lead: execution_arrest_warning)",
+    "expect": "execution_arrest_warning",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nלשכת ההוצאה לפועל בדיקה\nמספר תיק 12-3456-78\nהתראה בדבר הבאה\nשלום רב,\nלא התייצבת לחקירת יכולת. אם לא תתייצב יוצא צו הבאה."
+  },
+  {
+    "name": "header-rule review round 2: R10 Execution garnishment notice (lead: execution_garnishment)",
+    "expect": "execution_garnishment",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nלשכת ההוצאה לפועל בדיקה\nהודעת עיקול\nשלום רב,\nלבקשת הזוכה הוטל עיקול על חשבונך בבנק בתיק הוצאה לפועל 12-3456-78."
+  },
+  {
+    "name": "header-rule review round 2: R11 Execution means investigation (lead: execution_means_investigation)",
+    "expect": "execution_means_investigation",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nלשכת ההוצאה לפועל בדיקה\nהזמנה לחקירת יכולת\nשלום רב,\nהנך מוזמן לחקירת יכולת. יש למלא את השאלון ולצרף כתב ויתור על סודיות."
+  },
+  {
+    "name": "header-rule review round 2: R12 Execution restriction notice (lead: execution_restriction_notice)",
+    "expect": "execution_restriction_notice",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nלשכת ההוצאה לפועל בדיקה\nהתראה על הטלת הגבלה\nשלום רב,\nהזוכה ביקש עיכוב יציאה מן הארץ ומניעת דרכון ישראלי."
+  },
+  {
+    "name": "header-rule review round 2: R13 Execution warning (lead: execution_warning)",
+    "expect": "execution_warning",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nלשכת ההוצאה לפועל בדיקה\nאזהרה\nשלום רב,\nהוגשה בקשת ביצוע של פסק הדין נגדך. עליך לשלם את החוב הפסוק או להגיש התנגדות."
+  },
+  {
+    "name": "header-rule review round 2: R14 Execution fixed-sum warning (lead: execution_warning_fixed_sum)",
+    "expect": "execution_warning_fixed_sum",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nלשכת ההוצאה לפועל בדיקה\nאזהרה בתיק לביצוע תביעה על סכום קצוב\nשלום רב,\nניתן להגיש התנגדות בצירוף תצהיר."
+  },
+  {
+    "name": "header-rule review round 2: R15 income tax assessment (lead: income_tax_assessment_notice)",
+    "expect": "income_tax_assessment_notice",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nרשות המסים בישראל\nפקיד השומה בדיקה\nהודעת שומה לשנת המס 2025\nשלום רב,\nההכנסה החייבת שלך נקבעה לפי מיטב השפיטה. ניתן להגיש השגה."
+  },
+  {
+    "name": "header-rule review round 2: R16 purchase tax assessment (lead: purchase_tax_assessment)",
+    "expect": "purchase_tax_assessment",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nמיסוי מקרקעין בדיקה\nהודעת שומה\nשלום רב,\nלפי חוק מיסוי מקרקעין נקבע מס רכישה על הדירה שקנית, שונה מהצהרת הרוכש."
+  },
+  {
+    "name": "header-rule review round 2: R17 small claim filed (lead: small_claim_filed)",
+    "expect": "small_claim_filed",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nבית משפט לתביעות קטנות בבדיקה\nכתב תביעה\nהתובע: פלוני בדיקה\nהנתבע: אלמוני בדיקה\nעליך להגיש כתב הגנה."
+  },
+  {
+    "name": "header-rule review round 2: R18 small claims judgment (lead: small_claims_judgment)",
+    "expect": "small_claims_judgment",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nבית משפט לתביעות קטנות בבדיקה\nפסק דין\nהתובע: פלוני בדיקה\nהנתבע: אלמוני בדיקה\nהנתבע ישלם הוצאות משפט. ניתן להגיש בקשה לרשות ערעור."
+  },
+  {
+    "name": "header-rule review round 2: R19 tax work grant decision (lead: tax_work_grant_decision)",
+    "expect": "tax_work_grant_decision",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nרשות המסים בישראל\nקביעת זכאות למענק עבודה לשנת 2025\nשלום רב,\nסכום המענק שנקבע לך הוא 3,000 ש\"ח. ניתן להגיש השגה."
+  },
+  {
+    "name": "header-rule review round 2: R20 tax work grant repayment demand (lead: tax_work_grant_repayment_demand)",
+    "expect": "tax_work_grant_repayment_demand",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nרשות המסים בישראל\nדרישה להחזר מענק עבודה\nשלום רב,\nשולם לך סכום היתר במענק עבודה. יש להחזירו עם הפרשי הצמדה."
+  },
+  {
+    "name": "header-rule review round 2: N1 Execution: cancellation of a garnishment notice (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nלשכת ההוצאה לפועל בדיקה\nהנדון: ביטול הודעת עיקול\nשלום רב,\nהעיקול שהוטל על חשבונך לטובת הזוכה בוטל."
+  },
+  {
+    "name": "header-rule review round 2: N2 lawyer pre-suit letter naming a claim and the court in subject (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nמשרד בדיקה ושות\nלכבוד פלוני בדיקה\nהנדון: דרישה לפני הגשת כתב תביעה לבית משפט השלום\nשלום רב,\nאם לא תשלם תוגש תביעה ותצטרך להגיש כתב הגנה."
+  },
+  {
+    "name": "header-rule review round 2: N3 bank: warning about returned checks but only 2 checks (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nבנק בדיקה בעמ\nהתראה\nשלום רב,\nשני שיקים שנמשכו על חשבונך סורבו."
+  },
+  {
+    "name": "header-rule review round 2: N4 city garnishment ORDER cancellation, title words in subject (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nעיריית בדיקה\nאל: בנק בדיקה בעמ\nהנדון: הודעה על הסרת צו עיקול נכסי החייב הנמצאים בידי צד שלישי\nחוב הארנונה שולם."
+  },
+  {
+    "name": "header-rule review round 2: N5 tax: assessment decision on objection (החלטה בהשגה) in subject (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nרשות המסים בישראל\nפקיד השומה בדיקה\nהנדון: הודעת שומה - החלטה בהשגה\nשלום רב,\nההכנסה החייבת נקבעה מחדש."
+  },
+  // Header-rule review round 3 (2026-12-13): the reviewer's fictional letters, at their results.
+  {
+    "name": "header-rule review round 3: T1 BTL: wrapped line starts with the title, digits; body gives דמי ביטוח (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nהמוסד לביטוח לאומי\nסניף בדיקה\nדרישת תשלום שנשלחה אליך ביום 3.4.2026 בוטלה\nוהחוב בדמי ביטוח בסך 1,200 ש\"ח נמחק\nאין צורך לשלם"
+  },
+  {
+    "name": "header-rule review round 3: T2 BTL: opener 'בעניין' then title, sentence without period (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nהמוסד לביטוח לאומי\nבעניין דרישת תשלום ששלחנו אליך בחודש שעבר\nהחוב בדמי ביטוח שולם במלואו ואין צורך בפעולה"
+  },
+  {
+    "name": "header-rule review round 3: T3 city: ' - ' then title in a sentence line (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nעיריית בדיקה\nאגף הגבייה\nעדכון חשוב - מכתב דרישה ששלחנו אליך בוטל\nחוב הארנונה שולם לפי פקודת המסים"
+  },
+  {
+    "name": "header-rule review round 3: T4 city: 'הודעה על' opener + title in a cancellation (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nעיריית בדיקה\nהודעה על ביטול צו עיקול נכסי החייב הנמצאים בידי צד שלישי\nחוב הארנונה שולם. פקיד הגבייה"
+  },
+  {
+    "name": "header-rule review round 3: T5 city: opener 'על' + title inside a short sentence (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nעיריית בדיקה\nמחלקת הגבייה\nעל מכתב דרישה ששלחנו אין צורך להשיב\nחוב ארנונה אינו קיים"
+  },
+  {
+    "name": "header-rule review round 3: T6 Execution: 'הודעה על' + 'הודעת עיקול'?? cancellation line (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nלשכת ההוצאה לפועל בדיקה\nהודעת עיקול שנשלחה אליך בטעות מבוטלת\nתיק הוצאה לפועל נסגר והזוכה קיבל את כספו"
+  },
+  {
+    "name": "header-rule review round 3: T7 tax: wrapped line starting with the repayment title (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nרשות המסים בישראל\nדרישה להחזר מענק עבודה ששלחנו בטעות בוטלה\nאין עליך חוב והפרשי הצמדה לא יחושבו"
+  },
+  {
+    "name": "header-rule review round 3: C1 'בנדון:' right after greeting citing old demand (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nעיריית בדיקה\nשלום רב,\nבנדון: מכתב דרישה ששלחנו בעבר, החוב שולם ואין צורך בפעולה.\nחוב ארנונה סגור לפי פקודת המסים."
+  },
+  {
+    "name": "header-rule review round 3: C2 'הנדון' sentence right after greeting (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nהמוסד לביטוח לאומי\nשלום רב,\nהנדון תזכורת על חוב בדמי ביטוח, שנשלחה אליך בטעות ויש להתעלם ממנה."
+  },
+  {
+    "name": "header-rule review round 3: C3 real subject after greeting (positive) (lead: arnona_first_demand)",
+    "expect": "arnona_first_demand",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nעיריית בדיקה\nאגף הגבייה\nשלום רב,\nהנדון: מכתב דרישה - חוב ארנונה\nחוב הארנונה לא שולם לפי פקודת המסים."
+  },
+  {
+    "name": "header-rule review round 3: P1 'המבוטח:' then a title-led sentence (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nהמוסד לביטוח לאומי\nהמבוטח: דרישת תשלום שנשלחה אליך בוטלה.\nהחוב בדמי ביטוח נמחק."
+  },
+  {
+    "name": "header-rule review round 3: P2 'לכבוד' line then a title at start of next part (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nהמוסד לביטוח לאומי\nלכבוד פלוני בדיקה - תזכורת על חוב בדמי ביטוח בוטלה\nהיתרה אפס"
+  },
+  {
+    "name": "header-rule review round 3: P3 a company writes TO the city ('אל' no colon), quoting the bill title (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nחברת בדיקה בעמ\nאל עיריית בדיקה אגף הגבייה\nהנדון: הודעת תשלום ארנונה כללית לנכס - בקשה לתיקון\nשלום רב,\nאנו מגישים השגה על החיוב."
+  },
+  {
+    "name": "header-rule review round 3: P4 resident writes TO BTL ('אל' no colon) quoting the demand (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nפלוני בדיקה\nאל המוסד לביטוח לאומי סניף בדיקה\nהנדון: דרישת תשלום - בקשה להסדר\nשלום רב,\nאבקש לפרוס את החוב בדמי ביטוח."
+  },
+  {
+    "name": "header-rule review round 3: P5 resident writes TO the Execution Office quoting a warning (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nפלוני בדיקה\nאל לשכת ההוצאה לפועל בדיקה\nהנדון: אזהרה בתיק - בקשה לעיכוב\nשלום רב,\nאני מבקש לעכב את ביצוע פסק הדין עד להחלטה על ההתנגדות."
+  },
+  {
+    "name": "header-rule review round 3: P6 lawyer to the court quoting a claim (courts: sender anywhere in header) (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nמשרד בדיקה ושות\nלכבוד בית משפט השלום בבדיקה\nהנדון: כתב הגנה לכתב תביעה\nהנתבע מגיש כתב הגנה. התובע לא הוכיח את טענותיו."
+  },
+  {
+    "name": "header-rule review round 3: F1 flat, no greeting: title near top, debt cleared (lead: none)",
+    "expect": "btl_payment_demand",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nהמוסד לביטוח לאומי סניף בדיקה עדכון דרישת תשלום ששלחנו בוטלה כי החוב בדמי ביטוח שולם במלואו ואין יותר צורך בתשלום נוסף ואנו מודים לך על שיתוף הפעולה בעניין זה ונשמח לעזור"
+  },
+  {
+    "name": "header-rule review round 3: F2 flat positive (lead: arnona_first_demand)",
+    "expect": "arnona_first_demand",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nעיריית בדיקה אגף הגבייה הנדון מכתב דרישה חוב ארנונה שלום רב חוב הארנונה שלך לא שולם במועד ולכן לפי פקודת המסים אנו דורשים לשלם אותו בתוך שלושים יום מקבלת מכתב זה"
+  },
+  {
+    "name": "header-rule review round 3: R1 title after a sender on the same line (lead: btl_payment_demand)",
+    "expect": "btl_payment_demand",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nהמוסד לביטוח לאומי - דרישת תשלום\nשלום רב,\nחוב בדמי ביטוח לא שולם."
+  },
+  {
+    "name": "header-rule review round 3: R2 title after date on the same line (lead: execution_warning)",
+    "expect": "execution_warning",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nלשכת ההוצאה לפועל בדיקה\n1.12.2026 אזהרה\nשלום רב,\nהוגשה בקשת ביצוע של פסק הדין."
+  },
+  {
+    "name": "header-rule review round 3: R3 title with prefix word 'נושא:' (lead: arnona_first_demand)",
+    "expect": "arnona_first_demand",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nעיריית בדיקה\nנושא: מכתב דרישה\nשלום רב,\nחוב ארנונה לא שולם לפי פקודת המסים."
+  },
+  {
+    "name": "header-rule review round 3: R4 BTL garnishment order, title with 'הנדון:' after greeting (lead: btl_garnishment_order)",
+    "expect": "btl_garnishment_order",
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nהמוסד לביטוח לאומי\nאל: בנק בדיקה בעמ\nשלום רב,\nהנדון: צו עיקול נכסי החייב הנמצאים בידי צד שלישי\nלפי פקודת המסים, חוב בדמי ביטוח של החייב."
+  },
+  {
+    "name": "header-rule review round 3: R5 means investigation with 'הנך מוזמן' opener (lead: none)",
+    "expect": null,
+    "catalog": "real",
+    "text": "TEST - מכתב בדוי, לא אמיתי\nלשכת ההוצאה לפועל בדיקה\nהנך מוזמן לחקירת יכולת\nשלום רב,\nיש למלא שאלון. מספר תיק 12-3456-78."
   },
   // Near-misses: none may match with confidence.
   {

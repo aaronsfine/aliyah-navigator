@@ -751,15 +751,19 @@ export function renderAbout(content: AppContent, site: SiteInfo = NO_SITE): Html
       service may keep ordinary access logs of visits. <strong>Clear my data</strong> on the start screen
       removes everything the site saved.</p>
 
-      <h2>Explain a letter</h2>
+      ${content.letters?.length
+        ? html`<h2>Explain a letter</h2>
       <p>Explanations of letters come from a list of letter types we wrote up from official sources; nothing
-      is made up for your letter. A photo is read by a text reader that runs in your browser, with
+      is made up for your letter. We compare the sender and the title at the top of your letter with
+      the types we know and show the ones that fit; you choose which one is your letter before any
+      explanation or deadline is shown. A photo is read by a text reader that runs in your browser, with
       its Hebrew model served from this site: the photo and the text never leave your device and are
       not saved. If you add a letter to your checklist, only its type and dates are saved, in this
       browser. If a letter doesn't match any type we know, we say so rather than guess.</p>
       <p class="meta">The text reader is Tesseract (tesseract.js, Apache License 2.0) with its Hebrew
-      model packaged as @tesseract.js-data/heb (MIT License). The Inter font is under the SIL Open Font
-      License 1.1.</p>
+      model packaged as @tesseract.js-data/heb (MIT License).</p>`
+        : null}
+      <p class="meta">The Inter font is under the SIL Open Font License 1.1.</p>
 
       <h2>Contact and corrections</h2>
       ${site.repo

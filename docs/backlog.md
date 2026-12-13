@@ -224,17 +224,25 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
    per batch, unverified drafts. Markers from official sources or official sample forms; deadlines
    and appeal periods from law or an official page. Commit and push after each batch; token cost
    per batch in `docs/progress.md`.
-   All seven planned batches (L1-L7, `docs/coverage/letters.md`) were researched and reviewed;
-   25 letter types are in the catalog (from L1-L3; L4-L7 add none). Held back as drafts in `docs/research/letters/drafts/`
-   (L4-L7) or for lack of an official marker: see "L4 blocked" through "L7 blocked" in
-   `docs/blockers.md`. What unblocks most of them: real letters, or the owner's decision that
-   senders and headings count only on a letter's top lines.
+   All seven planned batches (L1-L7, `docs/coverage/letters.md`) were researched and reviewed.
+   After the owner's decision of 2026-12-13 (header rule, candidates, flag: item 26a) the 20 L4-L7
+   entries held back for matching are back: 45 letter types in the catalog. Still blocked: the rows
+   with no official marker (L6, L7) and the three drafts whose markers are on Kol Zchut only (L1,
+   L2); they need real letters or official samples (`docs/blockers.md`).
 
 26. [x] **L-app: the letter explainer screen** (after L1 and L2): from the home screen; photo or
    pasted text; OCR on the device (tesseract.js, Hebrew model bundled, no network); matcher;
    explanation card in the new UI style; "Add to my checklist" with the deadline from a letter date
    the user confirms; a clear privacy line; what matched and how confident; pick another type or
    "none of these". ui-personas and accessibility at 390 and 1280.
+
+26a. [blocked] **Letters: owner decision of 2026-12-13** ("Letters: garnishment documents ..." in
+   `docs/blockers.md`): (a) senders and titles count only in the header (top lines and subject
+   line); body mentions don't match and lower a close fit; (b) never one settled answer: up to 3
+   candidates and "None of these", the reader picks before the explanation and deadline show;
+   (c) "Explain a letter" only with `?letters=1` until the owner says otherwise. Rerun the review
+   with the 51 problem letters plus new ones, drop the seizure-word stopgap, return the held-back
+   drafts that pass.
 
 27. [ ] **H2: content batch, work and money** (owner-approved; after H1): see
    `docs/coverage/topics.md`.

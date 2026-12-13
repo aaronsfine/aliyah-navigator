@@ -28,7 +28,7 @@ export interface LetterMarkers {
   topic?: string[];
   supporting?: string[];
   form_numbers?: string[];
-  /** Any one found rules the letter out. */
+  /** Any one found in the header rules the letter out; found only in the body, the match is weak. */
   exclude?: string[];
 }
 

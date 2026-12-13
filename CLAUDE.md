@@ -213,5 +213,9 @@ npm run ui-personas      # build, open each personas/*.json checklist at 390x844
   validated catalog (`content/letters`, bundled by `vite.config.ts`). The letter's text and photo stay in
   memory; only `state.letters` (type, dates, done) is stored. OCR (`web/ocr.ts`) loads tesseract.js,
   its engine and the Hebrew model from `dist/ocr/` (copied by the `ocrPlugin`), never a CDN:
-  `workerBlobURL: false`, `cacheMethod: "none"`. Two matches with the same confidence give no single
-  answer (`bestLetter`); the reader picks.
+  `workerBlobURL: false`, `cacheMethod: "none"`. Owner decision 2026-12-13: senders and titles count
+  only in the letter's header (top lines and subject line, `src/letters/header.ts`; senders not on
+  recipient or party lines); the screen never gives a settled answer: at most 3 candidates
+  ("This looks like ..." only for a good fit, `leadLetter`; titles count only where a header line or part starts) and "None of these", and the explanation and
+  deadline show only after the reader picks. The feature is visible only with `?letters=1` in the
+  address until the owner says otherwise (`web/main.ts`); ui-smoke and ui-personas use the flag.

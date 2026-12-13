@@ -13,7 +13,8 @@ markers:
   topic: ["עולה", "עולים", "עולה חדש", "עולים חדשים", "תעודת עולה", "אזרח עולה", "חוק השבות"]
   supporting: ["עולים חדשים", "תעודת עולה", "אזרח עולה", "חוק השבות"]
   # A bill or a demand may mention a discount; a "no discount" certificate is a different letter.
-  exclude: ["הודעת תשלום", "הודעת התשלום", "בהודעת התשלום", "מכתב דרישה", "דרישה בכתב", "דרישה לתשלום חוב", "דרישה לתשלום מיידי", "לתשלום מיידי", "לשלם מיד", "היעדר הנחה", "נכה", "נכים", "לנכים", "אזרח ותיק", "אזרחים ותיקים", "מבחן הכנסה"]
+  # Header-rule review round 1 (2026-12-13): a garnishment of the discount refund is another letter (in the body these only make the match weak).
+  exclude: ["הודעת תשלום", "הודעת התשלום", "בהודעת התשלום", "מכתב דרישה", "דרישה בכתב", "דרישה לתשלום חוב", "דרישה לתשלום מיידי", "לתשלום מיידי", "לשלם מיד", "היעדר הנחה", "נכה", "נכים", "לנכים", "אזרח ותיק", "אזרחים ותיקים", "מבחן הכנסה", "עיקול", "העיקול", "צו עיקול", "מעוקל", "מעוקלת", "מעוקלים", "עוקל", "עוקלה"]
 meaning:
   en: "This letter answers your request for the arnona discount for new olim. By national rules, an oleh, or someone with an ezrach oleh certificate (from the Ministry of Aliyah, for some citizens returning to Israel), can get up to 90% off arnona on the first 100 square meters of the home. The discount lasts 12 months, taken within the 24 months after you were registered as an oleh. Each city decides its own rate, so yours may be lower."
 action:

@@ -43,7 +43,15 @@ type Screen =
   | { name: "letter" }
   | { name: "letter-type"; id: string };
 
-const letters = content.letters ?? [];
+/**
+ * "Explain a letter" is behind a flag until the owner has tested it with real letters (owner
+ * decision 2026-12-13): it shows only when the page's address has ?letters=1. Without the flag the
+ * screens draw with no letter catalog (no button, no #letter screens, no saved-letters section);
+ * stored letters are still read against the full catalog, so nothing saved is dropped.
+ */
+const lettersOn = new URLSearchParams(location.search).get("letters") === "1";
+const view = lettersOn ? content : { ...content, letters: [] };
+const letters = view.letters ?? [];
 /** The letter being explained: this visit only, never stored (the text and photo stay in memory). */
 let letterSession: LetterSession = NEW_SESSION();
 
@@ -87,18 +95,18 @@ function render(opts: { newScreen: boolean; focus?: string } = { newScreen: true
     screen.name === "start"
       ? renderStart(state, site)
       : screen.name === "question"
-        ? renderQuestion(content, state, today, content.questions.find((q) => q.id === (screen as { id: string }).id)!, screen.view)
+        ? renderQuestion(view, state, today, content.questions.find((q) => q.id === (screen as { id: string }).id)!, screen.view)
         : screen.name === "about"
-          ? renderAbout(content, site)
+          ? renderAbout(view, site)
           : screen.name === "list"
-            ? renderChecklist(content, state, today, site, { expanded, showAll })
+            ? renderChecklist(view, state, today, site, { expanded, showAll })
             : screen.name === "step"
-              ? renderStep(content, state, today, screen.id, site)
+              ? renderStep(view, state, today, screen.id, site)
               : screen.name === "letter"
                 ? renderLetter(letters, state, today, letterSession)
                 : screen.name === "letter-type"
                   ? renderLetterType(letters, state, today, screen.id, letterSession)
-                  : renderHome(content, state, today, site, { expanded, showAll });
+                  : renderHome(view, state, today, site, { expanded, showAll });
   app.innerHTML = markup.value;
   if (opts.newScreen) {
     window.scrollTo(0, 0);
@@ -285,7 +293,7 @@ app.addEventListener("submit", (e) => {
 function explainLetter(form: HTMLFormElement): void {
   const text = (form.querySelector<HTMLTextAreaElement>("#letter-text")?.value ?? "").slice(0, 20_000);
   letterSession = { ...letterSession, text, explained: true, chosen: null, added: null };
-  render({ newScreen: false, focus: "#letter-card-title, #letter-none-title" });
+  render({ newScreen: false, focus: "#letter-card-title, #letter-none-title, #letter-candidates-title" });
 }
 
 /** "Add to my checklist": saves the letter type and the dates only. */
@@ -445,7 +453,7 @@ app.addEventListener("click", (e) => {
       return;
     case "letter-choose":
       letterSession = { ...letterSession, chosen: id!, added: null };
-      render({ newScreen: false, focus: "#letter-card-title, #letter-none-title" });
+      render({ newScreen: false, focus: "#letter-card-title, #letter-none-title, #letter-candidates-title" });
       return;
     case "letter-reset":
       letterSession = NEW_SESSION();

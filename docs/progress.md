@@ -270,8 +270,18 @@ content the merge brings in). If `master` gets the merge, `auto/run-5` still mer
   documents ..." in `docs/blockers.md`; the merge of `auto/letters-1` should wait for that decision.
   Review cost: 72,589 + the final pass (not reported).
 
-**Next step:** wait for the owner. The letter items in this run's goal (U1 through L-app and the
-letter batches) are each done or recorded in `docs/blockers.md`. Decisions waiting: the matcher
-change asked for under "L4 blocked" (senders and headings count only on a letter's top lines), or
-real redacted letters, which would unblock most held-back drafts (L4-L7). Item 27 (H2) is next in
-the backlog but is outside this run's goal.
+- Item 26a (owner decision of 2026-12-13: header rule, up to 3 candidates and "None of these",
+  `?letters=1` flag) built and **blocked after 3 review rounds**. Round 1: 8 wrong leads in 54 new
+  letters (wrapped text); round 2: 17 of 54 (titles quoted mid-sentence, body subject words);
+  round 3: 5 of 23 ("אל עיריית" recipient lines, subject lines citing another letter, "על" opener).
+  Each round's highs were fixed; the round-3 fixes are made and give 0 wrong leads on all four
+  probe sets (owner's 51, 54, 54, 23: now test fixtures), but they had no fourth review. The
+  screen leads ("This looks like") only with a good fit; possible fits are listed without a lead.
+  The seizure stopgap is gone; all 20 held-back L4-L7 drafts are back in `content/letters/` (45
+  types). The feature is hidden on the live site without `?letters=1`. Details, known gaps and
+  what's needed: "Letters: owner decision 2026-12-13 applied" in `docs/blockers.md`. Review cost:
+  112,111 + 122,689 + 158,593 = 393,393 subagent tokens (main thread not measured).
+
+**Next step:** wait for the owner: test "Explain a letter" at `?letters=1` with real letters, and
+say whether to run a fourth review round on the round-3 fixes or accept them (item 26a is
+`[blocked]`). Item 27 (H2) is next in the backlog but is outside this run's goal.
