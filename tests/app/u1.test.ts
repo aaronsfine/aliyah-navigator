@@ -9,7 +9,7 @@ import { loadContent } from "../../scripts/lib/load-content";
 import type { Answers, ContentDocument, Question, Task } from "../../src/content/types";
 import { buildChecklist } from "../../src/engine";
 import { planChecklist } from "../../src/app/plan";
-import { dayCount, homeView } from "../../src/app/home";
+import { byDeadline, dayCount, homeView } from "../../src/app/home";
 import { renderChecklist, renderHome, renderStep, ROWS_SHOWN } from "../../src/app/render";
 import { emptyState } from "../../src/app/state";
 import { escapeHtml } from "../../src/app/html";
@@ -122,19 +122,29 @@ describe("the details view", () => {
 });
 
 describe("the home screen", () => {
-  it.each(["family", "couple_2023", "minimal"])("shows the first open step as the hero, and counts: %s", (name) => {
+  it.each(["family", "couple_2023", "minimal", "retiree"])("shows the open step with the earliest deadline as the hero, and counts: %s", (name) => {
     const p = persona(name);
     const c = buildChecklist(repo, { answers: p.answers, today: p.today });
     const plan = planChecklist(c, { review: {} }, p.today);
     const home = homeView(plan);
     const out = renderHome(repo, stateOf(p.answers), p.today).value;
     if (home.hero) {
-      expect(home.hero.item.task.id).toBe((plan.now[0] ?? plan.groups.find((g) => !["long_running", "whenever", "unplaced"].includes(g.phase))!.items[0])!.item.task.id);
+      // No open step in "To do now" or a dated phase ends before the hero.
+      const open = [...plan.now, ...plan.groups.filter((g) => !["long_running", "whenever", "unplaced"].includes(g.phase)).flatMap((g) => g.items)];
+      for (const o of open) expect(byDeadline(home.hero.item, o.item), o.item.task.id).toBeLessThanOrEqual(0);
+      const order = [home.hero, ...home.comingUp];
+      for (let k = 1; k < order.length; k++) expect(byDeadline(order[k - 1]!.item, order[k]!.item)).toBeLessThanOrEqual(0);
       expect(out).toContain(`<h2 id="sec-hero" tabindex="-1">${escapeHtml(home.hero.item.task.title.en)}</h2>`);
     }
-    expect(home.total).toBe(c.items.filter((i) => i.phase !== "whenever").length);
-    expect(out).toContain(`aria-label="${home.done} of ${home.total} steps done"`);
+    // Progress counts dated steps only; the button counts every step, and the line under the day
+    // count adds them up (U2).
+    expect(home.total).toBe(c.items.filter((i) => i.phase !== "whenever" && i.phase !== "unplaced").length);
+    expect(home.all).toBe(c.items.length);
+    expect(home.total + home.whenever + home.unplaced).toBe(c.items.length);
+    expect(out).toContain(`aria-label="${home.done} of ${home.total} steps with a date done"`);
+    expect(out).toContain("steps with a date done</p>");
     expect(out).toContain(`All ${c.items.length} steps`);
+    expect(out).toMatch(new RegExp(`${c.items.length} steps(:|, all with a date)`));
     expect(home.comingUp.length).toBeLessThanOrEqual(3);
     if (home.whenever) expect(out).toContain('data-target="sec-whenever"');
   });
@@ -170,5 +180,58 @@ describe("the home screen", () => {
     const out = renderHome(repo, stateOf(p.answers), p.today).value;
     expect(out.indexOf("Did you already do these?")).toBeGreaterThan(0);
     expect(out.indexOf("Did you already do these?")).toBeLessThan(out.indexOf('id="sec-hero"'));
+  });
+});
+
+// U2: synthetic items (fake ids), only the fields byDeadline reads.
+describe("byDeadline (U2: Next up is the earliest deadline, Essential breaking ties)", () => {
+  const item = (id: string, priority: string, toDate: string | null, fromDate = "2026-01-01") =>
+    ({ task: { id, priority }, window: toDate ? { fromDate, toDate, fromDay: 0, toDay: 1 } : null }) as unknown as Parameters<typeof byDeadline>[0];
+  const sort = (xs: ReturnType<typeof item>[]) => [...xs].sort(byDeadline).map((x) => x.task.id);
+
+  it("puts the earliest last day first, whatever the start", () => {
+    expect(sort([item("fake_late", "critical", "2027-02-03", "2026-10-01"), item("fake_soon", "important", "2026-12-31", "2026-12-20")])).toEqual(["fake_soon", "fake_late"]);
+  });
+  it("puts Essential first on the same day, then Important, then Optional", () => {
+    expect(sort([item("fake_opt", "optional", "2027-01-10"), item("fake_imp", "important", "2027-01-10"), item("fake_ess", "critical", "2027-01-10")])).toEqual(["fake_ess", "fake_imp", "fake_opt"]);
+  });
+  it("compares arrival-day offsets when there are no dates (no arrival date yet)", () => {
+    const byDay = (id: string, priority: string, toDay: number) => ({ task: { id, priority }, window: { fromDay: 0, toDay } }) as unknown as Parameters<typeof byDeadline>[0];
+    expect([byDay("fake_d90", "critical", 90), byDay("fake_d7", "optional", 7), byDay("fake_d7e", "critical", 7)].sort(byDeadline).map((x) => x.task.id)).toEqual(["fake_d7e", "fake_d7", "fake_d90"]);
+  });
+  it("puts a step with no last day after every dated one", () => {
+    expect(sort([item("fake_none", "critical", null), item("fake_dated", "optional", "2030-01-01")])).toEqual(["fake_dated", "fake_none"]);
+  });
+});
+
+describe("the home screen's layout (U2)", () => {
+  const p = persona("family");
+  const out = renderHome(repo, stateOf(p.answers), p.today).value;
+  it("has Clear my data in the privacy card, not in the top action row", () => {
+    const toolbar = out.slice(out.indexOf('class="buttons toolbar'), out.indexOf("</div>", out.indexOf('class="buttons toolbar')));
+    expect(toolbar).not.toContain('data-action="clear"');
+    const privacy = out.slice(out.indexOf('class="privacy"'), out.indexOf("</section>", out.indexOf('class="privacy"')));
+    expect(privacy).toContain('data-action="clear"');
+    expect(out.split('data-action="clear"').length - 1).toBe(1);
+  });
+  it("puts Next up and Coming up in the main column and the other cards in the side column", () => {
+    const main = out.indexOf('class="home-main"');
+    const side = out.indexOf('class="home-side"');
+    expect(main).toBeGreaterThan(-1);
+    expect(out.indexOf('id="sec-hero"')).toBeGreaterThan(main);
+    expect(out.indexOf('id="sec-hero"')).toBeLessThan(side);
+    for (const id of ["sec-norush", "sec-whenever-line", "sec-unplaced-line"]) if (out.includes(`id="${id}"`)) expect(out.indexOf(`id="${id}"`), id).toBeGreaterThan(side);
+  });
+  it("marks the hero's description for the 3-line clamp and keeps the Bring list and Details", () => {
+    const hero = out.slice(out.indexOf('class="hero"'), out.indexOf("</section>", out.indexOf('class="hero"')));
+    expect(hero).toContain('class="hero-summary"');
+    expect(hero).toContain(">Details</a>");
+  });
+  it("keeps the Bring list on a hero that has documents", () => {
+    const q = persona("single_adult"); // its hero, the aliyah application, has documents
+    const o = renderHome(repo, stateOf(q.answers), q.today).value;
+    const hero = o.slice(o.indexOf('class="hero"'), o.indexOf("</section>", o.indexOf('class="hero"')));
+    expect(hero).toContain('class="hero-summary"');
+    expect(hero).toContain('<ul class="bring">');
   });
 });

@@ -24,6 +24,7 @@ import { parseState, STATE_VERSION, STORAGE_KEY } from "../src/app/state";
 import { buildChecklist } from "../src/engine";
 import { planChecklist } from "../src/app/plan";
 import { homeView } from "../src/app/home";
+import { progressLabel } from "../src/app/render";
 import type { Answers, ContentDocument, Question, Task } from "../src/content/types";
 
 const root = join(import.meta.dirname, "..");
@@ -103,7 +104,7 @@ try {
       }
       const built = buildChecklist(content, { answers: kept.answers, today: p.today, completed: kept.completed });
       const home = homeView(planChecklist(built, kept, p.today));
-      const expected = { hero: home.hero?.item.task.title.en ?? null, ring: `${home.done} of ${home.total} steps done`, rows: built.items.length };
+      const expected = { hero: home.hero?.item.task.title.en ?? null, ring: progressLabel(home.done, home.total), rows: built.items.length };
       line(...(await check(p, stored, vp, expected)));
     }
   }

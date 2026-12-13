@@ -105,6 +105,22 @@ legend { padding: 0; }
 /* The line's link on its own line: a full-size touch target without stretching the text. */
 .home-line button.link { display: flex; padding: 0; }
 .all-steps { margin: var(--space-5) 0; }
+.ring-box { flex: none; display: flex; flex-direction: column; align-items: center; }
+.ring-label { margin: var(--space-1) 0 0; font-size: 0.8rem; color: var(--secondary); text-align: center; max-width: 6rem; line-height: 1.2; }
+/* U2: on a phone the hero's description shows 3 lines; the rest is in Details. */
+@media (max-width: 40rem) {
+  .hero-summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+}
+/* U2: at 1100px and wider the home has two columns: Next up and Coming up on the left, the
+   No rush, Whenever it applies and Not yet scheduled cards on the right. */
+@media (min-width: 1100px) {
+  main:has(.checklist.home) { max-width: 72rem; }
+  .home-cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-6); align-items: start; }
+  .home-cols > :only-child { grid-column: 1 / -1; }
+  .home-side { margin-top: var(--space-5); }
+  .home-side > :first-child { margin-top: 0; }
+  .home > .privacy, .home > .disclaimer, .home > section[aria-labelledby^="sec-review"], .home > section[aria-labelledby^="sec-missed"], .home > .toolbar { max-width: 46rem; }
+}
 
 /* Full list */
 .checklist-head p { margin: var(--space-1) 0; }

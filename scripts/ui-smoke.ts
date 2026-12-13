@@ -174,7 +174,25 @@ async function flow(vp: { width: number; height: number }): Promise<void> {
   // U1: the "Next up" home. Day count, progress ring, passed steps above the hero, then the hero.
   check(/Day \d+ in Israel/.test(await body()), "home: the day count is shown");
   const ringBefore = (await page.locator(".ring").getAttribute("aria-label")) ?? "";
-  check(/^\d+ of \d+ steps done$/.test(ringBefore), `home: the progress ring says how many steps are done (${ringBefore})`);
+  check(/^\d+ of \d+ steps with a date done$/.test(ringBefore), `home: the progress ring says how many steps with a date are done (${ringBefore})`);
+  check((await page.locator(".ring-label").textContent())?.trim() === "steps with a date done", "home: the progress ring's label says what it counts");
+  // U2: Clear my data is in the privacy card, not the top action row.
+  check((await page.locator(".toolbar [data-action=clear]").count()) === 0 && (await page.locator(".privacy [data-action=clear]").count()) === 1, "home: Clear my data is in Your privacy, not the top row");
+  // U2: two columns at 1100px and wider (Next up and Coming up left, the other cards right); one below.
+  const cols = await page.evaluate(() => {
+    const m = document.querySelector(".home-main")?.getBoundingClientRect();
+    const s = document.querySelector(".home-side")?.getBoundingClientRect();
+    return m && s ? { side: s.left >= m.right - 1, below: s.top >= m.bottom - 1 } : null;
+  });
+  check(!!cols && (vp.width >= 1100 ? cols.side : cols.below), `home: ${vp.width >= 1100 ? "two columns, the cards on the right" : "one column, the cards below Coming up"}`);
+  // U2: on a phone the hero's description is at most 3 lines (the rest is in Details).
+  if (vp.width < 640) {
+    const lines = await page.evaluate(() => {
+      const p = document.querySelector(".hero-summary") as HTMLElement | null;
+      return p ? Math.round(p.getBoundingClientRect().height / parseFloat(getComputedStyle(p).lineHeight)) : 0;
+    });
+    check(lines >= 1 && lines <= 3, `home: the hero's description shows at most 3 lines on a phone (${lines})`);
+  }
   check(
     await page.evaluate(() => {
       const r = document.querySelector("#sec-review");

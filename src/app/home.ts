@@ -2,17 +2,39 @@
 // the counts in the header. Pure: built from the same plan as the full list, so a step is never
 // placed differently on the two screens.
 
-import type { Phase } from "../engine";
+import { byStartThenPriority, type ChecklistItem, type Phase } from "../engine";
 import { daysBetween } from "../engine/dates";
+import { PRIORITY_RANK, UNKNOWN_PRIORITY_RANK } from "../engine/schedule";
 import type { Plan, PlannedItem } from "./plan";
 
 /** Phases whose steps can be the hero or "Coming up": dated, and not open for a year or more. */
 const NEAR: readonly Phase[] = ["before_arrival", "first_week", "first_month", "first_months", "later"];
 /** How many steps "Coming up" lists after the hero. */
 export const COMING_UP = 3;
+/** Phases whose steps have no date to count progress against: never done, or not dated yet. */
+const UNCOUNTED: readonly Phase[] = ["whenever", "unplaced"];
+
+/**
+ * The order of "Next up" and "Coming up" (owner, U2): the earliest deadline (the window's last day)
+ * first; Essential, then Important, then Optional on the same day; then by start date. A step with
+ * no last day goes after every step that has one. Dates are compared with dates and arrival-day
+ * offsets with offsets; the two never mix in one sort, because a step timed from arrival has a
+ * date when arrival is known and is "unplaced" (not sorted here) when it isn't.
+ */
+export function byDeadline(a: ChecklistItem, b: ChecklistItem): number {
+  const end = (i: ChecklistItem): [number, string | number] | null =>
+    i.window?.toDate ? [0, i.window.toDate] : i.window?.toDay != null ? [1, i.window.toDay] : null;
+  const ea = end(a);
+  const eb = end(b);
+  let c = 0;
+  if (ea && eb && ea[0] === eb[0]) c = ea[1] < eb[1] ? -1 : ea[1] > eb[1] ? 1 : 0;
+  else c = Number(!ea) - Number(!eb);
+  const rank = (i: ChecklistItem) => PRIORITY_RANK[i.task.priority] ?? UNKNOWN_PRIORITY_RANK;
+  return c || rank(a) - rank(b) || byStartThenPriority(a, b);
+}
 
 export interface HomeView {
-  /** The single most urgent open step: the first of "To do now", else of the nearest phase. */
+  /** The open step with the earliest deadline (byDeadline), from "To do now" and the dated phases. */
   hero: PlannedItem | null;
   /** The next open steps after the hero, in the same order. */
   comingUp: PlannedItem[];
@@ -22,24 +44,28 @@ export interface HomeView {
   whenever: number;
   /** Steps that can't be dated yet. */
   unplaced: number;
-  /** Progress: steps done or handled, out of every step that can be done (not "whenever"). */
+  /** Progress: dated steps done or handled, out of every dated step (not "whenever", not "unplaced"). */
   done: number;
   total: number;
+  /** Every step on the list (the full list's count). */
+  all: number;
 }
 
 export function homeView(plan: Plan): HomeView {
   const groups = new Map(plan.groups.map((g) => [g.phase, g.items]));
-  const open = [...plan.now, ...NEAR.flatMap((ph) => groups.get(ph) ?? [])];
+  const open = [...plan.now, ...NEAR.flatMap((ph) => groups.get(ph) ?? [])].sort((a, b) => byDeadline(a.item, b.item));
   const whenever = groups.get("whenever")?.length ?? 0;
-  const all = plan.review.length + plan.missed.length + plan.now.length + plan.done.length + plan.groups.reduce((n, g) => n + g.items.length, 0);
+  const every = [...plan.review, ...plan.missed, ...plan.now, ...plan.done, ...plan.groups.flatMap((g) => g.items)];
+  const counted = (p: PlannedItem) => !UNCOUNTED.includes(p.item.phase);
   return {
     hero: open[0] ?? null,
     comingUp: open.slice(1, 1 + COMING_UP),
     noRush: groups.get("long_running")?.length ?? 0,
     whenever,
     unplaced: groups.get("unplaced")?.length ?? 0,
-    done: plan.done.length,
-    total: all - whenever,
+    done: plan.done.filter(counted).length,
+    total: every.filter(counted).length,
+    all: every.length,
   };
 }
 

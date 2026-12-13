@@ -9,7 +9,7 @@ import { buildChecklist, describeAnswer, type Checklist, type ChecklistItem, typ
 import { extLink, html, type Html } from "./html";
 import { endsText, formatDate, relativeDays, timingText } from "./format";
 import { asksHandled, planChecklist, type Plan, type PlannedItem } from "./plan";
-import { dayCount, homeView } from "./home";
+import { dayCount, homeView, type HomeView } from "./home";
 import { canSkip, visibleQuestions } from "./questions";
 import type { AppState } from "./state";
 import { NO_SITE, issuesUrl, reportUrl, type SiteInfo } from "./site";
@@ -27,7 +27,8 @@ export interface AppContent {
   letters?: LetterType[];
 }
 
-const PRIVACY = html`
+/** The privacy card; with data saved, it ends with "Clear my data" (U2: not in the top action row). */
+const privacy = (withClear: boolean) => html`
   <section class="privacy" aria-labelledby="privacy-title">
     <h2 id="privacy-title">Your privacy</h2>
     <p>Your answers stay on this device. They are saved in this browser so you can come back later,
@@ -35,6 +36,7 @@ const PRIVACY = html`
     it doesn't load anything from other sites.</p>
     <p>Personal questions are optional; you can skip any question that isn't required.
     <strong>Clear my data</strong> removes everything this site saved in this browser.</p>
+    ${withClear ? html`<p class="no-print"><button type="button" class="danger" data-action="clear">Clear my data</button></p>` : null}
   </section>`;
 
 const DISCLAIMER = html`<p class="disclaimer">A planning aid, not official advice. Rules change: check each step with
@@ -57,13 +59,12 @@ export function renderStart(state: AppState, site: SiteInfo = NO_SITE): Html {
       <h1 tabindex="-1">Aliyah Navigator</h1>
       <p class="lead">Answer a few questions and get a personal checklist of the official steps
       after making aliyah: what to do, when, where, and what to bring.</p>
-      ${PRIVACY}
+      ${privacy(started)}
       <div class="buttons">
         ${state.finished
           ? html`<button type="button" class="primary" data-action="show-checklist">See my checklist</button>
                  <button type="button" data-action="edit-answers">Change my answers</button>`
           : html`<button type="button" class="primary" data-action="start">${started ? "Continue" : "Start"}</button>`}
-        ${started ? html`<button type="button" class="danger" data-action="clear">Clear my data</button>` : null}
       </div>
       ${DISCLAIMER}
       ${siteFooter(site)}
@@ -506,7 +507,6 @@ function arrivalLine(state: AppState, today: string): Html {
 const TOOLBAR = html`<div class="buttons toolbar no-print">
   <button type="button" data-action="edit-answers">Change my answers</button>
   <button type="button" data-action="print">Print</button>
-  <button type="button" class="danger" data-action="clear">Clear my data</button>
 </div>`;
 
 function reviewSections(plan: Plan, ctx: Ctx, limit = false): Html {
@@ -525,15 +525,35 @@ function reviewSections(plan: Plan, ctx: Ctx, limit = false): Html {
   ${section("sec-missed", "You may have missed these", "Each one says what to do now.", plan.missed, ctx)}`;
 }
 
-/** The progress ring on the home screen: "5/38", with the same in words for screen readers. */
+/**
+ * The progress ring on the home screen: "5/38", labeled with what it counts (dated steps: steps
+ * with no date and steps not yet scheduled have nothing to be on time for), and the same in words
+ * for screen readers.
+ */
 function ring(done: number, total: number): Html {
   const r = 22;
   const c = 2 * Math.PI * r;
   const filled = total ? (done / total) * c : 0;
-  return html`<div class="ring" role="img" aria-label="${done} of ${total} steps done">
+  return html`<div class="ring-box"><div class="ring" role="img" aria-label="${progressLabel(done, total)}">
     <svg viewBox="0 0 52 52" aria-hidden="true" focusable="false"><circle class="ring-track" cx="26" cy="26" r="${r}"></circle>
       <circle class="ring-fill" cx="26" cy="26" r="${r}" stroke-dasharray="${filled.toFixed(2)} ${c.toFixed(2)}" transform="rotate(-90 26 26)"></circle></svg>
-    <span class="ring-text" aria-hidden="true">${done}/${total}</span></div>`;
+    <span class="ring-text" aria-hidden="true">${done}/${total}</span></div>
+    <p class="ring-label" aria-hidden="true">steps with a date done</p></div>`;
+}
+
+/** What the progress ring and the full list's bar say, in words. */
+export const progressLabel = (done: number, total: number) => `${done} of ${total} steps with a date done`;
+
+/** "57 steps: 52 with a date, 2 whenever they apply, 3 not yet scheduled." Only the parts there are. */
+function stepCounts(home: HomeView): string {
+  const parts = [
+    `${home.total} with a date`,
+    home.whenever ? `${home.whenever} whenever ${home.whenever === 1 ? "it applies" : "they apply"}` : null,
+    home.unplaced ? `${home.unplaced} not yet scheduled` : null,
+  ].filter((x): x is string => Boolean(x));
+  const rest = home.all - home.total - home.whenever - home.unplaced;
+  if (rest > 0) parts.push(`${rest} done without a date`);
+  return parts.length > 1 ? `${home.all} ${home.all === 1 ? "step" : "steps"}: ${parts.join(", ")}.` : `${home.all} ${home.all === 1 ? "step" : "steps"}, all with a date.`;
 }
 
 /** The hero's badge: when the step is due, or when it opens. */
@@ -542,7 +562,9 @@ function dueBadge(i: ChecklistItem, today: string): string {
   if (w?.fromDate && w.fromDate > today) return `Opens ${endsText(today, w.fromDate)}`;
   if (w?.toDate) {
     const when = endsText(today, w.toDate);
-    return `${i.hardDeadline ? "Deadline" : "Due"} ${/^(in |today|tomorrow)/.test(when) ? when : `by ${when}`}`;
+    // A suggested time is not a deadline: say so (U2 review), as the Coming up rows do.
+    if (!i.hardDeadline) return `Suggested ${/^in /.test(when) ? `within ${when.slice(3)}` : `by ${when}`}`;
+    return `Deadline ${/^(in |today|tomorrow)/.test(when) ? when : `by ${when}`}`;
   }
   const t = timingText(i);
   return `${t.kind}: ${t.when}`;
@@ -556,7 +578,7 @@ function heroCard(p: PlannedItem, ctx: Ctx): Html {
     <p class="hero-label">Next up</p>
     <p class="hero-badges"><span class="badge">${dueBadge(i, ctx.today)}</span>${t.priority === "critical" ? html` <span class="pill essential">Essential</span>` : null}${i.status === "maybe" ? html` <span class="pill">Might apply</span>` : null}</p>
     <h2 id="sec-hero" tabindex="-1">${t.title.en}</h2>
-    <p>${t.summary.en}</p>
+    <p class="hero-summary">${t.summary.en}</p>
     ${docs.length ? html`<h3>Bring</h3><ul class="bring">${docs.map((d) => html`<li>${d.title.en}</li>`)}</ul>` : null}
     <div class="buttons no-print">
       <button type="button" class="hero-done" data-action="mark-done" data-id="${t.id}">Mark done</button>
@@ -597,11 +619,18 @@ function homeLine(id: string, title: string, text: string, target: string, link:
 
 /** The home screen (U1): "Next up". Passed steps to answer, the hero, what comes next, and lines to the rest. */
 export function renderHome(content: AppContent, state: AppState, today: string, site: SiteInfo = NO_SITE, view: ListView = NO_VIEW): Html {
-  const { checklist, ctx, plan } = prepare(content, state, today, site, view);
+  const { ctx, plan } = prepare(content, state, today, site, view);
   const home = homeView(plan);
   const arrival = state.answers[ARRIVAL_QUESTION_ID];
   const day = dayCount(today, typeof arrival === "string" ? arrival : null);
   const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+  // The right-hand column at 1100px and wider (U2); below that, it follows "Coming up".
+  const side = [
+    home.noRush ? homeLine("sec-norush", "No rush", `${count(home.noRush, "step is", "steps are")} open for a year or more.`, "sec-long_running", "See them") : null,
+    home.whenever ? homeLine("sec-whenever-line", "Whenever it applies", wheneverText(plan), "sec-whenever", "See them") : null,
+    home.unplaced ? homeLine("sec-unplaced-line", "Not yet scheduled", `${count(home.unplaced, "step needs", "steps need")} more answers or research before it can be dated.`, "sec-unplaced", "See them") : null,
+    savedLettersSection(content.letters ?? [], state, today),
+  ];
   return html`
     <section class="checklist home">
       <header class="home-head">
@@ -609,12 +638,14 @@ export function renderHome(content: AppContent, state: AppState, today: string, 
           <h1 tabindex="-1">Next up</h1>
           <p class="day">${day ?? "Add your arrival date to count the days"}</p>
           ${arrivalLine(state, today)}
-          ${home.whenever ? html`<p class="meta">Steps with no date aren't counted in your progress.</p>` : null}
+          <p class="meta step-counts">${stepCounts(home)}</p>
         </div>
         ${ring(home.done, home.total)}
       </header>
       ${TOOLBAR}
       ${reviewSections(plan, ctx, true)}
+      <div class="home-cols">
+        <div class="home-main">
       ${home.hero
         ? heroCard(home.hero, ctx)
         : html`<section class="hero quiet" aria-labelledby="sec-hero"><p class="hero-label">Next up</p>
@@ -623,13 +654,12 @@ export function renderHome(content: AppContent, state: AppState, today: string, 
         ? html`<section class="coming-up" aria-labelledby="sec-coming"><h2 id="sec-coming" tabindex="-1">Coming up</h2>
             <ul class="up-list">${home.comingUp.map(upRow)}</ul></section>`
         : null}
-      ${home.noRush ? homeLine("sec-norush", "No rush", `${count(home.noRush, "step is", "steps are")} open for a year or more.`, "sec-long_running", "See them") : null}
-      ${home.whenever ? homeLine("sec-whenever-line", "Whenever it applies", wheneverText(plan), "sec-whenever", "See them") : null}
-      ${home.unplaced ? homeLine("sec-unplaced-line", "Not yet scheduled", `${count(home.unplaced, "step needs", "steps need")} more answers or research before it can be dated.`, "sec-unplaced", "See them") : null}
-      ${savedLettersSection(content.letters ?? [], state, today)}
-      <p class="all-steps no-print"><button type="button" class="primary" data-action="open-list">All ${checklist.items.length} steps</button>
+        </div>
+        ${side.some(Boolean) ? html`<div class="home-side">${side}</div>` : null}
+      </div>
+      <p class="all-steps no-print"><button type="button" class="primary" data-action="open-list">All ${home.all} steps</button>
         ${content.letters?.length ? html`<button type="button" data-action="open-letter">Explain a letter</button>` : null}</p>
-      ${PRIVACY}
+      ${privacy(true)}
       ${DISCLAIMER}
       ${siteFooter(site)}
     </section>`;
@@ -663,7 +693,7 @@ export function renderBuiltChecklist(content: AppContent, built: Checklist, stat
         ${TOOLBAR}
       </header>
       <div class="sticky-bar no-print">
-        <progress max="${home.total}" value="${home.done}" aria-label="${home.done} of ${home.total} steps done"></progress>
+        <progress max="${home.total}" value="${home.done}" aria-label="${progressLabel(home.done, home.total)}"></progress>
         <nav aria-label="Sections"><ul class="chips">${chips
           .filter(([, n]) => n > 0)
           .map(([id, n]) => html`<li><button type="button" class="chip" data-action="jump" data-target="${id}">${CHIP_LABELS[id] ?? id} <span class="count">${n}</span></button></li>`)}</ul></nav>
@@ -684,7 +714,7 @@ export function renderBuiltChecklist(content: AppContent, built: Checklist, stat
             <p>Based on your answers, these don't apply to you.</p>
             <ul>${checklist.notApplicable.map((id) => html`<li>${taskTitle.get(id) ?? id}</li>`)}</ul></details></section>`
         : null}
-      ${PRIVACY}
+      ${privacy(true)}
       ${DISCLAIMER}
       ${siteFooter(site)}
     </section>`;
