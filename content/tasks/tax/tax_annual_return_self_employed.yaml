@@ -14,17 +14,19 @@ applies_if:
 priority: critical
 timing:
   # Income Tax Ordinance sec. 132 and NBN: the return for a tax year is due by 30 April of the next
-  # year (31 May for those who must file online). The checklist shows the first return, for the
-  # arrival year, with the earlier date; the window opens on 1 January of the filing year.
+  # year (31 May for those who must file online). It comes back every year (owner decision
+  # 2026-12-13, H2 #4): one item per return, from the one for the arrival year, with the earlier
+  # date; each window opens on 1 January of the filing year.
   anchor: fixed_date
   fixed_date: { month_day: "04-30", years_ahead: 1 }
+  repeat: yearly
   offset_days: { from: -119, to: 0 }
   hard_deadline: true
 requires: [tax_open_business_file]
 documents: [doc_teudat_oleh]
 notes_if:
   - when: { in: [self_employed, { var: work_situation }] }
-    text: { en: "The date shown is for your first return (for the year you arrived). A return is due every year by 30 April of the following year; if you must file online, the deadline is 31 May (Income Tax Ordinance sec. 132; NBN)." }
+    text: { en: "A return is due every year by 30 April of the following year, so this step comes back each year; if you must file online, the deadline is 31 May (Income Tax Ordinance sec. 132; NBN)." }
   - when:
       and:
         - { ">=": [{ var: arrival_date }, "2025-11-05"] }

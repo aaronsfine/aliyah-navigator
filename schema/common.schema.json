@@ -186,6 +186,10 @@
           ],
           "description": "The visible field that shows the chosen value and tells the reader about the other value (for owner_decision, unless the owner decided not to show it)."
         },
+        "law_order": {
+          "enum": ["statute_over_regulation"],
+          "description": "law_wins between two law texts (owner decision 2026-12-13, USTAX-1): the first value's source is a statute that overrides the regulation the other value rests on. Shown: \"We follow the statute, which overrides the regulation.\""
+        },
         "follow": {
           "type": "string",
           "minLength": 1,

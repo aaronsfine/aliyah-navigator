@@ -856,3 +856,21 @@ describe("whenever steps (timing.anchor whenever)", () => {
   });
 });
 
+
+describe("yearly steps (timing.repeat yearly)", () => {
+  const yearly = (id: string, timing: Record<string, unknown> = { anchor: "fixed_date", fixed_date: { month_day: "04-15" }, offset_days: { from: -30, to: 0 }, hard_deadline: true, repeat: "yearly" }) => task(id, { timing });
+  it("accepts a fixed month_day date", () => {
+    expect(messages(validateContent(bundle([yearly("y1")])))).toEqual([]);
+  });
+  it("rejects other anchors, a plain date and 29 February", () => {
+    expect(validateContent(bundle([yearly("y1", { anchor: "arrival", offset_days: { from: 0, to: 1 }, hard_deadline: false, repeat: "yearly" })])).errors.length).toBeGreaterThan(0);
+    expect(validateContent(bundle([yearly("y1", { anchor: "fixed_date", fixed_date: "2027-04-15", offset_days: { from: 0, to: 1 }, hard_deadline: false, repeat: "yearly" })])).errors.length).toBeGreaterThan(0);
+    expect(validateContent(bundle([yearly("y1", { anchor: "fixed_date", fixed_date: { month_day: "02-29" }, offset_days: { from: 0, to: 1 }, hard_deadline: false, repeat: "yearly" })])).errors.length).toBeGreaterThan(0);
+  });
+  it("rejects a step timed from, or requiring, a yearly step", () => {
+    const anchored = validateContent(bundle([yearly("y1"), task("t1", { timing: { anchor: "task:y1", offset_days: { from: 0, to: 1 }, hard_deadline: false } })]));
+    expect(messages(anchored).some((m) => m.includes("repeats every year"))).toBe(true);
+    const required = validateContent(bundle([yearly("y1"), task("t1", { requires: ["y1"] })]));
+    expect(messages(required).some((m) => m.includes("repeats every year"))).toBe(true);
+  });
+});

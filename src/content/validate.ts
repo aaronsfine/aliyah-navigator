@@ -202,6 +202,7 @@ export function validateContent(bundle: ContentBundle, opts: VerificationOptions
 
   // 3. Tasks: rules, references, timing.
   const edges = new Map<string, string[]>();
+  const yearlyTasks = new Set(tasks.filter((x) => x.data.timing?.repeat === "yearly").map((x) => x.data.id));
   const birthdayTasks = new Set(tasks.filter((x) => x.data.timing?.anchor === "birthday").map((x) => x.data.id));
   const wheneverTasks = new Set(tasks.filter((x) => x.data.timing?.anchor === "whenever").map((x) => x.data.id));
   for (const { file, data: t } of tasks) {
@@ -238,6 +239,7 @@ export function validateContent(bundle: ContentBundle, opts: VerificationOptions
     for (const r of t.requires) {
       if (r === t.id) err("task", file, t.id, `requires itself`);
       else if (!taskIds.has(r)) err("task", file, t.id, `requires unknown task "${r}"`);
+      else if (yearlyTasks.has(r)) err("task", file, t.id, `requires "${r}", which repeats every year (one item per year); not supported`);
       prereqs.push(r);
     }
     if (t.timing.anchor.startsWith("task:")) {
@@ -246,10 +248,18 @@ export function validateContent(bundle: ContentBundle, opts: VerificationOptions
       else if (!taskIds.has(anchorId)) err("task", file, t.id, `timing.anchor refers to unknown task "${anchorId}"`);
       else if (birthdayTasks.has(anchorId)) {
         err("task", file, t.id, `timing.anchor refers to "${anchorId}", which is timed per birthday (one item per person); not supported`);
+      } else if (yearlyTasks.has(anchorId)) {
+        err("task", file, t.id, `timing.anchor refers to "${anchorId}", which repeats every year (one item per year); not supported`);
       } else if (wheneverTasks.has(anchorId)) {
         err("task", file, t.id, `timing.anchor refers to "${anchorId}", which has no date ("whenever"); not supported`);
       }
       prereqs.push(anchorId);
+    }
+    if (t.timing.repeat === "yearly") {
+      const fd = t.timing.fixed_date;
+      if (t.timing.anchor !== "fixed_date" || typeof fd !== "object" || fd === null || !("month_day" in fd)) {
+        err("task", file, t.id, `timing.repeat "yearly" needs anchor fixed_date with a month_day date`);
+      } else if (fd.month_day === "02-29") err("task", file, t.id, `timing.repeat "yearly" can't be on 29 February`);
     }
     if (t.timing.birthday) {
       const q = qById.get(t.timing.birthday.question);

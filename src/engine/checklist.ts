@@ -100,6 +100,8 @@ export interface Checklist {
 /** Day of a 365-day year on which 29 February falls in a leap year (1 January = 0). */
 const LEAP_DAY_OF_YEAR = 59;
 const isLeapYear = (y: number) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+/** A yearly step (timing.repeat) shows at most this many years: the latest ones. */
+export const YEARLY_ITEMS = 4;
 
 export class InvalidAnswersError extends Error {
   constructor(public readonly problems: AnswerProblem[]) {
@@ -117,9 +119,13 @@ export function buildChecklist(content: EngineContent, input: ChecklistInput): C
   const problems = validateAnswers(content.questions, answers, { today });
   const taskIds = new Set(content.tasks.map((t) => t.id));
   const birthdayIds = new Set(content.tasks.filter((t) => t.timing.anchor === "birthday").map((t) => t.id));
+  const yearlyIds = new Set(content.tasks.filter((t) => t.timing.repeat === "yearly").map((t) => t.id));
+  // A yearly step's items are <task>@<year>; the plain id is its item while arrival is unknown
+  // (and was its only item before yearly steps existed: such a date counts for the first year).
   const isItemId = (id: string) => {
     const m = /^(.+)@(\d{4}|unknown)$/.exec(id);
-    return m ? birthdayIds.has(m[1]!) : taskIds.has(id) && !birthdayIds.has(id);
+    if (m) return birthdayIds.has(m[1]!) || (yearlyIds.has(m[1]!) && m[2] !== "unknown");
+    return taskIds.has(id) && !birthdayIds.has(id);
   };
   for (const [id, date] of Object.entries(completed)) {
     if (!isItemId(id)) problems.push({ questionId: `completed.${id}`, message: "unknown task id" });
@@ -215,6 +221,38 @@ export function buildChecklist(content: EngineContent, input: ChecklistInput): C
     }
   }
 
+  // 1b2. Yearly tasks (timing.repeat "yearly", owner decision 2026-12-13) become one item per year
+  //      (id `<task>@<year of the due date>`), each a fixed-date task: from the first date after
+  //      arrival (as fixed_date gives it) up to and including the first one whose window has not
+  //      ended by today; at most YEARLY_ITEMS, the latest. With arrival unknown the task stays one
+  //      undated item. A date stored under the plain id (before yearly steps) counts for the first
+  //      year shown only if that is the first year after arrival.
+  const doneFirst = new Map<string, string>();
+  for (const [id, task] of [...selected]) {
+    const fd = task.timing.fixed_date;
+    if (task.timing.repeat !== "yearly" || !arrivalDate || typeof fd !== "object" || fd === null) continue;
+    selected.delete(id);
+    const base = results.get(id)!;
+    const first = dateInPeriod(arrivalDate, fd.month_day, fd.year_starts, fd.years_ahead);
+    const to = task.timing.offset_days!.to;
+    const end = (d: string) => (typeof to === "number" ? addDays(d, to) : d);
+    const firstYear = yearOf(first);
+    const dates: string[] = [];
+    for (let y = firstYear; y <= firstYear + 200; y++) {
+      const d = `${y}${first.slice(4)}`;
+      dates.push(d);
+      if (end(d) >= today) break;
+    }
+    const shown = dates.slice(-YEARLY_ITEMS);
+    for (const d of shown) {
+      const iid = `${id}@${d.slice(0, 4)}`;
+      selected.set(iid, { ...task, id: iid, title: { ...task.title, en: `${task.title.en} (due ${d.slice(0, 4)})` }, timing: { ...task.timing, fixed_date: d } });
+      results.set(iid, base);
+      ageRefs.set(iid, ageRefs.get(id)!);
+    }
+    if (completed[id] && shown[0] === first) doneFirst.set(`${id}@${first.slice(0, 4)}`, completed[id]!);
+  }
+
   // 1c. Priority: the first priority_if rule that certainly holds replaces the task's priority
   //     (e.g. "optional" for ages that are not drafted). A rule that only might hold leaves it.
   for (const [id, task] of [...selected]) {
@@ -236,7 +274,7 @@ export function buildChecklist(content: EngineContent, input: ChecklistInput): C
     const r = results.get(id)!;
     const p = placements.get(id)!;
     // A "whenever" step is never done (it comes up again): a stored date for it is ignored.
-    const completedOn = p.whenever ? null : (completed[id] ?? null);
+    const completedOn = p.whenever ? null : (completed[id] ?? doneFirst.get(id) ?? null);
     const notes: ChecklistNote[] = [];
     for (const n of task.notes_if ?? []) {
       const nr = evaluateRule(n.when, contextOn(ageRefs.get(id)!.ageReferenceDate));

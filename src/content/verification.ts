@@ -109,7 +109,9 @@ function resolutionProblem(n: NoteForReview, item: Task | ContentDocument, byId:
   if (n.rule !== "owner_decision" && (n.follow || n.reason)) return "follow and reason are only for owner_decision";
   if (n.rule === "law_wins") {
     if (first.kind !== "law") return `law_wins: the first value's source ("${first.id}") must be law text`;
-    if (others.some((s) => s.kind === "law")) return "law_wins: another value also rests on law text; the rule does not settle it";
+    if (others.some((s) => s.kind === "law") && n.law_order !== "statute_over_regulation") {
+      return "law_wins: another value also rests on law text; the rule does not settle it (unless law_order says the statute overrides the regulation)";
+    }
   }
   if (n.rule === "newer_wins") {
     const t = item as Task;

@@ -206,6 +206,10 @@
             }
           }
         },
+        "repeat": {
+          "enum": ["yearly"],
+          "description": "yearly = the step comes back every year by the same date (anchor fixed_date with month_day only): one item per year, from the first after arrival up to the next one still to come."
+        },
         "hard_deadline": {
           "anyOf": [
             {

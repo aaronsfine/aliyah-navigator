@@ -24,9 +24,11 @@ timing:
   # The next April 15 on or after arrival (yearly period from 16 April). April 15 is the regular
   # due date of the return and of the FBAR, and the date tax is due (interest runs from it):
   # IRS, Pub. 54, P.L. 114-41 sec. 2006(b)(11), NBN. The window opens on 1 January.
-  # It comes back every year; the checklist shows the first one.
+  # It comes back every year (owner decision 2026-12-13, H2 #4): one item per year, from the first
+  # April 15 after arrival up to the next one still to come.
   anchor: fixed_date
   fixed_date: { month_day: "04-15", year_starts: "04-16" }
+  repeat: yearly
   offset_days: { from: -104, to: 0 }
   hard_deadline: true
 requires: []
@@ -263,15 +265,17 @@ notes_for_review:
   - fact: applies_if
     issue: "persons who gave up a green card or renounced citizenship, and their exit rules (expatriation tax, Form I-407), are out of scope; not covered"
   - fact: timing
-    issue: "the step repeats every year; the checklist shows only the first April 15 after arrival. Whether a recurring yearly step needs its own engine support is an owner question (see docs/research/h2/us-tax.md)"
-  - fact: timing
     issue: "the date shown, April 15, is the regular due date (payment, FBAR); filing is automatically extended to June 15 for those living abroad (26 CFR 1.6081-5; IRS). The Israel relief (Notice 2026-63) postpones deadlines falling 2026-09-30 to 2027-09-30 to 2027-09-30, so for eligible readers the 2026 return due in 2027 can be filed by 2027-09-30; the date is not changed, the relief is a note. Single publisher (IRS) for the relief"
     values:
       - { value: "April 15 (regular due date; interest from then)", source: irs_abroad_2month }
       - { value: "June 15 (automatic for those abroad)", source: reg_1_6081_5 }
       - { value: "September 30, 2027 for deadlines from 2026-09-30 to 2027-09-30 (Israel relief)", source: irs_notice_2026_63 }
   - fact: steps
-    issue: "FBAR due date: the regulation (31 CFR 1010.306(c), last amended 2016) still says June 30; the statute (P.L. 114-41 sec. 2006(b)(11)) set April 15 with an extension to October 15; IRS, FinCEN and NBN give April 15. The steps show the statute's dates and a Source note explains. Not marked resolved: law vs law (statute over regulation), which the law_wins rule does not distinguish; owner to confirm"
+    issue: "USTAX-1, FBAR due date: the regulation (31 CFR 1010.306(c), last amended 2016) still says June 30; the statute (P.L. 114-41 sec. 2006(b)(11)) set April 15 with an extension to October 15; IRS, FinCEN and NBN give April 15. The steps show the statute's dates and a Source note explains. Resolved by the owner's decision of 2026-12-13 (H2 #5): the statute wins over the regulation (law_wins)"
+    resolved: true
+    rule: law_wins
+    law_order: statute_over_regulation
+    shown_in: notes_if
     values:
       - { value: "April 15, automatic extension to October 15", source: plaw_114_41 }
       - { value: "June 30", source: reg_1010_306 }

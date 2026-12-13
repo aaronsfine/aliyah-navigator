@@ -35,6 +35,8 @@ export interface NoteForReview {
   resolved?: boolean;
   rule?: ResolutionRule;
   shown_in?: "summary" | "steps" | "cost" | "where" | "notes_if" | "how_to_obtain";
+  /** law_wins between two law texts: the first value's statute overrides the other's regulation. */
+  law_order?: "statute_over_regulation";
   /** owner_decision: the reader's name for what we follow ("the regulations"), as the visible note names it. */
   follow?: string;
   /** owner_decision: the one-line reason from the decision ("which are the binding text"). */
@@ -119,6 +121,13 @@ export interface Timing {
    * years. E.g. { month_day: "04-30", years_ahead: 1 } = 30 April of the year after arrival.
    */
   fixed_date?: string | ArrivalRelativeDate | Todo;
+  /**
+   * "yearly" (owner decision 2026-12-13): the step comes back every year by the same date, e.g. a
+   * yearly tax return due every April 15. Only with anchor "fixed_date" and a `month_day` date. The
+   * checklist has one item per year (`<task>@<year of the due date>`) from the first one after
+   * arrival up to the next one still to come (at most YEARLY_ITEMS, the latest ones).
+   */
+  repeat?: "yearly";
   /** Signed day offsets from the anchor; negative = before it. Absent only for "whenever". */
   offset_days?: { from: number | Todo; to: number | Todo };
   /** Absent only for "whenever". */

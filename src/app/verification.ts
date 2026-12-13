@@ -206,6 +206,7 @@ export function plainSourceNotes(v: Verification): PlainNotes {
     const said = groups.map((g) => `${cap(list(g.names))} ${verb(g.names)}: ${endStop(g.value)}`).join(" ");
     let text: string;
     if (values.length === 1) text = `Only ${list(groups[0]!.names)} ${verb(groups[0]!.names)}: ${endStop(values[0]!.value)} We haven't found a second source for this yet.`;
+    else if (n.resolved && n.rule === "law_wins" && n.law_order === "statute_over_regulation") text = `${said} We follow the statute, which overrides the regulation.`;
     else if (n.resolved && n.rule === "law_wins") text = `${said} We follow the law.`;
     else if (n.resolved && n.rule === "newer_wins") text = `${said} We follow ${nameIn(values[0]!.source)}, the most recently updated source.`;
     else if (n.resolved && n.rule === "owner_decision") {
