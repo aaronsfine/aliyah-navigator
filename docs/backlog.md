@@ -220,10 +220,15 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
    names, invalid-format ID numbers, "TEST" in the header) as test fixtures only; each matches
    exactly one catalog entry; near-misses that must not match.
 
-25. [ ] **L1, L2, ...: letter research batches**: down the catalog by priority, 8-10 letter types
+25. [blocked] **L1, L2, ...: letter research batches**: down the catalog by priority, 8-10 letter types
    per batch, unverified drafts. Markers from official sources or official sample forms; deadlines
    and appeal periods from law or an official page. Commit and push after each batch; token cost
    per batch in `docs/progress.md`.
+   All seven planned batches (L1-L7, `docs/coverage/letters.md`) were researched and reviewed;
+   28 letter types are in the catalog. Held back as drafts in `docs/research/letters/drafts/`
+   (L4-L7) or for lack of an official marker: see "L4 blocked" through "L7 blocked" in
+   `docs/blockers.md`. What unblocks most of them: real letters, or the owner's decision that
+   senders and headings count only on a letter's top lines.
 
 26. [x] **L-app: the letter explainer screen** (after L1 and L2): from the home screen; photo or
    pasted text; OCR on the device (tesseract.js, Hebrew model bundled, no network); matcher;

@@ -249,5 +249,17 @@ content the merge brings in). If `master` gets the merge, `auto/run-5` still mer
 - L6 token cost: research 524,511 (part A 266,501, part B 258,010); review 100,508 + 87,401 +
   68,672; total 781,092 subagent tokens.
 
-**Next step:** L7 (AR-05, AR-08..10, HF-01..03, PA-01, PA-02, ID-02), per `docs/coverage/letters.md`.
-L4's, L5's and L6's held-back entries wait for the owner.
+- L7 blocked (batch 7 of item 25): no new letter type. `arnona_garnishment_order` (AR-10, form 9's
+  title) was held back after review round 1 (21 confident wrong answers: other collectors' form-9
+  orders naming a city, the same overlap that held back L6's Bituach Leumi order); the other nine
+  rows have no official marker. Details under "L7 blocked" and "L7 rows held back" in
+  `docs/blockers.md`.
+- L7 token cost: research 183,811; review 79,285; total 263,096 subagent tokens.
+- Item 25 marked `[blocked]` in `docs/backlog.md`: all seven planned batches are handled; 28 letter
+  types are in the catalog.
+
+**Next step:** wait for the owner. The letter items in this run's goal (U1 through L-app and the
+letter batches) are each done or recorded in `docs/blockers.md`. Decisions waiting: the matcher
+change asked for under "L4 blocked" (senders and headings count only on a letter's top lines), or
+real redacted letters, which would unblock most held-back drafts (L4-L7). Item 27 (H2) is next in
+the backlog but is outside this run's goal.
