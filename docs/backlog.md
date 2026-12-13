@@ -262,4 +262,13 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
       Bring list.
    5. At 1100px and wider, two columns: Next up and Coming up on the left; the No rush, Whenever it
       applies and Not yet scheduled cards on the right.
+   6. First week lists "Bring medications" and "Prepare source-of-funds documents", whose windows
+      close on arrival day. They belong in "Before you arrive". Fix the grouping rule (`phaseOf` in
+      `src/engine/schedule.ts`) so any step due on or before arrival day is "Before you arrive", not
+      just these two steps, and add a test for it.
+   7. `docs/learning/mcp.md` section 10: Claude Desktop (Microsoft Store install) now reads
+      `%LOCALAPPDATA%\Claude-Data\<package id>\claude_desktop_config.json` (the same file as its
+      `preferences`), not the old `%LOCALAPPDATA%\Packages\<package id>\LocalCache\Roaming\Claude\`.
+      Update the setup steps to match, and add to troubleshooting: check
+      `%LOCALAPPDATA%\Claude\Logs\main.log` for `[user-data-move]` to see which folder Desktop uses.
    Re-capture the `docs/ui` screenshots (`npm run ui-screenshots`) after the change.
