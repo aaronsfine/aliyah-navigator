@@ -1,0 +1,215 @@
+# Written from docs/research/h3/pregnancy-birth.md (H3, pregnancy and birth; facts F1-F16). Law text:
+# National Insurance Law ss.40-44, 50, 296 and Population Registry Law ss.6, 30, both read on Hebrew
+# Wikisource. Not a duplicate of register_child_born_abroad (children born abroad BEFORE aliyah);
+# the Ministry of Aliyah's support for pregnant olim in their first year is in moia_dmei_kiyum and is
+# only pointed to here. Registering the baby with the US or Canada is family_register_baby_us_canada.
+# Neutral wording: the task repeats what the sources say, no advice.
+id: family_new_baby_israel
+title: { en: "If you are expecting a baby: maternity pay, the birth grant and registering the birth" }
+category: family
+summary:
+  en: "When a baby is born in Israel, the hospital reports the birth to the Population and Immigration Authority, which registers the baby, adds the baby to the parents' Teudat Zehut appendix (sefach) and issues a birth certificate. Bituach Leumi pays a birth grant (maanak leida) to mothers who are Israeli residents, usually automatically after the hospital reports the birth. Mothers who worked in Israel and paid National Insurance contributions long enough before stopping work can also get maternity pay (dmei leida). There is no special rule for olim in either benefit."
+steps:
+  - { en: "If you work, check whether you qualify for maternity pay before you stop working. Bituach Leumi pays it for 15 weeks if National Insurance contributions were paid on your work (as an employee or self-employed) for 10 of the 14 months before you stopped working, or for 15 of the 22 months; for 8 weeks if they were paid for 6 of the 14 months. Working part of a month counts as a whole month, and the months need not be in a row." }
+  - { en: "If you are an employee, ask your employer to send Bituach Leumi its wage report (form 100) so that maternity pay is paid without a claim, or file the claim yourself with the employer's part of the form filled in. You can file from 9 weeks before the expected birth date if you have stopped working; the online claim form opens only after the birth. If you are self-employed and give birth in a hospital, Bituach Leumi pays you automatically once the hospital reports the birth." }
+  - { en: "When you go to the hospital to give birth, bring your Teudat Zehut, your partner's Teudat Zehut if you have a partner, and your bank account details. The hospital reports the birth to the Population and Immigration Authority and to Bituach Leumi, and the birth grant is paid into your bank account, usually without a claim." }
+  - { en: "Keep the papers the hospital gives you. NBN lists a temporary birth certificate, letters confirming the birth for Bituach Leumi, the baby's vaccination booklet and release forms for your doctor." }
+  - { en: "If you have not chosen a name by the time the hospital reports the birth, the birth is registered without a name, and you register the name later in a separate step with the Population and Immigration Authority." }
+  - { en: "Get the birth certificate and the updated sefach. Kol Zchut says that once the name is registered, the parents' new sefachim and the baby's birth certificate are mailed to the address in the registry. NBN says you can also ask for them at your local Population and Immigration Authority bureau about 2 to 3 weeks after the birth, with both parents' Teudat Zehut and sefach and the temporary birth certificate, and suggests asking for an English birth certificate too." }
+  - { en: "NBN says to register the baby with your health fund (kupat cholim) using the birth certificate, and that children are insured at no charge in their parents' health fund until 18." }
+# Olim (the v1 statuses) are Israeli residents, and the birth grant is for a mother who is a
+# resident or the wife of a resident (law s.40(a)(1), BTL, Kol Zchut). No question asks about a
+# pregnancy, so the rule cannot be narrower; see notes_for_review and the research note's "Questions
+# needed".
+applies_if:
+  { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+priority: important
+# Comes up when someone is expecting a baby, not at a date from arrival (owner decision 2026-12-12 on
+# "whenever" steps). The 9-week, 10-day, 12-month and 18-month limits run from the birth or from
+# stopping work: they are in the steps and notes.
+timing:
+  anchor: whenever
+  trigger: { en: "When you are expecting a baby" }
+requires: []
+documents: [doc_teudat_zehut_sefach]
+where:
+  office: { en: "The hospital where you give birth; Bituach Leumi (online or at your local branch) for maternity pay; the Population and Immigration Authority for the name, the birth certificate and the sefach" }
+  online_url: "https://www.btl.gov.il/benefits/maternity/Pages/default.aspx"
+notes_if:
+  - when: { "or": [{ "in": ["employee", { "var": "work_situation" }] }, { "in": ["self_employed", { "var": "work_situation" }] }] }
+    text: { en: "Only work in Israel counts toward maternity pay. Work abroad counts only if you worked as an employee, you and your employer were both Israeli residents, and the work contract was signed in Israel. Bituach Leumi says that a debt in National Insurance contributions should be settled before you stop working, or you may lose maternity pay. File the claim within 12 months; Bituach Leumi says a later claim may lose the right to maternity pay." }
+  - when: true
+    text: { en: "For a hospital birth, Bituach Leumi pays a hospitalization grant for your stay directly to the hospital, through a claim the hospital files. If you give birth in a hospital abroad, Bituach Leumi can refund your hospital costs up to that amount if you send the receipt." }
+  - when: true
+    text: { en: "If you give birth at home, the parents must report the birth to a Population and Immigration Authority bureau within 10 days, with documents from the doctor or midwife who attended. The birth grant is then paid after the Ministry of Health confirms the birth followed its rules. If you give birth abroad, the grant is not automatic: file a claim with Bituach Leumi, within 18 months of the birth." }
+  - when: { "==": [{ "var": "marital_status" }, "partner_not_married"] }
+    text: { en: "Kol Zchut says that when the parents are not married, the father shows his Teudat Zehut and both parents sign a form acknowledging paternity, given to the hospital, and the parents choose together which surname the baby gets." }
+  - when: true
+    text: { en: "In your first year after aliyah, the Ministry of Aliyah can pay income support (dmei kiyum) to a pregnant olah from week 13 who is not working, for up to 6 months in the second half of the year. See the step about dmei kiyum, and ask your absorption counselor." }
+  - when: true
+    source_note: true
+    text: { en: "NBN's page gives maternity pay as 14 weeks (or 6 weeks with a shorter work record). The law and Bituach Leumi say 15 weeks (or 8 weeks); Kol Zchut says 14 and 7 weeks applied to births before 2017." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_national_insurance
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%94%D7%9C%D7%90%D7%95%D7%9E%D7%99"
+    title: "חוק הביטוח הלאומי [נוסח משולב], התשנ״ה–1995 (ss.40-44, 50, 296)"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-11-22
+    fetched: 2026-12-13
+  - id: law_population_registry
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%9E%D7%A8%D7%A9%D7%9D_%D7%94%D7%90%D7%95%D7%9B%D7%9C%D7%95%D7%A1%D7%99%D7%9F"
+    title: "חוק מרשם האוכלוסין, תשכ\"ה-1965 (ss.6, 30)"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-11-29
+    fetched: 2026-12-13
+  - id: btl_maternity_index
+    url: "https://www.btl.gov.il/benefits/maternity/Pages/default.aspx"
+    title: "אמהות (Bituach Leumi maternity index)"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+    translation_url: "https://www.btl.gov.il/English%20Homepage/Benefits/Maternity%20Insurance/Pages/default.aspx"
+  - id: btl_birth_grant_eligibility
+    url: "https://www.btl.gov.il/benefits/maternity/maanakleda/Pages/TnaeyZacaut.aspx"
+    title: "תנאי זכאות - מענק לידה"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+  - id: btl_birth_grant_claim
+    url: "https://www.btl.gov.il/benefits/maternity/maanakleda/Pages/OfenHagashatTvia.aspx"
+    title: "אופן הגשת התביעה - מענק לידה"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+  - id: btl_maternity_eligibility
+    url: "https://www.btl.gov.il/benefits/maternity/Childbirth_Allowance/Pages/%d7%aa%d7%a0%d7%90%d7%99%20%d7%94%d7%96%d7%9b%d7%90%d7%95%d7%aa.aspx"
+    title: "תנאי הזכאות - דמי לידה"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+  - id: btl_maternity_claim
+    url: "https://www.btl.gov.il/benefits/maternity/Childbirth_Allowance/Pages/%d7%90%d7%95%d7%a4%d7%9f%20%d7%94%d7%92%d7%a9%d7%aa%20%d7%94%d7%aa%d7%91%d7%99%d7%a2%d7%94.aspx"
+    title: "איך להגיש תביעה לדמי לידה?"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+  - id: btl_maternity_period
+    url: "https://www.btl.gov.il/benefits/maternity/Childbirth_Allowance/Pages/%d7%aa%d7%a7%d7%95%d7%a4%d7%aa%20%d7%94%d7%96%d7%9b%d7%90%d7%95%d7%aa%20%d7%94%d7%9e%d7%a8%d7%91%d7%99%d7%aa.aspx"
+    title: "תקופת הזכאות לדמי לידה"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+  - id: kz_birth_grant
+    url: "https://www.kolzchut.org.il/he/%D7%9E%D7%A2%D7%A0%D7%A7_%D7%9C%D7%99%D7%93%D7%94"
+    title: "מענק לידה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-08-05
+    fetched: 2026-12-13
+  - id: kz_maternity_pay
+    url: "https://www.kolzchut.org.il/he/%D7%93%D7%9E%D7%99_%D7%9C%D7%99%D7%93%D7%94"
+    title: "דמי לידה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-03-22
+    fetched: 2026-12-13
+  - id: kz_birth_notice
+    url: "https://www.kolzchut.org.il/he/%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%94%D7%95%D7%93%D7%A2%D7%AA_%D7%9C%D7%99%D7%93%D7%94_%D7%A9%D7%9C_%D7%AA%D7%99%D7%A0%D7%95%D7%A7_%D7%A9%D7%A0%D7%95%D7%9C%D7%93_%D7%91%D7%90%D7%A8%D7%A5"
+    title: "רישום הודעת לידה של תינוק שנולד בארץ"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-03-11
+    fetched: 2026-12-13
+  - id: kz_pregnant_olah
+    url: "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%94%D7%91%D7%98%D7%97%D7%AA_%D7%A7%D7%99%D7%95%D7%9D_%D7%9C%D7%A2%D7%95%D7%9C%D7%94_%D7%91%D7%94%D7%99%D7%A8%D7%99%D7%95%D7%9F"
+    title: "תשלום הבטחת קיום לעולה בהיריון"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-03-02
+    fetched: 2026-12-13
+  - id: nbn_register_baby
+    url: "https://www.nbn.org.il/life-in-israel/government-services/registering-a-baby-with-the-israeli-u-s-or-canadian-governments/"
+    title: "Registering a Baby with the Israeli, U.S., or Canadian Governments"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-11-09
+    fetched: 2026-12-13
+fact_sources:
+  applies_if: [law_national_insurance, btl_birth_grant_eligibility, kz_birth_grant]
+  timing: [btl_maternity_claim, kz_maternity_pay, law_population_registry, kz_birth_notice]
+  steps: [law_national_insurance, btl_maternity_eligibility, btl_maternity_period, btl_maternity_claim, btl_birth_grant_claim, kz_maternity_pay, kz_birth_grant, kz_birth_notice, law_population_registry, nbn_register_baby]
+  documents: [kz_birth_grant, nbn_register_baby, kz_birth_notice]
+  where: [kz_birth_notice, btl_maternity_claim, kz_maternity_pay, nbn_register_baby]
+  notes_if: [law_national_insurance, btl_maternity_eligibility, kz_maternity_pay, btl_birth_grant_claim, btl_birth_grant_eligibility, kz_birth_grant, law_population_registry, kz_birth_notice, kz_pregnant_olah, nbn_register_baby]
+notes_for_review:
+  - fact: applies_if
+    issue: "no question asks whether someone is expecting a baby, so the rule is all olim (a 'whenever' step). Proposed question: expecting_baby (sensitive, optional). Whether olim face any extra condition: none found in the law (ss.40-50), on BTL's maternity pages or on its olim index page (our reading of an absence)"
+  - fact: notes_if
+    resolved: true
+    rule: law_wins
+    shown_in: notes_if
+    issue: "maternity pay periods: NBN gives the pre-2017 figures (14 weeks / 6 weeks); the law s.50(a), BTL and Kol Zchut give 15 / 8 weeks (Kol Zchut: 14 and 7 weeks for births before 1.1.2017). NBN's 6 weeks matches no source"
+    values:
+      - { value: "15 weeks (10 of 14 or 15 of 22 months); 8 weeks (6 of 14 months)", source: law_national_insurance }
+      - { value: "15 weeks / 8 weeks", source: btl_maternity_period }
+      - { value: "14 weeks / six weeks", source: nbn_register_baby }
+  - fact: notes_if
+    issue: "maternity pay claim limit worded differently: the law s.296(a) gives 12 months from when the right arose; BTL says 12 months from stopping work (may lose the right); Kol Zchut says no later than 12 months from the first day of entitlement. All say 12 months; the task says 'within 12 months' without an anchor"
+    values:
+      - { value: "12 months from when the cause of claim arose", source: law_national_insurance }
+      - { value: "12 months from the day you stopped working", source: btl_maternity_claim }
+      - { value: "12 months from the first day of entitlement", source: kz_maternity_pay }
+  - fact: notes_if
+    issue: "birth abroad: 18 months to claim the grant is from the law (s.296(b)(1): a one-off grant is paid if fewer than 18 months have passed since the right arose) and Kol Zchut; BTL's claim page says a claim is needed but gives no limit"
+    values:
+      - { value: "grant paid if the claim is filed before 18 months have passed", source: law_national_insurance }
+      - { value: "claim within 18 months of the birth", source: kz_birth_grant }
+  - fact: notes_if
+    issue: "debt in contributions should be settled before stopping work: BTL only"
+    values:
+      - { value: "settle a contributions debt before the day you stop working", source: btl_maternity_eligibility }
+  - fact: notes_if
+    issue: "paternity acknowledgment form and surname choice for unmarried parents: Kol Zchut only (the Population Authority's procedure 2.2.0001 and its gov.il pages could not be read)"
+    values:
+      - { value: "father shows ID and both parents sign an acknowledgment of paternity at the hospital", source: kz_birth_notice }
+  - fact: notes_if
+    issue: "Ministry of Aliyah support for a pregnant olah: Kol Zchut only here (page last updated 2025-03-02, amounts from 2021, not shown); moia_dmei_kiyum already carries it with the Ministry of Aliyah's own list"
+    values:
+      - { value: "up to 6 months in the second half of the first year, from week 13, if neither partner works or studies in a course", source: kz_pregnant_olah }
+  - fact: steps
+    issue: "how the birth certificate and new sefach arrive differs: Kol Zchut says they are mailed to the registered address once the name is registered; NBN says to request them at the local bureau 2-3 weeks after the birth (and suggests an English birth certificate). The task shows both. The gov.il naming page could not be read"
+    values:
+      - { value: "mailed to the registered address after the name is registered", source: kz_birth_notice }
+      - { value: "request at the local bureau about 2-3 weeks after the birth; English certificate on request", source: nbn_register_baby }
+  - fact: steps
+    issue: "hospital paperwork list and health fund registration of the baby: NBN only"
+    values:
+      - { value: "temporary birth certificate, birth confirmation letters, vaccination booklet, release forms; register the baby with the health fund, free until 18", source: nbn_register_baby }
+  - fact: steps
+    issue: "naming the baby later in a separate step: Kol Zchut only (gov.il service page naming_baby is a JavaScript page, unfetchable)"
+    values:
+      - { value: "if no name is given at the hospital, the name is registered later in a separate procedure", source: kz_birth_notice }

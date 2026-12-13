@@ -1,0 +1,121 @@
+# Facts from docs/research/h3/disability.md (btl_disabled_child_allowance F13-F21). Uses the
+# existing child_special_needs question (a diagnosis or special-education placement from
+# abroad), the narrowest answer we collect; its help text says it is used only for the
+# placement committee step, so the main session should widen it (see the research note).
+id: btl_disabled_child_allowance
+title: { en: "Claim Bituach Leumi's disabled child allowance soon after aliyah" }
+category: family
+summary:
+  en: "Bituach Leumi pays a disabled child allowance (gimlat yeled nechah) to help families raising a child with a disability, from age 91 days (sometimes from birth) up to 18. Bituach Leumi says that an oleh who arrived with a disabled child may qualify, and that the allowance runs from the day the claim is filed, so it is important to claim right after aliyah."
+steps:
+  - { en: "Gather recent medical documents from the last year about your child's medical condition and daily functioning, plus any documents the claim form asks for your child's specific condition." }
+  - { en: "As the parent or guardian, file the disabled child allowance claim with Bituach Leumi: online with the documents, through a representative on *3928, or by mail, fax or the service box at the branch for where you live. If your child is in hospital or at a child development center, a social worker there can help you file." }
+  - { en: "If Bituach Leumi asks, come with your child to a medical committee. You can ask in the claim form for the decision to be made from the documents, without your child attending. Free advice and preparation for the committee are available at Bituach Leumi's Yad Mechavenet centers." }
+  - { en: "For an overview in Hebrew, see Kol Zchut's page on the disabled child allowance." }
+# The child of an insured Israeli resident, in Israel and living with the family (BTL; Kol
+# Zchut). An oleh who arrived with a disabled child may qualify (BTL olim page).
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - { "==": [{ var: child_special_needs }, "yes"] }
+priority: important
+# BTL: entitlement is from the day the claim is filed, so claim right after aliyah. "Right
+# after" is not a number of days: the 30-day window is our reading.
+timing:
+  anchor: arrival
+  offset_days: { from: 0, to: 30 }
+  hard_deadline: false
+requires: []
+documents: []
+where:
+  office: { en: "Bituach Leumi (National Insurance Institute): online, by phone at *3928, or at the branch for where you live." }
+  online_url: "https://www.btl.gov.il/"
+notes_if:
+  - when: true
+    text: { en: "The basic conditions: the child is the child of an insured Israeli resident, is in Israel, and lives with the family (there are special rules for a child in an institution, in hospital or in foster care). A child who made aliyah without parents may qualify if they came with an appointed guardian, or with a sibling, grandparent, uncle or aunt." }
+  - when: true
+    text: { en: "Bituach Leumi can pay for up to 12 months before the claim when the conditions were met then (6 months for a developmental delay under age 3), which is why it asks for medical documents from the last year. For olim, Bituach Leumi's olim page says the allowance runs from the day you file." }
+  - when: true
+    text: { en: "If the claim is turned down, you can file again after 6 months, or sooner ask for a new check if your child's condition gets worse. Kol Zchut says you can appeal a medical committee decision within 90 days." }
+  - when: true
+    text: { en: "Some children who get the allowance (for example for complete dependence on others, blindness or certain conditions listed by Bituach Leumi) are automatically passed to the Ministry of Transport for a disabled parking card: the family gets a text message with a link to register the vehicle. Others can apply to the Ministry of Transport with medical documents." }
+  - when: true
+    text: { en: "If your child receives the allowance and goes abroad, it continues for 3 more months (longer for some medical treatment or postings abroad). Contact Bituach Leumi before the trip." }
+  - when: true
+    text: { en: "At 18, the allowance ends (Kol Zchut: at 18 and 3 months) and eligibility for an adult disability pension can be checked." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: national_insurance_law
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%94%D7%9C%D7%90%D7%95%D7%9E%D7%99"
+    title: "חוק הביטוח הלאומי [נוסח משולב], התשנ״ה–1995 (ss.222, 222א)"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-11-22
+    fetched: 2026-12-13
+  - id: btl_olim_disabled_child
+    url: "https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/yeledNeche.aspx"
+    title: "ילד נכה - עולים חדשים"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+  - id: btl_disabled_child_eligibility
+    url: "https://www.btl.gov.il/benefits/Disabled_Child/Pages/%D7%AA%D7%A0%D7%90%D7%99%20%D7%96%D7%9B%D7%90%D7%95%D7%AA.aspx"
+    title: "תנאי זכאות - ילד נכה"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+  - id: btl_disabled_child_claim
+    url: "https://www.btl.gov.il/benefits/Disabled_Child/Pages/%D7%90%D7%95%D7%A4%D7%9F%20%D7%94%D7%92%D7%A9%D7%AA%20%D7%94%D7%AA%D7%91%D7%99%D7%A2%D7%94.aspx"
+    title: "הגשת תביעה - ילד נכה"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+  - id: btl_parking_card
+    url: "https://www.btl.gov.il/benefits/Attendance_Allowance/Pages/TagHANYA20218-3076.aspx"
+    title: "תג חנייה לנכה"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+  - id: kz_disabled_child
+    url: "https://www.kolzchut.org.il/he/%D7%92%D7%9E%D7%9C%D7%AA_%D7%99%D7%9C%D7%93_%D7%A0%D7%9B%D7%94"
+    title: "גמלת ילד נכה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-08-17
+    fetched: 2026-12-13
+  - id: kz_parking_card
+    url: "https://www.kolzchut.org.il/he/%D7%AA%D7%92_%D7%97%D7%A0%D7%99%D7%94_%D7%9C%D7%A0%D7%9B%D7%94"
+    title: "תג חניה לנכה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-11-09
+    fetched: 2026-12-13
+fact_sources:
+  applies_if: [btl_olim_disabled_child, btl_disabled_child_eligibility, kz_disabled_child]
+  timing: [btl_olim_disabled_child]
+  steps: [btl_disabled_child_claim, kz_disabled_child]
+  where: [btl_disabled_child_claim, kz_disabled_child]
+  notes_if: [national_insurance_law, btl_olim_disabled_child, btl_disabled_child_eligibility, btl_disabled_child_claim, btl_parking_card, kz_disabled_child, kz_parking_card]
+notes_for_review:
+  - fact: applies_if
+    issue: "the rule uses child_special_needs (a diagnosis or special-education placement from abroad), which is narrower in purpose than this allowance and whose help text says it is used only for the placement committee step; a child diagnosed after aliyah is not reached. Proposed: widen the question's help text, or ask has_disability for children too (see the research note)"
+  - fact: timing
+    issue: "single source: only BTL's olim page says the allowance runs from the filing date for olim and to claim right after aliyah; the 30-day window is our reading of that wording. The law (s.222א) and BTL/Kol Zchut allow up to 12 months back when the conditions were met; how that applies to months before residency is not stated (sources differ in framing, not open conflict)"
+    values:
+      - { value: "from the day the claim is filed; claim right after aliyah", source: btl_olim_disabled_child }
+      - { value: "up to 12 months back if conditions were met", source: kz_disabled_child }
+  - fact: notes_if
+    issue: "the 90-day appeal limit and the end at 18 and 3 months are Kol Zchut only; the 6-month wait for a repeat claim and the 3-month and 24-month rules abroad are BTL only. Amounts (2026: NIS 1,943 at 50%) were left out because they change every January"

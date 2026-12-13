@@ -64,6 +64,8 @@ one task and one document; Q1 added `work_license_general`; R1 added five health
 | `health_bring_medications` | Before the flight: bring medication and a medical summary | Everyone, as advice before arrival | health: health_bring_medications | nbn | unverified: single source; Ministry of Health rules on importing medicine unfetchable | none |
 | `health_oleh_copay_ceiling` | Check that your health fund gives you the oleh discounts | Olim (EO and KC told to ask their fund) | h1/health-fund-discount.md | knesset, gov_health, kol_zchut, maccabi, clalit, meuhedet, leumit | unverified (H1 draft): yearly amounts; medication discount Maccabi only; EO/KC unclear; HEALTH-7 resolved (circular) | aliyah_basis, health_fund |
 | `emergency_numbers_and_alerts` | Save Israel's emergency numbers and set up alerts | Every oleh, EO and KC | h1/emergency-numbers.md | gov_aliyah, nbn, shivat_zion, mda, home_front_command, kol_zchut | unverified (H1 draft): police, fire and Home Front Command sites unreadable; *2994 hours (MOIA-14); window our reading | aliyah_basis |
+| `health_tipat_chalav_register` | Register your young children at a Tipat Chalav (family health) station | Olim, EO and KC with a child under 6 (by birth year) | h3/tipat-chalav.md | gov_health, knesset, kol_zchut, maccabi, nbn | unverified (H3 draft): olim steps and the arrival window NBN only; cost not shown (TC-1, owner question 5); vaccinating without the booklet (TC-2); translation of foreign records unknown | aliyah_basis, children |
+| `health_school_vaccinations` | Give your child's school nurse their vaccination record and catch up on missed vaccines | Olim, EO and KC with a child aged 6-17 (by birth year) | h3/tipat-chalav.md | gov_health, gov_education, knesset, kol_zchut | unverified (H3 draft): no olim-specific source; window our reading; *5400 booking, fees and lost-booklet rule Ministry of Health only; translation unknown; age-5 overlap (owner question 7) | aliyah_basis, children |
 
 ### tax
 
@@ -115,6 +117,7 @@ one task and one document; Q1 added `work_license_general`; R1 added five health
 | `btl_income_support_after_first_year` | Check eligibility for Bituach Leumi income support after 12 months | Olim aged 20+ with low or no income, after 12 months in Israel and less than 5 years since aliyah (after that only special groups) | bituach-leumi: btl_income_support_after_first_year | btl, kol_zchut, nbn | unverified: claim steps not researched; the age and other conditions are Kol Zchut only | work_situation, birth_year |
 | `btl_online_account` | Open your Bituach Leumi online account and check your details | Olim, EO and KC aged 16+ | h1/bituach-leumi-account.md | btl, nbn, gov_aliyah | unverified (H1 draft): age 16, bank-update service and address rule single-source; window our reading | aliyah_basis, birth_year |
 | `btl_report_stay_abroad` | Before a long stay abroad, tell Bituach Leumi and keep paying contributions | Olim, EO and KC aged 18+ | h1/bituach-leumi-account.md | btl, knesset, kol_zchut, nbn, gov_aliyah | unverified (H1 draft): waiting-period exemption unclear; one-working-day rule and child-allowance rule single-source; BTL-6 resolved (law) | aliyah_basis, birth_year, children |
+| `btl_disability_olim` | If you have a disability: Bituach Leumi disability benefits and the disabled parking card (information) | Olim, EO and KC aged 18-66 (shows to all: no disability question; owner question 1) | h3/disability.md | btl, knesset, kol_zchut, nbn | unverified (H3 draft): claim steps and appeal limit Kol Zchut only; window our reading; parking card validity (DIS-1); Ministry of Transport pages unfetchable | aliyah_basis, birth_year |
 
 ### army
 
@@ -177,6 +180,11 @@ one task and one document; Q1 added `work_license_general`; R1 added five health
 | `register_child_born_abroad` | Register a child born abroad to an Israeli citizen | EO and KC parents whose child born abroad is not registered yet | status-ids: register_child_born_abroad | knesset, kol_zchut, nbn | unverified: documents and cost Kol Zchut only | aliyah_basis, children |
 | `btl_child_allowance_check` | Check that child allowance started; claim it if not | Olim with children under 18, including families who became olim inside Israel and children who arrive without parents | bituach-leumi: btl_child_allowance_check | btl, kol_zchut, nbn | unverified: the 12-month claim limit (the only hard deadline) and the "paid to the mother" account rule are Kol Zchut only | children, status_in_israel |
 | `edu_daycare_subsidy_olim` | Apply for the daycare subsidy as olim | Oleh parents with a child under 2 years 9 months on 1 September in a recognised daycare, within 2 years of aliyah (grade 3 without income test if both parents are in ulpan or job seekers) | education: edu_daycare_subsidy_olim | kol_zchut | unverified: single publisher; support-tests PDF and gov.il pages unfetchable | children |
+| `family_new_baby_israel` | If you are expecting a baby: maternity pay, the birth grant and registering the birth | Olim, EO and KC (a "whenever" step for all; no pregnancy question, owner question 1) | h3/pregnancy-birth.md | knesset, btl, kol_zchut, nbn | unverified (H3 draft): PB-1 resolved (law); claim-limit wording; naming and paternity steps Kol Zchut only; hospital paperwork NBN only; birth certificate route differs | aliyah_basis |
+| `family_register_baby_us_canada` | If a parent is a US or Canadian citizen: register your baby's citizenship with that country | Olim, EO and KC (shows to all: no citizenship question; owner question 1) | h3/pregnancy-birth.md | us_congress, us_state, canada_parliament, canada_ircc, nbn | unverified (H3 draft): US steps and fees State Department only (Embassy and travel.state.gov counted as one publisher); Canadian steps and fee IRCC only; no deadline | aliyah_basis |
+| `family_prove_jewish_status` | Prove your Jewish status to the Rabbinate when you register to marry | Olim, EO and KC (a "whenever" step for all; no religion question; owner question 1) | h3/jewish-status.md | knesset, gov_rabbinical_courts, kol_zchut, itim, nbn | unverified (H3 draft): letter conditions (JS-1); fee (JS-2); Kol Zchut may rest on ITIM's text; several steps single source; rabbinical courts' service page 403 | aliyah_basis |
+| `family_marry_in_israel` | If you are getting married: register for the marriage and update your records | Olim, EO and KC not yet married (no religion question; owner questions 1 and 4) | h3/marriage.md | knesset, gov_religious_services, rishon_lezion_religious_council, kol_zchut, nbn | unverified (H3 draft): MAR-1 and MAR-3 resolved (law); file window per council (MAR-2); registry update (MAR-4); documents and mikveh steps NBN only; the 2026 fee changes on January 1, 2027 | aliyah_basis, marital_status |
+| `btl_disabled_child_allowance` | Claim Bituach Leumi's disabled child allowance soon after aliyah | Olim, EO and KC with a child with special needs | h3/disability.md | btl, knesset, kol_zchut | unverified (H3 draft): claiming right after aliyah is BTL's olim page only; window our reading; appeal limit and end of payment Kol Zchut only; `child_special_needs` narrower than the allowance (owner question 2) | aliyah_basis, child_special_needs |
 
 ### transport (including customs)
 
@@ -284,9 +292,9 @@ No tasks and no years-abroad question. Recorded differences, from the notes:
 | `moia_crisis_grant` | aliyah-ministry | Sensitive, decided case by case by MoIA staff, no questionnaire trigger; low priority. |
 | `moia_business_support` | aliyah-ministry | Kol Zchut says the MoIA business-consulting rights ended (April 2026); NBN disagrees. The notes say not to publish without an official source. Built in H2 as an unverified draft with the doubt shown (h2/business-help.md; owner question 7). |
 | `btl_unemployment_eligibility` | bituach-leumi | Informational: no olim-specific rule, relevant only after a job loss. Folded as a note into `moia_dmei_kiyum` and `btl_income_support_after_first_year`. Replaced in H2 by `btl_unemployment_benefit` (h2/unemployment.md); the income-support note now points to it. |
-| `btl_disability_olim` | bituach-leumi | Low priority, every fact single source, and it would need a sensitive health question. |
+| `btl_disability_olim` | bituach-leumi | Low priority, every fact single source, and it would need a sensitive health question. Built in H3 as an unverified information step for every adult oleh (h3/disability.md; owner question 1). |
 | `btl_notify_travel_abroad` | bituach-leumi | General reminder, not olim-specific; the 1-month rule is NBN advice. Folded as notes into `moia_sal_klita`, `btl_child_allowance_check`, `btl_special_old_age_benefit`. |
-| `btl_birth_grant_after_aliyah` | bituach-leumi | Not olim-specific; paid automatically for births in Israel; would need a pregnancy question. |
+| `btl_birth_grant_after_aliyah` | bituach-leumi | Not olim-specific; paid automatically for births in Israel; would need a pregnancy question. Covered in H3 by the "whenever" step `family_new_baby_israel` (h3/pregnancy-birth.md). |
 | `transport_foreign_license_driving_window` | transport | Merged into `transport_convert_license` (its deadline). |
 | `transport_imported_car_licensing` | transport | Merged into `customs_release_imported_vehicle`. |
 | `edu_sal_klita_school` | education | Paid automatically through the school; amounts stale. Note in `edu_hebrew_support_school`. |
@@ -323,8 +331,13 @@ No tasks and no years-abroad question. Recorded differences, from the notes:
 | h2/us-tax.md (H2) | 1 | 1 | 0 | 0 | 0 | none |
 | h2/business-help.md (H2) | 1 | 1 (the dropped `moia_business_support`, built as an unverified draft) | 0 | 0 | 0 | none |
 | h2/investments-abroad.md (H2) | 1 | 1 | 0 | 0 | 0 | none |
+| h3/pregnancy-birth.md (H3) | 2 | 2 (`family_new_baby_israel` covers the dropped `btl_birth_grant_after_aliyah`) | 0 | 0 | 0 | none |
+| h3/jewish-status.md (H3) | 1 | 1 | 0 | 0 | 0 | none |
+| h3/marriage.md (H3) | 1 | 1 | 0 | 0 | 0 | none |
+| h3/tipat-chalav.md (H3) | 2 | 2 | 0 | 0 | 0 | none |
+| h3/disability.md (H3) | 2 | 2 (the dropped `btl_disability_olim`, built as an unverified draft) | 0 | 0 | 0 | none |
 
-Tasks per category and expected verification (C1 counts; later batches, such as H1 and H2, are in the area tables above):
+Tasks per category and expected verification (C1 counts; later batches, such as H1, H2 and H3, are in the area tables above):
 
 | Category | Tasks | source_checked | unverified |
 |---|---|---|---|

@@ -1,0 +1,127 @@
+# Facts from docs/research/h3/jewish-status.md (F1-F14). Draft (H3), unverified.
+# No question asks about religion or plans to marry, so the rule is the narrowest available
+# (olim) and the step is a "whenever" step with a trigger; the question gap is in the note.
+id: family_prove_jewish_status
+title: { en: "Prove your Jewish status to the Rabbinate when you register to marry" }
+category: family
+summary:
+  en: "Jews marry in Israel only through the Rabbinate, under Jewish law, and each partner has to prove being Jewish when the couple registers to marry. Being listed as Jewish in the Population Registry is not enough. If your parents married through the Israeli Rabbinate, their marriage certificate usually settles it. Otherwise you can bring a letter from an Orthodox rabbi abroad whom the Rabbinate recognizes, or ask a regional rabbinical court to confirm your status in a process called birur yahadut (clarification of Judaism). You can start the court process at any time, before you have a wedding date."
+steps:
+  - en: "Check what you already have. When you open a marriage file, the marriage registration office accepts your parents' marriage certificate from the Israeli Rabbinate. ITIM, a nonprofit that helps with religious services, says a sibling's or maternal relative's Rabbinate marriage certificate can also be accepted, with ID cards or birth certificates that show how you are related through your mother."
+  - en: "If your parents did not marry through the Israeli Rabbinate, ask an Orthodox rabbi abroad who knows your family for a letter confirming that you are Jewish and born to a Jewish mother. The rabbi must be one the Rabbinate recognizes. ITIM suggests official letterhead and a description of how the rabbi knows your family; if you know no such rabbi, an Orthodox rabbinical court in your former country can write one, usually for a fee. Ask the rabbi to state that you are single as well (see the note below)."
+  - en: "Before you register, ask the marriage registration office whether the documents you have will be accepted. Kol Zchut says that in some countries of origin, such as North America, a letter from your community rabbi or rabbinical court abroad can replace the court process."
+  - en: "If you have no document the registration office accepts, open a birur yahadut file at the regional rabbinical court nearest your home. Fill in the rabbinical courts' request form for a clarification of Judaism and send it with a copy of your Teudat Zehut (with its appendix) or passport, by email to the courts' clarification of Judaism department, or bring it to the court's office. To send it by email you first sign the courts' form agreeing to receive court documents electronically. The courts' information center (*5889, extension 3, or *4558) answers questions."
+  - en: "Gather what shows your mother's line is Jewish: original birth certificates (yours, your mother's and your maternal grandmother's), your parents' and maternal grandparents' marriage certificates or ketubot, and any Israeli rabbinical court confirmation already given to a relative on your mother's side. Other documents can help: foreign records that state Jewish nationality (divorce, death, army service, work or party membership books), letters from recognized rabbis about your family, and family photos with Jewish symbols, such as a brit milah, a bar mitzvah or gravestones."
+  - en: "The court calls you to meet a clarification investigator. Bring all your original documents. The investigator writes a recommendation for the judges. ITIM suggests asking the clerk to scan the originals and give them back to you."
+  - en: "Then a rabbinical court judge goes over your file in a short hearing and gives a decision. Kol Zchut and ITIM suggest bringing your mother or maternal grandmother, so the judge can ask about their childhood and community."
+  - en: "If the court refuses, you can appeal to the Great Rabbinical Court in Jerusalem within 30 days of the decision, with your reasons and any new documents (Kol Zchut)."
+applies_if:
+  # The narrowest rule available: no question asks about religion or plans to marry in Israel.
+  in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]]
+priority: optional
+timing:
+  anchor: whenever
+  trigger: { en: "When you plan to register to marry in Israel, or the Rabbinate asks you to prove that you are Jewish" }
+requires: []
+documents: []
+where:
+  office: { en: "The marriage registration office where you open your marriage file (to register to marry); the regional rabbinical court nearest your home (for birur yahadut)" }
+cost: { en: "Kol Zchut says the rabbinical court charges no fee for birur yahadut. ITIM's list of documents includes the marriage registrar's referral to the court, to be exempt from a fee of 250 NIS. A letter from a rabbinical court abroad usually costs money." }
+notes_if:
+  - when: true
+    text: { en: "ITIM says the letter from a rabbi abroad also has to state that you are single if you live abroad or made aliyah less than six months before you register to marry. NBN says the letter must always state that you are single." }
+    source_note: true
+  - when: true
+    text: { en: "You may not need the court process at all if a close relative on your mother's side already went through birur yahadut at an Israeli rabbinical court and you can show the connection. A confirmation given to you can in turn help your relatives on your mother's side." }
+  - when: true
+    text: { en: "Olim from Ethiopia go through a separate clarification with rabbis appointed for the Ethiopian community. Ask the marriage registration office or ITIM." }
+  - when: true
+    text: { en: "ITIM offers advice on the process, including when a registrar refers you to the court; it says a registrar who does so must give the reason in writing, and that your country of origin alone is not a reason. ITIM also names Shorashim, an organization that helps find family documents." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_rabbinical_courts_jurisdiction
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A9%D7%99%D7%A4%D7%95%D7%98_%D7%91%D7%AA%D7%99_%D7%93%D7%99%D7%9F_%D7%A8%D7%91%D7%A0%D7%99%D7%99%D7%9D_(%D7%A0%D7%99%D7%A9%D7%95%D7%90%D7%99%D7%9F_%D7%95%D7%92%D7%99%D7%A8%D7%95%D7%A9%D7%99%D7%9F)"
+    title: "חוק שיפוט בתי דין רבניים (נישואין וגירושין), תשי\"ג-1953"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2025-12-30
+    fetched: 2026-12-13
+  - id: rbc_birur_form
+    url: "https://web.archive.org/web/20260508144446id_/https://www.gov.il/BlobFolder/service/rbc-jewish-confirmation/he/request%20judaism.pdf"
+    title: "טופס בקשה ומסירת פרטים לצורך בירור יהדות (בתי הדין הרבניים, 304-031-05)"
+    publisher: gov_rabbinical_courts
+    kind: official
+    language: he
+    last_updated: 2026-05-08
+    fetched: 2026-12-13
+    archived_from: "https://www.gov.il/BlobFolder/service/rbc-jewish-confirmation/he/request%20judaism.pdf"
+  - id: kz_birur_yahadut
+    url: "https://www.kolzchut.org.il/he/%D7%91%D7%99%D7%A8%D7%95%D7%A8_%D7%99%D7%94%D7%93%D7%95%D7%AA"
+    title: "בירור יהדות"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-07-31
+    fetched: 2026-12-13
+  - id: kz_ishur_yahadut
+    url: "https://www.kolzchut.org.il/he/%D7%90%D7%99%D7%A9%D7%95%D7%A8_%D7%99%D7%94%D7%93%D7%95%D7%AA"
+    title: "אישור יהדות"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-09-09
+    fetched: 2026-12-13
+  - id: kz_marriage_jews
+    url: "https://www.kolzchut.org.il/he/%D7%A0%D7%99%D7%A9%D7%95%D7%90%D7%99%D7%9F_%D7%91%D7%99%D7%9F_%D7%99%D7%94%D7%95%D7%93%D7%99%D7%9D"
+    title: "נישואין בין יהודים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-11-05
+    fetched: 2026-12-13
+  - id: itim_proof_marriage
+    url: "https://itim.org.il/guides-and-info/%D7%94%D7%95%D7%9B%D7%97%D7%AA-%D7%99%D7%94%D7%93%D7%95%D7%AA-%D7%9C%D7%A0%D7%99%D7%A9%D7%95%D7%90%D7%99%D7%9F/"
+    title: "הוכחת יהדות לנישואין"
+    publisher: itim
+    kind: organization
+    language: he
+    last_updated: 2026-02-22
+    fetched: 2026-12-13
+  - id: nbn_registering_marriage
+    url: "https://www.nbn.org.il/life-in-israel/government-services/registering-for-marriage/"
+    title: "Registering for Marriage"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-06-04
+    fetched: 2026-12-13
+fact_sources:
+  applies_if: [law_rabbinical_courts_jurisdiction, kz_marriage_jews, kz_ishur_yahadut, itim_proof_marriage]
+  steps: [rbc_birur_form, kz_birur_yahadut, kz_ishur_yahadut, itim_proof_marriage, nbn_registering_marriage]
+  where: [kz_birur_yahadut, rbc_birur_form, itim_proof_marriage, nbn_registering_marriage]
+  cost: [kz_birur_yahadut, itim_proof_marriage]
+  notes_if: [kz_birur_yahadut, rbc_birur_form, itim_proof_marriage, nbn_registering_marriage]
+notes_for_review:
+  - fact: applies_if
+    issue: "no question asks whether the reader is Jewish or plans to marry in Israel, so the rule is all olim (Law of Return, ezrach oleh, katin chozer); a family member of a Jew who is not Jewish is shown a step that does not fit. Proposed question in docs/research/h3/jewish-status.md. Married readers are not excluded, since no source limits the process to people about to marry (the form says any age, any time)."
+  - fact: applies_if
+    issue: "Kol Zchut's pages credit ITIM for their original text, so Kol Zchut and ITIM may not be independent on the documents and the process; the law (ss.1-2) gives only that Jews marry in Israel through the rabbinical system under Jewish law, not the proof requirement itself. The Chief Rabbinate's and the courts' gov.il pages could not be fetched."
+  - fact: steps
+    issue: "single source: a sibling's or maternal relative's Rabbinate marriage certificate as proof at the registration office, the letterhead advice, the Orthodox court abroad option, scanning originals, and the registrar's duty to give written reasons are ITIM only. The appeal to the Great Rabbinical Court within 30 days is Kol Zchut only (hard fact). The North America example is Kol Zchut only. No fetched page gives the Chief Rabbinate's list of recognized rabbis abroad."
+  - fact: cost
+    issue: "sources disagree or are unclear: Kol Zchut says birur yahadut has no fee; ITIM lists the registrar's referral as the way to be exempt from a 250 NIS fee (when a fee applies without a referral is not stated). The rabbinical courts' form says nothing about a fee."
+    values:
+      - { value: "no fee", source: kz_birur_yahadut }
+      - { value: "exempt from a 250 NIS fee with the registrar's referral", source: itim_proof_marriage }
+  - fact: notes_if
+    issue: "sources disagree on when the rabbi's letter must state that the person is single"
+    values:
+      - { value: "only if living abroad or made aliyah less than six months before registering", source: itim_proof_marriage }
+      - { value: "always", source: nbn_registering_marriage }
+  - fact: where
+    issue: "the regional rabbinical court nearest home is Kol Zchut and the courts' form (which refers to the courts' local jurisdiction rules); the marriage registration office is NBN (local religious council) and ITIM; family_marry_in_israel says by law any marriage registrar may be used, so the where text does not say 'local'. The gov.il service page (rbc-jewish-confirmation) and the religious councils list were not fetched (gov.il blocks automated clients)."
+  - fact: notes_if
+    issue: "Ethiopian-community clarification: Kol Zchut and ITIM agree it is separate; ITIM names the gov.il page providing_jewish_certificates (not fetched). Shorashim is named by ITIM only."

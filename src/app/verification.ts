@@ -131,6 +131,13 @@ const PUBLISHER_NAMES: Record<string, string> = {
   fincen: "FinCEN",
   us_congress: "US law",
   us_embassy: "the US Embassy",
+  us_state: "the State Department",
+  canada_ircc: "IRCC",
+  canada_parliament: "Canadian law",
+  gov_rabbinical_courts: "the rabbinical courts",
+  itim: "ITIM",
+  gov_religious_services: "the Ministry of Religious Services",
+  rishon_lezion_religious_council: "the Rishon LeZion Religious Council",
 };
 
 /** True when the publisher has a reader name (a test checks every publisher in content/ has one). */
@@ -138,13 +145,16 @@ export function hasPublisherName(publisher: string): boolean {
   return Object.hasOwn(PUBLISHER_NAMES, publisher);
 }
 
+/** Publishers whose law texts are statutes, named as law itself (not "X's rules"). */
+const STATUTE_PUBLISHERS = new Set(["knesset", "us_congress", "canada_parliament"]);
+
 /** The reader's name for a source: "the law" for law text (a ministry's own rules: "the X's rules"; a Knesset record that is not law text: "the Knesset"). */
 export function sourceName(s: Source): string {
   // A Knesset source that is not law text (a committee record, a research paper) is "the Knesset".
   if (s.publisher === "knesset" && s.kind !== "law") return "the Knesset";
   const name = PUBLISHER_NAMES[s.publisher] ?? s.publisher.replace(/_/g, " ");
-  // A US statute is "US law", not "US law's rules".
-  if (s.kind === "law" && s.publisher !== "knesset" && s.publisher !== "us_congress") return `${name}'s rules`;
+  // A US or Canadian statute is "US law" / "Canadian law", not "US law's rules".
+  if (s.kind === "law" && !STATUTE_PUBLISHERS.has(s.publisher)) return `${name}'s rules`;
   return name;
 }
 

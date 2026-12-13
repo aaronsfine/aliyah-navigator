@@ -1,0 +1,120 @@
+# H3 draft from docs/research/h3/tipat-chalav.md (task 2, F14-F20). Unverified.
+# School vaccinations and catch-up of missed routine vaccines for children aged 6-17.
+# Sources: National Health Insurance Law s.21A and Third Addendum s.1(7); Ministry of Health
+# (me.health.gov.il); Ministry of Education parents' portal; Kol Zchut. None of them is specific
+# to olim: the task applies the general catch-up rule to children arriving with foreign records.
+id: health_school_vaccinations
+title: { en: "Give your child's school nurse their vaccination record and catch up on missed vaccines" }
+category: health
+summary:
+  en: "In Israel, routine vaccinations continue at school: the school health service gives booster doses and some new vaccines in certain grades, with a parent's consent. If your school-age child missed vaccines in the Israeli routine schedule, the Ministry of Health recommends catching up as soon as possible, free of charge up to age 18."
+steps:
+  - en: "When your child starts school, fill in the health statement the school sends at the start of the year (online on the Ministry of Education parents' portal, with your ID number, or on paper) and return it."
+  - en: "Give the school nurse your child's vaccination record from abroad, so the school health team can see which routine vaccines are missing."
+  - en: "About two weeks before a school vaccination day, parents get a notice. Send the vaccination booklet to the school nurse by the date in the notice, and tell the nurse about any past reactions to vaccines."
+  - en: "If you object to a vaccine, write it in the health statement or tell the school health team in advance. Vaccines at school are given only with a parent's consent, but a parent does not have to be present."
+  - en: "Up to and including grade 9, missed routine vaccines are given at school by the school health service, free. Ask the school nurse."
+  - en: "From grade 10 until age 18, missed routine vaccines are given free at the vaccination clinics of the district health offices (lishkot briut). Book an appointment through the Ministry of Health's Kol HaBriut line, *5400."
+applies_if:
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    # School health services cover pupils in grades 1-9 (Kol Zchut; law s.21A); catch-up runs to
+    # age 18 (MoH). "6 to 17" by birth year approximates school age (see notes_for_review).
+    - some:
+        - { "var": "children_ages" }
+        - and:
+            - { ">=": [{ "var": "" }, 6] }
+            - { "<=": [{ "var": "" }, 17] }
+age_on: arrival
+priority: important
+timing:
+  # No source gives a deadline. MoH: catch up "as soon as possible". The 0-90 day window (the
+  # first months at school) is our reading.
+  anchor: arrival
+  offset_days: { from: 0, to: 90 }
+  hard_deadline: false
+requires: []
+documents: []
+where:
+  office: { en: "Your child's school nurse (school health service) up to grade 9; from grade 10 until age 18, a district health office vaccination clinic (book through *5400)." }
+cost: { en: "Free up to age 18 (in special education, up to 21). Catching up on routine vaccines from age 18 has a fee." }
+notes_if:
+  - when: true
+    text:
+      en: "Children who are sick with a fever of 38 degrees or more are not vaccinated that day; a mild illness without a high fever usually does not prevent vaccination. The school health team decides."
+  - when: true
+    text:
+      en: "If an Israeli vaccination booklet is lost, the vaccine can still be given at school, because the data is kept in a computer system. Restoring a lost booklet has a fee."
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_nhi
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_%D7%9E%D7%9E%D7%9C%D7%9B%D7%AA%D7%99"
+    title: "חוק ביטוח בריאות ממלכתי, התשנ\"ד-1994 (סעיף 21א; התוספת השלישית, סעיף 1(7))"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-09-09
+    fetched: 2026-12-13
+  - id: moh_school_vaccines
+    url: "https://me.health.gov.il/parenting/raising-children/immunization-schedule/vaccine-schedule-6-to-18-years/"
+    title: "חיסונים לילדים בבית הספר"
+    publisher: gov_health
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+    translation_url: "https://me.health.gov.il/en/parenting/raising-children/immunization-schedule/vaccine-schedule-6-to-18-years/"
+  - id: moh_catch_up
+    url: "https://me.health.gov.il/parenting/raising-children/immunization-schedule/routine-vaccinations-completion/"
+    title: "השלמת חיסוני השגרה"
+    publisher: gov_health
+    kind: official
+    language: he
+    last_updated: 2026-03-19
+    fetched: 2026-12-13
+  - id: moh_immunization_record
+    url: "https://me.health.gov.il/parenting/raising-children/immunization-schedule/immunization-record/"
+    title: "פנקס חיסונים"
+    publisher: gov_health
+    kind: official
+    language: he
+    last_updated: 2026-11-05
+    fetched: 2026-12-13
+  - id: moe_school_vaccines
+    url: "https://parents.education.gov.il/prhnet/gov-education/rights/healthy-lifestyle/vaccinations"
+    title: "חיסונים ובדיקות סינון במערכת החינוך"
+    publisher: gov_education
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+  - id: kz_school_vaccines
+    url: "https://www.kolzchut.org.il/he/%D7%97%D7%99%D7%A1%D7%95%D7%A0%D7%99%D7%9D_%D7%9C%D7%AA%D7%9C%D7%9E%D7%99%D7%93%D7%99_%D7%91%D7%99%D7%AA_%D7%A1%D7%A4%D7%A8"
+    title: "חיסונים לתלמידי בית ספר"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-04-30
+    fetched: 2026-12-13
+fact_sources:
+  applies_if: [law_nhi, kz_school_vaccines, moh_catch_up]
+  timing: [moh_catch_up]
+  steps: [moh_school_vaccines, moh_catch_up, moe_school_vaccines, kz_school_vaccines]
+  where: [moh_school_vaccines, moh_catch_up, kz_school_vaccines]
+  cost: [moh_catch_up, kz_school_vaccines]
+  notes_if: [moh_school_vaccines, moh_immunization_record]
+notes_for_review:
+  - fact: applies_if
+    issue: "No fetched source is specific to olim; the task applies the general catch-up rule. Ages 6-17 by birth year approximate school age (grades 1-9 at school, grade 10 to 18 at the health offices). A child of 5 who starts grade 1 is covered by the Tipat Chalav task instead."
+  - fact: timing
+    issue: "single source (Ministry of Health, 'as soon as possible'); no deadline. The 0-90 day window is our reading."
+  - fact: steps
+    issue: "No fetched source says whether a foreign vaccination record must be translated, or how the school health service records foreign doses. The gov.il catch-up service page (completion-of-vaccines) could not be fetched (403; the only archive snapshot, May 2025, is over 12 months old)."
+  - fact: steps
+    issue: "Booking through *5400 for grade 10 to 18 is Ministry of Health only (two pages, one publisher). The two-week notice and the health statement are confirmed by Kol Zchut and the Ministry of Education."
+  - fact: cost
+    issue: "Free to 18 and a fee from 18: Ministry of Health (catch-up page). Kol Zchut confirms catch-up for special education pupils up to 21 and that schools may not charge parents for school health services, but not the fee from 18. The fee amount (Ministry of Health price list) was not fetched."
+  - fact: notes_if
+    issue: "single publisher (Ministry of Health) for the fever rule and the lost-booklet rule."

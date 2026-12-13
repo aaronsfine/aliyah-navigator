@@ -213,6 +213,55 @@ Also for a browser read (gov.il 403): the Ministry of Labor's terms-notice and c
 Tax Authority's online tax-coordination page, the Ministry of Aliyah's Maalot, business information
 line and startup pages.
 
+### H3 decisions (owner to confirm; drafts are unverified and work without them)
+
+Notes: `docs/research/h3/`. Conflicts PB-1 (resolved, `law_wins`), JS-1, JS-2, MAR-1 and MAR-3
+(resolved, `law_wins`), MAR-2, MAR-4, TC-1, TC-2, TC-3, DIS-1.
+
+1. **New questions.** Until they exist, the drafts show more widely than they fit:
+   - `expecting_baby` (sensitive, optional): `family_new_baby_israel` is a "whenever" step for
+     every oleh.
+   - `other_citizenships` (multi: US, Canada, other, none; sensitive, optional):
+     `family_register_baby_us_canada` is shown to all olim, not only US or Canadian citizens.
+   - Religion or Jewish status, or a marriage plan (single: Jewish, no religion, other, not sure;
+     sensitive, optional): `family_prove_jewish_status` and `family_marry_in_israel` reach every
+     not-yet-married oleh, and the Rabbinate steps and the civil-union note show to everyone.
+   - `has_disability` (sensitive, optional): `btl_disability_olim` shows to every adult oleh as
+     optional information.
+   Add them?
+2. **Widen `child_special_needs`** (its help text) so it also drives `btl_disabled_child_allowance`?
+3. **Amounts that change every year:** the birth grant and the maternity pay daily maximum (not
+   shown), the disability allowance amounts for 2026 (not shown), the marriage registration fee (NIS
+   844, the 2026 amount, shown with its year; it changes on January 1, 2027). Show them with their
+   year, or only point to Bituach Leumi and the religious council? (For the fee, the 40% oleh
+   discount could be shown alone.)
+4. **Same-sex couples and other religious courts** (Christian, Muslim, Druze): Kol Zchut says a
+   civil marriage abroad is registered for same-sex couples too. Cover them in a separate task, or
+   leave them out?
+5. **Tipat Chalav "free" (TC-1):** the Ministry of Health, Kol Zchut and Maccabi say free; the
+   National Health Insurance Law's Third Addendum mentions a patient payment. The draft shows no
+   cost. Show "free"?
+6. **Translating a foreign vaccination record:** no source says whether it must be translated or
+   certified. Ask NBN or a station, or read the Ministry of Health's vaccine guide in a browser.
+7. **Age-5 overlap:** a child of 5 at arrival who starts grade 1 may get both
+   `health_tipat_chalav_register` and `health_school_vaccinations` (ages go by birth year). Keep
+   both, or one of them?
+8. **Burial:** no fetched source says olim must prove Jewish status for burial. Leave it out?
+9. **Rabbinical courts' contacts:** `family_prove_jewish_status` shows the courts' information-center
+   phone numbers and email. Keep them, or link the gov.il page only?
+10. **Pre-aliyah recognition of disability (Revacha, Ministry of Welfare):** NBN only so far. A
+    separate step, once a Hebrew Ministry of Welfare page (gov.il) is read?
+
+Also for a browser read (gov.il, 403 or not tried): the rabbinical courts' Jewish-status service page
+(rbc-jewish-confirmation), the Ethiopian-community clarification page (providing_jewish_certificates),
+the list of religious councils, the Ministry of Religious Services marriage-registration service page,
+the Population Authority's personal-status service page and procedure 2.11.0001 (MAR-4), naming a
+baby (naming_baby) and procedure 2.2.0001 on registering births, the Ministry of Health's
+completion-of-vaccines, vaccination-records-recovery, family-health-centers-call-center and
+vaccine-guidelines-db pages, the Ministry of Transport's disability_parking_badge service page, its
+terms guide and procedure PDF (amended June 11, 2026), and the Ministry of Aliyah's pages on olim with
+disabilities.
+
 ## Blocked items
 
 ### N1: the "Take a number" landing page (run 7, 2026-12-13)

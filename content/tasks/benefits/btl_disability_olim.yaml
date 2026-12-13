@@ -1,0 +1,164 @@
+# Facts from docs/research/h3/disability.md (btl_disability_olim F1-F12). Replaces the folded
+# candidate btl_disability_olim in docs/research/bituach-leumi.md. No question asks about a
+# disability yet (proposed: has_disability, sensitive), so this is an optional information step
+# for adult olim, with the steps written for those it concerns. The Ministry of Aliyah's dmei
+# kiyum for olim who are disabled is in moia_dmei_kiyum; it is only pointed to here.
+id: btl_disability_olim
+title: { en: "If you have a disability: Bituach Leumi disability benefits and the disabled parking card (information)" }
+category: benefits
+summary:
+  en: "Olim with a disability are covered by Bituach Leumi's disability insurance, with special first-year rules. Olim who need a lot of help from another person in daily activities can get a special services allowance for olim from day 91 after aliyah, and a special disability pension for olim from day 181, until the end of the first year. Other olim whose ability to work is reduced by a disability, including a disability that began before aliyah, can claim the general disability pension after 9 months in Israel; entitlement starts after 12 months. A disabled parking card is issued separately by the Ministry of Transport."
+steps:
+  - { en: "If you need a lot of help from another person with daily activities (such as dressing, eating, washing or moving around at home), or need constant supervision, claim Bituach Leumi's special services allowance for olim. Eligibility depends on how much help you need, not on a medical disability percentage, and it is not paid while you receive another monthly payment to live on, apart from the absorption basket (sal klita) and child allowance." }
+  - { en: "Prepare medical documents describing your illnesses, medications and treatments, plus anything else that shows the help or supervision you need. Then file the claim form online with the documents and a medical-confidentiality waiver, through Bituach Leumi's phone line *3928, or by mail, fax or the service box at your local branch. Bituach Leumi may call you to a medical committee or decide from the documents." }
+  - { en: "If your ability to work is reduced by a disability but you do not depend on help from others, you can file a claim for the general disability pension (nechut klalit) once 9 months have passed since your aliyah. Bring the claim form, medical summaries listing your chronic conditions, treatments and medications, and details of your income for the last 15 months (for an employee, the last 15 pay slips or an employer's confirmation; for the self-employed, your latest tax assessments; and income not from work, such as a pension from Israel or abroad)." }
+  - { en: "Before a medical committee, you can get free advice and preparation at Bituach Leumi's Yad Mechavenet centers." }
+  - { en: "If you have trouble walking, ask about a disabled parking card from the Ministry of Transport. Bituach Leumi sends some benefit recipients a text message with a link to register their vehicle, and the card then follows by mail. Others apply to the Ministry of Transport online through the government's national login, or by mail, with recent medical documents (from the last 3 months, from a specialist, in Hebrew or English) and the numbers of up to two vehicles." }
+  - { en: "For an overview in Hebrew, Kol Zchut has pages on the special services allowance and disability pension for olim, on the general disability pension and on the disabled parking card." }
+# Disability insurance covers residents aged 18 up to retirement age (law s.195; BTL; Kol
+# Zchut). The olim special allowance is for ages 18 to retirement age (BTL; Kol Zchut). The rule
+# uses 67, the men's retirement age; for women it is 62 to 65 by birth date (BTL; Kol Zchut).
+age_on: arrival
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - { ">=": [{ var: age }, 18] }
+    - { "<": [{ var: age }, 67] }
+priority: optional
+information_only: true
+# The special services allowance is paid from day 91 after aliyah (BTL; Kol Zchut). No source
+# gives a claim deadline; a window ending on day 90, so a claim can be decided by then, is our
+# reading. The 9- and 12-month rules for the general pension are in the steps and notes.
+timing:
+  anchor: arrival
+  offset_days: { from: 0, to: 90 }
+  hard_deadline: false
+requires: []
+documents: []
+where:
+  office: { en: "Bituach Leumi (National Insurance Institute): online, by phone at *3928, or at the branch for where you live. The parking card: the Ministry of Transport's licensing division." }
+  online_url: "https://www.btl.gov.il/"
+notes_if:
+  - when: true
+    text: { en: "By law, an oleh whose inability to work began before becoming a resident can still get the general disability pension. Bituach Leumi does not consider the claim until 9 months after you became an oleh, the pension starts no earlier than 12 months after, and income you earned abroad is not counted when your loss of earning ability is assessed." }
+  - when: true
+    text: { en: "For the general disability pension you also generally need a medical disability set by a Bituach Leumi doctor of at least 60% (or 40% if you have several conditions and one of them is rated at least 25%), a loss of at least half of your earning ability, and no work income, or work income below a set limit, for 90 days in a row within the 15 months before the claim. Bituach Leumi publishes the current income limit." }
+  - when: true
+    text: { en: "The special disability pension for olim (from day 181) is paid only to those already found eligible for the special services allowance for olim. Toward your second year, Bituach Leumi checks your eligibility again under the regular rules for the special services allowance and the general disability pension." }
+  - when: true
+    text: { en: "Olim who cannot work because of a disability or blindness may also get the Ministry of Aliyah's living allowance (dmei kiyum) in the second half of the first year; Kol Zchut says it is deducted from the disability pension for olim for the same months. See the dmei kiyum step." }
+  - when: true
+    text: { en: "You can appeal a decision on the special services allowance for olim within 30 days of receiving it (Kol Zchut)." }
+  - when: true
+    text: { en: "By law, a disabled parking card can be given to a person who is blind, or for whom an authorized doctor confirms one of these: a disability of at least 60% where getting around without a car could harm their health; limited walking that needs a wheelchair; or disabled legs that make a car necessary. The card allows parking in spaces marked for disabled drivers and, under conditions, where parking is otherwise not allowed, only in a vehicle linked to the card and only when the card holder is in the car." }
+  - when: true
+    source_note: true
+    text: { en: "NBN's page on the parking card (updated 2023) says the card is valid for four years and renewed automatically; Kol Zchut (updated 2026) says a permanent card is valid for life and a temporary card must be renewed with new medical documents. NBN also lists a 60% disability document as required, while the law and Bituach Leumi list 60% as one of three alternative conditions." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: national_insurance_law
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%94%D7%9C%D7%90%D7%95%D7%9E%D7%99"
+    title: "חוק הביטוח הלאומי [נוסח משולב], התשנ״ה–1995 (ss.195, 197, 206א)"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-11-22
+    fetched: 2026-12-13
+  - id: disabled_parking_law
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%97%D7%A0%D7%99%D7%94_%D7%9C%D7%A0%D7%9B%D7%99%D7%9D"
+    title: "חוק חניה לנכים, התשנ״ד–1993 (ss.1-3)"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2025-10-21
+    fetched: 2026-12-13
+  - id: btl_olim_severe_disability
+    url: "https://www.btl.gov.il/benefits/Attendance_Allowance/Pages/%d7%92%d7%9e%d7%9c%d7%94%20%d7%9e%d7%99%d7%95%d7%97%d7%93%d7%aa%20%d7%9c%d7%a2%d7%95%d7%9c%d7%99%d7%9d%20%d7%a0%d7%9b%d7%99%d7%9d%20%d7%a7%d7%a9%d7%99%d7%9d.aspx"
+    title: "עולים נכים קשים - שירותים מיוחדים לנכים"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+  - id: btl_disability_eligibility
+    url: "https://www.btl.gov.il/benefits/Disability/Pages/%D7%94%D7%96%D7%9B%D7%90%D7%99%D7%9D%20%D7%9C%D7%A7%D7%A6%D7%91%D7%AA%20%D7%A0%D7%9B%D7%95%D7%AA%20%D7%97%D7%95%D7%93%D7%A9%D7%99%D7%AA.aspx"
+    title: "תנאי זכאות - נכות כללית"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+  - id: btl_disability_claim
+    url: "https://www.btl.gov.il/benefits/Disability/Pages/%D7%94%D7%92%D7%A9%D7%AA%20%D7%94%D7%AA%D7%91%D7%99%D7%A2%D7%94.aspx"
+    title: "אופן הגשת התביעה - נכות כללית"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+  - id: btl_parking_card
+    url: "https://www.btl.gov.il/benefits/Attendance_Allowance/Pages/TagHANYA20218-3076.aspx"
+    title: "תג חנייה לנכה"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+  - id: kz_olim_disability
+    url: "https://www.kolzchut.org.il/he/%D7%A7%D7%A6%D7%91%D7%AA_%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D_%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D_%D7%95%D7%A7%D7%A6%D7%91%D7%AA_%D7%A0%D7%9B%D7%95%D7%AA_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D"
+    title: "קצבת שירותים מיוחדים וקצבת נכות לעולים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-08-31
+    fetched: 2026-12-13
+  - id: kz_general_disability
+    url: "https://www.kolzchut.org.il/he/%D7%A7%D7%A6%D7%91%D7%AA_%D7%A0%D7%9B%D7%95%D7%AA_%D7%9B%D7%9C%D7%9C%D7%99%D7%AA"
+    title: "קצבת נכות כללית"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-09-22
+    fetched: 2026-12-13
+  - id: kz_parking_card
+    url: "https://www.kolzchut.org.il/he/%D7%AA%D7%92_%D7%97%D7%A0%D7%99%D7%94_%D7%9C%D7%A0%D7%9B%D7%94"
+    title: "תג חניה לנכה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-11-09
+    fetched: 2026-12-13
+  - id: nbn_parking_card
+    url: "https://www.nbn.org.il/life-in-israel/government-services/bituach-leumi/parking-cards-for-disabled-individuals/"
+    title: "Parking Cards for Disabled Individuals"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2023-05-02
+    fetched: 2026-12-13
+fact_sources:
+  applies_if: [national_insurance_law, btl_olim_severe_disability, btl_disability_eligibility, kz_olim_disability, kz_general_disability]
+  timing: [btl_olim_severe_disability, kz_olim_disability]
+  steps: [btl_olim_severe_disability, btl_disability_claim, kz_olim_disability, kz_general_disability, btl_parking_card, kz_parking_card, nbn_parking_card]
+  where: [btl_disability_claim, kz_olim_disability, btl_parking_card, kz_parking_card]
+  notes_if: [national_insurance_law, disabled_parking_law, btl_olim_severe_disability, btl_disability_eligibility, kz_olim_disability, kz_general_disability, btl_parking_card, kz_parking_card, nbn_parking_card]
+notes_for_review:
+  - fact: applies_if
+    issue: "no question asks about a disability. The rule shows this information step to every adult oleh aged 18 to 66; with the proposed has_disability question (yes/no, optional, sensitive) it should apply only to those who answer yes. The upper bound uses 67, the men's retirement age; women's is 62 to 65 by birth date (BTL; Kol Zchut), so some women past retirement age are included"
+  - fact: timing
+    issue: "no source gives a deadline or a time to claim the special services allowance for olim; the window to day 90 (payment starts on day 91) is our reading. The 9-month (claim) and 12-month (entitlement) rules for the general pension rest on the law s.197(b) and Kol Zchut; BTL's olim page read today does not state them"
+  - fact: steps
+    issue: "how to file the special services allowance claim for olim (online form, *3928, branch; medical committee) is Kol Zchut only; BTL's olim page gives no procedure. The general-pension documents list (15 pay slips, tax assessments) is BTL only"
+  - fact: notes_if
+    issue: "the 30-day appeal limit for the olim special services allowance and the deduction of dmei kiyum from the olim disability pension are Kol Zchut only. The 2026 amounts (special services allowance NIS 1,943 / 4,501 / 7,181 / 9,126; olim disability pension NIS 4,711; income limit NIS 8,261) agree between BTL and Kol Zchut but were left out because they change every January"
+    values:
+      - { value: "appeal within 30 days", source: kz_olim_disability }
+  - fact: notes_if
+    issue: "parking card validity and requirements differ (see the research note, conflict prefix DIS-1): NBN (2023) says valid four years and renewed automatically and requires a document showing at least 60%; Kol Zchut (2026) says a permanent card is valid for life and a temporary one is renewed with medical documents; the law and BTL list 60% as one of three alternative conditions. Undated against dated sources; left open"
+    values:
+      - { value: "permanent card valid for life; temporary card renewed with documents", source: kz_parking_card }
+      - { value: "valid four years, renewed automatically; 60% document required", source: nbn_parking_card }
+  - fact: steps
+    issue: "Ministry of Transport pages (gov.il service disability_parking_badge, its terms guide and the procedure PDF amended 11.6.2026) are unfetchable (gov.il); the parking card facts rest on the law, BTL, Kol Zchut and NBN. Whether a disabled parking card or disability recognition from abroad counts in Israel: no fetched source says"

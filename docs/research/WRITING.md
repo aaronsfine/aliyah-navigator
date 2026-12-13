@@ -43,6 +43,13 @@ consistently:
 | FinCEN (fincen.gov; its regulations in 31 CFR: law) | `fincen` | official / law |
 | US Congress (statutes: Public Laws, the US Code) | `us_congress` | law |
 | US Embassy in Israel | `us_embassy` | official |
+| US Department of State (travel.state.gov). The US Embassy is part of it: an item citing both uses `us_state` for both | `us_state` | official |
+| Immigration, Refugees and Citizenship Canada (canada.ca) | `canada_ircc` | official |
+| Acts of the Parliament of Canada (wherever hosted, e.g. Justice Laws) | `canada_parliament` | law |
+| Rabbinical Courts Administration (its forms and gov.il pages) | `gov_rabbinical_courts` | official |
+| ITIM (nonprofit for religious services) | `itim` | organization |
+| Ministry of Religious Services (its regulations: law) | `gov_religious_services` | law / official |
+| Rishon LeZion Religious Council | `rishon_lezion_religious_council` | official |
 | Courts Administration / Judicial Authority (its forms, guides and pages; not judgments) | `gov_courts` | official |
 
 Note: a law hosted on Nevo and the same law on the Knesset site are one publisher (`knesset`).

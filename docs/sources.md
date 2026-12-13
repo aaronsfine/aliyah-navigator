@@ -2005,6 +2005,260 @@ link checker (bot challenge) and the two US Embassy pages return 403 to it; all 
   organization, en; last updated: 2026-06-29; fetched: 2026-12-13  
   Used by: `tax_foreign_income_exemption_end`
 
+### Added in H3 (2026-12-13)
+
+Sources added by the H3 research (pregnancy and birth, registering a baby with the US or Canada,
+proving Jewish status, marrying in Israel, Tipat Chalav and school vaccinations, disability benefits;
+notes in `docs/research/h3/`). Not yet merged into the per-publisher lists. Sources already listed
+above are not repeated. The State Department and Canadian Citizenship Act pages are web.archive.org
+copies (the live pages answer 403; see "Unreadable in H3"). Not yet run through
+`npm run check-links`.
+
+- **אמהות (Bituach Leumi maternity index)** (`btl`)  
+  <https://www.btl.gov.il/benefits/maternity/Pages/default.aspx>  
+  official, he; last updated: none shown; fetched: 2026-12-13  
+  Used by: `family_new_baby_israel`
+- **תנאי זכאות - מענק לידה** (`btl`)  
+  <https://www.btl.gov.il/benefits/maternity/maanakleda/Pages/TnaeyZacaut.aspx>  
+  official, he; last updated: none shown; fetched: 2026-12-13  
+  Used by: `family_new_baby_israel`
+- **אופן הגשת התביעה - מענק לידה** (`btl`)  
+  <https://www.btl.gov.il/benefits/maternity/maanakleda/Pages/OfenHagashatTvia.aspx>  
+  official, he; last updated: none shown; fetched: 2026-12-13  
+  Used by: `family_new_baby_israel`
+- **תנאי הזכאות - דמי לידה** (`btl`)  
+  <https://www.btl.gov.il/benefits/maternity/Childbirth_Allowance/Pages/%d7%aa%d7%a0%d7%90%d7%99%20%d7%94%d7%96%d7%9b%d7%90%d7%95%d7%aa.aspx>  
+  official, he; last updated: none shown; fetched: 2026-12-13  
+  Used by: `family_new_baby_israel`
+- **איך להגיש תביעה לדמי לידה?** (`btl`)  
+  <https://www.btl.gov.il/benefits/maternity/Childbirth_Allowance/Pages/%d7%90%d7%95%d7%a4%d7%9f%20%d7%94%d7%92%d7%a9%d7%aa%20%d7%94%d7%aa%d7%91%d7%99%d7%a2%d7%94.aspx>  
+  official, he; last updated: none shown; fetched: 2026-12-13  
+  Used by: `family_new_baby_israel`
+- **תקופת הזכאות לדמי לידה** (`btl`)  
+  <https://www.btl.gov.il/benefits/maternity/Childbirth_Allowance/Pages/%d7%aa%d7%a7%d7%95%d7%a4%d7%aa%20%d7%94%d7%96%d7%9b%d7%90%d7%95%d7%aa%20%d7%94%d7%9e%d7%a8%d7%91%d7%99%d7%aa.aspx>  
+  official, he; last updated: none shown; fetched: 2026-12-13  
+  Used by: `family_new_baby_israel`
+- **מענק לידה** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%9E%D7%A2%D7%A0%D7%A7_%D7%9C%D7%99%D7%93%D7%94>  
+  kol_zchut, he; last updated: 2026-08-05; fetched: 2026-12-13  
+  Used by: `family_new_baby_israel`
+- **דמי לידה** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%93%D7%9E%D7%99_%D7%9C%D7%99%D7%93%D7%94>  
+  kol_zchut, he; last updated: 2026-03-22; fetched: 2026-12-13  
+  Used by: `family_new_baby_israel`
+- **רישום הודעת לידה של תינוק שנולד בארץ** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%94%D7%95%D7%93%D7%A2%D7%AA_%D7%9C%D7%99%D7%93%D7%94_%D7%A9%D7%9C_%D7%AA%D7%99%D7%A0%D7%95%D7%A7_%D7%A9%D7%A0%D7%95%D7%9C%D7%93_%D7%91%D7%90%D7%A8%D7%A5>  
+  kol_zchut, he; last updated: 2026-03-11; fetched: 2026-12-13  
+  Used by: `family_new_baby_israel`
+- **תשלום הבטחת קיום לעולה בהיריון** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%94%D7%91%D7%98%D7%97%D7%AA_%D7%A7%D7%99%D7%95%D7%9D_%D7%9C%D7%A2%D7%95%D7%9C%D7%94_%D7%91%D7%94%D7%99%D7%A8%D7%99%D7%95%D7%9F>  
+  kol_zchut, he; last updated: 2025-03-02; fetched: 2026-12-13  
+  Used by: `family_new_baby_israel`
+- **Registering a Baby with the Israeli, U.S., or Canadian Governments** (`nbn`)  
+  <https://www.nbn.org.il/life-in-israel/government-services/registering-a-baby-with-the-israeli-u-s-or-canadian-governments/>  
+  organization, en; last updated: 2026-11-09; fetched: 2026-12-13  
+  Used by: `family_new_baby_israel`, `family_register_baby_us_canada`
+- **8 U.S.C. 1401, Nationals and citizens of United States at birth (United States Code, 2023 edition)** (`us_congress`)  
+  <https://www.govinfo.gov/content/pkg/USCODE-2023-title8/html/USCODE-2023-title8-chap12-subchapIII-partI-sec1401.htm>  
+  law, en; last updated: none shown; fetched: 2026-12-13  
+  Used by: `family_register_baby_us_canada`
+- **Acquisition of U.S. Citizenship by a Child Born Abroad (U.S. Department of State)** (`us_state`)  
+  <https://web.archive.org/web/20260520103422/https://travel.state.gov/content/travel/en/legal/travel-legal-considerations/us-citizenship/Acquisition-US-Citizenship-Child-Born-Abroad.html>  
+  official, en; last updated: 2026-05-20; fetched: 2026-12-13; archive copy of <https://travel.state.gov/content/travel/en/legal/travel-legal-considerations/us-citizenship/Acquisition-US-Citizenship-Child-Born-Abroad.html>  
+  Used by: `family_register_baby_us_canada`
+- **Birth and Citizenship - U.S. Embassy Jerusalem** (`us_state`)  
+  <https://il.usembassy.gov/birth-and-citizenship/>  
+  official, en; last updated: 2026-09-03; fetched: 2026-12-13  
+  Used by: `family_register_baby_us_canada`
+- **Citizenship Act (R.S.C., 1985, c. C-29), s.3 (current to 2026-10-19)** (`canada_parliament`)  
+  <https://web.archive.org/web/20261115085034/https://laws-lois.justice.gc.ca/eng/acts/c-29/page-1.html>  
+  law, en; last updated: 2026-11-15; fetched: 2026-12-13; archive copy of <https://laws-lois.justice.gc.ca/eng/acts/c-29/page-1.html>  
+  Used by: `family_register_baby_us_canada`
+- **Change to citizenship rules in 2025** (`canada_ircc`)  
+  <https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/act-changes/rules-2025.html>  
+  official, en; last updated: 2025-12-24; fetched: 2026-12-13  
+  Used by: `family_register_baby_us_canada`
+- **Check if you may be a citizen** (`canada_ircc`)  
+  <https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/become-canadian-citizen/eligibility/already-citizen.html>  
+  official, en; last updated: 2026-02-18; fetched: 2026-12-13  
+  Used by: `family_register_baby_us_canada`
+- **Apply for a Canadian citizenship certificate: About the process** (`canada_ircc`)  
+  <https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/proof-citizenship/about.html>  
+  official, en; last updated: 2026-06-01; fetched: 2026-12-13  
+  Used by: `family_register_baby_us_canada`
+- **Apply for a Canadian citizenship certificate: How to apply** (`canada_ircc`)  
+  <https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/proof-citizenship/apply.html>  
+  official, en; last updated: 2026-07-17; fetched: 2026-12-13  
+  Used by: `family_register_baby_us_canada`
+- **Pregnancy and Birth** (`nbn`)  
+  <https://www.nbn.org.il/life-in-israel/healthcare-in-israel/pregnancy-and-birth/>  
+  organization, en; last updated: 2026-06-29; fetched: 2026-12-13  
+  Used by: `family_register_baby_us_canada`
+- **חוק שיפוט בתי דין רבניים (נישואין וגירושין), תשי"ג-1953** (`knesset`)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A9%D7%99%D7%A4%D7%95%D7%98_%D7%91%D7%AA%D7%99_%D7%93%D7%99%D7%9F_%D7%A8%D7%91%D7%A0%D7%99%D7%99%D7%9D_(%D7%A0%D7%99%D7%A9%D7%95%D7%90%D7%99%D7%9F_%D7%95%D7%92%D7%99%D7%A8%D7%95%D7%A9%D7%99%D7%9F)>  
+  law, he; last updated: 2025-12-30; fetched: 2026-12-13  
+  Used by: `family_prove_jewish_status`, `family_marry_in_israel`
+- **טופס בקשה ומסירת פרטים לצורך בירור יהדות (בתי הדין הרבניים, 304-031-05)** (`gov_rabbinical_courts`)  
+  <https://web.archive.org/web/20260508144446id_/https://www.gov.il/BlobFolder/service/rbc-jewish-confirmation/he/request%20judaism.pdf>  
+  official, he; last updated: 2026-05-08; fetched: 2026-12-13; archive copy of <https://www.gov.il/BlobFolder/service/rbc-jewish-confirmation/he/request%20judaism.pdf>  
+  Used by: `family_prove_jewish_status`
+- **בירור יהדות** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%91%D7%99%D7%A8%D7%95%D7%A8_%D7%99%D7%94%D7%93%D7%95%D7%AA>  
+  kol_zchut, he; last updated: 2025-07-31; fetched: 2026-12-13  
+  Used by: `family_prove_jewish_status`
+- **אישור יהדות** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%90%D7%99%D7%A9%D7%95%D7%A8_%D7%99%D7%94%D7%93%D7%95%D7%AA>  
+  kol_zchut, he; last updated: 2025-09-09; fetched: 2026-12-13  
+  Used by: `family_prove_jewish_status`
+- **נישואין בין יהודים** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%A0%D7%99%D7%A9%D7%95%D7%90%D7%99%D7%9F_%D7%91%D7%99%D7%9F_%D7%99%D7%94%D7%95%D7%93%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2025-11-05; fetched: 2026-12-13  
+  Used by: `family_prove_jewish_status`, `family_marry_in_israel`
+- **הוכחת יהדות לנישואין** (`itim`)  
+  <https://itim.org.il/guides-and-info/%D7%94%D7%95%D7%9B%D7%97%D7%AA-%D7%99%D7%94%D7%93%D7%95%D7%AA-%D7%9C%D7%A0%D7%99%D7%A9%D7%95%D7%90%D7%99%D7%9F/>  
+  organization, he; last updated: 2026-02-22; fetched: 2026-12-13  
+  Used by: `family_prove_jewish_status`
+- **Registering for Marriage** (`nbn`)  
+  <https://www.nbn.org.il/life-in-israel/government-services/registering-for-marriage/>  
+  organization, en; last updated: 2026-06-04; fetched: 2026-12-13  
+  Used by: `family_prove_jewish_status`, `family_marry_in_israel`
+- **פקודת הנשואין והגירושין (רישום)** (`knesset`)  
+  <https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%94%D7%A0%D7%99%D7%A9%D7%95%D7%90%D7%99%D7%9F_%D7%95%D7%94%D7%92%D7%99%D7%A8%D7%95%D7%A9%D7%99%D7%9F_(%D7%A8%D7%99%D7%A9%D7%95%D7%9D)>  
+  law, he; last updated: 2025-05-27; fetched: 2026-12-13  
+  Used by: `family_marry_in_israel`
+- **תקנות שירותי הדת היהודיים (אגרות שירותים), התשע״ד–2013** (`gov_religious_services`)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99_%D7%94%D7%93%D7%AA_%D7%94%D7%99%D7%94%D7%95%D7%93%D7%99%D7%99%D7%9D_(%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D)>  
+  law, he; last updated: 2026-10-05; fetched: 2026-12-13  
+  Used by: `family_marry_in_israel`
+- **חוק ברית הזוגיות לחסרי דת, התש״ע–2010** (`knesset`)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%91%D7%A8%D7%99%D7%AA_%D7%94%D7%96%D7%95%D7%92%D7%99%D7%95%D7%AA_%D7%9C%D7%97%D7%A1%D7%A8%D7%99_%D7%93%D7%AA>  
+  law, he; last updated: 2024-09-23; fetched: 2026-12-13  
+  Used by: `family_marry_in_israel`
+- **הנחה בתשלום אגרת רישום נישואין ברבנות** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%97%D7%94_%D7%91%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%90%D7%92%D7%A8%D7%AA_%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%A0%D7%99%D7%A9%D7%95%D7%90%D7%99%D7%9F_%D7%91%D7%A8%D7%91%D7%A0%D7%95%D7%AA>  
+  kol_zchut, he; last updated: 2025-10-28; fetched: 2026-12-13  
+  Used by: `family_marry_in_israel`
+- **שינוי מצב אישי במרשם האוכלוסין עקב נישואין, גירושין או התאלמנות** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%A9%D7%99%D7%A0%D7%95%D7%99_%D7%9E%D7%A6%D7%91_%D7%90%D7%99%D7%A9%D7%99_%D7%91%D7%9E%D7%A8%D7%A9%D7%9D_%D7%94%D7%90%D7%95%D7%9B%D7%9C%D7%95%D7%A1%D7%99%D7%9F_%D7%A2%D7%A7%D7%91_%D7%A0%D7%99%D7%A9%D7%95%D7%90%D7%99%D7%9F,_%D7%92%D7%99%D7%A8%D7%95%D7%A9%D7%99%D7%9F_%D7%90%D7%95_%D7%94%D7%AA%D7%90%D7%9C%D7%9E%D7%A0%D7%95%D7%AA>  
+  kol_zchut, he; last updated: 2026-01-25; fetched: 2026-12-13  
+  Used by: `family_marry_in_israel`
+- **ברית זוגיות לחסרי דת** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%91%D7%A8%D7%99%D7%AA_%D7%96%D7%95%D7%92%D7%99%D7%95%D7%AA_%D7%9C%D7%97%D7%A1%D7%A8%D7%99_%D7%93%D7%AA>  
+  kol_zchut, he; last updated: 2025-10-05; fetched: 2026-12-13  
+  Used by: `family_marry_in_israel`
+- **הנחיות פתיחת תיק נישואין** (`rishon_lezion_religious_council`)  
+  <https://mdrl.org.il/%d7%94%d7%a0%d7%97%d7%99%d7%95%d7%aa-%d7%a4%d7%aa%d7%99%d7%97%d7%aa-%d7%aa%d7%99%d7%a7-%d7%a0%d7%99%d7%a9%d7%95%d7%90%d7%99%d7%9f/>  
+  official, he; last updated: 2020-04-01; fetched: 2026-12-13  
+  Used by: `family_marry_in_israel`
+- **טיפת חלב** (`gov_health`)  
+  <https://me.health.gov.il/parenting/raising-children/infant-and-child-development/tipat-halav/tipat-halav/>  
+  official, he; last updated: 2026-06-17; fetched: 2026-12-13  
+  Used by: `health_tipat_chalav_register`
+- **תוכנית חיסוני השגרה** (`gov_health`)  
+  <https://me.health.gov.il/parenting/raising-children/immunization-schedule/immunization-schedule/>  
+  official, he; last updated: 2026-06-23; fetched: 2026-12-13  
+  Used by: `health_tipat_chalav_register`
+- **טבלת חיסוני השגרה** (`gov_health`)  
+  <https://me.health.gov.il/parenting/raising-children/immunization-schedule/babies-immunization-schedule/>  
+  official, he; last updated: 2026-11-09; fetched: 2026-12-13  
+  Used by: `health_tipat_chalav_register`
+- **פנקס חיסונים** (`gov_health`)  
+  <https://me.health.gov.il/parenting/raising-children/immunization-schedule/immunization-record/>  
+  official, he; last updated: 2026-11-05; fetched: 2026-12-13  
+  Used by: `health_tipat_chalav_register`, `health_school_vaccinations`
+- **חיסונים שלא ניתנים בטיפת חלב** (`gov_health`)  
+  <https://me.health.gov.il/parenting/raising-children/immunization-schedule/vaccines-out-of-tipat-halav/>  
+  official, he; last updated: 2026-11-02; fetched: 2026-12-13  
+  Used by: `health_tipat_chalav_register`
+- **תחנות לבריאות המשפחה (טיפות חלב)** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%AA%D7%97%D7%A0%D7%95%D7%AA_%D7%9C%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_%D7%94%D7%9E%D7%A9%D7%A4%D7%97%D7%94_(%D7%98%D7%99%D7%A4%D7%95%D7%AA_%D7%97%D7%9C%D7%91)>  
+  kol_zchut, he; last updated: 2025-07-07; fetched: 2026-12-13  
+  Used by: `health_tipat_chalav_register`
+- **חיסונים לתינוקות וילדים** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%97%D7%99%D7%A1%D7%95%D7%A0%D7%99%D7%9D_%D7%9C%D7%AA%D7%99%D7%A0%D7%95%D7%A7%D7%95%D7%AA_%D7%95%D7%99%D7%9C%D7%93%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2026-07-07; fetched: 2026-12-13  
+  Used by: `health_tipat_chalav_register`
+- **טיפת חלב - תנאי הזכאות** (`maccabi`)  
+  <https://www.maccabi4u.co.il/eligibilites/2680/>  
+  organization, he; last updated: 2026-01-20; fetched: 2026-12-13  
+  Used by: `health_tipat_chalav_register`
+- **Tipat Chalav** (`nbn`)  
+  <https://www.nbn.org.il/life-in-israel/healthcare-in-israel/child-healthcare/tipat-chalav/>  
+  organization, en; last updated: 2026-07-02; fetched: 2026-12-13  
+  Used by: `health_tipat_chalav_register`
+- **Childhood Vaccinations, Flu Shots** (`nbn`)  
+  <https://www.nbn.org.il/life-in-israel/healthcare-in-israel/child-healthcare/childhood-vaccinations-flu-shots/>  
+  organization, en; last updated: none shown; fetched: 2026-12-13  
+  Used by: `health_tipat_chalav_register`
+- **חיסונים לילדים בבית הספר** (`gov_health`)  
+  <https://me.health.gov.il/parenting/raising-children/immunization-schedule/vaccine-schedule-6-to-18-years/>  
+  official, he; last updated: none shown; fetched: 2026-12-13  
+  Used by: `health_school_vaccinations`
+- **השלמת חיסוני השגרה** (`gov_health`)  
+  <https://me.health.gov.il/parenting/raising-children/immunization-schedule/routine-vaccinations-completion/>  
+  official, he; last updated: 2026-03-19; fetched: 2026-12-13  
+  Used by: `health_school_vaccinations`
+- **חיסונים ובדיקות סינון במערכת החינוך** (`gov_education`)  
+  <https://parents.education.gov.il/prhnet/gov-education/rights/healthy-lifestyle/vaccinations>  
+  official, he; last updated: none shown; fetched: 2026-12-13  
+  Used by: `health_school_vaccinations`
+- **חיסונים לתלמידי בית ספר** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%97%D7%99%D7%A1%D7%95%D7%A0%D7%99%D7%9D_%D7%9C%D7%AA%D7%9C%D7%9E%D7%99%D7%93%D7%99_%D7%91%D7%99%D7%AA_%D7%A1%D7%A4%D7%A8>  
+  kol_zchut, he; last updated: 2025-04-30; fetched: 2026-12-13  
+  Used by: `health_school_vaccinations`
+- **חוק חניה לנכים, התשנ״ד–1993 (ss.1-3)** (`knesset`)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%97%D7%A0%D7%99%D7%94_%D7%9C%D7%A0%D7%9B%D7%99%D7%9D>  
+  law, he; last updated: 2025-10-21; fetched: 2026-12-13  
+  Used by: `btl_disability_olim`
+- **עולים נכים קשים - שירותים מיוחדים לנכים** (`btl`)  
+  <https://www.btl.gov.il/benefits/Attendance_Allowance/Pages/%d7%92%d7%9e%d7%9c%d7%94%20%d7%9e%d7%99%d7%95%d7%97%d7%93%d7%aa%20%d7%9c%d7%a2%d7%95%d7%9c%d7%99%d7%9d%20%d7%a0%d7%9b%d7%99%d7%9d%20%d7%a7%d7%a9%d7%99%d7%9d.aspx>  
+  official, he; last updated: none shown; fetched: 2026-12-13  
+  Used by: `btl_disability_olim`
+- **תנאי זכאות - נכות כללית** (`btl`)  
+  <https://www.btl.gov.il/benefits/Disability/Pages/%D7%94%D7%96%D7%9B%D7%90%D7%99%D7%9D%20%D7%9C%D7%A7%D7%A6%D7%91%D7%AA%20%D7%A0%D7%9B%D7%95%D7%AA%20%D7%97%D7%95%D7%93%D7%A9%D7%99%D7%AA.aspx>  
+  official, he; last updated: none shown; fetched: 2026-12-13  
+  Used by: `btl_disability_olim`
+- **אופן הגשת התביעה - נכות כללית** (`btl`)  
+  <https://www.btl.gov.il/benefits/Disability/Pages/%D7%94%D7%92%D7%A9%D7%AA%20%D7%94%D7%AA%D7%91%D7%99%D7%A2%D7%94.aspx>  
+  official, he; last updated: none shown; fetched: 2026-12-13  
+  Used by: `btl_disability_olim`
+- **תג חנייה לנכה** (`btl`)  
+  <https://www.btl.gov.il/benefits/Attendance_Allowance/Pages/TagHANYA20218-3076.aspx>  
+  official, he; last updated: none shown; fetched: 2026-12-13  
+  Used by: `btl_disability_olim`, `btl_disabled_child_allowance`
+- **קצבת שירותים מיוחדים וקצבת נכות לעולים** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%A7%D7%A6%D7%91%D7%AA_%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D_%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D_%D7%95%D7%A7%D7%A6%D7%91%D7%AA_%D7%A0%D7%9B%D7%95%D7%AA_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2025-08-31; fetched: 2026-12-13  
+  Used by: `btl_disability_olim`
+- **קצבת נכות כללית** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%A7%D7%A6%D7%91%D7%AA_%D7%A0%D7%9B%D7%95%D7%AA_%D7%9B%D7%9C%D7%9C%D7%99%D7%AA>  
+  kol_zchut, he; last updated: 2026-09-22; fetched: 2026-12-13  
+  Used by: `btl_disability_olim`
+- **תג חניה לנכה** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%AA%D7%92_%D7%97%D7%A0%D7%99%D7%94_%D7%9C%D7%A0%D7%9B%D7%94>  
+  kol_zchut, he; last updated: 2026-11-09; fetched: 2026-12-13  
+  Used by: `btl_disability_olim`, `btl_disabled_child_allowance`
+- **Parking Cards for Disabled Individuals** (`nbn`)  
+  <https://www.nbn.org.il/life-in-israel/government-services/bituach-leumi/parking-cards-for-disabled-individuals/>  
+  organization, en; last updated: 2023-05-02; fetched: 2026-12-13  
+  Used by: `btl_disability_olim`
+- **ילד נכה - עולים חדשים** (`btl`)  
+  <https://www.btl.gov.il/ZcuyotAsdience/oleChdash/Pages/yeledNeche.aspx>  
+  official, he; last updated: none shown; fetched: 2026-12-13  
+  Used by: `btl_disabled_child_allowance`
+- **תנאי זכאות - ילד נכה** (`btl`)  
+  <https://www.btl.gov.il/benefits/Disabled_Child/Pages/%D7%AA%D7%A0%D7%90%D7%99%20%D7%96%D7%9B%D7%90%D7%95%D7%AA.aspx>  
+  official, he; last updated: none shown; fetched: 2026-12-13  
+  Used by: `btl_disabled_child_allowance`
+- **הגשת תביעה - ילד נכה** (`btl`)  
+  <https://www.btl.gov.il/benefits/Disabled_Child/Pages/%D7%90%D7%95%D7%A4%D7%9F%20%D7%94%D7%92%D7%A9%D7%AA%20%D7%94%D7%AA%D7%91%D7%99%D7%A2%D7%94.aspx>  
+  official, he; last updated: none shown; fetched: 2026-12-13  
+  Used by: `btl_disabled_child_allowance`
+- **גמלת ילד נכה** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%92%D7%9E%D7%9C%D7%AA_%D7%99%D7%9C%D7%93_%D7%A0%D7%9B%D7%94>  
+  kol_zchut, he; last updated: 2026-08-17; fetched: 2026-12-13  
+  Used by: `btl_disabled_child_allowance`
+
 ## Reliability notes
 
 From the "Hebrew vs English" sections of the notes files, plus the site-wide notes in
@@ -2254,6 +2508,37 @@ A/1 procedure, ARLI procedures 4.1.0001 and 4.1.0006.
   1.6012-1, 31 CFR 1010.420, the IRS Streamlined procedures page, FinCEN Form 114 instructions.
 - Kol Zchut, Wikisource and Bituach Leumi title guesses that returned 404 are not real pages and are
   not listed.
+
+### Unreadable in H3 (2026-12-13)
+
+- travel.state.gov: the birth-abroad page answers 403 (no archive copy in 2026); the "Acquisition of
+  U.S. Citizenship by a Child Born Abroad" page answers 403 to plain fetches and to
+  `npm run fetch-rendered`, and archive copies after May 2026 too; the 2026-05-20 archive copy is
+  cited.
+- Justice Laws (laws-lois.justice.gc.ca), the Citizenship Act: 403 to plain fetches and
+  fetch-rendered; the 2026-11-15 archive copy is cited.
+- uscode.house.gov (8 U.S.C. 1401): 404 for the query URLs tried; govinfo.gov is cited instead.
+- gov.il, 403 or not tried (bot protection): naming a baby (`/he/service/naming_baby`; archive copies
+  are script shells), the Population Authority's birth-registration procedure 2.2.0001 and form MR25
+  (no archive copy); the rabbinical courts' `/he/service/rbc-jewish-confirmation`; the
+  Ethiopian-community clarification page (`/he/Departments/General/providing_jewish_certificates`);
+  the list of religious councils; the Ministry of Religious Services marriage-registration, mikveh
+  and Population Authority personal-status service pages; the Ministry of Health's
+  `/he/service/completion-of-vaccines` (403; the only archive copy, 2025-05-04, is over 12 months
+  old), `vaccination-records-recovery`, `family-health-centers-call-center` and
+  `/he/Departments/DynamicCollectors/vaccine-guidelines-db`; the Ministry of Transport's
+  `/he/service/disability_parking_badge`, its terms guide, its procedure PDF (amended June 11, 2026)
+  and the badge fee PDF (no archive copies); the Ministry of Aliyah's pages on olim with disabilities.
+- gov.il PDFs with no text layer: the Population Authority's procedure 2.11.0001 (2026-03-16 archive
+  copy; already listed above) and the Chief Rabbinate's newsletter "תעודה וכתובה גיליון 6".
+- Ministry of Health: the old infant-vaccines page on health.gov.il linked by Kol Zchut (404); the
+  station finder (`healthinstitutions.health.gov.il/TipotChalav`, a script app, not needed).
+- Ministry of Education circular on school health (`apps.education.gov.il/Mankal/Horaa.aspx?siduri=481`): 503.
+- Bituach Leumi's olim disability page (`ZcuyotAsdience/oleChdash/Pages/nechut.aspx`): only the menu in
+  a plain fetch; rendered, it redirects to the severe-disability page that is cited.
+- NBN "Children with Special Needs: What you Need to Know": only the introduction loads without
+  scripts; not cited.
+- Kol Zchut title guesses that returned 404 are not real pages and are not listed.
 
 ### Added in L1 (2026-12-12)
 

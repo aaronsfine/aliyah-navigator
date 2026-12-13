@@ -342,6 +342,15 @@ Those that change a deadline, who is eligible, or money.
 - Not a conflict: NBN advises reporting any trip of a month or more; Bituach Leumi says to report
   before leaving and gives no minimum.
 
+### DIS-1. Disabled parking card: how long it is valid, and the 60% condition [H3]
+- Values: valid four years and renewed automatically; a document showing at least 60% disability is
+  required (NBN, 2023-05-02) vs a permanent card is valid for life and a temporary card is renewed
+  with medical documents from the last 3 months, from about 60 days before it ends (Kol Zchut,
+  2026-11-09). On the conditions, the law (s.1) and Bituach Leumi make 60% one of three alternative
+  conditions, which Kol Zchut follows.
+- Shown: both, in a source note. Open: no law text on how long the card is valid was read.
+- Affects: `btl_disability_olim` (H3, unverified).
+
 ## Health (health.md, pending-for-sources.md)
 
 ### HEALTH-1. The 90 days to register with a fund, for people who got oleh status in Israel [pending-for-sources]
@@ -395,6 +404,28 @@ Zchut and the funds on medical records on switching are compatible in practice.
 - Shown: the circular's figures, with Meuhedet's in a source note. Settled by procedure text
   (`law_wins`).
 - Affects: `health_oleh_copay_ceiling`.
+
+### TC-1. Is Tipat Chalav free? [H3]
+- Values: free at every station (Ministry of Health, 2026-06-17; Kol Zchut, 2025-07-07; Maccabi,
+  2026-01-20) vs given with a patient payment, the family health station fee (National Health
+  Insurance Law, Third Addendum, note to s.1; Wikisource revision 2026-09-09). A Maccabi page seen
+  only in search results suggests the fund, not the parent, pays that fee.
+- Shown: no cost at all. Open (owner question in `docs/blockers.md`, "H3 decisions").
+- Affects: `health_tipat_chalav_register` (H3, unverified).
+
+### TC-2. Can a child be vaccinated without the vaccination booklet? [H3]
+- Values: no, by law (NBN, undated, published 2021) vs yes, the data is in the computer system
+  (Ministry of Health, 2026-11-05).
+- Shown: neither in `health_tipat_chalav_register`; the Ministry's rule in
+  `health_school_vaccinations`. Open (NBN undated).
+- Affects: `health_tipat_chalav_register`, `health_school_vaccinations` (H3, unverified).
+
+### TC-3. HPV and school flu vaccine grades [H3]
+- Values: HPV a paid vaccine for girls 9 and over (NBN, stale) vs free at school in grades 7-8 for
+  girls and boys, catch-up free to age 26 (Ministry of Health) vs HPV for girls in grade 8 (the law).
+  School flu vaccine: grades 2-4 (Ministry of Health) vs grades 2 and 4 (Ministry of Education).
+- Shown: not in the reader text.
+- Affects: none (H3 tasks leave these grades out).
 
 ## Tax (tax.md)
 
@@ -975,10 +1006,62 @@ the same day. Affects `housing_arnona_oleh_discount`, `housing_mortgage_eligibil
 - Affects: `tax_us_return_and_fbar`.
 
 ### USTAX-2. Does the FBAR extension need a request? [H2]
-- Values: automatic to October 15, no request (IRS, FinCEN) vs tied to an income tax extension
+- Values: automatic to October 15, no request (IRS, FinCEN) vs linked to having an income tax extension
   (NBN 2026-10-25).
-- Shown: automatic.
+- Shown: April 15 as the date; the automatic extension (IRS, FinCEN) in the step, with NBN's reading in a Source note.
 - Affects: `tax_us_return_and_fbar`.
+
+## Family and personal status (h3/)
+
+### PB-1. How long maternity pay lasts [H3]
+- Values: 15 weeks, or 8 weeks for a shorter entitlement (the law s.50(a), Wikisource revision
+  2026-11-22; Bituach Leumi, undated; Kol Zchut, 2026-03-22) vs 14 weeks and six weeks (NBN,
+  2026-11-09). Kol Zchut gives 14 and 7 weeks for births before January 1, 2017; NBN's "six" matches
+  no source.
+- Shown: the law, with NBN's figures in a source note. Settled by law text (`law_wins`).
+- Affects: `family_new_baby_israel` (H3, unverified).
+
+### JS-1. Must the rabbi's letter say you are single? [H3]
+- Values: only if you live abroad or made aliyah less than six months before registering (ITIM,
+  2026-02-22) vs the letter must say you are single, no condition (NBN, 2026-06-04).
+- Shown: both, in a source note. Open (no law text; "newer wins" not applied because the two may
+  describe different cases).
+- Affects: `family_prove_jewish_status` (H3, unverified).
+
+### JS-2. Fee for a Jewish status clarification (birur yahadut) [H3]
+- Values: no fee (Kol Zchut, 2025-07-31) vs a referral from the marriage registrar exempts you from a
+  NIS 250 fee (ITIM, 2026-02-22). They may not contradict (a fee may apply without a referral), but
+  no source states the rule; the courts' form says nothing.
+- Shown: both, in `cost`. Open.
+- Affects: `family_prove_jewish_status` (H3, unverified).
+
+### MAR-1. Where a Jewish couple registers to marry [H3]
+- Values: any appointed marriage registrar, wherever the couple lives (Marriage and Divorce
+  (Registration) Ordinance s.2A, 2013 amendment) vs your local religious council, with a referral
+  (teudat ravakut) from it if you live elsewhere (NBN, 2026-06-04).
+- Shown: the law, in the steps. Settled by law text (`law_wins`, resolved in the YAML).
+- Affects: `family_marry_in_israel` (H3, unverified).
+
+### MAR-2. When to open the marriage file [H3]
+- Values: 90 to 21 days before the wedding (NBN, 2026-06-04) vs 3 months to 45 days before, later
+  only with special approval (Rishon LeZion Religious Council, 2020-04-01).
+- Shown: both, in the steps, with advice to ask the council for its window. Open: likely a rule per
+  council, but no Ministry of Religious Services or Chief Rabbinate page was read (gov.il).
+- Affects: `family_marry_in_israel`.
+
+### MAR-3. Marriage registration fee [H3]
+- Values: NIS 844 for 2026 (Jewish Religious Services (Service Fees) Regulations 2013, schedule) vs
+  NIS 709 (NBN, 2026-06-04; an older amount).
+- Shown: NIS 844, labeled as the 2026 amount (it changes on January 1). Settled by law text
+  (`law_wins`, resolved in the YAML).
+- Affects: `family_marry_in_israel`.
+
+### MAR-4. Is the Population Registry updated automatically after a Rabbinate wedding? [H3]
+- Values: yes; go to the bureau only to change your surname (Kol Zchut, 2026-01-25) vs visit or mail
+  your documents to the bureau, free (NBN, 2026-06-04).
+- Shown: both, in a source note; the steps tell the reader to check the sefach. Open until the
+  Population Authority procedure 2.11.0001 can be read as text.
+- Affects: `family_marry_in_israel`.
 
 ## Before aliyah (pre1/aliyah-application.md)
 

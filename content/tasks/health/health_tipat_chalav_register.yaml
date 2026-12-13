@@ -1,0 +1,164 @@
+# H3 draft from docs/research/h3/tipat-chalav.md (task 1, F1-F13). Unverified.
+# The olim-specific advice (contact a station on arrival, bring the foreign record, a booklet is
+# issued at the first visit) is NBN only; the rest is Ministry of Health (me.health.gov.il),
+# Kol Zchut, Maccabi and the National Health Insurance Law (Third Addendum s.1(1), (4)).
+# No source says whether a foreign vaccination record must be translated: see notes_for_review.
+id: health_tipat_chalav_register
+title: { en: "Register your young children at a Tipat Chalav (family health) station" }
+category: health
+summary:
+  en: "Tipat Chalav stations look after children from birth to age 6: routine vaccinations, growth and development checks, vision checks and advice for parents. If you arrive with a child under 6, contact a station near your home soon after you arrive for a first appointment, and bring your child's vaccination record from abroad so the nurse can see what is still needed."
+steps:
+  - en: "Find a station near your home with the Ministry of Health's station finder. Stations are run by the Ministry of Health, by the health funds, and by the Jerusalem and Tel Aviv-Yafo municipalities."
+  - en: "Ministry of Health stations serve everyone, whatever your health fund. Municipal stations in Jerusalem and Tel Aviv-Yafo serve residents of that city. Health fund stations mainly serve their own members; if your fund has no station in your town, ask your fund which station serves you."
+  - en: "Book a first (intake) appointment. Some stations take online bookings; Maccabi members can also book through the Maccabi app, website or *3555."
+  - en: "Bring your child's vaccination record from abroad and any medical papers. The nurse uses them to work out which vaccines your child still needs under the Israeli routine schedule."
+  - en: "Your child gets an Israeli vaccination booklet (pinkas chisunim). Bring it to every visit; each vaccine is written in it."
+  - en: "Follow-up visits are set by the station. Under the Ministry of Health's routine schedule, babies are vaccinated at birth and at 1, 2, 4, 6, 12, 18 and 24 months; later doses are given at school."
+  - en: "Vaccination is not compulsory: it needs a parent's consent. The Ministry of Health strongly recommends following the routine schedule."
+applies_if:
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    # Tipat Chalav serves children from birth to age 6 (MoH, Kol Zchut, Maccabi, NBN). Only birth
+    # years are known, so "under 6 at arrival" is approximate (see notes_for_review).
+    - { "some": [{ "var": "children_ages" }, { "<": [{ "var": "" }, 6] }] }
+age_on: arrival
+priority: important
+timing:
+  # NBN: "upon arrival". No source gives a number of days; the 0-30 day window is our reading.
+  anchor: arrival
+  offset_days: { from: 0, to: 30 }
+  hard_deadline: false
+requires: []
+documents: []
+where:
+  office: { en: "A Tipat Chalav (family health) station near your home: Ministry of Health, your health fund's, or (in Jerusalem and Tel Aviv-Yafo) the municipality's." }
+notes_if:
+  - when: true
+    text:
+      en: "For questions outside opening hours, parents of children up to age 6 can call the Ministry of Health's Tipat Chalav nurses' line at *5400 (extension 1, then 9), Sunday to Thursday 16:00-21:00 and Friday 08:00-13:00; from abroad, +972-8-6241010."
+  - when: true
+    text:
+      en: "Since March 15, 2025, vaccines given in Israel are recorded in a national register. Parents can see their children's vaccines (up to age 18) in the government personal area on gov.il or in their health fund's personal area, and print them in Hebrew or English. Earlier records may be incomplete, so keep the paper booklets."
+  - when: true
+    text:
+      en: "Some recommended vaccines are not given at Tipat Chalav: the yearly flu vaccine (from 6 months, free at your health fund) and the meningococcal B vaccine (paid, at your health fund with a doctor's referral; supplementary insurance may cover part)."
+historical_dates: ["March 15, 2025"]
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_nhi
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_%D7%9E%D7%9E%D7%9C%D7%9B%D7%AA%D7%99"
+    title: "חוק ביטוח בריאות ממלכתי, התשנ\"ד-1994 (התוספת השלישית, סעיף 1)"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-09-09
+    fetched: 2026-12-13
+  - id: moh_tipat_chalav
+    url: "https://me.health.gov.il/parenting/raising-children/infant-and-child-development/tipat-halav/tipat-halav/"
+    title: "טיפת חלב"
+    publisher: gov_health
+    kind: official
+    language: he
+    last_updated: 2026-06-17
+    fetched: 2026-12-13
+  - id: moh_schedule
+    url: "https://me.health.gov.il/parenting/raising-children/immunization-schedule/immunization-schedule/"
+    title: "תוכנית חיסוני השגרה"
+    publisher: gov_health
+    kind: official
+    language: he
+    last_updated: 2026-06-23
+    fetched: 2026-12-13
+  - id: moh_schedule_table
+    url: "https://me.health.gov.il/parenting/raising-children/immunization-schedule/babies-immunization-schedule/"
+    title: "טבלת חיסוני השגרה"
+    publisher: gov_health
+    kind: official
+    language: he
+    last_updated: 2026-11-09
+    fetched: 2026-12-13
+  - id: moh_immunization_record
+    url: "https://me.health.gov.il/parenting/raising-children/immunization-schedule/immunization-record/"
+    title: "פנקס חיסונים"
+    publisher: gov_health
+    kind: official
+    language: he
+    last_updated: 2026-11-05
+    fetched: 2026-12-13
+  - id: moh_outside_tipat_chalav
+    url: "https://me.health.gov.il/parenting/raising-children/immunization-schedule/vaccines-out-of-tipat-halav/"
+    title: "חיסונים שלא ניתנים בטיפת חלב"
+    publisher: gov_health
+    kind: official
+    language: he
+    last_updated: 2026-11-02
+    fetched: 2026-12-13
+  - id: kz_tipat_chalav
+    url: "https://www.kolzchut.org.il/he/%D7%AA%D7%97%D7%A0%D7%95%D7%AA_%D7%9C%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_%D7%94%D7%9E%D7%A9%D7%A4%D7%97%D7%94_(%D7%98%D7%99%D7%A4%D7%95%D7%AA_%D7%97%D7%9C%D7%91)"
+    title: "תחנות לבריאות המשפחה (טיפות חלב)"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-07-07
+    fetched: 2026-12-13
+  - id: kz_child_vaccines
+    url: "https://www.kolzchut.org.il/he/%D7%97%D7%99%D7%A1%D7%95%D7%A0%D7%99%D7%9D_%D7%9C%D7%AA%D7%99%D7%A0%D7%95%D7%A7%D7%95%D7%AA_%D7%95%D7%99%D7%9C%D7%93%D7%99%D7%9D"
+    title: "חיסונים לתינוקות וילדים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-07-07
+    fetched: 2026-12-13
+  - id: maccabi_tipat_chalav
+    url: "https://www.maccabi4u.co.il/eligibilites/2680/"
+    title: "טיפת חלב - תנאי הזכאות"
+    publisher: maccabi
+    kind: organization
+    language: he
+    last_updated: 2026-01-20
+    fetched: 2026-12-13
+  - id: nbn_tipat_chalav
+    url: "https://www.nbn.org.il/life-in-israel/healthcare-in-israel/child-healthcare/tipat-chalav/"
+    title: "Tipat Chalav"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-07-02
+    fetched: 2026-12-13
+  - id: nbn_child_vaccinations
+    url: "https://www.nbn.org.il/life-in-israel/healthcare-in-israel/child-healthcare/childhood-vaccinations-flu-shots/"
+    title: "Childhood Vaccinations, Flu Shots"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: null
+    fetched: 2026-12-13
+fact_sources:
+  applies_if: [moh_tipat_chalav, kz_tipat_chalav, maccabi_tipat_chalav, nbn_tipat_chalav]
+  timing: [nbn_tipat_chalav]
+  steps: [moh_tipat_chalav, moh_schedule, moh_schedule_table, kz_tipat_chalav, kz_child_vaccines, maccabi_tipat_chalav, nbn_tipat_chalav, nbn_child_vaccinations, law_nhi]
+  where: [moh_tipat_chalav, kz_tipat_chalav, maccabi_tipat_chalav]
+  notes_if: [moh_tipat_chalav, moh_schedule, moh_immunization_record, moh_outside_tipat_chalav, kz_tipat_chalav]
+notes_for_review:
+  - fact: applies_if
+    issue: "No source says anything specific to olim except NBN (contact a station on arrival if you have a child under 6). Ages: only birth years are known, so 'under 6 at arrival' is approximate. Whether a child aged 5 at arrival who has started school is still followed by Tipat Chalav is not stated (NBN: the file moves to the school system at 6)."
+  - fact: timing
+    issue: "single source (NBN, 'upon arrival'); the 0-30 day window is our reading. Kol Zchut's 2-week advice is for newborns after birth, not for olim."
+  - fact: steps
+    issue: "Olim-specific steps are NBN only: bring the child's vaccination record for assessment, and an Israeli booklet is issued at the first visit for a child born abroad. No fetched source says whether a foreign record must be translated or certified, or how the station records foreign doses; the Ministry of Health catch-up service page (gov.il, completion-of-vaccines) and the vaccination-records-recovery page could not be fetched."
+  - fact: steps
+    issue: "sources disagree on vaccinating without the booklet. The step does not repeat either claim."
+    values:
+      - { value: "a child cannot be vaccinated by law without the booklet", source: nbn_child_vaccinations }
+      - { value: "a vaccine can be given even without the booklet, since the data is kept in the computer system", source: moh_immunization_record }
+  - fact: cost
+    issue: "sources disagree, so no cost is shown. The Ministry of Health, Kol Zchut and Maccabi say Tipat Chalav services are free; the National Health Insurance Law (Third Addendum, note to s.1) says primary preventive services are given with a patient payment (a family health station fee). Whether a fee is charged to parents today is not confirmed."
+    values:
+      - { value: "free at all stations", source: moh_tipat_chalav }
+      - { value: "free", source: maccabi_tipat_chalav }
+      - { value: "given with a patient payment (family health station fee)", source: law_nhi }
+  - fact: notes_if
+    issue: "single publisher (Ministry of Health) for the phone-line hours, the national register and the vaccines given outside Tipat Chalav. Kol Zchut confirms the *5400 line for parents of children up to 6 but gives no hours."

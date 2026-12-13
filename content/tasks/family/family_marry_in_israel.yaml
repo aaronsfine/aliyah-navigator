@@ -1,0 +1,186 @@
+# Written from docs/research/h3/marriage.md (H3, marrying in Israel; facts F1-F14). Law text: the
+# Marriage and Divorce (Registration) Ordinance s.2A, the Rabbinical Courts Jurisdiction (Marriage and
+# Divorce) Law ss.1-2, the Jewish Religious Services (Service Fees) Regulations 2013 (reg. 3 and the
+# schedule, 2026 amounts), the Population Registry Law s.17 and the Covenant of Couplehood for
+# Persons with No Religion Law s.2, all read on Hebrew Wikisource. Proving Jewish status for the
+# Rabbinate is its own topic (H3 jewish-status); a marriage abroad before aliyah is
+# register_foreign_marriage. Neutral wording: the task repeats what the sources say, no advice.
+id: family_marry_in_israel
+title: { en: "If you are getting married: register for the marriage and update your records" }
+category: family
+summary:
+  en: "In Israel, Jewish couples marry through the Rabbinate: Israeli law places the marriage of Jews in Israel under Jewish religious law. You register for the marriage with a rabbi who is a marriage registrar, before the wedding. Couples who cannot or do not want to marry this way can marry in a civil ceremony abroad and register the marriage at the Population and Immigration Authority. After the wedding, your marital status in the Population Registry has to show the marriage."
+steps:
+  - { en: "Open a marriage file (tik nissuin) with a marriage registrar. By law, a Jewish couple may register with any rabbi appointed as a marriage registrar, wherever they live and wherever the wedding will be. NBN says to open the file between 90 and 21 days before the wedding; the Rishon LeZion religious council asks for 3 months to 45 days before. Ask the religious council where you register for its window." }
+  - { en: "Bring your Teudat Zehut, passport photos, proof that you are Jewish and single (NBN: a letter from a recognized rabbi abroad; converts bring their conversion papers), your parents' ketubot or marriage certificate, a divorce certificate or a late spouse's death certificate if relevant, and the kashrut certificate of the wedding hall. NBN says you can open the file and bring missing documents later, before the wedding." }
+  - { en: "Bring two witnesses who know that each of you is single. NBN says they may not be close relatives." }
+  - { en: "If you have your own rabbi to perform the ceremony, check that the religious council has approved him to do so; otherwise the council can assign one." }
+  - { en: "Each of you is referred to an instructor for pre-wedding classes on the laws of family purity. NBN says the religious council also requires the bride to immerse in a mikveh on the eve of the wedding and gives her a form to have signed there, which the officiating rabbi asks for before the ceremony." }
+  - { en: "After the wedding, the couple or the rabbi gives the religious council a copy of the ketubah (NBN: within three days). NBN says the marriage certificate is ready at the religious council about two weeks later." }
+  - { en: "Check that the Population Registry shows you as married: look at your sefach (the Teudat Zehut appendix). The law requires a resident to report a change in their registry details within 30 days. If you want to change your surname, make an appointment at a Population and Immigration Authority bureau." }
+  - { en: "If you married in a civil ceremony abroad, register the marriage at your local Population and Immigration Authority bureau. Bring both Teudot Zehut, any Israeli passports and the original marriage certificate with an apostille (or verified by the Israeli mission where there is no apostille) and a notarized Hebrew translation. If you are both Israeli, both of you go; if your spouse is not, only you go." }
+  - { en: "NBN says to update your file at the Ministry of Aliyah and Integration too: bring your Teudot Zehut with the new sefach, your Teudat Oleh and, if you are both olim, joint bank details. Two olim get one joint Teudat Oleh." }
+# Olim (the v1 statuses) who are not married yet. No question asks whether someone is Jewish, so the
+# rule is wider than the Rabbinate route (the civil routes in the steps cover the rest); see
+# notes_for_review and the research note's "Questions needed".
+applies_if:
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    - { "in": [{ "var": "marital_status" }, ["partner_not_married", "no_partner"]] }
+priority: optional
+# No date from arrival: it comes up when someone plans a wedding (owner decision 2026-12-12).
+timing:
+  anchor: whenever
+  trigger: { en: "When you plan to get married" }
+requires: []
+documents: [doc_teudat_zehut_sefach, doc_teudat_oleh]
+where:
+  office: { en: "A marriage registrar (a religious council's marriage office) for the Rabbinate route; your local Population and Immigration Authority bureau for the registry" }
+cost:
+  en: "The marriage registration fee set in the regulations is NIS 844 for 2026; the amounts are updated every January 1. It is 40% less if one of you is a new immigrant in your first two years after aliyah (also for soldiers in regular service, national service volunteers, students and yeshiva students up to age 30, and some others). Show proof when you register; Kol Zchut says if you missed the discount you can ask the religious council for a refund. Updating your marital status at the Population Authority is free."
+notes_if:
+  - when: true
+    text: { en: "A man and a woman who are both registered in the Population Registry as having no religion, are at least 18 and are Israeli residents can instead enter a civil union (brit zugiut) before the Ministry of Justice's registrar, for a fee. By law and per Kol Zchut, they are then treated as a married couple for almost everything." }
+  - when: true
+    source_note: true
+    text: { en: "Sources differ on whether you need to go to the Population Authority after a Rabbinate wedding. Kol Zchut (January 2026) says the registry is updated to married automatically and you only go if you change your surname; NBN (June 2026) says to visit or mail your documents to the bureau, free of charge." }
+historical_dates: ["January 2026", "June 2026"]
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: marriage_registration_ordinance
+    url: "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%94%D7%A0%D7%99%D7%A9%D7%95%D7%90%D7%99%D7%9F_%D7%95%D7%94%D7%92%D7%99%D7%A8%D7%95%D7%A9%D7%99%D7%9F_(%D7%A8%D7%99%D7%A9%D7%95%D7%9D)"
+    title: "פקודת הנשואין והגירושין (רישום)"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2025-05-27
+    fetched: 2026-12-13
+  - id: rabbinical_courts_jurisdiction_law
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A9%D7%99%D7%A4%D7%95%D7%98_%D7%91%D7%AA%D7%99_%D7%93%D7%99%D7%9F_%D7%A8%D7%91%D7%A0%D7%99%D7%99%D7%9D_(%D7%A0%D7%99%D7%A9%D7%95%D7%90%D7%99%D7%9F_%D7%95%D7%92%D7%99%D7%A8%D7%95%D7%A9%D7%99%D7%9F)"
+    title: "חוק שיפוט בתי דין רבניים (נישואין וגירושין), תשי״ג–1953"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2025-12-30
+    fetched: 2026-12-13
+  - id: religious_services_fees_regs
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99_%D7%94%D7%93%D7%AA_%D7%94%D7%99%D7%94%D7%95%D7%93%D7%99%D7%99%D7%9D_(%D7%90%D7%92%D7%A8%D7%95%D7%AA_%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D)"
+    title: "תקנות שירותי הדת היהודיים (אגרות שירותים), התשע״ד–2013"
+    publisher: gov_religious_services
+    kind: law
+    language: he
+    last_updated: 2026-10-05
+    fetched: 2026-12-13
+  - id: law_population_registry
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%9E%D7%A8%D7%A9%D7%9D_%D7%94%D7%90%D7%95%D7%9B%D7%9C%D7%95%D7%A1%D7%99%D7%9F"
+    title: "חוק מרשם האוכלוסין, תשכ\"ה-1965"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-11-29
+    fetched: 2026-12-13
+  - id: civil_union_law
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%91%D7%A8%D7%99%D7%AA_%D7%94%D7%96%D7%95%D7%92%D7%99%D7%95%D7%AA_%D7%9C%D7%97%D7%A1%D7%A8%D7%99_%D7%93%D7%AA"
+    title: "חוק ברית הזוגיות לחסרי דת, התש״ע–2010"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2024-09-23
+    fetched: 2026-12-13
+  - id: kz_fee_discount
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%A0%D7%97%D7%94_%D7%91%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%90%D7%92%D7%A8%D7%AA_%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%A0%D7%99%D7%A9%D7%95%D7%90%D7%99%D7%9F_%D7%91%D7%A8%D7%91%D7%A0%D7%95%D7%AA"
+    title: "הנחה בתשלום אגרת רישום נישואין ברבנות"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-10-28
+    fetched: 2026-12-13
+  - id: kz_jewish_marriage
+    url: "https://www.kolzchut.org.il/he/%D7%A0%D7%99%D7%A9%D7%95%D7%90%D7%99%D7%9F_%D7%91%D7%99%D7%9F_%D7%99%D7%94%D7%95%D7%93%D7%99%D7%9D"
+    title: "נישואין בין יהודים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-11-05
+    fetched: 2026-12-13
+  - id: kz_status_change
+    url: "https://www.kolzchut.org.il/he/%D7%A9%D7%99%D7%A0%D7%95%D7%99_%D7%9E%D7%A6%D7%91_%D7%90%D7%99%D7%A9%D7%99_%D7%91%D7%9E%D7%A8%D7%A9%D7%9D_%D7%94%D7%90%D7%95%D7%9B%D7%9C%D7%95%D7%A1%D7%99%D7%9F_%D7%A2%D7%A7%D7%91_%D7%A0%D7%99%D7%A9%D7%95%D7%90%D7%99%D7%9F,_%D7%92%D7%99%D7%A8%D7%95%D7%A9%D7%99%D7%9F_%D7%90%D7%95_%D7%94%D7%AA%D7%90%D7%9C%D7%9E%D7%A0%D7%95%D7%AA"
+    title: "שינוי מצב אישי במרשם האוכלוסין עקב נישואין, גירושין או התאלמנות"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-01-25
+    fetched: 2026-12-13
+  - id: kz_marriage_abroad
+    url: "https://www.kolzchut.org.il/he/%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%A0%D7%99%D7%A9%D7%95%D7%90%D7%99%D7%9D_%D7%90%D7%96%D7%A8%D7%97%D7%99%D7%99%D7%9D_%D7%A9%D7%A0%D7%A2%D7%A8%D7%9B%D7%95_%D7%9E%D7%97%D7%95%D7%A5_%D7%9C%D7%99%D7%A9%D7%A8%D7%90%D7%9C"
+    title: "רישום נישואים אזרחיים שנערכו מחוץ לישראל"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-07-01
+    fetched: 2026-12-13
+  - id: kz_civil_union
+    url: "https://www.kolzchut.org.il/he/%D7%91%D7%A8%D7%99%D7%AA_%D7%96%D7%95%D7%92%D7%99%D7%95%D7%AA_%D7%9C%D7%97%D7%A1%D7%A8%D7%99_%D7%93%D7%AA"
+    title: "ברית זוגיות לחסרי דת"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-10-05
+    fetched: 2026-12-13
+  - id: nbn_registering_for_marriage
+    url: "https://www.nbn.org.il/life-in-israel/government-services/registering-for-marriage/"
+    title: "Registering for Marriage"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-06-04
+    fetched: 2026-12-13
+  - id: rishon_council_marriage_guide
+    url: "https://mdrl.org.il/%d7%94%d7%a0%d7%97%d7%99%d7%95%d7%aa-%d7%a4%d7%aa%d7%99%d7%97%d7%aa-%d7%aa%d7%99%d7%a7-%d7%a0%d7%99%d7%a9%d7%95%d7%90%d7%99%d7%9f/"
+    title: "הנחיות פתיחת תיק נישואין"
+    publisher: rishon_lezion_religious_council
+    kind: official
+    language: he
+    last_updated: 2020-04-01
+    fetched: 2026-12-13
+fact_sources:
+  applies_if: [kz_marriage_abroad, kz_fee_discount]
+  steps: [rabbinical_courts_jurisdiction_law, kz_jewish_marriage, marriage_registration_ordinance, nbn_registering_for_marriage, rishon_council_marriage_guide, law_population_registry, kz_status_change, kz_marriage_abroad]
+  where: [marriage_registration_ordinance, nbn_registering_for_marriage, rishon_council_marriage_guide, kz_status_change, kz_marriage_abroad]
+  cost: [religious_services_fees_regs, kz_fee_discount, nbn_registering_for_marriage, kz_status_change]
+  notes_if: [civil_union_law, kz_civil_union, kz_status_change, nbn_registering_for_marriage]
+notes_for_review:
+  - fact: applies_if
+    issue: "no question asks whether the person (or their partner) is Jewish or registered as having no religion, so the rule is every not-yet-married oleh, and the steps cover all routes. A religion or Jewish-status question (proposed by the H3 jewish-status research) would let the Rabbinate steps and the civil-union note show only where they fit. Same-sex couples, the Christian, Muslim and Druze courts, and a spouse who is not Israeli are not covered."
+  - fact: timing
+    issue: "window for opening the marriage file differs by source; recorded per religious council, not settled. No Ministry of Religious Services or Chief Rabbinate page could be read (gov.il)."
+    values:
+      - { value: "90 to 21 days before the wedding", source: nbn_registering_for_marriage }
+      - { value: "3 months to 45 days before the wedding (later needs special approval)", source: rishon_council_marriage_guide }
+  - fact: steps
+    issue: "single source (NBN): the document list beyond the parents' marriage certificate, the witnesses and the bar on close relatives, the mikveh requirement and its signed form, the ketubah copy within three days, the certificate after two weeks, and the Ministry of Aliyah update (joint Teudat Oleh). Pre-wedding instruction for both partners has NBN and the Rishon LeZion council. The religious council's own rules could not be read on gov.il."
+  - fact: where
+    resolved: true
+    rule: law_wins
+    shown_in: steps
+    issue: "MAR-1: NBN says to register at your local religious council and to bring a teudat ravakut from it if you live elsewhere; the Ordinance s.2A (2013 amendment) lets a Jewish couple register with any appointed marriage registrar regardless of residence. The law is shown in the steps."
+    values:
+      - { value: "any appointed marriage registrar, regardless of where the couple lives", source: marriage_registration_ordinance }
+      - { value: "your local religious council", source: nbn_registering_for_marriage }
+  - fact: cost
+    resolved: true
+    rule: law_wins
+    shown_in: cost
+    issue: "MAR-3: the 2026 fee (NIS 844) is from the regulations' schedule; NBN gives NIS 709 (stale). The law is shown. The amounts change on January 1, 2027 (CPI), so the figure needs a yearly update."
+    values:
+      - { value: "NIS 844 (2026)", source: religious_services_fees_regs }
+      - { value: "NIS 709", source: nbn_registering_for_marriage }
+  - fact: cost
+    issue: "single publisher: the refund from the religious council for a missed oleh discount is Kol Zchut only"
+  - fact: notes_if
+    issue: "sources disagree on whether a Rabbinate marriage updates the Population Registry automatically; procedure 2.11.0001 (archived PDF) could not be read as text (font encoding), and the gov.il service page is unfetchable. Left open: not a deadline, but the step tells readers to check the sefach."
+    values:
+      - { value: "updated automatically; go to the bureau only to change your surname", source: kz_status_change }
+      - { value: "visit or mail documents to the bureau; free", source: nbn_registering_for_marriage }

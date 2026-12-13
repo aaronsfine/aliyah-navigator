@@ -52,3 +52,13 @@ describe("Knesset sources", () => {
     expect(sourceName(src("official"))).toBe("the Knesset");
   });
 });
+
+describe("foreign statutes", () => {
+  it("calls US and Canadian law text 'US law' and 'Canadian law', a ministry's law text its rules", () => {
+    // Synthetic sources (fake ids), not real content.
+    const src = (publisher: string) => ({ id: "fake_" + publisher, url: "https://example.test/", title: "x", publisher, kind: "law", language: "en", last_updated: null, fetched: "2026-01-01" }) as never;
+    expect(sourceName(src("us_congress"))).toBe("US law");
+    expect(sourceName(src("canada_parliament"))).toBe("Canadian law");
+    expect(sourceName(src("gov_religious_services"))).toBe("the Ministry of Religious Services's rules");
+  });
+});

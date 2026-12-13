@@ -1,0 +1,170 @@
+# Written from docs/research/h3/pregnancy-birth.md (H3, pregnancy and birth; facts F17-F27). Law text:
+# 8 U.S.C. 1401(c), (g) (US Code on govinfo.gov) and Canada's Citizenship Act s.3(1)(b), (3) (an
+# archive copy of the Justice Laws page, which blocks automated clients). For a baby born in Israel
+# after aliyah to a US or Canadian citizen parent. The Israeli side of the birth is
+# family_new_baby_israel; children born abroad before aliyah are register_child_born_abroad.
+id: family_register_baby_us_canada
+title: { en: "If a parent is a US or Canadian citizen: register your baby's citizenship with that country" }
+category: family
+summary:
+  en: "NBN says your baby born in Israel will be an Israeli citizen, and may also be a US or Canadian citizen through a parent. US citizen parents apply at the US Embassy in Jerusalem or its Tel Aviv branch office for a Consular Report of Birth Abroad (CRBA), usually together with the baby's first US passport. Canadian citizen parents apply to Immigration, Refugees and Citizenship Canada (IRCC) for a citizenship certificate, which is then used to apply for a Canadian passport. Both start from the Israeli birth certificate."
+steps:
+  - { en: "Get the baby's Israeli birth certificate from the Population and Immigration Authority first (see the step about the birth). NBN suggests asking for an English version, and asking for a document showing any name change you made on aliyah." }
+  - { en: "US citizens: check that you can pass on citizenship. If both parents are US citizens and married, one of you must have lived in the United States before the birth. If only one parent is a US citizen (married to a non-citizen), that parent must have been physically present in the United States for at least 5 years before the birth, at least 2 of them after age 14. Different rules apply if the parents are not married; read the State Department's page on acquiring citizenship at birth abroad." }
+  - { en: "US citizens: gather proof of the time you spent in the United States, such as school and university transcripts, immunization records, tax returns and employment records. NBN suggests collecting these well before the birth." }
+  - { en: "US citizens: create a MyTravelGov account and submit the online CRBA application (eCRBA), paying its fee there, at least 5 days before your appointment. For the passport, fill in form DS-11 online and print the barcoded form without signing it, and pay the passport fee on Pay.gov in advance. You can also bring form SS-5 to apply for the baby's US Social Security number." }
+  - { en: "US citizens: book one appointment per application at ustraveldocs.com (Jerusalem or Tel Aviv, first-time applicants) and choose how the documents will be delivered. The baby and at least one parent must come in person; the Embassy advises both parents to come, and a parent who cannot come signs a notarized consent form (DS-3053)." }
+  - { en: "US citizens: bring the Israeli birth certificate (original and three copies), the payment confirmations, a 2 x 2 inch (5 x 5 cm) photo of the baby, your marriage certificate and any earlier divorce or death certificates, the US parent's passport (with three copies), the other parent's passport or photo ID, the baby's Israeli passport if one was issued, a signed statement that the baby has no Social Security number, and your proof of time in the United States. Bring an English translation of any document not in English." }
+  - { en: "Canadian citizens: check whether your baby is Canadian. A child born outside Canada is generally a citizen if a parent was a Canadian citizen at the birth. If that parent was also born outside Canada and is Canadian by descent, a child born on or after December 15, 2025 is a citizen only if that parent spent at least 1,095 days in Canada before the birth." }
+  - { en: "Canadian citizens: apply to IRCC for a citizenship certificate for the baby, online or on paper. Include documents for every generation your claim rests on (for example your own Canadian birth or citizenship certificate and the baby's birth certificate), issued by the original authority. Then use the certificate to apply for the baby's Canadian passport." }
+# Olim (the v1 statuses). No question asks about Canadian citizenship and us_person also covers US
+# tax residents, so the rule cannot be narrower; notes_if picks out US persons. See notes_for_review
+# and the research note's "Questions needed".
+applies_if:
+  { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+priority: optional
+# Comes up after a birth; no source gives a deadline for a CRBA or a Canadian citizenship certificate.
+timing:
+  anchor: whenever
+  trigger: { en: "After your baby is born, if a parent is a US or Canadian citizen" }
+requires: [family_new_baby_israel]
+documents: []
+where:
+  office: { en: "US: the US Embassy in Jerusalem or the Embassy Branch Office in Tel Aviv, by appointment. Canada: Immigration, Refugees and Citizenship Canada (IRCC), online or by mail" }
+  online_url: "https://il.usembassy.gov/birth-and-citizenship/"
+  appointment_required: true
+cost:
+  en: "US: the CRBA fee is $100 and a minor's passport book is $135, paid online in advance (the Embassy has required advance payment since March 1, 2026); fees are not refunded. Canada: IRCC gives the citizenship certificate fee as $75."
+notes_if:
+  - when: { "==": [{ "var": "us_person" }, "yes"] }
+    text: { en: "NBN notes that an Israeli citizen needs a visa to enter the United States, so a US citizen baby should have a US passport well before any trip. The Embassy says delivery takes about 6 to 8 weeks from the appointment, so do not book travel that cannot be refunded until you have the documents." }
+  - when: true
+    text: { en: "Canada: applications from outside Canada and the United States take longer. IRCC says to add 3 to 4 months for mailing if you apply through a Canadian embassy, and 6 to 8 months for a minor living outside Canada and the United States whose application is sent straight to its processing center in Sydney, Nova Scotia." }
+historical_dates: ["March 1, 2026", "December 15, 2025"]
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: us_code_1401
+    url: "https://www.govinfo.gov/content/pkg/USCODE-2023-title8/html/USCODE-2023-title8-chap12-subchapIII-partI-sec1401.htm"
+    title: "8 U.S.C. 1401, Nationals and citizens of United States at birth (United States Code, 2023 edition)"
+    publisher: us_congress
+    kind: law
+    language: en
+    last_updated: null
+    fetched: 2026-12-13
+  - id: us_state_acquisition
+    url: "https://web.archive.org/web/20260520103422/https://travel.state.gov/content/travel/en/legal/travel-legal-considerations/us-citizenship/Acquisition-US-Citizenship-Child-Born-Abroad.html"
+    archived_from: "https://travel.state.gov/content/travel/en/legal/travel-legal-considerations/us-citizenship/Acquisition-US-Citizenship-Child-Born-Abroad.html"
+    title: "Acquisition of U.S. Citizenship by a Child Born Abroad (U.S. Department of State)"
+    publisher: us_state
+    kind: official
+    language: en
+    last_updated: 2026-05-20
+    fetched: 2026-12-13
+  - id: us_embassy_birth
+    url: "https://il.usembassy.gov/birth-and-citizenship/"
+    title: "Birth and Citizenship - U.S. Embassy Jerusalem"
+    publisher: us_state
+    kind: official
+    language: en
+    last_updated: 2026-09-03
+    fetched: 2026-12-13
+  - id: canada_citizenship_act
+    url: "https://web.archive.org/web/20261115085034/https://laws-lois.justice.gc.ca/eng/acts/c-29/page-1.html"
+    archived_from: "https://laws-lois.justice.gc.ca/eng/acts/c-29/page-1.html"
+    title: "Citizenship Act (R.S.C., 1985, c. C-29), s.3 (current to 2026-10-19)"
+    publisher: canada_parliament
+    kind: law
+    language: en
+    last_updated: 2026-11-15
+    fetched: 2026-12-13
+  - id: ircc_rules_2025
+    url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/act-changes/rules-2025.html"
+    title: "Change to citizenship rules in 2025"
+    publisher: canada_ircc
+    kind: official
+    language: en
+    last_updated: 2025-12-24
+    fetched: 2026-12-13
+  - id: ircc_already_citizen
+    url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/become-canadian-citizen/eligibility/already-citizen.html"
+    title: "Check if you may be a citizen"
+    publisher: canada_ircc
+    kind: official
+    language: en
+    last_updated: 2026-02-18
+    fetched: 2026-12-13
+  - id: ircc_proof_about
+    url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/proof-citizenship/about.html"
+    title: "Apply for a Canadian citizenship certificate: About the process"
+    publisher: canada_ircc
+    kind: official
+    language: en
+    last_updated: 2026-06-01
+    fetched: 2026-12-13
+  - id: ircc_proof_apply
+    url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/proof-citizenship/apply.html"
+    title: "Apply for a Canadian citizenship certificate: How to apply"
+    publisher: canada_ircc
+    kind: official
+    language: en
+    last_updated: 2026-07-17
+    fetched: 2026-12-13
+  - id: nbn_register_baby
+    url: "https://www.nbn.org.il/life-in-israel/government-services/registering-a-baby-with-the-israeli-u-s-or-canadian-governments/"
+    title: "Registering a Baby with the Israeli, U.S., or Canadian Governments"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-11-09
+    fetched: 2026-12-13
+  - id: nbn_pregnancy
+    url: "https://www.nbn.org.il/life-in-israel/healthcare-in-israel/pregnancy-and-birth/"
+    title: "Pregnancy and Birth"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-06-29
+    fetched: 2026-12-13
+fact_sources:
+  applies_if: [us_code_1401, us_state_acquisition, canada_citizenship_act, ircc_already_citizen, nbn_register_baby]
+  timing: [nbn_register_baby, us_embassy_birth]
+  steps: [us_code_1401, us_state_acquisition, us_embassy_birth, canada_citizenship_act, ircc_rules_2025, ircc_already_citizen, ircc_proof_apply, ircc_proof_about, nbn_register_baby, nbn_pregnancy]
+  where: [us_embassy_birth, nbn_register_baby, ircc_proof_about]
+  cost: [us_embassy_birth, ircc_proof_about]
+  notes_if: [nbn_register_baby, us_embassy_birth, ircc_proof_about]
+notes_for_review:
+  - fact: applies_if
+    issue: "no question asks whether a parent holds US or Canadian citizenship (us_person also includes US tax residents who are not citizens), so the rule is all olim. Proposed question: other_citizenships (multi: us, canada, other, none; sensitive, optional). Then the rule can be US or Canadian citizens only"
+  - fact: steps
+    issue: "US transmission rules: the law (8 U.S.C. 1401(c), (g)) and the State Department page (archive copy of 2026-05-20; travel.state.gov answers 403 to plain and headless fetches) agree. The US Embassy page and the State Department page are one publisher (us_state for both: the Embassy is part of the State Department); the law is the second"
+    values:
+      - { value: "married, one US parent: 5 years' physical presence before the birth, 2 after age 14; both US parents: one had a residence in the US", source: us_code_1401 }
+      - { value: "same rules, plus a parental-relationship condition and separate rules for parents who are not married", source: us_state_acquisition }
+  - fact: steps
+    issue: "US application steps (eCRBA 5 days before, unsigned DS-11, ustraveldocs booking, document list, DS-3053, in-person attendance): US Embassy only (a Hebrew official page does not exist for this). NBN agrees on the appointment system and on needing the Israeli birth certificate first"
+    values:
+      - { value: "eCRBA at least 5 days before the appointment; child and at least one parent in person", source: us_embassy_birth }
+  - fact: cost
+    issue: "US fees (CRBA $100, minor passport book $135, advance payment from March 1, 2026) are US Embassy only; the Canadian certificate fee ($75) is IRCC only. Fees change: recheck before publishing"
+    values:
+      - { value: "CRBA $100; minor passport book $135", source: us_embassy_birth }
+      - { value: "citizenship certificate $75", source: ircc_proof_about }
+  - fact: steps
+    issue: "Canadian rules: the Citizenship Act s.3(1)(b) and s.3(3) (archive copy of 2026-11-15, current to 2026-10-19, last amended 2025-12-15; the live Justice Laws page answers 403 to plain and headless fetches) and IRCC agree on the 1,095 days for a child born on or after December 15, 2025 to a parent who is Canadian by descent. The application steps and documents are IRCC only"
+    values:
+      - { value: "s.3(1)(b) does not apply after the first generation unless the citizen parent spent 1,095 days in Canada before the birth", source: canada_citizenship_act }
+      - { value: "born on or after December 15, 2025 to a parent born outside Canada: citizen if the parent spent at least 1,095 days in Canada", source: ircc_rules_2025 }
+  - fact: notes_if
+    issue: "visa need for an Israeli citizen entering the US: NBN only. Delivery time 6-8 weeks: US Embassy only. Canadian processing additions: IRCC only"
+    values:
+      - { value: "Israeli citizens need a visa to enter the US", source: nbn_register_baby }
+      - { value: "6 to 8 weeks from application to delivery", source: us_embassy_birth }
+      - { value: "add 3-4 months via an embassy; 6-8 months for a minor sent to Sydney, NS", source: ircc_proof_about }
+  - fact: steps
+    issue: "the baby's Israeli citizenship (summary) and the advice to get an English birth certificate and name-change papers: NBN only"
+    values:
+      - { value: "your baby will be an Israeli citizen; ask for an English birth certificate", source: nbn_register_baby }
+  - fact: timing
+    issue: "no source read gives a deadline for registering the birth with the US or Canada; the step is 'whenever' after a birth"
