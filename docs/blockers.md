@@ -181,80 +181,16 @@ The owner asked for the best proposal, recorded as provisional (`docs/coverage/l
   found in L2: the Hebrew counterpart for the olim health-contribution exemption that the L1
   entries cite from the English page. To add to those entries in a later pass.
 
-### H2 decisions (owner to confirm; drafts are unverified and work without them)
+### H2 and H3 decisions
 
-Notes: `docs/research/h2/`. Conflicts WORK-32, TAX-5, USTAX-1, USTAX-2, MOIA-9 (updated), MOIA-15,
-BTL-2 (task added).
+Answered by the owner on 2026-12-13: see "Owner decisions, 2026-12-13, H2/H3/N1" under Resolved
+(backlog item D2 applies them).
 
-1. **Tax coordination for every employee?** `tax_coordination` shows as a "whenever" step to every
-   employee. Add a question about having more than one job or income source so it shows only to
-   them, or keep it as is?
-2. **Amounts that change every year** (minimum wage from 2026-04-01 in `work_employee_rights_check`;
-   Bituach Leumi thresholds in `tax_coordination`; unemployment daily maximums, not shown): show
-   them with their date, or only point to the current figure (payslip, Bituach Leumi's calculator)?
-3. **Unemployment and remote work for a foreign employer:** add an `employer_location` question so
-   `btl_unemployment_benefit` can warn that such work may not count unless the worker paid
-   contributions (Bituach Leumi only)?
-4. **US tax: yearly steps.** `tax_us_return_and_fbar` (and the Israeli self-employed return) recur
-   every year, but the engine shows only the first April 15 after arrival. Keep that, or add yearly
-   recurrence (or a "whenever"-style "every year by April 15" step)?
-5. **US tax: statute over regulation (USTAX-1).** The FBAR regulation still says June 30; the later
-   statute says April 15. May a conflict between two law texts be resolved as `law_wins` for the
-   later statute?
-6. **US tax: the IRS's Israel relief note** (deadlines to 2027-09-30) expires and has to be checked
-   each time the IRS renews it. Keep it?
-7. **Ministry of Aliyah business help (MOIA-9):** publish `moia_business_support` with its source
-   note while MOIA-9 is open, or hold it until the gov.il Maalot page (403) is read in a browser?
-   And should people who plan a business but aren't self-employed yet see it (a new question)?
-8. **Pensions and accounts abroad:** `tax_foreign_income_exemption_end` stops at "get advice" on
-   moving pensions and retirement accounts (no fetched source supports more). Enough?
-
-Also for a browser read (gov.il 403): the Ministry of Labor's terms-notice and complaint pages, the
+Still open from H2: also for a browser read (gov.il 403): the Ministry of Labor's terms-notice and complaint pages, the
 Tax Authority's online tax-coordination page, the Ministry of Aliyah's Maalot, business information
 line and startup pages.
 
-### H3 decisions (owner to confirm; drafts are unverified and work without them)
-
-Notes: `docs/research/h3/`. Conflicts PB-1 (resolved, `law_wins`), JS-1, JS-2, MAR-1 and MAR-3
-(resolved, `law_wins`), MAR-2, MAR-4, TC-1, TC-2, TC-3, DIS-1.
-
-1. **New questions.** Until they exist, the drafts show more widely than they fit:
-   - `expecting_baby` (sensitive, optional): `family_new_baby_israel` is a "whenever" step for
-     every oleh.
-   - `other_citizenships` (multi: US, Canada, other, none; sensitive, optional):
-     `family_register_baby_us_canada` is shown to all olim, not only US or Canadian citizens.
-   - Religion or Jewish status, or a marriage plan (single: Jewish, no religion, other, not sure;
-     sensitive, optional): `family_prove_jewish_status` and `family_marry_in_israel` reach every
-     not-yet-married oleh, and the Rabbinate steps and the civil-union note show to everyone.
-   - `has_disability` (sensitive, optional): `btl_disability_olim` shows to every adult oleh as
-     optional information (a "whenever" step since the H3 review).
-   Add them?
-2. **Widen `child_special_needs`** (its help text) so it also drives `btl_disabled_child_allowance`?
-   Until then (H3 review), that task does not use the question: it is a "whenever" step ("If your
-   child has a disability") for every oleh with a child under 18.
-3. **Amounts that change every year:** the birth grant and the maternity pay daily maximum (not
-   shown), the disability allowance amounts for 2026 (not shown), the marriage registration fee (NIS
-   844, the 2026 amount, shown with its year; it changes on January 1, 2027). Show them with their
-   year, or only point to Bituach Leumi and the religious council? (For the fee, the 40% oleh
-   discount could be shown alone.)
-4. **Same-sex couples and other religious courts** (Christian, Muslim, Druze): Kol Zchut says a
-   civil marriage abroad is registered for same-sex couples too. Cover them in a separate task, or
-   leave them out?
-5. **Tipat Chalav "free" (TC-1):** the Ministry of Health, Kol Zchut and Maccabi say free; the
-   National Health Insurance Law's Third Addendum mentions a patient payment. The draft shows no
-   cost. Show "free"?
-6. **Translating a foreign vaccination record:** no source says whether it must be translated or
-   certified. Ask NBN or a station, or read the Ministry of Health's vaccine guide in a browser.
-7. **Age-5 overlap:** a child of 5 at arrival who starts grade 1 may get both
-   `health_tipat_chalav_register` and `health_school_vaccinations` (ages go by birth year). Keep
-   both, or one of them?
-8. **Burial:** no fetched source says olim must prove Jewish status for burial. Leave it out?
-9. **Rabbinical courts' contacts:** `family_prove_jewish_status` shows the courts' information-center
-   phone numbers and email. Keep them, or link the gov.il page only?
-10. **Pre-aliyah recognition of disability (Revacha, Ministry of Welfare):** NBN only so far. A
-    separate step, once a Hebrew Ministry of Welfare page (gov.il) is read?
-
-Also for a browser read (gov.il, 403 or not tried): the rabbinical courts' Jewish-status service page
+Still open from H3: also for a browser read (gov.il, 403 or not tried): the rabbinical courts' Jewish-status service page
 (rbc-jewish-confirmation), the Ethiopian-community clarification page (providing_jewish_certificates),
 the list of religious councils, the Ministry of Religious Services marriage-registration service page,
 the Population Authority's personal-status service page and procedure 2.11.0001 (MAR-4), naming a
@@ -266,16 +202,54 @@ disabilities.
 
 ## Blocked items
 
-### N1: the "Take a number" landing page (run 7, 2026-12-13)
-
-- **What blocks it:** the run-7 goal names N1 (the "Take a number" landing page), but no backlog
-  item, spec or doc defines it: `docs/backlog.md`, `docs/specs/` and every other doc were searched
-  for "N1", "Take a number" and "landing page" with no match.
-- **Tried:** nothing built; guessing what the page should do would be a product decision.
-- **Needed from the owner:** what the page is for and who lands on it, what it shows, where it
-  sits (a new route such as `#start`, or replacing the start screen), and any copy or design.
-
 ## Resolved
+
+### Owner decisions, 2026-12-13, H2/H3/N1 (run 8; backlog D2 and N1)
+
+H2 (questions in the H2 list, now answered):
+1. Add an optional question: more than one job or income source. `tax_coordination` shows only to
+   those who answer yes.
+2. Amounts that change every year: show each one with "as of [date]", the same as the fees decision
+   of 2026-12-10, plus a link to the official calculator or page where there is one.
+3. Add an optional `employer_location` question (Israeli employer / foreign employer / both).
+   `btl_unemployment_benefit` warns about foreign-employer work.
+4. Add yearly recurrence to the engine: a step can repeat every year by a fixed date ("every year
+   by April 15"). Use it for `tax_us_return_and_fbar` and the self-employed return. With tests.
+5. USTAX-1: yes. The later statute wins over the regulation (`law_wins`).
+6. Keep the IRS Israel relief note with its expiry date. Its start date stays in
+   `historical_dates`; the expiry date (September 30, 2027) is deliberately not listed there, so
+   `npm run validate` warns once it has passed.
+7. Publish `moia_business_support` with its source note. Add "planning to be self-employed" as an
+   option on the existing self-employment question, and show the step to that option too.
+8. "Get advice" on pensions abroad is enough.
+
+H3:
+1. Add optional questions, each with honest help text about what it is used for: `expecting_baby`;
+   `other_citizenships` (multi-select; also gates the US tax steps, not only
+   `family_register_baby_us_canada`); plans to marry in Israel (yes / no / not sure; gates
+   `family_marry_in_israel` and `family_prove_jewish_status`; no question about religion);
+   `has_disability`.
+2. Widen `child_special_needs`: first rewrite its help text so the promise covers both uses, then
+   drive `btl_disabled_child_allowance` from it.
+3. Amounts: same rule as H2 #2. Show the marriage fee with its year, and the 40% oleh discount.
+4. One factual line on the marriage step: a civil marriage abroad is registered for same-sex couples
+   too (cite Kol Zchut). Other religious courts stay out.
+5. TC-1: no cost line; add a source note on the conflict.
+6. Vaccination records: "Bring the record; ask the station whether it needs a translation." The
+   missing source is a TODO in the research notes only, never in reader text.
+7. Keep both age-5 steps. The school vaccinations step says Tipat Chalav covers the earlier ones.
+8. Burial stays out.
+9. Rabbinical courts: link the gov.il page only, no phone numbers or email.
+10. Revacha: a separate step later, once the Hebrew Ministry of Welfare page has been read (not in
+    D2).
+
+N1 ("Take a number" landing page; was blocked in run 7 for lack of a definition): defined by the
+design in `docs/specs/n1-take-a-number.html`. Start screen for first-time visitors (no saved
+answers); returning visitors go straight to Next up with "Start over" still available. "Take a
+number" starts the questionnaire; "See an example checklist" opens the family persona read-only,
+saving nothing. Every number is real and computed from content at build time, or dropped. Fonts
+bundled locally; keep the disclaimer and the privacy line; ui-smoke, ui-personas and axe pass at
+both sizes.
 
 ### Owner decisions, 2026-12-12 (H1, evening)
 

@@ -273,6 +273,26 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
       `%LOCALAPPDATA%\Claude\Logs\main.log` for `[user-data-move]` to see which folder Desktop uses.
    Re-capture the `docs/ui` screenshots (`npm run ui-screenshots`) after the change.
 
-30. [blocked] **N1: the "Take a number" landing page** (owner, 2026-12-13, named in the run-7 goal):
-   not defined anywhere in the backlog or docs, so there is nothing to build from. See
-   `docs/blockers.md` "N1".
+## Run 8 (owner decisions of 2026-12-13)
+
+30. [ ] **N1: the "Take a number" landing page** (owner, 2026-12-13; was blocked in run 7 for lack of
+   a definition). Design: `docs/specs/n1-take-a-number.html` (an HTML mockup: layout, copy, fonts,
+   colors).
+   - The start screen for first-time visitors (no saved answers). Returning visitors go straight to
+     Next up, with a "Start over" path still available.
+   - "Take a number" starts the questionnaire. "See an example checklist" opens the family persona
+     read-only, without saving anything.
+   - Every number on it is real and computed from content at build time (sources-checked count,
+     steps count, "Now serving", ...). No made-up figures; a number that can't be computed honestly
+     is dropped.
+   - Fonts bundled locally, no outside requests. Keep the disclaimer and the privacy line. Passes
+     ui-smoke, ui-personas and axe at 390 and 1280.
+
+31. [ ] **D2: owner decisions of 2026-12-13 (H2/H3)**: apply the decisions recorded under "Owner
+   decisions, 2026-12-13, H2/H3/N1" in `docs/blockers.md` (Resolved): new optional questions
+   (`multiple_income_sources`, `employer_location`, `expecting_baby`, `other_citizenships`,
+   marriage plans, `has_disability`), "planning to be self-employed", `child_special_needs` help
+   text and the disabled-child step, yearly recurrence in the engine (US return and FBAR, the
+   self-employed return) with tests, amounts "as of [date]" with official links, USTAX-1
+   `law_wins`, the same-sex marriage line, TC-1 source note, the vaccination-record wording, the
+   age-5 line, the rabbinical courts' link. Revacha (H3 #10) is a later item.
