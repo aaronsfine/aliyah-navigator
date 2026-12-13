@@ -1127,8 +1127,8 @@ WARNING TEST
 הנתבע ישלם לתובע 3,000 ש"ח בתוך 30 ימים. אזהרה: אם לא ישולם הסכום, ניתן יהיה לבצע את פסק הדין בהוצאה לפועל.`,
   },
   {
-    name: "real near-miss: an arnona demand that threatens a garnishment (the arnona entry)",
-    expect: "arnona_first_demand",
+    name: "seizure rule (no single answer): real near-miss: an arnona demand that threatens a garnishment (the arnona entry)",
+    expect: null,
     catalog: "real",
     text: `TEST - מכתב בדיקה, לא אמיתי
 עיריית דוגמה - אגף הגבייה
@@ -2095,8 +2095,8 @@ WARNING TEST
 קיבלנו צו עיקול שכר מהמוסד לביטוח לאומי, ולכן ינוכה סכום ממשכורתך.`,
   },
   {
-    name: "real catalog: BTL debt balance notice mentioning future garnishments [L6]",
-    expect: "btl_debt_balance_notice",
+    name: "seizure rule (no single answer): real catalog: BTL debt balance notice mentioning future garnishments [L6]",
+    expect: null,
     catalog: "real",
     text: `TEST - מכתב בדיקה, לא אמיתי
 המוסד לביטוח לאומי
@@ -2329,8 +2329,8 @@ WARNING TEST
 התקבל צו לביטול העיקול מהמוסד לביטוח לאומי. החל מהמשכורת הבאה לא ינוכה סכום.`,
   },
   {
-    name: "real catalog: BTL overpaid benefit repayment mentioning garnishment (L6 review R25)",
-    expect: "btl_overpaid_benefit_repayment",
+    name: "seizure rule (no single answer): real catalog: BTL overpaid benefit repayment mentioning garnishment (L6 review R25)",
+    expect: null,
     catalog: "real",
     text: `TEST - מכתב בדיקה, לא אמיתי
 המוסד לביטוח לאומי
@@ -3117,8 +3117,8 @@ WARNING TEST
 חוב בדמי ביטוח 3,000 ש"ח. אם לא ישולם, ננקוט הליכי גבייה לרבות עיקול נכסים בידי צד שלישי.`,
   },
   {
-    name: "real catalog: E2 real BTL demand warning 'צו עיקול' (allowed) (final re-review)",
-    expect: "btl_payment_demand",
+    name: "seizure rule (no single answer): real catalog: E2 real BTL demand warning 'צו עיקול' (allowed) (final re-review)",
+    expect: null,
     catalog: "real",
     text: `TEST - מכתב בדיקה, לא אמיתי
 המוסד לביטוח לאומי
@@ -3126,8 +3126,8 @@ WARNING TEST
 חוב בדמי ביטוח 3,000 ש"ח. אם לא ישולם, יוצא צו עיקול.`,
   },
   {
-    name: "real catalog: E3 real arnona first demand warning 'צו לעיקול' (final re-review)",
-    expect: "arnona_first_demand",
+    name: "seizure rule (no single answer): real catalog: E3 real arnona first demand warning 'צו לעיקול' (final re-review)",
+    expect: null,
     catalog: "real",
     text: `TEST - מכתב בדיקה, לא אמיתי
 עיריית בדיקה
@@ -3135,8 +3135,8 @@ WARNING TEST
 חוב ארנונה 2,000 ש"ח. אם לא ישולם תוך 30 יום, יוטל צו לעיקול נכסים לפי פקודת המסים (גבייה).`,
   },
   {
-    name: "real catalog: E4 real arnona immediate demand warning 'עיקול' (final re-review)",
-    expect: "arnona_demand_immediate",
+    name: "seizure rule (no single answer): real catalog: E4 real arnona immediate demand warning 'עיקול' (final re-review)",
+    expect: null,
     catalog: "real",
     text: `TEST - מכתב בדיקה, לא אמיתי
 עיריית בדיקה
@@ -3153,8 +3153,8 @@ WARNING TEST
 קנס ותוספת פיגורים. אם לא ישולם, יינקטו הליכי עקול.`,
   },
   {
-    name: "real catalog: E6 real BTL reminder 'צו עיקול' (final re-review)",
-    expect: "btl_debt_reminder",
+    name: "seizure rule (no single answer): real catalog: E6 real BTL reminder 'צו עיקול' (final re-review)",
+    expect: null,
     catalog: "real",
     text: `TEST - מכתב בדיקה, לא אמיתי
 ביטוח לאומי
@@ -3162,8 +3162,8 @@ WARNING TEST
 יתרת חוב בדמי ביטוח 1,200 ש"ח. אי תשלום יביא להוצאת צו עיקול.`,
   },
   {
-    name: "real catalog: E7 real overpayment letter, 'עיקול' (final re-review)",
-    expect: "btl_overpaid_benefit_repayment",
+    name: "seizure rule (no single answer): real catalog: E7 real overpayment letter, 'עיקול' (final re-review)",
+    expect: null,
     catalog: "real",
     text: `TEST - מכתב בדיקה, לא אמיתי
 המוסד לביטוח לאומי

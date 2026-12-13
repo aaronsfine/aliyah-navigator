@@ -430,3 +430,10 @@ None.
   on the letter's top lines). With it, an order's own heading decides the match, the garnishment
   drafts in `docs/research/letters/drafts/` can return, and most of these exclusions can go.
   Until then, consider this before merging `auto/letters-1` to `master`.
+
+- **Update (seizure rule):** to close what remained, the 14 bill, demand, ticket and decision entries
+  whose sender can garnish now exclude every form of the root ע-ק-ל (עיקול, לעקל, עוקל, מעוקלים, ...).
+  Any letter that mentions seizure gets no single answer from them; the reader picks or contacts the
+  sender. The cost: a real demand, reminder or decision that warns of a seizure also gets "not sure"
+  (8 test letters record this as "seizure rule"). This is reversible: with the top-lines decision,
+  the rule and most exclusions can go, and the garnishment drafts can return.
