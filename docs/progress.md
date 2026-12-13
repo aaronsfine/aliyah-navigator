@@ -296,8 +296,17 @@ say whether to run a fourth review round on the round-3 fixes or accept them (it
   `docs/ui` re-captured. Reviewer: no high; mediums and lows fixed. Review cost 65,174 subagent
   tokens.
 - N1 `[blocked]`: not defined anywhere (`docs/blockers.md` "N1").
-- H2 in progress: five research notes and drafts in `docs/research/h2/` and `content/tasks/`
-  (research 940,178 subagent tokens).
+- H2 done: research notes `345c87e`, drafts `1c483b0`, review fixes `3e37a2e` and the next commit.
+  Six unverified tasks: `work_employee_rights_check`, `tax_coordination`, `btl_unemployment_benefit`
+  (whenever steps), `tax_us_return_and_fbar`, `moia_business_support`,
+  `tax_foreign_income_exemption_end`. Publisher names `gov_taasuka`, `irs`, `fincen`, `us_congress`,
+  `us_embassy`. Conflicts WORK-32, TAX-5, USTAX-1, USTAX-2, MOIA-15 (MOIA-9, BTL-2 updated). Owner
+  questions under "H2 decisions" in `docs/blockers.md`. Reviewer: round 1 one high (content
+  inventory and sources not updated) and six mediums, fixed; round 2 no high, two mediums (a source
+  note overstating NBN, one long sentence) and lows fixed.
+- H2 token cost (subagent tokens): research 940,178; review 136,076 + 89,928; fixes 175,981; total
+  1,342,163 (estimate 1.2M-1.8M).
+- H3 in progress: research notes `97da508` (976,987 subagent tokens); drafts being integrated.
 
-**Next step:** finish H2 (merge the drafts: publisher names, conflicts, owner questions,
-snapshots), checks, reviewer, commit; then H3.
+**Next step:** finish H3 (integration, checks, reviewer, commit); then report: every run-7 item is
+done or blocked.

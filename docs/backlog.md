@@ -244,7 +244,7 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
    with the 51 problem letters plus new ones, drop the seizure-word stopgap, return the held-back
    drafts that pass.
 
-27. [ ] **H2: content batch, work and money** (owner-approved; after H1): see
+27. [x] **H2: content batch, work and money** (owner-approved; after H1): see
    `docs/coverage/topics.md`.
 
 28. [ ] **H3: content batch, family and personal status** (owner-approved; after H2): see

@@ -32,7 +32,7 @@ notes_if:
   - when: true
     text: { en: "The 12 months in Israel do not have to be in a row. After 5 years from aliyah, olim with 12 months in Israel qualify only if they are single parents, separated from their partner, ill, pregnant, living in an institution or in drug rehabilitation; otherwise the general rule of 24 months in a row applies. NBN says the support is granted case by case." }
   - when: true
-    text: { en: "If you lost a job, check unemployment benefit (dmei avtala) first: see the step \"If you lose your job: register with the Employment Service and claim unemployment benefit\"." }
+    text: { en: "If you lost a job and are under 67, check unemployment benefit (dmei avtala) first: see the step \"If you lose your job: register with the Employment Service and claim unemployment benefit\"." }
 verification: unverified
 verified_by: null
 last_verified: null

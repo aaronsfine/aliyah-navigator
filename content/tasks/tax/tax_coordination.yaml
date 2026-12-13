@@ -9,7 +9,7 @@ category: tax
 summary:
   en: "Each employer withholds tax as if it were your only one. If you work for more than one employer in a tax year, or have other taxable income such as a pension or unemployment or maternity pay, ask the Tax Authority for tax coordination (tiyum mas). Without it, the extra employer takes tax at the top rate."
 steps:
-  - { en: "Check whether you need it. You do if, in the same tax year (January to December), you have salary from more than one employer, even at different times (for example, you changed jobs), or salary plus another taxable income such as a pension or unemployment, maternity or reserve-duty pay from Bituach Leumi. Income from your own business is not part of it." }
+  - { en: "Check whether you need it. You do if, in the same tax year (January to December), you have salary from more than one employer. That counts even at different times, for example when you changed jobs. You also do if you have salary plus another taxable income, such as a pension or unemployment, maternity or reserve-duty pay from Bituach Leumi. Income from your own business is not part of it." }
   - { en: "On form 101 at each job, declare your other jobs and incomes. An employer who knows you have another salary, or who gets no form 101 from you, must take tax at the top rate until you bring a coordination approval." }
   - { en: "Apply online in your personal area on the Tax Authority's website: register and identify yourself, enter the income you expect this year from each employer or payer, and choose the tax reliefs you are entitled to. You need each employer's deductions file number (tik nikuyim); have a payslip from each one at hand. You can also file form 116 with your local assessing office (pkid shuma), by mail or at its information desk, with the documents it asks for." }
   - { en: "Download the approval for each employer or payer and give it to them, so each takes the right amount of tax. You can do this as soon as the tax year starts, even before your first salary." }
@@ -39,7 +39,7 @@ notes_if:
     text: { en: "Bituach Leumi says you need its coordination if your monthly income from your main employer is below NIS 7,703, or from all your employers together above NIS 51,910 (2026 amounts, from January 1, 2026)." }
   - when: true
     source_note: true
-    text: { en: "Sources differ on how long the approval takes: Kol Zchut (2026) says it is usually immediate, or within 5 working days if the office must handle it; NBN's older article (2023) says an official approval comes by mail in a week or two. We show the newer source." }
+    text: { en: "Sources differ on how long the approval takes: Kol Zchut (2026) says it is usually immediate, or within 5 working days if the office must handle it; Nefesh B'Nefesh's older article (2023) says an official approval comes by mail in a week or two. We show the newer source." }
 historical_dates: ["January 1, 2026"]
 verification: unverified
 verified_by: null
