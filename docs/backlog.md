@@ -225,7 +225,7 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
    and appeal periods from law or an official page. Commit and push after each batch; token cost
    per batch in `docs/progress.md`.
    All seven planned batches (L1-L7, `docs/coverage/letters.md`) were researched and reviewed;
-   28 letter types are in the catalog. Held back as drafts in `docs/research/letters/drafts/`
+   25 letter types are in the catalog (from L1-L3; L4-L7 add none). Held back as drafts in `docs/research/letters/drafts/`
    (L4-L7) or for lack of an official marker: see "L4 blocked" through "L7 blocked" in
    `docs/blockers.md`. What unblocks most of them: real letters, or the owner's decision that
    senders and headings count only on a letter's top lines.

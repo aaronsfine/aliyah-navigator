@@ -390,3 +390,22 @@ None.
 - **What is needed from you:** the matcher decision asked for under "L4 blocked" (senders and
   headings count only on the letter's top lines). With it, this entry and L6's garnishment entries
   are likely to work as drafted.
+
+## L5-L7 re-review: the kept entries held back too
+
+- A reviewer pass on the committed catalog after the L5-L7 hold-backs found that the three entries
+  kept from L5 and L6 now confidently took letters that used to tie with their held-back siblings:
+  `civil_claim_filed` took small-claims summonses and judgments (wrong defense deadline);
+  `bank_aggravated_restriction_notice` took a Bank of Israel answer to the reader's own query;
+  `tax_work_grant_repayment_demand` took garnishment orders, offsets and claim receipts. All three
+  had already had 3 review rounds, so they are held back as well (`docs/research/letters/drafts/l5`,
+  `l6`; their test letters in `drafts/fixtures-kept-then-held.ts.txt`). L5, L6 and L7 add no letter
+  type to the catalog.
+- Older entries (`arnona_first_demand`, `arnona_demand_immediate`, `fines_center_demand` and the
+  four `btl_*` debt entries) confidently took garnishment orders once the order entries were held
+  back. Fixed by excluding garnishment-order and cancellation wording (form 9's title and its
+  variants, "צו עיקול", "עקול", "בידי צד שלישי", cancellation phrases; Execution Office names for the
+  arnona and Fines Center entries). A demand that warns of an order in those words now matches
+  nothing; that is recorded in each entry's notes.
+- What unblocks the drafts is unchanged: real letters, or the top-lines matcher decision (see "L4
+  blocked").

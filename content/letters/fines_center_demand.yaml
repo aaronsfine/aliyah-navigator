@@ -13,7 +13,8 @@ markers:
   supporting: ["רשות האכיפה והגבייה", "תוספת פיגורים", "ריבית שקלית", "דמי פיגורים", "קנס", "אגרה"]
   # The Center's decisions on requests (installments, postponement: TF-05), its notice of
   # restrictions, and Execution Office letters are other entries.
-  exclude: ["החלטה בבקשה", "בקשתך לפריסת", "בקשתך לפריסה", "השגה על החלטת", "הודעה על הטלת הגבלות", "לשכת ההוצאה לפועל", "תיק הוצאה לפועל"]
+  # (L5-L7 re-review) Garnishment orders and their cancellations, in any collector's wording, are other letters.
+  exclude: ["החלטה בבקשה", "בקשתך לפריסת", "בקשתך לפריסה", "השגה על החלטת", "הודעה על הטלת הגבלות", "לשכת ההוצאה לפועל", "תיק הוצאה לפועל", "צו עקול", "צו לעקול", "עקול", "המצויים בידי צד שלישי", "הנמצאים בידי צד שלישי", "בידי צד שלישי", "בידי צד ג", "צו לביטול העיקול", "צו לביטול עיקול", "צו ביטול עיקול", "הוראת ביטול עיקול", "ביטול העיקול", "ביטול צו העיקול", "ביטול צו עיקול", "בוטל העיקול", "העיקול בוטל", "העיקול הוסר", "יש לעקל", "לעקל את כספי", "מצווים לעקל", "הנכם מצווים", "הנני מורה", "מורה לעקל"]
 meaning:
   en: "The Fines Collection Center collects, for the state, unpaid traffic fines from the police, other fines imposed by courts or government offices, court fees and costs, and vehicle license fees. Before it may take any step to collect a debt, the law requires it to send this demand, by regular mail and by formal delivery at the same time, with the date by which you must pay. A further demand may follow. The debt includes interest and late charges added by law."
 action:
@@ -94,6 +95,8 @@ fact_sources:
   respond: [law_fines_center, kz_fines_plan]
   contacts: [kz_fines_pay, kz_fines_plan]
 notes_for_review:
+  - fact: markers
+    issue: "L5-L7 re-review: garnishment-order and cancellation wording is excluded (the garnishment entries are held back as drafts); a letter of this type that warns of a garnishment order in those words matches nothing."
   - fact: markers
     issue: "no real demand seen. The headings are the names of forms 2 and 3 in the regulations (reg. 10); the forms' text is not on the page read, so the printed wording is not confirmed. Kol Zchut calls them the first and second demand ('הדרישה הראשונה או השנייה'); those references are not used as headings because later letters may quote them. The sender line is the law's name for the Center; that letters print it is suggested by the Center's own objection form ('המרכז לגביית קנסות'). 'דרישה לתשלום חוב' is also a heading of the arnona first demand and the Bituach Leumi payment demand; those need their own senders (and arnona words), so they should not tie. The excludes for the Center's decisions on requests come from Kol Zchut's installment page and the Center's objection form; their printed wording is a guess"
   - fact: action

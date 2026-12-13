@@ -11,7 +11,8 @@ markers:
   supporting: ["חוב בדמי ביטוח", "דמי ביטוח", "קנסות", "הפרשי הצמדה"]
   # Later stages and other debts: a letter naming one of these is that letter, not this one.
   # (L6) Bituach Leumi's garnishment order and its cancellation (held back as drafts) are other letters.
-  exclude: ["תזכורת", "דרישת תשלום", "דרישה לתשלום חוב", "דרישת חוב", "תשלום יתר", "תשלומי יתר", "חוב בקצבאות", "פקיד התביעות", "פקיד תביעות", "צו עיקול נכסי החייב הנמצאים בידי צד שלישי", "צו עיקול נכסי חייב הנמצאים בידי צד שלישי", "צו לעיקול נכסי החייב", "מורה פקיד הגבייה לעקל", "הנני מורה לעקל", "הנני מורה על עיקול", "צו לביטול העיקול", "צו לביטול עיקול", "הוראת ביטול עיקול"]
+  # (L5-L7 re-review) Garnishment orders and their cancellations, in any collector's wording, are other letters.
+  exclude: ["תזכורת", "דרישת תשלום", "דרישה לתשלום חוב", "דרישת חוב", "תשלום יתר", "תשלומי יתר", "חוב בקצבאות", "פקיד התביעות", "פקיד תביעות", "צו עיקול נכסי החייב הנמצאים בידי צד שלישי", "צו עיקול נכסי חייב הנמצאים בידי צד שלישי", "צו לעיקול נכסי החייב", "מורה פקיד הגבייה לעקל", "הנני מורה לעקל", "הנני מורה על עיקול", "צו לביטול העיקול", "צו לביטול עיקול", "הוראת ביטול עיקול", "צו עקול", "צו לעקול", "עקול", "המצויים בידי צד שלישי", "הנמצאים בידי צד שלישי", "בידי צד שלישי", "בידי צד ג", "צו ביטול עיקול", "ביטול העיקול", "ביטול צו העיקול", "ביטול צו עיקול", "בוטל העיקול", "העיקול בוטל", "העיקול הוסר", "יש לעקל", "לעקל את כספי", "מצווים לעקל", "הנכם מצווים", "הנני מורה", "מורה לעקל"]
 meaning:
   en: "Bituach Leumi (the National Insurance Institute) checks its records every month for people who owe insurance contributions. This notice says its records show a debt in your name. It is usually the first letter about a debt: reminders and a formal demand for payment can follow. A debt often builds up for months when nobody paid contributions for you: for example, months without work (people who don't work pay a minimum amount themselves), a gap between jobs, unpaid leave, or several jobs at once."
 action:
@@ -114,6 +115,8 @@ fact_sources:
   respond: [btl_debt_self_nonworking, kz_btl_debt]
   contacts: [btl_achifa, btl_debt_self_nonworking, kz_btl_debt]
 notes_for_review:
+  - fact: markers
+    issue: "L5-L7 re-review: garnishment-order and cancellation wording is excluded (the garnishment entries are held back as drafts); a letter of this type that warns of a garnishment order in those words matches nothing."
   - fact: markers
     issue: "no official sample letter seen. The heading is the singular of the letter name on Bituach Leumi's collection page ('הודעות על יתרת חוב'); the wording printed on a real notice is not confirmed. The excludes assume a later-stage letter (reminder, demand) or a benefit-debt letter names itself; a notice that mentions a coming demand would be read as a demand"
     values:

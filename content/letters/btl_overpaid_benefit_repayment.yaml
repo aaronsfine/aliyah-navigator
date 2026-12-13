@@ -10,7 +10,8 @@ markers:
   headings: ["תשלום יתר", "תשלומי יתר", "חוב בקצבאות"]
   supporting: ["ועדה לבחינת חובות", "בטעות", "שלא כדין", "קצבה", "גמלה"]
   # (L6) Bituach Leumi's garnishment order and its cancellation (held back as drafts) are other letters.
-  exclude: ["פנקס מקדמות", "צו עיקול נכסי החייב הנמצאים בידי צד שלישי", "צו עיקול נכסי חייב הנמצאים בידי צד שלישי", "צו לעיקול נכסי החייב", "מורה פקיד הגבייה לעקל", "הנני מורה לעקל", "הנני מורה על עיקול", "צו לביטול העיקול", "צו לביטול עיקול", "הוראת ביטול עיקול"]
+  # (L5-L7 re-review) Garnishment orders and their cancellations, in any collector's wording, are other letters.
+  exclude: ["פנקס מקדמות", "צו עיקול נכסי החייב הנמצאים בידי צד שלישי", "צו עיקול נכסי חייב הנמצאים בידי צד שלישי", "צו לעיקול נכסי החייב", "מורה פקיד הגבייה לעקל", "הנני מורה לעקל", "הנני מורה על עיקול", "צו לביטול העיקול", "צו לביטול עיקול", "הוראת ביטול עיקול", "צו עקול", "צו לעקול", "עקול", "המצויים בידי צד שלישי", "הנמצאים בידי צד שלישי", "בידי צד שלישי", "בידי צד ג", "צו ביטול עיקול", "ביטול העיקול", "ביטול צו העיקול", "ביטול צו עיקול", "בוטל העיקול", "העיקול בוטל", "העיקול הוסר", "יש לעקל", "לעקל את כספי", "מצווים לעקל", "הנכם מצווים", "הנני מורה", "מורה לעקל"]
 meaning:
   en: "Bituach Leumi says it paid you a benefit, or part of one, that you were not entitled to, and it wants the money back. You must repay it even if the mistake was Bituach Leumi's own and you acted in good faith. Bituach Leumi can add index linkage from the day it paid you until you repay."
 action:
@@ -103,6 +104,8 @@ fact_sources:
   respond: [law_national_insurance, kz_overpaid, btl_benefit_debt, kz_debt_committee]
   contacts: [btl_benefit_debt, kz_btl_debt]
 notes_for_review:
+  - fact: markers
+    issue: "L5-L7 re-review: garnishment-order and cancellation wording is excluded (the garnishment entries are held back as drafts); a letter of this type that warns of a garnishment order in those words matches nothing."
   - fact: markers
     issue: "no official sample letter seen. 'חוב בקצבאות' is Bituach Leumi's page name; 'תשלום יתר' / 'תשלומי יתר' are Kol Zchut's terms (Bituach Leumi's pages say a benefit 'one was not entitled to' and 'paid by mistake'). A contributions-debt letter that lists overpaid benefits as part of the balance would be read as this letter (the contribution-debt entries exclude these phrases)"
     values:

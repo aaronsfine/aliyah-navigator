@@ -1224,32 +1224,6 @@ WARNING TEST
 נפתח נגדך תיק לביצוע פסק דין. עליך לשלם את החוב או להגיש התנגדות תוך 30 יום.`,
   },
   // L5 part A (bank check restrictions).
-  {
-    name: "real catalog: bank_aggravated_restriction_notice",
-    expect: "bank_aggravated_restriction_notice",
-    catalog: "real",
-    text: `TEST - מכתב בדיקה, לא אמיתי
-בנק ישראל - הפיקוח על הבנקים
-מדור חשבונות מוגבלים, ת"ד 780 ירושלים
-לכבוד: פלוני בדיקה, מספר זהות 123-456-78
-תאריך משלוח ההודעה: 15/03/2027
-הנדון: הודעת המפקח על הבנקים על הגבלה בנסיבות מחמירות
-חשבונך מס' 12-345 בבנק בדיקה, סניף 67, הוגבל בשנית בתוך שלוש שנים מתום תקופת הגבלה קודמת, ולכן הנך לקוח מוגבל חמור לפי סעיף 3 לחוק שיקים ללא כיסוי.
-כל חשבונותיך יוגבלו לתקופה של שנתיים. תאריך תחילת ההגבלה: 01/04/2027. תאריך סיום ההגבלה: 31/03/2029.
-בנק ישראל רשאי לפרסם את שמך, אלא אם הגשת ערעור לבית משפט השלום והודעת לבנק ישראל על כך בדואר רשום, בצירוף העתק, תוך 60 ימים מיום משלוח הודעה זו.`,
-  },
-  {
-    name: "real catalog: bank_aggravated_restriction_notice (2) to a joint owner, names the bank's notice",
-    expect: "bank_aggravated_restriction_notice",
-    catalog: "real",
-    text: `TEST - מכתב בדיקה, לא אמיתי
-בנק ישראל
-המפקח על הבנקים
-אל: אלמונית בדיקה, שותפה בחשבון 34-567 בבנק בדיקה
-הודעת מפקח על הגבלה - חשבון משותף
-שותפך לחשבון, פלוני בדיקה, הוא לקוח מוגבל חמור, בעקבות הודעה על הגבלה שנשלחה אליו מהבנק. לכן החשבון המשותף יוגבל במשיכת שיקים בלבד.
-את רשאית לפתוח חשבון אחר. תאריכי תחילה וסיום של ההגבלה: 01/05/2027 - 30/04/2029.`,
-  },
   // Near-misses: other letters about checks, restrictions or bank accounts.
   {
     name: "near-miss: Execution Office restriction warning that cites the checks law (no entry)",
@@ -1373,34 +1347,6 @@ WARNING TEST
 באפשרותך להגיש התנגדות בתוך 30 ימים.`,
   },
   // L5 part B (courts, land taxes).
-  {
-    name: "real catalog: civil_claim_filed",
-    expect: "civil_claim_filed",
-    catalog: "real",
-    text: `TEST - מכתב בדיקה, לא אמיתי
-בית משפט השלום בעיר בדיקה
-ת"א TEST-11-22
-התובע: פלוני בדיקה
-נגד
-הנתבעת: פלונית בדיקה
-כתב תביעה
-סוג התביעה: כספית. הסעד המבוקש: 60,000 ש"ח.
-תמצית הטענות: הנתבעת לא שילמה עבור עבודות שבוצעו.
-הזמנה לדין: הנך מוזמן להגיש כתב הגנה בתוך המועד הקבוע בתקנות.`,
-  },
-  {
-    name: "real catalog: civil_claim_filed (2), district court",
-    expect: "civil_claim_filed",
-    catalog: "real",
-    text: `TEST - מכתב בדיקה, לא אמיתי
-בית המשפט המחוזי בבדיקה
-ת"א TEST-33-44
-התובעת: חברת בדיקה בע"מ
-נגד
-הנתבע: פלוני בדיקה
-הזמנה לדין
-הואיל והתובעת הגישה נגדך כתב תביעה, הנך מוזמן להגיש כתב הגנה בתוך שישים ימים מיום שהומצאה לך הזמנה זו.`,
-  },
   {
     name: "near-miss: a traffic court summons (criminal) is not a civil claim",
     expect: null,
@@ -1645,18 +1591,6 @@ WARNING TEST
   },
   // L5 review round 2: the reviewer's probes, with the outcome now given.
   {
-    name: "real catalog: civil claim summons signed 'ניתנה היום' (L5 review N2)",
-    expect: "civil_claim_filed",
-    catalog: "real",
-    text: `TEST - מכתב בדיקה, לא אמיתי
-בית משפט השלום בבדיקה
-ת"א 1-01-27
-הזמנה לדין
-הנתבע: אלמוני בדיקה  התובע: פלוני בדיקה
-הוגש נגדך כתב תביעה. עליך להגיש כתב הגנה תוך 60 ימים מיום שהומצאה לך הזמנה זו.
-ניתנה היום 5.1.2027, מזכיר בית המשפט.`,
-  },
-  {
     name: "real near-miss: civil claim by a guarantor naming 'החייב' the principal debtor (L5 review N3)",
     expect: null,
     catalog: "real",
@@ -1665,16 +1599,6 @@ WARNING TEST
 כתב תביעה
 התובע: בנק בדיקה בע"מ  הנתבע: אלמוני בדיקה (ערב)
 הנתבע ערב לחוב של החייב העיקרי, פלוני בדיקה. הסעד המבוקש: 50,000 ש"ח. סוג התביעה: כספית.`,
-  },
-  {
-    name: "real catalog: civil claim mentioning a prior Execution Office file (L5 review N4)",
-    expect: "civil_claim_filed",
-    catalog: "real",
-    text: `TEST - מכתב בדיקה, לא אמיתי
-בית משפט השלום בבדיקה
-כתב תביעה
-התובעת: חברת בדיקה בע"מ  הנתבע: אלמוני בדיקה
-בעבר נפתח נגד הנתבע תיק בהוצאה לפועל שנסגר. הסעד המבוקש: 20,000 ש"ח. עליך להגיש כתב הגנה.`,
   },
   {
     name: "real near-miss: civil summons warning of 'פסק דין בהעדר הגנה' (L5 review N5)",
@@ -1695,26 +1619,6 @@ WARNING TEST
 הודעה על הגבלה
 לפי חוק שיקים ללא כיסוי, החשבון מוגבל. תחילת ההגבלה: 1.3.2027. תקופת ההגבלה: שנה.
 מחזיק בשיק שסורב רשאי לפנות להוצאה לפועל או להגיש תביעה. (נוסח: הוצאה לפועל)`,
-  },
-  {
-    name: "real catalog: aggravated notice: 'המבקש לערער' wording (L5 review N9)",
-    expect: "bank_aggravated_restriction_notice",
-    catalog: "real",
-    text: `TEST - מכתב בדיקה, לא אמיתי
-בנק ישראל - המפקח על הבנקים
-הודעת המפקח על הגבלה
-הנך לקוח מוגבל חמור לפי חוק שיקים ללא כיסוי. תחילת ההגבלה 1.4.2027, לתקופה של שנתיים.
-לקוח המבקש לערער יגיש ערעור לבית משפט השלום ויודיע לבנק ישראל בדואר רשום תוך 60 ימים.`,
-  },
-  {
-    name: "real catalog: aggravated notice: 'פנייתך' in a contact line (L5 review N10)",
-    expect: "bank_aggravated_restriction_notice",
-    catalog: "real",
-    text: `TEST - מכתב בדיקה, לא אמיתי
-בנק ישראל - הפיקוח על הבנקים
-הודעה על הגבלה בנסיבות מחמירות
-הנך לקוח מוגבל חמור. תחילת ההגבלה 1.4.2027.
-לבירורים ניתן לפנות למדור חשבונות מוגבלים; פנייתך תיענה תוך 14 ימים.`,
   },
   {
     name: "real near-miss: lawyer demand letter quoting 'הודעה על הגבלה' + checks law with dates (not a bank) (L5 review W1)",
@@ -2100,24 +2004,6 @@ WARNING TEST
 חשבון הארנונה לשנת 2026 לנכס ברחוב בדיקה.`,
   },
   // L6 part B (work grant decision and repayment demand; Bituach Leumi garnishment order and cancellation). Fictional letters.
-  {
-    name: "real catalog: work grant repayment demand [L6]",
-    expect: "tax_work_grant_repayment_demand",
-    catalog: "real",
-    text: `TEST - מכתב בדיקה, לא אמיתי
-רשות המסים בישראל
-הנדון: דרישה להחזר מענק עבודה ששולם ביתר
-בהתאם לקביעת זכאותך נמצא כי שולם לך סכום העולה על סכום המענק. עליך להחזיר את סכום היתר בתוספת הפרשי הצמדה בתוך 90 ימים.`,
-  },
-  {
-    name: "real catalog: repayment demand mentions Bituach Leumi data and 'תשלום יתר' [L6]",
-    expect: "tax_work_grant_repayment_demand",
-    catalog: "real",
-    text: `TEST - מכתב בדיקה, לא אמיתי
-רשות המסים
-תשלום ביתר של מענק עבודה
-לפי נתונים שהתקבלו מהמוסד לביטוח לאומי, נמצא תשלום יתר. הדרישה להחזר: יש לשלם את סכום היתר.`,
-  },
   {
     name: "real near-miss: decision on an objection quotes the grant decision (no single answer) [L6]",
     expect: null,
@@ -2597,15 +2483,6 @@ WARNING TEST
 הכנסה חייבת: 70,000. ממצא: הכנסות מאנרגיית רוח שלא דווחו. יתרת המס לתשלום: 900.`,
   },
   {
-    name: "real catalog: repayment demand with 'שובר מצורף בנפרד' (L6 review 2 N18)",
-    expect: "tax_work_grant_repayment_demand",
-    catalog: "real",
-    text: `TEST - מכתב בדיקה, לא אמיתי
-רשות המסים בישראל
-דרישה להחזר מענק עבודה ששולם ביתר
-סכום היתר: 700 ש"ח בתוספת הפרשי הצמדה. שובר לתשלום מצורף בנפרד.`,
-  },
-  {
     name: "real near-miss: bank notice of BTL cancellation 'הבנק קיבל צו לביטול העיקול' (L6 review 2 W2)",
     expect: null,
     catalog: "real",
@@ -2985,14 +2862,6 @@ WARNING TEST
     text: `TEST - מכתב בדיקה, לא אמיתי
 המוסד לביטוח לאומי - פקיד הגבייה
 צו לעיקול נכסים בגין קצבה שולמה ביתר. החייב.`,
-  },
-  {
-    name: "real catalog: repayment demand warning 'תישלח אליך התראה' if unpaid (L6 review 3 N1)",
-    expect: "tax_work_grant_repayment_demand",
-    catalog: "real",
-    text: `TEST - מכתב בדיקה, לא אמיתי
-רשות המסים בישראל
-דרישה להחזר מענק עבודה ששולם ביתר. סכום היתר: 1,000 בתוספת הפרשי הצמדה. אם לא ישולם, תישלח אליך התראה.`,
   },
   // Near-misses: none may match with confidence.
   {
