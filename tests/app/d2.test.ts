@@ -73,5 +73,7 @@ describe("IRS Israel relief note (owner decision H2 #6, 2026-12-13)", () => {
     const expiry = (today: string) => pastDateProblems(t, today).filter((p) => p.message.includes("September 30, 2027"));
     expect(expiry("2027-09-30")).toEqual([]);
     expect(expiry("2027-10-01").length).toBeGreaterThan(0);
+    expect(expiry("2027-10-01")[0]!.message).toMatch(/end date listed in historical_dates that has now passed/);
+    expect(t.historical_dates).toContainEqual({ date: "September 30, 2027", expires: true });
   });
 });

@@ -212,10 +212,10 @@ disabilities.
 
 ### D2 notes on two decisions
 
-- **H2 #6 (IRS relief note):** `historical_dates` lists only the start date (September 30, 2026).
-  The expiry date (September 30, 2027) is deliberately not listed, because a listed date is never
-  warned about: left out, `npm run validate` warns from October 1, 2027 (test in
-  `tests/app/d2.test.ts`). Say if you meant it listed instead.
+- **H2 #6 (IRS relief note):** the expiry date is recorded in `historical_dates` as an end date,
+  `{ date: "September 30, 2027", expires: true }`: a plain listed date is never warned about, so an
+  entry marked `expires` is recorded there but `npm run validate` still warns once it has passed
+  (from October 1, 2027; test in `tests/app/d2.test.ts`).
 - **H2 #8 (pensions abroad):** no change needed: `tax_foreign_income_exemption_end` already tells the
   reader to get advice from an accountant or tax adviser before moving or withdrawing a pension or
   retirement account abroad.

@@ -60,7 +60,7 @@ notes_if:
   - source_note: true
     when: true
     text: { en: "The FBAR regulation still gives June 30 as the due date, but a 2015 law moved it to April 15 with an automatic extension to October 15; the IRS and FinCEN use the newer dates, which we show." }
-historical_dates: ["September 30, 2026"]
+historical_dates: ["September 30, 2026", { date: "September 30, 2027", expires: true }]
 verification: unverified
 verified_by: null
 last_verified: null

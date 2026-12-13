@@ -1,3 +1,4 @@
+import type { HistoricalDate } from "../content/types";
 // Types for the letter catalog ("Explain this letter"): content/letters/*.yaml, schema/letter.schema.json.
 
 import type { Localized, NoteForReview, Source, VerificationLevel } from "../content/types";
@@ -60,5 +61,5 @@ export interface LetterType {
   sources: Source[];
   fact_sources?: Record<string, string[]>;
   notes_for_review?: NoteForReview[];
-  historical_dates?: string[];
+  historical_dates?: HistoricalDate[];
 }

@@ -240,10 +240,20 @@
       "type": "array",
       "uniqueItems": true,
       "items": {
-        "type": "string",
-        "minLength": 4
+        "oneOf": [
+          { "type": "string", "minLength": 4 },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["date", "expires"],
+            "properties": {
+              "date": { "type": "string", "minLength": 4 },
+              "expires": { "const": true, "description": "An end date the text depends on (owner decision 2026-12-13, H2 #6): recorded here, but npm run validate still warns once it has passed, so the text is updated." }
+            }
+          }
+        ]
       },
-      "description": "Dates in this item's text that are meant to be in the past, written as they appear (e.g. \"1 January 2026\", \"November 2026\"): a rule's start, a page's update date, a cohort cut-off. npm run validate warns about any other date earlier than today."
+      "description": "Dates in this item's text that are meant to be in the past, written as they appear (e.g. \"1 January 2026\", \"November 2026\"): a rule's start, a page's update date, a cohort cut-off. npm run validate warns about any other date earlier than today. An entry { date, expires: true } records an end date the text depends on: validate warns once it has passed."
     }
   }
 }

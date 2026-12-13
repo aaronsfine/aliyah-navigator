@@ -62,19 +62,26 @@ export interface PastDateProblem {
  * Dates earlier than today that the item does not list in historical_dates, and listed dates
  * that no longer appear in its text.
  */
-export function pastDateProblems(item: { historical_dates?: string[] }, today: string): PastDateProblem[] {
-  const listed = new Set(item.historical_dates ?? []);
+export function pastDateProblems(item: { historical_dates?: (string | { date: string; expires: true })[] }, today: string): PastDateProblem[] {
+  const entries = item.historical_dates ?? [];
+  // Expiry dates are recorded but not excused: they still warn once passed (owner decision 2026-12-13).
+  const listed = new Set(entries.filter((h): h is string => typeof h === "string"));
+  const expiring = new Set(entries.flatMap((h) => (typeof h === "string" ? [] : [h.date])));
   const found = datesInItem(item);
   const problems: PastDateProblem[] = [];
   for (const d of found) {
-    if (d.lastDay < today && !listed.has(d.text)) {
+    if (d.lastDay < today && expiring.has(d.text)) {
+      problems.push({
+        message: `${d.path} mentions ${d.text}, an end date listed in historical_dates that has now passed (${today}): update the text`,
+      });
+    } else if (d.lastDay < today && !listed.has(d.text)) {
       problems.push({
         message: `${d.path} mentions ${d.text}, which is before today (${today}): update the text, or list the date in historical_dates if it is meant to be in the past`,
       });
     }
   }
   const written = new Set(found.map((d) => d.text));
-  for (const h of listed) {
+  for (const h of [...listed, ...expiring]) {
     if (!written.has(h)) problems.push({ message: `historical_dates lists "${h}", which is not in the text` });
   }
   return problems;

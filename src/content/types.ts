@@ -187,7 +187,7 @@ export interface Task extends Verification {
   /** The first rule that certainly holds sets the priority (e.g. optional when not drafted). */
   priority_if?: { when: JsonLogicRule; priority: "critical" | "important" | "optional" }[];
   /** Dates in the text that are meant to be in the past (see common.schema.json). */
-  historical_dates?: string[];
+  historical_dates?: HistoricalDate[];
   /**
    * Amounts in the text change every year (owner decision 2026-12-13): the official page with the
    * current ones, as one of this task's sources (its id). Shown as "Current amounts: <link>".
@@ -200,7 +200,7 @@ export interface Task extends Verification {
 export interface ContentDocument extends Verification {
   id: string;
   /** Dates in the text that are meant to be in the past (see common.schema.json). */
-  historical_dates?: string[];
+  historical_dates?: HistoricalDate[];
   title: Localized;
   how_to_obtain: Localized;
   /** not_applicable: e.g. an Israeli-issued document; the fact then needs no source. */
@@ -221,3 +221,6 @@ export interface ContentBundle {
   tasks: ContentFile[];
   documents: ContentFile[];
 }
+
+/** A date in historical_dates: a past date as written, or an end date that validate warns about once passed. */
+export type HistoricalDate = string | { date: string; expires: true };

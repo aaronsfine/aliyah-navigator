@@ -106,7 +106,8 @@ and "Pushing" above. Every other rule in this file still applies.
 - **Dates that pass:** `npm run validate` warns about any date in the reader-facing text that is
   earlier than today. Update the text, or list the date in the item's `historical_dates` if it
   is meant to be in the past (a rule's start, a page's update date). Never list a date whose
-  passing makes the text wrong.
+  passing makes the text wrong, except as an end date (`{ date, expires: true }`), which validate still
+  warns about once it has passed (owner decision 2026-12-13).
 - **Spelling:** American English in everything the reader sees (content and app). Source titles
   and publisher names stay as the pages write them.
 - **Links:** run `npm run check-links` before marking anything `source_checked`. Never use a
