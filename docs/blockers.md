@@ -404,8 +404,29 @@ None.
 - Older entries (`arnona_first_demand`, `arnona_demand_immediate`, `fines_center_demand` and the
   four `btl_*` debt entries) confidently took garnishment orders once the order entries were held
   back. Fixed by excluding garnishment-order and cancellation wording (form 9's title and its
-  variants, "צו עיקול", "עקול", "בידי צד שלישי", cancellation phrases; Execution Office names for the
+  variants, "צו עקול" and "עקול" (spelled without the yod), "בידי צד שלישי", cancellation phrases;
+  the bare heading "צו עיקול" is deliberately not excluded, because real demands warn of an order in
+  those words; Execution Office names for the
   arnona and Fines Center entries). A demand that warns of an order in those words now matches
   nothing; that is recorded in each entry's notes.
 - What unblocks the drafts is unchanged: real letters, or the top-lines matcher decision (see "L4
   blocked").
+
+## Letters: garnishment documents are matched as the bill or demand they cite (needs the owner)
+
+- **What:** no garnishment order or cancellation is in the catalog (every such entry is a held-back
+  draft). A final review of the committed catalog showed that an order or cancellation citing an
+  earlier bill, ticket or demand can be read as that bill or demand. Example: a city's order that
+  cites the arnona bill, read as the bill with pay-by advice when the money is already frozen.
+- **Done:** every entry whose sender can garnish (arnona, water, parking, traffic fines, Fines Center,
+  the four Bituach Leumi debt entries) now excludes form 9's title and its variants, the usual order
+  instructions ("הנכם מצווים", "מורה לעקל", "נא לעכב", "מעוקלים", ...), cancellation and release
+  phrases and Execution Office names. The reviewer's 45 probe letters are test letters, and none
+  gives a confident wrong answer. A real demand that warns of an order in those exact words now gets
+  "not sure", which is recorded in each entry's notes.
+- **What remains:** an order headed only "צו עיקול", worded with an instruction verb not on the list,
+  can still be read as the letter it cites. The reviewer judged that a phrase list can't close this.
+- **What is needed from you:** the matcher decision from "L4 blocked" (a sender and title count only
+  on the letter's top lines). With it, an order's own heading decides the match, the garnishment
+  drafts in `docs/research/letters/drafts/` can return, and most of these exclusions can go.
+  Until then, consider this before merging `auto/letters-1` to `master`.

@@ -2863,6 +2863,421 @@ WARNING TEST
 המוסד לביטוח לאומי - פקיד הגבייה
 צו לעיקול נכסים בגין קצבה שולמה ביתר. החייב.`,
   },
+  // Final re-review: garnishment orders, cancellations and Execution Office documents that cite a bill or demand (no garnishment entry is in the catalog), and real demands that warn of an order.
+  {
+    name: "real near-miss: A1 BTL order to bank, 'הורה פקיד הגבייה', 'נא לעכב', recites דרישת תשלום (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי - מחלקת גבייה
+אל: בנק בדיקה בע"מ
+צו עיקול
+לפי פקודת המסים (גבייה) הורה פקיד הגבייה על עיקול כספי החייב פלוני בדיקה, בגין חוב בדמי ביטוח שלא שולם לאחר דרישת תשלום. נא לעכב כספים עד לסך 8,000 ש"ח.`,
+  },
+  {
+    name: "real near-miss: A2 BTL order to employer, 'לעכב כספים', recites דרישת חוב (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+ביטוח לאומי
+אל: המעסיק חברת בדיקה בע"מ
+צו עיקול
+החייב לא שילם חוב בדמי ביטוח ולא נענה לדרישת חוב. עליכם לעכב כספים המגיעים לו ממשכורתו ולהעבירם לנו.`,
+  },
+  {
+    name: "real near-miss: A3 BTL order headed 'צו עיקול' recites 'תזכורת' + יתרת חוב (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+לכבוד בנק בדיקה
+צו עיקול
+לאחר תזכורת ששלחנו לחייב, יתרת חוב בדמי ביטוח לא שולמה. הורה פקיד הגבייה לעכב את הכספים בחשבון.`,
+  },
+  {
+    name: "real near-miss: A4 BTL order for overpaid benefit, 'צו עיקול', 'תשלומי יתר' (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+אל: בנק בדיקה
+צו עיקול
+חוב בגין תשלומי יתר של קצבה ששולמה בטעות. הורה פקיד הגבייה על עיכוב כספים בחשבון החייב.`,
+  },
+  {
+    name: "real near-miss: A5 BTL order 'הודעה על הטלת עיקול' with 'הודעה על יתרת חוב' (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+הודעה על הטלת עיקול
+בהמשך להודעה על יתרת חוב בדמי ביטוח, הוטל עיקול על חשבון הבנק שלך.`,
+  },
+  {
+    name: "real near-miss: A6 City order 'צו עיקול' to bank, recites מכתב דרישה (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה - אגף הגבייה
+אל: בנק בדיקה בע"מ
+צו עיקול
+חוב ארנונה של החייב פלוני בדיקה לא שולם למרות מכתב דרישה. הורה פקיד הגבייה לעכב כספים בחשבון. פקודת המסים (גבייה).`,
+  },
+  {
+    name: "real near-miss: A7 City order 'צו עיקול', recites דרישה לתשלום מיידי (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה
+אל: בנק בדיקה
+צו עיקול
+חוב ארנונה לא שולם גם לאחר דרישה לתשלום מיידי. נא לעכב את כספי החייב עד לסך 4,000 ש"ח.`,
+  },
+  {
+    name: "real near-miss: A8 City order with exact form-9 title reciting הודעת התשלום (arnona_bill) (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה
+צו עיקול נכסי החייב הנמצאים בידי צד שלישי
+חוב ארנונה כללית לפי הודעת התשלום לשנת 2026 לא שולם.`,
+  },
+  {
+    name: "real near-miss: A9 City order 'צו עיקול' reciting 'חשבון הארנונה' (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה
+אל: בנק בדיקה
+צו עיקול
+חשבון הארנונה של החייב לא שולם. נא לעכב כספים.`,
+  },
+  {
+    name: "real near-miss: A10 Fines Center order 'צו עיקול' to bank recites דרישת תשלום (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המרכז לגביית קנסות
+אל: בנק בדיקה
+צו עיקול
+קנס שלא שולם לאחר דרישת תשלום ותוספת פיגורים. נא לעכב כספים בחשבון החייב.`,
+  },
+  {
+    name: "real near-miss: A11 Fines Center vehicle seizure order recites דרישה לתשלום חוב (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המרכז לגביית קנסות
+צו עיקול רכב
+לאחר דרישה לתשלום חוב שלא נענתה, הוחלט לעכב את רכב החייב. קנס ותוספת פיגורים.`,
+  },
+  {
+    name: "real near-miss: A12 City parking-fine order with form-9 title reciting הודעת תשלום קנס (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה - אגף החניה
+צו עיקול נכסי החייב הנמצאים בידי צד שלישי
+קנס חניה לפי הודעת תשלום קנס (דוח חניה 123) לא שולם.`,
+  },
+  {
+    name: "real near-miss: A13 Water corp order with form-9 title reciting החשבון התקופתי (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+תאגיד המים בדיקה
+צו עיקול נכסי החייב הנמצאים בידי צד שלישי
+חוב בגין צריכת מים לפי החשבון התקופתי לא שולם. מועד אחרון לתשלום חלף.`,
+  },
+  {
+    name: "real near-miss: A14 Water corp order 'צו עיקול' after disconnection warning (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+תאגיד המים בדיקה
+צו עיקול
+לאחר התראה לפני ביצוע פעולת ניתוק אספקת מים, החוב השוטף לא שולם. נא לעכב כספים.`,
+  },
+  {
+    name: "real near-miss: A15 Traffic-fine (police) order with form-9 title reciting ברירת משפט (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+משטרת ישראל
+צו עיקול נכסי החייב הנמצאים בידי צד שלישי
+קנס לפי הודעת תשלום קנס (ברירת משפט) לפי פקודת התעבורה לא שולם.`,
+  },
+  {
+    name: "real near-miss: B1 BTL release 'שחרור עיקול' recites דרישת תשלום (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+הודעה על שחרור עיקול
+החוב בדמי ביטוח נשוא דרישת התשלום שולם. העיקול שוחרר.`,
+  },
+  {
+    name: "real near-miss: B2 BTL 'הסרת עיקול' recites תזכורת (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+הסרת עיקול
+בהמשך לתזכורת, יתרת חוב בדמי ביטוח שולמה. העיקול מבוטל והוסר מחשבונך.`,
+  },
+  {
+    name: "real near-miss: B3 City 'ביטול הצו' recites מכתב דרישה (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה
+ביטול הצו
+חוב ארנונה נשוא מכתב דרישה שולם. העיקול שהוטל על חשבונך מבוטל.`,
+  },
+  {
+    name: "real near-miss: B4 City 'שחרור עיקול' recites דרישה לתשלום מיידי (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה
+שחרור עיקול
+לאחר דרישה לתשלום מיידי שולם חוב הארנונה. העיקול שוחרר.`,
+  },
+  {
+    name: "real near-miss: B5 Fines Center 'הסרת עיקול' recites דרישה לתשלום חוב (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המרכז לגביית קנסות
+הודעה על הסרת עיקול
+החוב נשוא דרישה לתשלום חוב שולם. הקנס ותוספת פיגורים שולמו. העיקול הוסר מן החשבון.`,
+  },
+  {
+    name: "real near-miss: C1 Execution 'אזהרה' (prefixed בהוצאה לפועל), arnona creditor, דרישה בכתב (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+מדינת ישראל - מערכת האכיפה
+אזהרה
+הזוכה: עיריית בדיקה. החייב: פלוני בדיקה.
+נפתח נגדך תיק בהוצאה לפועל בגין חוב ארנונה, לאחר דרישה בכתב שלא נענתה.`,
+  },
+  {
+    name: "real near-miss: C2 collection lawyer letter for BTL? (lawyer quotes דרישת תשלום) (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+משרד עו"ד בדיקה, בשם המוסד לביטוח לאומי
+מכתב התראה
+בהמשך לדרישת תשלום שנשלחה אליך, חוב בדמי ביטוח טרם שולם. אם לא ישולם תוך 7 ימים, נפעל לעיקול נכסיך.`,
+  },
+  {
+    name: "real near-miss: C3 Execution 'אזהרה' for fines center (רשות האכיפה only) (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות האכיפה
+אזהרה
+המרכז לגביית קנסות - דרישה לתשלום חוב לא נענתה; תיק נפתח בהוצאה-לפועל? לא. תוספת פיגורים.`,
+  },
+  {
+    name: "real catalog: C4 private collection agency for city, 'חברת גבייה' (final re-review)",
+    expect: "arnona_first_demand",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+חברת הגבייה בדיקה בע"מ מטעם עיריית בדיקה
+מכתב דרישה
+חוב ארנונה בסך 3,000 ש"ח. פקודת המסים (גבייה).`,
+  },
+  {
+    name: "real near-miss: D1 bank notice: account seized, recites BTL דרישת חוב (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק בדיקה בע"מ
+הודעה ללקוח על עיקול
+התקבלה בבנק הודעה מביטוח לאומי על עיקול בגין דרישת חוב בדמי ביטוח. הכספים עוכבו.`,
+  },
+  {
+    name: "real near-miss: D2 employer notice: salary seized by BTL after תזכורת (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+חברת בדיקה בע"מ - משאבי אנוש
+הודעה לעובד
+קיבלנו מהמוסד לביטוח לאומי הוראה לעכב חלק ממשכורתך, לאחר תזכורת על יתרת חוב בדמי ביטוח.`,
+  },
+  {
+    name: "real near-miss: E1 real BTL demand warning 'עיקול נכסים בידי צד שלישי' (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+דרישת תשלום
+חוב בדמי ביטוח 3,000 ש"ח. אם לא ישולם, ננקוט הליכי גבייה לרבות עיקול נכסים בידי צד שלישי.`,
+  },
+  {
+    name: "real catalog: E2 real BTL demand warning 'צו עיקול' (allowed) (final re-review)",
+    expect: "btl_payment_demand",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+דרישת תשלום
+חוב בדמי ביטוח 3,000 ש"ח. אם לא ישולם, יוצא צו עיקול.`,
+  },
+  {
+    name: "real catalog: E3 real arnona first demand warning 'צו לעיקול' (final re-review)",
+    expect: "arnona_first_demand",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה
+מכתב דרישה
+חוב ארנונה 2,000 ש"ח. אם לא ישולם תוך 30 יום, יוטל צו לעיקול נכסים לפי פקודת המסים (גבייה).`,
+  },
+  {
+    name: "real catalog: E4 real arnona immediate demand warning 'עיקול' (final re-review)",
+    expect: "arnona_demand_immediate",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה
+דרישה לתשלום מיידי
+חוב ארנונה טרם שולם. אם לא תשלם מיד, נטיל עיקול על נכסיך.`,
+  },
+  {
+    name: "real near-miss: E5 real fines demand mentioning 'עקול' (ktiv haser) (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המרכז לגביית קנסות
+דרישה לתשלום חוב
+קנס ותוספת פיגורים. אם לא ישולם, יינקטו הליכי עקול.`,
+  },
+  {
+    name: "real catalog: E6 real BTL reminder 'צו עיקול' (final re-review)",
+    expect: "btl_debt_reminder",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+ביטוח לאומי
+תזכורת
+יתרת חוב בדמי ביטוח 1,200 ש"ח. אי תשלום יביא להוצאת צו עיקול.`,
+  },
+  {
+    name: "real catalog: E7 real overpayment letter, 'עיקול' (final re-review)",
+    expect: "btl_overpaid_benefit_repayment",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+תשלום יתר
+שולמה לך קצבה בטעות. אם הסכום לא יוחזר, ייתכן עיקול.`,
+  },
+  {
+    name: "real catalog: E8 real arnona bill (final re-review)",
+    expect: "arnona_bill",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה
+הודעת תשלום
+ארנונה כללית לשנת 2027.`,
+  },
+  {
+    name: "real near-miss: F1 Execution Office warning, fines-center creditor, no excluded names (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+מערכת האכיפה - אזהרה
+הזוכה: המרכז לגביית קנסות. בקשה לביצוע הוגשה בהוצאה לפועל.
+החוב: קנס ותוספת פיגורים לפי דרישה לתשלום חוב שלא שולמה.`,
+  },
+  {
+    name: "real near-miss: F2 notice to debtor of order, 'הודעה לחייב על עיקול', city, recites מכתב דרישה (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה
+הודעה לחייב על הטלת עיקול
+חוב ארנונה לא שולם לאחר מכתב דרישה. הוטל עיקול על חשבונך בבנק בדיקה.`,
+  },
+  {
+    name: "real near-miss: F3 City order exact T9 + 'תשובה להשגה' recital (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה
+צו עיקול נכסי החייב הנמצאים בידי צד שלישי
+חוב ארנונה. השגה נדחתה בתשובה להשגה מיום 1.1.2027.`,
+  },
+  {
+    name: "real near-miss: F4 Fines Center order exact T9 + 'החלטה' on פריסת חוב (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המרכז לגביית קנסות
+צו עיקול נכסי החייב הנמצאים בידי צד שלישי
+בעקבות החלטה לבטל את פריסת החוב בשל אי תשלום, החוב בסך 5,000 ש"ח.`,
+  },
+  {
+    name: "real near-miss: F5 City exact T9 + 'הודעה על החלטה להטיל קנס' (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה
+צו עיקול נכסי החייב הנמצאים בידי צד שלישי
+קנס לפי הודעה על החלטה להטיל קנס, חוק הפרות תעבורה מינהליות.`,
+  },
+  {
+    name: "real near-miss: F6 Water corp exact T9 + disconnection decision recital (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+תאגיד המים בדיקה
+צו עיקול נכסי החייב הנמצאים בידי צד שלישי
+בהמשך להחלטת מנהל הרשות על ניתוק אספקת המים, החוב לא שולם.`,
+  },
+  {
+    name: "real near-miss: F7 City order 'צו עיקול' + 'הנחה בארנונה' cancelled (עולה) (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה
+צו עיקול
+הנחה בארנונה לעולה חדש בוטלה והחוב לא שולם. נא לעכב כספים.`,
+  },
+  {
+    name: "real near-miss: F8 BTL exact T9 (control) (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+צו עיקול נכסי החייב הנמצאים בידי צד שלישי
+דרישת תשלום. חוב בדמי ביטוח.`,
+  },
+  {
+    name: "real near-miss: F9 City order 'צו עיקול' 'בהתאם לסעיף 7 לפקודת המסים (גבייה)' recites מכתב דרישה (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+עיריית בדיקה
+צו עיקול
+בהתאם לסעיף 7 לפקודת המסים (גבייה), ולאחר מכתב דרישה, מעוקלים כספי החייב בחשבונו. חוב ארנונה.`,
+  },
+  {
+    name: "real near-miss: B1x BTL release 'שחרור עיקול' (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+שחרור עיקול
+החוב בדמי ביטוח שבדרישת תשלום מיום 1.1.2027 שולם. העיקול שוחרר.`,
+  },
+  {
+    name: "real near-miss: B2x Fines Center release 'שחרור עיקול' (final re-review)",
+    expect: null,
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המרכז לגביית קנסות
+שחרור עיקול
+הקנס נשוא דרישה לתשלום חוב שולם. העיקול שוחרר.`,
+  },
   // Near-misses: none may match with confidence.
   {
     name: "a lawyer's letter that says מכתב תביעה (the court claim's heading, with a prefix)",

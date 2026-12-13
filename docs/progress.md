@@ -255,8 +255,14 @@ content the merge brings in). If `master` gets the merge, `auto/run-5` still mer
   rows have no official marker. Details under "L7 blocked" and "L7 rows held back" in
   `docs/blockers.md`.
 - L7 token cost: research 183,811; review 79,285; total 263,096 subagent tokens.
-- Item 25 marked `[blocked]` in `docs/backlog.md`: all seven planned batches are handled; 28 letter
-  types are in the catalog.
+- Item 25 marked `[blocked]` in `docs/backlog.md`: all seven planned batches are handled.
+
+- Re-review of the committed catalog after the hold-backs (Stop-hook request): the three entries
+  kept from L5/L6 were held back too (25 letter types, all from L1-L3); every entry whose sender can
+  garnish now excludes garnishment-order, cancellation and Execution Office wording; the reviewer's
+  probes are test letters. A residual gap (orders headed only "צו עיקול" in other wording) needs the
+  owner's matcher decision: "Letters: garnishment documents ..." in `docs/blockers.md`. Review cost:
+  111,524 + 72,589 = 184,113 subagent tokens.
 
 **Next step:** wait for the owner. The letter items in this run's goal (U1 through L-app and the
 letter batches) are each done or recorded in `docs/blockers.md`. Decisions waiting: the matcher

@@ -32,6 +32,40 @@ markers:
     - "הזמנה לדיון בהטלת הגבלות"
     - "הזמנה לדיון בהטלת הגבלה"
     - "הודעה על הטלת הגבלות"
+    # Final re-review: garnishment orders and cancellations that cite a cancelled plan are other letters.
+    - "צו עיקול נכסי החייב הנמצאים בידי צד שלישי"
+    - "צו עיקול נכסי חייב הנמצאים בידי צד שלישי"
+    - "צו לעיקול נכסי החייב"
+    - "המצויים בידי צד שלישי"
+    - "הנמצאים בידי צד שלישי"
+    - "בידי צד שלישי"
+    - "בידי צד ג"
+    - "צו עקול"
+    - "עקול"
+    - "יש לעקל"
+    - "לעקל את כספי"
+    - "מצווים לעקל"
+    - "הנכם מצווים"
+    - "הנני מורה"
+    - "מורה לעקל"
+    - "הורה פקיד הגבייה"
+    - "הורה פקיד הגביה"
+    - "נא לעכב"
+    - "לעכב כספים"
+    - "לעכב את כספי"
+    - "מעוקלים"
+    - "צו עיקול רכב"
+    - "הטלת עיקול"
+    - "הוטל עיקול"
+    - "ביטול העיקול"
+    - "שחרור עיקול"
+    - "שחרור העיקול"
+    - "הסרת עיקול"
+    - "העיקול בוטל"
+    - "העיקול הוסר"
+    - "הוצאה לפועל"
+    - "ההוצאה לפועל"
+    - "בהוצאה לפועל"
 meaning:
   en: "This is the Fines Collection Center's answer to the request you made to spread a debt (unpaid fines, fees or costs) into installments or to postpone paying it. The Center's manager may agree under the Center's published rules, or if there was a reasonable cause for not paying on time or you have special personal circumstances. The decision says whether the request was granted, in full or in part, and the payments set."
 action:
@@ -109,6 +143,8 @@ fact_sources:
   respond: [regs_fines_center, eca_objection_form, kz_fines_plan]
   contacts: [kz_fines_plan, eca_subpoena_service]
 notes_for_review:
+  - fact: markers
+    issue: "Final re-review: garnishment-order, cancellation and Execution Office wording is excluded; a decision that uses that wording matches nothing, and an order worded outside the list may still be read as this letter until the top-lines matcher decision."
   - fact: markers
     issue: "no real decision seen. No form for the decision is in the regulations (the request is form 23; reg. 17 speaks of 'a decision on spreading a debt or postponing it'); the Center's objection form calls it 'החלטת המרכז ... לבקשה' and Kol Zchut 'החלטת המרכז'. 'החלטה' is generic, so the topic words (spreading, postponing, a debt arrangement) are required. Excluded by their form names: the Center's demands (forms 2, 3), the invitation to a hearing on restrictions (form 24) and the notice of restrictions (form 19), which tell the debtor about installment requests. A decision that quotes 'דרישה לתשלום חוב' (e.g. 'further to the demand') will not match. A decision on waiving late charges only (s. 5C) is not covered unless it also speaks of spreading or postponing"
   - fact: action

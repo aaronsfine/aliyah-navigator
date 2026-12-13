@@ -13,7 +13,7 @@ markers:
   supporting: ["תקופת החיוב", "המועד האחרון לתשלום", "מועד אחרון לתשלום", "קריאת מד", "בירור החשבון", "הרשות הממשלתית למים ולביוב"]
   # A combined city bill with arnona is left to the reader (the arnona bill excludes water use);
   # the disconnection warning and decision, and the answer to a bill review, are other letters.
-  exclude: ["ארנונה", "הארנונה", "ארנונה כללית", "התראה לפני ביצוע פעולת ניתוק אספקת מים", "בקשה למנהל הרשות", "החלטת מנהל הרשות", "החליט מנהל הרשות", "תוצאות הבירור", "התראה אחרונה לפני", "הודעת חיוב מעודכנת", "עדכון מספר הנפשות", "תשובה לפנייתך", "תשובה לבקשתך"]
+  exclude: ["ארנונה", "הארנונה", "ארנונה כללית", "התראה לפני ביצוע פעולת ניתוק אספקת מים", "בקשה למנהל הרשות", "החלטת מנהל הרשות", "החליט מנהל הרשות", "תוצאות הבירור", "התראה אחרונה לפני", "הודעת חיוב מעודכנת", "עדכון מספר הנפשות", "תשובה לפנייתך", "תשובה לבקשתך", "צו עיקול נכסי החייב הנמצאים בידי צד שלישי", "צו עיקול נכסי חייב הנמצאים בידי צד שלישי", "צו לעיקול נכסי החייב", "המצויים בידי צד שלישי", "הנמצאים בידי צד שלישי", "בידי צד שלישי", "בידי צד ג", "צו עקול", "עקול", "יש לעקל", "לעקל את כספי", "מצווים לעקל", "הנכם מצווים", "הנני מורה", "מורה לעקל", "הורה פקיד הגבייה", "הורה פקיד הגביה", "נא לעכב", "לעכב כספים", "לעכב את כספי", "מעוקלים", "מעוקלים כספי", "צו עיקול רכב", "הודעה לחייב על הטלת עיקול", "הטלת עיקול", "הוטל עיקול", "צו לביטול העיקול", "צו לביטול עיקול", "צו ביטול עיקול", "הוראת ביטול עיקול", "ביטול העיקול", "ביטול צו העיקול", "ביטול צו עיקול", "בוטל העיקול", "העיקול בוטל", "העיקול הוסר", "העיקול מבוטל", "ביטול הצו", "שחרור עיקול", "שחרור העיקול", "העיקול שוחרר", "הסרת עיקול", "הסרת העיקול", "לשכת ההוצאה לפועל", "לשכת הוצאה לפועל", "הוצאה לפועל", "ההוצאה לפועל", "בהוצאה לפועל", "רשות האכיפה והגבייה", "רשות האכיפה והגביה", "הוצל\"פ", "מערכת האכיפה"]
 meaning:
   en: "This is your regular water bill from the local water company (a water and sewage corporation). It charges for the water used in your home, measured by the water meter, and for sewage services, for one billing period of one or two months. The bill sums up your name, the address, the period, how much water you used, the amount to pay and the last date to pay, and any unpaid balance. Water prices are set by the national Water Authority, not by the company."
 action:
@@ -91,6 +91,8 @@ fact_sources:
   respond: [rules_water_service, mei_carmel_review]
   contacts: [rules_water_service, mei_carmel_policy]
 notes_for_review:
+  - fact: markers
+    issue: "Final re-review: garnishment-order, cancellation and Execution Office wording is excluded (no garnishment entry is in the catalog); a letter of this type that uses that wording matches nothing, and an order worded outside the list may still be read as this letter until the top-lines matcher decision."
   - fact: markers
     issue: "Excludes for other water-company letters (L2 review) are phrases: 'התראה אחרונה לפני', 'הודעת חיוב מעודכנת', 'עדכון מספר הנפשות', 'תשובה לפנייתך', 'תשובה לבקשתך'. The service rules (rule 39) require the bill itself to print the household count and a warning about collection steps, so single words from those lines must not be excluded. A bill that words its collection warning like a collection letter may still not match; check against real bills."
   - fact: deadline
