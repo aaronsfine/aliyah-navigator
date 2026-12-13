@@ -5,9 +5,9 @@
 id: moia_business_support
 title: { en: "Get business counseling for olim from the Ministry of Aliyah (optional)" }
 category: work
-summary: { en: "The Ministry of Aliyah and Integration's business entrepreneurship division helps olim who want to open a business or grow one they already have: business counseling, help with a business plan, courses and workshops, and information about loans on special terms. The help is given through business centers for olim (Maalot) that the ministry funds." }
+summary: { en: "The Ministry of Aliyah and Integration has offered help to olim who want to open a business or grow one they already have: business counseling, help with a business plan, courses and workshops, and information about loans on special terms. It has been given through business centers for olim (Maalot) that the ministry funds. Sources disagree on whether all of it is still offered, so check with the ministry which centers still give it before you count on it." }
 steps:
-  - { en: "Contact the Ministry of Aliyah's business information line or a Maalot business center for olim near you. Your Ministry of Aliyah absorption counselor can also refer you." }
+  - { en: "Contact the Ministry of Aliyah's business information line or a Maalot business center for olim near you, and ask whether the help is still given where you live. Your Ministry of Aliyah absorption counselor can also refer you." }
   - { en: "A business counselor looks at your business idea with you first. The counselor can then go with you from the idea to opening: preparing a business plan, estimating how much money you need to start, and weighing the risks." }
   - { en: "If you already run a business, ask for counseling to strengthen and grow it." }
   - { en: "Ask about courses and workshops on opening, running and financing a business in Israel, and about loans on special terms for olim businesses." }
@@ -26,7 +26,7 @@ requires: []
 documents: []
 where:
   office: { en: "A Maalot business center for olim (funded by the Ministry of Aliyah and Integration), or the ministry's business information line" }
-cost: { en: "Counseling is free for olim; courses are subsidized." }
+cost: { en: "Nefesh B'Nefesh says counseling is free for olim and courses are subsidized; ask the center what it charges now." }
 notes_if:
   - when: true
     text: { en: "Kol Zchut removed its page on business counseling for olim at the Netanya and Holon entrepreneurship centers in April 2026, saying those rights had ended; other sources still describe the ministry's business help. Check with the Ministry of Aliyah which centers give it now." }

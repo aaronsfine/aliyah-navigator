@@ -76,6 +76,9 @@ one task and one document; Q1 added `work_license_general`; R1 added five health
 | `tax_open_business_file` | Register your business with VAT and income tax (osek patur / osek murshe) | Self-employed olim, before the first business activity | tax: tax_open_business_file | gov_tax, kol_zchut, nbn | unverified: the 2026 osek patur cap, the yearly turnover declaration and the channel are Kol Zchut only; no cost source | work_situation |
 | `tax_annual_return_self_employed` | File your annual tax return and claim oleh points | Self-employed olim (and others who must file) | tax: tax_annual_return_self_employed | knesset, kol_zchut, nbn | unverified: claiming points through the return is Kol Zchut only; form numbers TODO | work_situation |
 | `btl_report_not_working` | Report "not working" to Bituach Leumi when your exemption ends | Residents 18+ with no work and no income, after month 6 (month 12 for national insurance); a non-working married woman of an insured resident may be exempt | bituach-leumi: btl_report_not_working | btl, kol_zchut, nbn | unverified: the spouse exemption rests on Kol Zchut + BTL English only; the month-6 timing is NBN only | work_situation, birth_year, sex, marital_status |
+| `tax_coordination` | Coordinate your income tax if you have more than one job or income | Olim, EO and KC who are employees (shows to every employee: no question on a second job or income) | h2/employee-rights.md | gov_finance, kol_zchut, btl, nbn | unverified (H2 draft): a "whenever" step for every employee (owner question 1); procedure, cost and online exclusions Kol Zchut only; approval time conflict (TAX-5); Tax Authority page unfetchable | aliyah_basis, work_situation |
+| `tax_us_return_and_fbar` | Keep filing your US tax return and FBAR each year | Olim, EO and KC who are US citizens or US tax residents | h2/us-tax.md | irs, fincen, us_congress, us_embassy, nbn | unverified (H2 draft): yearly step shown once (owner question 4); FBAR due date regulation vs statute (USTAX-1); FBAR extension condition (USTAX-2); Israel relief IRS only; no filing-duty statute read | aliyah_basis, us_person |
+| `tax_foreign_income_exemption_end` | Plan for the end of your 10-year exemption on income from abroad | Olim, EO and KC with income or assets abroad (KC only as veteran returning residents) | h2/investments-abroad.md | knesset, kol_zchut, nbn | unverified (H2 draft): the gain split after 10 years is law text only; the planning window is our reading; KC coverage unclear; *8115 Kol Zchut only | aliyah_basis, has_foreign_income_or_assets, us_person |
 | `btl_us_social_security_exemption` | Claim the Bituach Leumi exemption for olim paying US social security | Olim from the US, within 5 years of status, who pay US social security on their work income | bituach-leumi: btl_us_social_security_exemption | knesset, kol_zchut | unverified: steps, where to apply and the health-contribution part are Kol Zchut only; no BTL page on the 2026 rule | us_person, work_situation |
 
 ### housing
@@ -160,6 +163,9 @@ one task and one document; Q1 added `work_license_general`; R1 added five health
 | `work_license_tax_adviser` | Get licensed as a tax adviser | Olim who choose tax adviser | r2/tax-adviser.md | knesset, gov_finance, gov_tax, gov_aliyah | unverified (R2 draft): placement window; single publisher for the conditions; exams and council contact unknown (gov.il 403) | regulated_profession |
 | `work_license_investment_adviser` | Get an Israel Securities Authority license (investment advice, marketing, portfolio management) | Olim who choose investment adviser | r2/investment-adviser.md | knesset, gov_finance, gov_isa, gov_aliyah | unverified (R2 draft): placement window; fees and address one publisher; ISA pages behind a bot check | regulated_profession |
 | `work_license_dietitian` | Get an Israeli dietitian-nutritionist certificate | Olim who choose dietitian | r2/dietitian.md | knesset, gov_health, gov_aliyah, nbn | unverified (R2 draft): placement window; NBN-only steps; fees one publisher | regulated_profession |
+| `work_employee_rights_check` | Check your notice of job terms, payslip and minimum wage | Olim, EO and KC who are employees, with each new job | h2/employee-rights.md | knesset, gov_finance, gov_labor, kol_zchut, btl, nbn | unverified (H2 draft): a "whenever" step; complaint route Kol Zchut only; minimum wage changes each April (owner question 2); notice-as-contract conflict (WORK-32); compensation cap not current | aliyah_basis, work_situation, birth_year |
+| `btl_unemployment_benefit` | If you lose your job: register with the Employment Service and claim unemployment benefit | Olim, EO and KC aged 18-66 who are employees or not working, when they stop working as employees | h2/unemployment.md | knesset, btl, gov_taasuka, kol_zchut, nbn | unverified (H2 draft): no olim rule found (our reading of an absence); days table BTL only; registration deadline by months Kol Zchut only; academic track NBN only; foreign-employer work not asked (owner question 3) | aliyah_basis, work_situation, birth_year, has_foreign_degree |
+| `moia_business_support` | Get business counseling for olim from the Ministry of Aliyah (optional) | Self-employed olim, EO and KC within 10 years of arrival | h2/business-help.md | gov_aliyah, kol_zchut, nbn | unverified (H2 draft): whether the help still runs (MOIA-9, owner question 7); cost NBN only; loan terms and current centers unknown (gov.il Maalot page 403) | aliyah_basis, work_situation |
 
 ### family
 
@@ -276,8 +282,8 @@ No tasks and no years-abroad question. Recorded differences, from the notes:
 | `health_choose_fund` | health | Informational; folded into `health_register_fund` as a note. |
 | `health_switch_fund` | health | Informational, not a first-year step; the 14-day correction is NBN only. Low priority. |
 | `moia_crisis_grant` | aliyah-ministry | Sensitive, decided case by case by MoIA staff, no questionnaire trigger; low priority. |
-| `moia_business_support` | aliyah-ministry | Kol Zchut says the MoIA business-consulting rights ended (April 2026); NBN disagrees. The notes say not to publish without an official source. |
-| `btl_unemployment_eligibility` | bituach-leumi | Informational: no olim-specific rule, relevant only after a job loss. Folded as a note into `moia_dmei_kiyum` and `btl_income_support_after_first_year`. |
+| `moia_business_support` | aliyah-ministry | Kol Zchut says the MoIA business-consulting rights ended (April 2026); NBN disagrees. The notes say not to publish without an official source. Built in H2 as an unverified draft with the doubt shown (h2/business-help.md; owner question 7). |
+| `btl_unemployment_eligibility` | bituach-leumi | Informational: no olim-specific rule, relevant only after a job loss. Folded as a note into `moia_dmei_kiyum` and `btl_income_support_after_first_year`. Replaced in H2 by `btl_unemployment_benefit` (h2/unemployment.md); the income-support note now points to it. |
 | `btl_disability_olim` | bituach-leumi | Low priority, every fact single source, and it would need a sensitive health question. |
 | `btl_notify_travel_abroad` | bituach-leumi | General reminder, not olim-specific; the 1-month rule is NBN advice. Folded as notes into `moia_sal_klita`, `btl_child_allowance_check`, `btl_special_old_age_benefit`. |
 | `btl_birth_grant_after_aliyah` | bituach-leumi | Not olim-specific; paid automatically for births in Israel; would need a pregnancy question. |
@@ -312,8 +318,13 @@ No tasks and no years-abroad question. Recorded differences, from the notes:
 | housing-municipal.md | 8 | 5 | 0 | 1 | 2 | (future-work section) |
 | banking.md | 6 | 4 | 0 | 1 | 1 | (future-work section) |
 | work.md | 12 | 12 | 0 | 0 | 0 | (future-work section) |
+| h2/employee-rights.md (H2) | 2 | 2 | 0 | 0 | 0 | none |
+| h2/unemployment.md (H2) | 1 | 1 (replaces the folded `btl_unemployment_eligibility`) | 0 | 0 | 0 | none |
+| h2/us-tax.md (H2) | 1 | 1 | 0 | 0 | 0 | none |
+| h2/business-help.md (H2) | 1 | 1 (the dropped `moia_business_support`, built as an unverified draft) | 0 | 0 | 0 | none |
+| h2/investments-abroad.md (H2) | 1 | 1 | 0 | 0 | 0 | none |
 
-Tasks per category and expected verification:
+Tasks per category and expected verification (C1 counts; later batches, such as H1 and H2, are in the area tables above):
 
 | Category | Tasks | source_checked | unverified |
 |---|---|---|---|

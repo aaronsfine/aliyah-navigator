@@ -1775,6 +1775,236 @@ aliyah application (five titles tried, all absent); no gov.il page on the aliyah
   organization, en; last updated: 2026-09-17; fetched: 2026-12-12  
   Used by: `apply_for_aliyah`
 
+### Added in H2 (2026-12-13)
+
+Sources added by the H2 research (employee rights and tax coordination, unemployment benefit, US
+tax filing and the FBAR, the Ministry of Aliyah's business help, the end of the 10-year exemption on
+income from abroad; notes in `docs/research/h2/`). Not yet merged into the per-publisher lists.
+Sources already listed above are not repeated. The four eCFR regulation pages are blocked to the
+link checker (bot challenge) and the two US Embassy pages return 403 to it; all six were read (see
+"Unreadable in H2").
+
+- **חוק הודעה לעובד ולמועמד לעבודה (תנאי עבודה והליכי מיון וקבלה לעבודה), התשס״ב–2002** (`knesset`)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%95%D7%93%D7%A2%D7%94_%D7%9C%D7%A2%D7%95%D7%91%D7%93_%D7%95%D7%9C%D7%9E%D7%95%D7%A2%D7%9E%D7%93_%D7%9C%D7%A2%D7%91%D7%95%D7%93%D7%94_(%D7%AA%D7%A0%D7%90%D7%99_%D7%A2%D7%91%D7%95%D7%93%D7%94_%D7%95%D7%94%D7%9C%D7%99%D7%9B%D7%99_%D7%9E%D7%99%D7%95%D7%9F_%D7%95%D7%A7%D7%91%D7%9C%D7%94_%D7%9C%D7%A2%D7%91%D7%95%D7%93%D7%94)>  
+  law, he; last updated: 2025-11-17; fetched: 2026-12-13  
+  Used by: `work_employee_rights_check`
+- **חוק הגנת השכר, התשי״ח–1958 (s.1, s.9, s.24 and the schedule)** (`knesset`)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%92%D7%A0%D7%AA_%D7%94%D7%A9%D7%9B%D7%A8>  
+  law, he; last updated: 2025-12-04; fetched: 2026-12-13  
+  Used by: `work_employee_rights_check`
+- **חוק שכר מינימום, התשמ״ז–1987 (ss.2-3)** (`knesset`)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A9%D7%9B%D7%A8_%D7%9E%D7%99%D7%A0%D7%99%D7%9E%D7%95%D7%9D>  
+  law, he; last updated: 2026-08-26; fetched: 2026-12-13  
+  Used by: `work_employee_rights_check`
+- **תקנות מס הכנסה (ניכוי ממשכורת ומשכר עבודה), התשנ״ג–1993 (regs. 2 and 5)** (`gov_finance`)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_(%D7%A0%D7%99%D7%9B%D7%95%D7%99_%D7%9E%D7%9E%D7%A9%D7%9B%D7%95%D7%A8%D7%AA_%D7%95%D7%9E%D7%A9%D7%9B%D7%A8_%D7%A2%D7%91%D7%95%D7%93%D7%94)>  
+  law, he; last updated: 2026-02-16; fetched: 2026-12-13  
+  Used by: `work_employee_rights_check`, `tax_coordination`
+- **דוגמה לנוסח הודעה לעובד (תנאי עבודה)** (`gov_labor`)  
+  <https://www.gov.il/BlobFolder/generalpage/work-rights-working-conditions-notification/he/workers-rights_admission-to-work_work-rights-working-conditions-notification_Hodaa-Pirot.pdf>  
+  official, he; last updated: none shown; fetched: 2026-12-13  
+  Used by: `work_employee_rights_check`
+- **הודעה על תנאי העבודה** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%95%D7%93%D7%A2%D7%94_%D7%A2%D7%9C_%D7%AA%D7%A0%D7%90%D7%99_%D7%94%D7%A2%D7%91%D7%95%D7%93%D7%94>  
+  kol_zchut, he; last updated: 2025-12-09; fetched: 2026-12-13  
+  Used by: `work_employee_rights_check`
+- **תלוש שכר** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%AA%D7%9C%D7%95%D7%A9_%D7%A9%D7%9B%D7%A8>  
+  kol_zchut, he; last updated: 2026-01-11; fetched: 2026-12-13  
+  Used by: `work_employee_rights_check`
+- **שכר מינימום** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%A9%D7%9B%D7%A8_%D7%9E%D7%99%D7%A0%D7%99%D7%9E%D7%95%D7%9D>  
+  kol_zchut, he; last updated: 2026-11-30; fetched: 2026-12-13  
+  Used by: `work_employee_rights_check`
+- **טופס 101** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%98%D7%95%D7%A4%D7%A1_101>  
+  kol_zchut, he; last updated: 2026-02-12; fetched: 2026-12-13  
+  Used by: `work_employee_rights_check`, `tax_coordination`
+- **שכר מינימום (Bituach Leumi general data)** (`btl`)  
+  <https://www.btl.gov.il/Mediniyut/GeneralData/Pages/%D7%A9%D7%9B%D7%A8%20%D7%9E%D7%99%D7%A0%D7%99%D7%9E%D7%95%D7%9D.aspx>  
+  official, he; last updated: none shown; fetched: 2026-12-13  
+  Used by: `work_employee_rights_check`
+- **תיאום מס הכנסה** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%AA%D7%99%D7%90%D7%95%D7%9D_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94>  
+  kol_zchut, he; last updated: 2026-08-17; fetched: 2026-12-13  
+  Used by: `tax_coordination`
+- **מתי עליך לבצע תיאום דמי ביטוח?** (`btl`)  
+  <https://www.btl.gov.il/Insurance/Teum/Pages/mizakay.aspx>  
+  official, he; last updated: none shown; fetched: 2026-12-13  
+  Used by: `tax_coordination`
+- **Tium Mas (Coordination of Income Tax)** (`nbn`)  
+  <https://www.nbn.org.il/life-in-israel/employment/employee-rights-and-benefits/tium-mas-coordination-of-income-tax/>  
+  organization, en; last updated: 2023-08-09; fetched: 2026-12-13  
+  Used by: `tax_coordination`
+- **איך מגישים תביעה? - אבטלה** (`btl`)  
+  <https://www.btl.gov.il/benefits/Unemployment/Pages/submit.aspx>  
+  official, he; last updated: none shown; fetched: 2026-12-13  
+  Used by: `btl_unemployment_benefit`
+- **סיבות להפסקת עבודה והשפעתן על דמי האבטלה** (`btl`)  
+  <https://www.btl.gov.il/benefits/Unemployment/Pages/nesibothafsakatavoda.aspx>  
+  official, he; last updated: none shown; fetched: 2026-12-13  
+  Used by: `btl_unemployment_benefit`
+- **כמה זמן אפשר לקבל דמי אבטלה?** (`btl`)  
+  <https://www.btl.gov.il/benefits/Unemployment/Pages/tkufat_zakaut.aspx>  
+  official, he; last updated: none shown; fetched: 2026-12-13  
+  Used by: `btl_unemployment_benefit`
+- **חודשים נוספים שיכולים להיכלל בתקופת האכשרה** (`btl`)  
+  <https://www.btl.gov.il/benefits/Unemployment/Pages/DaysHaxhsharaAvt.aspx>  
+  official, he; last updated: none shown; fetched: 2026-12-13  
+  Used by: `btl_unemployment_benefit`
+- **הגשת תביעה לדמי אבטלה** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%92%D7%A9%D7%AA_%D7%AA%D7%91%D7%99%D7%A2%D7%94_%D7%9C%D7%93%D7%9E%D7%99_%D7%90%D7%91%D7%98%D7%9C%D7%94>  
+  kol_zchut, he; last updated: 2026-09-10; fetched: 2026-12-13  
+  Used by: `btl_unemployment_benefit`
+- **רישום ראשוני ללשכת התעסוקה באופן מקוון (באינטרנט)** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99_%D7%9C%D7%9C%D7%A9%D7%9B%D7%AA_%D7%94%D7%AA%D7%A2%D7%A1%D7%95%D7%A7%D7%94_%D7%91%D7%90%D7%95%D7%A4%D7%9F_%D7%9E%D7%A7%D7%95%D7%95%D7%9F_%28%D7%91%D7%90%D7%99%D7%A0%D7%98%D7%A8%D7%A0%D7%98%29>  
+  kol_zchut, he; last updated: 2026-10-06; fetched: 2026-12-13  
+  Used by: `btl_unemployment_benefit`
+- **התייצבות בשירות התעסוקה** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%AA%D7%99%D7%99%D7%A6%D7%91%D7%95%D7%AA_%D7%91%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%94%D7%AA%D7%A2%D7%A1%D7%95%D7%A7%D7%94>  
+  kol_zchut, he; last updated: 2026-09-14; fetched: 2026-12-13  
+  Used by: `btl_unemployment_benefit`
+- **דמי אבטלה לעובדים עצמאים** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%93%D7%9E%D7%99_%D7%90%D7%91%D7%98%D7%9C%D7%94_%D7%9C%D7%A2%D7%95%D7%91%D7%93%D7%99%D7%9D_%D7%A2%D7%A6%D7%9E%D7%90%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2025-12-02; fetched: 2026-12-13  
+  Used by: `btl_unemployment_benefit`
+- **מדריך רישום לשירות התעסוקה** (`gov_taasuka`)  
+  <https://www.taasuka.gov.il/applicants/registertolishkaguide/>  
+  official, he; last updated: 2026-03-08; fetched: 2026-12-13  
+  Used by: `btl_unemployment_benefit`
+- **מידע לתובע דמי אבטלה** (`gov_taasuka`)  
+  <https://www.taasuka.gov.il/applicants/dmeiavtala1/>  
+  official, he; last updated: none shown; fetched: 2026-12-13  
+  Used by: `btl_unemployment_benefit`
+- **תהליך התייצבות בשירות התעסוקה והתנהלות בעת העדרות - לתובעי אבטלה** (`gov_taasuka`)  
+  <https://www.taasuka.gov.il/applicants/avtalappearance/>  
+  official, he; last updated: none shown; fetched: 2026-12-13  
+  Used by: `btl_unemployment_benefit`
+- **חדש! מסלול שירות דיגיטלי של שירות התעסוקה** (`gov_taasuka`)  
+  <https://www.taasuka.gov.il/applicants/digital_service/>  
+  official, he; last updated: none shown; fetched: 2026-12-13  
+  Used by: `btl_unemployment_benefit`
+- **U.S. citizens and resident aliens abroad** (`irs`)  
+  <https://www.irs.gov/individuals/international-taxpayers/us-citizens-and-resident-aliens-abroad>  
+  official, en; last updated: 2026-10-20; fetched: 2026-12-13  
+  Used by: `tax_us_return_and_fbar`
+- **U.S. citizens and residents abroad – Filing requirements** (`irs`)  
+  <https://www.irs.gov/individuals/international-taxpayers/us-citizens-and-resident-aliens-abroad-filing-requirements>  
+  official, en; last updated: 2026-09-28; fetched: 2026-12-13  
+  Used by: `tax_us_return_and_fbar`
+- **U.S. citizens and resident aliens abroad – Automatic 2-month extension of time to file** (`irs`)  
+  <https://www.irs.gov/individuals/international-taxpayers/us-citizens-and-resident-aliens-abroad-automatic-2-month-extension-of-time-to-file>  
+  official, en; last updated: 2026-02-07; fetched: 2026-12-13  
+  Used by: `tax_us_return_and_fbar`
+- **Publication 54 (12/2025), Tax Guide for U.S. Citizens and Resident Aliens Abroad** (`irs`)  
+  <https://www.irs.gov/publications/p54>  
+  official, en; last updated: 2026-04-30; fetched: 2026-12-13  
+  Used by: `tax_us_return_and_fbar`
+- **Report of Foreign Bank and Financial Accounts (FBAR)** (`irs`)  
+  <https://www.irs.gov/businesses/small-businesses-self-employed/report-of-foreign-bank-and-financial-accounts-fbar>  
+  official, en; last updated: 2026-07-30; fetched: 2026-12-13  
+  Used by: `tax_us_return_and_fbar`
+- **Comparison of Form 8938 and FBAR requirements** (`irs`)  
+  <https://www.irs.gov/businesses/comparison-of-form-8938-and-fbar-requirements>  
+  official, en; last updated: 2026-09-19; fetched: 2026-12-13  
+  Used by: `tax_us_return_and_fbar`
+- **Do I need to file Form 8938, Statement of Specified Foreign Financial Assets?** (`irs`)  
+  <https://www.irs.gov/businesses/corporations/do-i-need-to-file-form-8938-statement-of-specified-foreign-financial-assets>  
+  official, en; last updated: 2026-09-20; fetched: 2026-12-13  
+  Used by: `tax_us_return_and_fbar`
+- **Foreign earned income exclusion** (`irs`)  
+  <https://www.irs.gov/individuals/international-taxpayers/foreign-earned-income-exclusion>  
+  official, en; last updated: 2026-06-12; fetched: 2026-12-13  
+  Used by: `tax_us_return_and_fbar`
+- **Foreign Tax Credit** (`irs`)  
+  <https://www.irs.gov/individuals/international-taxpayers/foreign-tax-credit>  
+  official, en; last updated: 2026-07-09; fetched: 2026-12-13  
+  Used by: `tax_us_return_and_fbar`
+- **IRS announces new relief for eligible taxpayers affected by ongoing events in Israel (IR-2026-116)** (`irs`)  
+  <https://www.irs.gov/newsroom/irs-announces-new-relief-for-eligible-taxpayers-affected-by-ongoing-events-in-israel-due-dates-for-eligible-returns-and-payments-may-be-postponed-to-sept-30-2027-additional-relief-may-be-available>  
+  official, en; last updated: 2026-09-30; fetched: 2026-12-13  
+  Used by: `tax_us_return_and_fbar`
+- **Notice 2026-63, Relief for Taxpayers Affected by the 2025-2026 Terroristic Action in the State of Israel** (`irs`)  
+  <https://www.irs.gov/pub/irs-drop/n-26-63.pdf>  
+  official, en; last updated: none shown; fetched: 2026-12-13  
+  Used by: `tax_us_return_and_fbar`
+- **26 CFR 1.6081-5, Extensions of time in the case of certain partnerships, corporations and U.S. citizens and residents** (`irs`)  
+  <https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/section-1.6081-5>  
+  law, en; last updated: 2020-01-30; fetched: 2026-12-13  
+  Used by: `tax_us_return_and_fbar`
+- **26 CFR 1.6038D-2, Requirement to report specified foreign financial assets** (`irs`)  
+  <https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/section-1.6038D-2>  
+  law, en; last updated: 2016-12-30; fetched: 2026-12-13  
+  Used by: `tax_us_return_and_fbar`
+- **31 CFR 1010.350, Reports of foreign financial accounts** (`fincen`)  
+  <https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1010/subpart-C/section-1010.350>  
+  law, en; last updated: 2016-12-23; fetched: 2026-12-13  
+  Used by: `tax_us_return_and_fbar`
+- **31 CFR 1010.306, Filing of reports** (`fincen`)  
+  <https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1010/subpart-C/section-1010.306>  
+  law, en; last updated: 2016-12-23; fetched: 2026-12-13  
+  Used by: `tax_us_return_and_fbar`
+- **Public Law 114-41 (Surface Transportation and Veterans Health Care Choice Improvement Act of 2015), sec. 2006(b)(11)** (`us_congress`)  
+  <https://www.congress.gov/114/plaws/publ41/PLAW-114publ41.htm>  
+  law, en; last updated: 2015-07-31; fetched: 2026-12-13  
+  Used by: `tax_us_return_and_fbar`
+- **Report Foreign Bank and Financial Accounts** (`fincen`)  
+  <https://www.fincen.gov/report-foreign-bank-and-financial-accounts>  
+  official, en; last updated: none shown; fetched: 2026-12-13  
+  Used by: `tax_us_return_and_fbar`
+- **Report of Foreign Bank and Financial Accounts (FBAR) Due Date** (`fincen`)  
+  <https://www.fincen.gov/system/files/shared/FBAR_Due_Date_20190306.pdf>  
+  official, en; last updated: 2019-03-06; fetched: 2026-12-13  
+  Used by: `tax_us_return_and_fbar`
+- **FIN-2024-NTC5, FinCEN Provides FBAR Relief to Filers Affected by the Terroristic Action in the State of Israel** (`fincen`)  
+  <https://www.fincen.gov/system/files/shared/FinCEN-FBAR-Israel-Related-Relief-Notice-FINAL508.pdf>  
+  official, en; last updated: 2024-10-11; fetched: 2026-12-13  
+  Used by: `tax_us_return_and_fbar`
+- **Filing for Child** (`fincen`)  
+  <https://www.fincen.gov/filing-child>  
+  official, en; last updated: none shown; fetched: 2026-12-13  
+  Used by: `tax_us_return_and_fbar`
+- **Who Is A United States Person?** (`fincen`)  
+  <https://www.fincen.gov/who-united-states-person>  
+  official, en; last updated: none shown; fetched: 2026-12-13  
+  Used by: `tax_us_return_and_fbar`
+- **Services for U.S. and Local Citizens - American Citizens Services** (`us_embassy`)  
+  <https://il.usembassy.gov/services/>  
+  official, en; last updated: 2026-11-23; fetched: 2026-12-13  
+  Used by: `tax_us_return_and_fbar`
+- **Tax Preparation Services** (`us_embassy`)  
+  <https://il.usembassy.gov/tax-preparation-services/>  
+  official, en; last updated: 2025-04-08; fetched: 2026-12-13  
+  Used by: `tax_us_return_and_fbar`
+- **מוקד מידע עסקי – לעולים ולתושבים חוזרים** (`gov_aliyah`)  
+  <http://www.2binisrael.org.il/index.php?dir=site&page=content&cs=3021>  
+  official, he; last updated: none shown; fetched: 2026-12-13  
+  Used by: `moia_business_support`
+- **סיוע ליזמים עולים ותושבים חוזרים** (`gov_aliyah`)  
+  <http://www.2binisrael.org.il/index.php?dir=site&page=content&cs=3033>  
+  official, he; last updated: none shown; fetched: 2026-12-13  
+  Used by: `moia_business_support`
+- **Running a Small Business in Israel** (`nbn`)  
+  <https://www.nbn.org.il/life-in-israel/employment/business-entrepreneurship/running-a-small-business-in-israel/>  
+  organization, en; last updated: 2026-06-04; fetched: 2026-12-13  
+  Used by: `moia_business_support`
+- **ליווי וייעוץ עסקי לעולים ותושבים חוזרים (שירות)** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%9C%D7%99%D7%95%D7%95%D7%99_%D7%95%D7%99%D7%99%D7%A2%D7%95%D7%A5_%D7%A2%D7%A1%D7%A7%D7%99_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%95%D7%AA%D7%95%D7%A9%D7%91%D7%99%D7%9D_%D7%97%D7%95%D7%96%D7%A8%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2026-04-16; fetched: 2026-12-13  
+  Used by: `moia_business_support`
+- **הטבות במס לתושבים חוזרים ששהו בחו"ל מעל 10 שנים** (`kol_zchut`)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%98%D7%91%D7%95%D7%AA_%D7%91%D7%9E%D7%A1_%D7%9C%D7%AA%D7%95%D7%A9%D7%91%D7%99%D7%9D_%D7%97%D7%95%D7%96%D7%A8%D7%99%D7%9D_%D7%A9%D7%A9%D7%94%D7%95_%D7%91%D7%97%D7%95%22%D7%9C_%D7%9E%D7%A2%D7%9C_10_%D7%A9%D7%A0%D7%99%D7%9D>  
+  kol_zchut, he; last updated: 2026-11-18; fetched: 2026-12-13  
+  Used by: `tax_foreign_income_exemption_end`
+- **Do Your Investments Make Aliyah With You?** (`nbn`)  
+  <https://www.nbn.org.il/life-in-israel/finances/investments/do-your-investments-make-aliyah-with-you/>  
+  organization, en; last updated: 2026-11-23; fetched: 2026-12-13  
+  Used by: `tax_foreign_income_exemption_end`
+- **Capital Gains Tax** (`nbn`)  
+  <https://www.nbn.org.il/life-in-israel/finances/taxes/capital-gains-tax/>  
+  organization, en; last updated: 2026-06-29; fetched: 2026-12-13  
+  Used by: `tax_foreign_income_exemption_end`
+
 ## Reliability notes
 
 From the "Hebrew vs English" sections of the notes files, plus the site-wide notes in
@@ -1986,6 +2216,44 @@ A/1 procedure, ARLI procedures 4.1.0001 and 4.1.0006.
 - Dead: call.gov.il `GE41` (Ministry of Health co-payment ceilings, both URL forms; connection
   refused; no recent archive copy); the old health.gov.il `BikurRofe.aspx` link that two Kol Zchut
   pages use (redirects there); Leumit's English deductibles page (404).
+
+### Unreadable in H2 (2026-12-13)
+
+- eCFR (`www.ecfr.gov/current/...`): the four regulation pages cited by `tax_us_return_and_fbar`
+  (26 CFR 1.6081-5, 1.6038D-2; 31 CFR 1010.306, 1010.350) serve a bot challenge page to plain
+  fetches and to `npm run check-links`; not bypassed. The same sections were read as text from
+  eCFR's own renderer API (`www.ecfr.gov/api/renderer/v1/content/enhanced/current/...`).
+- US Embassy in Israel (`il.usembassy.gov/services/`, `/tax-preparation-services/`): 403 to
+  `npm run check-links`; the pages were read on 2026-12-13. Guessed URLs
+  `/u-s-citizen-services/taxes/` and `/u-s-citizen-services/local-resources-of-u-s-citizens/taxes/`:
+  404 (not cited).
+- gov.il, 403 (bot protection), not tried or not bypassed: Ministry of Labor
+  `/he/pages/work-rights-working-conditions-notification` (301, then 403) and
+  `/he/service/work-rights-violation-complaints`; Tax Authority `/he/service/tax-coordination-online`,
+  `/he/departments/guides/income-tax-guide-for--tax-relief-and-tax-coordination`,
+  `/he/pages/immigrant-guide-1` and `/he/service/tax-relief-new-immigrants`; Ministry of Aliyah
+  `/he/service/business-centers-new-immigrants-and-returning-residents` (also with fetch-rendered;
+  archive copies 2025-06 and 2025-09, over 12 months old) and its `/en/` page (archive: a 2025-01
+  403), `/he/service/establishing-startup-new-immigrants-returning-residents` (archive 2025-09, too
+  old), `/he/service/new-immigrants-returning-residents-business-info-center`,
+  `/he/departments/units/business_and_tax`; `/en/service/unemployment_benefits` (already in
+  `docs/gov-il-pages.md`).
+- gov.il PDFs: the Tax Authority's olim sheet
+  `BlobFolder/generalpage/new-immigrants-france-081026/he/IncomeTax_new-immigrants-hebrew-081026.pdf`
+  (web.archive.org copy of 2026-11-02: no extractable text, the fonts have no text mapping);
+  `BlobFolder/service/tax-relief-new-immigrants/he/IncomeTax_hozer-7-2026-acc.pdf` (web.archive.org
+  was offline on 2026-12-13; retry); the Ministry of Labor's electronic payslip enforcement
+  instruction (`BlobFolder/policy/enforcement-instruction-digital-payment-protection-regulations-2017/...`,
+  not fetched).
+- startup-israel.org.il (startup site named in the Ministry of Aliyah's 2023 guide): no response.
+- Bituach Leumi's English unemployment eligibility page
+  (`English Homepage/Benefits/Unemployment Insurance/Pages/Conditionsofeligibility.aspx`): 404.
+- NBN `.../finances/taxes/taxation-of-new-immigrants-rules-in-israel/` now redirects (301) to
+  `.../taxes/us-tax-compliance/`; `tax_foreign_income_reporting` still cites the old URL.
+- Not fetched (not needed in H2): the US-Israel income tax treaty text, 26 USC 6012 and 26 CFR
+  1.6012-1, 31 CFR 1010.420, the IRS Streamlined procedures page, FinCEN Form 114 instructions.
+- Kol Zchut, Wikisource and Bituach Leumi title guesses that returned 404 are not real pages and are
+  not listed.
 
 ### Added in L1 (2026-12-12)
 

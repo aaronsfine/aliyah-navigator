@@ -313,8 +313,8 @@ Those that change a deadline, who is eligible, or money.
   BTL, no date; Kol Zchut 2026-10-21) vs 12 consecutive months, or 300 days in 18 months (NBN,
   2026-09-14).
 - Shown: the law. NBN's wording looks like an older rule.
-- Affects: `btl_income_support_after_first_year`, `btl_unemployment_benefit` (H2; resolved there as
-  `law_wins` with NBN's wording in a source note).
+- Affects: `btl_unemployment_benefit` (H2; resolved there as `law_wins`, NBN's wording shown in a
+  note). `btl_income_support_after_first_year` now only points to that step (H2 review).
 
 ### BTL-3. Start of the 6-month health-insurance exemption
 - Values: 6 months from the aliyah date (BTL olim page, no date) vs from the day oleh status was

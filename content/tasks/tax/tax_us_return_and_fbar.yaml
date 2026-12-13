@@ -2,11 +2,13 @@
 id: tax_us_return_and_fbar
 title: { en: "Keep filing your US tax return and FBAR each year" }
 category: tax
-summary: { en: "US citizens and green card holders who live in Israel still file a US federal tax return each year on their worldwide income, and report their Israeli and other foreign accounts to the US Treasury on an FBAR (FinCEN Form 114) when they total more than $10,000. Tax is due by April 15; living abroad gives you until June 15 to file." }
+summary: { en: "US citizens and green card holders who live in Israel still file a US federal tax return each year on their worldwide income. They also report their Israeli and other foreign accounts to the US Treasury on an FBAR (FinCEN Form 114) when the accounts total more than $10,000. Tax is due by April 15; living abroad gives you until June 15 to file. This comes back every year: the return and the FBAR are due each April 15, not only the first year." }
 steps:
   - { en: "Know that moving to Israel does not end your US filing. Whether you must file a return depends on your income, filing status and age (see the table in IRS Publication 54); foreign earned income you exclude still counts toward that test. Amounts are reported in US dollars." }
   - { en: "File the FBAR (FinCEN Form 114) if the combined value of your accounts outside the United States (bank, brokerage and similar accounts you own or can sign on) was more than $10,000 at any time in the calendar year. It is due April 15, with an automatic extension to October 15 that you do not need to ask for. File it online through FinCEN's BSA E-Filing System, separately from your tax return." }
-  - { en: "Check whether you must attach Form 8938 to your tax return. Living abroad, a single filer (or married filing separately) files it if specified foreign financial assets were worth more than $200,000 on the last day of the year or more than $300,000 at any time; a married couple filing jointly, more than $400,000 or $600,000. You only file Form 8938 if you must file a tax return, and it does not replace the FBAR." }
+  - { en: "Check whether you must attach Form 8938 to your tax return. You only file it if you must file a tax return, and it does not replace the FBAR." }
+  - { en: "The higher Form 8938 thresholds for living abroad apply only in two cases: you are a US citizen who was a bona fide resident of another country for the whole tax year, or you were outside the United States at least 330 days in a period of 12 months in a row ending in that year. Then a single filer (or married filing separately) files it if specified foreign financial assets were worth more than $200,000 on the last day of the year or more than $300,000 at any time. For a married couple filing jointly, it is more than $400,000 or $600,000." }
+  - { en: "Otherwise the lower thresholds apply. A single filer (or married filing separately) files Form 8938 above $50,000 on the last day of the year or $75,000 at any time. For a married couple filing jointly, it is above $100,000 or $150,000." }
   - { en: "If you live outside the United States on April 15, you get an automatic 2-month extension to file, to June 15; attach a statement to your return saying why you qualify. Interest on unpaid tax still runs from April 15. For more time, file Form 4868 by June 15 (to October 15); you can then ask the IRS by letter for 2 more months (to December 15)." }
   - { en: "Ask a US tax professional about the foreign earned income exclusion and the foreign tax credit, which can reduce or remove US tax on income already taxed in Israel. You claim them only on a filed return, and you generally cannot use both on the same income. Other forms may apply too, for example Form 3520 for foreign trusts (which can include some foreign pension plans) and for large gifts from abroad." }
   - { en: "Keep records of each account on your FBAR (name on the account, number, bank name and address, type, highest value in the year) for 5 years from the FBAR's due date." }
@@ -46,6 +48,9 @@ notes_if:
     text: { en: "Israeli banks ask US account holders for a W-9 form (see the step on opening a bank account). According to Nefesh B'Nefesh, a bank may also ask you to declare that your last 3 years of US returns and FBARs were filed." }
   - when: true
     text: { en: "Your Israeli reporting is separate: see the step on reporting foreign income and assets to the Israel Tax Authority." }
+  - source_note: true
+    when: true
+    text: { en: "Nefesh B'Nefesh's page (2026) says the FBAR is extended past April 15 only if you have a valid extension for your income tax return. The IRS and FinCEN say the extension to October 15 is automatic and you do not need to ask for it. We show April 15 as the date; filing by then avoids the question." }
   - source_note: true
     when: true
     text: { en: "The FBAR regulation still gives June 30 as the due date, but a 2015 law moved it to April 15 with an automatic extension to October 15; the IRS and FinCEN use the newer dates, which we show." }
@@ -271,7 +276,7 @@ notes_for_review:
       - { value: "April 15, automatic extension to October 15", source: plaw_114_41 }
       - { value: "June 30", source: reg_1010_306 }
   - fact: steps
-    issue: "NBN says the FBAR is extended only if you have a valid extension for your income tax return; IRS and FinCEN say the extension to October 15 is automatic and needs no request. Shown: IRS/FinCEN (and the statute allows the 6-month extension)"
+    issue: "USTAX-2: NBN says the FBAR is extended only if you have a valid extension for your income tax return; IRS and FinCEN say the extension to October 15 is automatic and needs no request. Shown: IRS/FinCEN (and the statute allows the 6-month extension), with April 15 as the date and NBN's reading in a Source note. Not resolved: no law text was read on the extension condition (31 CFR 1010.306 predates the statute)"
     values:
       - { value: "automatic extension to October 15, no request", source: irs_fbar }
       - { value: "extended if you have a valid income tax extension", source: nbn_us_tax }

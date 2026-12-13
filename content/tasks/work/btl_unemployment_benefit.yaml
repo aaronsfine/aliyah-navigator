@@ -10,7 +10,8 @@ steps:
   - { en: "As soon as you stop working, register online with the Employment Service as a job seeker. Do this right away even if you resigned and payments would start later, because benefit is counted from the day you register. The registration asks you to attach an up-to-date CV file." }
   - { en: "Within 14 days of registering online, go to the Employment Service bureau for the town where you live to complete your registration. If you live somewhere other than the address in the population registry, you can use the bureau where you actually live and sign a declaration about it. If you come later, benefit is counted only from the day you come in." }
   - { en: "File your unemployment claim with Bituach Leumi online, with its documents. You can also register with the Employment Service and file the claim together in one combined online form through the government's national login; you still go to the bureau within 14 days." }
-  - { en: "Attach to the claim: your pay details (check that your employer reported your wages to Bituach Leumi on form 100; if not, a letter from your employer about your employment period and pay, or your pay slips for 12 of the last 18 months; Bituach Leumi also asks for the pay slips of your last 6 months of work); a letter from your employer, signed and stamped, giving the date and reason your work ended; proof of the reason if you resigned for a justified reason; and, for unpaid leave of 30 days or more set by your employer, a letter giving the expected leave period and any vacation days you have left." }
+  - { en: "Attach your pay details to the claim. First check that your employer reported your wages to Bituach Leumi on form 100. If not, attach a letter from your employer about your employment period and pay, or your pay slips for 12 of the last 18 months. Bituach Leumi also asks for the pay slips of your last 6 months of work." }
+  - { en: "Also attach a letter from your employer, signed and stamped, giving the date and reason your work ended. If you resigned for a justified reason, attach proof of the reason. For unpaid leave of 30 days or more set by your employer, attach a letter giving the expected leave period and any vacation days you have left." }
   - { en: "Keep reporting to the bureau as it tells you: usually once a week, or once a month if you are 50 or over. Some claimants are offered a digital track instead, with online tasks in place of visits. Be ready to take suitable work or training the bureau offers. If you miss a visit because of illness, reserve duty or mourning, bring the proof at your next visit." }
   - { en: "If your benefit days run out and you still have no work, check whether Bituach Leumi income support (havtachat hachnasa) applies to you." }
 # Unemployment insurance covers residents (including temporary residents) who are employees, from
@@ -21,7 +22,11 @@ age_on: today
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
-    - { in: [employee, { var: work_situation }] }
+    # Employees, and people already not working (who may have just lost a job): our mapping of
+    # "an employee who stopped working" (BTL; Kol Zchut).
+    - or:
+        - { in: [employee, { var: work_situation }] }
+        - { in: [not_working, { var: work_situation }] }
     - { ">=": [{ var: age }, 18] }
     - { "<": [{ var: age }, 67] }
 priority: important
@@ -38,7 +43,7 @@ where:
   online_url: "https://www.taasuka.gov.il/"
 notes_if:
   - when: true
-    text: { en: "To qualify you need 12 calendar months, within the last 18, in which unemployment insurance contributions were paid for you as an employee. Working even one day in a month makes that month count, and the months need not be in a row or with one employer. Up to 6 months of regular army service, reserve duty and paid sick leave can also count. Work abroad counts only for an Israeli employer under a contract signed in Israel, or in some cases under Israel's treaties with Austria, the Netherlands and Sweden. NBN describes the rule as 12 consecutive months or 300 days; the law and Bituach Leumi say 12 calendar months." }
+    text: { en: "To qualify you need 12 calendar months, within the last 18, in which unemployment insurance contributions were paid for you as an employee. Working even one day in a month makes that month count, and the months need not be in a row or with one employer. Up to 6 months of regular army service can also count, and in some cases up to 6 months of national service. Reserve duty, and sick leave for which you were paid sick pay, count with no such limit. Work abroad counts only for an Israeli employer under a contract signed in Israel, or in some cases under Israel's treaties with Austria, the Netherlands and Sweden. Nefesh B'Nefesh describes the rule as 12 consecutive months or 300 days; the law and Bituach Leumi say 12 calendar months." }
   - when: true
     text: { en: "Register with the Employment Service soon after you stop working: the 18 months are normally counted back from when you first register, so a late registration can cost you qualifying months. By the law, up to 3 months between your last day of work and your registration are not held against you. File the claim with Bituach Leumi within 12 months of your first visit to the bureau; a later claim is paid only for the 12 months before you file it." }
   - when: true
@@ -48,7 +53,7 @@ notes_if:
   - when: { in: [self_employed, { var: work_situation }] }
     text: { en: "Self-employed work is generally not insured for unemployment, so it does not count toward the 12 months. Kol Zchut notes exceptions for some service providers listed in a Bituach Leumi order (for example some lecturers and performers), and that income from a business you run while claiming is deducted from the benefit." }
   - when: { "==": [{ var: has_foreign_degree }, "yes"] }
-    text: { en: "NBN says the Employment Service has a separate track for job seekers with an academic degree, and that a degree from abroad must be officially recognized for it. Recognition takes time, so register with the Employment Service first and start the degree recognition early." }
+    text: { en: "Nefesh B'Nefesh says the Employment Service has a separate track for job seekers with an academic degree, and that a degree from abroad must be officially recognized for it. Recognition takes time, so register with the Employment Service first and start the degree recognition early." }
 verification: unverified
 verified_by: null
 last_verified: null
@@ -192,6 +197,8 @@ notes_for_review:
     issue: "no olim provision: none was found in the unemployment chapter of the law (ss.158-177) or on BTL's olim pages, so the general rule applies (our reading of an absence). Whether an oleh's insured work for a foreign employer counts (BTL: an employee whose employer is not an Israeli resident may qualify by paying contributions themselves) is BTL only, and we ask no question about the employer's location"
     values:
       - { value: "an employee of a non-resident employer may qualify if paying own contributions", source: btl_unemployment_eligibility }
+  - fact: applies_if
+    issue: "our mapping: the rule selects employees and people who answer 'not working' (who may have just stopped working as employees); someone not working who never worked as an employee in Israel also sees it, under its trigger. No question asks about past work"
   - fact: applies_if
     issue: "age: the rule selects 18 to 66 (insured from 18 by law s.158; benefit normally from 20 with exceptions from 18 for discharged soldiers, sole earners and others, law s.160, BTL, Kol Zchut). Under-20 exceptions are not checked by the rule"
   - fact: notes_if

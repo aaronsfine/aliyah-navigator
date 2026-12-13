@@ -9,7 +9,7 @@ steps:
   - { en: "Work out your end date: the exemption runs for 10 years from the day you first became an Israeli resident. If you chose an acclimatization year, that year counts within the 10 years; it does not add a year." }
   - { en: "Know what the exemption covers until then: income produced abroad or coming from assets abroad, active or passive, including capital gains and pensions from abroad, and including assets you bought after aliyah. After the 10 years, this income is no longer covered by the exemption." }
   - { en: "If you sell an asset you held abroad after the 10 years, only part of the real gain stays exempt: the share that matches the time from when you bought it to the end of your 10 years. The rest of the gain is taxed." }
-  - { en: "If you became resident before 1 January 2026, you were also exempt for those 10 years from filing a return on your foreign income and from declaring your foreign assets. That exemption ends with the 10 years, and the general filing rules apply from then on (see the task on reporting foreign income and assets)." }
+  - { en: "If you became resident before January 1, 2026, you were also exempt for those 10 years from filing a return on your foreign income and from declaring your foreign assets. That exemption ends with the 10 years, and the general filing rules apply from then on (see the step on reporting foreign income and assets)." }
   - { en: "If you get a pension from abroad for work you did abroad, Israeli tax on it is capped at what you would have paid in the country that pays it had you stayed resident there. This rule does not end after 10 years." }
   - { en: "Before the end date, and before you sell foreign investments, withdraw from or move a pension or retirement account abroad, or set up a company or trust abroad, get advice from an accountant or tax adviser who knows both countries' rules." }
 # Who: a first-time resident or veteran returning resident (Income Tax Ordinance sec. 14(a)) with
@@ -37,7 +37,7 @@ notes_if:
   - when: { "==": [{ var: us_person }, "yes"] }
     text: { en: "As a US citizen or resident you also file US tax returns every year, and the US-Israel tax treaty decides which country taxes some gains first. Ask an adviser who knows both systems how the end of your Israeli exemption changes your US filing." }
 # Dates in the text that are meant to be in the past (a rule's start).
-historical_dates: ["1 January 2026"]
+historical_dates: ["January 1, 2026"]
 verification: unverified
 verified_by: null
 last_verified: null

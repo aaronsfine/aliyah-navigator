@@ -32,7 +32,7 @@ notes_if:
   - when: true
     text: { en: "The 12 months in Israel do not have to be in a row. After 5 years from aliyah, olim with 12 months in Israel qualify only if they are single parents, separated from their partner, ill, pregnant, living in an institution or in drug rehabilitation; otherwise the general rule of 24 months in a row applies. NBN says the support is granted case by case." }
   - when: true
-    text: { en: "Unemployment benefit (dmei avtala) has no special rule for olim. It needs 12 calendar months of insured work within the 18 months before you stop working (even one day worked counts for that month), so in practice you need about a year of work in Israel first. NBN describes it as 12 consecutive months or 300 days; the law and Bituach Leumi say 12 calendar months. Self-employed people are not insured for unemployment." }
+    text: { en: "If you lost a job, check unemployment benefit (dmei avtala) first: see the step \"If you lose your job: register with the Employment Service and claim unemployment benefit\"." }
 verification: unverified
 verified_by: null
 last_verified: null
@@ -110,19 +110,11 @@ sources:
     language: en
     last_updated: 2026-06-01
     fetched: 2026-12-09
-  - id: nbn_unemployment_procedures
-    url: "https://www.nbn.org.il/life-in-israel/employment/employee-rights-and-benefits/unemployment-procedures/"
-    title: "Unemployment Procedures"
-    publisher: nbn
-    kind: organization
-    language: en
-    last_updated: 2026-09-14
-    fetched: 2026-12-09
 fact_sources:
   applies_if: [btl_olim_income_support, btl_olim_income_support_en, kz_income_support_eligibility]
   timing: [btl_olim_income_support, kz_income_support_eligibility, nbn_benefits_timetable, nbn_unemployment_new_olim]
   steps: [kz_income_support_eligibility, btl_returning_resident_income_support]
-  notes_if: [btl_olim_income_support, btl_olim_income_support_en, kz_income_support_eligibility, nbn_unemployment_new_olim, national_insurance_law, btl_unemployment_eligibility, kz_unemployment, nbn_unemployment_procedures]
+  notes_if: [btl_olim_income_support, btl_olim_income_support_en, kz_income_support_eligibility, nbn_unemployment_new_olim, national_insurance_law, btl_unemployment_eligibility, kz_unemployment]
 notes_for_review:
   - fact: steps
     issue: "gap: the income-support claim form and how olim submit it (the general claim procedure was not researched)"
@@ -132,14 +124,5 @@ notes_for_review:
     issue: "age 20+ is Kol Zchut only; no source says whether ezrach oleh and katin chozer use the olim 12-month rule; low earners who work may also qualify but are not selected (no income question)"
     values:
       - { value: "age 20+", source: kz_income_support_eligibility }
-  - fact: notes_if
-    resolved: true
-    rule: law_wins
-    shown_in: notes_if
-    issue: "sources disagree on the unemployment qualifying period. The law wins (12 calendar months in the last 18); NBN's wording looks like an older rule"
-    values:
-      - { value: "12 calendar months with contributions in the 18 months before; a partial month counts", source: national_insurance_law }
-      - { value: "12 calendar months with contributions in the 18 months before", source: btl_unemployment_eligibility }
-      - { value: "12 consecutive months, or 300 days within 18 months", source: nbn_unemployment_procedures }
   - fact: notes_if
     issue: "'granted case by case' is NBN only"
