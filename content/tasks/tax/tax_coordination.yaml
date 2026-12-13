@@ -16,12 +16,13 @@ steps:
   - { en: "Do it again if anything changes during the year, such as a new job or a change in pay. If too much tax was taken, the employer corrects it in your next salary once you bring the new approval. After the year ends you can no longer coordinate it, but you can ask for a refund for up to 6 years back." }
   - { en: "An approval is for one tax year. The Tax Authority often extends it automatically into the next year: check in January in your personal area whether yours was extended (a letter appears there), and if not, do a new one." }
   - { en: "Bituach Leumi contributions are coordinated separately, on Bituach Leumi's website: the Tax Authority's coordination does not update them." }
-# Olim (the v1 statuses) who are employees. Whether someone has more than one employer or income is
-# not asked, so the step shows for every employee, under "Whenever it applies".
+# Olim (the v1 statuses) who are employees with more than one job or income in a year (owner decision
+# 2026-12-13, H2 #1: multiple_income_sources), under "Whenever it applies".
 applies_if:
   and:
     - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
     - { "in": ["employee", { "var": "work_situation" }] }
+    - { "==": [{ "var": "multiple_income_sources" }, "yes"] }
 priority: important
 timing:
   anchor: whenever
@@ -36,11 +37,13 @@ notes_if:
   - when: true
     text: { en: "Online coordination is not available to people with 9 or more sources of income, kibbutz residents, pensioners who have not fixed their pension rights, or people who withdrew provident-fund money early for medical costs. They apply at the assessing office (make an appointment)." }
   - when: true
-    text: { en: "Bituach Leumi says you need its coordination if your monthly income from your main employer is below NIS 7,703, or from all your employers together above NIS 51,910 (2026 amounts, from January 1, 2026)." }
+    text: { en: "Bituach Leumi says you need its coordination if your monthly income from your main employer is below NIS 7,703, or from all your employers together above NIS 51,910 (amounts as of January 1, 2026)." }
   - when: true
     source_note: true
     text: { en: "Sources differ on how long the approval takes: Kol Zchut (2026) says it is usually immediate, or within 5 working days if the office must handle it; Nefesh B'Nefesh's older article (2023) says an official approval comes by mail in a week or two. We show the newer source." }
 historical_dates: ["January 1, 2026"]
+# Owner decision 2026-12-13 (H2 #2): amounts "as of [date]" with the official page.
+current_amounts: { source: btl_contribution_coordination }
 verification: unverified
 verified_by: null
 last_verified: null

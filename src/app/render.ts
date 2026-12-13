@@ -14,7 +14,7 @@ import { canSkip, visibleQuestions } from "./questions";
 import type { AppState } from "./state";
 import type { LandingStats } from "./landing";
 import { NO_SITE, issuesUrl, reportUrl, type SiteInfo } from "./site";
-import { plainSourceNotes, verificationView } from "./verification";
+import { plainSourceNotes, sourceName, verificationView } from "./verification";
 import type { Verification } from "../content/types";
 import { verificationDetails } from "./verification-details";
 import { savedLettersSection } from "./letter";
@@ -448,6 +448,7 @@ function itemRow(p: PlannedItem, ctx: Ctx, extra = false): Html {
       <p class="summary">${t.summary.en}</p>
       ${maybeNote(i, ctx)}
       ${plainNotes.length ? html`<ul class="notes">${plainNotes.map(noteLine)}</ul>` : null}
+      ${currentAmounts(t)}
       ${docs.length ? html`<h4>Bring</h4><ul class="bring">${docs.map((d) => html`<li><a href="#doc-${d.id}">${d.title.en}</a></li>`)}</ul>` : null}
       <p class="row-links no-print"><a href="${stepHref(t.id)}">Full details</a>
         <a href="${stepHref(t.id)}">${v.pageCount} ${v.pageCount === 1 ? "source" : "sources"}</a></p>
@@ -493,6 +494,7 @@ function stepDetails(p: PlannedItem, ctx: Ctx): Html {
       ? html`<h2>Where</h2><p>${t.where.office?.en ?? ""}${t.where.online_url ? html` ${extLink(t.where.online_url, "Online")}` : null}</p>`
       : null}
     ${t.cost ? html`<h2>Cost</h2><p>${t.cost.en}</p>` : null}
+    ${currentAmounts(t)}
     ${i.after.length ? html`<h2>Do this after</h2><ul>${i.after.map((id) => html`<li><a href="${stepHref(id)}">${ctx.titleOf(id)}</a></li>`)}</ul>` : null}
     <h2>Why this is on your list</h2>${whyLines(i, ctx)}
     ${sourceNotesBox(t, sourceNotes.map(noteLine))}
@@ -562,6 +564,14 @@ function prepare(content: AppContent, state: AppState, today: string, site: Site
 function arrivalLine(state: AppState, today: string): Html {
   const arrival = state.answers[ARRIVAL_QUESTION_ID];
   return html`<p class="meta">Today: ${formatDate(today)}. Arrival: ${typeof arrival === "string" ? `${formatDate(arrival)} (${relativeDays(today, arrival)})` : "not decided yet"}.</p>`;
+}
+
+const upperFirst = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** "Current amounts: <official page>" for a step whose amounts change every year (owner, 2026-12-13). */
+function currentAmounts(t: Task): Html | null {
+  const s = t.current_amounts ? t.sources.find((x) => x.id === t.current_amounts!.source) : undefined;
+  return s ? html`<p class="current-amounts">Amounts change every year. Current amounts: ${extLink(s.url, upperFirst(sourceName(s)))}</p>` : null;
 }
 
 const TOOLBAR = html`<div class="buttons toolbar no-print">

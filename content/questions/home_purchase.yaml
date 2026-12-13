@@ -1,5 +1,5 @@
 id: home_purchase
-order: 13
+order: 18
 text: { en: "Have you bought, or do you plan to buy, a home in Israel?" }
 help: { en: "Optional." }
 type: single

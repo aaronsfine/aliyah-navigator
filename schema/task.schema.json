@@ -480,6 +480,13 @@
         }
       }
     },
+    "current_amounts": {
+      "type": "object",
+      "required": ["source"],
+      "additionalProperties": false,
+      "properties": { "source": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" } },
+      "description": "Amounts in the text change every year: the id of one of this task's sources, the official page or calculator with the current ones. Shown as \"Current amounts\" with a link."
+    },
     "historical_dates": {
       "$ref": "common.schema.json#/definitions/historicalDates"
     },

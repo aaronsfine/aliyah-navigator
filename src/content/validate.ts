@@ -255,6 +255,9 @@ export function validateContent(bundle: ContentBundle, opts: VerificationOptions
       }
       prereqs.push(anchorId);
     }
+    if (t.current_amounts && !t.sources.some((x) => x.id === t.current_amounts!.source)) {
+      err("task", file, t.id, `current_amounts.source "${t.current_amounts.source}" is not one of this task's sources`);
+    }
     if (t.timing.repeat === "yearly") {
       const fd = t.timing.fixed_date;
       if (t.timing.anchor !== "fixed_date" || typeof fd !== "object" || fd === null || !("month_day" in fd)) {

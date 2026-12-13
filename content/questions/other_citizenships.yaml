@@ -1,0 +1,13 @@
+# H3 owner decision 2026-12-13 (#1).
+id: other_citizenships
+order: 21
+text: { en: "Which other citizenships do you have? Select all that apply." }
+help: { en: "Optional. Used only to show steps for citizens of those countries: filing US taxes, and registering a baby born in Israel as a US or Canadian citizen." }
+type: multi
+required: false
+sensitive: true
+options:
+  - { value: us, label: { en: "United States" } }
+  - { value: canada, label: { en: "Canada" } }
+  - { value: other, label: { en: "Another country" } }
+  - { value: none, label: { en: "None" }, exclusive: true }

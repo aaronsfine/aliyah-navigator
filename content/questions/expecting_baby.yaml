@@ -1,0 +1,12 @@
+# H3 owner decision 2026-12-13 (#1).
+id: expecting_baby
+order: 9
+text: { en: "Are you expecting a baby, or planning one soon after you arrive?" }
+help: { en: "Optional. Used only to show the steps after a baby is born in Israel, and registering the baby with the US or Canada if you are a citizen." }
+type: single
+required: false
+sensitive: true
+options:
+  - { value: "yes", label: { en: "Yes" } }
+  - { value: "no", label: { en: "No" } }
+  - { value: unsure, label: { en: "Not sure" }, unknown: true }

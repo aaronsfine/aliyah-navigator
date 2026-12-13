@@ -1,7 +1,6 @@
 # Facts from docs/research/h3/disability.md (btl_disability_olim F1-F12). Replaces the folded
-# candidate btl_disability_olim in docs/research/bituach-leumi.md. No question asks about a
-# disability yet (proposed: has_disability, sensitive), so this is an optional information step
-# for adult olim, with the steps written for those it concerns. The Ministry of Aliyah's dmei
+# candidate btl_disability_olim in docs/research/bituach-leumi.md. Shown to adult olim who answer
+# has_disability "yes" (owner decision 2026-12-13), as an optional information step. The Ministry of Aliyah's dmei
 # kiyum for olim who are disabled is in moia_dmei_kiyum; it is only pointed to here.
 id: btl_disability_olim
 title: { en: "If you have a disability: Bituach Leumi disability benefits and the disabled parking card (information)" }
@@ -27,11 +26,12 @@ applies_if:
     - { "==": [{ var: aliyah_basis }, oleh] }
     - { ">=": [{ var: age }, 18] }
     - { "<": [{ var: age }, 67] }
+    # Owner decision 2026-12-13 (H3 #1): has_disability.
+    - { "==": [{ var: has_disability }, "yes"] }
 priority: optional
 information_only: true
 # The special services allowance is paid from day 91 after aliyah (BTL; Kol Zchut). No source
-# gives a claim deadline or a time to claim, and no question asks about a disability, so this is a
-# "whenever" step (review of H3). The 9- and 12-month rules are in the summary, steps and notes.
+# gives a claim deadline or a time to claim, so this is a "whenever" step (review of H3). The 9- and 12-month rules are in the summary, steps and notes.
 timing:
   anchor: whenever
   trigger: { en: "If you have a disability" }
@@ -148,7 +148,7 @@ fact_sources:
   notes_if: [national_insurance_law, disabled_parking_law, btl_olim_severe_disability, btl_disability_eligibility, kz_olim_disability, kz_general_disability, btl_parking_card, kz_parking_card, nbn_parking_card]
 notes_for_review:
   - fact: applies_if
-    issue: "no question asks about a disability. The rule shows this information step (a 'whenever' step) to every adult oleh aged 18 to 66; with the proposed has_disability question (yes/no, optional, sensitive) it should apply only to those who answer yes. The upper bound uses 67, the men's retirement age; women's is 62 to 65 by birth date (BTL; Kol Zchut), so some women past retirement age are included"
+    issue: "shown to adult olim aged 18 to 66 who answer has_disability 'yes' (owner decision 2026-12-13). The upper bound uses 67, the men's retirement age; women's is 62 to 65 by birth date (BTL; Kol Zchut), so some women past retirement age are included"
   - fact: timing
     issue: "no source gives a deadline or a time to claim the special services allowance for olim (payment starts on day 91), so the step is 'whenever', with no window. The 9-month (claim) and 12-month (entitlement) rules for the general pension rest on the law s.197(b) and Kol Zchut; BTL's olim page read today does not state them"
   - fact: applies_if

@@ -1,0 +1,13 @@
+# H2 owner decision 2026-12-13 (#3).
+id: employer_location
+order: 14
+text: { en: "Who will you work for as an employee?" }
+help: { en: "Optional. Used only to show whether your work counts toward unemployment benefit from Bituach Leumi." }
+type: single
+required: false
+sensitive: true
+show_if: { in: [employee, { var: work_situation }] }
+options:
+  - { value: israeli, label: { en: "An Israeli employer" } }
+  - { value: foreign, label: { en: "A foreign employer (for example, working remotely)" } }
+  - { value: both, label: { en: "Both" } }

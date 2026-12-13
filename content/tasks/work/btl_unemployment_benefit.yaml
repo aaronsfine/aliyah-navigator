@@ -44,6 +44,9 @@ where:
 notes_if:
   - when: true
     text: { en: "To qualify you need 12 calendar months, within the last 18, in which unemployment insurance contributions were paid for you as an employee. Working even one day in a month makes that month count, and the months need not be in a row or with one employer. Up to 6 months of regular army service can also count, and in some cases up to 6 months of national service. Reserve duty, and sick leave for which you were paid sick pay, count with no such limit. Work abroad counts only for an Israeli employer under a contract signed in Israel, or in some cases under Israel's treaties with Austria, the Netherlands and Sweden. Nefesh B'Nefesh describes the rule as 12 consecutive months or 300 days; the law and Bituach Leumi say 12 calendar months." }
+  # Owner decision 2026-12-13 (H2 #3): a warning for those who work for a foreign employer (F5, BTL).
+  - when: { in: [{ var: employer_location }, [foreign, both]] }
+    text: { en: "Working for a foreign employer: Bituach Leumi says that if your employer is not an Israeli resident (for example, a company abroad you work for remotely), you may still qualify for unemployment benefit by paying the contributions for that work yourself. Ask Bituach Leumi before you rely on that work counting." }
   - when: true
     text: { en: "Register with the Employment Service soon after you stop working: the 18 months are normally counted back from when you first register, so a late registration can cost you qualifying months. By the law, up to 3 months between your last day of work and your registration are not held against you. File the claim with Bituach Leumi within 12 months of your first visit to the bureau; a later claim is paid only for the 12 months before you file it." }
   - when: true
@@ -194,7 +197,7 @@ fact_sources:
   notes_if: [national_insurance_law, btl_unemployment_eligibility, btl_unemployment_extra_months, btl_unemployment_claim, btl_unemployment_reasons, btl_unemployment_period, kz_unemployment, kz_unemployment_claim, kz_unemployment_self_employed, nbn_unemployment_procedures]
 notes_for_review:
   - fact: applies_if
-    issue: "no olim provision: none was found in the unemployment chapter of the law (ss.158-177) or on BTL's olim pages, so the general rule applies (our reading of an absence). Whether an oleh's insured work for a foreign employer counts (BTL: an employee whose employer is not an Israeli resident may qualify by paying contributions themselves) is BTL only, and we ask no question about the employer's location"
+    issue: "no olim provision: none was found in the unemployment chapter of the law (ss.158-177) or on BTL's olim pages, so the general rule applies (our reading of an absence). Whether an oleh's insured work for a foreign employer counts (BTL: an employee whose employer is not an Israeli resident may qualify by paying contributions themselves) is BTL only; the note for those who answer employer_location foreign or both (owner decision 2026-12-13) rests on BTL alone"
     values:
       - { value: "an employee of a non-resident employer may qualify if paying own contributions", source: btl_unemployment_eligibility }
   - fact: applies_if

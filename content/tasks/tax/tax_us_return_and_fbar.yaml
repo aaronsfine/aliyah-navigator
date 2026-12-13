@@ -18,7 +18,11 @@ steps:
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
-    - { "==": [{ var: us_person }, "yes"] }
+    # US persons, or US citizens by other_citizenships unless they said they are not a US person
+    # (owner decision 2026-12-13, H3 #1).
+    - or:
+        - { "==": [{ var: us_person }, "yes"] }
+        - and: [{ in: [us, { var: other_citizenships }] }, { "!=": [{ var: us_person }, "no"] }]
 priority: important
 timing:
   # The next April 15 on or after arrival (yearly period from 16 April). April 15 is the regular

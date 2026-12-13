@@ -1,5 +1,5 @@
 id: car_plan
-order: 18
+order: 24
 text: { en: "Do you plan to bring a car from abroad or buy a new one in Israel?" }
 help: { en: "Optional." }
 type: single

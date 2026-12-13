@@ -212,3 +212,12 @@ None. `children` (year_list, `children_ages`) and `aliyah_basis` are enough.
 - **Questions:** no change needed.
 - **Snapshots:** persona and matrix snapshots will change for the two new tasks; not updated here
   (only `npm run validate` was run, as instructed).
+
+## Owner decision 2026-12-13 (H3 #6)
+
+Both vaccination steps say: bring the record, and ask the station (or the school nurse) whether it
+needs a translation.
+
+- TODO: a source on whether a foreign vaccination record must be translated or certified (the
+  Ministry of Health's vaccine guide or catch-up pages on gov.il, read in a browser, or NBN or a
+  station). Research notes only; never in reader text.

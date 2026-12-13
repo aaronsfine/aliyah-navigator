@@ -19,11 +19,11 @@ describe("repository content", () => {
   });
 
   it("has a questionnaire of reasonable length, sensitive questions skippable", () => {
-    // Cap raised from 8 in C1: real rules need more information. Keep it short; every
-    // question beyond the MVP must be optional.
+    // Cap raised from 8 in C1, and to 30 for the owner's questions of 2026-12-13 (D2). Keep it
+    // short; every question beyond the MVP must be optional.
     const qs = bundle.questions.map((f) => f.data as { id: string; sensitive: boolean; required: boolean });
     expect(qs.length).toBeGreaterThanOrEqual(6);
-    expect(qs.length).toBeLessThanOrEqual(25);
+    expect(qs.length).toBeLessThanOrEqual(30);
     for (const q of qs.filter((x) => x.sensitive)) expect(q.required, q.id).toBe(false);
   });
 

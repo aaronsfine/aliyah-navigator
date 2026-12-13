@@ -20,10 +20,10 @@ const content = { questions: bundle.questions.map((f) => f.data as Question), ta
 const matrix = JSON.parse(readFileSync(join(here, "matrix.json"), "utf8")) as { today: string; sets: Record<string, AnswerValue>[] };
 
 describe("pairwise persona matrix", () => {
-  it("has 40 to 60 answer sets and covers every pair of values", () => {
+  it("has 40 to 80 answer sets and covers every pair of values", () => {
     expect(matrix.today).toBe(MATRIX_TODAY);
     expect(matrix.sets.length).toBeGreaterThanOrEqual(40);
-    expect(matrix.sets.length).toBeLessThanOrEqual(60);
+    expect(matrix.sets.length).toBeLessThanOrEqual(80); // 80 since D2 (26 questions, 7 work situations)
     expect(missingPairs(matrix.sets)).toEqual([]);
   });
 

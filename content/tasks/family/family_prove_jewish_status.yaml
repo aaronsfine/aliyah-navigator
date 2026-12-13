@@ -1,6 +1,6 @@
 # Facts from docs/research/h3/jewish-status.md (F1-F14). Draft (H3), unverified.
-# No question asks about religion or plans to marry, so the rule is the narrowest available
-# (olim) and the step is a "whenever" step with a trigger; the question gap is in the note.
+# Shown to olim who are not married and plan to marry in Israel (marriage_plans; owner decision
+# 2026-12-13). No question asks about religion; the step is a "whenever" step with a trigger.
 id: family_prove_jewish_status
 title: { en: "If you register to marry through the Rabbinate: prove your Jewish status" }
 category: family
@@ -10,17 +10,18 @@ steps:
   - en: "Check what you already have. When you open a marriage file, the marriage registration office accepts your parents' marriage certificate from the Israeli Rabbinate. ITIM, a nonprofit that helps with religious services, says a sibling's or maternal relative's Rabbinate marriage certificate can also be accepted, with ID cards or birth certificates that show how you are related through your mother."
   - en: "If your parents did not marry through the Israeli Rabbinate, ask an Orthodox rabbi abroad who knows your family for a letter confirming that you are Jewish and born to a Jewish mother. The rabbi must be one the Rabbinate recognizes. ITIM suggests official letterhead and a description of how the rabbi knows your family; if you know no such rabbi, an Orthodox rabbinical court in your former country can write one, usually for a fee. Ask the rabbi to state that you are single as well (see the note below)."
   - en: "Before you register, ask the marriage registration office whether the documents you have will be accepted. Kol Zchut says that in some countries of origin, such as North America, a letter from your community rabbi or rabbinical court abroad can replace the court process."
-  - en: "If you have no document the registration office accepts, open a birur yahadut file at the regional rabbinical court nearest your home. Fill in the rabbinical courts' request form for a clarification of Judaism and send it with a copy of your Teudat Zehut (with its appendix) or passport, by email to the courts' clarification of Judaism department, or bring it to the court's office. To send it by email you first sign the courts' form agreeing to receive court documents electronically. The courts' information center (*5889, extension 3, or *4558) answers questions."
+  - en: "If you have no document the registration office accepts, open a birur yahadut file at the regional rabbinical court nearest your home. Fill in the rabbinical courts' request form for a clarification of Judaism and send it with a copy of your Teudat Zehut (with its appendix) or passport, or bring it to the court's office. For how to send it, and for questions, see the rabbinical courts' page on gov.il (linked under Where)."
   - en: "Gather what shows your mother's line is Jewish: original birth certificates (yours, your mother's and your maternal grandmother's), your parents' and maternal grandparents' marriage certificates or ketubot, and any Israeli rabbinical court confirmation already given to a relative on your mother's side. Other documents can help: foreign records that state Jewish nationality (divorce, death, army service, work or party membership books), letters from recognized rabbis about your family, and family photos with Jewish symbols, such as a brit milah, a bar mitzvah or gravestones."
   - en: "The court calls you to meet a clarification investigator. Bring all your original documents. The investigator writes a recommendation for the judges. ITIM suggests asking the clerk to scan the originals and give them back to you."
   - en: "Then a rabbinical court judge goes over your file in a short hearing and gives a decision. Kol Zchut and ITIM suggest bringing your mother or maternal grandmother, so the judge can ask about their childhood and community."
   - en: "If the court refuses, you can appeal to the Great Rabbinical Court in Jerusalem within 30 days of the decision, with your reasons and any new documents (Kol Zchut)."
 applies_if:
-  # The narrowest rule available: no question asks about religion or plans to marry in Israel.
-  # Not married yet, as in family_marry_in_israel.
+  # Owner decision 2026-12-13 (H3 #1): not married yet and planning to marry in Israel, as in
+  # family_marry_in_israel. No question asks about religion.
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
     - { in: [{ var: marital_status }, [partner_not_married, no_partner]] }
+    - { "==": [{ var: marriage_plans }, "yes"] }
 priority: optional
 timing:
   anchor: whenever
@@ -29,6 +30,8 @@ requires: []
 documents: []
 where:
   office: { en: "The marriage registration office where you open your marriage file (to register to marry); the regional rabbinical court nearest your home (for birur yahadut)" }
+  # Owner decision 2026-12-13 (H3 #9): link the rabbinical courts' gov.il page only, no phone or email.
+  online_url: "https://www.gov.il/he/service/rbc-jewish-confirmation"
 cost: { en: "Kol Zchut says the rabbinical court charges no fee for birur yahadut. ITIM's list of documents includes the marriage registrar's referral to the court, to be exempt from a fee of 250 NIS. A letter from a rabbinical court abroad usually costs money." }
 notes_if:
   - when: true
@@ -108,8 +111,10 @@ fact_sources:
   cost: [kz_birur_yahadut, itim_proof_marriage]
   notes_if: [kz_birur_yahadut, rbc_birur_form, itim_proof_marriage, nbn_registering_marriage]
 notes_for_review:
+  - fact: where
+    issue: "the link (owner decision 2026-12-13, H3 #9) is the rabbinical courts' gov.il service page, the folder of the request form we read (rbc_birur_form); the page itself returns 403 to automated fetches and was not read"
   - fact: applies_if
-    issue: "no question asks whether the reader is Jewish or plans to marry in Israel, so the rule is olim (Law of Return, ezrach oleh, katin chozer) who are not married, as in family_marry_in_israel (review of H3); a family member of a Jew who is not Jewish is shown a step that does not fit. Proposed question in docs/research/h3/jewish-status.md. Married readers are now excluded, although no source limits birur yahadut to people about to marry (the form says any age, any time); the title says the step is for registering to marry."
+    issue: "no question asks about religion (owner decision 2026-12-13): the rule is olim who are not married and plan to marry in Israel (marriage_plans), so a family member of a Jew who is not Jewish is shown a step that may not fit. Married readers are excluded, although no source limits birur yahadut to people about to marry (the form says any age, any time); the title says the step is for registering to marry."
   - fact: applies_if
     issue: "Kol Zchut's pages credit ITIM for their original text, so Kol Zchut and ITIM may not be independent on the documents and the process; the law (ss.1-2) gives only that Jews marry in Israel through the rabbinical system under Jewish law, not the proof requirement itself. The Chief Rabbinate's and the courts' gov.il pages could not be fetched."
   - fact: steps

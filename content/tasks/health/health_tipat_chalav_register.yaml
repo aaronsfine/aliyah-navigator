@@ -12,7 +12,7 @@ steps:
   - en: "Find a station near your home with the Ministry of Health's station finder. Stations are run by the Ministry of Health, by the health funds, and by the Jerusalem and Tel Aviv-Yafo municipalities."
   - en: "Ministry of Health stations serve everyone, whatever your health fund. Municipal stations in Jerusalem and Tel Aviv-Yafo serve residents of that city. Health fund stations mainly serve their own members; if your fund has no station in your town, ask your fund which station serves you."
   - en: "Book a first (intake) appointment. Some stations take online bookings; Maccabi members can also book through the Maccabi app, website or *3555."
-  - en: "Bring your child's vaccination record from abroad and any medical papers. The nurse uses them to work out which vaccines your child still needs under the Israeli routine schedule."
+  - en: "Bring your child's vaccination record from abroad and any medical papers. The nurse uses them to work out which vaccines your child still needs under the Israeli routine schedule. Ask the station whether the record needs a translation."
   - en: "Your child gets an Israeli vaccination booklet (pinkas chisunim). Bring it to every visit; each vaccine is written in it."
   - en: "Follow-up visits are set by the station. Under the Ministry of Health's routine schedule, babies are vaccinated at birth and at 1, 2, 4, 6, 12, 18 and 24 months; later doses are given at school."
   - en: "Vaccination is not compulsory: it needs a parent's consent. The Ministry of Health strongly recommends following the routine schedule."
@@ -34,6 +34,10 @@ documents: []
 where:
   office: { en: "A Tipat Chalav (family health) station near your home: Ministry of Health, your health fund's, or (in Jerusalem and Tel Aviv-Yafo) the municipality's." }
 notes_if:
+  # Owner decision 2026-12-13 (H3 #5, TC-1): no cost line; this source note on the conflict.
+  - when: true
+    source_note: true
+    text: { en: "Sources differ on cost: the Ministry of Health, Kol Zchut and Maccabi say Tipat Chalav services are free, while the National Health Insurance Law mentions a patient payment for family health stations. We show no cost; ask your station if you are unsure." }
   - when: true
     text:
       en: "For questions outside opening hours, parents of children up to age 6 can call the Ministry of Health's Tipat Chalav nurses' line at *5400 (extension 1, then 9), Sunday to Thursday 4 p.m. to 9 p.m. and Friday 8 a.m. to 1 p.m.; from abroad, +972-8-6241010."

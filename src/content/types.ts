@@ -188,6 +188,11 @@ export interface Task extends Verification {
   priority_if?: { when: JsonLogicRule; priority: "critical" | "important" | "optional" }[];
   /** Dates in the text that are meant to be in the past (see common.schema.json). */
   historical_dates?: string[];
+  /**
+   * Amounts in the text change every year (owner decision 2026-12-13): the official page with the
+   * current ones, as one of this task's sources (its id). Shown as "Current amounts: <link>".
+   */
+  current_amounts?: { source: string };
   /** The step only informs (nothing has to be done); a passed one asks "Handled, or didn't need it?". */
   information_only?: boolean;
 }

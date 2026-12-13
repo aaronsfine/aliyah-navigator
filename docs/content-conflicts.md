@@ -410,7 +410,8 @@ Zchut and the funds on medical records on switching are compatible in practice.
   2026-01-20) vs given with a patient payment, the family health station fee (National Health
   Insurance Law, Third Addendum, note to s.1; Wikisource revision 2026-09-09). A Maccabi page seen
   only in search results suggests the fund, not the parent, pays that fee.
-- Shown: no cost at all. Open (owner question in `docs/blockers.md`, "H3 decisions").
+- Shown: no cost line, and a Source note on the disagreement (owner decision 2026-12-13, H3 #5). Still
+  open (the item stays unverified).
 - Affects: `health_tipat_chalav_register` (H3, unverified).
 
 ### TC-2. Can a child be vaccinated without the vaccination booklet? [H3]
@@ -1001,8 +1002,9 @@ the same day. Affects `housing_arnona_oleh_discount`, `housing_mortgage_eligibil
 ### USTAX-1. FBAR due date [H2]
 - Values: June 30 (regulation 31 CFR 1010.306(c), not yet amended) vs April 15 with an automatic
   extension to October 15 (statute P.L. 114-41 s.2006(b)(11); FinCEN 2019; IRS 2026; NBN 2026).
-- Shown: April 15 / October 15 (the statute, and the earliest date). Open: whether a later statute
-  over a regulation counts as `law_wins` is an owner question.
+- Shown: April 15 / October 15 (the statute, and the earliest date). Resolved by the owner's decision
+  of 2026-12-13 (H2 #5): the later statute wins over the regulation (`law_wins`, with
+  `law_order: statute_over_regulation`).
 - Affects: `tax_us_return_and_fbar`.
 
 ### USTAX-2. Does the FBAR extension need a request? [H2]

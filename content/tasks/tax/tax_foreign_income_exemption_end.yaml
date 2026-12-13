@@ -34,7 +34,7 @@ where:
 notes_if:
   - when: { "==": [{ var: aliyah_basis }, katin_chozer] }
     text: { en: "As a katin chozer you lived in Israel as a child, so you may not count as a first-time resident. If you were a non-resident for 10 or more years in a row you may count as a veteran returning resident, with the same 10-year exemption; with less time abroad, shorter and narrower exemptions apply. Check with the Tax Authority or a tax professional." }
-  - when: { "==": [{ var: us_person }, "yes"] }
+  - when: { or: [{ "==": [{ var: us_person }, "yes"] }, { and: [{ in: [us, { var: other_citizenships }] }, { "!=": [{ var: us_person }, "no"] }] }] }
     text: { en: "As a US citizen or resident you also file US tax returns every year, and the US-Israel tax treaty decides which country taxes some gains first. Ask an adviser who knows both systems how the end of your Israeli exemption changes your US filing." }
 # Dates in the text that are meant to be in the past (a rule's start).
 historical_dates: ["January 1, 2026"]

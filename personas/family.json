@@ -12,10 +12,14 @@
       2016,
       null
     ],
+    "expecting_baby": "no",
     "child_special_needs": "no",
+    "has_disability": "no",
     "work_situation": [
       "employee"
     ],
+    "multiple_income_sources": "no",
+    "employer_location": "israeli",
     "regulated_profession": [
       "none"
     ],
@@ -24,6 +28,9 @@
     "home_purchase": "plan_to_buy",
     "has_foreign_income_or_assets": "yes",
     "us_person": "no",
+    "other_citizenships": [
+      "none"
+    ],
     "health_fund": "undecided",
     "shipping": "household_goods",
     "car_plan": "import_car",

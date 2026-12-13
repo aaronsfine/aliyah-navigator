@@ -1,0 +1,12 @@
+# H3 owner decision 2026-12-13 (#1).
+id: has_disability
+order: 11
+text: { en: "Do you have a disability or a long-term health condition that limits your work or daily life?" }
+help: { en: "Optional. Used only to show Bituach Leumi's disability benefits for olim. Answer about yourself." }
+type: single
+required: false
+sensitive: true
+options:
+  - { value: "yes", label: { en: "Yes" } }
+  - { value: "no", label: { en: "No" } }
+  - { value: unsure, label: { en: "Not sure" }, unknown: true }

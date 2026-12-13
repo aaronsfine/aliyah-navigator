@@ -1,7 +1,6 @@
-# Facts from docs/research/h3/disability.md (btl_disabled_child_allowance F13-F21). Not tied to
-# the child_special_needs question: its help text promises the answer is used only for the
-# placement committee step (owner question 2 under "H3 decisions" in docs/blockers.md). Until the
-# owner decides, this is a "whenever" step for olim with children under 18.
+# Facts from docs/research/h3/disability.md (btl_disabled_child_allowance F13-F21). Driven by
+# child_special_needs, whose help text was widened to name this step (owner decision 2026-12-13,
+# H3 #2).
 id: btl_disabled_child_allowance
 title: { en: "If your child has a disability: claim Bituach Leumi's disabled child allowance" }
 category: family
@@ -22,9 +21,10 @@ applies_if:
   and:
     - { "in": [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
     - { "some": [{ var: children_ages }, { "<": [{ var: "" }, 18] }] }
+    - { "==": [{ var: child_special_needs }, "yes"] }
 priority: important
 # BTL: for olim the allowance runs from the day the claim is filed, so claim right after aliyah
-# (in the summary and notes). No question asks about a child's disability yet, so no date.
+# (in the summary and notes). No source gives a window, so it stays a "whenever" step.
 timing:
   anchor: whenever
   trigger: { en: "If your child has a disability" }
@@ -114,7 +114,7 @@ fact_sources:
   notes_if: [national_insurance_law, btl_olim_disabled_child, btl_disabled_child_eligibility, btl_disabled_child_claim, btl_parking_card, kz_disabled_child, kz_parking_card]
 notes_for_review:
   - fact: applies_if
-    issue: "no question asks whether a child has a disability that this step may use: child_special_needs' help text promises it is used only for the placement committee step. Until the owner decides (owner question 2 under 'H3 decisions' in docs/blockers.md), this is a 'whenever' step for every oleh with a child under 18. Once decided, the rule should use child_special_needs (with its help text widened) or a new question, and the timing could go back to a window from arrival"
+    issue: "child_special_needs (owner decision 2026-12-13, H3 #2) also covers a diagnosis or a special-education placement that is not a disability, so a 'yes' may show this step where it doesn't fit; the title keeps 'If your child has a disability'. Still a 'whenever' step: no source gives a claim window, only BTL's 'right after aliyah' (in the summary)"
   - fact: applies_if
     issue: "shown to oleh, ezrach oleh and katin chozer families: the allowance is for any insured resident's child (BTL, Kol Zchut). Open: BTL's olim page speaks of an oleh, and for the adult olim disability rules the law s.197(c) and Kol Zchut define the oleh as an oleh visa or Teudat Oleh holder (or an A/5 or permanent-permit holder who received an absorption basket); no cached source says whether ezrach oleh or katin chozer get the olim rule (claim right after arrival, payment from filing). They may still qualify under the general rules as residents"
   - fact: timing

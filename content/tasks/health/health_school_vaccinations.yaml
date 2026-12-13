@@ -9,8 +9,9 @@ category: health
 summary:
   en: "In Israel, routine vaccinations continue at school: the school health service gives booster doses and some new vaccines in certain grades, with a parent's consent. If your school-age child missed vaccines in the Israeli routine schedule, the Ministry of Health recommends catching up as soon as possible, free of charge up to age 18."
 steps:
+  - en: "The routine vaccines from birth to age 6 are given at Tipat Chalav (family health) stations, not at school; see the step on registering at a Tipat Chalav station."
   - en: "When your child starts school, fill in the health statement the school sends at the start of the year (online on the Ministry of Education parents' portal, with your ID number, or on paper) and return it."
-  - en: "Give the school nurse your child's vaccination record from abroad, so the school health team can see which routine vaccines are missing."
+  - en: "Give the school nurse your child's vaccination record from abroad, so the school health team can see which routine vaccines are missing. Ask the nurse whether the record needs a translation."
   - en: "About two weeks before a school vaccination day, parents get a notice. Send the vaccination booklet to the school nurse by the date in the notice, and tell the nurse about any past reactions to vaccines."
   - en: "If you object to a vaccine, write it in the health statement or tell the school health team in advance. Vaccines at school are given only with a parent's consent, but a parent does not have to be present."
   - en: "Up to and including grade 9, missed routine vaccines are given at school by the school health service, free. Ask the school nurse."
@@ -49,6 +50,14 @@ verification: unverified
 verified_by: null
 last_verified: null
 sources:
+  - id: moh_tipat_chalav
+    url: "https://me.health.gov.il/parenting/raising-children/infant-and-child-development/tipat-halav/tipat-halav/"
+    title: "טיפת חלב"
+    publisher: gov_health
+    kind: official
+    language: he
+    last_updated: 2026-06-17
+    fetched: 2026-12-13
   - id: law_nhi
     url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_%D7%9E%D7%9E%D7%9C%D7%9B%D7%AA%D7%99"
     title: "חוק ביטוח בריאות ממלכתי, התשנ\"ד-1994 (סעיף 21א; התוספת השלישית, סעיף 1(7))"
@@ -101,13 +110,13 @@ sources:
 fact_sources:
   applies_if: [law_nhi, kz_school_vaccines, moh_catch_up]
   timing: [moh_catch_up]
-  steps: [moh_school_vaccines, moh_catch_up, moe_school_vaccines, kz_school_vaccines]
+  steps: [moh_school_vaccines, moh_catch_up, moe_school_vaccines, kz_school_vaccines, moh_tipat_chalav]
   where: [moh_school_vaccines, moh_catch_up, kz_school_vaccines]
   cost: [moh_catch_up, kz_school_vaccines]
   notes_if: [moh_school_vaccines, moh_immunization_record]
 notes_for_review:
   - fact: applies_if
-    issue: "No fetched source is specific to olim; the task applies the general catch-up rule. Ages 6-17 by birth year approximate school age (grades 1-9 at school, grade 10 to 18 at the health offices). A child of 5 who starts grade 1 is covered by the Tipat Chalav task instead."
+    issue: "No fetched source is specific to olim; the task applies the general catch-up rule. Ages 6-17 by birth year approximate school age (grades 1-9 at school, grade 10 to 18 at the health offices). A child of 5 who starts grade 1 may get both this step and the Tipat Chalav step (owner decision 2026-12-13, H3 #7: keep both; the first step points to Tipat Chalav for the earlier vaccines)."
   - fact: timing
     issue: "single source (Ministry of Health, 'as soon as possible'); no deadline. The 0-90 day window is our reading."
   - fact: steps

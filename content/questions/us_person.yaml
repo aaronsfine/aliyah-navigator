@@ -1,5 +1,5 @@
 id: us_person
-order: 15
+order: 20
 text: { en: "Are you a US citizen or US tax resident?" }
 help: { en: "Optional." }
 type: single

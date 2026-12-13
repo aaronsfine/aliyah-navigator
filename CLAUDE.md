@@ -187,6 +187,9 @@ npm run ui-personas      # build, open each personas/*.json checklist at 390x844
   `first_month` at the latest (`phaseOf` in `src/engine/schedule.ts`). Approved by the owner in B1.
 - A `whenever` task (timing.anchor `whenever`, a `trigger` instead of offsets) has no window and
   goes in the `whenever` phase; nothing may be timed from it (the validator rejects it).
+- A yearly task (`timing.repeat: yearly`, a fixed `month_day` date) becomes one item per year
+  (`<task>@<year of the due date>`), from the first after arrival up to the next one still to come
+  (at most `YEARLY_ITEMS`); nothing may be timed from it or require it (the validator rejects it).
 - A `birthday` task becomes several items (`<task>@<year>`, `<task>@unknown`) after selection;
   item ids are not always content task ids (completion is keyed by item id).
 

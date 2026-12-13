@@ -1,5 +1,5 @@
 id: housing_situation
-order: 12
+order: 17
 text: { en: "Where will you live at first?" }
 help: { en: "Optional." }
 type: single

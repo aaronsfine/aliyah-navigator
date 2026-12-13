@@ -4,7 +4,7 @@
 # sports coaches and instructors; paramedics answer nurse (the page lists nursing as nurses and
 # paramedics); "Hypnotist" and "Clinical geneticist".
 id: regulated_profession
-order: 10
+order: 15
 text: { en: "Do you work in a profession that needs an Israeli license? Select all that apply." }
 help: { en: "Optional. Grouped by the body that licenses it in Israel; type to search." }
 type: multi

@@ -1,0 +1,13 @@
+# H3 owner decision 2026-12-13 (#1): a marriage plan, not religion, gates the marriage steps.
+id: marriage_plans
+order: 7
+text: { en: "Are you planning to get married in Israel?" }
+help: { en: "Optional. Used only to decide whether to show the steps for getting married in Israel, including showing the Rabbinate that you are Jewish. We don't ask about your religion." }
+type: single
+required: false
+sensitive: true
+show_if: { in: [{ var: marital_status }, [partner_not_married, no_partner]] }
+options:
+  - { value: "yes", label: { en: "Yes" } }
+  - { value: "no", label: { en: "No" } }
+  - { value: unsure, label: { en: "Not sure" }, unknown: true }

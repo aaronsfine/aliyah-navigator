@@ -1,5 +1,5 @@
 id: work_situation
-order: 9
+order: 12
 text: { en: "What will your work situation be? Select all that apply." }
 help: { en: "Optional. Choose Student if you plan to study for a degree or a preparatory course." }
 type: multi
@@ -8,6 +8,7 @@ sensitive: true
 options:
   - { value: employee, label: { en: "Employee" } }
   - { value: self_employed, label: { en: "Self-employed / freelancer" } }
+  - { value: planning_self_employed, label: { en: "Planning to be self-employed" } }
   - { value: retired, label: { en: "Retired" } }
   - { value: student, label: { en: "Student" } }
   - { value: not_working, label: { en: "Not working" }, exclusive: true }

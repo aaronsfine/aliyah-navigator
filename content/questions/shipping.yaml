@@ -1,5 +1,5 @@
 id: shipping
-order: 17
+order: 23
 text: { en: "Are you shipping household goods (a lift) to Israel?" }
 help: { en: "Optional. Bringing a car is asked separately." }
 type: single

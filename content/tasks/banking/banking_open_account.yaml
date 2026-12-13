@@ -36,7 +36,7 @@ notes_if:
     text: { en: "The 30-day rule is for the Teudat Oleh. If you hold a Teudat Zakaut, expect the bank to ask for an Israeli Teudat Zehut." }
   - when: { "==": [{ "var": "status_in_israel" }, true] }
     text: { en: "If you received your status in Israel rather than at the airport, you were not given the Note of Future Bank Account at the airport." }
-  - when: { "==": [{ "var": "us_person" }, "yes"] }
+  - when: { or: [{ "==": [{ "var": "us_person" }, "yes"] }, { and: [{ in: [us, { var: other_citizenships }] }, { "!=": [{ var: us_person }, "no"] }] }] }
     text: { en: "US citizens: the bank will ask for your Social Security number and a W-9 form, because Israeli banks report US account holders. Israeli accounts may also mean you have to file an FBAR in the US; this is US tax law, so ask a US tax adviser." }
   - when: true
     text: { en: "A bank must let any resident open a current account that stays in credit unless it has a reasonable reason to refuse. It must give you a written decision with reasons within 10 business days and may ask only for documents relevant to that decision. Complaints go to the bank's public-inquiries unit." }

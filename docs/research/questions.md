@@ -226,6 +226,26 @@ multi, optional, sensitive; options employee, self_employed, retired, student, n
 - Used by: army_lone_soldier_recognition.
 - Why: proposed by army.md. Lone-soldier recognition and the MoIA grant depend on it.
 
+## Added by the owner's decisions of 2026-12-13 (D2)
+
+Six optional, sensitive questions, each with help text that says what it is used for (H2 and H3
+decisions in `docs/blockers.md`, Resolved), and one new option:
+
+- `marriage_plans` (single: yes / no / not sure; shown to those not married): gates
+  `family_marry_in_israel` and `family_prove_jewish_status`. No question about religion.
+- `expecting_baby` (single: yes / no / not sure): gates `family_new_baby_israel` and, with the
+  citizenships, `family_register_baby_us_canada`.
+- `has_disability` (single: yes / no / not sure): gates `btl_disability_olim`.
+- `multiple_income_sources` (single: yes / no / not sure; shown to employees): gates
+  `tax_coordination`.
+- `employer_location` (single: Israeli / foreign / both; shown to employees): a note in
+  `btl_unemployment_benefit` for foreign-employer work.
+- `other_citizenships` (multi: US / Canada / another / none): the US tax steps (with `us_person`,
+  unless that is "no") and `family_register_baby_us_canada`.
+- `work_situation` gains `planning_self_employed`, shown `moia_business_support`.
+- `child_special_needs`: text widened to disability; its help names both uses (the placement
+  committee step and `btl_disabled_child_allowance`).
+
 ## Proposals not adopted
 
 | Proposed id | From | Decision |

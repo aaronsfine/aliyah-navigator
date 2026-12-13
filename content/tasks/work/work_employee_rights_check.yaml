@@ -20,7 +20,7 @@ steps:
   - { en: "The payslip must show, among other things, your start date and seniority, your job percentage or pay basis, and the days and hours you worked. It shows the vacation and sick days you used and have left." }
   - { en: "It must also show your regular pay and each extra payment (overtime, convalescence pay, vacation pay, sick pay). It shows your gross pay, the deductions (income tax, Bituach Leumi, health insurance, pension fund and any other) and your net pay." }
   - { en: "Finally, it shows your employer's contributions to pension and other benefits, how and to which account you were paid, and the current monthly and hourly minimum wage." }
-  - { en: "Check that you get at least the minimum wage. From April 1, 2026 it is NIS 6,443.85 a month for a full-time job aged 18 and over, or NIS 35.40 an hour; part-time pay is checked in proportion. It is checked against your base pay, cost-of-living pay and any fixed supplement, not against seniority or family supplements, shift pay, bonuses, a 13th salary or travel and other expense refunds. You can't agree to less, even in a trial or training period." }
+  - { en: "Check that you get at least the minimum wage. As of April 1, 2026, it is NIS 6,443.85 a month for a full-time job aged 18 and over, or NIS 35.40 an hour; part-time pay is checked in proportion. It is checked against your base pay, cost-of-living pay and any fixed supplement, not against seniority or family supplements, shift pay, bonuses, a 13th salary or travel and other expense refunds. You can't agree to less, even in a trial or training period." }
   - { en: "Pension: see the step \"Choose your pension fund within 60 days of starting a job\". Your payslip should show your employer's and your own pension contributions." }
   - { en: "Tax: give your employer form 101 within a week of starting or by your first payday, whichever comes first, with your Teudat Oleh for your oleh credit points (see \"Claim your oleh tax credit points from your employer (form 101)\"). Fill in a new one each January 1 and within a week of any change in your details. If you don't hand it in, or leave out the part on your other income, your employer must take tax at the top rate. If you have another job or income, see \"Coordinate your income tax if you have more than one job or income\"." }
 # Olim (the v1 statuses) who work as employees. The notice law covers jobs of more than 30 days
@@ -48,6 +48,8 @@ notes_if:
   - when: true
     text: { en: "The minimum wage is raised from time to time; the amounts here are the ones Bituach Leumi and Kol Zchut give from April 1, 2026. Your payslip must show the current amounts." }
 historical_dates: ["April 1, 2026"]
+# Owner decision 2026-12-13 (H2 #2): amounts "as of [date]" with the official page.
+current_amounts: { source: btl_minimum_wage }
 verification: unverified
 verified_by: null
 last_verified: null

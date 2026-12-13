@@ -15,7 +15,10 @@ steps:
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
-    - { in: [self_employed, { var: work_situation }] }
+    # Owner decision 2026-12-13 (H2 #7): also for those planning to be self-employed.
+    - or:
+        - { in: [self_employed, { var: work_situation }] }
+        - { in: [planning_self_employed, { var: work_situation }] }
 priority: optional
 timing:
   anchor: arrival

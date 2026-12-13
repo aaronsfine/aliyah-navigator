@@ -19,12 +19,12 @@ steps:
   - { en: "NBN says to register the baby with your health fund (kupat cholim) using the birth certificate, and that children are insured at no charge in their parents' health fund until 18." }
   - { en: "Kol Zchut suggests going to a Tipat Chalav (family health) station within about 2 weeks of the birth to open a file and have the baby checked for the first time, or sooner if the hospital tells you to or if breastfeeding is difficult." }
 # Olim (the v1 statuses) are Israeli residents, and the birth grant is for a mother who is a
-# resident or the wife of a resident (law s.40(a)(1), BTL, Kol Zchut). No question asks about a
-# pregnancy, so the rule cannot be narrower; see notes_for_review and the research note's "Questions
-# needed".
+# resident or the wife of a resident (law s.40(a)(1), BTL, Kol Zchut).
+# Owner decision 2026-12-13 (H3 #1): shown to those expecting a baby (expecting_baby).
 applies_if:
-  { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
-# Optional: until an expecting_baby question exists, this step shows to every oleh.
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    - { "==": [{ "var": "expecting_baby" }, "yes"] }
 priority: optional
 # Comes up when someone is expecting a baby, not at a date from arrival (owner decision 2026-12-12 on
 # "whenever" steps). The 9-week, 10-day, 12-month and 18-month limits run from the birth or from
@@ -177,7 +177,7 @@ fact_sources:
   notes_if: [law_national_insurance, btl_maternity_eligibility, kz_maternity_pay, btl_birth_grant_claim, btl_birth_grant_eligibility, kz_birth_grant, law_population_registry, kz_birth_notice, kz_pregnant_olah, nbn_register_baby]
 notes_for_review:
   - fact: applies_if
-    issue: "no question asks whether someone is expecting a baby, so the rule is all olim (a 'whenever' step). Proposed question: expecting_baby (sensitive, optional). Whether olim face any extra condition: none found in the law (ss.40-50), on BTL's maternity pages or on its olim index page (our reading of an absence)"
+    issue: "shown to olim who answer expecting_baby 'yes' (owner decision 2026-12-13). Whether olim face any extra condition: none found in the law (ss.40-50), on BTL's maternity pages or on its olim index page (our reading of an absence)"
   - fact: notes_if
     resolved: true
     rule: law_wins

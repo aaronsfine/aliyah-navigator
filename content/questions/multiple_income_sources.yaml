@@ -1,0 +1,13 @@
+# H2 owner decision 2026-12-13 (#1).
+id: multiple_income_sources
+order: 13
+text: { en: "Will you have more than one job or taxable income in the same year?" }
+help: { en: "Optional. This includes changing jobs during the year, or a salary plus a pension or payments from Bituach Leumi. Used only to show the step on coordinating your income tax." }
+type: single
+required: false
+sensitive: true
+show_if: { in: [employee, { var: work_situation }] }
+options:
+  - { value: "yes", label: { en: "Yes" } }
+  - { value: "no", label: { en: "No" } }
+  - { value: unsure, label: { en: "Not sure" }, unknown: true }

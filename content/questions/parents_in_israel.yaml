@@ -1,5 +1,5 @@
 id: parents_in_israel
-order: 20
+order: 26
 text: { en: "Do your parents live in Israel?" }
 help: { en: "Optional. Used for lone-soldier status if you serve in the army." }
 type: single
