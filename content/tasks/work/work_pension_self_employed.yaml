@@ -32,7 +32,7 @@ notes_if:
   - when: true
     text: { en: "The duty does not apply for a tax year if, at the end of that year, you have reached early-retirement age or have been registered with VAT for less than 6 months since you first registered. So if you open your business from July onward, your first deadline is 31 December of the following year. It also never applies to anyone who was 55 or older when the law took effect. Osek patur and osek murshe are treated the same." }
   - when: true
-    text: { en: "If you don't pay and your income is above 12 times the minimum wage, you get a warning by registered post. Paying the shortfall within 90 days avoids the fine; otherwise the fine is NIS 500, indexed every 1 January." }
+    text: { en: "If you don't pay and your income is above 12 times the minimum wage, you get a warning by registered post. Paying the shortfall within 90 days avoids the fine; otherwise the fine is NIS 500 (Kol Zchut's figure for 2026), updated every 1 January with the price index." }
 verification: unverified
 verified_by: null
 last_verified: null

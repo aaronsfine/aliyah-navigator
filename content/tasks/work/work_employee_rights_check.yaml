@@ -42,12 +42,12 @@ where:
   office: { en: "Ask your employer first. If the employer refuses, you can complain to the Ministry of Labor's labor-law enforcement unit, or sue at the regional labor court." }
 notes_if:
   - when: true
-    text: { en: "If your employer knowingly didn't give you the notice of your terms, the labor court can award you compensation without proof of damage (the law sets up to NIS 15,000, raised each January 1 with the price index). If there is a dispute about a term the notice should have covered and you never got it, the employer has to prove its version." }
+    text: { en: "If your employer knowingly didn't give you the notice of your terms, the labor court can award you compensation without proof of damage (the law sets up to NIS 15,000 as of July 2011, raised each January 1 with the price index, so the current cap is higher). If there is a dispute about a term the notice should have covered and you never got it, the employer has to prove its version." }
   - when: { "<": [{ "var": "age" }, 18] }
     text: { en: "Under 18: your employer must give you the notice of your terms within 7 days (not 30), and tell you of a change within 7 days. A lower minimum wage applies to you, and your payslip must show the one for your age." }
   - when: true
     text: { en: "The minimum wage is raised from time to time; the amounts here are the ones Bituach Leumi and Kol Zchut give from April 1, 2026. Your payslip must show the current amounts." }
-historical_dates: ["April 1, 2026"]
+historical_dates: ["April 1, 2026", "July 2011"]
 # Owner decision 2026-12-13 (H2 #2): amounts "as of [date]" with the official page.
 current_amounts: { source: btl_minimum_wage, what: { en: "minimum wage" } }
 verification: unverified
@@ -173,7 +173,7 @@ notes_for_review:
     values:
       - { value: "sample notice: employer, employee, start date, duties, manager, pay basis and payments, hours, rest day, social payments, union", source: labor_notice_sample }
   - fact: notes_if
-    issue: "the NIS 15,000 compensation cap is the law's base amount (index of July 2011), raised each January 1; no fetched source gives the current figure"
+    issue: "the NIS 15,000 compensation cap is the law's base amount (index of July 2011, shown 'as of July 2011' per owner decision H2 #2), raised each January 1; no fetched source gives the current figure, and no official page with it was found to link"
     values:
       - { value: "up to NIS 15,000, indexed each January 1", source: notice_law }
       - { value: "up to NIS 15,000 (sometimes more)", source: kz_notice }

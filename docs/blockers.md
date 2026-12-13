@@ -226,8 +226,9 @@ disabilities.
   regulations, read on Wikisource), so `family_marry_in_israel` shows the fee "as of January 1, 2026"
   with no "current amounts" link. A link needs an official page (the Ministry of Religious Services or
   a religious council) read in a browser.
-- **Compensation cap in `work_employee_rights_check`:** the NIS 15,000 figure has no "as of" date and
-  no official page for it was fetched; the step's "current amounts" link is for the minimum wage only.
+- **Compensation cap in `work_employee_rights_check`:** shown "as of July 2011" (the law's base
+  index), with "so the current cap is higher"; no fetched source gives the current figure and no
+  official page with it was found to link. The step's "current amounts" link is for the minimum wage.
 - **Source notes are not gated by answers:** in `family_register_baby_us_canada`, a US-only family
   still sees the Canada source line under Source notes (and the reverse). Accept, or should Source
   notes follow the note's own condition?
