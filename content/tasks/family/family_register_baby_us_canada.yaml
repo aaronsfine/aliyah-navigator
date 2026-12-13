@@ -43,8 +43,8 @@ cost:
 notes_if:
   - when: { or: [{ "==": [{ "var": "us_person" }, "yes"] }, { in: [us, { var: other_citizenships }] }] }
     text: { en: "NBN notes that an Israeli citizen needs a visa to enter the United States, so a US citizen baby should have a US passport well before any trip. The Embassy says delivery takes about 6 to 8 weeks from the appointment, so do not book travel that cannot be refunded until you have the documents." }
-  # Not for families who are US citizens only (owner gating 2026-12-13).
-  - when: { "!": { and: [{ in: [us, { var: other_citizenships }] }, { "!": { in: [canada, { var: other_citizenships }] } }] } }
+  # Only for Canadian citizens (owner gating 2026-12-13).
+  - when: { in: [canada, { var: other_citizenships }] }
     text: { en: "Canada: applications from outside Canada and the United States take longer. IRCC says to add 3 to 4 months for mailing if you apply through a Canadian embassy, and 6 to 8 months for a minor living outside Canada and the United States whose application is sent straight to its processing center in Sydney, Nova Scotia." }
 historical_dates: ["March 1, 2026", "December 15, 2025"]
 verification: unverified

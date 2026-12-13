@@ -49,7 +49,7 @@ notes_if:
     text: { en: "The minimum wage is raised from time to time; the amounts here are the ones Bituach Leumi and Kol Zchut give from April 1, 2026. Your payslip must show the current amounts." }
 historical_dates: ["April 1, 2026"]
 # Owner decision 2026-12-13 (H2 #2): amounts "as of [date]" with the official page.
-current_amounts: { source: btl_minimum_wage }
+current_amounts: { source: btl_minimum_wage, what: { en: "minimum wage" } }
 verification: unverified
 verified_by: null
 last_verified: null

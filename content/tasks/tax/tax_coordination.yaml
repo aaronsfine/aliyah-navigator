@@ -43,7 +43,7 @@ notes_if:
     text: { en: "Sources differ on how long the approval takes: Kol Zchut (2026) says it is usually immediate, or within 5 working days if the office must handle it; Nefesh B'Nefesh's older article (2023) says an official approval comes by mail in a week or two. We show the newer source." }
 historical_dates: ["January 1, 2026"]
 # Owner decision 2026-12-13 (H2 #2): amounts "as of [date]" with the official page.
-current_amounts: { source: btl_contribution_coordination }
+current_amounts: { source: btl_contribution_coordination, what: { en: "Bituach Leumi thresholds" } }
 verification: unverified
 verified_by: null
 last_verified: null

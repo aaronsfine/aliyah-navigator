@@ -288,7 +288,7 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
    - Fonts bundled locally, no outside requests. Keep the disclaimer and the privacy line. Passes
      ui-smoke, ui-personas and axe at 390 and 1280.
 
-31. [ ] **D2: owner decisions of 2026-12-13 (H2/H3)**: apply the decisions recorded under "Owner
+31. [x] **D2: owner decisions of 2026-12-13 (H2/H3)**: apply the decisions recorded under "Owner
    decisions, 2026-12-13, H2/H3/N1" in `docs/blockers.md` (Resolved): new optional questions
    (`multiple_income_sources`, `employer_location`, `expecting_baby`, `other_citizenships`,
    marriage plans, `has_disability`), "planning to be self-employed", `child_special_needs` help
@@ -296,3 +296,7 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
    self-employed return) with tests, amounts "as of [date]" with official links, USTAX-1
    `law_wins`, the same-sex marriage line, TC-1 source note, the vaccination-record wording, the
    age-5 line, the rabbinical courts' link. Revacha (H3 #10) is a later item.
+
+32. [ ] **Revacha (H3 #10, owner 2026-12-13):** a separate step on recognizing a disability before
+   aliyah (Revacha, Ministry of Welfare), once the Hebrew Ministry of Welfare page on gov.il has been
+   read (it needs a browser read: gov.il returns 403 to automated fetches). Not started.

@@ -571,7 +571,7 @@ const upperFirst = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 /** "Current amounts: <official page>" for a step whose amounts change every year (owner, 2026-12-13). */
 function currentAmounts(t: Task): Html | null {
   const s = t.current_amounts ? t.sources.find((x) => x.id === t.current_amounts!.source) : undefined;
-  return s ? html`<p class="current-amounts">These amounts change. For the current ones, see ${extLink(s.url, upperFirst(sourceName(s)))}${s.language === "he" ? " (in Hebrew)" : ""}.</p>` : null;
+  return s ? html`<p class="current-amounts">These amounts change. For the current ${t.current_amounts!.what?.en ?? "ones"}, see ${extLink(s.url, upperFirst(sourceName(s)))}${s.language === "he" ? " (in Hebrew)" : ""}.</p>` : null;
 }
 
 const TOOLBAR = html`<div class="buttons toolbar no-print">

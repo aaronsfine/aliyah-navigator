@@ -200,6 +200,22 @@ vaccine-guidelines-db pages, the Ministry of Transport's disability_parking_badg
 terms guide and procedure PDF (amended June 11, 2026), and the Ministry of Aliyah's pages on olim with
 disabilities.
 
+### D2 follow-ups (run 8, for the owner; nothing blocked)
+
+- **Marriage fee link (H2 #2):** no official page with the current fee was fetched (the fee is in the
+  regulations, read on Wikisource), so `family_marry_in_israel` shows the fee "as of January 1, 2026"
+  with no "current amounts" link. A link needs an official page (the Ministry of Religious Services or
+  a religious council) read in a browser.
+- **Compensation cap in `work_employee_rights_check`:** the NIS 15,000 figure has no "as of" date and
+  no official page for it was fetched; the step's "current amounts" link is for the minimum wage only.
+- **Source notes are not gated by answers:** in `family_register_baby_us_canada`, a US-only family
+  still sees the Canada source line under Source notes (and the reverse). Accept, or should Source
+  notes follow the note's own condition?
+- **Yearly steps repeat their notes:** the IRS Israel relief note (dated 2026-09-30 to 2027-09-30)
+  shows on every year's US return item; it names its own dates.
+- **Rabbinical courts' link:** `https://www.gov.il/he/service/rbc-jewish-confirmation` returns 403 to
+  automated fetches and was not read; a browser check that it is the right page would help.
+
 ## Blocked items
 
 ## Resolved

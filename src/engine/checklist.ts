@@ -234,16 +234,6 @@ export function buildChecklist(content: EngineContent, input: ChecklistInput): C
     selected.delete(id);
     const base = results.get(id)!;
     const first = dateInPeriod(arrivalDate, fd.month_day, fd.year_starts, fd.years_ahead);
-    const to = task.timing.offset_days!.to;
-    const end = (d: string) => (typeof to === "number" ? addDays(d, to) : d);
-    const firstYear = yearOf(first);
-    const dates: string[] = [];
-    for (let y = firstYear; y <= firstYear + 200; y++) {
-      const d = `${y}${first.slice(4)}`;
-      dates.push(d);
-      if (end(d) >= today) break;
-    }
-    const shown = dates.slice(-YEARLY_ITEMS);
     // Offsets are written for a common year; they are kept as calendar days, so a window that opens
     // on 1 January in a common year opens on 1 January in a leap year too.
     const md = first.slice(4);
@@ -255,6 +245,18 @@ export function buildChecklist(content: EngineContent, input: ChecklistInput): C
     };
     const fromOf = onCalendar(task.timing.offset_days!.from);
     const toOf = onCalendar(task.timing.offset_days!.to);
+    const end = (d: string) => {
+      const to = toOf(yearOf(d));
+      return typeof to === "number" ? addDays(d, to) : d;
+    };
+    const firstYear = yearOf(first);
+    const dates: string[] = [];
+    for (let y = firstYear; y <= firstYear + 200; y++) {
+      const d = `${y}${first.slice(4)}`;
+      dates.push(d);
+      if (end(d) >= today) break;
+    }
+    const shown = dates.slice(-YEARLY_ITEMS);
     for (const d of shown) {
       const iid = `${id}@${d.slice(0, 4)}`;
       const y = yearOf(d);

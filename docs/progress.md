@@ -341,4 +341,17 @@ review and merge `auto/run-7`, answer "N1", "H2 decisions" and "H3 decisions" in
   "Answer this" in the example, a sources claim, two "Start over" labels, missing checks) and
   three lows fixed. Review cost 89,325 subagent tokens.
 
-**Next step:** D2 (backlog item 31).
+- D2 done (`340b194`, `bb2a4d0`, `ee5345c` and the next commit): yearly steps in the engine
+  (`timing.repeat: yearly`, `<task>@<year>`, at most 4 years, leap-year safe windows) for the US
+  return/FBAR and the self-employed return; USTAX-1 resolved (`law_wins` with
+  `law_order: statute_over_regulation`); six optional questions (`marriage_plans`, `expecting_baby`,
+  `has_disability`, `multiple_income_sources`, `employer_location`, `other_citizenships`),
+  `planning_self_employed`, `child_special_needs` widened, and the gating; `current_amounts` links and
+  "as of" amounts; the same-sex marriage line; TC-1 Source note; vaccination-record wording; the age-5
+  line; the rabbinical courts' gov.il link only. Family persona answers the new questions. Reviewer:
+  round 1 one high (other_citizenships help text) and six mediums, fixed; round 2 no high, two
+  mediums and two lows fixed. Follow-ups for the owner: "D2 follow-ups" in `docs/blockers.md`.
+  Review cost 141,911 + 61,882 subagent tokens.
+
+**Next step:** run 8 is finished (A, B, N1 and D2 done). Wait for the owner: review and merge
+`auto/run-8`; item 32 (Revacha) waits for a browser read of the Ministry of Welfare page.

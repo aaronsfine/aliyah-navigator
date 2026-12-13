@@ -7,6 +7,8 @@ import { dirname, join } from "node:path";
 import { loadContent } from "../../scripts/lib/load-content";
 import type { ContentDocument, Question, Task } from "../../src/content/types";
 import { emptyState, parseState, serializeState } from "../../src/app/state";
+import { buildChecklist } from "../../src/engine";
+import type { Answers } from "../../src/content/types";
 import { renderStep } from "../../src/app/render";
 import { plainSourceNotes } from "../../src/app/verification";
 
@@ -34,11 +36,32 @@ describe("D2 in the app", () => {
   it("shows the current-amounts link, saying the page is in Hebrew", () => {
     const state = { ...emptyState(), answers, finished: true };
     const out = renderStep(repo, state, TODAY, "work_employee_rights_check").value;
-    expect(out).toMatch(/These amounts change\. For the current ones, see <a [^>]*>Bituach Leumi<\/a> \(in Hebrew\)\./);
+    expect(out).toMatch(/These amounts change\. For the current minimum wage, see <a [^>]*>Bituach Leumi<\/a> \(in Hebrew\)\./);
   });
 
   it("says the statute overrides the regulation for the FBAR date (USTAX-1)", () => {
     const t = repo.tasks.find((x) => x.id === "tax_us_return_and_fbar")!;
     expect(plainSourceNotes(t).lines.some((l) => l.text.endsWith("We follow the statute, which overrides the regulation."))).toBe(true);
+  });
+});
+
+describe("family_register_baby_us_canada notes by citizenship (owner gating 2026-12-13)", () => {
+  const notes = (extra: Record<string, unknown>) => {
+    const a = { arrival_date: "2027-03-01", aliyah_basis: "oleh", expecting_baby: "yes", ...extra } as Answers;
+    const item = buildChecklist(repo, { answers: a, today: TODAY }).items.find((i) => i.task.id === "family_register_baby_us_canada");
+    const by = (word: string) => item?.notes.find((n) => n.text.en.startsWith(word))?.status ?? "hidden";
+    return { item: !!item, us: by("NBN notes"), canada: by("Canada:") };
+  };
+  it("US only (us_person no): no Canada note", () => {
+    expect(notes({ other_citizenships: ["us"], us_person: "no" })).toMatchObject({ item: true, canada: "hidden" });
+  });
+  it("Canada only: the Canada note, no US note", () => {
+    expect(notes({ other_citizenships: ["canada"], us_person: "no" })).toEqual({ item: true, us: "hidden", canada: "applies" });
+  });
+  it("US person with citizenships skipped: the US note, the Canada note might apply", () => {
+    expect(notes({ us_person: "yes" })).toEqual({ item: true, us: "applies", canada: "maybe" });
+  });
+  it("US person with no other citizenship: no Canada note", () => {
+    expect(notes({ us_person: "yes", other_citizenships: ["none"] })).toMatchObject({ us: "applies", canada: "hidden" });
   });
 });
