@@ -1039,9 +1039,10 @@ the same day. Affects `housing_arnona_oleh_discount`, `housing_mortgage_eligibil
 - Affects: `family_prove_jewish_status` (H3, unverified).
 
 ### JS-2. Fee for a Jewish status clarification (birur yahadut) [H3]
-- Values: no fee (Kol Zchut, 2025-07-31) vs a referral from the marriage registrar exempts you from a
-  NIS 250 fee (ITIM, 2026-02-22). They may not contradict (a fee may apply without a referral), but
-  no source states the rule; the courts' form says nothing.
+- Values: no fee (Kol Zchut, 2025-07-31; the rabbinical courts' gov.il service page, updated
+  2025-07-24, read from a 2026-03-13 archive snapshot, says the service is free) vs a referral from
+  the marriage registrar exempts you from a NIS 250 fee (ITIM, 2026-02-22). They may not contradict
+  (a fee may apply without a referral), but no source states the rule; the courts' form says nothing.
 - Shown: both, in `cost`. Open.
 - Affects: `family_prove_jewish_status` (H3, unverified).
 

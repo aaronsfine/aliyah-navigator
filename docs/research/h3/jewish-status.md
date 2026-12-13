@@ -202,3 +202,21 @@ future `doc_rabbi_letter_jewish_status` (letter from a recognized rabbi abroad) 
   file, not edited). docs/gov-il-pages.md: add rbc-jewish-confirmation.
 - **Questions:** none changed.
 - **Snapshots:** persona and matrix snapshots will change for this new task; not updated here.
+
+## Run 8 (2026-12-13): the rabbinical courts' service page
+
+`https://www.gov.il/he/service/rbc-jewish-confirmation` returns 403 to a plain fetch and to
+`npm run fetch-rendered`, so it was read from the web.archive.org snapshot of 2026-03-13
+(`rbc_birur_page`; the page itself says it was updated 2025-07-24). Paraphrased:
+
+- It is the courts' service for applying to open a Jewish status clarification (birur yahadut), at
+  any age and not only close to a wedding; the confirmation then holds for marriage and other uses.
+- Apply with the courts' request form plus documents (ID or passport with the appendix; parents' or
+  maternal relatives' marriage documents; original birth certificates of the applicant and relatives;
+  an Israeli rabbinical court confirmation for a maternal relative if there is one; family photos),
+  sent by email to the clarification center or handed in at the court's office. A meeting with an
+  investigator and then a hearing follow; bring the originals to the meeting.
+- The page says the service is free (added to JS-2 in `docs/content-conflicts.md`; JS-2 stays open).
+- Earlier relatives' clarifications can help close relatives; say so when applying.
+
+Reader text is unchanged (owner decision H3 #9: link the page only, no phone numbers or email).

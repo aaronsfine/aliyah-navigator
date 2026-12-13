@@ -234,7 +234,8 @@ disabilities.
 - **Yearly steps repeat their notes:** the IRS Israel relief note (dated 2026-09-30 to 2027-09-30)
   shows on every year's US return item; it names its own dates.
 - **Rabbinical courts' link:** `https://www.gov.il/he/service/rbc-jewish-confirmation` returns 403 to
-  automated fetches and was not read; a browser check that it is the right page would help.
+  automated fetches; it was read from a web.archive.org snapshot of 2026-03-13 and is the right page
+  (`docs/research/h3/jewish-status.md`). It also says the service is free (JS-2, still open).
 
 ## Blocked items
 
@@ -252,9 +253,9 @@ H2 (questions in the H2 list, now answered):
 4. Add yearly recurrence to the engine: a step can repeat every year by a fixed date ("every year
    by April 15"). Use it for `tax_us_return_and_fbar` and the self-employed return. With tests.
 5. USTAX-1: yes. The later statute wins over the regulation (`law_wins`).
-6. Keep the IRS Israel relief note with its expiry date. Its start date stays in
-   `historical_dates`; the expiry date (September 30, 2027) is deliberately not listed there, so
-   `npm run validate` warns once it has passed.
+6. Keep the IRS Israel relief note with its expiry date, recorded in `historical_dates` so
+   `npm run validate` warns once it has passed. (Applied as an end-date entry,
+   `{ date: "September 30, 2027", expires: true }`: see "D2 notes on two decisions".)
 7. Publish `moia_business_support` with its source note. Add "planning to be self-employed" as an
    option on the existing self-employment question, and show the step to that option too.
 8. "Get advice" on pensions abroad is enough.

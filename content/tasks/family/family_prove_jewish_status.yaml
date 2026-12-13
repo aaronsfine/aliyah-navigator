@@ -64,6 +64,15 @@ sources:
     last_updated: 2026-05-08
     fetched: 2026-12-13
     archived_from: "https://www.gov.il/BlobFolder/service/rbc-jewish-confirmation/he/request%20judaism.pdf"
+  - id: rbc_birur_page
+    url: "https://web.archive.org/web/20260313175546/https://www.gov.il/he/service/rbc-jewish-confirmation"
+    title: "בקשה לפתיחת הליך בירור יהדות | בתי הדין הרבניים"
+    publisher: gov_rabbinical_courts
+    kind: official
+    language: he
+    last_updated: 2026-03-13
+    fetched: 2026-12-13
+    archived_from: "https://www.gov.il/he/service/rbc-jewish-confirmation"
   - id: kz_birur_yahadut
     url: "https://www.kolzchut.org.il/he/%D7%91%D7%99%D7%A8%D7%95%D7%A8_%D7%99%D7%94%D7%93%D7%95%D7%AA"
     title: "בירור יהדות"
@@ -106,13 +115,13 @@ sources:
     fetched: 2026-12-13
 fact_sources:
   applies_if: [law_rabbinical_courts_jurisdiction, kz_marriage_jews, kz_ishur_yahadut, itim_proof_marriage]
-  steps: [rbc_birur_form, kz_birur_yahadut, kz_ishur_yahadut, itim_proof_marriage, nbn_registering_marriage]
-  where: [kz_birur_yahadut, rbc_birur_form, itim_proof_marriage, nbn_registering_marriage]
-  cost: [kz_birur_yahadut, itim_proof_marriage]
+  steps: [rbc_birur_form, rbc_birur_page, kz_birur_yahadut, kz_ishur_yahadut, itim_proof_marriage, nbn_registering_marriage]
+  where: [kz_birur_yahadut, rbc_birur_form, rbc_birur_page, itim_proof_marriage, nbn_registering_marriage]
+  cost: [kz_birur_yahadut, rbc_birur_page, itim_proof_marriage]
   notes_if: [kz_birur_yahadut, rbc_birur_form, itim_proof_marriage, nbn_registering_marriage]
 notes_for_review:
   - fact: where
-    issue: "the link (owner decision 2026-12-13, H3 #9) is the rabbinical courts' gov.il service page, the folder of the request form we read (rbc_birur_form); the page itself returns 403 to automated fetches and was not read"
+    issue: "the link (owner decision 2026-12-13, H3 #9) is the rabbinical courts' gov.il service page; it returns 403 to automated fetches, so it was read from a web.archive.org snapshot of 2026-03-13 (rbc_birur_page; the page says it was updated 2025-07-24): it is the service for applying to open a Jewish status clarification, with the form, sent by email or brought to the court's office. The where text rests on it with the form, but the whole where field is still single-publisher for the office (see the next notes)"
   - fact: applies_if
     issue: "no question asks about religion (owner decision 2026-12-13): the rule is olim who are not married and plan to marry in Israel (marriage_plans), so a family member of a Jew who is not Jewish is shown a step that may not fit. Married readers are excluded, although no source limits birur yahadut to people about to marry (the form says any age, any time); the title says the step is for registering to marry."
   - fact: applies_if
@@ -130,6 +139,6 @@ notes_for_review:
       - { value: "only if living abroad or made aliyah less than six months before registering", source: itim_proof_marriage }
       - { value: "always", source: nbn_registering_marriage }
   - fact: where
-    issue: "the regional rabbinical court nearest home is Kol Zchut and the courts' form (which refers to the courts' local jurisdiction rules); the marriage registration office is NBN (local religious council) and ITIM; family_marry_in_israel says by law any marriage registrar may be used, so the where text does not say 'local'. The gov.il service page (rbc-jewish-confirmation) and the religious councils list were not fetched (gov.il blocks automated clients)."
+    issue: "the regional rabbinical court nearest home is Kol Zchut and the courts' form (which refers to the courts' local jurisdiction rules); the marriage registration office is NBN (local religious council) and ITIM; family_marry_in_israel says by law any marriage registrar may be used, so the where text does not say 'local'. The gov.il service page (rbc-jewish-confirmation) was read only from a 2026-03-13 archive snapshot (rbc_birur_page); the religious councils list was not fetched (gov.il blocks automated clients)."
   - fact: notes_if
     issue: "Ethiopian-community clarification: Kol Zchut and ITIM agree it is separate; ITIM names the gov.il page providing_jewish_certificates (not fetched). Shorashim is named by ITIM only."
