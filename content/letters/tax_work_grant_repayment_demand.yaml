@@ -1,0 +1,110 @@
+# Letter TX-10 (docs/coverage/letters.md): the Tax Authority's demand to pay back a work grant paid
+# above your entitlement. Research notes: docs/research/letters/l6-b.md. No official sample letter
+# seen: the headings are the law's terms (s. 13: "תשלום ביתר", "סכום היתר", "דרישה להחזר"), and the
+# grant's name is required as the topic.
+id: tax_work_grant_repayment_demand
+sender: tax_authority
+title: { en: "Tax Authority: demand to pay back part of a work grant" }
+hebrew_title: "דרישה להחזר מענק עבודה ששולם ביתר"
+priority_score: 4
+markers:
+  sender_names: ["רשות המסים", "רשות המסים בישראל", "רשות המיסים", "רשות המיסים בישראל"]
+  headings: ["דרישה להחזר", "הדרישה להחזר", "סכום היתר", "תשלום ביתר"]
+  # Only letters about the work grant.
+  topic: ["מענק עבודה", "למענק עבודה", "מענק העבודה", "למענק העבודה", "במענק עבודה"]
+  supporting: ["הפרשי הצמדה", "הפרשי הצמדה וריבית", "סכום המענק", "פקודת המסים"]
+  # The decision on an objection quotes the amounts but is another letter; so is Bituach Leumi's
+  # grant for "preferred work" (its name contains the words "מענק עבודה"), and an income tax assessment that mentions the grant.
+  exclude: ["החלטה בהשגה", "ההחלטה בהשגה", "החלטת המנהל בהשגה", "החלטה מנומקת בהשגה", "עבודה מועדפת", "הודעת שומה", "הודעת השומה", "תיקון קביעת", "תיקון הקביעה", "תישלח בנפרד", "יישלח בנפרד", "תשלח בנפרד", "להחזר מס", "החזר מס", "הדרישה להחזר מס", "תישלח אליך דרישה", "תישלח דרישה", "דרישה להחזר תישלח", "תישלח אליך דרישה להחזר", "עלולה להישלח", "ייתכן שתישלח"]
+meaning:
+  en: "The Tax Authority says you were paid more work grant than you were entitled to, and demands that you pay back the difference. By law you must pay back the extra amount through the Tax Authority, with index linkage from the day it was paid to you until you repay it. If the Tax Authority finds the extra was paid because of an attempt to get the grant by fraud, interest is added too."
+action:
+  en: "Write down the day you received the demand: your time counts from then. Check the amounts against the decision on your grant and your income for that year. If you agree, pay the amount in the letter within the deadline, in the way the letter says. If you can't pay, or think the demand is wrong, contact the Tax Authority before the deadline."
+deadline:
+  kind: days
+  days: 90
+  counts_from: delivery
+  hard: true
+  text: { en: "Pay back the extra amount within 90 days of the day you received the demand." }
+consequences:
+  en: "If you don't pay, the Tax Authority can collect the amount as if it were a tax, under the Taxes (Collection) Ordinance: without going to court, it can seize money and property of yours held by others, such as your bank, and seize your belongings. The extra amount can also be taken out of any work grant due to you later."
+respond:
+  en: "If you think the demand is wrong, write to the Tax Authority and explain why, with documents. By law the Tax Authority may decide not to collect the extra amount, or not to add index linkage, if that is fair in your case, including because of your financial situation (but not if the grant was obtained by fraud). Ask for this in writing before the deadline."
+contacts:
+  - name: { en: "Tax Authority information center (work grant)" }
+    phone: "*4954"
+  - name: { en: "Tax Authority information center (regular number)" }
+    phone: "02-5656400"
+  - name: { en: "Tax Authority: contact form about the work grant" }
+    url: "https://go.gov.il/MaanakAvoda"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: law_work_grant
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%9C%D7%94%D7%92%D7%93%D7%9C%D7%AA_%D7%A9%D7%99%D7%A2%D7%95%D7%A8_%D7%94%D7%94%D7%A9%D7%AA%D7%AA%D7%A4%D7%95%D7%AA_%D7%91%D7%9B%D7%95%D7%97_%D7%94%D7%A2%D7%91%D7%95%D7%93%D7%94_%D7%95%D7%9C%D7%A6%D7%9E%D7%A6%D7%95%D7%9D_%D7%A4%D7%A2%D7%A8%D7%99%D7%9D_%D7%97%D7%91%D7%A8%D7%AA%D7%99%D7%99%D7%9D_(%D7%9E%D7%A2%D7%A0%D7%A7_%D7%A2%D7%91%D7%95%D7%93%D7%94)"
+    title: "חוק להגדלת שיעור ההשתתפות בכוח העבודה ולצמצום פערים חברתיים (מענק עבודה), התשס״ח–2007"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-09-09
+    fetched: 2026-12-13
+  - id: kz_work_grant
+    url: "https://www.kolzchut.org.il/he/%D7%9E%D7%A2%D7%A0%D7%A7_%D7%A2%D7%91%D7%95%D7%93%D7%94_(%D7%9E%D7%A2%D7%A0%D7%A7_%D7%94%D7%9B%D7%A0%D7%A1%D7%94,_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_%D7%A9%D7%9C%D7%99%D7%9C%D7%99)"
+    title: "מענק עבודה (מענק הכנסה, מס הכנסה שלילי)"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-07-06
+    fetched: 2026-12-13
+  - id: ord_tax_collection
+    url: "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%94%D7%9E%D7%A1%D7%99%D7%9D_(%D7%92%D7%91%D7%99%D7%94)"
+    title: "פקודת המסים (גביה)"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-09-15
+    fetched: 2026-12-13
+  - id: tax_work_grant_claim
+    # The Tax Authority's service page (web.archive.org copy; gov.il blocks automated reads).
+    url: "https://web.archive.org/web/20260716074850/https://www.gov.il/he/service/submitting-an-online-claim-for-job-grant"
+    archived_from: "https://www.gov.il/he/service/submitting-an-online-claim-for-job-grant"
+    title: "הגשת בקשה למענק עבודה"
+    publisher: gov_tax
+    kind: official
+    language: he
+    last_updated: 2026-07-16
+    fetched: 2026-12-13
+fact_sources:
+  sender: [law_work_grant, kz_work_grant]
+  title: [law_work_grant, kz_work_grant]
+  hebrew_title: [law_work_grant, kz_work_grant]
+  markers: [law_work_grant]
+  meaning: [law_work_grant, kz_work_grant]
+  action: [law_work_grant, kz_work_grant]
+  deadline: [law_work_grant, kz_work_grant]
+  consequences: [law_work_grant, ord_tax_collection]
+  respond: [law_work_grant]
+  contacts: [tax_work_grant_claim, kz_work_grant]
+notes_for_review:
+  - fact: markers
+    issue: "L6 review 3: the work grant decision, garnishment and assessment entries were held back; a letter that says a repayment demand will be sent later is excluded, and so are tax refund letters ('החזר מס')."
+  - fact: markers
+    issue: "L6 review: a corrected decision saying a demand will be sent separately is excluded. A heading such as 'דרישה להשבת מענק עבודה' is not a marker (not in an official source)."
+  - fact: markers
+    issue: "no real demand letter or official sample seen. Headings are the law's terms (s. 13: the section's title, 'the excess amount', 'a demand for repayment'); the printed heading is not confirmed. The grant's name is required as the topic"
+    values:
+      - { value: "repay the excess within 90 days of the director's demand for repayment", source: law_work_grant }
+  - fact: meaning
+    issue: "single source: interest on top of index linkage when the grant was sought by fraud is in the law only (s. 13(b)); Kol Zchut mentions index linkage only"
+    values:
+      - { value: "index linkage, and interest when obtained by fraud", source: law_work_grant }
+      - { value: "repay with index linkage", source: kz_work_grant }
+  - fact: consequences
+    issue: "single source: collection as a tax under the Taxes (Collection) Ordinance and offsetting from later grants are in the law only (s. 13(d), (e)); what the Ordinance allows (seizure at third parties without a court, s. 7; seizure of belongings after a written demand, ss. 4-5) is from the Ordinance"
+  - fact: respond
+    issue: "single source: the director's power to waive collection or linkage (s. 13(c)) is in the law only. No source says whether the demand itself can be objected to (the law's objection in s. 10 is against the decision on entitlement, s. 9); the reader is told to write to the Tax Authority, not to object"
+  - fact: contacts
+    issue: "02-5656400 and the contact-form link are on the Tax Authority's page only (archived copy, July 2026); *4954 is also on Kol Zchut"
+    values:
+      - { value: "02-5656400; go.gov.il/MaanakAvoda", source: tax_work_grant_claim }

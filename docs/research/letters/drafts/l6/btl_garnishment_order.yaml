@@ -1,0 +1,131 @@
+# Letter BL-08 (docs/coverage/letters.md): your copy of a garnishment order Bituach Leumi sent to a
+# third party (a bank, an employer, ...) for a contributions debt. Research notes:
+# docs/research/letters/l6-b.md. No real order seen: the headings are the order's title in the Taxes
+# (Collection) Regulations (form 9) and Bituach Leumi's own name for it; the topic is the collection
+# officer or the Ordinance the order is given under, which a bank's or employer's letter about a
+# garnishment does not usually name. The Execution Office's and a city's garnishments have other senders.
+id: btl_garnishment_order
+sender: btl
+title: { en: "Bituach Leumi: copy of a garnishment order on your money or property" }
+hebrew_title: "צו עיקול נכסי החייב הנמצאים בידי צד שלישי"
+priority_score: 5
+markers:
+  sender_names: ["המוסד לביטוח לאומי", "המוסד לביטוח הלאומי", "הביטוח הלאומי", "ביטוח לאומי"]
+  headings: ["צו עיקול נכסי החייב הנמצאים בידי צד שלישי", "צו עיקול נכסי חייב הנמצאים בידי צד שלישי", "צו לעיקול נכסים", "צו לעיקול נכסי החייב"]
+  # The order is given by a collection officer under the Taxes (Collection) Ordinance.
+  # (L6 review) A debt in Bituach Leumi contributions: other collectors use the same form and may
+  # mention Bituach Leumi benefits.
+  topic: ["דמי ביטוח", "בדמי ביטוח", "חוב בדמי ביטוח", "דמי ביטוח לאומי", "דמי הביטוח", "בדמי הביטוח", "פקיד גבייה", "פקיד הגבייה", "פקיד גביה", "פקיד הגביה", "פקיד גבייה ראשי", "הממונה על הגבייה", "הממונה על הגביה", "פקודת המסים"]
+  supporting: ["פקיד גבייה", "פקיד הגבייה", "פקיד גביה", "פקיד הגביה", "פקיד גבייה ראשי", "הממונה על הגבייה", "הממונה על הגביה", "פקודת המסים", "צד שלישי", "הצד השלישי", "החייב"]
+  # A cancellation (btl_garnishment_cancelled) quotes the order's title: phrases only a cancellation
+  # has. Other collectors' orders and banks' notices of an order are other letters (L6 review).
+  exclude: ["ביטול צו עיקול", "ביטול צו העיקול", "העיקול בוטל", "העיקול מבוטל", "הנני מבטל", "בוטל בזאת", "מבוטל בזאת", "עיריית", "המועצה המקומית", "המועצה האזורית", "רשות המסים", "התקבל בבנק", "הודעה ללקוח", "לקוח יקר", "לקוחה יקרה", "הוצאה לפועל", "ההוצאה לפועל", "לשכת ההוצאה לפועל", "לשכת הוצאה לפועל", "רשות האכיפה והגבייה", "עירית", "העירייה", "העיריה", "מועצה מקומית", "מועצה אזורית", "רשות המסים בישראל", "רשות המיסים", "רשות המיסים בישראל", "פקיד השומה", "משרד השומה", "כוונה להטיל", "כוונה לעקל", "התראה לפני", "לפני הטלת", "יוטל עיקול", "יוטל צו", "ששולמה ביתר", "תשלום יתר", "בתשלום יתר"]
+meaning:
+  en: "Bituach Leumi sent an order to a third party that may hold money or property of yours (a bank, a provident fund, an insurance or credit card company, a government office, an employer or a supplier), telling it to hold that money or property toward your unpaid debt of insurance contributions. This letter is your copy. Bituach Leumi does not need a court for this: the law lets it collect contributions the way the state collects taxes. The order covers what the third party holds when it gets the order, and what reaches it in the next three months (Bituach Leumi's page says the order is valid for 90 days from the day it was sent)."
+action:
+  en: "Act now. Check what the debt is for in your personal account on the Bituach Leumi website, or with the insurance and collection department at your branch. If you owe it, pay it, or sign a payment plan with the branch. Bituach Leumi says it sends an order canceling the garnishment, to every body that got the order, once the debt is settled in any way; Kol Zchut says this happens once you sign an approved payment plan and pay its first payment slip. If you think the debt is wrong, tell the branch right away."
+deadline:
+  kind: none
+  text: { en: "This copy sets you no deadline to reply. But the third party must tell Bituach Leumi within 10 days what it holds of yours, and money in your account can be handed over to Bituach Leumi quickly, so act at once." }
+consequences:
+  en: "The third party must hand over what it holds as the order says. Money, and debts already due to you (such as salary), can be handed over right away. For other property, Bituach Leumi first sends you a notice about what was seized; 14 days after that notice it can order the property handed over unless you pay or agree on a way to pay, and in that time you can ask which seized item should pay the debt. If property is jointly owned, only your share is seized."
+respond:
+  en: "Contact the insurance and collection department at your branch to pay, to agree on a payment plan, or to explain why the debt is wrong. Benefit money that Bituach Leumi paid into your bank account cannot be seized for 30 days from the day it was paid (except for child or spousal support ordered by a court); if such money was held, tell the branch and your bank. While you keep to a signed payment plan, Bituach Leumi treats the contributions in it as paid for your right to benefits."
+contacts:
+  - name: { en: "Bituach Leumi national phone line" }
+    phone: "*6050"
+  - name: { en: "Bituach Leumi national phone line (regular number)" }
+    phone: "04-8812345"
+  - name: { en: "Bituach Leumi phone line for paying a contributions debt" }
+    phone: "08-6509911"
+  - name: { en: "Bituach Leumi personal account (debt details and payment)" }
+    url: "https://ps.btl.gov.il/"
+  - name: { en: "Bituach Leumi branches" }
+    url: "https://www.btl.gov.il/snifim/Pages/default.aspx"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: btl_achifa
+    url: "https://www.btl.gov.il/Insurance/Achifa/Pages/achifa-misradit.aspx"
+    title: "ביצוע פעולות אכיפה- עיקולים"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+  - id: kz_btl_debt
+    url: "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%97%D7%95%D7%91_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99"
+    title: "תשלום חוב לביטוח לאומי"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-08-06
+    fetched: 2026-12-13
+  - id: law_national_insurance
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%94%D7%9C%D7%90%D7%95%D7%9E%D7%99"
+    title: "חוק הביטוח הלאומי [נוסח משולב], התשנ״ה–1995"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-11-22
+    fetched: 2026-12-13
+  - id: ord_tax_collection
+    url: "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%94%D7%9E%D7%A1%D7%99%D7%9D_(%D7%92%D7%91%D7%99%D7%94)"
+    title: "פקודת המסים (גביה)"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-09-15
+    fetched: 2026-12-13
+  - id: regs_tax_collection
+    # Regulations of the Minister of Finance, hosted on Hebrew Wikisource (form titles only; the forms' text is not on the page).
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%9E%D7%A1%D7%99%D7%9D_(%D7%92%D7%91%D7%99%D7%94)"
+    title: "תקנות המסים (גביה), תשל״ד–1974"
+    publisher: gov_finance
+    kind: law
+    language: he
+    last_updated: 2025-05-13
+    fetched: 2026-12-13
+fact_sources:
+  sender: [btl_achifa, law_national_insurance]
+  title: [btl_achifa, regs_tax_collection]
+  hebrew_title: [regs_tax_collection]
+  markers: [regs_tax_collection, btl_achifa, ord_tax_collection]
+  meaning: [btl_achifa, law_national_insurance, ord_tax_collection]
+  action: [btl_achifa, kz_btl_debt]
+  deadline: [ord_tax_collection]
+  consequences: [ord_tax_collection]
+  respond: [kz_btl_debt, law_national_insurance]
+  contacts: [btl_achifa, kz_btl_debt]
+notes_for_review:
+  - fact: markers
+    issue: "L6 review 2: warnings before an order ('כוונה להטיל', 'התראה לפני') and orders for an overpaid benefit are excluded; the explanation is about a contributions debt. An order to an employer that mentions deducting income tax still matches (the bare 'מס הכנסה' exclude was removed)."
+  - fact: markers
+    issue: "L6 review: other collectors' form-9 orders (municipalities, Tax Authority), banks' notices and Execution Office orders are excluded. A Bituach Leumi benefit-debt letter that warns of a garnishment ties with this entry. A heading such as 'הודעה על צו עיקול' is not a marker (not in an official source)."
+  - fact: markers
+    issue: "no real order or debtor's copy seen; the regulations give form 9's title only, not its text. Headings: form 9's title (regs. 23) and Bituach Leumi's page's term 'צו לעיקול נכסים'. Topic: the collection officer (Ordinance s. 7; Bituach Leumi's page) or the Ordinance's name (in form 9's title). A bank's or employer's letter that quotes the full order title and names the collection officer would also fit; a municipality's or the Tax Authority's order under the same form has no Bituach Leumi name and gets only a low match"
+    values:
+      - { value: "form 9: an order seizing the debtor's property held by a third party, under ss. 7-7B of the Ordinance", source: regs_tax_collection }
+      - { value: "'צו עיקול' / 'צו לעיקול נכסים', sent to many bodies with a copy to the debtor", source: btl_achifa }
+  - fact: meaning
+    issue: "sources differ on how long the order covers money: what reaches the third party within three months of service (Ordinance s. 7(1), s. 7A(2)) vs valid 90 days from sending (Bituach Leumi's page, undated). Both are shown; see docs/content-conflicts.md LET-85"
+    values:
+      - { value: "three months from service of the order", source: ord_tax_collection }
+      - { value: "90 days from sending", source: btl_achifa }
+  - fact: action
+    issue: "sources differ on when the cancellation is sent: once the debt is settled in any way (Bituach Leumi's page) vs on signing a payment plan and paying the first slip (Kol Zchut, 2026-08-06). Both are shown; see docs/content-conflicts.md LET-86"
+    values:
+      - { value: "when the debt is settled in any way, the third party pays in full, or the debt is zeroed", source: btl_achifa }
+      - { value: "on signing an approved payment plan and paying the first slip", source: kz_btl_debt }
+  - fact: deadline
+    issue: "no source gives the debtor a time to reply to the copy. The 10 days is the third party's time to report (Ordinance s. 7A(1)); that money can be handed over at once is s. 7B(1)(c)-(d)"
+  - fact: consequences
+    issue: "single source: the 14-day notice, the choice of item and joint property are in the Ordinance only (ss. 7(2), 7A(5), 7B(1)); it applies to contributions by law s. 367(a)"
+  - fact: respond
+    issue: "single source: the 30-day protection of benefit money paid into a bank is in the law only (s. 303(a)-(b)); a payment plan's effect on benefits is law s. 368(a)"
+  - fact: contacts
+    issue: "04-8812345 is in Bituach Leumi's page header only among this item's sources; 08-6509911 is on Kol Zchut only"
+    values:
+      - { value: "04-8812345", source: btl_achifa }
+      - { value: "08-6509911", source: kz_btl_debt }

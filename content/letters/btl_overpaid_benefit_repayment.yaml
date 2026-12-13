@@ -9,7 +9,8 @@ markers:
   sender_names: ["המוסד לביטוח לאומי", "המוסד לביטוח הלאומי", "הביטוח הלאומי", "ביטוח לאומי"]
   headings: ["תשלום יתר", "תשלומי יתר", "חוב בקצבאות"]
   supporting: ["ועדה לבחינת חובות", "בטעות", "שלא כדין", "קצבה", "גמלה"]
-  exclude: ["פנקס מקדמות"]
+  # (L6) Bituach Leumi's garnishment order and its cancellation (held back as drafts) are other letters.
+  exclude: ["פנקס מקדמות", "צו עיקול נכסי החייב הנמצאים בידי צד שלישי", "צו עיקול נכסי חייב הנמצאים בידי צד שלישי", "צו לעיקול נכסי החייב", "מורה פקיד הגבייה לעקל", "הנני מורה לעקל", "הנני מורה על עיקול", "צו לביטול העיקול", "צו לביטול עיקול", "הוראת ביטול עיקול"]
 meaning:
   en: "Bituach Leumi says it paid you a benefit, or part of one, that you were not entitled to, and it wants the money back. You must repay it even if the mistake was Bituach Leumi's own and you acted in good faith. Bituach Leumi can add index linkage from the day it paid you until you repay."
 action:

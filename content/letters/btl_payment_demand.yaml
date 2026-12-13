@@ -10,7 +10,8 @@ markers:
   headings: ["דרישת תשלום", "דרישה לתשלום חוב", "דרישת חוב"]
   supporting: ["חוב בדמי ביטוח", "דמי ביטוח", "קנסות", "הפרשי הצמדה", "יתרת חוב"]
   # A debt from an overpaid benefit, a claims decision and the payment booklet are other entries.
-  exclude: ["תשלום יתר", "תשלומי יתר", "חוב בקצבאות", "פקיד התביעות", "פקיד תביעות", "פנקס מקדמות"]
+  # (L6) Bituach Leumi's garnishment order and its cancellation (held back as drafts) are other letters.
+  exclude: ["תשלום יתר", "תשלומי יתר", "חוב בקצבאות", "פקיד התביעות", "פקיד תביעות", "פנקס מקדמות", "צו עיקול נכסי החייב הנמצאים בידי צד שלישי", "צו עיקול נכסי חייב הנמצאים בידי צד שלישי", "צו לעיקול נכסי החייב", "מורה פקיד הגבייה לעקל", "הנני מורה לעקל", "הנני מורה על עיקול", "צו לביטול העיקול", "צו לביטול עיקול", "הוראת ביטול עיקול"]
 meaning:
   en: "This is a formal demand to pay a debt of insurance contributions (national insurance and health insurance). It usually comes after earlier notices and reminders about the debt. The law requires Bituach Leumi to send this demand by mail. After it, Bituach Leumi may use legal steps to collect the debt."
 action:

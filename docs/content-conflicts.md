@@ -1054,6 +1054,24 @@ from abroad; the Population Authority in Israel). `apply_for_aliyah` says the tw
   open in the notes only because the item is unverified for other reasons.
 - Affects: `purchase_tax_assessment` (note on respond).
 
+### LET-85. How long a Bituach Leumi garnishment order covers money [L6]
+- Values: property the third party holds when the order is served, and property that reaches it
+  within three months of service (Taxes (Collection) Ordinance s. 7(1), s. 7A(2), Wikisource page
+  revision 2026-09-15; applies to contributions by National Insurance Law s. 367(a)) vs the order is
+  valid 90 days from the day it was sent (Bituach Leumi's enforcement page, undated).
+- Shown: both, in "What it means" (the law's three months from service first, Bituach Leumi's 90
+  days from sending in brackets). Not a reader deadline. Open: law text would win, but the item is
+  unverified for other reasons.
+- Affects: `btl_garnishment_order` (open note on meaning).
+
+### LET-86. When Bituach Leumi cancels a garnishment [L6]
+- Values: once the debt is settled in any way, the third party hands over the full amount, or the
+  debt is zeroed (Bituach Leumi's enforcement page, undated) vs once the debtor signs an approved
+  payment plan and pays its first payment slip (Kol Zchut, תשלום חוב לביטוח לאומי, 2026-08-06).
+- Shown: both, in "What to do" (order) and "What it means" (cancellation). The two may not conflict
+  (a signed plan may count as settling the debt); open until Bituach Leumi confirms. No law text on it.
+- Affects: `btl_garnishment_order` (note on action), `btl_garnishment_cancelled` (note on meaning).
+
 ## Per-organization differences (not conflicts)
 
 Per owner decision, each organization's own rule is recorded for that organization and no winner is

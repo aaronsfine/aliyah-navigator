@@ -2432,6 +2432,78 @@ title (404; no general page on restricted accounts exists).
   Used by: bank_returned_checks_warning, bank_restricted_account_notice (reserve duty)
 
 
+### Added in L6 (2026-12-13)
+
+L6 part A (income tax notice of assessment, covering TX-04 and TX-08; TX-03, TX-05 and TX-11 held
+back; notes in `docs/research/letters/l6-a.md`). All fetched 2026-12-13. Unreadable: the gov.il
+pages for the annual return, form 135 and advance payments (Cloudflare 403, also headless; read from
+web.archive.org copies no older than 12 months); the gov.il guides for opening a business and the
+income tax rights booklet (only copies older than 12 months exist; not used); the form 2216a PDF
+(fetched, but its text is in a font that does not extract).
+
+- **פקודת מס הכנסה [נוסח חדש]** (`knesset`, law, he, last updated: page revision 2026-09-06)  
+  <https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94>  
+  Used by: income_tax_assessment_notice (ss. 131, 145, 149-153, 159A, 160, 175, 183, 184, 188)
+- **חוק מס ערך מוסף, התשל״ו–1975** (`knesset`, law, he, last updated: page revision 2026-07-09)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%9E%D7%A1_%D7%A2%D7%A8%D7%9A_%D7%9E%D7%95%D7%A1%D7%A3>  
+  Used by: none (ss. 67, 76-83, 94-96 read for the held-back VAT row and for the excludes of income_tax_assessment_notice)
+- **תקנות מס הכנסה (קביעת מקדמות על פי מחזור), התשמ״ב–1982** (`gov_finance`, law, he, last updated: none recorded)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_(%D7%A7%D7%91%D7%99%D7%A2%D7%AA_%D7%9E%D7%A7%D7%93%D7%9E%D7%95%D7%AA_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%9E%D7%97%D7%96%D7%95%D7%A8)>  
+  Used by: none (read for the held-back advance-payment booklet row)
+- **דיווח ותשלום - דוח מס שנתי 2025 ליחידים ובעלי עסקים שאינם חברה (טופס 1301)** (`gov_tax`, official, he, web.archive.org copy of 2026-05-17; the page says it was last updated 2026-03-12)  
+  <https://web.archive.org/web/20260517152152/https://www.gov.il/he/service/reporting-and-payment-2025-annual-tax-report-for-individuals>  
+  Used by: income_tax_assessment_notice
+- **בקשה להחזר מס - דו"ח מקוצר למס הכנסה עבור יחידים המבקשים החזר מס (טופס 135)** (`gov_tax`, official, he, web.archive.org copy of 2026-01-14; page last updated 2025-08-04)  
+  <https://web.archive.org/web/20260114184131/https://www.gov.il/he/service/itc135>  
+  Used by: income_tax_assessment_notice
+- **דיווח ותשלום מקדמות מס הכנסה באופן מקוון** (`gov_tax`, official, he, web.archive.org copy of 2026-01-27; page last updated 2024-05-13)  
+  <https://web.archive.org/web/20260127223305/https://www.gov.il/he/service/itc-payment-online-incometax>  
+  Used by: income_tax_assessment_notice (call center number only)
+- **הגשת דו"ח שנתי למס הכנסה** (`kol_zchut`, kol_zchut, he, last updated: 2026-04-26)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%92%D7%A9%D7%AA_%D7%93%D7%95%22%D7%97_%D7%A9%D7%A0%D7%AA%D7%99_%D7%9C%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94>  
+  Used by: income_tax_assessment_notice
+- **החזר מס הכנסה** (`kol_zchut`, kol_zchut, he, last updated: 2026-03-17)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%97%D7%96%D7%A8_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94>  
+  Used by: income_tax_assessment_notice
+- **תשלום מקדמות של עסק עצמאי למס הכנסה** (`kol_zchut`, kol_zchut, he, last updated: 2026-04-29)  
+  <https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%9E%D7%A7%D7%93%D7%9E%D7%95%D7%AA_%D7%A9%D7%9C_%D7%A2%D7%A1%D7%A7_%D7%A2%D7%A6%D7%9E%D7%90%D7%99_%D7%9C%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94>  
+  Used by: none (read for the held-back advance-payment booklet row)
+- **הגשת דו"חות תקופתיים ותשלום מס ערך מוסף** (`kol_zchut`, kol_zchut, he, last updated: 2026-08-23)  
+  <https://www.kolzchut.org.il/he/%D7%94%D7%92%D7%A9%D7%AA_%D7%93%D7%95%22%D7%97%D7%95%D7%AA_%D7%AA%D7%A7%D7%95%D7%A4%D7%AA%D7%99%D7%99%D7%9D_%D7%95%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%9E%D7%A1_%D7%A2%D7%A8%D7%9A_%D7%9E%D7%95%D7%A1%D7%A3>  
+  Used by: none (read for the held-back VAT row)
+
+L6 part B (work grant decision and repayment demand; Bituach Leumi garnishment order and its
+cancellation; notes in `docs/research/letters/l6-b.md`). All fetched 2026-12-13. Unreadable: the
+Tax Authority's gov.il work grant service pages (Cloudflare 403 by plain fetch and by
+`fetch-rendered`; one read as a web.archive.org copy, July 2026); the gov.il work grant guides
+(no archive copy within 12 months); Kol Zchut's API (Cloudflare challenge; pages read as ordinary
+pages).
+
+- **חוק להגדלת שיעור ההשתתפות בכוח העבודה ולצמצום פערים חברתיים (מענק עבודה), התשס״ח–2007** (`knesset`, law, he, last updated: page revision 2026-09-09)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%9C%D7%94%D7%92%D7%93%D7%9C%D7%AA_%D7%A9%D7%99%D7%A2%D7%95%D7%A8_%D7%94%D7%94%D7%A9%D7%AA%D7%AA%D7%A4%D7%95%D7%AA_%D7%91%D7%9B%D7%95%D7%97_%D7%94%D7%A2%D7%91%D7%95%D7%93%D7%94_%D7%95%D7%9C%D7%A6%D7%9E%D7%A6%D7%95%D7%9D_%D7%A4%D7%A2%D7%A8%D7%99%D7%9D_%D7%97%D7%91%D7%A8%D7%AA%D7%99%D7%99%D7%9D_(%D7%9E%D7%A2%D7%A0%D7%A7_%D7%A2%D7%91%D7%95%D7%93%D7%94)>  
+  Used by: tax_work_grant_decision, tax_work_grant_repayment_demand (ss. 7, 9-13, 16, 17, 22)
+- **מענק עבודה (מענק הכנסה, מס הכנסה שלילי)** (`kol_zchut`, kol_zchut, he, last updated: 2026-07-06)  
+  <https://www.kolzchut.org.il/he/%D7%9E%D7%A2%D7%A0%D7%A7_%D7%A2%D7%91%D7%95%D7%93%D7%94_(%D7%9E%D7%A2%D7%A0%D7%A7_%D7%94%D7%9B%D7%A0%D7%A1%D7%94,_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_%D7%A9%D7%9C%D7%99%D7%9C%D7%99)>  
+  Used by: tax_work_grant_decision, tax_work_grant_repayment_demand
+- **הגשת בקשה למענק עבודה** (`gov_tax`, official, he, last updated: snapshot 2026-07-16; the page says it was updated 2026-01-06)  
+  <https://web.archive.org/web/20260716074850/https://www.gov.il/he/service/submitting-an-online-claim-for-job-grant> (archived from <https://www.gov.il/he/service/submitting-an-online-claim-for-job-grant>)  
+  Used by: tax_work_grant_decision, tax_work_grant_repayment_demand (decision timing, contacts)
+- **פקודת המסים (גביה)** (`knesset`, law, he, last updated: page revision 2026-09-15)  
+  <https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%94%D7%9E%D7%A1%D7%99%D7%9D_(%D7%92%D7%91%D7%99%D7%94)>  
+  Used by: btl_garnishment_order, tax_work_grant_repayment_demand (ss. 4-5, 7-7D; LET-85)
+- **תקנות המסים (גביה), תשל״ד–1974** (`gov_finance`, law, he, last updated: page revision 2025-05-13)  
+  <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%9E%D7%A1%D7%99%D7%9D_(%D7%92%D7%91%D7%99%D7%94)>  
+  Used by: btl_garnishment_order (reg. 23 and form 9's title; the forms' text is not on the page)
+- **חוק הביטוח הלאומי [נוסח משולב], התשנ״ה–1995** (`knesset`, law, he, last updated: page revision 2026-11-22)  
+  <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%94%D7%9C%D7%90%D7%95%D7%9E%D7%99>  
+  Used by: btl_garnishment_order, btl_garnishment_cancelled (ss. 303, 312, 366-368)
+- **ביצוע פעולות אכיפה- עיקולים** (`btl`, official, he, last updated: none shown) — refetched  
+  <https://www.btl.gov.il/Insurance/Achifa/Pages/achifa-misradit.aspx>  
+  Used by: btl_garnishment_order, btl_garnishment_cancelled (LET-85, LET-86)
+- **תשלום חוב לביטוח לאומי** (`kol_zchut`, kol_zchut, he, last updated: 2026-08-06) — refetched  
+  <https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%97%D7%95%D7%91_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99>  
+  Used by: btl_garnishment_order, btl_garnishment_cancelled (LET-86)
+
 ## Dead links
 
 Pages that answered 404, 500, redirected away, or were removed. None of them is used as a source.

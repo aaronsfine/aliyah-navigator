@@ -227,6 +227,11 @@
       "code": 200
     },
     {
+      "url": "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%9C%D7%94%D7%92%D7%93%D7%9C%D7%AA_%D7%A9%D7%99%D7%A2%D7%95%D7%A8_%D7%94%D7%94%D7%A9%D7%AA%D7%AA%D7%A4%D7%95%D7%AA_%D7%91%D7%9B%D7%95%D7%97_%D7%94%D7%A2%D7%91%D7%95%D7%93%D7%94_%D7%95%D7%9C%D7%A6%D7%9E%D7%A6%D7%95%D7%9D_%D7%A4%D7%A2%D7%A8%D7%99%D7%9D_%D7%97%D7%91%D7%A8%D7%AA%D7%99%D7%99%D7%9D_(%D7%9E%D7%A2%D7%A0%D7%A7_%D7%A2%D7%91%D7%95%D7%93%D7%94)",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%9C%D7%99%D7%9E%D7%95%D7%93_%D7%97%D7%95%D7%91%D7%94",
       "status": "ok",
       "code": 200
@@ -238,6 +243,11 @@
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%9E%D7%99%D7%A1%D7%95%D7%99_%D7%9E%D7%A7%D7%A8%D7%A7%D7%A2%D7%99%D7%9F_(%D7%A9%D7%91%D7%97_%D7%95%D7%A8%D7%9B%D7%99%D7%A9%D7%94)",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%9E%D7%A1_%D7%A2%D7%A8%D7%9A_%D7%9E%D7%95%D7%A1%D7%A3",
       "status": "ok",
       "code": 200
     },
@@ -283,6 +293,11 @@
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%9B%D7%9C%D7%9C%D7%99_%D7%A9%D7%99%D7%A7%D7%99%D7%9D_%D7%9C%D7%9C%D7%90_%D7%9B%D7%99%D7%A1%D7%95%D7%99",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%94%D7%9E%D7%A1%D7%99%D7%9D_(%D7%92%D7%91%D7%99%D7%94)",
       "status": "ok",
       "code": 200
     },
@@ -353,6 +368,11 @@
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%9E%D7%94%D7%A0%D7%93%D7%A1%D7%99%D7%9D_%D7%95%D7%94%D7%90%D7%93%D7%A8%D7%99%D7%9B%D7%9C%D7%99%D7%9D_(%D7%AA%D7%A0%D7%90%D7%99%D7%9D_%D7%9C%D7%A8%D7%99%D7%A9%D7%95%D7%99)",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%9E%D7%A1%D7%99%D7%9D_(%D7%92%D7%91%D7%99%D7%94)",
       "status": "ok",
       "code": 200
     },
@@ -488,6 +508,11 @@
     },
     {
       "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_(%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%94%D7%92%D7%A9%D7%AA_%D7%93%D7%99%D7%9F_%D7%95%D7%97%D7%A9%D7%91%D7%95%D7%9F)",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_(%D7%A7%D7%91%D7%99%D7%A2%D7%AA_%D7%9E%D7%A7%D7%93%D7%9E%D7%95%D7%AA_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%9E%D7%97%D7%96%D7%95%D7%A8)",
       "status": "ok",
       "code": 200
     },
@@ -657,14 +682,24 @@
       "code": 429
     },
     {
+      "url": "https://web.archive.org/web/20260114184131/https://www.gov.il/he/service/itc135",
+      "status": "error",
+      "detail": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://web.archive.org/web/20260127223305/https://www.gov.il/he/service/itc-payment-online-incometax",
+      "status": "blocked",
+      "code": 429
+    },
+    {
       "url": "https://web.archive.org/web/20260313211805/https://www.gov.il/he/service/ability_investigation",
       "status": "error",
       "detail": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
       "url": "https://web.archive.org/web/20260314011435/https://www.gov.il/he/service/imposition_of_restrictions",
-      "status": "blocked",
-      "code": 429
+      "status": "error",
+      "detail": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
       "url": "https://web.archive.org/web/20260314040551/https://www.gov.il/he/service/subpoena",
@@ -673,8 +708,8 @@
     },
     {
       "url": "https://web.archive.org/web/20260314042209/https://www.gov.il/he/service/registration-of-social-workers-new",
-      "status": "blocked",
-      "code": 429
+      "status": "error",
+      "detail": "UND_ERR_CONNECT_TIMEOUT"
     },
     {
       "url": "https://web.archive.org/web/20260316203854id_/https://www.gov.il/BlobFolder/policy/procedure_changes_to_personal_status_married_divorced_widowed/he/2.11.0001.pdf",
@@ -682,9 +717,19 @@
       "code": 429
     },
     {
-      "url": "https://web.archive.org/web/20260828162208id_/https://www.gov.il/BlobFolder/policy/piba_policy_127/he/3.3.0001.pdf",
+      "url": "https://web.archive.org/web/20260517152152/https://www.gov.il/he/service/reporting-and-payment-2025-annual-tax-report-for-individuals",
       "status": "error",
       "detail": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://web.archive.org/web/20260716074850/https://www.gov.il/he/service/submitting-an-online-claim-for-job-grant",
+      "status": "error",
+      "detail": "UND_ERR_CONNECT_TIMEOUT"
+    },
+    {
+      "url": "https://web.archive.org/web/20260828162208id_/https://www.gov.il/BlobFolder/policy/piba_policy_127/he/3.3.0001.pdf",
+      "status": "blocked",
+      "code": 429
     },
     {
       "url": "https://web.archive.org/web/20260831125133/https://www.gov.il/he/service//driving_license_renewal",
@@ -693,8 +738,8 @@
     },
     {
       "url": "https://web.archive.org/web/20260922084947/https://www.gov.il/he/service/car_licence_renewal",
-      "status": "error",
-      "detail": "UND_ERR_CONNECT_TIMEOUT"
+      "status": "blocked",
+      "code": 429
     },
     {
       "url": "https://web.archive.org/web/20261002155222id_/https://www.mdais.org/en/101/call-for-help",
@@ -1242,6 +1287,11 @@
       "code": 403
     },
     {
+      "url": "https://www.gov.il/he/service/submitting-an-online-claim-for-job-grant",
+      "status": "blocked",
+      "code": 403
+    },
+    {
       "url": "https://www.gov.il/he/service/subpoena",
       "status": "blocked",
       "code": 403
@@ -1460,6 +1510,16 @@
       "code": 200
     },
     {
+      "url": "https://www.kolzchut.org.il/he/%D7%94%D7%92%D7%A9%D7%AA_%D7%93%D7%95%22%D7%97_%D7%A9%D7%A0%D7%AA%D7%99_%D7%9C%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.kolzchut.org.il/he/%D7%94%D7%92%D7%A9%D7%AA_%D7%93%D7%95%22%D7%97%D7%95%D7%AA_%D7%AA%D7%A7%D7%95%D7%A4%D7%AA%D7%99%D7%99%D7%9D_%D7%95%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%9E%D7%A1_%D7%A2%D7%A8%D7%9A_%D7%9E%D7%95%D7%A1%D7%A3",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://www.kolzchut.org.il/he/%D7%94%D7%92%D7%A9%D7%AA_%D7%AA%D7%91%D7%99%D7%A2%D7%94_%D7%A7%D7%98%D7%A0%D7%94",
       "status": "ok",
       "code": 200
@@ -1491,6 +1551,11 @@
     },
     {
       "url": "https://www.kolzchut.org.il/he/%D7%94%D7%97%D7%96%D7%A8_%D7%90%D7%92%D7%A8%D7%AA_%D7%A8%D7%99%D7%A9%D7%95%D7%99_%D7%9C%D7%A8%D7%9B%D7%91",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.kolzchut.org.il/he/%D7%94%D7%97%D7%96%D7%A8_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94",
       "status": "ok",
       "code": 200
     },
@@ -1740,6 +1805,11 @@
       "code": 200
     },
     {
+      "url": "https://www.kolzchut.org.il/he/%D7%9E%D7%A2%D7%A0%D7%A7_%D7%A2%D7%91%D7%95%D7%93%D7%94_(%D7%9E%D7%A2%D7%A0%D7%A7_%D7%94%D7%9B%D7%A0%D7%A1%D7%94,_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_%D7%A9%D7%9C%D7%99%D7%9C%D7%99)",
+      "status": "ok",
+      "code": 200
+    },
+    {
       "url": "https://www.kolzchut.org.il/he/%D7%9E%D7%A8%D7%9B%D7%96_%D7%AA%D7%A2%D7%A1%D7%95%D7%A7%D7%94_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%95%D7%AA%D7%95%D7%A9%D7%91%D7%99%D7%9D_%D7%97%D7%95%D7%96%D7%A8%D7%99%D7%9D",
       "status": "ok",
       "code": 200
@@ -1971,6 +2041,11 @@
     },
     {
       "url": "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%97%D7%95%D7%91_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99",
+      "status": "ok",
+      "code": 200
+    },
+    {
+      "url": "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%9E%D7%A7%D7%93%D7%9E%D7%95%D7%AA_%D7%A9%D7%9C_%D7%A2%D7%A1%D7%A7_%D7%A2%D7%A6%D7%9E%D7%90%D7%99_%D7%9C%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94",
       "status": "ok",
       "code": 200
     },

@@ -325,3 +325,37 @@ None.
 - **What is needed from you:** redacted real letters of these kinds, or a matcher change so a
   heading counts only on the letter's own title lines (the same decision as "L4 blocked"; with
   it, a letter that quotes another letter's title in its body would no longer match that title).
+
+## L6 rows held back (no official marker)
+
+- **TX-03** (demand to file an annual return): the Ordinance gives the power (s. 131(a)(6)), but no
+  source gives the letter's title, a sample or a reply period; "1301" alone is on every return letter.
+- **TX-05** (advance-payment booklet): only Kol Zchut names "פנקס מקדמות"; the law names no booklet,
+  and Bituach Leumi sends a booklet of the same name.
+- **TX-11** (VAT reminder or late-report fine): the fine is in the VAT Law (s. 94), but no source names
+  or shows the notice.
+- **BL-07** (Bituach Leumi offset from a benefit): the law allows offsets (National Insurance Law
+  s. 312), but no source names an offset letter or says one is sent; the only marker would be the
+  bare word "קיזוז".
+- **Tried:** law text on he.wikisource, Kol Zchut, gov.il (403; web.archive copies where they exist),
+  btl.gov.il. Notes in `docs/research/letters/l6-a.md` and `l6-b.md`.
+- **Needed from you:** a redacted real letter or an official sample of each kind.
+
+## L6 blocked in part: income tax assessment, work grant decision, Bituach Leumi garnishment (held back after 3 rounds)
+
+- **Kept in the catalog:** `tax_work_grant_repayment_demand` (TX-10; repay within 90 days, work
+  grant law s. 13(a)): no high finding against it in the last round.
+- **Held back** in `docs/research/letters/drafts/l6/` (with 41 test letters in `fixtures.ts.txt`):
+  `income_tax_assessment_notice` (TX-04 and TX-08), `tax_work_grant_decision` (TX-09),
+  `btl_garnishment_order` (BL-08), `btl_garnishment_cancelled` (BL-09).
+- **What blocks them:** after round 3 the reviewer still found confident wrong single answers:
+  other collectors' garnishment orders and cancellations (Tax Authority, councils, water companies,
+  the Fines Center) that mention Bituach Leumi, read as Bituach Leumi's; letters that quote the
+  assessment notice (real estate tax in another spelling, a return receipt, an objection decision,
+  lawyers' and accountants' letters) read as the notice; claim receipts, reminders and objection
+  decisions read as the work grant decision. Each round's excludes closed the probes and opened new
+  holes (spelling variants, abbreviations).
+- **What is needed from you:** redacted real letters of these kinds, or the matcher decision already
+  asked for under "L4 blocked" (headings and senders count only on the letter's own top lines).
+- **Also changed for the hold-back:** Bituach Leumi's existing debt letters now exclude phrases
+  only a garnishment order or its cancellation has, so an order is not read as a payment demand.

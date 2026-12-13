@@ -10,7 +10,8 @@ markers:
   headings: ["הודעה על יתרת חוב"]
   supporting: ["חוב בדמי ביטוח", "דמי ביטוח", "קנסות", "הפרשי הצמדה"]
   # Later stages and other debts: a letter naming one of these is that letter, not this one.
-  exclude: ["תזכורת", "דרישת תשלום", "דרישה לתשלום חוב", "דרישת חוב", "תשלום יתר", "תשלומי יתר", "חוב בקצבאות", "פקיד התביעות", "פקיד תביעות"]
+  # (L6) Bituach Leumi's garnishment order and its cancellation (held back as drafts) are other letters.
+  exclude: ["תזכורת", "דרישת תשלום", "דרישה לתשלום חוב", "דרישת חוב", "תשלום יתר", "תשלומי יתר", "חוב בקצבאות", "פקיד התביעות", "פקיד תביעות", "צו עיקול נכסי החייב הנמצאים בידי צד שלישי", "צו עיקול נכסי חייב הנמצאים בידי צד שלישי", "צו לעיקול נכסי החייב", "מורה פקיד הגבייה לעקל", "הנני מורה לעקל", "הנני מורה על עיקול", "צו לביטול העיקול", "צו לביטול עיקול", "הוראת ביטול עיקול"]
 meaning:
   en: "Bituach Leumi (the National Insurance Institute) checks its records every month for people who owe insurance contributions. This notice says its records show a debt in your name. It is usually the first letter about a debt: reminders and a formal demand for payment can follow. A debt often builds up for months when nobody paid contributions for you: for example, months without work (people who don't work pay a minimum amount themselves), a gap between jobs, unpaid leave, or several jobs at once."
 action:

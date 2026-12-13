@@ -1,0 +1,96 @@
+# Letter BL-09 (docs/coverage/letters.md): your copy of Bituach Leumi's order canceling a
+# garnishment. Research notes: docs/research/letters/l6-b.md. No real order seen: the headings are
+# Bituach Leumi's own name for it ("צו לביטול העיקול") and Kol Zchut's ("הוראת ביטול עיקול").
+id: btl_garnishment_cancelled
+sender: btl
+title: { en: "Bituach Leumi: garnishment canceled" }
+hebrew_title: "צו לביטול העיקול"
+priority_score: 3
+markers:
+  sender_names: ["המוסד לביטוח לאומי", "המוסד לביטוח הלאומי", "הביטוח הלאומי", "ביטוח לאומי"]
+  headings: ["צו לביטול העיקול", "צו לביטול עיקול", "צו ביטול עיקול", "הוראת ביטול עיקול"]
+  supporting: ["צד שלישי", "הצד השלישי", "דמי ביטוח", "פקיד הגבייה", "פקיד הגביה", "העתק"]
+  # (L6 review) Letters that only promise a cancellation later (an order, a payment plan) and
+  # Execution Office cancellations are other letters.
+  exclude: ["יישלח צו", "תישלח הוראת", "יישלח אליך צו", "תישלח אליך הוראת", "תישלח אליך", "יישלח אליך", "לאחר תשלום השובר הראשון", "אישור הסדר", "אישור על הסדר", "הוצאה לפועל", "ההוצאה לפועל", "לשכת ההוצאה לפועל", "לשכת הוצאה לפועל", "רשות האכיפה והגבייה", "עיריית", "עירית", "העירייה", "העיריה", "המועצה המקומית", "המועצה האזורית", "מועצה מקומית", "מועצה אזורית", "רשות המסים", "רשות המסים בישראל", "רשות המיסים", "רשות המיסים בישראל", "פקיד השומה", "משרד השומה", "מס הכנסה"]
+meaning:
+  en: "Bituach Leumi has canceled a garnishment (seizure order) it placed on your money or property for a debt of insurance contributions. It sends the cancellation to every body that got the order, with a copy to you; this letter is your copy. Bituach Leumi says it cancels a garnishment when the debt is settled in any way, when the third party has handed over the full amount, or when the debt is paid off; Kol Zchut says a cancellation is also sent once you sign an approved payment plan and pay its first payment slip."
+action:
+  en: "Keep this copy. If a bank or employer still holds your money, show them the copy and contact the insurance and collection department at your branch. If you are on a payment plan, keep paying on time."
+deadline:
+  kind: none
+consequences:
+  en: "Nothing happens if you ignore this letter. But if you are on a payment plan and miss two payments, Bituach Leumi may cancel the plan; the debt is then treated as if there had been no plan, and collection steps such as a new garnishment can follow."
+respond:
+  en: "No reply is needed. If you think part of the debt is still wrongly counted, or a body still holds your money, contact the insurance and collection department at your branch."
+contacts:
+  - name: { en: "Bituach Leumi national phone line" }
+    phone: "*6050"
+  - name: { en: "Bituach Leumi national phone line (regular number)" }
+    phone: "04-8812345"
+  - name: { en: "Bituach Leumi personal account (debt details and payment)" }
+    url: "https://ps.btl.gov.il/"
+  - name: { en: "Bituach Leumi branches" }
+    url: "https://www.btl.gov.il/snifim/Pages/default.aspx"
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: btl_achifa
+    url: "https://www.btl.gov.il/Insurance/Achifa/Pages/achifa-misradit.aspx"
+    title: "ביצוע פעולות אכיפה- עיקולים"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+  - id: kz_btl_debt
+    url: "https://www.kolzchut.org.il/he/%D7%AA%D7%A9%D7%9C%D7%95%D7%9D_%D7%97%D7%95%D7%91_%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%9C%D7%90%D7%95%D7%9E%D7%99"
+    title: "תשלום חוב לביטוח לאומי"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-08-06
+    fetched: 2026-12-13
+  - id: law_national_insurance
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%94%D7%9C%D7%90%D7%95%D7%9E%D7%99"
+    title: "חוק הביטוח הלאומי [נוסח משולב], התשנ״ה–1995"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-11-22
+    fetched: 2026-12-13
+fact_sources:
+  sender: [btl_achifa, kz_btl_debt]
+  title: [btl_achifa, kz_btl_debt]
+  hebrew_title: [btl_achifa]
+  markers: [btl_achifa, kz_btl_debt]
+  meaning: [btl_achifa, kz_btl_debt]
+  action: [btl_achifa, kz_btl_debt]
+  deadline: [btl_achifa]
+  consequences: [law_national_insurance]
+  respond: [btl_achifa, kz_btl_debt]
+  contacts: [btl_achifa, kz_btl_debt]
+notes_for_review:
+  - fact: markers
+    issue: "L6 review 2: only future wording ('יישלח צו', 'תישלח הוראת') and payment-plan approvals are excluded; other collectors (municipalities, councils, the Tax Authority) are excluded in each spelling found."
+  - fact: markers
+    issue: "L6 review: letters that only promise a cancellation later, and Execution Office cancellations, are excluded. An employer's letter quoting the cancellation, or a heading such as 'הודעה על ביטול עיקול', matches nothing."
+  - fact: markers
+    issue: "no real cancellation seen. Headings: Bituach Leumi's page ('צו לביטול העיקול', sent to all bodies with a copy to the debtor) and Kol Zchut ('הוראת ביטול עיקול'); the printed heading is not confirmed. No topic is required: a bank's or employer's letter that names a Bituach Leumi cancellation order would also fit (its meaning is the same event)"
+    values:
+      - { value: "צו לביטול העיקול", source: btl_achifa }
+      - { value: "הוראת ביטול עיקול", source: kz_btl_debt }
+  - fact: meaning
+    issue: "sources differ on when the cancellation is sent: once the debt is settled in any way (Bituach Leumi's page, undated) vs on signing an approved payment plan and paying the first slip (Kol Zchut, 2026-08-06). Both are shown; see docs/content-conflicts.md LET-86"
+    values:
+      - { value: "when the debt is settled in any way, the third party pays in full, or the debt is zeroed", source: btl_achifa }
+      - { value: "on signing an approved payment plan and paying the first slip", source: kz_btl_debt }
+  - fact: action
+    issue: "showing the copy to a body that still holds money is advice, not from a source; Bituach Leumi's page says only that the cancellation goes to all bodies"
+  - fact: consequences
+    issue: "single source: canceling a payment plan after two missed payments is law s. 368(c); that collection can then resume (e.g. a new garnishment) is an inference from it and from Bituach Leumi's page on enforcement"
+  - fact: contacts
+    issue: "04-8812345 is in Bituach Leumi's page header only among this item's sources"
+    values:
+      - { value: "04-8812345", source: btl_achifa }

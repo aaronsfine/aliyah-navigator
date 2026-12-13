@@ -11,7 +11,8 @@ markers:
   topic: ["חוב", "החוב", "חובך", "יתרת חוב", "דמי ביטוח", "בדמי ביטוח"]
   supporting: ["יתרת חוב", "חוב בדמי ביטוח", "דמי ביטוח", "קנסות", "הפרשי הצמדה"]
   # "Reminder" is a common word: the demand, benefit debts, claims letters and the booklet rule it out.
-  exclude: ["דרישת תשלום", "דרישה לתשלום חוב", "דרישת חוב", "תשלום יתר", "תשלומי יתר", "חוב בקצבאות", "פקיד התביעות", "פקיד תביעות", "פנקס מקדמות", "תביעתך", "להמציא", "מסמכים חסרים", "המסמכים החסרים"]
+  # (L6) Bituach Leumi's garnishment order and its cancellation (held back as drafts) are other letters.
+  exclude: ["דרישת תשלום", "דרישה לתשלום חוב", "דרישת חוב", "תשלום יתר", "תשלומי יתר", "חוב בקצבאות", "פקיד התביעות", "פקיד תביעות", "פנקס מקדמות", "תביעתך", "להמציא", "מסמכים חסרים", "המסמכים החסרים", "צו עיקול נכסי החייב הנמצאים בידי צד שלישי", "צו עיקול נכסי חייב הנמצאים בידי צד שלישי", "צו לעיקול נכסי החייב", "מורה פקיד הגבייה לעקל", "הנני מורה לעקל", "הנני מורה על עיקול", "צו לביטול העיקול", "צו לביטול עיקול", "הוראת ביטול עיקול"]
 meaning:
   en: "A reminder that Bituach Leumi's records show you owe insurance contributions (national insurance and health insurance). It usually follows an earlier notice of the debt balance. If the debt stays unpaid, Bituach Leumi can send a formal demand for payment and then use legal steps to collect it."
 action:

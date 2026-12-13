@@ -1,0 +1,398 @@
+// L6 test letters for the held-back entries (see docs/blockers.md "L6 blocked"). Fictional.
+// Move back into tests/letters/fixtures/letters.ts with the entries.
+
+  {
+    name: "L6 assessment after a 1301 return, tax due",
+    expect: "income_tax_assessment_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל - מס הכנסה
+פקיד השומה תל אביב 9
+הודעת שומה לשנת המס 2025
+לכבוד פלוני בדיקה
+ההכנסה החייבת: 120,000 ש"ח. סכום המס: 18,000 ש"ח. יתרת המס לתשלום: 2,000 ש"ח.
+עליך לשלם את יתרת המס תוך 15 יום. אם אתה חולק על השומה רשאי אתה להגיש השגה לפי סעיף 150 לפקודת מס הכנסה תוך 30 יום.`,
+  },
+  {
+    name: "L6 assessment after a 135 refund request (refund)",
+    expect: "income_tax_assessment_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+מס הכנסה - פקיד שומה ירושלים
+הודעת השומה
+שם: פלונית בדיקה  שנת המס 2024
+חישוב המס: הכנסה חייבת 80,000 ש"ח. נוכה במקור 9,000 ש"ח. החזר מס: 1,500 ש"ח יועבר לחשבון הבנק.`,
+  },
+  {
+    name: "L6 best-judgment assessment for a non-filer",
+    expect: "income_tax_assessment_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים - פקיד השומה חיפה
+הודעת שומה לפי מיטב השפיטה
+לא הגשת דוח לשנת המס 2023. הכנסתו החייבת של הנישום נקבעה לפי מיטב שפיטתו של פקיד השומה.`,
+  },
+  {
+    name: "L6 second positive: self-assessment confirmation wording",
+    expect: "income_tax_assessment_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל
+מס הכנסה - פקיד השומה באר שבע
+הודעת שומה - שומה עצמית לשנת המס 2025
+סכום המס לפי הדוח: 4,000 ש"ח. נוכה במקור 4,000 ש"ח. יתרת המס: 0.`,
+  },
+  {
+    name: "real catalog: work grant decision, full [L6]",
+    expect: "tax_work_grant_decision",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל
+הנדון: קביעת זכאות למענק עבודה לשנת המס 2025
+לכבוד פלוני בדיקה
+הרינו להודיעך כי נקבע שאתה זכאי למענק עבודה. סכום המענק ישולם בתשלומים לחשבון הבנק.
+אם אינך מסכים לקביעה, באפשרותך להגיש השגה בכתב בתוך 30 יום.`,
+  },
+  {
+    name: "real catalog: work grant decision, rejection, KZ wording [L6]",
+    expect: "tax_work_grant_decision",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המיסים
+הקביעה על זכאותך למענק העבודה
+לאחר בדיקת תביעתך נמצא כי אינך זכאי למענק. ניתן להגיש הודעת השגה מנומקת.`,
+  },
+  {
+    name: "real catalog: work grant decision that says a repayment demand may follow [L6]",
+    expect: "tax_work_grant_decision",
+    catalog: "real",
+    candidates: [
+      "tax_work_grant_decision",
+      "tax_work_grant_repayment_demand"
+    ],
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל
+קביעת זכאות למענק עבודה
+נקבע כי אתה זכאי למענק. אם יתברר כי שולם לך יותר מהמגיע, תישלח אליך דרישה להחזר.`,
+  },
+  {
+    name: "real catalog: BTL garnishment order, debtor's copy [L6]",
+    expect: "btl_garnishment_order",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+צו עיקול נכסי החייב הנמצאים בידי צד שלישי על פי סעיפים 7 עד 7ב לפקודת המסים (גביה)
+לכבוד: בנק בדיקה בע"מ (הצד השלישי)   העתק: פלוני בדיקה (החייב)
+הואיל והחייב לא שילם חוב בדמי ביטוח, הנני מורה לעקל כספים של החייב.
+פקיד גבייה`,
+  },
+  {
+    name: "real catalog: BTL garnishment, BTL page wording [L6]",
+    expect: "btl_garnishment_order",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+ביטוח לאומי - אגף הגבייה
+צו לעיקול נכסים
+העתק לחייב. על פי פקודת המסים (גביה) הנכם מתבקשים לעכב כספי החייב.`,
+  },
+  {
+    name: "real overlap: BTL garnishment order mentions earlier demand [L6]",
+    expect: "btl_garnishment_order",
+    alsoFits: ["btl_payment_demand"],
+    catalog: "real",
+    candidates: [
+      "btl_garnishment_order",
+      "btl_payment_demand"
+    ],
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+צו לעיקול נכסים
+לאחר שנשלחה לחייב דרישת תשלום ולא שולם החוב בדמי ביטוח, מורה פקיד הגבייה לעקל.`,
+  },
+  {
+    name: "real catalog: BTL cancellation quotes the order title [L6]",
+    expect: "btl_garnishment_cancelled",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+צו לביטול העיקול
+הנני מורה על ביטול צו עיקול נכסי החייב הנמצאים בידי צד שלישי שנשלח אליכם. העתק: פלוני בדיקה.
+פקיד הגבייה`,
+  },
+  {
+    name: "real catalog: BTL cancellation, KZ wording [L6]",
+    expect: "btl_garnishment_cancelled",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+ביטוח לאומי
+הוראת ביטול עיקול
+בעקבות הסדר תשלומים שנחתם, בוטל העיקול.`,
+  },
+  {
+    name: "real near-miss: BTL payment demand warning of a garnishment order [L6]",
+    expect: null,
+    catalog: "real",
+    candidates: [
+      "btl_garnishment_order",
+      "btl_payment_demand"
+    ],
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+דרישת תשלום
+חוב בדמי ביטוח טרם שולם. אם לא ישולם, רשאי פקיד הגבייה לשלוח צו לעיקול נכסים לפי פקודת המסים.`,
+  },
+  {
+    name: "real catalog: bank: BTL cancellation received [L6]",
+    expect: "btl_garnishment_cancelled",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+בנק בדיקה
+התקבל צו לביטול העיקול מאת המוסד לביטוח לאומי והעיקול בחשבונך הוסר.`,
+  },
+  {
+    name: "real catalog: work grant decision approving, plausible wording w/o objection word (L6 review R14)",
+    expect: "tax_work_grant_decision",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל - מענק עבודה
+הודעה על קביעת זכאות למענק עבודה לשנת 2025
+נמצאת זכאי. סכום המענק: 4,200 ש"ח ישולם ב-4 תשלומים.`,
+  },
+  {
+    name: "real catalog: BTL garnishment order that explains cancellation (L6 review R19)",
+    expect: "btl_garnishment_order",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי - פקיד הגבייה
+צו עיקול נכסי החייב הנמצאים בידי צד שלישי
+לפי פקודת המסים (גבייה). חוב בדמי ביטוח. עם הסדרת החוב יישלח צו לביטול העיקול לכל הגורמים.`,
+  },
+  {
+    name: "real overlap: BTL debt reminder threatening a garnishment (L6 review R21)",
+    expect: null,
+    candidates: ["btl_debt_reminder","btl_garnishment_order"],
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+תזכורת: חוב בדמי ביטוח
+אם החוב לא ישולם, פקיד הגבייה יוציא צו לעיקול נכסים לפי פקודת המסים (גבייה).`,
+  },
+  {
+    name: "real overlap: BTL debt balance notice mentioning an existing garnishment (L6 review R22)",
+    expect: null,
+    candidates: ["btl_debt_balance_notice","btl_garnishment_order"],
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+הודעה על יתרת חוב
+יתרת חוב בדמי ביטוח 5,000 ש"ח. בגין החוב הוטל צו לעיקול נכסים על ידי פקיד הגבייה.`,
+  },
+  {
+    name: "real catalog: Tax Authority letter: assessment by agreement 'שומה בהסכם' (L6 review R30)",
+    expect: "income_tax_assessment_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים - פקיד השומה פתח תקווה
+הודעת שומה בהסכם לשנת המס 2024 לפי סעיף 145
+ההכנסה החייבת לפי ההסכם: 110,000 ש"ח. יתרת המס לתשלום תוך 15 יום.`,
+  },
+  {
+    name: "real catalog: notice with 'ההכנסה החייבת במס' (L6 review F2)",
+    expect: "income_tax_assessment_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+מס הכנסה - פקיד שומה ירושלים 3
+הודעת שומה לפי סעיף 145(א)(2)
+סך ההכנסה החייבת במס: 95,000 ש"ח. סכום המס: 9,000 ש"ח.`,
+  },
+  {
+    name: "real catalog: refund decision with 'מס הכנסה' and 'החזר מס' and 'שומה' only (L6 review F4)",
+    expect: "income_tax_assessment_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים - מס הכנסה
+הודעת שומה - החזר מס לשנת המס 2023
+חישוב המס מצורף. סכום ההחזר 2,100 ש"ח יועבר לחשבונך.`,
+  },
+  {
+    name: "real catalog: notice that mentions 'ביטוח לאומי' deduction line (L6 review F5)",
+    expect: "income_tax_assessment_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל - פקיד השומה נתניה
+הודעת שומה לשנת המס 2025
+הכנסה חייבת 70,000. ניכוי דמי ביטוח לאומי: 3,000. חישוב המס מצורף.`,
+  },
+  {
+    name: "real catalog: notice that mentions the 'מוסד לביטוח לאומי' (as a payer of allowances) (L6 review F6)",
+    expect: "income_tax_assessment_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל - פקיד השומה נתניה
+הודעת שומה לשנת המס 2025
+הכנסה חייבת 70,000 כולל דמי אבטלה מהמוסד לביטוח לאומי. חישוב המס מצורף.`,
+  },
+  {
+    name: "real catalog: BTL garnishment order copy saying how to ask cancellation (L6 review R33)",
+    expect: "btl_garnishment_order",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+העתק: צו לעיקול נכסים לפי פקודת המסים (גבייה)
+פקיד הגבייה הורה לבנק לעקל. לאחר תשלום החוב תישלח הוראת ביטול עיקול.`,
+  },
+  {
+    name: "real catalog: assessment with loss-offset line 'קיזוז הפסדים' (L6 review 2 N1)",
+    expect: "income_tax_assessment_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל - פקיד השומה תל אביב 1
+הודעת שומה לשנת המס 2025
+הכנסה חייבת לפני קיזוז הפסדים: 120,000. קיזוז הפסד מועבר: 20,000. ההכנסה החייבת: 100,000. חישוב המס מצורף.`,
+  },
+  {
+    name: "real catalog: assessment warning 'יינקטו הליכי גבייה' (L6 review 2 N2)",
+    expect: "income_tax_assessment_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל - פקיד השומה חיפה
+הודעת שומה לשנת המס 2025
+ההכנסה החייבת: 90,000. יתרת המס לתשלום: 2,000 ש"ח. אם היתרה לא תשולם במועד יינקטו הליכי גבייה.`,
+  },
+  {
+    name: "real catalog: assessment rights text naming 'פקודת המסים (גבייה)' (L6 review 2 N3)",
+    expect: "income_tax_assessment_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל - פקיד השומה ירושלים
+הודעת שומה לשנת המס 2024
+הכנסה חייבת: 80,000. יתרת המס לתשלום: 1,000 ש"ח. סכום שלא ישולם ייגבה לפי פקודת המסים (גבייה).`,
+  },
+  {
+    name: "real catalog: assessment rights text 'פקיד השומה רשאי להוציא צו שומה' (L6 review 2 N4)",
+    expect: "income_tax_assessment_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל - פקיד השומה נתניה
+הודעת שומה לשנת המס 2025 לפי מיטב השפיטה
+ההכנסה החייבת: 140,000. אם תגיש השגה ולא יושג הסכם, רשאי פקיד השומה להוציא צו שומה.`,
+  },
+  {
+    name: "real catalog: assessment with refund offset against debt 'קיזוז' (L6 review 2 N5)",
+    expect: "income_tax_assessment_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל - פקיד השומה רמת גן
+הודעת שומה - החזר מס לשנת המס 2024
+ההכנסה החייבת: 60,000. החזר מס: 1,800 ש"ח. ההחזר יועבר לחשבונך לאחר קיזוז חובות קודמים, אם יש.`,
+  },
+  {
+    name: "real catalog: assessment noting next year's advance rate 'שיעור המקדמות' (L6 review 2 N6)",
+    expect: "income_tax_assessment_notice",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל - פקיד השומה פתח תקווה
+הודעת שומה לשנת המס 2024
+הכנסה חייבת: 200,000. יתרת המס: 5,000. שיעור המקדמות לשנת 2026 עודכן בהתאם.`,
+  },
+  {
+    name: "real catalog: BTL order to employer: 'לאחר ניכוי מס הכנסה' (L6 review 2 N9)",
+    expect: "btl_garnishment_order",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי - פקיד הגבייה
+צו עיקול נכסי החייב הנמצאים בידי צד שלישי
+לפי פקודת המסים (גבייה), בגין חוב בדמי ביטוח, יש לעקל משכר החייב לאחר ניכוי מס הכנסה ודמי ביטוח.`,
+  },
+  {
+    name: "real catalog: BTL order listing tax refunds from 'רשות המסים' as attachable (L6 review 2 N10)",
+    expect: "btl_garnishment_order",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי - פקיד הגבייה
+צו לעיקול נכסי החייב
+חוב בדמי ביטוח. הצד השלישי יעקל כספים המגיעים לחייב, לרבות החזרים מרשות המסים.`,
+  },
+  {
+    name: "real catalog: BTL order naming the bank branch with 'בנק' and 'לקוח' (L6 review 2 N11)",
+    expect: "btl_garnishment_order",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי - פקיד הגבייה
+צו עיקול נכסי החייב הנמצאים בידי צד שלישי
+אל: בנק בדיקה בע"מ, סניף 999. החייב, לקוח הבנק, חייב דמי ביטוח. עליכם לעקל את יתרות החשבון.`,
+  },
+  {
+    name: "real catalog: BTL cancellation 'בוטל לאחר תשלום החוב במלואו' (L6 review 2 N12)",
+    expect: "btl_garnishment_cancelled",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי - פקיד הגבייה
+צו לביטול עיקול
+העיקול שהוטל בגין חוב בדמי ביטוח בוטל לאחר תשלום החוב במלואו. העתק לצד השלישי.`,
+  },
+  {
+    name: "real catalog: BTL cancellation 'עם הסדרת החוב' (past) (L6 review 2 N13)",
+    expect: "btl_garnishment_cancelled",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+צו לביטול העיקול
+עם הסדרת החוב בדמי ביטוח, העיקול שהוטל אצל הצד השלישי מבוטל. העתק לחייב.`,
+  },
+  {
+    name: "real catalog: BTL cancellation sent 'נשלח' plus 'העתק ישלח' to bank (L6 review 2 N14)",
+    expect: "btl_garnishment_cancelled",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי - פקיד הגבייה
+הוראת ביטול עיקול
+העיקול בגין חוב בדמי ביטוח בוטל. העתק הוראה זו ישלח לצד השלישי.`,
+  },
+  {
+    name: "real catalog: work grant decision closing line 'לקבלת מידע נוסף' (L6 review 2 N15)",
+    expect: "tax_work_grant_decision",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל - מענק עבודה
+הודעה על קביעת זכאות למענק עבודה לשנת 2025
+הוחלט כי הינך זכאי. סכום המענק: 3,000 ש"ח. לקבלת מידע נוסף פנה למוקד.`,
+  },
+  {
+    name: "real catalog: work grant decision rights text 'ניתן להגיש השגה ולהמציא מסמכים' (L6 review 2 N16)",
+    expect: "tax_work_grant_decision",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל
+קביעת הזכאות למענק עבודה לשנת 2025
+נמצא כי אינך זכאי. ניתן להגיש השגה תוך 60 יום ולהמציא מסמכים התומכים בה.`,
+  },
+  {
+    name: "real catalog: work grant decision: claim 'תיבדק' in rights text (L6 review 2 N17)",
+    expect: "tax_work_grant_decision",
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל
+קביעת זכאותך למענק עבודה לשנת 2024
+סכום המענק: 2,000 ש"ח. השגה שתוגש תיבדק תוך 180 יום.`,
+  },
+  {
+    name: "real catalog: BTL debt reminder that says garnishment cancelled 'צו לביטול עיקול' will follow (no future verb) (L6 review 2 W1)",
+    expect: "btl_debt_reminder",
+    alsoFits: ["btl_garnishment_cancelled"],
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+המוסד לביטוח לאומי
+תזכורת: חוב בדמי ביטוח
+רק בתשלום מלוא החוב יוצא צו לביטול עיקול.`,
+  },
+  {
+    name: "real catalog: work grant decision with repayment line 'דרישה להחזר' (should tie or decision) (L6 review 2 W9)",
+    expect: "tax_work_grant_repayment_demand",
+    alsoFits: ["tax_work_grant_decision"],
+    catalog: "real",
+    text: `TEST - מכתב בדיקה, לא אמיתי
+רשות המסים בישראל
+קביעת זכאות למענק עבודה לשנת 2023 - דרישה להחזר
+נמצא כי שולם לך מענק עבודה שלא היה מגיע לך. הסכום: 500 ש"ח בתוספת הפרשי הצמדה.`,
+  },
