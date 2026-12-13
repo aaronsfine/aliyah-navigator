@@ -240,5 +240,14 @@ content the merge brings in). If `master` gets the merge, `auto/run-5` still mer
 - L5 token cost: research 531,737 (part A 267,279, part B 264,458); review 131,886 + 92,659 +
   73,570; total 829,852 subagent tokens.
 
-**Next step:** L6 (income tax, VAT, Bituach Leumi enforcement: TX-03, TX-04, TX-05, TX-08..11,
-BL-07..09), per `docs/coverage/letters.md`. L4's and L5's held-back entries wait for the owner.
+- L6 blocked in part (batch 6 of item 25): `tax_work_grant_repayment_demand` (TX-10; repay within
+  90 days, law s. 13(a)) is in the catalog (28 letter types). Held back after 3 review rounds in
+  `docs/research/letters/drafts/l6/`: the income tax assessment notice (TX-04/TX-08), the work grant
+  decision (TX-09), Bituach Leumi's garnishment order and its cancellation (BL-08, BL-09). Held back
+  for lack of an official marker: TX-03, TX-05, TX-11, BL-07. Details under "L6 rows held back" and
+  "L6 blocked" in `docs/blockers.md`.
+- L6 token cost: research 524,511 (part A 266,501, part B 258,010); review 100,508 + 87,401 +
+  68,672; total 781,092 subagent tokens.
+
+**Next step:** L7 (AR-05, AR-08..10, HF-01..03, PA-01, PA-02, ID-02), per `docs/coverage/letters.md`.
+L4's, L5's and L6's held-back entries wait for the owner.
