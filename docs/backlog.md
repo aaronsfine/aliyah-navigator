@@ -249,3 +249,17 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
 
 28. [ ] **H3: content batch, family and personal status** (owner-approved; after H2): see
    `docs/coverage/topics.md`.
+
+29. [ ] **U2: UI fixes from the owner's review of `docs/ui`** (owner, 2026-12-13):
+   1. Next up shows the NBN step (due in 52 days) while Coming up lists "Plan your lift" due 31 Dec,
+      which is sooner. Next up must be the not-done step with the earliest deadline, Essential
+      breaking ties. If the current rule is deliberate, explain it in the report instead.
+   2. The progress ring says 0/55 and the button says "All 57 steps"; with 2 "Whenever it applies"
+      steps and 3 not yet scheduled, 52 would be expected. Make the counts consistent, and make the
+      progress label say what it counts.
+   3. Move "Clear my data" out of the top action row into the "Your privacy" card.
+   4. On mobile, clamp the Next up description to 3 lines with the rest behind Details. Keep the
+      Bring list.
+   5. At 1100px and wider, two columns: Next up and Coming up on the left; the No rush, Whenever it
+      applies and Not yet scheduled cards on the right.
+   Re-capture the `docs/ui` screenshots (`npm run ui-screenshots`) after the change.
