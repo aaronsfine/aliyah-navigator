@@ -65,3 +65,13 @@ describe("family_register_baby_us_canada notes by citizenship (owner gating 2026
     expect(notes({ us_person: "yes", other_citizenships: ["none"] })).toMatchObject({ us: "applies", canada: "hidden" });
   });
 });
+
+describe("IRS Israel relief note (owner decision H2 #6, 2026-12-13)", () => {
+  it("validate warns about its expiry date once it has passed, and not before", async () => {
+    const { pastDateProblems } = await import("../../src/content/past-dates");
+    const t = repo.tasks.find((x) => x.id === "tax_us_return_and_fbar")!;
+    const expiry = (today: string) => pastDateProblems(t, today).filter((p) => p.message.includes("September 30, 2027"));
+    expect(expiry("2027-09-30")).toEqual([]);
+    expect(expiry("2027-10-01").length).toBeGreaterThan(0);
+  });
+});

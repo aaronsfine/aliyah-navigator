@@ -297,6 +297,6 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
    `law_wins`, the same-sex marriage line, TC-1 source note, the vaccination-record wording, the
    age-5 line, the rabbinical courts' link. Revacha (H3 #10) is a later item.
 
-32. [ ] **Revacha (H3 #10, owner 2026-12-13):** a separate step on recognizing a disability before
+32. [blocked] **Revacha (H3 #10, owner 2026-12-13):** a separate step on recognizing a disability before
    aliyah (Revacha, Ministry of Welfare), once the Hebrew Ministry of Welfare page on gov.il has been
    read (it needs a browser read: gov.il returns 403 to automated fetches). Not started.

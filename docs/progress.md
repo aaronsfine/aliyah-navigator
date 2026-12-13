@@ -354,4 +354,5 @@ review and merge `auto/run-7`, answer "N1", "H2 decisions" and "H3 decisions" in
   Review cost 141,911 + 61,882 subagent tokens.
 
 **Next step:** run 8 is finished (A, B, N1 and D2 done). Wait for the owner: review and merge
-`auto/run-8`; item 32 (Revacha) waits for a browser read of the Ministry of Welfare page.
+`auto/run-8`; item 32 (Revacha) is blocked on a browser read of the Hebrew Ministry of Welfare page
+(`docs/blockers.md`).

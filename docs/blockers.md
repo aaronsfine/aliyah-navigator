@@ -200,6 +200,26 @@ vaccine-guidelines-db pages, the Ministry of Transport's disability_parking_badg
 terms guide and procedure PDF (amended June 11, 2026), and the Ministry of Aliyah's pages on olim with
 disabilities.
 
+### Revacha step (backlog item 32, H3 #10) [blocked]
+
+- **What blocks it:** the owner's decision (2026-12-13) is to build it only once the Hebrew Ministry
+  of Welfare page on Revacha has been read. gov.il pages return 403 to automated fetches in this
+  project (the earlier gov.il facts came from pages the owner read in a browser,
+  `docs/research/gov-il-pass-*.md`), and trying to get around that is not allowed.
+- **What was tried:** nothing fetched in run 8: the decision itself defers the step.
+- **Needed from the owner:** the Hebrew Ministry of Welfare page on Revacha read in a browser (its
+  text or a saved copy in `.fetch-cache/`), then the go-ahead to build the step.
+
+### D2 notes on two decisions
+
+- **H2 #6 (IRS relief note):** `historical_dates` lists only the start date (September 30, 2026).
+  The expiry date (September 30, 2027) is deliberately not listed, because a listed date is never
+  warned about: left out, `npm run validate` warns from October 1, 2027 (test in
+  `tests/app/d2.test.ts`). Say if you meant it listed instead.
+- **H2 #8 (pensions abroad):** no change needed: `tax_foreign_income_exemption_end` already tells the
+  reader to get advice from an accountant or tax adviser before moving or withdrawing a pension or
+  retirement account abroad.
+
 ### D2 follow-ups (run 8, for the owner; nothing blocked)
 
 - **Marriage fee link (H2 #2):** no official page with the current fee was fetched (the fee is in the
