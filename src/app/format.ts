@@ -57,7 +57,7 @@ export function endsText(today: string, date: string): string {
   return Math.abs(daysBetween(today, date)) <= EXACT_DAYS_UP_TO ? relativeDays(today, date) : formatMonth(date);
 }
 
-function dayText(day: number): string {
+export function dayText(day: number): string {
   if (day === 0) return "the day you arrive";
   if (Math.abs(day) > EXACT_DAYS_UP_TO) return `${roughSpan(day)} ${day > 0 ? "after" : "before"} arrival`;
   return day > 0 ? `day ${day} after arrival` : `${-day} day${day === -1 ? "" : "s"} before arrival`;

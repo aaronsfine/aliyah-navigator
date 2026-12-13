@@ -131,6 +131,7 @@ npm run fetch-rendered -- <url>             # render a JavaScript page into .fet
 npm run dev                                 # web app at http://localhost:5173 (Vite)
 npm run build && npm run preview            # static build in dist/, served locally
 npm run ui-smoke                            # build + headless browser check of the main flows
+npm run mcp                                 # MCP server on stdio for AI assistants (docs/learning/mcp.md)
 ```
 
 `npm run demo` prints the phases, tasks in order with their windows, why each task is on the

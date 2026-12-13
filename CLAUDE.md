@@ -135,6 +135,8 @@ and "Pushing" above. Every other rule in this file still applies.
   or didn't need it?" for passed Optional and `information_only` steps, Source notes in plain
   words (`plainSourceNotes`; the reviewers' issue text is never shown), steps sorted by start date
   then priority within each section.
+- M1-MCP: MCP server (`mcp/`, stdio, 4 read-only tools over the content); guided build with
+  `docs/learning/mcp.md` (design choices, Claude Desktop setup, quiz). Done, awaiting review.
 5. M5: content tooling. Authoring guide, staleness report, optional spreadsheet → YAML import.
 - C1: real content. Done, reviewed. C1.1, C1.2 and C1.3 (review changes; C1.2 and C1.3 apply the
   gov.il pages read in a browser, `docs/research/gov-il-pass-1.md` and `gov-il-pass-2.md`): done.
@@ -149,6 +151,7 @@ npm test                 # unit + persona tests
 npm run typecheck
 npm run validate         # content validator (errors fail; unverified content warns)
 npm run demo -- --list   # checklist for a persona or your own answers; see README
+npm run mcp              # the MCP server on stdio (an MCP host starts it; see docs/learning/mcp.md)
 npm run check-links      # dead / blocked source links -> docs/link-check.json (read by validate)
 npm run staleness        # sources oldest first, flags (fetched 6+ months ago, no last-updated
                          # date, source_checked items on them) -> terminal and docs/staleness.md
@@ -170,6 +173,7 @@ npm run ui-personas      # build, open each personas/*.json checklist at 390x844
 - `src/app/` the web app's pure parts: stored state, "already here" plan, questionnaire, renderer
   (HTML strings, escaped by the `html` template tag). `web/` the browser entry (`main.ts`), page and styles.
   `vite.config.ts` bundles validated `content/` at build time: the app makes no network requests.
+- `mcp/src/` the MCP server: `navigator.ts` (tool logic, pure), `schemas.ts` (zod), `server.ts` (stdio).
 - `tests/` unit tests; `tests/engine/fixture-content.ts` is the synthetic engine fixture.
 
 ## Engine rules that are easy to break
@@ -185,6 +189,14 @@ npm run ui-personas      # build, open each personas/*.json checklist at 390x844
   goes in the `whenever` phase; nothing may be timed from it (the validator rejects it).
 - A `birthday` task becomes several items (`<task>@<year>`, `<task>@unknown`) after selection;
   item ids are not always content task ids (completion is keyed by item id).
+
+## MCP server rules that are easy to break
+
+- stdout carries only MCP messages: log with `console.error`, never `console.log`, in `mcp/`.
+- No network and no writes: content is read once at start; tests stub `fetch` and fail if it's called.
+- Every tool answer ends with `DISCLAIMER` and carries sources; reader text only (no
+  `notes_for_review[].issue`, no TODO), built with the web app's helpers in `src/app/`.
+- A model-fixable problem is a `ToolProblem` (an `isError: true` result saying what to fix), not a throw.
 
 ## Web app rules that are easy to break
 

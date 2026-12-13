@@ -16,7 +16,8 @@
     "ui-smoke": "tsx scripts/ui-smoke.ts",
     "ui-personas": "tsx scripts/ui-personas.ts",
     "staleness": "tsx scripts/staleness.ts",
-    "ui-screenshots": "tsx scripts/ui-screenshots.ts"
+    "ui-screenshots": "tsx scripts/ui-screenshots.ts",
+    "mcp": "tsx mcp/src/server.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
@@ -34,6 +35,8 @@
     "yaml": "^2.9.1"
   },
   "dependencies": {
-    "@fontsource-variable/inter": "^5.3.2"
+    "@fontsource-variable/inter": "^5.3.2",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
   }
 }

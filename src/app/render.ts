@@ -160,7 +160,7 @@ export function renderQuestion(content: AppContent, state: AppState, today: stri
 
 // ---------------------------------------------------------------- checklist
 
-const PHASE_TITLES: Record<Phase, string> = {
+export const PHASE_TITLES: Record<Phase, string> = {
   before_arrival: "Before you arrive",
   first_week: "First week after arrival",
   first_month: "First month",
