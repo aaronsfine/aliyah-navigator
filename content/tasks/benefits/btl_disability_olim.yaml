@@ -7,32 +7,34 @@ id: btl_disability_olim
 title: { en: "If you have a disability: Bituach Leumi disability benefits and the disabled parking card (information)" }
 category: benefits
 summary:
-  en: "Olim with a disability are covered by Bituach Leumi's disability insurance, with special first-year rules. Olim who need a lot of help from another person in daily activities can get a special services allowance for olim from day 91 after aliyah, and a special disability pension for olim from day 181, until the end of the first year. Other olim whose ability to work is reduced by a disability, including a disability that began before aliyah, can claim the general disability pension after 9 months in Israel; entitlement starts after 12 months. A disabled parking card is issued separately by the Ministry of Transport."
+  en: "Olim with a disability are covered by Bituach Leumi's disability insurance, with special first-year rules. Olim who need a lot of help from another person in daily activities can get a special services allowance for olim from day 91 after aliyah, and a special disability pension for olim from day 181, until the end of the first year. Other olim whose ability to work is reduced by a disability, including a disability that began before aliyah, can claim the general disability pension 9 months after becoming an oleh; entitlement starts after 12 months. A disabled parking card is issued separately by the Ministry of Transport."
 steps:
   - { en: "If you need a lot of help from another person with daily activities (such as dressing, eating, washing or moving around at home), or need constant supervision, claim Bituach Leumi's special services allowance for olim. Eligibility depends on how much help you need, not on a medical disability percentage, and it is not paid while you receive another monthly payment to live on, apart from the absorption basket (sal klita) and child allowance." }
   - { en: "Prepare medical documents describing your illnesses, medications and treatments, plus anything else that shows the help or supervision you need. Then file the claim form online with the documents and a medical-confidentiality waiver, through Bituach Leumi's phone line *3928, or by mail, fax or the service box at your local branch. Bituach Leumi may call you to a medical committee or decide from the documents." }
-  - { en: "If your ability to work is reduced by a disability but you do not depend on help from others, you can file a claim for the general disability pension (nechut klalit) once 9 months have passed since your aliyah. Bring the claim form, medical summaries listing your chronic conditions, treatments and medications, and details of your income for the last 15 months (for an employee, the last 15 pay slips or an employer's confirmation; for the self-employed, your latest tax assessments; and income not from work, such as a pension from Israel or abroad)." }
+  - { en: "If your ability to work is reduced by a disability but you do not depend on help from others, you can file a claim for the general disability pension (nechut klalit) once 9 months have passed since you became an oleh. Bring the claim form, medical summaries listing your chronic conditions, treatments and medications, and details of your income for the last 15 months (for an employee, the last 15 pay slips or an employer's confirmation; for the self-employed, your latest tax assessments; and income not from work, such as a pension from Israel or abroad)." }
   - { en: "Before a medical committee, you can get free advice and preparation at Bituach Leumi's Yad Mechavenet centers." }
   - { en: "If you have trouble walking, ask about a disabled parking card from the Ministry of Transport. Bituach Leumi sends some benefit recipients a text message with a link to register their vehicle, and the card then follows by mail. Others apply to the Ministry of Transport online through the government's national login, or by mail, with recent medical documents (from the last 3 months, from a specialist, in Hebrew or English) and the numbers of up to two vehicles." }
   - { en: "For an overview in Hebrew, Kol Zchut has pages on the special services allowance and disability pension for olim, on the general disability pension and on the disabled parking card." }
 # Disability insurance covers residents aged 18 up to retirement age (law s.195; BTL; Kol
 # Zchut). The olim special allowance is for ages 18 to retirement age (BTL; Kol Zchut). The rule
 # uses 67, the men's retirement age; for women it is 62 to 65 by birth date (BTL; Kol Zchut).
+# Limited to aliyah_basis oleh: the law s.197(c) and Kol Zchut define the oleh for these rules as an
+# oleh visa or Teudat Oleh holder (or an A/5 or permanent-permit holder who received an absorption
+# basket); no cached source covers ezrach oleh or katin chozer.
 age_on: arrival
 applies_if:
   and:
-    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - { "==": [{ var: aliyah_basis }, oleh] }
     - { ">=": [{ var: age }, 18] }
     - { "<": [{ var: age }, 67] }
 priority: optional
 information_only: true
 # The special services allowance is paid from day 91 after aliyah (BTL; Kol Zchut). No source
-# gives a claim deadline; a window ending on day 90, so a claim can be decided by then, is our
-# reading. The 9- and 12-month rules for the general pension are in the steps and notes.
+# gives a claim deadline or a time to claim, and no question asks about a disability, so this is a
+# "whenever" step (review of H3). The 9- and 12-month rules are in the summary, steps and notes.
 timing:
-  anchor: arrival
-  offset_days: { from: 0, to: 90 }
-  hard_deadline: false
+  anchor: whenever
+  trigger: { en: "If you or a family member has a disability" }
 requires: []
 documents: []
 where:
@@ -146,9 +148,11 @@ fact_sources:
   notes_if: [national_insurance_law, disabled_parking_law, btl_olim_severe_disability, btl_disability_eligibility, kz_olim_disability, kz_general_disability, btl_parking_card, kz_parking_card, nbn_parking_card]
 notes_for_review:
   - fact: applies_if
-    issue: "no question asks about a disability. The rule shows this information step to every adult oleh aged 18 to 66; with the proposed has_disability question (yes/no, optional, sensitive) it should apply only to those who answer yes. The upper bound uses 67, the men's retirement age; women's is 62 to 65 by birth date (BTL; Kol Zchut), so some women past retirement age are included"
+    issue: "no question asks about a disability. The rule shows this information step (a 'whenever' step) to every adult oleh aged 18 to 66; with the proposed has_disability question (yes/no, optional, sensitive) it should apply only to those who answer yes. The upper bound uses 67, the men's retirement age; women's is 62 to 65 by birth date (BTL; Kol Zchut), so some women past retirement age are included"
   - fact: timing
-    issue: "no source gives a deadline or a time to claim the special services allowance for olim; the window to day 90 (payment starts on day 91) is our reading. The 9-month (claim) and 12-month (entitlement) rules for the general pension rest on the law s.197(b) and Kol Zchut; BTL's olim page read today does not state them"
+    issue: "no source gives a deadline or a time to claim the special services allowance for olim (payment starts on day 91), so the step is 'whenever', with no window. The 9-month (claim) and 12-month (entitlement) rules for the general pension rest on the law s.197(b) and Kol Zchut; BTL's olim page read today does not state them"
+  - fact: applies_if
+    issue: "limited to aliyah_basis oleh (review of H3): the law s.197(c) and Kol Zchut define the oleh for the olim disability rules as an oleh visa or Teudat Oleh holder, or an A/5 or permanent-permit holder who received an absorption basket. No cached source says whether ezrach oleh or katin chozer get these rules; they are covered by the general disability rules as residents"
   - fact: steps
     issue: "how to file the special services allowance claim for olim (online form, *3928, branch; medical committee) is Kol Zchut only; BTL's olim page gives no procedure. The general-pension documents list (15 pay slips, tax assessments) is BTL only"
   - fact: notes_if

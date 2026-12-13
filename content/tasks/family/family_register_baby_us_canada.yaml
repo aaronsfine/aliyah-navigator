@@ -154,7 +154,7 @@ notes_for_review:
   - fact: steps
     issue: "Canadian rules: the Citizenship Act s.3(1)(b) and s.3(3) (archive copy of 2026-11-15, current to 2026-10-19, last amended 2025-12-15; the live Justice Laws page answers 403 to plain and headless fetches) and IRCC agree on the 1,095 days for a child born on or after December 15, 2025 to a parent who is Canadian by descent. The application steps and documents are IRCC only"
     values:
-      - { value: "s.3(1)(b) does not apply after the first generation unless the citizen parent spent 1,095 days in Canada before the birth", source: canada_citizenship_act }
+      - { value: "a child born abroad on or after December 15, 2025 to a Canadian parent who was also born abroad is not a citizen by descent unless that parent spent at least 1,095 days in Canada before the birth", source: canada_citizenship_act }
       - { value: "born on or after December 15, 2025 to a parent born outside Canada: citizen if the parent spent at least 1,095 days in Canada", source: ircc_rules_2025 }
   - fact: notes_if
     issue: "visa need for an Israeli citizen entering the US: NBN only. Delivery time 6-8 weeks: US Embassy only. Canadian processing additions: IRCC only"

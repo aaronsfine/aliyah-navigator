@@ -17,13 +17,15 @@ steps:
   - { en: "If you have not chosen a name by the time the hospital reports the birth, the birth is registered without a name, and you register the name later in a separate step with the Population and Immigration Authority." }
   - { en: "Get the birth certificate and the updated sefach. Kol Zchut says that once the name is registered, the parents' new sefachim and the baby's birth certificate are mailed to the address in the registry. NBN says you can also ask for them at your local Population and Immigration Authority bureau about 2 to 3 weeks after the birth, with both parents' Teudat Zehut and sefach and the temporary birth certificate, and suggests asking for an English birth certificate too." }
   - { en: "NBN says to register the baby with your health fund (kupat cholim) using the birth certificate, and that children are insured at no charge in their parents' health fund until 18." }
+  - { en: "Kol Zchut suggests going to a Tipat Chalav (family health) station within about 2 weeks of the birth to open a file and have the baby checked for the first time, or sooner if the hospital tells you to or if breastfeeding is difficult." }
 # Olim (the v1 statuses) are Israeli residents, and the birth grant is for a mother who is a
 # resident or the wife of a resident (law s.40(a)(1), BTL, Kol Zchut). No question asks about a
 # pregnancy, so the rule cannot be narrower; see notes_for_review and the research note's "Questions
 # needed".
 applies_if:
   { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
-priority: important
+# Optional: until an expecting_baby question exists, this step shows to every oleh.
+priority: optional
 # Comes up when someone is expecting a baby, not at a date from arrival (owner decision 2026-12-12 on
 # "whenever" steps). The 9-week, 10-day, 12-month and 18-month limits run from the birth or from
 # stopping work: they are in the steps and notes.
@@ -37,7 +39,10 @@ where:
   online_url: "https://www.btl.gov.il/benefits/maternity/Pages/default.aspx"
 notes_if:
   - when: { "or": [{ "in": ["employee", { "var": "work_situation" }] }, { "in": ["self_employed", { "var": "work_situation" }] }] }
-    text: { en: "Only work in Israel counts toward maternity pay. Work abroad counts only if you worked as an employee, you and your employer were both Israeli residents, and the work contract was signed in Israel. Bituach Leumi says that a debt in National Insurance contributions should be settled before you stop working, or you may lose maternity pay. File the claim within 12 months; Bituach Leumi says a later claim may lose the right to maternity pay." }
+    text: { en: "Only work in Israel counts toward maternity pay. Work abroad counts only if you worked as an employee, you and your employer were both Israeli residents, and the work contract was signed in Israel. Bituach Leumi says that a debt in National Insurance contributions should be settled before you stop working, or you may lose maternity pay. File the claim within 12 months of the day you stopped working; Bituach Leumi says a later claim may lose the right to maternity pay." }
+  - when: { "or": [{ "in": ["employee", { "var": "work_situation" }] }, { "in": ["self_employed", { "var": "work_situation" }] }] }
+    source_note: true
+    text: { en: "Sources count the 12 months to claim maternity pay from different days. Bituach Leumi counts from the day you stopped working, the earliest. The law counts from when the right to maternity pay arose, and Kol Zchut from the first day you are entitled to it, which can be later." }
   - when: true
     text: { en: "For a hospital birth, Bituach Leumi pays a hospitalization grant for your stay directly to the hospital, through a claim the hospital files. If you give birth in a hospital abroad, Bituach Leumi can refund your hospital costs up to that amount if you send the receipt." }
   - when: true
@@ -46,9 +51,6 @@ notes_if:
     text: { en: "Kol Zchut says that when the parents are not married, the father shows his Teudat Zehut and both parents sign a form acknowledging paternity, given to the hospital, and the parents choose together which surname the baby gets." }
   - when: true
     text: { en: "In your first year after aliyah, the Ministry of Aliyah can pay income support (dmei kiyum) to a pregnant olah from week 13 who is not working, for up to 6 months in the second half of the year. See the step about dmei kiyum, and ask your absorption counselor." }
-  - when: true
-    source_note: true
-    text: { en: "NBN's page gives maternity pay as 14 weeks (or 6 weeks with a shorter work record). The law and Bituach Leumi say 15 weeks (or 8 weeks); Kol Zchut says 14 and 7 weeks applied to births before 2017." }
 verification: unverified
 verified_by: null
 last_verified: null
@@ -158,10 +160,18 @@ sources:
     language: en
     last_updated: 2026-11-09
     fetched: 2026-12-13
+  - id: kz_tipat_chalav
+    url: "https://www.kolzchut.org.il/he/%D7%AA%D7%97%D7%A0%D7%95%D7%AA_%D7%9C%D7%91%D7%A8%D7%99%D7%90%D7%95%D7%AA_%D7%94%D7%9E%D7%A9%D7%A4%D7%97%D7%94_(%D7%98%D7%99%D7%A4%D7%95%D7%AA_%D7%97%D7%9C%D7%91)"
+    title: "תחנות לבריאות המשפחה (טיפות חלב)"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-07-07
+    fetched: 2026-12-13
 fact_sources:
   applies_if: [law_national_insurance, btl_birth_grant_eligibility, kz_birth_grant]
   timing: [btl_maternity_claim, kz_maternity_pay, law_population_registry, kz_birth_notice]
-  steps: [law_national_insurance, btl_maternity_eligibility, btl_maternity_period, btl_maternity_claim, btl_birth_grant_claim, kz_maternity_pay, kz_birth_grant, kz_birth_notice, law_population_registry, nbn_register_baby]
+  steps: [law_national_insurance, btl_maternity_eligibility, btl_maternity_period, btl_maternity_claim, btl_birth_grant_claim, kz_maternity_pay, kz_birth_grant, kz_birth_notice, law_population_registry, nbn_register_baby, kz_tipat_chalav]
   documents: [kz_birth_grant, nbn_register_baby, kz_birth_notice]
   where: [kz_birth_notice, btl_maternity_claim, kz_maternity_pay, nbn_register_baby]
   notes_if: [law_national_insurance, btl_maternity_eligibility, kz_maternity_pay, btl_birth_grant_claim, btl_birth_grant_eligibility, kz_birth_grant, law_population_registry, kz_birth_notice, kz_pregnant_olah, nbn_register_baby]
@@ -178,7 +188,7 @@ notes_for_review:
       - { value: "15 weeks / 8 weeks", source: btl_maternity_period }
       - { value: "14 weeks / six weeks", source: nbn_register_baby }
   - fact: notes_if
-    issue: "maternity pay claim limit worded differently: the law s.296(a) gives 12 months from when the right arose; BTL says 12 months from stopping work (may lose the right); Kol Zchut says no later than 12 months from the first day of entitlement. All say 12 months; the task says 'within 12 months' without an anchor"
+    issue: "maternity pay claim limit worded differently: the law s.296(a) gives 12 months from when the right arose; BTL says 12 months from stopping work (may lose the right); Kol Zchut says no later than 12 months from the first day of entitlement. All say 12 months. Deadline conflict (PB-2): the task shows BTL's anchor, the earliest, with a source note giving the later anchors; open (the law's 'when the right arose' does not name a day, so it does not settle it)"
     values:
       - { value: "12 months from when the cause of claim arose", source: law_national_insurance }
       - { value: "12 months from the day you stopped working", source: btl_maternity_claim }
@@ -213,3 +223,7 @@ notes_for_review:
     issue: "naming the baby later in a separate step: Kol Zchut only (gov.il service page naming_baby is a JavaScript page, unfetchable)"
     values:
       - { value: "if no name is given at the hospital, the name is registered later in a separate procedure", source: kz_birth_notice }
+  - fact: steps
+    issue: "first Tipat Chalav visit within about 2 weeks of the birth: Kol Zchut only (the Ministry of Health pages read for H3 do not give a number of days)"
+    values:
+      - { value: "recommended within two weeks of the birth to open a file and check the baby", source: kz_tipat_chalav }

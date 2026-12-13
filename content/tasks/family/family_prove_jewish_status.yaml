@@ -2,7 +2,7 @@
 # No question asks about religion or plans to marry, so the rule is the narrowest available
 # (olim) and the step is a "whenever" step with a trigger; the question gap is in the note.
 id: family_prove_jewish_status
-title: { en: "Prove your Jewish status to the Rabbinate when you register to marry" }
+title: { en: "If you register to marry through the Rabbinate: prove your Jewish status" }
 category: family
 summary:
   en: "Jews marry in Israel only through the Rabbinate, under Jewish law, and each partner has to prove being Jewish when the couple registers to marry. Being listed as Jewish in the Population Registry is not enough. If your parents married through the Israeli Rabbinate, their marriage certificate usually settles it. Otherwise you can bring a letter from an Orthodox rabbi abroad whom the Rabbinate recognizes, or ask a regional rabbinical court to confirm your status in a process called birur yahadut (clarification of Judaism). You can start the court process at any time, before you have a wedding date."
@@ -17,7 +17,10 @@ steps:
   - en: "If the court refuses, you can appeal to the Great Rabbinical Court in Jerusalem within 30 days of the decision, with your reasons and any new documents (Kol Zchut)."
 applies_if:
   # The narrowest rule available: no question asks about religion or plans to marry in Israel.
-  in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]]
+  # Not married yet, as in family_marry_in_israel.
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - { in: [{ var: marital_status }, [partner_not_married, no_partner]] }
 priority: optional
 timing:
   anchor: whenever
@@ -106,7 +109,7 @@ fact_sources:
   notes_if: [kz_birur_yahadut, rbc_birur_form, itim_proof_marriage, nbn_registering_marriage]
 notes_for_review:
   - fact: applies_if
-    issue: "no question asks whether the reader is Jewish or plans to marry in Israel, so the rule is all olim (Law of Return, ezrach oleh, katin chozer); a family member of a Jew who is not Jewish is shown a step that does not fit. Proposed question in docs/research/h3/jewish-status.md. Married readers are not excluded, since no source limits the process to people about to marry (the form says any age, any time)."
+    issue: "no question asks whether the reader is Jewish or plans to marry in Israel, so the rule is olim (Law of Return, ezrach oleh, katin chozer) who are not married, as in family_marry_in_israel (review of H3); a family member of a Jew who is not Jewish is shown a step that does not fit. Proposed question in docs/research/h3/jewish-status.md. Married readers are now excluded, although no source limits birur yahadut to people about to marry (the form says any age, any time); the title says the step is for registering to marry."
   - fact: applies_if
     issue: "Kol Zchut's pages credit ITIM for their original text, so Kol Zchut and ITIM may not be independent on the documents and the process; the law (ss.1-2) gives only that Jews marry in Israel through the rabbinical system under Jewish law, not the proof requirement itself. The Chief Rabbinate's and the courts' gov.il pages could not be fetched."
   - fact: steps

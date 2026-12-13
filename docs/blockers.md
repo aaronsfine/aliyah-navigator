@@ -227,9 +227,11 @@ Notes: `docs/research/h3/`. Conflicts PB-1 (resolved, `law_wins`), JS-1, JS-2, M
      sensitive, optional): `family_prove_jewish_status` and `family_marry_in_israel` reach every
      not-yet-married oleh, and the Rabbinate steps and the civil-union note show to everyone.
    - `has_disability` (sensitive, optional): `btl_disability_olim` shows to every adult oleh as
-     optional information.
+     optional information (a "whenever" step since the H3 review).
    Add them?
 2. **Widen `child_special_needs`** (its help text) so it also drives `btl_disabled_child_allowance`?
+   Until then (H3 review), that task does not use the question: it is a "whenever" step ("If your
+   child has a disability") for every oleh with a child under 18.
 3. **Amounts that change every year:** the birth grant and the maternity pay daily maximum (not
    shown), the disability allowance amounts for 2026 (not shown), the marriage registration fee (NIS
    844, the 2026 amount, shown with its year; it changes on January 1, 2027). Show them with their

@@ -41,7 +41,7 @@ cost: { en: "Free up to age 18 (in special education, up to 21). Catching up on 
 notes_if:
   - when: true
     text:
-      en: "Children who are sick with a fever of 38 degrees or more are not vaccinated that day; a mild illness without a high fever usually does not prevent vaccination. The school health team decides."
+      en: "Children who are sick with an acute illness and a fever above 38°C (100.4°F) are not vaccinated that day; a mild illness with a lower fever usually does not prevent vaccination. The school health team decides."
   - when: true
     text:
       en: "If an Israeli vaccination booklet is lost, the vaccine can still be given at school, because the data is kept in a computer system. Restoring a lost booklet has a fee."

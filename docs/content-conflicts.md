@@ -1021,6 +1021,14 @@ the same day. Affects `housing_arnona_oleh_discount`, `housing_mortgage_eligibil
 - Shown: the law, with NBN's figures in a source note. Settled by law text (`law_wins`).
 - Affects: `family_new_baby_israel` (H3, unverified).
 
+### PB-2. When the 12 months to claim maternity pay start [H3]
+- Values: from the day you stopped working (Bituach Leumi's claim page, undated) vs from when the
+  right to the benefit arose (the law s.296(a), Wikisource revision 2026-11-22) vs from the first day
+  of entitlement (Kol Zchut, 2026-03-22). All give 12 months.
+- Shown: Bituach Leumi's day, the earliest (deadline conflict: be conservative), with a source note
+  giving the later starting points. Open: the law does not name a day, so it does not settle it.
+- Affects: `family_new_baby_israel` (H3, unverified).
+
 ### JS-1. Must the rabbi's letter say you are single? [H3]
 - Values: only if you live abroad or made aliyah less than six months before registering (ITIM,
   2026-02-22) vs the letter must say you are single, no condition (NBN, 2026-06-04).

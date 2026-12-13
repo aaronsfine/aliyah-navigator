@@ -108,11 +108,11 @@ score is a judgment, not a fact. Licensed professions are mapped on their own in
 |---|---|---|---|---|---|---|---|---|
 | Registering with a health fund | 15, 64, 64 | FS; `kupot-cholim`, `overview-of-israeli-healthcare-system` | ביטוח בריאות | full: `health_register_fund`, `health_activate_membership` | 3 | 3 | 3 | 9 |
 | Health-insurance exemption at Bituach Leumi and what follows it | 20 | FS (Bituach Leumi) | פטור מתשלום דמי ביטוח לאומי לעולים חדשים | full: `btl_health_exemption_extension`, `btl_report_not_working` | 3 | 3 | 3 | 9 |
-| Pregnancy and birth | - | `pregnancy-and-birth` | תשלום הבטחת קיום לעולה בהיריון (income support only) | partial: income support for pregnant olim in `moia_dmei_kiyum` and `btl_income_support_after_first_year` | 2 | 3 | 2 | 7 |
+| Pregnancy and birth | - | `pregnancy-and-birth` | תשלום הבטחת קיום לעולה בהיריון (income support only) | full: `family_new_baby_israel`, `family_register_baby_us_canada` (H3); also income support for pregnant olim in `moia_dmei_kiyum` and `btl_income_support_after_first_year` | 2 | 3 | 2 | 7 |
 | Supplementary and private health insurance | - | `private-health-insurance-in-israel`, `the-advantages-of-private-health-insurance` | - | full: `health_supplementary_insurance` | 3 | 2 | 1 | 6 |
 | Oleh discount on health-fund charges | 67 | - | הפחתה בתקרת התשלום לעולים חדשים עבור שירותי בריאות בקופות החולים | full: `health_oleh_copay_ceiling` (H1) | 2 | 2 | 2 | 6 |
-| Child development, tipat chalav, vaccinations | 67 | `tipat-chalav`, `childhood-vaccinations-flu-shots`, `child-healthcare` | - | none | 2 | 2 | 2 | 6 |
-| Disability: allowances, parking cards, services | - | `parking-cards-for-disabled-individuals`, `government-offices-assisting-disabled-individuals` | קצבת שירותים מיוחדים וקצבת נכות לעולים; דירות נכסי רכישה (נ"ר) לנכים | none | 1 | 3 | 2 | 6 |
+| Child development, tipat chalav, vaccinations | 67 | `tipat-chalav`, `childhood-vaccinations-flu-shots`, `child-healthcare` | - | full: `health_tipat_chalav_register`, `health_school_vaccinations` (H3) | 2 | 2 | 2 | 6 |
+| Disability: allowances, parking cards, services | - | `parking-cards-for-disabled-individuals`, `government-offices-assisting-disabled-individuals` | קצבת שירותים מיוחדים וקצבת נכות לעולים; דירות נכסי רכישה (נ"ר) לנכים | full: `btl_disability_olim`, `btl_disabled_child_allowance` (H3) | 1 | 3 | 2 | 6 |
 | Dental care | - | `dental-care` | - | none | 3 | 1 | 1 | 5 |
 | Bringing medications | - | - | - | full: `health_bring_medications` | 2 | 2 | 0 | 4 |
 | Switching health fund | - | `switching-kupot-cholim` | - | none | 2 | 1 | 1 | 4 |
@@ -229,8 +229,8 @@ Hebrew for children at school is under section 11.
 
 | Topic | G | N | K | Coverage | R | C | A | Score |
 |---|---|---|---|---|---|---|---|---|
-| Proving Jewish status (for marriage and other records) | - | `approval-of-personal-status` | בירור יהדות; אישור יהדות | none | 2 | 3 | 2 | 7 |
-| Marrying in Israel (Rabbinate registration, the oleh fee discount) | - | `registering-for-marriage` | נישואין; נישואין בין יהודים; הנחה בתשלום אגרת רישום נישואין ברבנות | none | 2 | 2 | 2 | 6 |
+| Proving Jewish status (for marriage and other records) | - | `approval-of-personal-status` | בירור יהדות; אישור יהדות | full: `family_prove_jewish_status` (H3) | 2 | 3 | 2 | 7 |
+| Marrying in Israel (Rabbinate registration, the oleh fee discount) | - | `registering-for-marriage` | נישואין; נישואין בין יהודים; הנחה בתשלום אגרת רישום נישואין ברבנות | full: `family_marry_in_israel` (H3) | 2 | 2 | 2 | 6 |
 | Registering a marriage held abroad | - | - | רישום נישואין אזרחיים שנערכו מחוץ לישראל | full: `register_foreign_marriage` | 2 | 2 | 1 | 5 |
 | Conversion | 95, 95, 95 | - | גיור ממלכתי בחינם | none | 1 | 2 | 2 | 5 |
 | Divorce | - | - | גירושין; גירושין בין יהודים; התרת נישואין | none | 1 | 3 | 1 | 5 |
@@ -299,7 +299,7 @@ Hebrew for children at school is under section 11.
 
 - 156 topics in 21 life areas. Coverage: 52 full, 21 partial, 83 none (as built in G1; H1,
   2026-12-12, then covered its five topics, and PRE1 the aliyah application: 58 full, 20 partial,
-  78 none). Every "full" topic is
+  78 none; H3, 2026-12-13, then covered its five topics: 63 full, 19 partial, 74 none). Every "full" topic is
   still an `unverified` draft.
 - Uncovered or partly covered topics scoring 6 or more:
 

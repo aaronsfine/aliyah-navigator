@@ -11,6 +11,8 @@ import type { Question } from "../../src/content/types";
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const TODAY = "2026-12-09";
 
+// Tests that load the repository content (runDemo on a persona, loadContent) get an explicit
+// timeout: they can exceed vitest's 5 s default in the full suite.
 describe("npm run demo", () => {
   it("fixture persona: phases, order, windows and reasons", () => {
     const { code, out } = runDemo(["--fixture", "family"], TODAY);
@@ -42,14 +44,14 @@ describe("npm run demo", () => {
     const { out } = runDemo(["family"], TODAY);
     expect(out).toMatch(/edu_register_next_year — .*\n\s+priority: important · day -?\d+ to -?\d+, ESTIMATED \d{4}-01-19 → \d{4}-02-08/);
     expect(out).toMatch(/\n\s+dates: Last year's dates, verify for this year\./);
-  });
+  }, 20_000);
 
   it("every repository persona runs", () => {
     for (const f of readdirSync(join(root, "personas")).filter((x) => x.endsWith(".json"))) {
       const r = runDemo([f.slice(0, -5)], TODAY);
       expect(r.code, `${f}: ${r.out}`).toBe(0);
     }
-  });
+  }, 60_000);
 
   it("--answers: your own file, bare or wrapped, and invalid answers are reported", () => {
     const dir = mkdtempSync(join(tmpdir(), "demo-"));
@@ -66,7 +68,7 @@ describe("npm run demo", () => {
       code: 1,
       out: 'invalid answers:\n  regulated_profession: "none" is exclusive and cannot be combined with "nurse"',
     });
-  });
+  }, 20_000);
 
   it("usage errors", () => {
     expect(runDemo([], TODAY)).toMatchObject({ code: 1, out: expect.stringContaining("usage:") });
@@ -75,7 +77,7 @@ describe("npm run demo", () => {
     expect(runDemo(["family", "--colour"], TODAY).out).toMatch(/unknown option --colour/);
     expect(runDemo(["--answers"], TODAY).out).toMatch(/--answers needs a file/);
     expect(runDemo(["--answers", join(root, "missing.json")], TODAY).out).toMatch(/file not found/);
-  });
+  }, 20_000);
 
   it("parseInputFile", () => {
     expect(parseInputFile('{"a": 1}', TODAY)).toEqual({ answers: { a: 1 }, today: TODAY });
@@ -93,5 +95,5 @@ describe("personas/*.json", () => {
       const { answers, today } = JSON.parse(readFileSync(join(root, "personas", f), "utf8"));
       expect(validateAnswers(questions, answers, { today }), f).toEqual([]);
     }
-  });
+  }, 20_000);
 });

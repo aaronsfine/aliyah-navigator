@@ -36,7 +36,7 @@ where:
 notes_if:
   - when: true
     text:
-      en: "For questions outside opening hours, parents of children up to age 6 can call the Ministry of Health's Tipat Chalav nurses' line at *5400 (extension 1, then 9), Sunday to Thursday 16:00-21:00 and Friday 08:00-13:00; from abroad, +972-8-6241010."
+      en: "For questions outside opening hours, parents of children up to age 6 can call the Ministry of Health's Tipat Chalav nurses' line at *5400 (extension 1, then 9), Sunday to Thursday 4 p.m. to 9 p.m. and Friday 8 a.m. to 1 p.m.; from abroad, +972-8-6241010."
   - when: true
     text:
       en: "Since March 15, 2025, vaccines given in Israel are recorded in a national register. Parents can see their children's vaccines (up to age 18) in the government personal area on gov.il or in their health fund's personal area, and print them in Hebrew or English. Earlier records may be incomplete, so keep the paper booklets."

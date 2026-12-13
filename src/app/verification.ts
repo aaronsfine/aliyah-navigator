@@ -154,7 +154,8 @@ export function sourceName(s: Source): string {
   if (s.publisher === "knesset" && s.kind !== "law") return "the Knesset";
   const name = PUBLISHER_NAMES[s.publisher] ?? s.publisher.replace(/_/g, " ");
   // A US or Canadian statute is "US law" / "Canadian law", not "US law's rules".
-  if (s.kind === "law" && !STATUTE_PUBLISHERS.has(s.publisher)) return `${name}'s rules`;
+  // Possessive: a name ending in a plural "s" takes only an apostrophe ("the Ministry of Religious Services' rules").
+  if (s.kind === "law" && !STATUTE_PUBLISHERS.has(s.publisher)) return `${name}${name.endsWith("s") ? "'" : "'s"} rules`;
   return name;
 }
 
