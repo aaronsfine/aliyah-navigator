@@ -250,7 +250,7 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
 28. [ ] **H3: content batch, family and personal status** (owner-approved; after H2): see
    `docs/coverage/topics.md`.
 
-29. [ ] **U2: UI fixes from the owner's review of `docs/ui`** (owner, 2026-12-13):
+29. [x] **U2: UI fixes from the owner's review of `docs/ui`** (owner, 2026-12-13):
    1. Next up shows the NBN step (due in 52 days) while Coming up lists "Plan your lift" due 31 Dec,
       which is sooner. Next up must be the not-done step with the earliest deadline, Essential
       breaking ties. If the current rule is deliberate, explain it in the report instead.
@@ -272,3 +272,7 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
       Update the setup steps to match, and add to troubleshooting: check
       `%LOCALAPPDATA%\Claude\Logs\main.log` for `[user-data-move]` to see which folder Desktop uses.
    Re-capture the `docs/ui` screenshots (`npm run ui-screenshots`) after the change.
+
+30. [blocked] **N1: the "Take a number" landing page** (owner, 2026-12-13, named in the run-7 goal):
+   not defined anywhere in the backlog or docs, so there is nothing to build from. See
+   `docs/blockers.md` "N1".

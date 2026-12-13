@@ -285,3 +285,19 @@ content the merge brings in). If `master` gets the merge, `auto/run-5` still mer
 **Next step:** wait for the owner: test "Explain a letter" at `?letters=1` with real letters, and
 say whether to run a fourth review round on the round-3 fixes or accept them (item 26a is
 `[blocked]`). Item 27 (H2) is next in the backlog but is outside this run's goal.
+
+## Run 7 (branch `auto/run-7`, from `auto/mcp-1` at `de814a5`)
+
+- 2026-12-13: the owner approved a one-time merge: `auto/letters-1` merged into `auto/mcp-1`
+  (`b5ce63e`, package files kept from both sides), then `master` fast-forwarded and deployed (green;
+  "Explain a letter" hidden on the live site without `?letters=1`). Run 7's goal: U2, N1, H2, H3.
+- U2 done (`8b7d7aa`): Next up by earliest deadline (Essential breaks ties), progress counts steps
+  with a date, Clear my data in Your privacy, 3-line hero clamp on phones, two columns at 1100px,
+  `docs/ui` re-captured. Reviewer: no high; mediums and lows fixed. Review cost 65,174 subagent
+  tokens.
+- N1 `[blocked]`: not defined anywhere (`docs/blockers.md` "N1").
+- H2 in progress: five research notes and drafts in `docs/research/h2/` and `content/tasks/`
+  (research 940,178 subagent tokens).
+
+**Next step:** finish H2 (merge the drafts: publisher names, conflicts, owner questions,
+snapshots), checks, reviewer, commit; then H3.

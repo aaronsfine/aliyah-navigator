@@ -185,6 +185,15 @@ The owner asked for the best proposal, recorded as provisional (`docs/coverage/l
 
 None.
 
+### N1: the "Take a number" landing page (run 7, 2026-12-13)
+
+- **What blocks it:** the run-7 goal names N1 (the "Take a number" landing page), but no backlog
+  item, spec or doc defines it: `docs/backlog.md`, `docs/specs/` and every other doc were searched
+  for "N1", "Take a number" and "landing page" with no match.
+- **Tried:** nothing built; guessing what the page should do would be a product decision.
+- **Needed from the owner:** what the page is for and who lands on it, what it shows, where it
+  sits (a new route such as `#start`, or replacing the start screen), and any copy or design.
+
 ## Resolved
 
 ### Owner decisions, 2026-12-12 (H1, evening)
