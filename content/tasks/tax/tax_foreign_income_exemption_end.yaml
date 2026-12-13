@@ -1,0 +1,127 @@
+# Facts from docs/research/h2/investments-abroad.md (tax_foreign_income_exemption_end F1-F9).
+# Draft (H2). Complements tax_foreign_income_reporting (the 2026 reporting change, arrivals from
+# 2026) and banking_transfer_funds_from_abroad (source of funds); does not repeat them.
+id: tax_foreign_income_exemption_end
+title: { en: "Plan for the end of your 10-year exemption on income from abroad" }
+category: tax
+summary: { en: "As a new resident, your income and gains from abroad are exempt from Israeli tax for 10 years. When those 10 years end, that income becomes taxable in Israel, part of the gain on foreign assets you sell later is taxed, and, if you arrived before 2026, the exemption from reporting it ends too. Plan for it with a tax professional before the date." }
+steps:
+  - { en: "Work out your end date: the exemption runs for 10 years from the day you first became an Israeli resident. If you chose an acclimatization year, that year counts within the 10 years; it does not add a year." }
+  - { en: "Know what the exemption covers until then: income produced abroad or coming from assets abroad, active or passive, including capital gains and pensions from abroad, and including assets you bought after aliyah. After the 10 years, this income is no longer covered by the exemption." }
+  - { en: "If you sell an asset you held abroad after the 10 years, only part of the real gain stays exempt: the share that matches the time from when you bought it to the end of your 10 years. The rest of the gain is taxed." }
+  - { en: "If you became resident before 1 January 2026, you were also exempt for those 10 years from filing a return on your foreign income and from declaring your foreign assets. That exemption ends with the 10 years, and the general filing rules apply from then on (see the task on reporting foreign income and assets)." }
+  - { en: "If you get a pension from abroad for work you did abroad, Israeli tax on it is capped at what you would have paid in the country that pays it had you stayed resident there. This rule does not end after 10 years." }
+  - { en: "Before the end date, and before you sell foreign investments, withdraw from or move a pension or retirement account abroad, or set up a company or trust abroad, get advice from an accountant or tax adviser who knows both countries' rules." }
+# Who: a first-time resident or veteran returning resident (Income Tax Ordinance sec. 14(a)) with
+# foreign income or assets. Ezrach oleh: included on our reading (first-time resident); katin
+# chozer: only as a veteran returning resident (note below), as in tax_foreign_income_reporting.
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - { "==": [{ var: has_foreign_income_or_assets }, "yes"] }
+priority: important
+# The exemption ends 10 years (3652 days) after first becoming resident (sec. 14(a)); the window
+# (the last year before that) is our reading: no source gives a time to plan. Not a deadline for an
+# action, so hard_deadline is false.
+timing:
+  anchor: arrival
+  offset_days: { from: 3287, to: 3652 }
+  hard_deadline: false
+requires: []
+documents: []
+where:
+  office: { en: "An accountant or tax adviser; for general information, the Ministry of Aliyah's business information line for olim (*8115)" }
+notes_if:
+  - when: { "==": [{ var: aliyah_basis }, katin_chozer] }
+    text: { en: "As a katin chozer you lived in Israel as a child, so you may not count as a first-time resident. If you were a non-resident for 10 or more years in a row you may count as a veteran returning resident, with the same 10-year exemption; with less time abroad, shorter and narrower exemptions apply. Check with the Tax Authority or a tax professional." }
+  - when: { "==": [{ var: us_person }, "yes"] }
+    text: { en: "As a US citizen or resident you also file US tax returns every year, and the US-Israel tax treaty decides which country taxes some gains first. Ask an adviser who knows both systems how the end of your Israeli exemption changes your US filing." }
+# Dates in the text that are meant to be in the past (a rule's start).
+historical_dates: ["1 January 2026"]
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: income_tax_ordinance
+    url: "https://he.wikisource.org/wiki/%D7%A4%D7%A7%D7%95%D7%93%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94"
+    title: "פקודת מס הכנסה [נוסח חדש] (secs. 9ג, 14, 97(ב), 134ב, 135(1)(ב))"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-12-13
+    fetched: 2026-12-13
+  - id: kz_olim_tax_benefits
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%98%D7%91%D7%95%D7%AA_%D7%9E%D7%A1_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D"
+    title: "הטבות מס לעולים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-05-08
+    fetched: 2026-12-13
+  - id: kz_returning_10_tax
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%98%D7%91%D7%95%D7%AA_%D7%91%D7%9E%D7%A1_%D7%9C%D7%AA%D7%95%D7%A9%D7%91%D7%99%D7%9D_%D7%97%D7%95%D7%96%D7%A8%D7%99%D7%9D_%D7%A9%D7%A9%D7%94%D7%95_%D7%91%D7%97%D7%95%22%D7%9C_%D7%9E%D7%A2%D7%9C_10_%D7%A9%D7%A0%D7%99%D7%9D"
+    title: "הטבות במס לתושבים חוזרים ששהו בחו\"ל מעל 10 שנים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-11-18
+    fetched: 2026-12-13
+  - id: nbn_us_tax_compliance
+    url: "https://www.nbn.org.il/life-in-israel/finances/taxes/us-tax-compliance/"
+    title: "U.S. Tax Compliance"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-10-25
+    fetched: 2026-12-13
+  - id: nbn_taxation_general
+    url: "https://www.nbn.org.il/life-in-israel/finances/taxes/taxation-in-israel-general-information/"
+    title: "Taxation in Israel - General Information"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-06-17
+    fetched: 2026-12-13
+  - id: nbn_investments_aliyah
+    url: "https://www.nbn.org.il/life-in-israel/finances/investments/do-your-investments-make-aliyah-with-you/"
+    title: "Do Your Investments Make Aliyah With You?"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-11-23
+    fetched: 2026-12-13
+  - id: nbn_capital_gains
+    url: "https://www.nbn.org.il/life-in-israel/finances/taxes/capital-gains-tax/"
+    title: "Capital Gains Tax"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-06-29
+    fetched: 2026-12-13
+fact_sources:
+  applies_if: [income_tax_ordinance, kz_olim_tax_benefits, kz_returning_10_tax, nbn_us_tax_compliance]
+  timing: [income_tax_ordinance, kz_olim_tax_benefits, nbn_us_tax_compliance]
+  steps: [income_tax_ordinance, kz_olim_tax_benefits, kz_returning_10_tax, nbn_us_tax_compliance, nbn_taxation_general, nbn_investments_aliyah]
+  where: [kz_olim_tax_benefits, kz_returning_10_tax]
+  notes_if: [income_tax_ordinance, kz_returning_10_tax, nbn_us_tax_compliance, nbn_capital_gains]
+notes_for_review:
+  - fact: steps
+    issue: "the split of a capital gain on a foreign asset sold after the 10 years (exempt share = time from purchase to the end of the 10 years over time from purchase to sale; the rest taxed at the sec. 91(b) rate) is from the law text only (sec. 97(b)(3)). Kol Zchut says only that gains are exempt for the 10 years; no second publisher for the split was fetched (the Tax Authority olim sheet PDF has no extractable text, gov.il pages are blocked, the web archive was offline)"
+    values:
+      - { value: "after 10 years, the real gain is split linearly; the share up to the end of the exemption is exempt", source: income_tax_ordinance }
+  - fact: steps
+    issue: "the step that foreign income is no longer exempt after the 10 years is our reading of 'exempt for 10 years' (sec. 14(a); Kol Zchut; NBN); no source fetched spells out what happens after the period"
+  - fact: steps
+    issue: "the advice step (get professional advice before selling, moving pensions or setting up entities) rests on Kol Zchut ('advisable to consult an accountant or tax adviser') and NBN guest articles; no source gives rules for transferring a foreign pension or retirement account to Israel, so the task stays at the 'get advice' level"
+  - fact: where
+    issue: "the Ministry of Aliyah business information line (*8115) is from Kol Zchut only (two pages, one publisher); the Ministry's own page was not fetched (gov.il blocks automated clients)"
+    values:
+      - { value: "*8115 (from abroad 972-3-5117115)", source: kz_olim_tax_benefits }
+  - fact: timing
+    issue: "our reading: the window (the year before the exemption ends, days 3287-3652 from arrival) is not from a source. The end of the exemption is 10 years from first becoming resident (sec. 14(a)); arrival is used as the resident date, which may differ (for example after an acclimatization year the date is still the aliyah date, sec. 14(b)(1))"
+  - fact: applies_if
+    issue: "ezrach oleh included on our reading of sec. 14(a) (first-time resident); katin chozer unclear (may not be a first-time resident; maybe a veteran returning resident, sec. 14(a) definition: 10+ consecutive years abroad). Same open question as tax_foreign_income_reporting"
+  - fact: notes_if
+    issue: "the US note is general: NBN's capital gains article (guest CPA) says that after the 10 years Israel taxes first a US citizen's gain on US shares (under 10% holding) under the treaty, and the US gives a credit; single publisher. The note says only to ask an adviser; detailed US rules are for the H2 US tax topic"
+    values:
+      - { value: "after the 10-year period, Israel has the first right to tax gains on US stock held under 10%", source: nbn_capital_gains }

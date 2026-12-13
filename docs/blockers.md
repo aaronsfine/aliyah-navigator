@@ -181,9 +181,39 @@ The owner asked for the best proposal, recorded as provisional (`docs/coverage/l
   found in L2: the Hebrew counterpart for the olim health-contribution exemption that the L1
   entries cite from the English page. To add to those entries in a later pass.
 
-## Blocked items
+### H2 decisions (owner to confirm; drafts are unverified and work without them)
 
-None.
+Notes: `docs/research/h2/`. Conflicts WORK-32, TAX-5, USTAX-1, USTAX-2, MOIA-9 (updated), MOIA-15,
+BTL-2 (task added).
+
+1. **Tax coordination for every employee?** `tax_coordination` shows as a "whenever" step to every
+   employee. Add a question about having more than one job or income source so it shows only to
+   them, or keep it as is?
+2. **Amounts that change every year** (minimum wage from 2026-04-01 in `work_employee_rights_check`;
+   Bituach Leumi thresholds in `tax_coordination`; unemployment daily maximums, not shown): show
+   them with their date, or only point to the current figure (payslip, Bituach Leumi's calculator)?
+3. **Unemployment and remote work for a foreign employer:** add an `employer_location` question so
+   `btl_unemployment_benefit` can warn that such work may not count unless the worker paid
+   contributions (Bituach Leumi only)?
+4. **US tax: yearly steps.** `tax_us_return_and_fbar` (and the Israeli self-employed return) recur
+   every year, but the engine shows only the first April 15 after arrival. Keep that, or add yearly
+   recurrence (or a "whenever"-style "every year by April 15" step)?
+5. **US tax: statute over regulation (USTAX-1).** The FBAR regulation still says June 30; the later
+   statute says April 15. May a conflict between two law texts be resolved as `law_wins` for the
+   later statute?
+6. **US tax: the IRS's Israel relief note** (deadlines to 2027-09-30) expires and has to be checked
+   each time the IRS renews it. Keep it?
+7. **Ministry of Aliyah business help (MOIA-9):** publish `moia_business_support` with its source
+   note while MOIA-9 is open, or hold it until the gov.il Maalot page (403) is read in a browser?
+   And should people who plan a business but aren't self-employed yet see it (a new question)?
+8. **Pensions and accounts abroad:** `tax_foreign_income_exemption_end` stops at "get advice" on
+   moving pensions and retirement accounts (no fetched source supports more). Enough?
+
+Also for a browser read (gov.il 403): the Ministry of Labor's terms-notice and complaint pages, the
+Tax Authority's online tax-coordination page, the Ministry of Aliyah's Maalot, business information
+line and startup pages.
+
+## Blocked items
 
 ### N1: the "Take a number" landing page (run 7, 2026-12-13)
 

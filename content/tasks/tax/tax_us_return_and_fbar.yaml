@@ -1,0 +1,299 @@
+# Facts from docs/research/h2/us-tax.md (tax_us_return_and_fbar F1-F12). Draft (H2), unverified.
+id: tax_us_return_and_fbar
+title: { en: "Keep filing your US tax return and FBAR each year" }
+category: tax
+summary: { en: "US citizens and green card holders who live in Israel still file a US federal tax return each year on their worldwide income, and report their Israeli and other foreign accounts to the US Treasury on an FBAR (FinCEN Form 114) when they total more than $10,000. Tax is due by April 15; living abroad gives you until June 15 to file." }
+steps:
+  - { en: "Know that moving to Israel does not end your US filing. Whether you must file a return depends on your income, filing status and age (see the table in IRS Publication 54); foreign earned income you exclude still counts toward that test. Amounts are reported in US dollars." }
+  - { en: "File the FBAR (FinCEN Form 114) if the combined value of your accounts outside the United States (bank, brokerage and similar accounts you own or can sign on) was more than $10,000 at any time in the calendar year. It is due April 15, with an automatic extension to October 15 that you do not need to ask for. File it online through FinCEN's BSA E-Filing System, separately from your tax return." }
+  - { en: "Check whether you must attach Form 8938 to your tax return. Living abroad, a single filer (or married filing separately) files it if specified foreign financial assets were worth more than $200,000 on the last day of the year or more than $300,000 at any time; a married couple filing jointly, more than $400,000 or $600,000. You only file Form 8938 if you must file a tax return, and it does not replace the FBAR." }
+  - { en: "If you live outside the United States on April 15, you get an automatic 2-month extension to file, to June 15; attach a statement to your return saying why you qualify. Interest on unpaid tax still runs from April 15. For more time, file Form 4868 by June 15 (to October 15); you can then ask the IRS by letter for 2 more months (to December 15)." }
+  - { en: "Ask a US tax professional about the foreign earned income exclusion and the foreign tax credit, which can reduce or remove US tax on income already taxed in Israel. You claim them only on a filed return, and you generally cannot use both on the same income. Other forms may apply too, for example Form 3520 for foreign trusts (which can include some foreign pension plans) and for large gifts from abroad." }
+  - { en: "Keep records of each account on your FBAR (name on the account, number, bank name and address, type, highest value in the year) for 5 years from the FBAR's due date." }
+# Who: US citizens and US residents (green card holders), wherever they live (IRS; US Embassy);
+# FBAR: any US person, including minor children (31 CFR 1010.350; FinCEN). Rule uses the existing
+# optional us_person question ("US citizen or US tax resident"). Olim only, as in the other tasks.
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - { "==": [{ var: us_person }, "yes"] }
+priority: important
+timing:
+  # The next April 15 on or after arrival (yearly period from 16 April). April 15 is the regular
+  # due date of the return and of the FBAR, and the date tax is due (interest runs from it):
+  # IRS, Pub. 54, P.L. 114-41 sec. 2006(b)(11), NBN. The window opens on 1 January.
+  # It comes back every year; the checklist shows the first one.
+  anchor: fixed_date
+  fixed_date: { month_day: "04-15", year_starts: "04-16" }
+  offset_days: { from: -104, to: 0 }
+  hard_deadline: true
+requires: []
+documents: []
+where:
+  office: { en: "Tax return: the IRS (Form 1040, with Form 8938 attached if needed). FBAR: FinCEN's BSA E-Filing System, online" }
+notes_if:
+  - when: true
+    text: { en: "Because of the conflict in Israel, the IRS has postponed to September 30, 2027 many federal filing and payment deadlines that fall between September 30, 2026 and September 30, 2027, for people whose main home or business is in Israel (Notice 2026-63). The IRS applies it from the address on your last return; if that address was outside Israel, call the IRS disaster hotline. In earlier years FinCEN gave FBAR filers the same extra time, but we found no FinCEN notice for this round, so check before relying on it for your FBAR." }
+  - when: true
+    text: { en: "A US citizen child with foreign accounts over the $10,000 total files an FBAR too; if the child cannot, a parent or guardian files and signs it for them." }
+  - when: true
+    text: { en: "If you are behind on US returns or FBARs, the IRS has compliance options such as the Streamlined filing compliance procedures, and asks that late FBARs be filed as soon as possible. Speak to a US tax professional first." }
+  - when: true
+    text: { en: "The US-Israel tax treaty generally does not lower US tax for US citizens, because US treaties keep the US's right to tax its own citizens, with some exceptions. Ask a US tax professional which treaty rules help in your case." }
+  - when: true
+    text: { en: "For help, the US Embassy in Jerusalem lists Israeli firms that the IRS has certified as Acceptance Agents (they can process ITIN applications on Form W-7 and tax returns), and local accountants who work with US taxpayers. The embassy does not endorse them." }
+  - when: true
+    text: { en: "Israeli banks ask US account holders for a W-9 form (see the step on opening a bank account). According to Nefesh B'Nefesh, a bank may also ask you to declare that your last 3 years of US returns and FBARs were filed." }
+  - when: true
+    text: { en: "Your Israeli reporting is separate: see the step on reporting foreign income and assets to the Israel Tax Authority." }
+  - source_note: true
+    when: true
+    text: { en: "The FBAR regulation still gives June 30 as the due date, but a 2015 law moved it to April 15 with an automatic extension to October 15; the IRS and FinCEN use the newer dates, which we show." }
+historical_dates: ["September 30, 2026"]
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: irs_abroad
+    url: "https://www.irs.gov/individuals/international-taxpayers/us-citizens-and-resident-aliens-abroad"
+    title: "U.S. citizens and resident aliens abroad"
+    publisher: irs
+    kind: official
+    language: en
+    last_updated: 2026-10-20
+    fetched: 2026-12-13
+  - id: irs_abroad_filing
+    url: "https://www.irs.gov/individuals/international-taxpayers/us-citizens-and-resident-aliens-abroad-filing-requirements"
+    title: "U.S. citizens and residents abroad – Filing requirements"
+    publisher: irs
+    kind: official
+    language: en
+    last_updated: 2026-09-28
+    fetched: 2026-12-13
+  - id: irs_abroad_2month
+    url: "https://www.irs.gov/individuals/international-taxpayers/us-citizens-and-resident-aliens-abroad-automatic-2-month-extension-of-time-to-file"
+    title: "U.S. citizens and resident aliens abroad – Automatic 2-month extension of time to file"
+    publisher: irs
+    kind: official
+    language: en
+    last_updated: 2026-02-07
+    fetched: 2026-12-13
+  - id: irs_pub54
+    url: "https://www.irs.gov/publications/p54"
+    title: "Publication 54 (12/2025), Tax Guide for U.S. Citizens and Resident Aliens Abroad"
+    publisher: irs
+    kind: official
+    language: en
+    last_updated: 2026-04-30
+    fetched: 2026-12-13
+  - id: irs_fbar
+    url: "https://www.irs.gov/businesses/small-businesses-self-employed/report-of-foreign-bank-and-financial-accounts-fbar"
+    title: "Report of Foreign Bank and Financial Accounts (FBAR)"
+    publisher: irs
+    kind: official
+    language: en
+    last_updated: 2026-07-30
+    fetched: 2026-12-13
+  - id: irs_8938_fbar_compare
+    url: "https://www.irs.gov/businesses/comparison-of-form-8938-and-fbar-requirements"
+    title: "Comparison of Form 8938 and FBAR requirements"
+    publisher: irs
+    kind: official
+    language: en
+    last_updated: 2026-09-19
+    fetched: 2026-12-13
+  - id: irs_8938_who
+    url: "https://www.irs.gov/businesses/corporations/do-i-need-to-file-form-8938-statement-of-specified-foreign-financial-assets"
+    title: "Do I need to file Form 8938, Statement of Specified Foreign Financial Assets?"
+    publisher: irs
+    kind: official
+    language: en
+    last_updated: 2026-09-20
+    fetched: 2026-12-13
+  - id: irs_feie
+    url: "https://www.irs.gov/individuals/international-taxpayers/foreign-earned-income-exclusion"
+    title: "Foreign earned income exclusion"
+    publisher: irs
+    kind: official
+    language: en
+    last_updated: 2026-06-12
+    fetched: 2026-12-13
+  - id: irs_ftc
+    url: "https://www.irs.gov/individuals/international-taxpayers/foreign-tax-credit"
+    title: "Foreign Tax Credit"
+    publisher: irs
+    kind: official
+    language: en
+    last_updated: 2026-07-09
+    fetched: 2026-12-13
+  - id: irs_israel_relief_2027
+    url: "https://www.irs.gov/newsroom/irs-announces-new-relief-for-eligible-taxpayers-affected-by-ongoing-events-in-israel-due-dates-for-eligible-returns-and-payments-may-be-postponed-to-sept-30-2027-additional-relief-may-be-available"
+    title: "IRS announces new relief for eligible taxpayers affected by ongoing events in Israel (IR-2026-116)"
+    publisher: irs
+    kind: official
+    language: en
+    last_updated: 2026-09-30
+    fetched: 2026-12-13
+  - id: irs_notice_2026_63
+    url: "https://www.irs.gov/pub/irs-drop/n-26-63.pdf"
+    title: "Notice 2026-63, Relief for Taxpayers Affected by the 2025-2026 Terroristic Action in the State of Israel"
+    publisher: irs
+    kind: official
+    language: en
+    last_updated: null
+    fetched: 2026-12-13
+  - id: reg_1_6081_5
+    url: "https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/section-1.6081-5"
+    title: "26 CFR 1.6081-5, Extensions of time in the case of certain partnerships, corporations and U.S. citizens and residents"
+    publisher: irs
+    kind: law
+    language: en
+    last_updated: 2020-01-30
+    fetched: 2026-12-13
+  - id: reg_1_6038d_2
+    url: "https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/section-1.6038D-2"
+    title: "26 CFR 1.6038D-2, Requirement to report specified foreign financial assets"
+    publisher: irs
+    kind: law
+    language: en
+    last_updated: 2016-12-30
+    fetched: 2026-12-13
+  - id: reg_1010_350
+    url: "https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1010/subpart-C/section-1010.350"
+    title: "31 CFR 1010.350, Reports of foreign financial accounts"
+    publisher: fincen
+    kind: law
+    language: en
+    last_updated: 2016-12-23
+    fetched: 2026-12-13
+  - id: reg_1010_306
+    url: "https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1010/subpart-C/section-1010.306"
+    title: "31 CFR 1010.306, Filing of reports"
+    publisher: fincen
+    kind: law
+    language: en
+    last_updated: 2016-12-23
+    fetched: 2026-12-13
+  - id: plaw_114_41
+    url: "https://www.congress.gov/114/plaws/publ41/PLAW-114publ41.htm"
+    title: "Public Law 114-41 (Surface Transportation and Veterans Health Care Choice Improvement Act of 2015), sec. 2006(b)(11)"
+    publisher: us_congress
+    kind: law
+    language: en
+    last_updated: 2015-07-31
+    fetched: 2026-12-13
+  - id: fincen_fbar
+    url: "https://www.fincen.gov/report-foreign-bank-and-financial-accounts"
+    title: "Report Foreign Bank and Financial Accounts"
+    publisher: fincen
+    kind: official
+    language: en
+    last_updated: null
+    fetched: 2026-12-13
+  - id: fincen_due_date_2019
+    url: "https://www.fincen.gov/system/files/shared/FBAR_Due_Date_20190306.pdf"
+    title: "Report of Foreign Bank and Financial Accounts (FBAR) Due Date"
+    publisher: fincen
+    kind: official
+    language: en
+    last_updated: 2019-03-06
+    fetched: 2026-12-13
+  - id: fincen_israel_relief_2024
+    url: "https://www.fincen.gov/system/files/shared/FinCEN-FBAR-Israel-Related-Relief-Notice-FINAL508.pdf"
+    title: "FIN-2024-NTC5, FinCEN Provides FBAR Relief to Filers Affected by the Terroristic Action in the State of Israel"
+    publisher: fincen
+    kind: official
+    language: en
+    last_updated: 2024-10-11
+    fetched: 2026-12-13
+  - id: fincen_filing_child
+    url: "https://www.fincen.gov/filing-child"
+    title: "Filing for Child"
+    publisher: fincen
+    kind: official
+    language: en
+    last_updated: null
+    fetched: 2026-12-13
+  - id: fincen_us_person
+    url: "https://www.fincen.gov/who-united-states-person"
+    title: "Who Is A United States Person?"
+    publisher: fincen
+    kind: official
+    language: en
+    last_updated: null
+    fetched: 2026-12-13
+  - id: us_embassy_services
+    url: "https://il.usembassy.gov/services/"
+    title: "Services for U.S. and Local Citizens - American Citizens Services"
+    publisher: us_embassy
+    kind: official
+    language: en
+    last_updated: 2026-11-23
+    fetched: 2026-12-13
+  - id: us_embassy_tax_prep
+    url: "https://il.usembassy.gov/tax-preparation-services/"
+    title: "Tax Preparation Services"
+    publisher: us_embassy
+    kind: official
+    language: en
+    last_updated: 2025-04-08
+    fetched: 2026-12-13
+  - id: nbn_us_tax
+    url: "https://www.nbn.org.il/life-in-israel/finances/taxes/us-tax-compliance/"
+    title: "U.S.-Israel Income Tax Update 2026"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-10-25
+    fetched: 2026-12-13
+fact_sources:
+  applies_if: [irs_abroad, irs_abroad_filing, irs_pub54, reg_1010_350, fincen_us_person, us_embassy_services, nbn_us_tax]
+  timing: [plaw_114_41, irs_abroad_2month, irs_pub54, irs_fbar, fincen_due_date_2019, nbn_us_tax]
+  steps: [irs_abroad, irs_abroad_filing, irs_abroad_2month, irs_pub54, irs_fbar, irs_8938_fbar_compare, irs_8938_who, irs_feie, irs_ftc, reg_1_6081_5, reg_1_6038d_2, reg_1010_350, plaw_114_41, fincen_fbar, fincen_due_date_2019, nbn_us_tax]
+  where: [irs_fbar, irs_8938_fbar_compare, irs_abroad_filing, fincen_fbar, nbn_us_tax]
+  notes_if: [irs_israel_relief_2027, irs_notice_2026_63, fincen_israel_relief_2024, fincen_filing_child, fincen_us_person, irs_fbar, irs_pub54, us_embassy_tax_prep, nbn_us_tax, reg_1010_306, plaw_114_41, fincen_due_date_2019]
+notes_for_review:
+  - fact: applies_if
+    issue: "no statute or regulation on the duty to file a US return (26 USC 1, 6012; 26 CFR 1.6012-1) was fetched; IRS, the US Embassy and NBN agree, but none is law text or a Hebrew official page. The FBAR side rests on 31 CFR 1010.350. Green card holders who are not US citizens are covered only if they answer us_person 'yes'"
+  - fact: applies_if
+    issue: "persons who gave up a green card or renounced citizenship, and their exit rules (expatriation tax, Form I-407), are out of scope; not covered"
+  - fact: timing
+    issue: "the step repeats every year; the checklist shows only the first April 15 after arrival. Whether a recurring yearly step needs its own engine support is an owner question (see docs/research/h2/us-tax.md)"
+  - fact: timing
+    issue: "the date shown, April 15, is the regular due date (payment, FBAR); filing is automatically extended to June 15 for those living abroad (26 CFR 1.6081-5; IRS). The Israel relief (Notice 2026-63) postpones deadlines falling 2026-09-30 to 2027-09-30 to 2027-09-30, so for eligible readers the 2026 return due in 2027 can be filed by 2027-09-30; the date is not changed, the relief is a note. Single publisher (IRS) for the relief"
+    values:
+      - { value: "April 15 (regular due date; interest from then)", source: irs_abroad_2month }
+      - { value: "June 15 (automatic for those abroad)", source: reg_1_6081_5 }
+      - { value: "September 30, 2027 for deadlines from 2026-09-30 to 2027-09-30 (Israel relief)", source: irs_notice_2026_63 }
+  - fact: steps
+    issue: "FBAR due date: the regulation (31 CFR 1010.306(c), last amended 2016) still says June 30; the statute (P.L. 114-41 sec. 2006(b)(11)) set April 15 with an extension to October 15; IRS, FinCEN and NBN give April 15. The steps show the statute's dates and a Source note explains. Not marked resolved: law vs law (statute over regulation), which the law_wins rule does not distinguish; owner to confirm"
+    values:
+      - { value: "April 15, automatic extension to October 15", source: plaw_114_41 }
+      - { value: "June 30", source: reg_1010_306 }
+  - fact: steps
+    issue: "NBN says the FBAR is extended only if you have a valid extension for your income tax return; IRS and FinCEN say the extension to October 15 is automatic and needs no request. Shown: IRS/FinCEN (and the statute allows the 6-month extension)"
+    values:
+      - { value: "automatic extension to October 15, no request", source: irs_fbar }
+      - { value: "extended if you have a valid income tax extension", source: nbn_us_tax }
+  - fact: steps
+    issue: "which accounts count: NBN lists Israeli pension accounts among FBAR accounts; the IRS FBAR page excludes accounts in an IRA or a retirement plan, which the regulation (31 CFR 1010.350(g)(4)) limits to US plans (IRC 401(a), 403(a)/(b), 408, 408A). Israeli pension and keren hishtalmut treatment not stated by IRS or FinCEN; reader text leaves Israeli pensions out"
+    values:
+      - { value: "Israeli pension accounts are FBAR accounts", source: nbn_us_tax }
+  - fact: steps
+    issue: "the FEIE and FTC are described only as 'ask a professional'; the IRS FEIE page shows amounts only up to 2023 (stale), NBN gives $130,000 per person (2025); no amount is shown. NBN advises that the FEIE is often not recommended (loses the refundable child tax credit and IRA contributions): single source, not shown"
+  - fact: steps
+    issue: "Form 3520 and 8621 (PFIC, foreign mutual funds; NBN only) are pointers only; 8621 not shown"
+  - fact: notes_if
+    issue: "single publisher (IRS) for the 2027 Israel relief; FinCEN FBAR relief exists for 2023 and 2024 notices only (FIN-2024-NTC5); no FinCEN notice tied to Notice 2026-63 was found on FinCEN's FBAR page"
+    values:
+      - { value: "deadlines 2026-09-30 to 2027-09-30 postponed to 2027-09-30", source: irs_israel_relief_2027 }
+  - fact: notes_if
+    issue: "single publisher (FinCEN) for children filing their own FBAR; single source (Pub 54) for the treaty saving clause; NBN only for the bank's 3-year declaration; single publisher (US Embassy) for the Acceptance Agents list"
+  - fact: notes_if
+    issue: "NBN (guest article by a CPA) says the US-Israel treaty (Art. 21) lets US citizens resident in Israel exclude US Social Security benefits; treaty text not fetched; not shown"
+    values:
+      - { value: "US Social Security benefits excluded for Israeli residents (treaty Art. 21)", source: nbn_us_tax }
+  - fact: where
+    issue: "where to send a return from abroad (mailing address or e-file) was not researched; where says only 'the IRS'"
+  - fact: applies_if
+    issue: "new publisher ids irs, fincen, us_embassy, us_congress need reader names in src/app/verification.ts PUBLISHER_NAMES (tests/app/publisher-names.test.ts)"

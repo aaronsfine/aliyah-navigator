@@ -38,6 +38,11 @@ consistently:
 | Ministry of Justice (regulations it issues, e.g. traffic-fine and Fines Collection Center rules) | `gov_justice` | law |
 | Enforcement and Collection Authority (incl. the Fines Collection Center; its forms and pages) | `gov_eca` | official |
 | Bank of Israel (its directives: law; its guides and pages: official) | `boi` | law / official |
+| Israel Employment Service (taasuka.gov.il) | `gov_taasuka` | official |
+| US Internal Revenue Service (irs.gov) | `irs` | official |
+| FinCEN (fincen.gov; its regulations in 31 CFR: law) | `fincen` | official / law |
+| US Congress (statutes: Public Laws, the US Code) | `us_congress` | law |
+| US Embassy in Israel | `us_embassy` | official |
 | Courts Administration / Judicial Authority (its forms, guides and pages; not judgments) | `gov_courts` | official |
 
 Note: a law hosted on Nevo and the same law on the Knesset site are one publisher (`knesset`).

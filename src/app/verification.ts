@@ -126,6 +126,11 @@ const PUBLISHER_NAMES: Record<string, string> = {
   nite: "the National Institute for Testing and Evaluation",
   yad_lolim: "Yad L'Olim",
   bluewhite_finance: "Blue & White Finance",
+  gov_taasuka: "the Employment Service",
+  irs: "the IRS",
+  fincen: "FinCEN",
+  us_congress: "US law",
+  us_embassy: "the US Embassy",
 };
 
 /** True when the publisher has a reader name (a test checks every publisher in content/ has one). */
@@ -138,7 +143,8 @@ export function sourceName(s: Source): string {
   // A Knesset source that is not law text (a committee record, a research paper) is "the Knesset".
   if (s.publisher === "knesset" && s.kind !== "law") return "the Knesset";
   const name = PUBLISHER_NAMES[s.publisher] ?? s.publisher.replace(/_/g, " ");
-  if (s.kind === "law" && s.publisher !== "knesset") return `${name}'s rules`;
+  // A US statute is "US law", not "US law's rules".
+  if (s.kind === "law" && s.publisher !== "knesset" && s.publisher !== "us_congress") return `${name}'s rules`;
   return name;
 }
 

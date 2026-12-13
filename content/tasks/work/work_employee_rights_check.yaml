@@ -1,0 +1,172 @@
+# Written from docs/research/h2/employee-rights.md (H2, employee rights; facts F1-F12). Law text, read
+# on Hebrew Wikisource: the Notice to Employee and Job Candidate Law (2002), the Wage Protection Law
+# (1958; s.1, s.9, s.24 and the schedule), the Minimum Wage Law (1987; ss.2-3) and the income tax
+# withholding regulations (1993; regs. 2 and 5). Kol Zchut's pages agree with them; the Ministry of
+# Labor's sample notice form, Bituach Leumi's minimum-wage table and NBN add a second publisher for
+# some facts. Pension (work_pension_employee) and oleh credit points (tax_credit_points_employee) are
+# their own tasks; this one only points to them. Tax coordination is tax_coordination.
+id: work_employee_rights_check
+title: { en: "When you start a job, check your terms notice, payslip and minimum wage" }
+category: work
+summary:
+  en: "Israeli law gives every employee a written notice of their terms within 30 days, a detailed payslip every month and at least the minimum wage. Each time you start a job, check that you got them, and hand in your tax form 101 on time."
+steps:
+  - { en: "Within 30 days of your first day, your employer must give you a written notice of your terms. It must give: who the employer is; your start date and, for a fixed-term job, how long it lasts; your main duties; your direct manager; your pay, how it is calculated (monthly, hourly or other) and when it is paid; your normal working day or week; your weekly day of rest; what the employer and you pay for social benefits such as pension, and to which funds; and, if a collective agreement covers you, the workers' union and its address. A signed contract that contains all of this counts as the notice." }
+  - { en: "If your terms change, your employer must tell you in writing within 30 days, unless the change comes from a change in the law or shows on your payslip." }
+  - { en: "If you didn't get the notice in your first month, ask your employer for it. The law doesn't require it for a job of 30 days or less." }
+  - { en: "Check your payslip every month. Monthly pay is due at the end of the month it is for, and the payslip must reach you by the 9th day after that (for example, May's payslip by June 9). It must show, among other things: your start date and seniority; your job percentage or pay basis; the days and hours you worked; vacation and sick days used and left; your regular pay and each extra payment (overtime, convalescence pay, vacation pay, sick pay); your gross pay, the deductions (income tax, Bituach Leumi, health insurance, pension fund and any other) and your net pay; your employer's contributions to pension and other benefits; how and to which account you were paid; and the current monthly and hourly minimum wage." }
+  - { en: "Check that you get at least the minimum wage. From April 1, 2026 it is NIS 6,443.85 a month for a full-time job aged 18 and over, or NIS 35.40 an hour; part-time pay is checked in proportion. It is checked against your base pay, cost-of-living pay and any fixed supplement, not against seniority or family supplements, shift pay, bonuses, a 13th salary or travel and other expense refunds. You can't agree to less, even in a trial or training period." }
+  - { en: "Pension: see the step \"Choose your pension fund within 60 days of starting a job\". Your payslip should show your employer's and your own pension contributions." }
+  - { en: "Tax: give your employer form 101 within a week of starting or by your first payday, whichever comes first, with your Teudat Oleh for your oleh credit points (see \"Claim your oleh tax credit points from your employer (form 101)\"). Fill in a new one each January 1 and within a week of any change in your details. If you don't hand it in, or leave out the part on your other income, your employer must take tax at the top rate. If you have another job or income, see \"Coordinate your income tax if you have more than one job or income\"." }
+# Olim (the v1 statuses) who work as employees. The notice law covers jobs of more than 30 days
+# (s.9); the payslip duty covers every employer except a private person employing someone outside
+# their business (Wage Protection Law s.24(d)).
+age_on: today
+applies_if:
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    - { "in": ["employee", { "var": "work_situation" }] }
+priority: important
+# No date: the check comes up with every new job (we don't ask when a job starts).
+timing:
+  anchor: whenever
+  trigger: { en: "When you start a new job" }
+requires: []
+documents: []
+where:
+  office: { en: "Ask your employer first. If the employer refuses, you can complain to the Ministry of Labor's labor-law enforcement unit, or sue at the regional labor court." }
+notes_if:
+  - when: true
+    text: { en: "If your employer knowingly didn't give you the notice of your terms, the labor court can award you compensation without proof of damage (the law sets up to NIS 15,000, raised each January 1 with the price index). If there is a dispute about a term the notice should have covered and you never got it, the employer has to prove its version." }
+  - when: { "<": [{ "var": "age" }, 18] }
+    text: { en: "Under 18: your employer must give you the notice of your terms within 7 days (not 30), and tell you of a change within 7 days. A lower minimum wage applies to you, and your payslip must show the one for your age." }
+  - when: true
+    text: { en: "The minimum wage is raised from time to time; the amounts here are the ones Bituach Leumi and Kol Zchut give from April 1, 2026. Your payslip must show the current amounts." }
+historical_dates: ["April 1, 2026"]
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: notice_law
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%95%D7%93%D7%A2%D7%94_%D7%9C%D7%A2%D7%95%D7%91%D7%93_%D7%95%D7%9C%D7%9E%D7%95%D7%A2%D7%9E%D7%93_%D7%9C%D7%A2%D7%91%D7%95%D7%93%D7%94_(%D7%AA%D7%A0%D7%90%D7%99_%D7%A2%D7%91%D7%95%D7%93%D7%94_%D7%95%D7%94%D7%9C%D7%99%D7%9B%D7%99_%D7%9E%D7%99%D7%95%D7%9F_%D7%95%D7%A7%D7%91%D7%9C%D7%94_%D7%9C%D7%A2%D7%91%D7%95%D7%93%D7%94)"
+    title: "חוק הודעה לעובד ולמועמד לעבודה (תנאי עבודה והליכי מיון וקבלה לעבודה), התשס״ב–2002"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2025-11-17
+    fetched: 2026-12-13
+  - id: wage_protection_law
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%92%D7%A0%D7%AA_%D7%94%D7%A9%D7%9B%D7%A8"
+    title: "חוק הגנת השכר, התשי״ח–1958 (s.1, s.9, s.24 and the schedule)"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2025-12-04
+    fetched: 2026-12-13
+  - id: minimum_wage_law
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%A9%D7%9B%D7%A8_%D7%9E%D7%99%D7%A0%D7%99%D7%9E%D7%95%D7%9D"
+    title: "חוק שכר מינימום, התשמ״ז–1987 (ss.2-3)"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-08-26
+    fetched: 2026-12-13
+  - id: withholding_regs
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_(%D7%A0%D7%99%D7%9B%D7%95%D7%99_%D7%9E%D7%9E%D7%A9%D7%9B%D7%95%D7%A8%D7%AA_%D7%95%D7%9E%D7%A9%D7%9B%D7%A8_%D7%A2%D7%91%D7%95%D7%93%D7%94)"
+    title: "תקנות מס הכנסה (ניכוי ממשכורת ומשכר עבודה), התשנ״ג–1993 (regs. 2 and 5)"
+    publisher: gov_finance
+    kind: law
+    language: he
+    last_updated: 2026-02-16
+    fetched: 2026-12-13
+  - id: labor_notice_sample
+    url: "https://www.gov.il/BlobFolder/generalpage/work-rights-working-conditions-notification/he/workers-rights_admission-to-work_work-rights-working-conditions-notification_Hodaa-Pirot.pdf"
+    title: "דוגמה לנוסח הודעה לעובד (תנאי עבודה)"
+    publisher: gov_labor
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+  - id: kz_notice
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%95%D7%93%D7%A2%D7%94_%D7%A2%D7%9C_%D7%AA%D7%A0%D7%90%D7%99_%D7%94%D7%A2%D7%91%D7%95%D7%93%D7%94"
+    title: "הודעה על תנאי העבודה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-12-09
+    fetched: 2026-12-13
+  - id: kz_payslip
+    url: "https://www.kolzchut.org.il/he/%D7%AA%D7%9C%D7%95%D7%A9_%D7%A9%D7%9B%D7%A8"
+    title: "תלוש שכר"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-01-11
+    fetched: 2026-12-13
+  - id: kz_minimum_wage
+    url: "https://www.kolzchut.org.il/he/%D7%A9%D7%9B%D7%A8_%D7%9E%D7%99%D7%A0%D7%99%D7%9E%D7%95%D7%9D"
+    title: "שכר מינימום"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-11-30
+    fetched: 2026-12-13
+  - id: kz_form_101
+    url: "https://www.kolzchut.org.il/he/%D7%98%D7%95%D7%A4%D7%A1_101"
+    title: "טופס 101"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-02-12
+    fetched: 2026-12-13
+  - id: btl_minimum_wage
+    url: "https://www.btl.gov.il/Mediniyut/GeneralData/Pages/%D7%A9%D7%9B%D7%A8%20%D7%9E%D7%99%D7%A0%D7%99%D7%9E%D7%95%D7%9D.aspx"
+    title: "שכר מינימום (Bituach Leumi general data)"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+  - id: nbn_employee_benefits
+    url: "https://www.nbn.org.il/life-in-israel/employment/employee-rights-and-benefits/employee-benefits/"
+    title: "Employee Benefits"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-08-13
+    fetched: 2026-12-13
+fact_sources:
+  applies_if: [notice_law, wage_protection_law, kz_notice, kz_payslip]
+  steps: [notice_law, wage_protection_law, minimum_wage_law, withholding_regs, labor_notice_sample, kz_notice, kz_payslip, kz_minimum_wage, kz_form_101, btl_minimum_wage, nbn_employee_benefits]
+  where: [notice_law, kz_notice, kz_payslip, kz_minimum_wage]
+  notes_if: [notice_law, wage_protection_law, kz_notice, kz_minimum_wage, btl_minimum_wage]
+notes_for_review:
+  - fact: timing
+    issue: "our placement: a 'whenever' step triggered by starting a job; no source sets a time relative to arrival. The 30-day notice and 9th-day payslip deadlines are the employer's, counted from the start of work and the payday, which we don't ask"
+    values:
+      - { value: "notice within 30 days of starting work", source: notice_law }
+      - { value: "payslip by the 9th day after payday", source: wage_protection_law }
+  - fact: where
+    issue: "single publisher: complaining to the Ministry of Labor's enforcement unit is Kol Zchut only (the ministry's complaint page, gov.il/he/service/work-rights-violation-complaints, was not fetched). The labor court's jurisdiction is in the notice law s.5(a) and Kol Zchut"
+    values:
+      - { value: "complaint to the Ministry of Labor's enforcement unit, or a claim at the labor court", source: kz_notice }
+      - { value: "the regional labor court has sole jurisdiction over civil claims under the notice law", source: notice_law }
+  - fact: steps
+    issue: "figure changes: the minimum wage amounts are from April 1, 2026 and are raised from time to time (Kol Zchut's table shows a raise each April since 2023). Update after each raise; no fetched source gives the rule for the next one"
+    values:
+      - { value: "NIS 6,443.85 a month, NIS 35.40 an hour, from 2026-04-01", source: kz_minimum_wage }
+      - { value: "NIS 6,443.85 a month, NIS 35.4 an hour (182 hours), from 2026-04-01", source: btl_minimum_wage }
+  - fact: steps
+    issue: "sources disagree on whether the notice is a contract: the Ministry of Labor's sample form says the notice is not an employment agreement but the employer's statement of the main terms; NBN's guest article (2026-08-13) says the notice constitutes an employment agreement. The law (s.2(d)) says only that a written contract with all the details satisfies the duty. The task follows the law's wording and doesn't call the notice a contract"
+    values:
+      - { value: "the notice is not an employment agreement", source: labor_notice_sample }
+      - { value: "the notice constitutes an employment agreement", source: nbn_employee_benefits }
+  - fact: steps
+    issue: "the Ministry of Labor's sample form is undated (PDF, no last-updated date shown); the law's contents list agrees with it"
+    values:
+      - { value: "sample notice: employer, employee, start date, duties, manager, pay basis and payments, hours, rest day, social payments, union", source: labor_notice_sample }
+  - fact: notes_if
+    issue: "the NIS 15,000 compensation cap is the law's base amount (index of July 2011), raised each January 1; no fetched source gives the current figure"
+    values:
+      - { value: "up to NIS 15,000, indexed each January 1", source: notice_law }
+      - { value: "up to NIS 15,000 (sometimes more)", source: kz_notice }

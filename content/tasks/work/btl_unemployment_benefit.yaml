@@ -1,0 +1,222 @@
+# Facts from docs/research/h2/unemployment.md (btl_unemployment_benefit F1-F16). Replaces the
+# folded candidate btl_unemployment_eligibility (docs/research/bituach-leumi.md); the unemployment
+# note in btl_income_support_after_first_year can then point here (see the research note).
+id: btl_unemployment_benefit
+title: { en: "If you lose your job: register with the Employment Service and claim unemployment benefit" }
+category: work
+summary:
+  en: "When an employee stops working (laid off, a contract ends, resigns, or is put on unpaid leave by the employer), Bituach Leumi may pay unemployment benefit (dmei avtala) for a limited number of days. You must register as a job seeker with the Israeli Employment Service (Sherut HaTaasuka) and keep reporting to it, and file a claim with Bituach Leumi. There is no special rule for olim: you need a year of insured work as an employee in Israel first."
+steps:
+  - { en: "As soon as you stop working, register online with the Employment Service as a job seeker. Do this right away even if you resigned and payments would start later, because benefit is counted from the day you register. The registration asks you to attach an up-to-date CV file." }
+  - { en: "Within 14 days of registering online, go to the Employment Service bureau for the town where you live to complete your registration. If you live somewhere other than the address in the population registry, you can use the bureau where you actually live and sign a declaration about it. If you come later, benefit is counted only from the day you come in." }
+  - { en: "File your unemployment claim with Bituach Leumi online, with its documents. You can also register with the Employment Service and file the claim together in one combined online form through the government's national login; you still go to the bureau within 14 days." }
+  - { en: "Attach to the claim: your pay details (check that your employer reported your wages to Bituach Leumi on form 100; if not, a letter from your employer about your employment period and pay, or your pay slips for 12 of the last 18 months; Bituach Leumi also asks for the pay slips of your last 6 months of work); a letter from your employer, signed and stamped, giving the date and reason your work ended; proof of the reason if you resigned for a justified reason; and, for unpaid leave of 30 days or more set by your employer, a letter giving the expected leave period and any vacation days you have left." }
+  - { en: "Keep reporting to the bureau as it tells you: usually once a week, or once a month if you are 50 or over. Some claimants are offered a digital track instead, with online tasks in place of visits. Be ready to take suitable work or training the bureau offers. If you miss a visit because of illness, reserve duty or mourning, bring the proof at your next visit." }
+  - { en: "If your benefit days run out and you still have no work, check whether Bituach Leumi income support (havtachat hachnasa) applies to you." }
+# Unemployment insurance covers residents (including temporary residents) who are employees, from
+# 18 until the maximum age, which is 67 for everyone born from May 1942 (law s.158, table A1 part B).
+# Benefit is normally from 20, with exceptions from 18 (law s.160; BTL; Kol Zchut). Measured each
+# day (today), like the other "whenever" steps.
+age_on: today
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - { in: [employee, { var: work_situation }] }
+    - { ">=": [{ var: age }, 18] }
+    - { "<": [{ var: age }, 67] }
+priority: important
+# The step comes up whenever an employee stops working (BTL; Kol Zchut; Employment Service). The
+# 14-day, 3-month and 12-month limits run from that event, not from arrival: they are in the steps
+# and notes, not in timing.
+timing:
+  anchor: whenever
+  trigger: { en: "When you stop working as an employee" }
+requires: []
+documents: []
+where:
+  office: { en: "The Israeli Employment Service (Sherut HaTaasuka) online and at the bureau for your town; the claim goes to Bituach Leumi, online or at your nearest branch" }
+  online_url: "https://www.taasuka.gov.il/"
+notes_if:
+  - when: true
+    text: { en: "To qualify you need 12 calendar months, within the last 18, in which unemployment insurance contributions were paid for you as an employee. Working even one day in a month makes that month count, and the months need not be in a row or with one employer. Up to 6 months of regular army service, reserve duty and paid sick leave can also count. Work abroad counts only for an Israeli employer under a contract signed in Israel, or in some cases under Israel's treaties with Austria, the Netherlands and Sweden. NBN describes the rule as 12 consecutive months or 300 days; the law and Bituach Leumi say 12 calendar months." }
+  - when: true
+    text: { en: "Register with the Employment Service soon after you stop working: the 18 months are normally counted back from when you first register, so a late registration can cost you qualifying months. By the law, up to 3 months between your last day of work and your registration are not held against you. File the claim with Bituach Leumi within 12 months of your first visit to the bureau; a later claim is paid only for the 12 months before you file it." }
+  - when: true
+    text: { en: "When payments start: after a dismissal, the end of a contract, or unpaid leave of at least 30 days set by your employer, from your first day registered. After resigning without a justified reason, nothing is paid for the first 90 days after you stopped working. Unpaid leave that you asked for gives no unemployment benefit. In each 4-month period, the first 5 days of unemployment are not paid. Refusing suitable work or training the bureau offers stops payment for 90 days and takes 30 days off your total." }
+  - when: true
+    text: { en: "How many days can be paid depends on your age and the number of people who depend on you: from 50 days (under 25, with up to 2 dependents) to 175 days (45 and over). You use them within 12 months from the first of the month in which you first reported to the bureau." }
+  - when: { in: [self_employed, { var: work_situation }] }
+    text: { en: "Self-employed work is generally not insured for unemployment, so it does not count toward the 12 months. Kol Zchut notes exceptions for some service providers listed in a Bituach Leumi order (for example some lecturers and performers), and that income from a business you run while claiming is deducted from the benefit." }
+  - when: { "==": [{ var: has_foreign_degree }, "yes"] }
+    text: { en: "NBN says the Employment Service has a separate track for job seekers with an academic degree, and that a degree from abroad must be officially recognized for it. Recognition takes time, so register with the Employment Service first and start the degree recognition early." }
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: national_insurance_law
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%94%D7%91%D7%99%D7%98%D7%95%D7%97_%D7%94%D7%9C%D7%90%D7%95%D7%9E%D7%99"
+    title: "חוק הביטוח הלאומי [נוסח משולב], התשנ״ה–1995 (ss.158-172, table A1 part B)"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-11-22
+    fetched: 2026-12-13
+  - id: btl_unemployment_eligibility
+    url: "https://www.btl.gov.il/benefits/Unemployment/Pages/zakaut.aspx"
+    title: "תנאי הזכאות - אבטלה"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+  - id: btl_unemployment_claim
+    url: "https://www.btl.gov.il/benefits/Unemployment/Pages/submit.aspx"
+    title: "איך מגישים תביעה? - אבטלה"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+  - id: btl_unemployment_reasons
+    url: "https://www.btl.gov.il/benefits/Unemployment/Pages/nesibothafsakatavoda.aspx"
+    title: "סיבות להפסקת עבודה והשפעתן על דמי האבטלה"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+  - id: btl_unemployment_period
+    url: "https://www.btl.gov.il/benefits/Unemployment/Pages/tkufat_zakaut.aspx"
+    title: "כמה זמן אפשר לקבל דמי אבטלה?"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+  - id: btl_unemployment_extra_months
+    url: "https://www.btl.gov.il/benefits/Unemployment/Pages/DaysHaxhsharaAvt.aspx"
+    title: "חודשים נוספים שיכולים להיכלל בתקופת האכשרה"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+  - id: kz_unemployment
+    url: "https://www.kolzchut.org.il/he/%D7%93%D7%9E%D7%99_%D7%90%D7%91%D7%98%D7%9C%D7%94"
+    title: "דמי אבטלה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-10-21
+    fetched: 2026-12-13
+  - id: kz_unemployment_claim
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%92%D7%A9%D7%AA_%D7%AA%D7%91%D7%99%D7%A2%D7%94_%D7%9C%D7%93%D7%9E%D7%99_%D7%90%D7%91%D7%98%D7%9C%D7%94"
+    title: "הגשת תביעה לדמי אבטלה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-09-10
+    fetched: 2026-12-13
+  - id: kz_online_registration
+    url: "https://www.kolzchut.org.il/he/%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99_%D7%9C%D7%9C%D7%A9%D7%9B%D7%AA_%D7%94%D7%AA%D7%A2%D7%A1%D7%95%D7%A7%D7%94_%D7%91%D7%90%D7%95%D7%A4%D7%9F_%D7%9E%D7%A7%D7%95%D7%95%D7%9F_%28%D7%91%D7%90%D7%99%D7%A0%D7%98%D7%A8%D7%A0%D7%98%29"
+    title: "רישום ראשוני ללשכת התעסוקה באופן מקוון (באינטרנט)"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-10-06
+    fetched: 2026-12-13
+  - id: kz_reporting
+    url: "https://www.kolzchut.org.il/he/%D7%94%D7%AA%D7%99%D7%99%D7%A6%D7%91%D7%95%D7%AA_%D7%91%D7%A9%D7%99%D7%A8%D7%95%D7%AA_%D7%94%D7%AA%D7%A2%D7%A1%D7%95%D7%A7%D7%94"
+    title: "התייצבות בשירות התעסוקה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-09-14
+    fetched: 2026-12-13
+  - id: kz_unemployment_self_employed
+    url: "https://www.kolzchut.org.il/he/%D7%93%D7%9E%D7%99_%D7%90%D7%91%D7%98%D7%9C%D7%94_%D7%9C%D7%A2%D7%95%D7%91%D7%93%D7%99%D7%9D_%D7%A2%D7%A6%D7%9E%D7%90%D7%99%D7%9D"
+    title: "דמי אבטלה לעובדים עצמאים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-12-02
+    fetched: 2026-12-13
+  - id: taasuka_register_guide
+    url: "https://www.taasuka.gov.il/applicants/registertolishkaguide/"
+    title: "מדריך רישום לשירות התעסוקה"
+    publisher: gov_taasuka
+    kind: official
+    language: he
+    last_updated: 2026-03-08
+    fetched: 2026-12-13
+  - id: taasuka_unemployment_info
+    url: "https://www.taasuka.gov.il/applicants/dmeiavtala1/"
+    title: "מידע לתובע דמי אבטלה"
+    publisher: gov_taasuka
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+  - id: taasuka_reporting
+    url: "https://www.taasuka.gov.il/applicants/avtalappearance/"
+    title: "תהליך התייצבות בשירות התעסוקה והתנהלות בעת העדרות - לתובעי אבטלה"
+    publisher: gov_taasuka
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+  - id: taasuka_digital_track
+    url: "https://www.taasuka.gov.il/applicants/digital_service/"
+    title: "חדש! מסלול שירות דיגיטלי של שירות התעסוקה"
+    publisher: gov_taasuka
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+  - id: nbn_unemployment_procedures
+    url: "https://www.nbn.org.il/life-in-israel/employment/employee-rights-and-benefits/unemployment-procedures/"
+    title: "Unemployment Procedures"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-09-14
+    fetched: 2026-12-13
+fact_sources:
+  applies_if: [national_insurance_law, btl_unemployment_eligibility, kz_unemployment, taasuka_unemployment_info]
+  timing: [btl_unemployment_eligibility, btl_unemployment_claim, kz_unemployment, taasuka_unemployment_info]
+  steps: [btl_unemployment_eligibility, btl_unemployment_claim, kz_unemployment_claim, kz_online_registration, kz_reporting, taasuka_register_guide, taasuka_unemployment_info, taasuka_reporting, taasuka_digital_track, btl_unemployment_period, nbn_unemployment_procedures]
+  where: [btl_unemployment_eligibility, btl_unemployment_claim, kz_unemployment_claim, taasuka_unemployment_info]
+  notes_if: [national_insurance_law, btl_unemployment_eligibility, btl_unemployment_extra_months, btl_unemployment_claim, btl_unemployment_reasons, btl_unemployment_period, kz_unemployment, kz_unemployment_claim, kz_unemployment_self_employed, nbn_unemployment_procedures]
+notes_for_review:
+  - fact: applies_if
+    issue: "no olim provision: none was found in the unemployment chapter of the law (ss.158-177) or on BTL's olim pages, so the general rule applies (our reading of an absence). Whether an oleh's insured work for a foreign employer counts (BTL: an employee whose employer is not an Israeli resident may qualify by paying contributions themselves) is BTL only, and we ask no question about the employer's location"
+    values:
+      - { value: "an employee of a non-resident employer may qualify if paying own contributions", source: btl_unemployment_eligibility }
+  - fact: applies_if
+    issue: "age: the rule selects 18 to 66 (insured from 18 by law s.158; benefit normally from 20 with exceptions from 18 for discharged soldiers, sole earners and others, law s.160, BTL, Kol Zchut). Under-20 exceptions are not checked by the rule"
+  - fact: notes_if
+    resolved: true
+    rule: law_wins
+    shown_in: notes_if
+    issue: "sources disagree on the qualifying period (BTL-2). The law wins (12 calendar months with contributions in the last 18, a partial month counts); NBN's wording looks like an older rule"
+    values:
+      - { value: "12 calendar months with contributions in the 18 months before; a partial month counts", source: national_insurance_law }
+      - { value: "12 calendar months as an employee in the 18 months before first registering; one day counts as a month", source: btl_unemployment_eligibility }
+      - { value: "12 consecutive months, or 300 days within 18 months", source: nbn_unemployment_procedures }
+  - fact: notes_if
+    issue: "registration deadline by qualifying months (12-15 months: 3 months; 16: 4; 17: 5; 18+: 6 months from stopping work) is Kol Zchut only; the law (s.162(b)) supports only the 3-month part, and the task shows only that. The BTL eligibility page read on 2026-12-09 was recorded as giving 3 to 6 months, but the same page read on 2026-12-13 does not show it"
+    values:
+      - { value: "3 to 6 months depending on qualifying months", source: kz_unemployment }
+      - { value: "up to 3 months between stopping work and the determining date are not counted", source: national_insurance_law }
+  - fact: notes_if
+    issue: "the table of maximum days (50 / 67 / 100 / 138 / 175 by age and dependents) is BTL only; NBN agrees on 175 days for 45+ and 138 for 35-45; law s.171 was not read in detail. Women aged 57-67 born from 1960 get up to 300 days (BTL) and are not shown"
+  - fact: notes_if
+    issue: "the treaty countries for counting work abroad (Austria, the Netherlands, Sweden) are BTL only"
+  - fact: notes_if
+    issue: "the self-employed exceptions (service providers listed in a BTL order) and the deduction of business income are Kol Zchut only; BTL says only that the self-employed are not insured"
+  - fact: notes_if
+    issue: "single source (NBN): the Employment Service's separate academic track and the need for a recognized foreign degree"
+  - fact: steps
+    issue: "the last 6 months' pay slips 'in any case' is BTL only; Kol Zchut lists an employer letter or 12 of 18 pay slips and says the clerk may ask for both. Attaching a CV is the Employment Service only (a Hebrew official page; soft fact). Reporting once a week / once a month at 50+ is Kol Zchut, the Employment Service and NBN"
+  - fact: where
+    issue: "the Employment Service site is a separate publisher (proposed id gov_taasuka). The gov.il unemployment claim service page (https://www.gov.il/en/service/unemployment_benefits) was not fetched (gov.il blocks automated clients); the BTL online claim form URL was not taken, so only the Employment Service site is linked"

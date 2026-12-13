@@ -1,0 +1,119 @@
+# Facts from docs/research/h2/business-help.md (moia_business_support F1-F9). Draft (H2).
+# Extends the self-employed group (tax_open_business_file, btl_open_self_employed_file,
+# tax_annual_return_self_employed, work_pension_self_employed) with the Ministry of Aliyah's
+# business help; registering the business is left to those tasks.
+id: moia_business_support
+title: { en: "Get business counseling for olim from the Ministry of Aliyah (optional)" }
+category: work
+summary: { en: "The Ministry of Aliyah and Integration's business entrepreneurship division helps olim who want to open a business or grow one they already have: business counseling, help with a business plan, courses and workshops, and information about loans on special terms. The help is given through business centers for olim (Maalot) that the ministry funds." }
+steps:
+  - { en: "Contact the Ministry of Aliyah's business information line or a Maalot business center for olim near you. Your Ministry of Aliyah absorption counselor can also refer you." }
+  - { en: "A business counselor looks at your business idea with you first. The counselor can then go with you from the idea to opening: preparing a business plan, estimating how much money you need to start, and weighing the risks." }
+  - { en: "If you already run a business, ask for counseling to strengthen and grow it." }
+  - { en: "Ask about courses and workshops on opening, running and financing a business in Israel, and about loans on special terms for olim businesses." }
+  - { en: "Registering your business with VAT, income tax and Bituach Leumi is a separate step; see the steps about opening a business file." }
+applies_if:
+  and:
+    - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
+    - { in: [self_employed, { var: work_situation }] }
+priority: optional
+timing:
+  anchor: arrival
+  # Up to 10 years from aliyah (guide; NBN), written as 3652 days from arrival.
+  offset_days: { from: 0, to: 3652 }
+  hard_deadline: true
+requires: []
+documents: []
+where:
+  office: { en: "A Maalot business center for olim (funded by the Ministry of Aliyah and Integration), or the ministry's business information line" }
+cost: { en: "Counseling is free for olim; courses are subsidized." }
+notes_if:
+  - when: true
+    text: { en: "Kol Zchut removed its page on business counseling for olim at the Netanya and Holon entrepreneurship centers in April 2026, saying those rights had ended; other sources still describe the ministry's business help. Check with the Ministry of Aliyah which centers give it now." }
+    source_note: true
+historical_dates: ["April 2026"]
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: moia_guide_new_immigrant_2023
+    # 9th edition (2023), p.49 (help setting up a business), the table of help by area, p.98 and
+    # the contact list p.115. The owner's copy, extracted in .fetch-cache/g1/. Older than the
+    # other sources.
+    url: "https://www.gov.il/BlobFolder/generalpage/information_olim_tuota/he/guide-for-the-new-immigrant-HE.PDF"
+    title: "Guide for the New Immigrant, 9th edition, 2023 (Ministry of Aliyah and Integration, Hebrew)"
+    publisher: gov_aliyah
+    kind: official
+    language: he
+    last_updated: 2023-11-08
+    fetched: 2026-12-12
+  - id: moia_2binisrael_info_center
+    # The ministry's business entrepreneurship site (listed in the 2023 guide). No date shown.
+    url: "http://www.2binisrael.org.il/index.php?dir=site&page=content&cs=3021"
+    title: "מוקד מידע עסקי – לעולים ולתושבים חוזרים"
+    publisher: gov_aliyah
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+  - id: moia_2binisrael_program
+    url: "http://www.2binisrael.org.il/index.php?dir=site&page=content&cs=3033"
+    title: "סיוע ליזמים עולים ותושבים חוזרים"
+    publisher: gov_aliyah
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+  - id: nbn_small_business
+    url: "https://www.nbn.org.il/life-in-israel/employment/business-entrepreneurship/running-a-small-business-in-israel/"
+    title: "Running a Small Business in Israel"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2026-06-04
+    fetched: 2026-12-13
+  - id: kz_moia_office
+    url: "https://www.kolzchut.org.il/he/%D7%9E%D7%A9%D7%A8%D7%93_%D7%94%D7%A2%D7%9C%D7%99%D7%99%D7%94_%D7%95%D7%94%D7%A7%D7%9C%D7%99%D7%98%D7%94"
+    title: "משרד העלייה והקליטה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2025-08-14
+    fetched: 2026-12-13
+  - id: kz_business_counseling_removed
+    url: "https://www.kolzchut.org.il/he/%D7%9C%D7%99%D7%95%D7%95%D7%99_%D7%95%D7%99%D7%99%D7%A2%D7%95%D7%A5_%D7%A2%D7%A1%D7%A7%D7%99_%D7%9C%D7%A2%D7%95%D7%9C%D7%99%D7%9D_%D7%95%D7%AA%D7%95%D7%A9%D7%91%D7%99%D7%9D_%D7%97%D7%95%D7%96%D7%A8%D7%99%D7%9D"
+    title: "ליווי וייעוץ עסקי לעולים ותושבים חוזרים (שירות)"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-04-16
+    fetched: 2026-12-13
+fact_sources:
+  applies_if: [moia_guide_new_immigrant_2023, moia_2binisrael_program, nbn_small_business]
+  timing: [moia_guide_new_immigrant_2023, nbn_small_business]
+  steps: [moia_guide_new_immigrant_2023, moia_2binisrael_program, moia_2binisrael_info_center, nbn_small_business, kz_moia_office]
+  where: [moia_guide_new_immigrant_2023, moia_2binisrael_info_center]
+  cost: [nbn_small_business]
+  notes_if: [kz_business_counseling_removed]
+notes_for_review:
+  - fact: applies_if
+    issue: "sources disagree on whether the help is still given: Kol Zchut removed its page on business counseling for olim by the Netanya and Holon entrepreneurship centers (2026-04-16) because the rights ended; NBN (2026-06-04), the ministry's 2023 guide and its undated business site still describe it, and Maalot Jerusalem's page (2026-01-17, not cited here: publisher id not yet named) offers it. Kol Zchut's page may be about those two operators only. The gov.il service page on the Maalot centers is unfetchable (403; archive copies are from 2025-09, over 12 months old). See MOIA-9 in docs/content-conflicts.md"
+    values:
+      - { value: "the business-counseling rights at the Netanya and Holon centers ended", source: kz_business_counseling_removed }
+      - { value: "free counseling, courses and loan guidance for olim up to 10 years", source: nbn_small_business }
+      - { value: "the ministry helps olim open or grow a business through the Maalot centers", source: moia_guide_new_immigrant_2023 }
+  - fact: applies_if
+    issue: "our mapping: sources speak of olim who want to open or develop a business; we use work_situation self_employed. No source says whether ezrach oleh and katin chozer qualify; they are included as olim under MoIA rules, as in moia_employment_center"
+  - fact: timing
+    issue: "the 10 years are counted from aliyah (guide) or time in Israel (NBN); Maalot Jerusalem says from arrival in Israel. We count from the arrival date, which differs for people who got status in Israel. The guide (2023) marks the help as one-time"
+    values:
+      - { value: "10 years from aliyah, one-time", source: moia_guide_new_immigrant_2023 }
+      - { value: "up to 10 years in Israel", source: nbn_small_business }
+  - fact: cost
+    issue: "single source (NBN) for free counseling and subsidized courses. Maalot Jerusalem (2026-01-17) gives up to 20 hours of free counseling and a business plan for financing at a subsidized NIS 250; MATI Holon's page (2021, stale) gives up to 5 hours for a new business, 20 for an existing one, and NIS 20 per workshop. Add the Maalot Jerusalem source once its publisher id has a reader name, and confirm on the gov.il Maalot page"
+    values:
+      - { value: "counseling free, courses highly subsidized, up to 20 hours of free mentoring", source: nbn_small_business }
+  - fact: steps
+    issue: "the loan on special terms (the ministry's leveraged fund for business entrepreneurship) is named only by the ministry (2023 guide; undated business site) and in a Kol Zchut list (2025-08-14); no fetched source gives its current terms. That the ministry must first confirm eligibility is said only by Maalot Jerusalem (not cited here)"
+  - fact: where
+    issue: "gov_aliyah only (2023 guide; undated business site). Phone numbers (the guide's business line and four Maalot centers) are from 2023 and left out; the current list of centers (gov.il service page) is unfetchable"

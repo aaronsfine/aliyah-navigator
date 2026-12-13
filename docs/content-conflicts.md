@@ -242,8 +242,11 @@ Those that change a deadline, who is eligible, or money.
 ### MOIA-9. Ministry of Aliyah business support
 - Values: the business-consulting centres ended (Kol Zchut, 2026-04) vs free MATI services for olim
   up to 10 years (NBN, 2026-06).
-- Shown: not built (the notes say not to publish without an official source).
-- Affects: none (candidate `moia_business_support` dropped).
+- Shown: not built in C1 (the notes say not to publish without an official source). H2 revived it
+  as an unverified draft with a source note; newer values: NBN 2026-06-04 and Maalot Jerusalem
+  2026-01-17 still describe the help; Kol Zchut 2026-04-16 names only the Netanya and Holon centers
+  as ended. Owner question in `docs/blockers.md` ("H2 decisions").
+- Affects: `moia_business_support` (H2, unverified).
 
 ### MOIA-10. How long olim can start a free ulpan [C1.3]
 - Values: 18 months from aliyah (Kol Zchut; NBN rights page) vs tuition covered up to 10 years from
@@ -281,6 +284,12 @@ Those that change a deadline, who is eligible, or money.
 - Shown: all three, the official line first.
 - Affects: `housing_rent_assistance_olim`.
 
+### MOIA-15. Business counseling hours [H2]
+- Values: up to 20 hours (NBN 2026-06-04; Maalot Jerusalem 2026-01-17) vs 5 hours for a new
+  business and 20 for an existing one (MATI Holon, 2021-07-21).
+- Shown: not shown (the hours are left out).
+- Affects: `moia_business_support`.
+
 ### MOIA-14. Ministry of Aliyah information center hours [H1]
 - Values: Sunday-Thursday 8:30-16:00 (Kol Zchut, 2025-08-14) vs 8 am-8 pm (NBN emergency page,
   2025-06-17).
@@ -304,7 +313,8 @@ Those that change a deadline, who is eligible, or money.
   BTL, no date; Kol Zchut 2026-10-21) vs 12 consecutive months, or 300 days in 18 months (NBN,
   2026-09-14).
 - Shown: the law. NBN's wording looks like an older rule.
-- Affects: `btl_income_support_after_first_year`.
+- Affects: `btl_income_support_after_first_year`, `btl_unemployment_benefit` (H2; resolved there as
+  `law_wins` with NBN's wording in a source note).
 
 ### BTL-3. Start of the 6-month health-insurance exemption
 - Values: 6 months from the aliyah date (BTL olim page, no date) vs from the day oleh status was
@@ -427,6 +437,13 @@ Zchut and the funds on medical records on switching are compatible in practice.
   men 2.25, women 3.25 (NBN).
 - Shown: not used (not an oleh task).
 - Affects: none in v1.
+
+### TAX-5. How long a tax-coordination approval takes [H2]
+- Values: usually at once, up to 5 working days when the office handles it (Kol Zchut 2026-08-17)
+  vs a proforma online, then an official approval by mail in one to two weeks (NBN 2023-08-09).
+- Shown: Kol Zchut's (newer) with a source note; not a deadline. Open until the Tax Authority page
+  (gov.il, 403) is read.
+- Affects: `tax_coordination`.
 
 Stale figures (not conflicts): NBN's credit-point value (NIS 235, and 242 "in 2024") and osek patur
 cap (NIS 120,000 for 2024-2025) are older than the 2026 values (NIS 242 a month; NIS 122,833, Kol
@@ -940,6 +957,28 @@ the same day. Affects `housing_arnona_oleh_discount`, `housing_mortgage_eligibil
 - Shown: the Israel Securities Authority. Settled by law text.
 - Affects: `work_license_investment_adviser`; the question option is still grouped under the
   Ministry of Finance (owner question in `docs/blockers.md`).
+
+### WORK-32. Is the notice of employment terms a contract? [H2]
+- Values: not an employment agreement, only the employer's statement of the main terms (Ministry of
+  Labor sample notice form, undated) vs it is an employment agreement (NBN guest article,
+  2026-08-13). The law (s.2(d)) only says a written contract with all the details satisfies the duty.
+- Shown: neither; the task uses the law's wording.
+- Affects: `work_employee_rights_check`.
+
+## US tax (h2/us-tax.md)
+
+### USTAX-1. FBAR due date [H2]
+- Values: June 30 (regulation 31 CFR 1010.306(c), not yet amended) vs April 15 with an automatic
+  extension to October 15 (statute P.L. 114-41 s.2006(b)(11); FinCEN 2019; IRS 2026; NBN 2026).
+- Shown: April 15 / October 15 (the statute, and the earliest date). Open: whether a later statute
+  over a regulation counts as `law_wins` is an owner question.
+- Affects: `tax_us_return_and_fbar`.
+
+### USTAX-2. Does the FBAR extension need a request? [H2]
+- Values: automatic to October 15, no request (IRS, FinCEN) vs tied to an income tax extension
+  (NBN 2026-10-25).
+- Shown: automatic.
+- Affects: `tax_us_return_and_fbar`.
 
 ## Before aliyah (pre1/aliyah-application.md)
 

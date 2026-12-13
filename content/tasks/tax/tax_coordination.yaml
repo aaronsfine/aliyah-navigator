@@ -1,0 +1,122 @@
+# Written from docs/research/h2/employee-rights.md (H2, employee rights; facts F13-F20). Law text: the
+# income tax withholding regulations (1993; regs. 2, 5 and 10), read on Hebrew Wikisource. Kol Zchut's
+# tax-coordination and form 101 pages give the procedure; NBN's guest article (2023) agrees on the
+# basics; Bituach Leumi's page gives its own, separate coordination. The 2026 exemption for olims'
+# Israeli income (tax_2026_israeli_income_exemption) also uses coordination; it is its own task.
+id: tax_coordination
+title: { en: "Coordinate your income tax if you have more than one job or income" }
+category: tax
+summary:
+  en: "Each employer withholds tax as if it were your only one. If you work for more than one employer in a tax year, or have other taxable income such as a pension or unemployment or maternity pay, ask the Tax Authority for tax coordination (tiyum mas). Without it, the extra employer takes tax at the top rate."
+steps:
+  - { en: "Check whether you need it. You do if, in the same tax year (January to December), you have salary from more than one employer, even at different times (for example, you changed jobs), or salary plus another taxable income such as a pension or unemployment, maternity or reserve-duty pay from Bituach Leumi. Income from your own business is not part of it." }
+  - { en: "On form 101 at each job, declare your other jobs and incomes. An employer who knows you have another salary, or who gets no form 101 from you, must take tax at the top rate until you bring a coordination approval." }
+  - { en: "Apply online in your personal area on the Tax Authority's website: register and identify yourself, enter the income you expect this year from each employer or payer, and choose the tax reliefs you are entitled to. You need each employer's deductions file number (tik nikuyim); have a payslip from each one at hand. You can also file form 116 with your local assessing office (pkid shuma), by mail or at its information desk, with the documents it asks for." }
+  - { en: "Download the approval for each employer or payer and give it to them, so each takes the right amount of tax. You can do this as soon as the tax year starts, even before your first salary." }
+  - { en: "Do it again if anything changes during the year, such as a new job or a change in pay. If too much tax was taken, the employer corrects it in your next salary once you bring the new approval. After the year ends you can no longer coordinate it, but you can ask for a refund for up to 6 years back." }
+  - { en: "An approval is for one tax year. The Tax Authority often extends it automatically into the next year: check in January in your personal area whether yours was extended (a letter appears there), and if not, do a new one." }
+  - { en: "Bituach Leumi contributions are coordinated separately, on Bituach Leumi's website: the Tax Authority's coordination does not update them." }
+# Olim (the v1 statuses) who are employees. Whether someone has more than one employer or income is
+# not asked, so the step shows for every employee, under "Whenever it applies".
+applies_if:
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    - { "in": ["employee", { "var": "work_situation" }] }
+priority: important
+timing:
+  anchor: whenever
+  trigger: { en: "When you have more than one job or taxable income in the same tax year" }
+requires: []
+documents: []
+where:
+  office: { en: "The Tax Authority's online personal area, or your local assessing office (pkid shuma); Tax Authority call center *4954. For Bituach Leumi contributions: Bituach Leumi's website." }
+cost:
+  en: "Free. Kol Zchut notes you can do it yourself and don't need to pay anyone to do it."
+notes_if:
+  - when: true
+    text: { en: "Online coordination is not available to people with 9 or more sources of income, kibbutz residents, pensioners who have not fixed their pension rights, or people who withdrew provident-fund money early for medical costs. They apply at the assessing office (make an appointment)." }
+  - when: true
+    text: { en: "Bituach Leumi says you need its coordination if your monthly income from your main employer is below NIS 7,703, or from all your employers together above NIS 51,910 (2026 amounts, from January 1, 2026)." }
+  - when: true
+    source_note: true
+    text: { en: "Sources differ on how long the approval takes: Kol Zchut (2026) says it is usually immediate, or within 5 working days if the office must handle it; NBN's older article (2023) says an official approval comes by mail in a week or two. We show the newer source." }
+historical_dates: ["January 1, 2026"]
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: withholding_regs
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_(%D7%A0%D7%99%D7%9B%D7%95%D7%99_%D7%9E%D7%9E%D7%A9%D7%9B%D7%95%D7%A8%D7%AA_%D7%95%D7%9E%D7%A9%D7%9B%D7%A8_%D7%A2%D7%91%D7%95%D7%93%D7%94)"
+    title: "תקנות מס הכנסה (ניכוי ממשכורת ומשכר עבודה), התשנ״ג–1993 (regs. 2, 5 and 10)"
+    publisher: gov_finance
+    kind: law
+    language: he
+    last_updated: 2026-02-16
+    fetched: 2026-12-13
+  - id: kz_tax_coordination
+    url: "https://www.kolzchut.org.il/he/%D7%AA%D7%99%D7%90%D7%95%D7%9D_%D7%9E%D7%A1_%D7%94%D7%9B%D7%A0%D7%A1%D7%94"
+    title: "תיאום מס הכנסה"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-08-17
+    fetched: 2026-12-13
+  - id: kz_form_101
+    url: "https://www.kolzchut.org.il/he/%D7%98%D7%95%D7%A4%D7%A1_101"
+    title: "טופס 101"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-02-12
+    fetched: 2026-12-13
+  - id: btl_contribution_coordination
+    url: "https://www.btl.gov.il/Insurance/Teum/Pages/mizakay.aspx"
+    title: "מתי עליך לבצע תיאום דמי ביטוח?"
+    publisher: btl
+    kind: official
+    language: he
+    last_updated: null
+    fetched: 2026-12-13
+  - id: nbn_tium_mas
+    url: "https://www.nbn.org.il/life-in-israel/employment/employee-rights-and-benefits/tium-mas-coordination-of-income-tax/"
+    title: "Tium Mas (Coordination of Income Tax)"
+    publisher: nbn
+    kind: organization
+    language: en
+    last_updated: 2023-08-09
+    fetched: 2026-12-13
+fact_sources:
+  applies_if: [withholding_regs, kz_tax_coordination, kz_form_101, nbn_tium_mas]
+  steps: [withholding_regs, kz_tax_coordination, kz_form_101, nbn_tium_mas, btl_contribution_coordination]
+  where: [kz_tax_coordination, kz_form_101, nbn_tium_mas, btl_contribution_coordination]
+  cost: [kz_tax_coordination]
+  notes_if: [kz_tax_coordination, btl_contribution_coordination, nbn_tium_mas]
+notes_for_review:
+  - fact: timing
+    issue: "our placement: a 'whenever' step; we don't ask whether someone has more than one employer or income, so it shows for every employee. A question (e.g. a multi-choice 'more than one job / pension / Bituach Leumi pay this year') would narrow it"
+    values:
+      - { value: "needed whenever there is more than one source of salary or taxable income in a tax year", source: kz_tax_coordination }
+  - fact: cost
+    issue: "single source: 'free' is Kol Zchut only; the Tax Authority's service page (gov.il/he/service/tax-coordination-online) returned 403"
+    values:
+      - { value: "free; no need to pay a service", source: kz_tax_coordination }
+  - fact: steps
+    issue: "single publisher for the procedure details (personal area, choosing reliefs, form 116 by mail or at the desk, approvals downloaded, automatic extension, mid-year correction in the next salary, 6-year refund): Kol Zchut only. NBN (2023) agrees on applying online with each employer's deductions file number and giving each employer its approval; the regulations give the legal basis (reg. 5(e), reg. 10) but not the procedure"
+    values:
+      - { value: "online in the personal area, or form 116 to the assessing office", source: kz_tax_coordination }
+      - { value: "online, with each employer's tik nikuyim and expected annual income", source: nbn_tium_mas }
+  - fact: steps
+    issue: "the top rate: the regulations (reg. 5(a)) say 'the maximum rate' for a declared extra job or no form 101; Kol Zchut gives 47%. The task says 'the top rate' and gives no figure"
+    values:
+      - { value: "tax at the maximum rate", source: withholding_regs }
+      - { value: "47%", source: kz_tax_coordination }
+  - fact: notes_if
+    issue: "sources disagree on how long approvals take: Kol Zchut (2026-08-17): usually immediate, otherwise within 5 working days; NBN (2023-08-09, guest article by a CPA): a proforma online, then an official approval by mail in one to two weeks. Not a deadline; newer wins (Kol Zchut), but kept open because the gov.il service page that would settle it is unfetchable. NBN's online link (misim.gov.il/shteumeimas) also looks outdated"
+    values:
+      - { value: "usually immediate; up to 5 working days if office handling is needed", source: kz_tax_coordination }
+      - { value: "official approval by mail within one to two weeks", source: nbn_tium_mas }
+  - fact: notes_if
+    issue: "single publisher: the online-service exclusions are Kol Zchut only; the Bituach Leumi thresholds (NIS 7,703 and NIS 51,910) are Bituach Leumi only and are 2026 amounts that change each January 1"
+    values:
+      - { value: "no online coordination for 9+ sources, kibbutz residents, pensioners without fixed rights, early medical withdrawals", source: kz_tax_coordination }
+      - { value: "BTL coordination if main-employer income < NIS 7,703 or total > NIS 51,910 a month (from 2026-01-01)", source: btl_contribution_coordination }
