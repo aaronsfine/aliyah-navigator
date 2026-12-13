@@ -306,7 +306,21 @@ say whether to run a fourth review round on the round-3 fixes or accept them (it
   note overstating NBN, one long sentence) and lows fixed.
 - H2 token cost (subagent tokens): research 940,178; review 136,076 + 89,928; fixes 175,981; total
   1,342,163 (estimate 1.2M-1.8M).
-- H3 in progress: research notes `97da508` (976,987 subagent tokens); drafts being integrated.
+- H3 done: research notes `97da508`, drafts `105a659`, review fixes `736c016` and the next commit.
+  Eight unverified tasks: `family_new_baby_israel`, `family_register_baby_us_canada`,
+  `family_prove_jewish_status`, `family_marry_in_israel`, `btl_disability_olim`,
+  `btl_disabled_child_allowance` (whenever steps), `health_tipat_chalav_register`,
+  `health_school_vaccinations`. Publisher names `us_state`, `canada_ircc`, `canada_parliament`,
+  `gov_rabbinical_courts`, `itim`, `gov_religious_services`, `rishon_lezion_religious_council`.
+  Conflicts PB-1, PB-2, JS-1, JS-2, MAR-1 to MAR-4, TC-1 to TC-3, DIS-1. Owner questions under
+  "H3 decisions" in `docs/blockers.md` (new questions: expecting a baby, other citizenships,
+  religion or marriage plans, disability; the `child_special_needs` help text). Reviewer: round 1
+  two highs (demo tests timing out in the full suite; the disabled-child step used a sensitive
+  question whose help text promises a single use) and eight mediums, fixed; round 2 no high, one
+  medium (ezrach oleh and katin chozer families dropped from the disabled-child step) and lows fixed.
+- H3 token cost (subagent tokens): research 976,987; integration 160,504; review 152,133 +
+  102,921; fixes 153,555; total 1,546,100 (estimate 1.05M-1.6M).
+- Open low: `docs/coverage/topics.md` marks the H3 topics covered but not the H2 ones.
 
-**Next step:** finish H3 (integration, checks, reviewer, commit); then report: every run-7 item is
-done or blocked.
+**Next step:** run 7 is finished: U2, H2 and H3 done, N1 blocked (not defined). Wait for the owner:
+review and merge `auto/run-7`, answer "N1", "H2 decisions" and "H3 decisions" in `docs/blockers.md`.

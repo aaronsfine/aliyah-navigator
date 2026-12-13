@@ -247,7 +247,7 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
 27. [x] **H2: content batch, work and money** (owner-approved; after H1): see
    `docs/coverage/topics.md`.
 
-28. [ ] **H3: content batch, family and personal status** (owner-approved; after H2): see
+28. [x] **H3: content batch, family and personal status** (owner-approved; after H2): see
    `docs/coverage/topics.md`.
 
 29. [x] **U2: UI fixes from the owner's review of `docs/ui`** (owner, 2026-12-13):

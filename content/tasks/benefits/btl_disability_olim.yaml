@@ -34,7 +34,7 @@ information_only: true
 # "whenever" step (review of H3). The 9- and 12-month rules are in the summary, steps and notes.
 timing:
   anchor: whenever
-  trigger: { en: "If you or a family member has a disability" }
+  trigger: { en: "If you have a disability" }
 requires: []
 documents: []
 where:

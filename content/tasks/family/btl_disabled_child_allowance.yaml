@@ -13,14 +13,14 @@ steps:
   - { en: "If Bituach Leumi asks, come with your child to a medical committee. You can ask in the claim form for the decision to be made from the documents, without your child attending. Free advice and preparation for the committee are available at Bituach Leumi's Yad Mechavenet centers." }
   - { en: "For an overview in Hebrew, see Kol Zchut's page on the disabled child allowance." }
 # The child of an insured Israeli resident, in Israel and living with the family (BTL; Kol
-# Zchut). An oleh who arrived with a disabled child may qualify (BTL olim page). Limited to
-# aliyah_basis oleh: for the adult olim rules the law (s.197(c)) and Kol Zchut define the oleh as an
-# oleh visa or Teudat Oleh holder; no cached source covers ezrach oleh or katin chozer. Children under 18
-# at arrival (the allowance is up to 18).
-age_on: arrival
+# Zchut). An oleh who arrived with a disabled child may qualify (BTL olim page). The allowance is for
+# any insured resident's child, so ezrach oleh and katin chozer families are included (s.197(c)'s
+# definition of an oleh is for the adult disability chapter only). Children under 18 today (the
+# allowance is up to 18).
+age_on: today
 applies_if:
   and:
-    - { "==": [{ var: aliyah_basis }, oleh] }
+    - { "in": [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
     - { "some": [{ var: children_ages }, { "<": [{ var: "" }, 18] }] }
 priority: important
 # BTL: for olim the allowance runs from the day the claim is filed, so claim right after aliyah
@@ -116,7 +116,7 @@ notes_for_review:
   - fact: applies_if
     issue: "no question asks whether a child has a disability that this step may use: child_special_needs' help text promises it is used only for the placement committee step. Until the owner decides (owner question 2 under 'H3 decisions' in docs/blockers.md), this is a 'whenever' step for every oleh with a child under 18. Once decided, the rule should use child_special_needs (with its help text widened) or a new question, and the timing could go back to a window from arrival"
   - fact: applies_if
-    issue: "limited to aliyah_basis oleh: BTL's olim page speaks of an oleh, and for the adult olim disability rules the law s.197(c) and Kol Zchut define the oleh as an oleh visa or Teudat Oleh holder (or an A/5 or permanent-permit holder who received an absorption basket); no cached source says whether ezrach oleh or katin chozer get the olim rule (claim right after arrival, payment from filing). They may still qualify under the general rules as residents"
+    issue: "shown to oleh, ezrach oleh and katin chozer families: the allowance is for any insured resident's child (BTL, Kol Zchut). Open: BTL's olim page speaks of an oleh, and for the adult olim disability rules the law s.197(c) and Kol Zchut define the oleh as an oleh visa or Teudat Oleh holder (or an A/5 or permanent-permit holder who received an absorption basket); no cached source says whether ezrach oleh or katin chozer get the olim rule (claim right after arrival, payment from filing). They may still qualify under the general rules as residents"
   - fact: timing
     issue: "single source: only BTL's olim page says the allowance runs from the filing date for olim and to claim right after aliyah; the step is now 'whenever' (no window). The law (s.222א) and BTL/Kol Zchut allow up to 12 months back when the conditions were met; how that applies to months before residency is not stated (sources differ in framing, not open conflict)"
     values:
