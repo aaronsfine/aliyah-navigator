@@ -2,7 +2,7 @@
 id: other_citizenships
 order: 21
 text: { en: "Which other citizenships do you have? Select all that apply." }
-help: { en: "Optional. Used only to show steps for citizens of those countries: filing US taxes, and registering a baby born in Israel as a US or Canadian citizen." }
+help: { en: "Optional. Used only to show steps and notes for citizens of those countries: for US citizens, filing US taxes, Bituach Leumi's exemption for people paying US Social Security, and what Israeli banks ask US account holders; for US and Canadian citizens, registering a baby born in Israel." }
 type: multi
 required: false
 sensitive: true

@@ -142,7 +142,7 @@ export function listQuestions(content: NavigatorContent): { text: string; data: 
 // ---------------------------------------------------------------- build_checklist
 
 export interface StepSummary {
-  /** Pass to get_step. A step timed from a child's birthday has one item per child: "<task>@<year>". */
+  /** Pass to get_step. A step timed from a child's birthday has one item per child, and a yearly step one per year: "<task>@<year>". */
   id: string;
   task_id: string;
   title: string;
@@ -204,7 +204,7 @@ export function buildChecklistTool(content: NavigatorContent, answers: Answers, 
     const t = timingText(i);
     const v = verificationView(i.task);
     return {
-      // A birthday step's items carry "<task>@<year>" as their task id (src/engine/checklist.ts).
+      // Birthday and yearly steps' items carry "<task>@<year>" as their task id (src/engine/checklist.ts).
       id: i.task.id,
       task_id: i.task.id.split("@")[0]!,
       title: i.task.title.en,

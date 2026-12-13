@@ -107,6 +107,7 @@ function resolutionProblem(n: NoteForReview, item: Task | ContentDocument, byId:
     return "owner_decision: give follow (what we follow, as the visible note names it) and reason (the decision's one-line reason)";
   }
   if (n.rule !== "owner_decision" && (n.follow || n.reason)) return "follow and reason are only for owner_decision";
+  if (n.law_order && n.rule !== "law_wins") return "law_order is only for law_wins";
   if (n.rule === "law_wins") {
     if (first.kind !== "law") return `law_wins: the first value's source ("${first.id}") must be law text`;
     if (others.some((s) => s.kind === "law") && n.law_order !== "statute_over_regulation") {

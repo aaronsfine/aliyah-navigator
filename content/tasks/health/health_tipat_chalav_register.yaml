@@ -34,10 +34,6 @@ documents: []
 where:
   office: { en: "A Tipat Chalav (family health) station near your home: Ministry of Health, your health fund's, or (in Jerusalem and Tel Aviv-Yafo) the municipality's." }
 notes_if:
-  # Owner decision 2026-12-13 (H3 #5, TC-1): no cost line; this source note on the conflict.
-  - when: true
-    source_note: true
-    text: { en: "Sources differ on cost: the Ministry of Health, Kol Zchut and Maccabi say Tipat Chalav services are free, while the National Health Insurance Law mentions a patient payment for family health stations. We show no cost; ask your station if you are unsure." }
   - when: true
     text:
       en: "For questions outside opening hours, parents of children up to age 6 can call the Ministry of Health's Tipat Chalav nurses' line at *5400 (extension 1, then 9), Sunday to Thursday 4 p.m. to 9 p.m. and Friday 8 a.m. to 1 p.m.; from abroad, +972-8-6241010."
@@ -159,7 +155,7 @@ notes_for_review:
       - { value: "a child cannot be vaccinated by law without the booklet", source: nbn_child_vaccinations }
       - { value: "a vaccine can be given even without the booklet, since the data is kept in the computer system", source: moh_immunization_record }
   - fact: cost
-    issue: "sources disagree, so no cost is shown. The Ministry of Health, Kol Zchut and Maccabi say Tipat Chalav services are free; the National Health Insurance Law (Third Addendum, note to s.1) says primary preventive services are given with a patient payment (a family health station fee). Whether a fee is charged to parents today is not confirmed."
+    issue: "sources disagree, so no cost is shown (owner decision 2026-12-13, H3 #5: no cost line; this note is the Source note readers see). The Ministry of Health, Kol Zchut and Maccabi say Tipat Chalav services are free; the National Health Insurance Law (Third Addendum, note to s.1) says primary preventive services are given with a patient payment (a family health station fee). Whether a fee is charged to parents today is not confirmed."
     values:
       - { value: "free at all stations", source: moh_tipat_chalav }
       - { value: "free", source: maccabi_tipat_chalav }

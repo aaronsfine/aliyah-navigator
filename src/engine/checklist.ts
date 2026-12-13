@@ -4,7 +4,7 @@
 import { isIsoDate, validateAnswers, type AnswerProblem } from "../content/answers";
 import { ARRIVAL_QUESTION_ID } from "../content/constants";
 import type { AgeBase, AgeOn, Answers, Localized, Question, Task } from "../content/types";
-import { addDays, dateInPeriod, yearOf } from "./dates";
+import { addDays, dateInPeriod, daysBetween, yearOf } from "./dates";
 import { evaluateRule, hiddenQuestions, makeContext, type EvalContext, type MaybeReason, type RuleResult } from "./rules";
 import {
   DependencyCycleError,
@@ -244,9 +244,22 @@ export function buildChecklist(content: EngineContent, input: ChecklistInput): C
       if (end(d) >= today) break;
     }
     const shown = dates.slice(-YEARLY_ITEMS);
+    // Offsets are written for a common year; they are kept as calendar days, so a window that opens
+    // on 1 January in a common year opens on 1 January in a leap year too.
+    const md = first.slice(4);
+    const onCalendar = (off: number | string) => {
+      if (typeof off !== "number") return () => off;
+      const ref = addDays(`2027${md}`, off); // 2027: a common year
+      const yearShift = yearOf(ref) - 2027;
+      return (y: number) => daysBetween(`${y}${md}`, `${y + yearShift}${ref.slice(4)}`);
+    };
+    const fromOf = onCalendar(task.timing.offset_days!.from);
+    const toOf = onCalendar(task.timing.offset_days!.to);
     for (const d of shown) {
       const iid = `${id}@${d.slice(0, 4)}`;
-      selected.set(iid, { ...task, id: iid, title: { ...task.title, en: `${task.title.en} (due ${d.slice(0, 4)})` }, timing: { ...task.timing, fixed_date: d } });
+      const y = yearOf(d);
+      const offset_days = { from: fromOf(y), to: toOf(y) } as Task["timing"]["offset_days"];
+      selected.set(iid, { ...task, id: iid, title: { ...task.title, en: `${task.title.en} (due ${d.slice(0, 4)})` }, timing: { ...task.timing, fixed_date: d, offset_days } });
       results.set(iid, base);
       ageRefs.set(iid, ageRefs.get(id)!);
     }

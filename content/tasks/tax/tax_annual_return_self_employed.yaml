@@ -31,7 +31,7 @@ notes_if:
       and:
         - { ">=": [{ var: arrival_date }, "2025-11-05"] }
         - { "<=": [{ var: arrival_date }, "2027-02-10"] }
-    text: { en: "If you qualify for the 2026-2030 exemption on Israeli business income, you can claim it in this return, or lower your advance payments during the year with form 116ע (the Tax Authority's circular; Kol Zchut says it can only be claimed after the year)." }
+    text: { en: "If you qualify for the 2026-2030 exemption on Israeli business income, you can claim it in your returns for the years 2026 to 2030, or lower your advance payments during the year with form 116ע (the Tax Authority's circular; Kol Zchut says it can only be claimed after the year)." }
   - when: { "==": [{ var: aliyah_basis }, katin_chozer] }
     text: { en: "As a katin chozer you get oleh credit points if you left Israel as a minor and came back after at least 5 years abroad, with proof of both. If you were abroad for less than 5 years, check with the Tax Authority." }
   - when: { "==": [{ var: aliyah_basis }, ezrach_oleh] }

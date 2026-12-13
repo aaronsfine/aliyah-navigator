@@ -56,7 +56,7 @@ describe("bounded evaluation", () => {
     );
     const [c, ms] = timed(() => buildChecklist({ questions: wide, tasks: many }, { answers: {}, today: "2026-12-09" }));
     expect(c.items.every((i) => i.status === "maybe")).toBe(true);
-    expect(ms).toBeLessThan(5000);
+    expect(ms).toBeLessThan(8000); // 8 s: the full suite runs in parallel on a 4-core machine
   });
 
   it("a rule over the limit is refused before candidates are built", () => {

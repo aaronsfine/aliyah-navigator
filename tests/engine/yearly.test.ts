@@ -43,6 +43,11 @@ describe("yearly steps", () => {
     const c = build("2024-09-01", "2026-12-13", { ret: "2025-04-10" });
     expect(c.items.map((i) => i.completedOn)).toEqual(["2025-04-10", null, null]);
   });
+  it("a window that opens on 1 January opens on 1 January in a leap year too", () => {
+    const c = build("2023-06-01", "2026-12-13");
+    expect(c.items.find((i) => i.task.id === "ret@2024")!.window).toMatchObject({ fromDate: "2024-01-01", toDate: "2024-04-15" });
+    expect(c.items.find((i) => i.task.id === "ret@2025")!.window).toMatchObject({ fromDate: "2025-01-01", toDate: "2025-04-15" });
+  });
   it("without an arrival date it stays one undated item", () => {
     const c = build(null, "2026-12-13");
     expect(ids(c)).toEqual(["ret"]);

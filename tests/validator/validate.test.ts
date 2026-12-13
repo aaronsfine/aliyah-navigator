@@ -536,6 +536,15 @@ describe("verification", () => {
       expect(errs(withNote({ fact: "timing", issue: "one source" }))).toHaveLength(1);
     });
 
+    it("law_order lets the statute settle a conflict with a regulation (owner, 2026-12-13), and only with law_wins", () => {
+      const reg = { ...lawD, id: "reg" };
+      const lawVsLaw = { values: [{ value: "30 days", source: "law" }, { value: "60 days", source: "reg" }] };
+      const withReg = (n: object) => withNote(n, { sources: [...sources, reg], fact_sources: { ...allFacts(["law", "org"]), notes_if: ["law", "org", "reg"] } });
+      expect(errs(withReg(note(lawVsLaw))).join("\n")).toMatch(/another value also rests on law text/);
+      expect(errs(withReg(note({ ...lawVsLaw, law_order: "statute_over_regulation" })))).toEqual([]);
+      expect(errs(withNote(note({ rule: "newer_wins", law_order: "statute_over_regulation", values: [{ value: "60", source: "org" }, { value: "30", source: "gov_he" }] }))).join("\n")).toMatch(/law_order is only for law_wins/);
+    });
+
     it("checks the rule against the sources", () => {
       expect(errs(withNote(note({ values: [{ value: "60", source: "org" }, { value: "30", source: "law" }] })))).toContain(
         'notes_for_review (timing, resolved): law_wins: the first value\'s source ("org") must be law text',
@@ -872,5 +881,15 @@ describe("yearly steps (timing.repeat yearly)", () => {
     expect(messages(anchored).some((m) => m.includes("repeats every year"))).toBe(true);
     const required = validateContent(bundle([yearly("y1"), task("t1", { requires: ["y1"] })]));
     expect(messages(required).some((m) => m.includes("repeats every year"))).toBe(true);
+  });
+});
+
+describe("current_amounts (owner decision 2026-12-13)", () => {
+  it("must name one of the task's own sources", () => {
+    // Synthetic source with a fake URL.
+    const s1 = { id: "s1", url: "https://example.org/s1", title: "s1", publisher: "s1", kind: "organization", language: "en", last_updated: null, fetched: "2026-12-09" };
+    const t = task("t1", { sources: [s1] });
+    expect(messages(validateContent(bundle([{ ...t, current_amounts: { source: "s1" } }])))).toEqual([]);
+    expect(messages(validateContent(bundle([{ ...t, current_amounts: { source: "nope" } }]))).join("\n")).toMatch(/current_amounts.source "nope" is not one of this task's sources/);
   });
 });
