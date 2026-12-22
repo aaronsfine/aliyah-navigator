@@ -214,12 +214,14 @@ npm run ui-personas      # build, open each personas/*.json checklist at 390x844
 - A passed window is never shown as overdue (see `src/app/plan.ts`); every item is in one section.
 - Simple view (`docs/simple-view.md`; it replaced the U1/U2 screens): `checklist` is the home with
   one next step (`renderHome`, `homeView` in `src/app/home.ts`), `#list` is All my steps
-  (`renderChecklist`, titles and dates in `stepGroups`, only the next step's group open), `#step/<id>`
+  (`renderChecklist`, titles and dates in `stepGroups`, only the next step's group open; passed steps are in "Check these", undated ones in the open group), `#step/<id>`
   a step's page (`renderStep`: Do this, Where, Bring, By when, then closed Why? and Sources). Styles
   use only the tokens in `web/tokens.css`; controls are 44px touch targets (ui-smoke measures
   them). Inter is bundled (`@fontsource-variable/inter`), never loaded from another site.
-- Short versions: a task's optional `brief` and `notes_if[].warning` only shorten that task's own text;
-  the full text stays, under "Why?". Never hide what could cost the reader a deadline, money or a
+- Short versions: a task's optional `brief`, `notes_if[].warning` and `notes_if[].step` only shorten that
+  task's own text; the full text stays, under "Why?". Anything that changes what to do, what to bring or
+  when must be in Do this or Bring, not only in "Why?" (owner; `notes_if[].step` = a Do this line for the
+  readers the note applies to). Never hide what could cost the reader a deadline, money or a
   right: warnings and date conflicts go at the top (`warningsOf`), and a step without a `brief` hides
   nothing. Changing a task's facts means checking its `brief` too (the validator compares only numbers).
 - "Not now" (`state.skipped`) is never "done"; an urgent step is set aside for that day only.

@@ -91,14 +91,15 @@ legend { padding: 0; }
 .all-steps button { font-size: 1.08rem; }
 .passed-line, .last-action { margin: 0 0 var(--space-3); }
 /* The quiet end of each screen: settings and small print, never competing with the step. */
-.quiet { margin-top: 4rem; border-top: 1px solid var(--border); padding-top: var(--space-2); font-size: 0.9rem; color: var(--secondary); }
-.quiet-actions { margin: 0; }
-.quiet button.link, .quiet a, .quiet summary { color: var(--secondary); }
-.quiet-actions a { display: inline-flex; align-items: center; min-height: var(--touch); padding: 0 var(--space-1); }
-.quiet-actions button.link, .quiet-actions a, .quiet .privacy { margin-right: var(--space-3); }
-.quiet .privacy { margin-top: 0; }
-.quiet .privacy summary { display: inline-flex; text-decoration: underline; padding: 0 var(--space-1); }
-.quiet .site-footer { margin-top: 0; padding-top: 0; border-top: none; font-size: inherit; }
+.quiet { margin-top: 3rem; border-top: 1px solid var(--border); padding-top: var(--space-1); font-size: 0.85rem; color: var(--secondary); }
+.quiet p { margin: 0; }
+.quiet button.link, .quiet a { display: inline-flex; align-items: center; min-height: var(--touch); padding: 0; font-size: inherit; color: var(--secondary); }
+.quiet .privacy { margin: var(--space-2) 0 var(--space-4); }
+.quiet .privacy p { margin-bottom: var(--space-2); }
+.then { margin: var(--space-3) 0 0; text-align: center; color: var(--secondary); }
+.hero .do-first { margin-bottom: var(--space-3); }
+.list-tools { margin: var(--space-5) 0 0; }
+.list-tools a { display: inline-flex; align-items: center; min-height: var(--touch); }
 
 /* All my steps: groups that open, rows with a title and a date. */
 .back-link { display: inline-block; padding: var(--space-2) 0; }

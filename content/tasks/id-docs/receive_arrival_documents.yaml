@@ -15,9 +15,10 @@ brief:
   warning: { en: "Your temporary ID card is valid for 3 months (an older 2023 guide says 9). Apply for your permanent card, the biometric Teudat Zehut, before it runs out." }
   steps:
     - en: "Go to the Ministry of Aliyah and Integration desk at the airport."
-    - en: "Collect your Teudat Oleh (תעודת עולה), the booklet that shows your oleh benefits."
-    - en: "Collect your temporary Teudat Zehut (תעודת זהות, Israeli ID card) and its sefach (address page). If you came with a group and didn't get one, book an appointment at a Population and Immigration Authority bureau."
-    - en: "Collect two forms: the one to join a health fund (kupat cholim, קופת חולים) and the one for your future Israeli bank account."
+    - en: "Collect your Teudat Oleh (תעודת עולה), the booklet that shows your oleh benefits. If your family came before you, a spouse who arrives later gets it at the local Ministry of Aliyah branch."
+    - en: "Collect your temporary Teudat Zehut (תעודת זהות, Israeli ID card) and its sefach (address page). If you came with a group and didn't get one, book an appointment at a Population and Immigration Authority bureau. You also register for your biometric card there."
+    - en: "Choose a health fund (kupat cholim, קופת חולים) on the registration form, and keep your copy. Take it to a branch of your fund later to finish joining. If you don't choose one now, you can register within 90 days of aliyah."
+    - en: "Collect the form for your future Israeli bank account."
     - en: "Collect the first payment of your absorption basket (sal klita, סל קליטה: money for new immigrants), if you are eligible."
     - en: "Before you leave the airport, check that you have everything."
   where: { en: "The Ministry of Aliyah and Integration desk at the airport" }
@@ -41,7 +42,7 @@ notes_if:
   - when: { in: [{ var: aliyah_basis }, [ezrach_oleh, katin_chozer]] }
     text:
       en: "As an ezrach oleh or katin chozer you get a Teudat Zakaut instead of a Teudat Oleh, either at the airport or at a Ministry of Aliyah office. According to NBN you usually do not get a temporary Teudat Zehut at the airport; NBN's katin chozer guide says katin chozer on NBN group or charter flights do get one."
-    warning: { en: "As an ezrach oleh or katin chozer you get a Teudat Zakaut instead of a Teudat Oleh. NBN says you usually don't get a temporary Teudat Zehut at the airport." }
+    step: { en: "As an ezrach oleh or katin chozer, collect a Teudat Zakaut instead of a Teudat Oleh, at the airport or at a Ministry of Aliyah office. NBN says you usually don't get a temporary Teudat Zehut at the airport, but katin chozer on NBN group or charter flights do." }
 verification: unverified
 verified_by: null
 last_verified: null

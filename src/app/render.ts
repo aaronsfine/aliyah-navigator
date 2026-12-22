@@ -28,7 +28,7 @@ export interface AppContent {
   letters?: LetterType[];
 }
 
-/** The full privacy text, behind the short "Your privacy" link on every checklist screen. */
+/** The full privacy text, behind the short "Privacy" link on every checklist screen. */
 const PRIVACY_TEXT = html`
     <p>Your answers stay on this device. They are saved in this browser so you can come back later,
     and they are never sent anywhere: this site has no accounts, no analytics and no cookies, and
@@ -405,6 +405,10 @@ export function warningsOf(p: PlannedItem, where: "home" | "step"): string[] {
   ].filter((x): x is string => x !== null);
 }
 
+/** With a short version: the notes for this reader that change what to do, bring or when (notes_if[].step). */
+const noteSteps = (i: ChecklistItem): string[] =>
+  i.notes.flatMap((n) => (n.step ? [`${n.status === "maybe" ? "If this applies to you: " : ""}${n.step.en}`] : []));
+
 const warningBox = (lines: string[]): Html | null =>
   lines.length ? html`<div class="warn"><p class="warn-label">Important</p>${lines.map((x) => html`<p>${x}</p>`)}</div>` : null;
 
@@ -424,11 +428,12 @@ function whereText(t: Task): Html {
   return html`We don't list an office for this step. The instructions say what to do.`;
 }
 
-const NOTHING_TO_BRING = "We don't list anything to bring.";
+/** "Bring" is left out when the step lists nothing to bring. */
+const bringsAnything = (t: Task, ctx: Ctx): boolean => (t.brief ? t.brief.bring.length : docsOf(t, ctx).length) > 0;
 /** What to bring as a list of names: the short version's, or the documents' titles. */
 function bringList(t: Task, ctx: Ctx): Html {
   const names = t.brief ? t.brief.bring.map((b) => b.en) : docsOf(t, ctx).map((d) => d.title.en);
-  return names.length ? html`<ul class="bring">${names.map((n) => html`<li>${n}</li>`)}</ul>` : html`<p>${NOTHING_TO_BRING}</p>`;
+  return html`<ul class="bring">${names.map((n) => html`<li>${n}</li>`)}</ul>`;
 }
 
 function whenText(p: PlannedItem, ctx: Ctx): Html {
@@ -480,12 +485,14 @@ function stepDetails(p: PlannedItem, ctx: Ctx): Html {
     ${warningBox(warningsOf(p, "step"))}
     ${reviewBox(p, ctx.today)}
     <section class="part part-do"><h2>Do this</h2>
-      ${b ? html`<ol class="steps">${b.steps.map((s) => html`<li>${s.en}</li>`)}</ol>` : steps}</section>
+      ${b ? html`<ol class="steps">${[...b.steps.map((s) => s.en), ...noteSteps(i)].map((s) => html`<li>${s}</li>`)}</ol>` : steps}</section>
     <section class="part part-where"><h2>Where</h2><p>${whereText(t)}</p></section>
-    <section class="part part-bring"><h2>Bring</h2>
-      ${b || !docs.length
+    ${bringsAnything(t, ctx)
+      ? html`<section class="part part-bring"><h2>Bring</h2>
+      ${b
         ? bringList(t, ctx)
-        : html`<ul class="bring-docs">${docs.map((d) => html`<li><strong>${d.title.en}</strong>${documentText(d)}</li>`)}</ul>`}</section>
+        : html`<ul class="bring-docs">${docs.map((d) => html`<li><strong>${d.title.en}</strong>${documentText(d)}</li>`)}</ul>`}</section>`
+      : null}
     <section class="part part-when"><h2>By when</h2>${whenText(p, ctx)}
       ${b ? null : estimate}
       ${i.after.length ? html`<p>Do this first:</p><ul>${i.after.map((id) => html`<li><a href="${stepHref(id)}">${ctx.titleOf(id)}</a></li>`)}</ul>` : null}</section>
@@ -566,15 +573,18 @@ function currentAmounts(t: Task): Html | null {
   return s ? html`<p class="current-amounts">These amounts change. For the current ${t.current_amounts!.what?.en ?? "ones"}, see ${extLink(s.url, upperFirst(sourceName(s)))}${s.language === "he" ? " (in Hebrew)" : ""}.</p>` : null;
 }
 
-/** The quiet end of every checklist screen: settings, the full privacy text one tap away, and the site links. */
-function quietFoot(site: SiteInfo, withPrint = false): Html {
-  return html`<div class="quiet">
-    <p class="quiet-actions no-print"><button type="button" class="link" data-action="edit-answers">Change my answers</button>
-      <button type="button" class="link" data-action="clear">Clear my data</button>
-      ${withPrint ? html`<button type="button" class="link" data-action="print">Print</button> <a href="#start">Start screen</a>` : null}</p>
-    <details class="privacy no-print"><summary>Your privacy</summary>${PRIVACY_TEXT}</details>
-    ${DISCLAIMER}
-    ${siteFooter(site)}</div>`;
+/**
+ * The quiet end of every checklist screen: one row of links and one line of disclaimer. "Privacy" opens
+ * the full text in place (web/main.ts), with Clear my data in it.
+ */
+function quietFoot(site: SiteInfo): Html {
+  return html`<footer class="quiet">
+    <p class="quiet-actions no-print"><button type="button" class="link" data-action="edit-answers">Change answers</button> ·
+      <button type="button" class="link" data-action="privacy" aria-expanded="false" aria-controls="privacy">Privacy</button> ·
+      <a href="#about">About</a>${site.repo ? html` · ${extLink(issuesUrl(site.repo), "Report a problem")}` : null}</p>
+    <div id="privacy" class="privacy no-print" hidden>${PRIVACY_TEXT}
+      <p><button type="button" data-action="clear">Clear my data</button></p></div>
+    <p class="disclaimer">Not official advice: check each step with its office.</p></footer>`;
 }
 
 /**
@@ -588,16 +598,34 @@ export const EXAMPLE_BANNER = html`<aside class="example-banner no-print" aria-l
   <button type="button" data-action="example-leave">Back to the start</button></p>
 </aside>`;
 
+/** A step's first action in one line: the first sentence of its first step. "How to do this step" has the rest. */
+export function firstAction(t: Task): string {
+  const s = (t.brief ?? t).steps[0]?.en ?? "";
+  // "Check that you qualify: <a long list of conditions>": the action is what comes before the colon.
+  const lead = /^(?:Check|Know|Work out|Understand)\b[^:.]*(?=:)/.exec(s)?.[0];
+  if (lead) return `${lead}.`;
+  return /^.*?[.!?](?=\s+["“]?[A-Z])/.exec(s)?.[0] ?? s;
+}
+
+/** "Then: Apply for aliyah (by 30 Jan 2027)": the step after this one, in one quiet line. */
+function thenLine(p: PlannedItem | null): Html | null {
+  if (!p) return null;
+  const end = p.item.window?.toDate;
+  const by = end ? ` (by ${formatDate(end)}${timingText(p.item).estimated ? ", estimate" : ""})` : "";
+  return html`<p class="then">Then: ${shortTitle(p.item.task)}${by}${p.item.status === "maybe" ? ", if it applies to you" : ""}</p>`;
+}
+
 /** The one next step: what, where, what to bring and by when, and two buttons. */
 function heroCard(p: PlannedItem, ctx: Ctx): Html {
   const t = p.item.task;
   return html`<section class="hero" aria-labelledby="sec-hero">
     <h2 id="sec-hero" tabindex="-1">${shortTitle(t)}</h2>
+    <p class="do-first"><strong>Do this:</strong> ${firstAction(t)}</p>
     ${tagLine(p)}
     ${p.item.status === "maybe" ? html`<p>This might not apply to you. Open the step to check.</p>` : null}
     ${warningBox(warningsOf(p, "home"))}
     <h3>Where</h3><p>${whereText(t)}</p>
-    <h3>Bring</h3>${bringList(t, ctx)}
+    ${bringsAnything(t, ctx) ? html`<h3>Bring</h3>${bringList(t, ctx)}` : null}
     <h3>By when</h3>${whenText(p, ctx)}
     <p class="how no-print"><a href="${stepHref(t.id)}">How to do this step</a></p>
     ${stepButtons(p, ctx)}
@@ -614,19 +642,20 @@ function lastLine(last: LastAction | null | undefined, ctx: Ctx): Html | null {
 
 /** The home screen (simple view): one step, and one link to the rest. */
 export function renderHome(content: AppContent, state: AppState, today: string, site: SiteInfo = NO_SITE, opts: HomeOptions = {}): Html {
-  const { ctx, plan, home } = prepare(content, state, today, site);
+  const { ctx, home } = prepare(content, state, today, site);
   return html`
     <section class="checklist home">
       <h1 tabindex="-1">Your next step</h1>
       ${lastLine(opts.last, ctx)}
       ${home.passed
         ? html`<p class="passed-line">Some dates have already passed. <button type="button" class="link" data-action="open-list"
-            data-target="${plan.review.length ? "sec-review" : "sec-missed"}">Check those steps</button></p>`
+            data-target="sec-check">Check those steps</button></p>`
         : null}
       ${home.hero
         ? heroCard(home.hero, ctx)
         : html`<section class="hero" aria-labelledby="sec-hero"><h2 id="sec-hero" tabindex="-1">${home.skipped.length ? "You set the open steps aside" : "Nothing is due soon"}</h2>
             <p>${home.skipped.length ? "Open them again when you are ready." : "Your other steps come later, or only if they apply to you."}</p></section>`}
+      ${thenLine(home.then)}
       <p class="all-steps no-print"><button type="button" class="link" data-action="open-list">See all my steps</button></p>
       ${home.skipped.length ? html`<p class="all-steps no-print"><button type="button" class="link" data-action="open-list" data-target="sec-skipped">Steps I set aside</button></p>` : null}
       ${savedLettersSection(content.letters ?? [], state, today)}
@@ -661,16 +690,14 @@ function itemRow(p: PlannedItem, ctx: Ctx, group: GroupId): Html {
 }
 
 const GROUP_INTROS: Partial<Record<GroupId, string>> = {
-  review: "The usual time for these has passed. Tell us whether you did them.",
-  missed: "Each one says what to do now.",
-  undated: "These have no date yet, so don't wait for one. Open each to see when it matters.",
+  check: "The usual time for these has passed. Tell us whether you did them.",
   conditional: "Skip the ones that aren't about you.",
 };
 
 function groupSection(g: StepGroup, plan: Plan, ctx: Ctx): Html {
   const markAll =
-    g.id === "review" && plan.review.length > 1
-      ? html`<div class="buttons no-print"><button type="button" data-action="review-all-yes">I've dealt with all of these: mark all ${plan.review.length} as done</button></div>
+    g.id === "check" && plan.review.length > 1
+      ? html`<div class="buttons no-print"><button type="button" data-action="review-all-yes">I've dealt with these: mark all ${plan.review.length} I haven't answered as done</button></div>
           <p class="meta no-print">Optional steps are marked "handled", which says nothing about what you did. You can undo any of them later.</p>`
       : null;
   return html`<section class="phase" aria-labelledby="sec-${g.id}"><details class="group g-${g.id}" ${g.current ? html`open` : null}>
@@ -703,7 +730,8 @@ export function renderBuiltChecklist(content: AppContent, built: Checklist, stat
             <p class="intro">Based on your answers, these don't apply to you.</p>
             <ul>${checklist.notApplicable.map((id) => html`<li>${taskTitle.get(id) ?? id}</li>`)}</ul></details></section>`
         : null}
-      ${quietFoot(site, true)}
+      <p class="list-tools no-print"><button type="button" class="link" data-action="print">Print my steps</button> · <a href="#start">Start screen</a></p>
+      ${quietFoot(site)}
     </section>`;
 }
 

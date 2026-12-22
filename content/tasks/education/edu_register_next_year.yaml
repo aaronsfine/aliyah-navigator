@@ -19,16 +19,17 @@ brief:
   title: { en: "Register your child for the next school year" }
   warning: { en: "The dates here are last year's. Check this year's dates with your local authority (your city or local council), so you don't miss them." }
   steps:
-    - en: "Check your local authority's registration days for this winter."
+    - en: "Check your local authority's registration days for this winter. There are at least 6, and 2 of them have afternoon hours. Tel Aviv-Yafo registers in January to February (another of its pages says to March)."
     - en: "Register each child who will be 3 to 6 in the next school year. A child counts as that age if they reach it by 31 December of that school year. For kindergarten, register again every year."
     - en: "Register online if the local authority already has your family on record. If not, go to its education department."
     - en: "Choose a stream: state or state-religious."
+    - en: "You are told your child's place before the summer vacation. If you disagree, you can ask the local authority to change it."
     - en: "If you miss the season, register within 7 days of the notice you get. If you don't, your child is placed in the nearest kindergarten. If you arrive after the season, register directly with the education department."
     - en: "If your child is going into grade 7 or 10, ask your local authority for its dates. That registration is separate, and Kol Zchut (a rights website) says it starts about a week before Passover in the year before."
   where: { en: "The education department of your local authority (your city or local council)" }
   bring:
     - en: "Your Teudat Zehut (תעודת זהות, Israeli ID card) with its sefach (the page that shows your address and children)"
-    - en: "Your signed lease or purchase contract, to prove your address"
+    - en: "Your signed lease or purchase contract, to prove your address. Tel Aviv-Yafo asks for a full lease of at least one year; it can start within 3 months."
 # Ages: Compulsory Education Law s.1 and s.11 (age reached before 31 December of the school
 # year); Kol Zchut S1, S2 and the MoE registration circular S13 (birth-year cohorts). Kindergarten
 # from 3, grade 1 at 6 (Kol Zchut cohorts). years_ahead: 1 = 31 December of the school year after

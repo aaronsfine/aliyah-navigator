@@ -15,11 +15,11 @@ brief:
   title: { en: "Declare cash and checks if you bring NIS 50,000 or more" }
   warning: { en: "Not declaring is a crime. You can be fined or sent to prison, and the money above the limit can be taken." }
   steps:
-    - en: "Before you travel, add up all the money you will carry: cash in any currency, bank checks, travelers' checks, bearer securities and other papers that can be cashed, and prepaid cards that hold money."
-    - en: "Count together any money your family owns together, even if each person carries part of it."
+    - en: "Before you travel, add up all the money you will carry. Count cash in any currency, bank checks, travelers' checks, bearer securities and other papers that can be cashed, and prepaid cards that hold money. Don't count money you move through a bank."
+    - en: "Count together any money your family owns together, even if each person carries part of it. Traveling with family doesn't remove your own duty to declare."
     - en: "If the total is NIS 50,000 or more, you must declare it. If you enter by land, the limit can be lower: NIS 12,000 at some crossings."
     - en: "At the airport, collect your bags and go through the red channel. Don't use the green channel: that counts as not declaring."
-    - en: "Fill in all of form 84 and give it to the customs officer. You can get the form there, in English."
+    - en: "Fill in all of form 84 and give it to the customs officer. You can get the form there, in English. If you aren't sure whether to declare, ask the customs staff."
     - en: "Do the same when you leave Israel with this much money, or send it in or out by mail or courier."
   where: { en: "Customs at the airport: the red channel in the arrivals hall, after you collect your bags" }
   bring: []

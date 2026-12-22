@@ -136,7 +136,7 @@ async function contrastOf(page: Page, selector: string): Promise<number> {
 async function smallTargets(page: Page): Promise<string[]> {
   return page.evaluate(() =>
     [...document.querySelectorAll<HTMLElement>(
-      ".checklist button, .checklist summary, .checklist label.check, .checklist a.button, .row-link, .how a, .row-links a, .back-link, .report a, .quiet-actions a, .site-footer a",
+      ".checklist button, .checklist summary, .checklist label.check, .checklist a.button, .row-link, .how a, .row-links a, .back-link, .report a, .quiet-actions a, .list-tools a, .site-footer a",
     )]
       .filter((el) => el.getClientRects().length > 0)
       .map((el) => ({ el, r: el.getBoundingClientRect() }))
@@ -231,7 +231,9 @@ async function flow(vp: { width: number; height: number }): Promise<void> {
     page.waitForSelector(selector, { state, timeout: 5000 }).then(() => true, () => false);
   // The simple view's home: passed dates in one line, then one step, two buttons and one link.
   check((await page.locator(".hero").count()) === 1 && (await page.locator(".hero button").count()) === 2, "home: one step with two buttons");
-  for (const h of ["Where", "Bring", "By when"]) check(await page.locator(".hero h3", { hasText: h }).isVisible(), `home: the step says ${h}`);
+  check(/^Do this: .{10,}/.test((await page.locator(".hero h2 + p").innerText()).trim()), "home: the card opens with Do this and the first action");
+  check(/^Then: .+/.test((await page.locator(".then").innerText()).trim()), "home: one line names the step after this one");
+  for (const h of ["Where", "By when"]) check(await page.locator(".hero h3", { hasText: h }).isVisible(), `home: the step says ${h}`);
   check(!/\d+ steps|Coming up|No rush/.test(await page.locator(".checklist.home").innerText()), "home: no step counts and no side boxes");
   check(
     await page.evaluate(() => {
@@ -241,10 +243,15 @@ async function flow(vp: { width: number; height: number }): Promise<void> {
     }),
     "home: dates that have passed are mentioned above the step",
   );
-  check((await page.locator("[data-action=edit-answers]").isVisible()) && (await page.locator("[data-action=clear]").isVisible()), "home: Change my answers and Clear my data are reachable");
-  check(!(await page.locator(".privacy p").first().isVisible()), "home: the privacy text starts closed");
-  await page.click(".privacy summary");
-  check(/never sent anywhere/.test(await page.locator(".privacy").innerText()), "home: Your privacy opens the full text");
+  check((await page.locator(".quiet-actions").innerText()).replace(/\s+/g, " ").trim().startsWith("Change answers · Privacy · About · Report a problem"), "home: the footer is one row of four links");
+  const oneLine = (sel: string) => page.locator(sel).evaluate((e) => {
+    const tops = [...e.querySelectorAll("a, button")].map((x) => Math.round(x.getBoundingClientRect().top));
+    return tops.length ? new Set(tops).size === 1 : e.getBoundingClientRect().height < 30;
+  });
+  check((await oneLine(".quiet-actions")) && (await oneLine(".quiet .disclaimer")), "home: the footer links and the disclaimer each fit on one line");
+  check(!(await page.locator("#privacy").isVisible()), "home: the privacy text starts closed");
+  await page.click("[data-action=privacy]");
+  check(/never sent anywhere/.test(await page.locator("#privacy").innerText()) && (await page.locator("#privacy [data-action=clear]").isVisible()), "home: Privacy opens the full text, with Clear my data in it");
   check(await fitsWidth(), "home fits the screen width");
   const smallHome = await smallTargets(page);
   check(smallHome.length === 0, `home: every control is at least 44px tall${smallHome.length ? `: ${smallHome.join("; ")}` : ""}`);
@@ -297,7 +304,7 @@ async function flow(vp: { width: number; height: number }): Promise<void> {
   await page.waitForSelector(".step-view");
   check(new URL(page.url()).hash === "#step/travel_first_three_months", "a row opens the step's own page");
   const heads = await page.locator(".details h2, .details > details > summary").allTextContents();
-  check(/^Do this,Where,Bring,By when,(Costs, limits and exceptions,)?Why\?,Sources$/.test(heads.join(",")), `a step's page is in the fixed order (${heads.join(", ")})`);
+  check(/^Do this,Where,(Bring,)?By when,(Costs, limits and exceptions,)?Why\?,Sources$/.test(heads.join(",")), `a step's page is in the fixed order (${heads.join(", ")})`);
   check(/Sources differ on the date/.test(await page.locator(".warn").innerText()), "a disagreement about the date is said at the top");
   const sources = page.locator("details.step-sources");
   check((await page.locator("details.why[open], details.step-sources[open]").count()) === 0, "Why? and Sources start closed");
@@ -327,20 +334,20 @@ async function flow(vp: { width: number; height: number }): Promise<void> {
     (await travelGroup.evaluate((d) => (d as HTMLDetailsElement).open)) && (await page.evaluate(() => document.activeElement?.closest("li.item")?.id === "item-travel_first_three_months")),
     "Back keeps the reader's place: the same group open, on the same step",
   );
-  const reviewGroup = page.locator("section[aria-labelledby=sec-review] > details");
+  const reviewGroup = page.locator("section[aria-labelledby=sec-check] > details");
   if (!(await reviewGroup.evaluate((d) => (d as HTMLDetailsElement).open))) await reviewGroup.locator("> summary").click();
 
-  const review = page.locator("section[aria-labelledby=sec-review] li.item");
+  const review = page.locator("section[aria-labelledby=sec-check] li.item:not(:has(.review-box.missed))");
   // Optional and information-only steps ask "Handled, or didn't need it?" instead (B1.1).
-  const light = page.locator("section[aria-labelledby=sec-review] li.item:has([data-action=review-handled])");
+  const light = page.locator("section[aria-labelledby=sec-check] li.item:has([data-action=review-handled])");
   check((await light.count()) > 0, "optional passed steps ask Handled, or didn't need it?");
   const lightId = (await light.first().getAttribute("id"))!;
   await page.click(`[id="${lightId}"] [data-action=review-handled]`);
   check(((await page.locator(`section[aria-labelledby=sec-done] [id="${lightId}"]`).textContent()) ?? "").includes("Handled"), "Handled moves it to Done, marked handled");
-  const asked = page.locator("section[aria-labelledby=sec-review] li.item:has([data-action=review-yes])");
+  const asked = page.locator("section[aria-labelledby=sec-check] li.item:has([data-action=review-yes])");
   const ids: string[] = [];
   for (let k = 0; k < Math.min(3, await asked.count()); k++) ids.push((await asked.nth(k).getAttribute("id"))!);
-  check(ids.length === 3, "passed windows are asked about (Did you already do these?)");
+  check(ids.length === 3, "passed windows are asked about (Check these)");
   const yesButton = page.locator(`[id="${ids[0]}"] [data-action=review-yes]`);
   await yesButton.scrollIntoViewIfNeeded();
   const yBefore = await page.evaluate(() => window.scrollY);
@@ -350,7 +357,7 @@ async function flow(vp: { width: number; height: number }): Promise<void> {
   await page.click(`[id="${ids[1]}"] [data-action=review-no]`);
   await page.click(`[id="${ids[2]}"] [data-action=review-not-sure]`);
   check((await page.locator(`section[aria-labelledby=sec-done] [id="${ids[0]}"]`).count()) === 1, "yes moves it to Done");
-  check((await page.locator(`section[aria-labelledby=sec-missed] [id="${ids[1]}"]`).count()) === 1, "no moves it to You may have missed these");
+  check((await page.locator(`section[aria-labelledby=sec-check] [id="${ids[1]}"]:has(.review-box.missed)`).count()) === 1, "no keeps it in Check these, as one you may have missed");
   check((await page.locator(`[id="${ids[1]}"]`).textContent())!.includes("What to do now"), "a missed item says what to do now");
   check((await page.locator(`[id="${ids[2]}"] .review-box.unsure`).count()) === 1, "not sure keeps it open with a note");
 
@@ -359,9 +366,9 @@ async function flow(vp: { width: number; height: number }): Promise<void> {
   const doneBefore = await page.locator("section[aria-labelledby=sec-done] li.item").count();
   check(left > 1 && (await page.locator("[data-action=review-all-yes]").isVisible()), `one button marks all passed steps done (${left} left)`);
   await page.click("[data-action=review-all-yes]");
-  check((await page.locator("section[aria-labelledby=sec-review]").count()) === 0, "after Mark all, nothing is left to ask about");
+  check((await page.locator("section[aria-labelledby=sec-check] li.item:not(:has(.review-box.missed))").count()) === 0, "after Mark all, nothing is left to ask about");
   check((await page.locator("section[aria-labelledby=sec-done] li.item").count()) === doneBefore + left, "every one of them is in Done");
-  check((await page.locator(`section[aria-labelledby=sec-missed] [id="${ids[1]}"]`).count()) === 1, "answers given one by one are kept");
+  check((await page.locator(`section[aria-labelledby=sec-check] [id="${ids[1]}"]:has(.review-box.missed)`).count()) === 1, "answers given one by one are kept");
 
   // Report links are plain links to GitHub, never followed here (that would leave the site).
   const reports = await page.locator("p.report a").evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
@@ -370,7 +377,7 @@ async function flow(vp: { width: number; height: number }): Promise<void> {
   check(reports.every((h) => !decodeURIComponent(h).includes(ARRIVAL)), "report links contain no answers");
   // The link only changes the hash; the About view is drawn by the hashchange handler, which runs
   // after the click returns. Wait for the view itself, never read the page straight after a click.
-  await page.click("footer.site-footer a[href='#about']");
+  await page.click(".quiet-actions a[href='#about']");
   check(
     (await shown("section.about")) && new URL(page.url()).hash === "#about" &&
       /Not official/.test(await body()) && /How sources and verification work/.test(await body()),
@@ -389,7 +396,7 @@ async function flow(vp: { width: number; height: number }): Promise<void> {
   await page.waitForSelector(".checklist.list");
   await page.reload();
   await page.waitForSelector(".checklist.list");
-  check((await page.locator(`section[aria-labelledby=sec-missed] [id="${ids[1]}"]`).count()) === 1, "progress is kept after a reload");
+  check((await page.locator(`section[aria-labelledby=sec-check] [id="${ids[1]}"]:has(.review-box.missed)`).count()) === 1, "progress is kept after a reload");
   await page.evaluate(() => { location.hash = ""; });
   await page.waitForSelector(".checklist.home");
 
@@ -418,6 +425,7 @@ async function flow(vp: { width: number; height: number }): Promise<void> {
   await page.waitForSelector(".checklist.list", { timeout: 5000 }).catch(() => undefined);
   check((await page.locator("h1", { hasText: "Your next step" }).isVisible()) || (await page.locator("h1", { hasText: "All my steps" }).isVisible()), "Back from the start screen returns to the checklist");
 
+  if (!(await page.locator("[data-action=clear]").isVisible())) await page.click("[data-action=privacy]");
   await page.click("[data-action=clear]");
   check((await page.evaluate(() => Object.keys(localStorage))).length === 0, "Clear my data leaves nothing stored");
   check((await body()).includes("Take a number"), "after clearing, the start screen is shown");
@@ -662,18 +670,18 @@ async function keyboardFlow(vp: { width: number; height: number }): Promise<void
   await tabTo(".passed-line [data-action=open-list]");
   await press("Enter");
   await page.waitForSelector(".checklist.list");
-  check(await page.evaluate(() => document.activeElement?.tagName === "SUMMARY" && !!document.activeElement.closest("section[aria-labelledby=sec-review]")), "keyboard: Check those steps opens their group, with focus on it");
+  check(await page.evaluate(() => document.activeElement?.tagName === "SUMMARY" && !!document.activeElement.closest("section[aria-labelledby=sec-check]")), "keyboard: Check those steps opens their group, with focus on it");
   await page.evaluate(() => ((window as unknown as { __lastFocus?: Element }).__lastFocus = document.activeElement ?? undefined));
-  await tabTo("section[aria-labelledby=sec-review] [data-action=review-yes]");
+  await tabTo("section[aria-labelledby=sec-check] [data-action=review-yes]");
   const yesItem = await page.evaluate(() => document.activeElement?.closest("li.item")?.id ?? "");
   const before = await page.evaluate(() => window.scrollY);
   await press("Enter");
   const after = await page.evaluate(() => ({
     y: window.scrollY,
-    inReview: !!document.activeElement?.closest("section[aria-labelledby=sec-review]"),
+    inReview: !!document.activeElement?.closest("section[aria-labelledby=sec-check]"),
   }));
   check(Math.abs(after.y - before) < vp.height / 2, `keyboard: answering Yes keeps the page in place (moved ${after.y - before}px)`);
-  check(after.inReview && (await page.locator(`section[aria-labelledby=sec-review] [id="${yesItem}"]`).count()) === 0, "keyboard: after Yes, focus is on the next step to answer");
+  check(after.inReview && (await page.locator(`section[aria-labelledby=sec-check] [id="${yesItem}"]`).count()) === 0, "keyboard: after Yes, focus is on the next step to answer");
 
   check((await page.locator(`section[aria-labelledby=sec-done] [id="${yesItem}"]`).count()) === 1, "keyboard: the step answered Yes is in Done");
 
@@ -740,14 +748,13 @@ async function keyboardFlow(vp: { width: number; height: number }): Promise<void
     const next = await press("Tab");
     check(!!next?.after, `keyboard: the next Tab after ${what} goes forward (${next?.label ?? "nothing"})`);
   };
-  const reviewCount = await page.locator("section[aria-labelledby=sec-review] li.item").count();
+  const reviewCount = await page.locator("section[aria-labelledby=sec-check] li.item:not(:has(.review-box.missed))").count();
   check(reviewCount > 1, `keyboard: there are several steps to review for "Mark all" (${reviewCount})`);
   // "Mark all" is near the top of a long page: start from the page heading and Tab forward.
   await page.locator("h1").focus();
   await page.evaluate(() => ((window as unknown as { __lastFocus?: Element }).__lastFocus = document.activeElement ?? undefined));
   if (reviewCount > 1 && (await tabTo("[data-action=review-all-yes]"))) await emptiesSection('"Mark all"', "Enter");
 
-  // The last step in "You may have missed these": answer "I've done it now".
   await page.locator("section[aria-labelledby=sec-done] > details > summary").click();
   await page.evaluate(() => ((window as unknown as { __lastFocus?: Element }).__lastFocus = undefined));
 
@@ -761,7 +768,10 @@ async function keyboardFlow(vp: { width: number; height: number }): Promise<void
   check((await page.locator("details.step-sources[open]").count()) === 1, "keyboard: Enter opens Sources");
 
   // Clear my data. The native confirm box is accepted by the dialog handler (it has no page keys).
-  if (await tabTo("[data-action=clear]", "Shift+Tab")) {
+  await tabTo("[data-action=privacy]");
+  await press("Enter");
+  check(await page.locator("#privacy").isVisible(), "keyboard: Enter opens Privacy");
+  if (await tabTo("[data-action=clear]")) {
     await page.keyboard.press("Enter");
     await page.waitForSelector("[data-action=start]", { timeout: 5000 }).catch(() => undefined);
   }

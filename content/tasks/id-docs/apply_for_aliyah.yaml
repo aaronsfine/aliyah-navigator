@@ -16,19 +16,20 @@ brief:
   title: { en: "Apply for aliyah" }
   warning: { en: "Don't get your police background check too early. It is only accepted for 6 months, and so is NBN's personal status affidavit (a signed form about your family status)." }
   steps:
-    - en: "Open your aliyah file. From the US or Canada, apply online with Nefesh B'Nefesh (NBN). From the UK or another country, contact the Jewish Agency. In former Soviet Union countries, Nativ handles eligibility and the visa."
-    - en: "Get the papers below for each family member who is moving. Birth, marital status and name-change certificates and the background check need an apostille (a certificate that a public document is genuine). NBN says a certificate not in English, French, Russian or Hebrew needs a notarized translation."
+    - en: "Open your aliyah file. From the US or Canada, apply online with Nefesh B'Nefesh (NBN). From the UK or another country, contact the Jewish Agency, online or at its office in your country. In former Soviet Union countries, Nativ handles eligibility and the visa."
+    - en: "Get the papers below for each family member who is moving. Birth, marital status and name-change certificates and the background check need an apostille (a certificate that a public document is genuine). If your country doesn't issue apostilles, have a marriage certificate verified by an Israeli consulate. The Population Authority says birth certificates from former Soviet Union countries issued up to 1998 need none."
+    - en: "Check if you need translations. NBN says a certificate not in English, French, Russian or Hebrew needs a notarized translation into English or Hebrew. Follow what NBN or the Jewish Agency asks you for."
     - en: "Upload copies, and keep the originals."
     - en: "With NBN, also fill in its own forms. Each adult 18 or older needs a personal status affidavit, unless they already have an Israeli ID number."
     - en: "Meet a Jewish Agency representative and show the originals."
-    - en: "Wait for the Jewish Agency's approval email. Then get an aliyah visa from the Israeli consulate, unless you have an Israeli passport. The whole process usually takes 3 to 6 months, says the Jewish Agency."
+    - en: "Wait for the Jewish Agency's approval email. Then get an aliyah visa from the Israeli consulate, unless you have an Israeli passport. The whole process usually takes 3 to 6 months, says the Jewish Agency, depending on how quickly you send the papers."
   where: { en: "Online: Nefesh B'Nefesh (from the US and Canada, nbn.org.il) or the Jewish Agency (from the UK and other countries). In former Soviet Union countries: Nativ." }
   bring:
     - en: "Passport. NBN says valid for at least a year after your aliyah date."
-    - en: "Birth certificate, the long one with both parents' names"
-    - en: "Marriage or divorce certificate, or a late spouse's death certificate, if you have one"
+    - en: "Original birth certificate, the long one with both parents' names"
+    - en: "Original marriage or divorce certificate, or a late spouse's death certificate, if you have one"
     - en: "Proof that you are Jewish or eligible under the Law of Return, usually a recent rabbi's letter or conversion papers"
-    - en: "Police background check"
+    - en: "Police background check. For US citizens over 14, this is an FBI check."
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
@@ -50,10 +51,11 @@ notes_if:
   - when: { in: [{ var: aliyah_basis }, [ezrach_oleh, katin_chozer]] }
     text:
       en: "As an Israeli citizen you don't need an aliyah visa, and you enter and leave Israel on an Israeli passport. NBN says you should still apply before you move: the Jewish Agency and the Ministry of Aliyah review your documents and decide your status for benefits. NBN says citizens don't make aliyah under the Law of Return, so some documents in the list may not apply to you: ask your NBN advisor or the Jewish Agency which ones you need."
-    warning: { en: "As an Israeli citizen you don't need an aliyah visa, but NBN says you should still apply before you move. Ask your NBN advisor or the Jewish Agency which papers you need." }
+    step: { en: "As an Israeli citizen, enter and leave Israel on an Israeli passport. You don't need an aliyah visa. NBN says you should still apply before you move. Ask your NBN advisor or the Jewish Agency which papers you need." }
   - when: { in: [{ var: aliyah_basis }, [ezrach_oleh, katin_chozer]] }
     text:
       en: "The Ministry of Aliyah's guide likewise advises an ezrach oleh or katin chozer to contact the Jewish Agency in their country (or its Global Center where it has no office) and supply the documents, as an oleh does."
+    step: { en: "The Ministry of Aliyah advises an ezrach oleh or katin chozer to contact the Jewish Agency in their country, or its Global Center if it has no office there." }
   - when: true
     text:
       en: "Translations for the application: NBN says certificates in English, French, Russian or Hebrew usually need no translation, and others need a notarized translation into English or Hebrew. The translation notes on the documents below come from the rules of offices in Israel; for your application, follow what NBN or the Jewish Agency asks."

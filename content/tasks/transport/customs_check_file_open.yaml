@@ -15,7 +15,7 @@ brief:
   warning: { en: "Your customs benefits work only once this file is open. Check it before you clear a shipment or package, or import or buy a car." }
   steps:
     - en: "Make sure the file is open. Customs should open it on its own after your aliyah, from details the Ministry of Aliyah sends."
-    - en: "If it isn't open, open it with a customs officer or by email, and show the papers below."
+    - en: "If it isn't open, open it with a customs officer or by email, and show the papers below. This can happen after an error, or if you got your status in Israel after a long stay and have only a printed confirmation."
   where: { en: "A customs office that serves olim (new immigrants), or customs by email. Nefesh B'Nefesh lists offices in Jerusalem, Rishon LeZion, Haifa, Ashdod, Be'er Sheva, Ben Gurion Airport (Lod) and Eilat port." }
   bring:
     - en: "Your Teudat Oleh (תעודת עולה, the booklet that shows your oleh benefits), or the certificate you got instead"

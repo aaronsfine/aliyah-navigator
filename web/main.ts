@@ -570,6 +570,12 @@ app.addEventListener("click", (e) => {
       if (screen.name === "checklist") window.scrollTo(0, 0);
       return;
     }
+    case "privacy": {
+      const box = document.getElementById("privacy")!;
+      box.hidden = !box.hidden;
+      btn.setAttribute("aria-expanded", String(!box.hidden));
+      return;
+    }
     case "print":
       // The printout is All my steps, with every group open and each step's full text.
       if (screen.name !== "list") go({ name: "list" });
@@ -624,7 +630,7 @@ app.addEventListener("click", (e) => {
       // Optional and information-only steps have "Handled" instead of "Yes": they become handled.
       const items = [
         ...app.querySelectorAll<HTMLButtonElement>(
-          'section[aria-labelledby="sec-review"] [data-action="review-yes"], section[aria-labelledby="sec-review"] [data-action="review-handled"]',
+          'section[aria-labelledby="sec-check"] .review-box:not(.missed) [data-action="review-yes"], section[aria-labelledby="sec-check"] .review-box:not(.missed) [data-action="review-handled"]',
         ),
       ].map((b) => ({ id: b.dataset.id!, date: b.dataset.date ?? today, handled: b.dataset.action === "review-handled" }));
       if (!items.length || !window.confirm(`Mark all ${items.length} steps as done (optional ones as handled)? You can uncheck any of them later.`)) return;

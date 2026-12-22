@@ -29,8 +29,10 @@ Looked at with the family and single_adult personas at 390x844 (today: 9 Dec 202
 
 ## What it is now
 
-- **Your next step** (home): one step with Where, Bring, By when, "Done" and "Not now"; then "See all
-  my steps". Settings and privacy are small links at the bottom.
+- **Your next step** (home): one step with its first action ("Do this:"), Where, Bring, By when, "Done"
+  and "Not now"; then one quiet line, "Then: <the step after it> (by <date>)", and "See all my steps". The
+  footer is one row (Change answers, Privacy, About, Report a problem) and a one-line disclaimer; Clear my
+  data is inside Privacy. Bring is left out when a step lists nothing to bring.
 - **A step's page**: Important (only when there is something), Do this, Where, Bring, By when, the
   buttons, then "Why?" and "Sources", closed.
 - **All my steps**: titles and dates in groups. Only the group of the next step starts open.
@@ -55,10 +57,10 @@ Looked at with the family and single_adult personas at 390x844 (today: 9 Dec 202
   under "Before you fly". Months 2 to 6, later, and open for a year or more are all "Later".
   "Only if it applies to you" has the "whenever" steps, and the long or undated steps that only might apply.
   Near steps that only might apply stay with their dates and say so.
-- **Groups beyond the five asked for**, shown only when they have something in them: "Did you
-  already do these?" and "You may have missed these" (dates that have passed), "Not now", "No date
-  yet" (a step that applies but has no timing in the content), and "Done". After them come the closed
-  lists "All the papers you need" and "Not on your list".
+- **Groups beyond the five asked for**, shown only when they have something in them: "Check these" (dates
+  that have passed: unanswered first, then the ones you may have missed), "Not now" and "Done". A step
+  that applies but has no date yet has no group of its own: it is at the end of the open group, and
+  says it has no date. After the groups come the closed lists "All the papers you need" and "Not on your list".
 
 ## The first 10 steps of the family persona
 
@@ -77,10 +79,19 @@ Three are still long, because cutting more would hide a deadline, a cost or a ri
 
 For the owner to check:
 
-- **Moved to "Why?"**, not shown at first: the estimated cost of a lift; postal parcels and flight
-  luggage that don't count as shipments; one spouse signing at the bank with a power of attorney; the
-  NIS 10 basic bank fee track; updating an account you already have; the reporting of cash deposits over NIS
-  50,000; Tel Aviv's registration months; the hours and languages of some hotlines.
+- **Rule for "Why?"** (owner, round 2): a detail that changes what to do, what to bring or when stays in
+  Do this or Bring. One that is only for some readers is `notes_if[].step`, added to Do this for them.
+  - **Back in Do this, Bring or Where:** parcels and flight luggage that don't count as shipments; one spouse
+    signing at the bank with a power of attorney, and the survivorship form; the NIS 10 basic fee track;
+    updating an account you already have; Tel Aviv-Yafo's registration months and lease rule; the hours and languages
+    of the hotlines and the second number. Also, found by checking all ten: when a birth
+    certificate needs no apostille, the FBI check for US citizens, asking to change a school placement, choosing
+    a health fund at the airport, what to text to 052-7000-101, Bank Leumi's own rules, and what
+    an ezrach oleh, katin chozer or US citizen does differently.
+  - **Still only in "Why?"**, because they change none of the three: the estimated cost of a lift and its
+    insurance; the reporting of cash deposits over NIS 50,000 (the bank reports it, not the reader); an older guide's
+    1 Tevet cut-off (the law uses 31 December); that registration is free; how school places are given
+    out; what the Teudat Zehut costs and how it is delivered (it has its own step).
 - **Word explanations that are not from a source**: "apostille (a certificate that a public document
   is genuine)", "affidavit (a signed form about your family status)", "arnona (the city's property tax)",
   "Kol Zchut (a rights website)". They explain a word and are not rules.

@@ -111,7 +111,7 @@ describe("mark all passed steps as done", () => {
     const out = renderChecklist(repo, state, TODAY).value;
     const plan = planChecklist(buildChecklist(repo, { answers, today: TODAY }), state, TODAY);
     expect(plan.review.length).toBeGreaterThan(1);
-    expect(out).toContain(`mark all ${plan.review.length} as done`);
+    expect(out).toContain(`mark all ${plan.review.length} I haven't answered as done`);
     const light = plan.review.filter((p) => asksHandled(p.item)).length;
     expect(light).toBeGreaterThan(0);
     expect(out.match(/data-action="review-yes"/g)?.length).toBe(plan.review.length - light);

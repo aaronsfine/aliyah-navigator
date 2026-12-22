@@ -110,8 +110,8 @@ try {
       jobs.push(() => check(p, stored, vp, expected));
     }
   }
-  // Three pages at a time: enough to finish sooner, few enough not to time out on a laptop.
-  await Promise.all([0, 1, 2].map(async () => {
+  // Four pages at a time: enough to finish sooner, few enough not to time out on a laptop.
+  await Promise.all([0, 1, 2, 3].map(async () => {
     for (let job = jobs.shift(); job; job = jobs.shift()) line(...(await job()));
   }));
 } finally {

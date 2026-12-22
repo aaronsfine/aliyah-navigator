@@ -45,6 +45,8 @@ export function isSkipped(p: PlannedItem, skipped: Skipped, today: string): bool
 export interface HomeView {
   /** The next step: the first open one, by byDeadline, that isn't set aside. */
   hero: PlannedItem | null;
+  /** The step after it, for the one quiet "Then: ..." line. */
+  then: PlannedItem | null;
   /** Steps set aside with "Not now", in the same order. */
   skipped: PlannedItem[];
   /** Steps whose time has passed and that need an answer, or were answered "no". */
@@ -61,8 +63,10 @@ export function homeView(plan: Plan, skipped: Skipped, today: string): HomeView 
     .sort((a, b) => byDeadline(a.item, b.item));
   const queue = [...near, ...long];
   const rest = [...plan.groups.filter((g) => g.phase !== "whenever").flatMap((g) => g.items)].filter((p) => !queue.includes(p));
+  const next = queue.filter((p) => !isSkipped(p, skipped, today));
   return {
-    hero: queue.find((p) => !isSkipped(p, skipped, today)) ?? null,
+    hero: next[0] ?? null,
+    then: next[1] ?? null,
     skipped: [...queue, ...rest].filter((p) => isSkipped(p, skipped, today)),
     passed: plan.review.length + plan.missed.length > 0,
   };
@@ -70,11 +74,9 @@ export function homeView(plan: Plan, skipped: Skipped, today: string): HomeView 
 
 /** The groups of the All my steps page, in order. */
 export const GROUPS = {
-  review: "Did you already do these?",
-  missed: "You may have missed these",
+  check: "Check these",
   skipped: "Not now: steps you set aside",
   before: "Before you fly",
-  undated: "No date yet",
   week: "First week",
   month: "First month",
   later: "Later",
@@ -83,14 +85,17 @@ export const GROUPS = {
 } as const;
 export type GroupId = keyof typeof GROUPS;
 
-/** The time group of an open step. */
-export function groupOf(p: PlannedItem, arrival: string | null): GroupId {
+/**
+ * The time group of an open step. One that surely applies but has no date yet has no group of its
+ * own (null): stepGroups puts it in the group the reader is in now, so it isn't left until "Later".
+ */
+export function groupOf(p: PlannedItem, arrival: string | null): GroupId | null {
   const { phase, status, window: w } = p.item;
   if (phase === "whenever") return "conditional";
   // Steps that only might apply stay with their dates when they are near; the long and undated
   // ones (39 professional licenses, say) wait under "Only if it applies to you".
   if (status === "maybe" && (phase === "long_running" || phase === "unplaced")) return "conditional";
-  if (phase === "unplaced") return "undated";
+  if (phase === "unplaced") return null;
   if (phase === "before_arrival") return "before";
   // Opens before arrival and ends by arrival day ("Pack your medicine"): it can't wait for the first week.
   const opensBefore = arrival && w?.fromDate ? w.fromDate < arrival : (w?.fromDay ?? 0) < 0;
@@ -112,13 +117,17 @@ export interface StepGroup {
 export function stepGroups(plan: Plan, home: HomeView, arrival: string | null): StepGroup[] {
   const by = new Map<GroupId, PlannedItem[]>();
   const add = (id: GroupId, p: PlannedItem) => by.set(id, [...(by.get(id) ?? []), p]);
-  for (const p of plan.review) add("review", p);
-  for (const p of plan.missed) add("missed", p);
+  // Unanswered ones first, then those answered "no".
+  for (const p of [...plan.review, ...plan.missed]) add("check", p);
   for (const p of home.skipped) add("skipped", p);
   const open = [...plan.now, ...plan.groups.flatMap((g) => g.items)].filter((p) => !home.skipped.includes(p));
-  for (const p of open.sort((a, b) => byDeadline(a.item, b.item))) add(groupOf(p, arrival), p);
+  const heroGroup = home.hero ? groupOf(home.hero, arrival) : null;
+  const undatedIn = heroGroup && heroGroup !== "conditional" ? heroGroup : "later";
+  const dated = (p: PlannedItem) => groupOf(p, arrival) !== null;
+  open.sort((a, b) => byDeadline(a.item, b.item));
+  for (const p of [...open.filter(dated), ...open.filter((x) => !dated(x))]) add(groupOf(p, arrival) ?? undatedIn, p);
   for (const p of plan.done) add("done", p);
   const ids = (Object.keys(GROUPS) as GroupId[]).filter((id) => by.has(id));
-  const current = home.hero ? groupOf(home.hero, arrival) : ids[0];
+  const current = heroGroup ?? ids[0];
   return ids.map((id) => ({ id, items: by.get(id)!, current: id === current }));
 }

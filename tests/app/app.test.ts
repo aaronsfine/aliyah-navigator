@@ -199,7 +199,7 @@ describe("already here mode", () => {
   it("renders a calm question and never the word OVERDUE", () => {
     const state = { ...emptyState(), answers, finished: true, review: { banking_open_account: "no" as const } };
     const out = renderChecklist(repo, state, TODAY).value;
-    expect(out).toContain("Did you already do these?");
+    expect(out).toContain("Check these");
     expect(out).toContain("Did you do this?");
     expect(out).toContain("You may have missed this.");
     expect(out).toContain("What to do now:");

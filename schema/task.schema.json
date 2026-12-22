@@ -63,7 +63,7 @@
           "$ref": "common.schema.json#/definitions/localized",
           "description": "What could make someone miss a deadline, lose money or lose a right; shown near the top."
         },
-        "steps": { "type": "array", "minItems": 1, "maxItems": 6, "items": { "$ref": "common.schema.json#/definitions/localized" } },
+        "steps": { "type": "array", "minItems": 1, "maxItems": 10, "items": { "$ref": "common.schema.json#/definitions/localized" } },
         "where": { "$ref": "common.schema.json#/definitions/localized" },
         "bring": { "type": "array", "items": { "$ref": "common.schema.json#/definitions/localized" } }
       }
@@ -412,6 +412,10 @@
           "warning": {
             "$ref": "common.schema.json#/definitions/localized",
             "description": "With brief: the note in one plain sentence, shown near the top when the note applies, because missing it could cost a deadline, money or a right."
+          },
+          "step": {
+            "$ref": "common.schema.json#/definitions/localized",
+            "description": "With a brief: this note as one line in Do this, for the readers it applies to. Use it when the note changes what to do, what to bring or when."
           },
           "source_note": {
             "type": "boolean",

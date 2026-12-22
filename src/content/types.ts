@@ -196,7 +196,7 @@ export interface Task extends Verification {
   };
   cost?: Localized;
   /** source_note: about the sources (a disagreement, a gap); shown under "Source notes". */
-  notes_if?: { when: JsonLogicRule; text: Localized; source_note?: boolean; warning?: Localized }[];
+  notes_if?: { when: JsonLogicRule; text: Localized; source_note?: boolean; warning?: Localized; step?: Localized }[];
   /** The first rule that certainly holds sets the priority (e.g. optional when not drafted). */
   priority_if?: { when: JsonLogicRule; priority: "critical" | "important" | "optional" }[];
   /** Dates in the text that are meant to be in the past (see common.schema.json). */

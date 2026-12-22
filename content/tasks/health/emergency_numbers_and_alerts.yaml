@@ -22,10 +22,10 @@ brief:
   steps:
     - en: "Save these numbers: police 100, ambulance 101, fire and rescue 102."
     - en: "Save 104 for the Home Front Command, which guides the public in emergencies such as rocket fire and earthquakes. Save 106 for your city or regional council."
-    - en: "Install the Home Front Command's official app. It sends alerts for where you are, and it works in English."
+    - en: "Install the Home Front Command's official app. It sends alerts for where you are and the areas you choose. It works in English, Hebrew, Arabic and Russian."
     - en: "On an iPhone, turn off \"Offload Unused Apps\" in the App Store settings, so the alerts app isn't removed."
-    - en: "If someone at home is deaf or hard of hearing, save 052-7000-101. The ambulance service (Magen David Adom) takes texts and WhatsApp there."
-    - en: "Save *2994 for questions about your rights as an oleh (new immigrant). Save *3201 for emotional support, Sunday to Thursday, 4 to 9 pm. Both answer in English."
+    - en: "If someone at home is deaf or hard of hearing, save 052-7000-101. The ambulance service (Magen David Adom) takes texts and WhatsApp there. Give your full name, exact address and what happened."
+    - en: "Save *2994 (or 03-9733333) for questions about your rights as an oleh (new immigrant). Save *3201 for emotional support, Sunday to Thursday, 4 to 9 pm. Both answer in English and other languages."
   where: { en: "On your phone" }
   bring: []
 applies_if: { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
