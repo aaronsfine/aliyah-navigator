@@ -10,6 +10,7 @@ steps:
   - { en: "Translation rules are unclear (sources disagree, see the note), so check with the ministry before paying for translations." }
   - { en: "Apply online: through your personal area on the Ministry of Aliyah website, or, for the Ministry of Education, through its own online system on its students portal. If you are a public-sector candidate on the Ministry of Education route, your employer or HR department also sends a confirmation through a gov.il form." }
   - { en: "Ministry of Education route: if your request is rejected, you can appeal online within 45 days, with your reasons and documents. Missing documents must be supplied within 30 days; the decision is due within 90 days (it can be extended) and is final, after which only the Labor Court remains." }
+first_action: { en: "Check which ministry evaluates your degree." }
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }

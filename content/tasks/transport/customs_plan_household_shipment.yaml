@@ -15,6 +15,8 @@ steps:
   - en: "By sea, more than one full container counts as two shipments, unless both parts come on the same ship and are cleared together."
   - en: "If you load a container yourself, make a packing list by piece that matches the number of pieces loaded."
   - en: "Time your arrival: for a full container, be in Israel at least 3-4 days before its earliest possible arrival date; for a consolidated shipment, no later than 2 weeks after its earliest arrival date. Expect it at the end of the shipper's window."
+first_action: { en: "Ask several shipping companies for a price." }
+more_details: [7]
 # Simple view (docs/simple-view.md): the short version shown first. Only what the text above and the notes say.
 brief:
   title: { en: "Plan your lift (your shipment of household goods)" }

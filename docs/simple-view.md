@@ -62,6 +62,15 @@ Looked at with the family and single_adult personas at 390x844 (today: 9 Dec 202
   that applies but has no date yet has no group of its own: it is at the end of the open group, and
   says it has no date. After the groups come the closed lists "All the papers you need" and "Not on your list".
 
+- **First action** (owner, round 3): every step opens with a verb and at most 12 words, on the home card and
+  at the top of Do this. It is the first step's first sentence, or `first_action` when that isn't one. It says
+  only what the full text says. `npm run validate` fails without one (`src/content/first-action.ts`, with
+  the list of verbs; "Know" and "Understand" aren't on it).
+- **Do this has at most 6 lines** (owner, round 3), the ones that change most what to do, bring or when. The rest
+  are under the closed "More details", above "Why?": `more_details` lists them by number. The reader's own lines
+  (`notes_if[].step`) come first: `more_if_full` lists the general lines that make room for them. On a step
+  without a short version, the Important box at the top points to More details.
+
 ## The first 10 steps of the family persona
 
 All ten have a short version: `customs_plan_household_shipment`, `apply_for_aliyah`,

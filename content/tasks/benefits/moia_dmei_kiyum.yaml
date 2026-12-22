@@ -12,6 +12,7 @@ steps:
   - { en: "In your 7th month after aliyah, contact your personal absorption counselor at your local Ministry of Aliyah branch and ask to apply for dmei kiyum." }
   - { en: "Bring your Teudat Zehut and your Teudat Oleh. Single parents: the Teudat Oleh should list your children. If you own a car, bring Bituach Leumi's mobility-allowance approval." }
   - { en: "According to NBN, check in with your counselor every month while you receive it." }
+first_action: { en: "Ask your absorption counselor for dmei kiyum in month 7." }
 # Status: the sources speak of olim in their first year and do not say whether ezrach oleh and
 # katin chozer are covered; included and flagged (brief rule). Not working: Kol Zchut, NBN, booklet.
 # Age: below retirement age, measured when applying (month 7): docs/research/questions.md age

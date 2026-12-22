@@ -16,6 +16,8 @@ steps:
   - { en: "Check the guarantees. The landlord may ask for guarantors, a promissory note (shtar chov) or a security check. Guarantees that cost you money (a cash deposit, a bank guarantee or one from another provider) may not add up to more than the lower of 3 months' rent or the rent for one third of the lease period." }
   - { en: "Check the payments. You pay the rent, arnona, water, electricity, gas and heating, and the building's regular maintenance fee (vaad bayit). The landlord may not make you pay for the building's insurance, for buying or upgrading fixed systems in the apartment (unless you asked for the change), or the fee of a broker who worked for the landlord. You pay a broker only if you signed an agreement with that broker." }
   - { en: "Check the apartment before you move in. By law it must have drainage and sewage, electricity and lighting, drinking water, windows and doors (with a lockable front door), a toilet separated from the rest of the home, and no unreasonable risk to your safety or health. NBN also suggests testing the taps and drains, looking for damp in the ceiling corners, and walking through with the landlord to record defects on video. Write down the gas, electricity and water meter readings on the day you move in." }
+first_action: { en: "Check the lease against your rights before you sign." }
+more_details: [4]
 # Olim (the v1 statuses) who rent. The residential-lease rules apply to every residential lease within
 # the law's limits (see notes_if); the guide says olim usually rent at first.
 applies_if:

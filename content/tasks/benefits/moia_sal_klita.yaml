@@ -13,6 +13,7 @@ steps:
   - { en: "Open an Israeli bank account and give the details to the Ministry of Aliyah, ideally in your first days (see the tasks for the bank account and the Ministry of Aliyah file). Couples must open a joint account at a commercial bank, with both spouses present. Avoid changing the account in the first months." }
   - { en: "Over the next 6 months the rest is paid in monthly payments into your account. NBN says they are paid between the 1st and the 15th of each month; before holidays they may come about a week early." }
   - { en: "If a payment is missing or wrong, contact your local Ministry of Aliyah branch. When the 6 months end, ask whether you qualify for income support." }
+first_action: { en: "Give the Ministry of Aliyah your Israeli bank account details." }
 # All three v1 statuses are tied to the basket: first entry with an oleh visa or recognised as
 # oleh, including ezrach oleh and katin chozer who meet the rules (Ministry of Aliyah basket page;
 # Kol Zchut "sal klita"; NBN calculator). Not income-tested. The prior-stay condition is a note,

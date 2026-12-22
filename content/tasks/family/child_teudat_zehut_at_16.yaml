@@ -14,6 +14,7 @@ steps:
   - en: "A parent's consent is not needed for the card itself. It is needed only if your child's fingerprints are to be stored in the biometric database: then a parent comes and signs form MR39 with your child. Without storage, the fingerprints are kept only on the card's chip. (NBN says a parent always comes with a 16- or 17-year-old, and both if the parents are not married; the Population Authority's procedure and Kol Zchut don't require that.)"
   - en: "At the bureau your child fills in the application (form MR41) and form MR42; a first card cannot be requested at a self-service station. Their photo and fingerprints are taken there."
   - en: "The card is delivered to your registered address and handed over in person against the delivery code given at the bureau (the Population Authority says by Israel Post registered mail, or the nearest post office if no one is home). At delivery your child shows a parent's Teudat Zehut with the sefach that lists them. The card arrives activated."
+first_action: { en: "Book your child's appointment at a Population and Immigration Authority bureau." }
 applies_if:
   and:
     - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }

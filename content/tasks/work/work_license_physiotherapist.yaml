@@ -13,6 +13,7 @@ steps:
   - { en: "You can sit the exam before aliyah, as a tourist: sign the ministry's tourist affidavit and return it at least 30 days before the exam (Nefesh B'Nefesh says it must be signed before an Israeli lawyer). A pass taken this way counts for 3 years; if you don't have Israeli citizenship or residence by then, you must pass the exam again." }
   - { en: "If you fail, you can retake the exam at a later sitting. You can ask to see your exam within 14 days of getting the results notice. With a score of 50 to 59 you can then appeal, within 10 days of seeing it." }
   - { en: "After you pass, the ministry issues your physiotherapist certificate once you are an Israeli citizen or resident. Only certificate holders may use the title physiotherapist in Israel." }
+more_details: [7, 8]
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }

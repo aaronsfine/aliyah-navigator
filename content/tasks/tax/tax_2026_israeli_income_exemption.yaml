@@ -10,6 +10,7 @@ steps:
   - { en: "The amount you can get through the year is limited: NIS 300,000 a year if you are not registered as someone who must file a return, NIS 500,000 if you are (both reduced for the part of 2026 you were not resident). Claim anything above that in your annual return." }
   - { en: "If you don't claim during the year, or for whatever is left, claim the exemption in your annual tax return or in a refund request after the tax year ends. The part for income from a relative can only be claimed in the annual return." }
   - { en: "To use the in-year route you must pass a test of days spent in Israel in earlier years. If you don't, you can still claim in the annual return by showing that your center of life moved to Israel during the qualifying period." }
+first_action: { en: "Check that you qualify for the exemption." }
 # Who: "oleh" as defined in the 2026 law sec. 1 (incl. anyone entitled to an absorption basket,
 # so ezrach oleh; katin chozer unclear) who first became resident from 5.11.2025 (sec. 2(a))
 # up to 10.02.2027: the law's 31.12.2026 was extended under Basic Law: The Knesset s.38 (Tax

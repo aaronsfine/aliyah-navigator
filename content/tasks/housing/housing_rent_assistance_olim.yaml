@@ -13,6 +13,7 @@ steps:
   - { en: "NBN says it is not automatic if your marital status changed since aliyah, or you are married to an Israeli or a veteran oleh: then you open a file at a rent-assistance company to get an eligibility certificate (teudat zakaut). NBN says this costs NIS 30 in cash and can be paid up to 3 months back." }
   - { en: "If you are leaving an absorption center, send the confirmation that you left." }
   - { en: "To change the bank account, send the Ministry of Construction and Housing its form with proof of the new account. Couples need a joint account." }
+first_action: { en: "Check that the rent allowance arrives around your seventh month." }
 # Oleh, ezrach oleh and katin chozer with a Teudat Oleh who rent: Housing Ministry page (S10), Kol
 # Zchut, NBN. Not in public housing, sheltered housing or a hostel: housing_situation = renting.
 applies_if:

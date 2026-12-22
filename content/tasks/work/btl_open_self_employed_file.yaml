@@ -10,6 +10,7 @@ steps:
   - { en: "If not, report the start of your self-employment on form 6101, online or on paper at the branch near your home or business, or send Bituach Leumi a written notice. Bituach Leumi then sends you an advance-payment booklet." }
   - { en: "Bituach Leumi counts you as self-employed if you work in your business 20 or more hours a week on average, or earn more than NIS 6,885 a month, or work 12 or more hours a week and earn more than NIS 2,065 (2026 figures). Otherwise your income counts as non-work income." }
   - { en: "Self-employed people are not insured for unemployment benefit." }
+first_action: { en: "Check that you received an advance-payment booklet from Bituach Leumi." }
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }

@@ -180,6 +180,12 @@ export interface Task extends Verification {
   summary: Localized;
   steps: Localized[];
   /** Shown first when present; the full text then moves into the closed Why? section. */
+  /** "Do this: ..." when the first step's first sentence isn't a short action (src/content/first-action.ts). */
+  first_action?: Localized;
+  /** Lines of Do this (1 = the first; the brief's when there is one) shown under "More details". */
+  more_details?: number[];
+  /** Lines that move there, in this order, only when reader-specific lines don't fit in Do this. */
+  more_if_full?: number[];
   brief?: Brief;
   applies_if: JsonLogicRule;
   /** Date that ages in applies_if / notes_if are computed on. Default "arrival". */

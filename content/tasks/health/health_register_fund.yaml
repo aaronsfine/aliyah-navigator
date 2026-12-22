@@ -17,6 +17,7 @@ steps:
   - en: "After 90 days from aliyah you can no longer use the post office or the website: go to the Bituach Leumi branch near your home to register."
   - en: "Your first registration with a fund takes effect right away; the fixed dates that apply when people switch funds don't apply to you."
   - en: "Next, take your copy of the form (or the printed confirmation) to a branch of the fund to get your membership card."
+more_details: [6]
 # Under 18: children are registered with a parent (BTL children page; Kol Zchut registration
 # page; docs/research/questions.md age thresholds table: measured on arrival, the default age_on).
 applies_if: { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }

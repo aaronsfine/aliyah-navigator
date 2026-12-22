@@ -12,6 +12,7 @@ steps:
   - en: "Bring both Teudot Zehut and Israeli passports and the marriage certificate. You receive a new sefach showing the marriage."
   - en: "If you want to change your surname because of the marriage, doing so within 6 months of the wedding is free."
   - en: "If your spouse is not Israeli and wants status in Israel, that is a separate procedure for foreign spouses of Israeli citizens."
+first_action: { en: "Check your sefach to see if your marriage is already registered." }
 applies_if:
   and:
     # EO and KC are Israeli citizens already (Citizenship Law s.4(a)(2); NBN). Olim under the Law of

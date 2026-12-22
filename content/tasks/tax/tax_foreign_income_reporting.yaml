@@ -9,6 +9,7 @@ steps:
   - { en: "Know what changed: Amendment 272 to the Income Tax Ordinance removed, for anyone who first becomes resident from 1 January 2026, the 10-year exemption from filing a return on foreign income and from declaring foreign capital and assets. The tax exemption itself did not change." }
   - { en: "Check whether you must file a return. You do if, at any point in the year, you, your spouse or a minor child: hold a right in a foreign company that is not listed on a stock exchange; hold other foreign assets worth NIS 2,086,000 or more; or have foreign bank accounts totalling NIS 2,086,000 or more. Being a controlling shareholder, or moving NIS 500,000 or more abroad within 12 months, also means you must file. The assessing officer can also require you to file a return or a capital declaration." }
   - { en: "If you must file, file the annual return for each tax year by 30 April of the next year (31 May if you must file online as a self-employed person or keep double-entry books). A capital declaration is due on the date in the assessing officer's demand. For olim who became resident in 2026, the first affected year is tax year 2026, filed in 2027." }
+first_action: { en: "Check whether you must report your income and assets abroad." }
 # Who: first-time residents from 1.1.2026 (Amendment 272 sec. 12(a)) with foreign income or assets.
 # Ezrach oleh: included as a first-time resident on our reading of sec. 14(a); katin chozer unclear.
 applies_if:

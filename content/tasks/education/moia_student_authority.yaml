@@ -15,6 +15,7 @@ steps:
   - { en: "Do the required social-community service (shachak) for each year of funding." }
   - { en: "If you are liable for army service and study before enlisting, you need a deferral approval from the end of your first year of studies." }
   - { en: "If you stop studying, tell the Student Authority within 2 weeks. You may take a break of up to 2 academic years." }
+first_action: { en: "Open a preliminary Student Authority account, before aliyah if you can." }
 # Statuses: Kol Zchut (education S21) and NBN (S24): olim, children of olim, ezrach oleh, katin
 # chozer. Study plans: work_situation = student (questions.md). Ages: BA, mechina, practical
 # engineer or certificate before 27; MA or retraining before 30 (Kol Zchut S21, NBN S24, S25);

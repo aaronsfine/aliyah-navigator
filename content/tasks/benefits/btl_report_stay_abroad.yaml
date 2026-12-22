@@ -10,6 +10,7 @@ steps:
   - { en: "If you have a Bituach Leumi online account, NBN describes another way: send a message from the account under the insurance and collection topic. Give each traveler's name and ID number, your aliyah date, why you are going, your departure and planned return dates, and say that Israel remains your center of life." }
   - { en: "If you already pay contributions, keep paying while you are away. A standing order avoids missed payments: set one up at your bank (a direct debit form sent to your bank branch, or beneficiary code 28900 on your bank's website) or with a credit card on Bituach Leumi's payments website. A standing order does not pay off an existing debt; pay that separately." }
   - { en: "If you are moving your life abroad rather than staying temporarily, Bituach Leumi asks for its residency questionnaire for people living abroad instead of the report form." }
+first_action: { en: "Send Bituach Leumi form 6101 before you leave." }
 # Contributions are owed by residents aged 18 and over (guide p.71; NBN payments page). Measured
 # each day (today).
 age_on: today

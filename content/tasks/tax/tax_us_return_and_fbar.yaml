@@ -12,6 +12,8 @@ steps:
   - { en: "If you live outside the United States on April 15, you get an automatic 2-month extension to file, to June 15; attach a statement to your return saying why you qualify. Interest on unpaid tax still runs from April 15. For more time, file Form 4868 by June 15 (to October 15); you can then ask the IRS by letter for 2 more months (to December 15)." }
   - { en: "Ask a US tax professional about the foreign earned income exclusion and the foreign tax credit, which can reduce or remove US tax on income already taxed in Israel. You claim them only on a filed return, and you generally cannot use both on the same income. Other forms may apply too, for example Form 3520 for foreign trusts (which can include some foreign pension plans) and for large gifts from abroad." }
   - { en: "Keep records of each account on your FBAR (name on the account, number, bank name and address, type, highest value in the year) for 5 years from the FBAR's due date." }
+first_action: { en: "File a US tax return by April 15." }
+more_details: [4, 5]
 # Who: US citizens and US residents (green card holders), wherever they live (IRS; US Embassy);
 # FBAR: any US person, including minor children (31 CFR 1010.350; FinCEN). Rule uses the existing
 # optional us_person question ("US citizen or US tax resident"). Olim only, as in the other tasks.

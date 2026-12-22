@@ -9,6 +9,7 @@ steps:
   - { en: "Ask the employment coordinator at your local Ministry of Aliyah branch for a referral, and ask about help with living costs and travel during the course." }
   - { en: "For dentistry, you get a voucher for a theory or practical prep course at a recognized provider; you can also ask for it online in your personal area." }
   - { en: "You must be at least 17 when you apply and have been at least 15 when you received your status." }
+first_action: { en: "Get your licensing authority's confirmation that you may sit its exam." }
 # Age: 17+ when applying, 15+ when status was received (MoIA procedure 6.116 s.5.1, work S7).
 # Measured now (questions.md age thresholds table); the 15+ rule is in the text.
 age_on: today

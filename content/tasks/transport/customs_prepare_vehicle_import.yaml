@@ -14,6 +14,8 @@ steps:
   - en: "Make sure your title is clear. A leased car or disputed ownership delays the shipment, possibly with the whole container."
   - en: "The car can travel in the same container as your household goods but is cleared separately. Don't pack goods inside the car."
   - en: "Decide how to import: through a vehicle importer (costs more, less effort) or by yourself (you handle shipping, insurance, taxes and a lot of paperwork)."
+first_action: { en: "Check that your car's make and model are approved for import." }
+more_details: [7, 8]
 applies_if:
   and:
     - { "==": [{ var: car_plan }, import_car] }

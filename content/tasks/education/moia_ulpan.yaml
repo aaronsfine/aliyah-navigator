@@ -13,6 +13,7 @@ steps:
   - { en: "Choose a course: a morning ulpan usually runs 5 days a week for about 5 months, 420 to 450 hours; evening courses also exist (Kol Zchut and NBN: up to 10 months, 3 days a week)." }
   - { en: "Expect the ulpan to be near the address on your Teudat Zehut. A class opens only when enough students sign up; otherwise you are referred to an ulpan in another area." }
   - { en: "Take the final exam: passing it gives you seniority in government and public-sector jobs equal to the months you studied." }
+first_action: { en: "Get an ulpan referral from your local Ministry of Aliyah branch." }
 # Ministry of Aliyah ulpan page, Kol Zchut S3 and NBN S24: olim from age 17. The sources don't say on which date; age at aliyah is
 # our reading (docs/research/questions.md age table). Ezrach oleh and katin chozer are included
 # because the sources speak of "new olim" without saying whether they are covered (see notes).

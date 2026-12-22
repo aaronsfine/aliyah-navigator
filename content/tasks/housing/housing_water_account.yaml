@@ -11,6 +11,7 @@ steps:
   - { en: "Find out which body bills water where you live (the municipality or a water corporation) and fill out its new-tenant form." }
   - { en: "Send the form with the meter reading and your lease." }
   - { en: "Report the number of people living in the home to the water corporation, usually online, with proof that you live there (the corporation may ask for 3 months of proof). In most places the corporation takes the number from the population registry, so updating your address there may be enough; check your bill." }
+first_action: { en: "Read the water meter on the day you move in." }
 # The v1 statuses (not_covered selects nothing); applies to whoever moves into a home (NBN).
 applies_if:
   and:

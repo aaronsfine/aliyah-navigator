@@ -7,6 +7,7 @@ steps:
   - { en: "Check that you pay social security in the United States on the work or self-employment income in question. The exemption covers only that income." }
   - { en: "Apply at the Bituach Leumi branch in your area." }
   - { en: "Ask Bituach Leumi which form or procedure to use for this claim." }
+first_action: { en: "Apply for the exemption at the Bituach Leumi branch in your area." }
 # Who: a resident oleh from a country in Table 16-1 (currently only the US): National Insurance
 # Law sec. 350A. EO/KC coverage is not addressed in the sources, so they are included with a note.
 applies_if:

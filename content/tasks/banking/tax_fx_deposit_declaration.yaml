@@ -10,6 +10,7 @@ steps:
   - { en: "Put it into a foreign-currency fixed deposit of at least 3 months at an Israeli bank, within 90 days of transferring it to Israel." }
   - { en: "Within 14 days of first opening the deposit, give the bank form 2402, your declaration that you qualify." }
   - { en: "Don't use the deposit as a loan or as security for a loan to your relatives or to a company you control: the exemption is conditional on this." }
+first_action: { en: "Give the bank form 2402 within 14 days of opening the deposit." }
 # The order covers someone who became an Israeli resident for the first time, for 20 years.
 # oleh: covered. ezrach_oleh: covered on our reading (first-time resident); katin_chozer: unclear,
 # probably not (was a resident before). Both included with a note (docs/research/tax.md E7).

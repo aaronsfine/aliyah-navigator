@@ -10,6 +10,7 @@ steps:
   - { en: "Apply in time: the Nursing Administration does not examine requests made more than 10 years after you finished your studies or last worked as a nurse, and a file that lapses cannot be reopened. Your right to sit the exam is also limited in time." }
   - { en: "Open a file and upload your documents in the Ministry of Health professional-status portal (you can do this before aliyah), and also send certified copies." }
   - { en: "The Nursing Administration may ask you to take extra courses. After approval, take a short course on the Israeli health system (law, the health system, emergencies), then sit the government licensing exam. NBN says you must also work a full year full-time on a temporary license before the permanent one; the Ministry of Health circular sets no such condition." }
+first_action: { en: "Check that you meet the conditions of the temporary rule." }
 # Age: 18+ (Ministry of Health circular 251/2026, work S23). Measured now.
 age_on: today
 applies_if:

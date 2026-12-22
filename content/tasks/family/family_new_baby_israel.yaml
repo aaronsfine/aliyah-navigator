@@ -18,6 +18,8 @@ steps:
   - { en: "Get the birth certificate and the updated sefach. Kol Zchut says that once the name is registered, the parents' new sefachim and the baby's birth certificate are mailed to the address in the registry. NBN says you can also ask for them at your local Population and Immigration Authority bureau about 2 to 3 weeks after the birth, with both parents' Teudat Zehut and sefach and the temporary birth certificate, and suggests asking for an English birth certificate too." }
   - { en: "NBN says to register the baby with your health fund (kupat cholim) using the birth certificate, and that children are insured at no charge in their parents' health fund until 18." }
   - { en: "Kol Zchut suggests going to a Tipat Chalav (family health) station within about 2 weeks of the birth to open a file and have the baby checked for the first time, or sooner if the hospital tells you to or if breastfeeding is difficult." }
+first_action: { en: "Check whether you qualify for maternity pay before you stop working." }
+more_details: [4, 5]
 # Olim (the v1 statuses) are Israeli residents, and the birth grant is for a mother who is a
 # resident or the wife of a resident (law s.40(a)(1), BTL, Kol Zchut).
 # Owner decision 2026-12-13 (H3 #1): shown to those expecting a baby (expecting_baby).

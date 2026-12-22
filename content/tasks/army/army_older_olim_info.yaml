@@ -9,6 +9,7 @@ summary:
   en: "If you arrive aged 28 or over, you are not drafted. If you would like to serve, the IDF decides each request to volunteer individually."
 steps:
   - en: "If you want to ask about serving, contact the IDF's Meitav unit (phone 1111)."
+first_action: { en: "Call the IDF's Meitav unit (1111) if you want to serve." }
 applies_if:
   and:
     - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }

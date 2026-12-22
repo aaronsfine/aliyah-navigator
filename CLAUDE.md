@@ -215,7 +215,7 @@ npm run ui-personas      # build, open each personas/*.json checklist at 390x844
 - Simple view (`docs/simple-view.md`; it replaced the U1/U2 screens): `checklist` is the home with
   one next step (`renderHome`, `homeView` in `src/app/home.ts`), `#list` is All my steps
   (`renderChecklist`, titles and dates in `stepGroups`, only the next step's group open; passed steps are in "Check these", undated ones in the open group), `#step/<id>`
-  a step's page (`renderStep`: Do this, Where, Bring, By when, then closed Why? and Sources). Styles
+  a step's page (`renderStep`: Do this, Where, Bring, By when, then closed More details, Why? and Sources). Styles
   use only the tokens in `web/tokens.css`; controls are 44px touch targets (ui-smoke measures
   them). Inter is bundled (`@fontsource-variable/inter`), never loaded from another site.
 - Short versions: a task's optional `brief`, `notes_if[].warning` and `notes_if[].step` only shorten that
@@ -224,6 +224,9 @@ npm run ui-personas      # build, open each personas/*.json checklist at 390x844
   readers the note applies to). Never hide what could cost the reader a deadline, money or a
   right: warnings and date conflicts go at the top (`warningsOf`), and a step without a `brief` hides
   nothing. Changing a task's facts means checking its `brief` too (the validator compares only numbers).
+- Every step needs a first action (a verb, at most 12 words: the first step's first sentence, or
+  `first_action`), and Do this shows at most 6 lines (`more_details`, `more_if_full`; the rest go under
+  "More details"). The validator checks both (`src/content/first-action.ts`).
 - "Not now" (`state.skipped`) is never "done"; an urgent step is set aside for that day only.
 - "Whenever it applies" steps are always under "Only if it applies to you": never passed, overdue,
   urgent or done, and no Done button (`src/app/plan.ts`, `src/app/render.ts`).

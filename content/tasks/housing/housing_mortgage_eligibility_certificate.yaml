@@ -11,6 +11,7 @@ steps:
   - { en: "Go to a branch of a mortgage bank and ask for an oleh mortgage eligibility certificate. NBN names Mizrahi Tefahot, Leumi, Hapoalim, Discount, Jerusalem, First International and Mercantile." }
   - { en: "Bring your Teudat Oleh, the Teudat Zehut cards of everyone applying, confirmation of army service if you served, and your marriage certificate if you are a couple. Family members on the same Teudat Oleh who apply together are all listed on the certificate." }
   - { en: "You may take the loan at a different bank from the one that issued the certificate: that bank then asks for the certificate to be transferred to it." }
+first_action: { en: "Ask a mortgage bank for an oleh mortgage eligibility certificate." }
 # Kol Zchut "mortgage for olim", NBN mortgage page: olim holding a valid Teudat Oleh, without a
 # home. Ezrach oleh and katin chozer are not addressed by any source: included, with a note.
 applies_if:

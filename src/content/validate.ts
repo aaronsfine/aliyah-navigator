@@ -4,6 +4,7 @@
 
 import { pastDateProblems } from "./past-dates";
 import { briefProblems } from "./brief";
+import { firstActionProblems } from "./first-action";
 import { readerTodos } from "./reader-text";
 import { dateInPeriod } from "../engine/dates";
 import Ajv, { type ValidateFunction } from "ajv";
@@ -265,7 +266,8 @@ export function validateContent(bundle: ContentBundle, opts: VerificationOptions
         err("task", file, t.id, `timing.repeat "yearly" needs anchor fixed_date with a month_day date`);
       } else if (fd.month_day === "02-29") err("task", file, t.id, `timing.repeat "yearly" can't be on 29 February`);
     }
-    for (const m of briefProblems(t, documents.map((d) => d.data).filter((d) => t.documents.includes(d.id)))) err("task", file, t.id, m);
+    const docs = documents.map((d) => d.data).filter((d) => t.documents.includes(d.id));
+    for (const m of [...briefProblems(t, docs), ...firstActionProblems(t, docs)]) err("task", file, t.id, m);
     if (t.timing.birthday) {
       const q = qById.get(t.timing.birthday.question);
       if (!q) err("task", file, t.id, `timing.birthday.question refers to unknown question "${t.timing.birthday.question}"`);

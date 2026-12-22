@@ -14,6 +14,7 @@ steps:
   - en: "Apply online through the government's national-service application on gov.il and choose one or more recognized volunteer organizations. You can edit the form up to 5 times. The organizations then screen you and offer placements. You can also contact a recognized organization directly."
   - en: "Plan for at least one year of service. Most placements start at the beginning of September, but other start dates are possible."
   - en: "Sherut leumi is a choice: women who don't serve in the IDF are not required to do it instead."
+first_action: { en: "Check that you can volunteer for sherut leumi (national service)." }
 applies_if:
   and:
     - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }

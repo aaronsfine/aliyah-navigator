@@ -9,6 +9,7 @@ steps:
   - en: "Check whether your child is already listed in the registry (on your sefach). If so, you are done."
   - en: "Get your child's original birth certificate, authenticated (apostille), and a translation unless it is in Hebrew, English or Arabic. Also bring the hospital's confirmation of the birth."
   - en: "Both parents go to an Israeli mission abroad (before you move) or to a Population and Immigration Authority bureau in Israel, with both parents' passports or Teudot Zehut."
+first_action: { en: "Check whether your child is already listed on your sefach." }
 applies_if:
   and:
     # EO and KC are Israeli citizens (Citizenship Law s.4(a)(2); NBN). See notes_if for EO.

@@ -11,6 +11,8 @@ steps:
   - { en: "If you think an exam was graded wrongly, you can appeal to the Authority in writing within 30 days of the grades being published. The appeal fee is refunded if your grade rises to 60 or more." }
   - { en: "Once you have passed all four basic exams, register with the Authority as an intern, with an undertaking signed by a licensed trainer. The internship lasts 6 months for advisers and marketers and 9 months for portfolio managers, working with your trainer at least 30 hours a week on at least 4 days a week. As an intern you may work under the trainer's supervision but may not give advice, market investments or manage portfolios yourself." }
   - { en: "When the internship ends, apply to the Authority for the license. Include a declaration that you meet the conditions, your consent to a criminal record check, your trainer's confirmation that you finished the internship, a copy of a valid insurance policy, and proof that you paid the application fee." }
+first_action: { en: "Decide which license you need." }
+more_details: [5]
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }

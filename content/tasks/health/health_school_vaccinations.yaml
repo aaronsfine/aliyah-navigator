@@ -16,6 +16,8 @@ steps:
   - en: "If you object to a vaccine, write it in the health statement or tell the school health team in advance. Vaccines at school are given only with a parent's consent, but a parent does not have to be present."
   - en: "Up to and including grade 9, missed routine vaccines are given at school by the school health service, free. Ask the school nurse."
   - en: "From grade 10 until age 18, missed routine vaccines are given free at the vaccination clinics of the district health offices (lishkot briut). Book an appointment through the Ministry of Health's Kol HaBriut line, *5400."
+first_action: { en: "Give the school nurse your child's vaccination record from abroad." }
+more_details: [1]
 applies_if:
   and:
     - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }

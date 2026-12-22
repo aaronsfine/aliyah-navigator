@@ -12,6 +12,7 @@ steps:
   - en: "Only a permanent home can be registered (not a dormitory or a yeshiva). Parents change the address of children under 18."
   - en: "In some cases you must come in person or bring proof: a second address change within 12 months, a move to a small locality before local elections, to a kibbutz, moshav or communal settlement, or to Eilat, and a change of a child's address when the parents are not married."
   - en: "Each time you move later, report the new address within 30 days."
+more_details: [4]
 applies_if: { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
 priority: critical
 timing:

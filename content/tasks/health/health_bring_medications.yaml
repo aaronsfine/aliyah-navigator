@@ -10,6 +10,7 @@ steps:
   - en: "Bring a three-month supply of any medication you take regularly, or as much as your current health plan lets you get."
   - en: "Ask your doctor for a medical summary to give to your new family doctor in Israel."
   - en: "Don't pack cannabis or cannabis-based products or medication: they can't be brought into Israel, whatever the reason."
+first_action: { en: "Pack a three-month supply of your regular medicine." }
 # Simple view (docs/simple-view.md): the short version shown first. Only what the text above and the notes say.
 brief:
   title: { en: "Pack your medicine and a medical summary" }

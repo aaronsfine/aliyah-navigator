@@ -23,6 +23,8 @@ steps:
   - { en: "Check that you get at least the minimum wage. As of April 1, 2026, it is NIS 6,443.85 a month for a full-time job aged 18 and over, or NIS 35.40 an hour; part-time pay is checked in proportion. It is checked against your base pay, cost-of-living pay and any fixed supplement, not against seniority or family supplements, shift pay, bonuses, a 13th salary or travel and other expense refunds. You can't agree to less, even in a trial or training period." }
   - { en: "Pension: see the step \"Choose your pension fund within 60 days of starting a job\". Your payslip should show your employer's and your own pension contributions." }
   - { en: "Tax: give your employer form 101 within a week of starting or by your first payday, whichever comes first, with your Teudat Oleh for your oleh credit points (see \"Claim your oleh tax credit points from your employer (form 101)\"). Fill in a new one each January 1 and within a week of any change in your details. If you don't hand it in, or leave out the part on your other income, your employer must take tax at the top rate. If you have another job or income, see \"Coordinate your income tax if you have more than one job or income\"." }
+first_action: { en: "Check that you got a written notice of your job terms." }
+more_details: [2, 3, 4, 7, 8, 9]
 # Olim (the v1 statuses) who work as employees. The notice law covers jobs of more than 30 days
 # (s.9); the payslip duty covers every employer except a private person employing someone outside
 # their business (Wage Protection Law s.24(d)).

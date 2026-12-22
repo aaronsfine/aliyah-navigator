@@ -15,6 +15,8 @@ steps:
   - en: "The court calls you to meet a clarification investigator. Bring all your original documents. The investigator writes a recommendation for the judges. ITIM suggests asking the clerk to scan the originals and give them back to you."
   - en: "Then a rabbinical court judge goes over your file in a short hearing and gives a decision. Kol Zchut and ITIM suggest bringing your mother or maternal grandmother, so the judge can ask about their childhood and community."
   - en: "If the court refuses, you can appeal to the Great Rabbinical Court in Jerusalem within 30 days of the decision, with your reasons and any new documents (Kol Zchut)."
+first_action: { en: "Check whether your parents have an Israeli Rabbinate marriage certificate." }
+more_details: [6, 7]
 applies_if:
   # Owner decision 2026-12-13 (H3 #1): not married yet and planning to marry in Israel, as in
   # family_marry_in_israel. No question asks about religion.

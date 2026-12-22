@@ -9,6 +9,7 @@ summary: { en: "Your profession needs an Israeli license. The Ministry of Aliyah
 steps:
   - { en: "Find your profession on the Ministry of Aliyah and Integration's regulated-professions page (on gov.il, in Hebrew, English, Russian, French and Spanish)." }
   - { en: "Follow its page to the licensing body for your profession, and ask it which documents it needs and how to apply." }
+first_action: { en: "Find your profession on the Ministry of Aliyah's regulated-professions page." }
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }

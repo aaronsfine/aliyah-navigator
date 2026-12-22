@@ -15,7 +15,7 @@ steps:
   - en: "Before aliyah if you can, get an official record from the authority that issued your license (for example a US state DMV) showing when your full license was first issued. It proves how many years you held a full license. You don't need it if the license itself shows 5 years or more."
   - en: "Fill out the online license application, one for each license class (an application stays valid for 3 years). It replaced the paper green form (tofes yarok). Give your details, the license class and a medical self-declaration; a doctor's letter is needed only for questions you answer \"yes\". An SMS tells you the next step."
   - en: "Go to a photo station approved by the licensing authority (NBN names the Issta and Femi-Premium stations) for your photo, which is free. The Transport Regulations exempt you from the eye test if you held a full license for 5 years or more and are converting to class B, A, A1, A2 or 1; the Ministry of Transport's page describes a paid eye test at the station for everyone, so the station may still charge you for it. Everyone else has the eye test there."
-  - en: "Full license for 5 years or more right before aliyah, converting to class B, A, A1, A2 or 1: no tests."
+  - en: "Check which tests you need, by how long you held a full license right before aliyah. 5 years or more, converting to class B, A, A1, A2 or 1: no tests. 2 to 5 years: a practical test only. Less than 2 years: the theory test and the practical test."
   - en: "Full license for 2 to 5 years: a practical test only (a short control test, mivchan shlita, not the full driving test). Book it through a driving school or instructor and pay the test fee. You don't need driving lessons while your foreign license is valid. NBN says you can ignore the automatic SMS that invites you to the theory test."
   - en: "Full license for less than 2 years: you take the theory test and the practical test, and you count as a new driver. The theory test can be taken in Hebrew, Arabic, Russian, Amharic, English, French or Spanish."
   - en: "If you fail the practical test twice, you must also pass the theory test (Kol Zchut: and then the full driving test, like any learner)."
@@ -23,6 +23,8 @@ steps:
   - en: "If you take the control test in an automatic car, NBN says your license is limited to automatic cars."
   - en: "Book an appointment through GoVisit at a licensing office (Misrad HaRishui; see where below) and go in person with your original documents. You get a temporary license."
   - en: "Make sure your address is up to date with the Population and Immigration Authority, then pay the license fee: your temporary license is not valid until it is paid. The permanent license is mailed to your address in the Population Registry. NBN says the temporary license lasts 6 months and the card comes within 2-3 months."
+first_action: { en: "Get a record showing when your license was first issued." }
+more_details: [5, 6, 7, 8, 9]
 applies_if:
   and:
     - { "==": [{ var: has_foreign_license }, true] }

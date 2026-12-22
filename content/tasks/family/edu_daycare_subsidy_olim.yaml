@@ -11,6 +11,7 @@ steps:
   - en: "Your oleh status is taken from Bituach Leumi's data. If it is missing, attach your Teudat Oleh to the request."
   - en: "As olim you get grade 3 whatever your income; if the income test would give you a better grade, you can ask for it instead."
   - en: "Report any change (work, ulpan, family) within 30 days."
+first_action: { en: "Choose a recognized daycare with a Ministry of Labor symbol." }
 applies_if:
   and:
     # Kol Zchut (kz_daycare_olim): parents who are new olim. EO/KC: see notes_for_review.

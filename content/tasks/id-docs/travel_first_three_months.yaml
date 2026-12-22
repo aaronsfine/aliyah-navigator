@@ -8,6 +8,7 @@ steps:
   - en: "If you plan to leave Israel in your first 3 months, get an exit approval (ishur yetzia) for your foreign passport at a Population and Immigration Authority bureau, or have it approved by border control."
   - en: "The approval can be used again for later trips, until 110 days after your aliyah."
   - en: "After 3 months you must travel on an Israeli document: apply for a teudat maavar (see that task)."
+first_action: { en: "Get an exit approval before you travel on your foreign passport." }
 applies_if: { "==": [{ var: aliyah_basis }, oleh] }
 priority: optional
 timing:

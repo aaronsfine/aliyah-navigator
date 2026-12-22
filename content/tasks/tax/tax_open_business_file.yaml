@@ -9,6 +9,7 @@ steps:
   - { en: "Have ready a rental or purchase contract for your business premises, if you have premises. Married couples who live apart and apply separately also need form 4440 signed by a lawyer." }
   - { en: "Once approved, your VAT, income tax and (if needed) withholding files are opened automatically. Based on your answers, the Tax Authority passes your details to Bituach Leumi, which opens a self-employed file for you if one is needed." }
   - { en: "As an osek patur, report your previous year's turnover to VAT by 31 January every year." }
+first_action: { en: "Decide whether to register as osek patur or osek murshe." }
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }

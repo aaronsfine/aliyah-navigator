@@ -12,6 +12,7 @@ steps:
   - { en: "Copies can be certified in three ways: notarized abroad with an apostille, by an Israeli notary, or by an Israeli consulate. Ask your licensing board abroad to send your certificate of good standing directly to the Ministry of Health." }
   - { en: "No source we read says which documents need a Hebrew translation, so ask the Ministry of Health licensing division before you translate anything." }
   - { en: "For the permanent license the ministry needs an Israel Police certificate of your criminal record (or that you have none); if you don't send it, the licensing division asks the police itself." }
+more_details: [7, 8]
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }

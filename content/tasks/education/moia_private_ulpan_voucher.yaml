@@ -13,6 +13,7 @@ steps:
   - { en: "Register with the private ulpan, and pay only once you have a written confirmation that you are enrolled." }
   - { en: "Attend the course and keep your receipts: the reimbursement depends on your attendance and, under Kol Zchut's description, on the final exam." }
   - { en: "Send the receipt and the documents the ministry asks for to get your money back. Sources differ on how it is paid: Kol Zchut describes 3 payments (40%, 30% and 30%, linked to 60% and 80% attendance and the final exam; olim aged 60 and over may skip the exam), claimed within a year of finishing; Nefesh B'Nefesh describes 2 installments." }
+first_action: { en: "Ask your absorption counselor for an eligibility approval first." }
 # Kol Zchut S3, NBN S23: olim from 17, within 10 years of status (15 years for olim from Ethiopia,
 # Yemen and Bnei Menashe). Age at aliyah is our reading (questions.md age table).
 applies_if:

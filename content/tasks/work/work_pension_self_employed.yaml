@@ -10,6 +10,7 @@ steps:
   - { en: "Each tax year, pay in at least 4.45% of the part of your income up to half the national average wage, and 12.55% of the part between half and the full average wage. Nothing is required on income above the average wage." }
   - { en: "If you are also an employee, the amounts paid into a pension for you as an employee (your share and your employer's) are subtracted from what you must pay." }
   - { en: "Pay by 31 December of the tax year. Late payments don't count back toward your pension rights for that year." }
+first_action: { en: "Pay into a pension fund by 31 December." }
 # Age: 21+ at the end of the tax year (Economic Efficiency Law 2017-2018 ch. B ss.2-4, banking S6;
 # Kol Zchut S7). The upper limit (early-retirement age) and the 55+ rule are in the text only.
 age_on: { base: today, month_day: "12-31" }

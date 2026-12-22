@@ -14,6 +14,7 @@ steps:
   - { en: "Expect some delay: Nefesh B'Nefesh says the Hebrew hours often start only after the fall holidays, and the number of hours depends on the municipality and the size of the school. Some municipalities also run a city ulpan for children." }
   - { en: "When your child's eligibility for the hours ends, ask the school about follow-on programs (for example Yael, 6 weekly hours for grades 1 to 6 in groups of at least 5, for olim who arrived from 1 January 2019)." }
   - { en: "If the school doesn't sort it out, contact the Ministry of Education's Olim Pupils Division (073-3931543) or the ministry's public line (*6552)." }
+first_action: { en: "Ask the school whether your child is recorded as an oleh." }
 # Ages: compulsory education ages 3-17 (Compulsory Education Law ss.1, 11; Kol Zchut), counted by
 # 31 December of the school year (school year from 1 September: closest sourced reference, see
 # edu_register_children_school). Statuses: MoE olim circular 2025/26 (oleh and ezrach oleh pupils);

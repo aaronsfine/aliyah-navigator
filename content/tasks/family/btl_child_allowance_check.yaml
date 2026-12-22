@@ -9,6 +9,7 @@ steps:
   - en: "About 2 months after aliyah, check your bank account (or your Bituach Leumi personal area) for child allowance payments."
   - en: "If nothing has arrived, fill out form 5025 (personal child-allowance claim) and send it to the children's department at your nearest Bituach Leumi branch, or upload it through Bituach Leumi's online document service."
   - en: "Make sure the bank account Bituach Leumi has is in the mother's name or a joint account: when both parents live with the children, the allowance is paid to the mother."
+first_action: { en: "Check your bank account for child allowance 2 months after aliyah." }
 applies_if:
   and:
     # BTL pays olim child allowance from aliyah (btl_olim_children). EO/KC: see notes_for_review.

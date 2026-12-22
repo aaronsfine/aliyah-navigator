@@ -13,6 +13,7 @@ steps:
   - { en: "The exam is held twice a year and has two parts: a written theory exam (Nefesh B'Nefesh: multiple choice, about 4 hours) and a practical exam (diagnosis, a treatment plan and hands-on tasks, on patients or dental mannequins). You need 60% in each part, and you must pass the written part before the practical one. The written exam is in Hebrew, or in another language when enough candidates ask for it; Nefesh B'Nefesh says you can take it in English." }
   - { en: "If you fail a part, you can sit it again. After three failures in a row in the same part, you must first finish a recognized prep course with a score of at least 60. A prep-course score of 60 or more also counts as a protective grade for that part, as long as you score at least 50 in the exam. The Ministry of Aliyah helps pay for a prep course (see the prep-course task)." }
   - { en: "If you think you failed unfairly, you can appeal in writing to the Ministry of Health's director general within 30 days of the result." }
+more_details: [4, 8, 9]
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }

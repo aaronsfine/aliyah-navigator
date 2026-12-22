@@ -17,6 +17,7 @@ steps:
   - en: "Claim the Ministry of Aliyah grant at a Ministry of Aliyah branch once you serve. You qualify if, on the day you enlist (or start sherut leumi), less than 5 years have passed since your aliyah (10 years for olim from Ethiopia), and you have your own oleh certificate, or your parents are abroad and you serve, or you are an oleh, katin chozer or ezrach oleh recognized by the IDF as a lone soldier."
   - en: "Bring your Teudat Oleh, a bank-account confirmation, your lone-soldier approval and proof of regular service with your expected release date (renewed every six months)."
   - en: "The grant equals 100% of a private's basic pay (150% for olim from Ethiopia) and comes on top of the IDF's monthly lone-soldier grant. Renew your eligibility each year at the Ministry of Aliyah; it lasts until the end of your service. Sherut leumi volunteers are checked and paid automatically."
+first_action: { en: "Tell the recruitment office at your first interview you're a lone soldier." }
 applies_if:
   and:
     - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }

@@ -11,6 +11,7 @@ steps:
   - { en: "You may choose any fund and switch funds later. Your employer may not make its contributions depend on your picking a particular fund." }
   - { en: "Know when payments start: you are entitled after 6 months of work (the waiting period). If you already have pension insurance when you are hired, you are entitled from your first day; the order doesn't define that insurance, so don't assume a pension plan abroad counts. Your employer pays in after 3 months of work or at the end of the tax year, whichever comes first, back-dated to your first day." }
   - { en: "Check your payslip. Since 2017 the minimum is 6% from you and 6.5% from your employer for savings, plus at least 6% from your employer for severance (18.5% in total). They are calculated on your salary or on the national average wage, whichever is lower, unless your contract sets a higher base." }
+first_action: { en: "Tell your employer your pension fund in writing within 60 days." }
 # Ages: women from 20, men from 21, while employed (extension order 2011 s.4(a)(7), banking S2;
 # Kol Zchut S1). Measured now: see docs/research/questions.md, age thresholds table.
 age_on: today

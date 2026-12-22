@@ -7,6 +7,7 @@ steps:
   - { en: "Understand the choice: for one year from aliyah you would not be treated as an Israeli resident for income tax. That year still counts as part of your 10-year exemption on foreign income. Whether it helps you depends on your situation; we don't recommend either way." }
   - { en: "If you choose it, notify the Tax Authority within 90 days of your arrival, on the form the Tax Authority sets for this." }
   - { en: "Ask the Tax Authority for the form and how to submit it." }
+first_action: { en: "Decide within 90 days whether you want the acclimatization year." }
 # Who: a first-time resident or veteran returning resident (Income Tax Ordinance sec. 14(b)(1)).
 # Ezrach oleh: included on our reading; katin chozer: unclear (only as a veteran returning resident).
 applies_if:

@@ -12,6 +12,7 @@ steps:
   - { en: "If you became resident before January 1, 2026, you were also exempt for those 10 years from filing a return on your foreign income and from declaring your foreign assets. That exemption ends with the 10 years, and the general filing rules apply from then on (see the step on reporting foreign income and assets)." }
   - { en: "If you get a pension from abroad for work you did abroad, Israeli tax on it is capped at what you would have paid in the country that pays it had you stayed resident there. This rule does not end after 10 years." }
   - { en: "Before the end date, and before you sell foreign investments, withdraw from or move a pension or retirement account abroad, or set up a company or trust abroad, get advice from an accountant or tax adviser who knows both countries' rules." }
+first_action: { en: "Work out when your 10-year exemption ends." }
 # Who: a first-time resident or veteran returning resident (Income Tax Ordinance sec. 14(a)) with
 # foreign income or assets. Ezrach oleh: included on our reading (first-time resident); katin
 # chozer: only as a veteran returning resident (note below), as in tax_foreign_income_reporting.

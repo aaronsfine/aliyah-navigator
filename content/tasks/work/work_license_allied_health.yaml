@@ -8,6 +8,7 @@ category: work
 summary: { en: "Other paramedical professionals need a license from the Ministry of Health to work in Israel." }
 steps:
   - { en: "Ask the Ministry of Health how to open a licensing file for your profession, which documents to bring and what it costs." }
+first_action: { en: "Ask the Ministry of Health how to open a licensing file." }
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }

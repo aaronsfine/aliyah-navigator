@@ -61,7 +61,7 @@ export function task(id: string, over: TaskOver = {}): Task {
     title: label(id),
     category: "id-docs",
     summary: label("S"),
-    steps: [label("step")],
+    steps: [label("Check the synthetic step.")],
     applies_if: true,
     priority: "important",
     requires: [],

@@ -10,6 +10,7 @@ steps:
   - { en: "Fill out the application, the consent for a criminal-record check, and a fieldwork form for each placement." }
   - { en: "Prepare your ID with its addendum (or your passport with your visa), your oleh certificate, your diploma, your transcripts, proof of your fieldwork (places and hours; about 850 hours), your school's official curriculum and a CV. Copies must be notarized. English documents need no translation; other documents need a notarized Hebrew translation. If you have not lived in Israel for the past 7 years, add a criminal-record certificate from the country where you lived." }
   - { en: "Expect about 2 to 4 weeks for well-known universities and about 4 months for others." }
+first_action: { en: "Fill out the application to the Register of Social Workers." }
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }

@@ -7,6 +7,7 @@ steps:
   - { en: "After each tax year, file your annual income tax return by 30 April of the next year, or by 31 May if you must file online as a self-employed person or keep double-entry books. Nefesh B'Nefesh notes that you can get more time if a certified accountant represents you." }
   - { en: "Attach your Teudat Oleh to the return to claim your oleh tax credit points." }
   - { en: "Ask the Tax Authority or your accountant which annual return forms apply to you." }
+first_action: { en: "File your annual income tax return by 30 April." }
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }

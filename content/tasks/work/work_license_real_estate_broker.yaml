@@ -10,6 +10,7 @@ steps:
   - { en: "Sit the exam: it is written, multiple choice, and lasts 2 hours. It is in Hebrew, unless the registrar approves another language for you; for special reasons the registrar can let you take it orally. The exam is held at least twice a year. You pass with 60 out of 100." }
   - { en: "The registrar sends your result by registered mail within 30 days of the exam. If you failed, you can appeal in writing, with reasons, within 30 days of the date the result was sent, or sit the exam again. A pass is valid for 5 years: if you don't get the license within that time, you must take the exam again." }
   - { en: "After you pass, the registrar checks that you meet the conditions and issues the license, and lists you on the public register of licensed brokers. Pay the one-time license fee. From the next year on, pay the annual fee by March 31 to keep the license valid; if you pay late, you may not work as a broker until you pay it with interest." }
+first_action: { en: "Check that you meet the conditions for a broker's license." }
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }

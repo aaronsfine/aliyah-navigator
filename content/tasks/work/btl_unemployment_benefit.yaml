@@ -14,6 +14,8 @@ steps:
   - { en: "Also attach a letter from your employer, signed and stamped, giving the date and reason your work ended. If you resigned for a justified reason, attach proof of the reason. For unpaid leave of 30 days or more set by your employer, attach a letter giving the expected leave period and any vacation days you have left." }
   - { en: "Keep reporting to the bureau as it tells you: usually once a week, or once a month if you are 50 or over. Some claimants are offered a digital track instead, with online tasks in place of visits. Be ready to take suitable work or training the bureau offers. If you miss a visit because of illness, reserve duty or mourning, bring the proof at your next visit." }
   - { en: "If your benefit days run out and you still have no work, check whether Bituach Leumi income support (havtachat hachnasa) applies to you." }
+first_action: { en: "Register online with the Employment Service as soon as work ends." }
+more_details: [7]
 # Unemployment insurance covers residents (including temporary residents) who are employees, from
 # 18 until the maximum age, which is 67 for everyone born from May 1942 (law s.158, table A1 part B).
 # Benefit is normally from 20, with exceptions from 18 (law s.160; BTL; Kol Zchut). Measured each

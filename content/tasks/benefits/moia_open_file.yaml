@@ -11,6 +11,7 @@ steps:
   - { en: "Bring your Teudat Oleh or Teudat Zakaut, your Teudat Zehut, and the Note of Future Bank Account form that the bank stamped when you opened your account." }
   - { en: "At the meeting you get the dates of your absorption basket payments, information about ulpan and a referral, and information about local services." }
   - { en: "If your bank details change later, tell the Ministry of Aliyah straight away. Kol Zchut advises not changing your account in the first years." }
+first_action: { en: "Call *2994 to book an appointment at the Ministry of Aliyah." }
 # All three v1 statuses get a Teudat Oleh or Teudat Zakaut and open a file (NBN post-aliyah guide;
 # Kol Zchut "sal klita"; MoIA absorption basket booklet). The MoIA definitions page (Hebrew,
 # gov-il pass 1) defines all three as eligible for its assistance. not_covered selects nothing.

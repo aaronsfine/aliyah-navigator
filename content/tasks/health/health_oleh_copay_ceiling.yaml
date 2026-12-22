@@ -16,6 +16,7 @@ steps:
   - en: "Once your family's co-payments reach the ceiling in a calendar quarter (January to March, April to June, and so on), the fund should stop charging for these services until the quarter ends."
   - en: "Check the quarterly statement your fund sends: it shows what your family paid that quarter. If you were charged beyond the halved ceiling, ask your fund to correct it."
   - en: "At the pharmacy, check that you pay half the usual co-payment for medications from the health basket during your first 12 months after aliyah. If not, ask your fund."
+first_action: { en: "Show your health fund each family member's Teudat Oleh." }
 applies_if: { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
 priority: optional
 timing:

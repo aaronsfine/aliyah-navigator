@@ -16,6 +16,8 @@ steps:
   - en: "Your child gets an Israeli vaccination booklet (pinkas chisunim). Bring it to every visit; each vaccine is written in it."
   - en: "Follow-up visits are set by the station. Under the Ministry of Health's routine schedule, babies are vaccinated at birth and at 1, 2, 4, 6, 12, 18 and 24 months; later doses are given at school."
   - en: "Vaccination is not compulsory: it needs a parent's consent. The Ministry of Health strongly recommends following the routine schedule."
+first_action: { en: "Find a Tipat Chalav station near your home." }
+more_details: [6]
 applies_if:
   and:
     - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }

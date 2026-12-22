@@ -18,6 +18,7 @@ steps:
   - en: "Look up your case in the IDF's table for olim (the IDF recruitment site, mitgaisim.idf.il, page on the length of service for new immigrants). It goes by sex, age of arrival and family status, and family status counts on the day you enlist, not the day of aliyah: if you marry or have a child before you enlist, the answer can change."
   - en: "If you are thinking of a combat role or another role listed in the regulations, expect a condition of extra service: the IDF says olim in these roles sign on for 24 more months of regular service, and elite units may need longer."
   - en: "If anything is unclear (your age of arrival, your length of service), ask the IDF's Meitav unit (phone 1111) or Nefesh B'Nefesh's lone-soldier staff."
+first_action: { en: "Work out your age of arrival." }
 applies_if:
   and:
     - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }

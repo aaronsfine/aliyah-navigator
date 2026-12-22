@@ -14,13 +14,11 @@ brief:
   title: { en: "Collect your oleh (new immigrant) papers at the airport" }
   warning: { en: "Your temporary ID card is valid for 3 months (an older 2023 guide says 9). Apply for your permanent card, the biometric Teudat Zehut, before it runs out." }
   steps:
-    - en: "Go to the Ministry of Aliyah and Integration desk at the airport."
+    - en: "Go to the Ministry of Aliyah and Integration desk at the airport. Before you leave the airport, check that you have everything on this list."
     - en: "Collect your Teudat Oleh (תעודת עולה), the booklet that shows your oleh benefits. If your family came before you, a spouse who arrives later gets it at the local Ministry of Aliyah branch."
     - en: "Collect your temporary Teudat Zehut (תעודת זהות, Israeli ID card) and its sefach (address page). If you came with a group and didn't get one, book an appointment at a Population and Immigration Authority bureau. You also register for your biometric card there."
     - en: "Choose a health fund (kupat cholim, קופת חולים) on the registration form, and keep your copy. Take it to a branch of your fund later to finish joining. If you don't choose one now, you can register within 90 days of aliyah."
-    - en: "Collect the form for your future Israeli bank account."
-    - en: "Collect the first payment of your absorption basket (sal klita, סל קליטה: money for new immigrants), if you are eligible."
-    - en: "Before you leave the airport, check that you have everything."
+    - en: "Collect the form for your future Israeli bank account, and the first payment of your absorption basket (sal klita, סל קליטה: money for new immigrants), if you are eligible."
   where: { en: "The Ministry of Aliyah and Integration desk at the airport" }
   bring: []
 applies_if:

@@ -9,6 +9,7 @@ steps:
   - { en: "Check the conditions: age 20 or over, an income and assets test, and usually registering with the Employment Service (some people are exempt). Couples must both meet the conditions." }
   - { en: "Submit an income-support claim to Bituach Leumi at your nearest branch." }
   - { en: "Ask Bituach Leumi which claim form to use and how to submit it." }
+first_action: { en: "Check that you meet the conditions for income support." }
 # Status: BTL's olim page speaks of olim; whether ezrach oleh and katin chozer use the 12-month
 # olim rule is not stated. Included and flagged.
 # Age 20+, measured when claiming (month 12): Kol Zchut (bituach-leumi S25), single source;

@@ -11,6 +11,7 @@ steps:
   - en: "At the appointment your photo and two fingerprints are taken; you don't need to bring photos. Keeping your fingerprints in the database is your choice. You sign warning form MR42."
   - en: "The card is delivered to your registered address and handed over in person against the delivery code you are given at the bureau; keep the code and the password sheet. The Population Authority says Israel Post brings it as registered mail and, if no one is home, takes it to the nearest post office. The card arrives already activated. NBN's page also mentions collecting it at a bureau."
   - en: "The card is valid for 10 years."
+first_action: { en: "Book an appointment at a Population and Immigration Authority bureau." }
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }

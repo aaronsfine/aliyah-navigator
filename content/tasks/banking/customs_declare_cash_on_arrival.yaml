@@ -10,6 +10,7 @@ steps:
   - { en: "Traveling with family does not remove your own duty. If family members each carry part of money you own together, the parts count together." }
   - { en: "When you land, collect your bags and go through the red channel. Give the customs officer form 84, filled in completely. Don't use the green channel: going through it with this money counts as not declaring." }
   - { en: "You can get form 84 at the border crossing, and it is available in English. If you are not sure whether you need to declare, ask the customs staff there." }
+first_action: { en: "Add up the cash and checks you will carry." }
 # Simple view (docs/simple-view.md): the short version shown first. Only what the text above and the notes say.
 brief:
   title: { en: "Declare cash and checks if you bring NIS 50,000 or more" }

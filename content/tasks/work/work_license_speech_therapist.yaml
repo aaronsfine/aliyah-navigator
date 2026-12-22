@@ -14,6 +14,7 @@ steps:
   - { en: "If you studied only speech-language (not hearing), add a letter of explanation to your exam application saying so; your transcripts should show it. The application form has no place to choose." }
   - { en: "Send your documents and the health-professions questionnaire to the Ministry of Health licensing division by registered mail. Give an Israeli address and phone number (a friend's or relative's is fine). Ask your licensing board abroad to send your good-standing letter directly to the ministry." }
   - { en: "Copies must be verified: an apostille on a notarized copy, an Israeli notary, or a verified copy at an Israeli consulate. Send the verified copy and a plain photocopy, and keep your originals. Documents the issuing body sends straight to the ministry need no verification." }
+more_details: [5, 6, 7]
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }

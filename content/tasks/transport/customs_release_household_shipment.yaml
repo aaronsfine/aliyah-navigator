@@ -20,6 +20,8 @@ steps:
   - en: "Release a sea or air shipment yourself or through a customs agent who holds a valid power of attorney from you. NBN's shipping guide suggests letting the shipper's Israeli customs clearer handle it, with your paperwork ready before the container arrives."
   - en: "Postal package: when the post office tells you it has arrived, email the customs exemption request form with copies of your Teudat Oleh and your Teudat Zehut with its sefach to the customs address NBN gives. Collect the package after customs confirms, about a week later. This works only once your customs file is open."
   - en: "Courier (UPS, FedEx, DHL): before sending, ask the courier whether you can clear the package yourself with your oleh benefit; you may need to go to Ben Gurion Airport. If the courier pays the tax for you, you usually can't get it back."
+first_action: { en: "Check what counts as a shipment: you get at most 3." }
+more_details: [2, 3, 5, 6, 7, 11]
 applies_if:
   and:
     - { "==": [{ var: shipping }, household_goods] }

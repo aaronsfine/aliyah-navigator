@@ -158,8 +158,8 @@ details.source-notes .notes, details.source-notes .calm-note { font-size: 0.95re
 .part .steps { margin: 0; padding-left: 1.4rem; font-size: 1.08rem; }
 .part .steps li { margin-bottom: var(--space-3); }
 .details .main-buttons { margin: var(--space-5) 0; }
-details.why, details.step-sources { border-top: 1px solid var(--divider); margin: 0; }
-details.why > summary, details.step-sources > summary { min-height: 3.25rem; font-weight: 600; display: list-item; padding: var(--space-3) 0; }
+details.more, details.why, details.step-sources { border-top: 1px solid var(--divider); margin: 0; }
+details.more > summary, details.why > summary, details.step-sources > summary { min-height: 3.25rem; font-weight: 600; display: list-item; padding: var(--space-3) 0; }
 .more-body { padding-bottom: var(--space-4); }
 .more-body h3 { margin: var(--space-4) 0 var(--space-1); }
 .more-body > h3:first-child { margin-top: 0; }

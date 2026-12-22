@@ -304,7 +304,7 @@ async function flow(vp: { width: number; height: number }): Promise<void> {
   await page.waitForSelector(".step-view");
   check(new URL(page.url()).hash === "#step/travel_first_three_months", "a row opens the step's own page");
   const heads = await page.locator(".details h2, .details > details > summary").allTextContents();
-  check(/^Do this,Where,(Bring,)?By when,(Costs, limits and exceptions,)?Why\?,Sources$/.test(heads.join(",")), `a step's page is in the fixed order (${heads.join(", ")})`);
+  check(/^Do this,Where,(Bring,)?By when,(Costs, limits and exceptions,)?(More details,)?Why\?,Sources$/.test(heads.join(",")), `a step's page is in the fixed order (${heads.join(", ")})`);
   check(/Sources differ on the date/.test(await page.locator(".warn").innerText()), "a disagreement about the date is said at the top");
   const sources = page.locator("details.step-sources");
   check((await page.locator("details.why[open], details.step-sources[open]").count()) === 0, "Why? and Sources start closed");

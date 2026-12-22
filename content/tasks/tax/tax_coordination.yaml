@@ -16,6 +16,8 @@ steps:
   - { en: "Do it again if anything changes during the year, such as a new job or a change in pay. If too much tax was taken, the employer corrects it in your next salary once you bring the new approval. After the year ends you can no longer coordinate it, but you can ask for a refund for up to 6 years back." }
   - { en: "An approval is for one tax year. The Tax Authority often extends it automatically into the next year: check in January in your personal area whether yours was extended (a letter appears there), and if not, do a new one." }
   - { en: "Bituach Leumi contributions are coordinated separately, on Bituach Leumi's website: the Tax Authority's coordination does not update them." }
+first_action: { en: "Check whether you need tax coordination (tiyum mas)." }
+more_details: [7]
 # Olim (the v1 statuses) who are employees with more than one job or income in a year (owner decision
 # 2026-12-13, H2 #1: multiple_income_sources), under "Whenever it applies".
 applies_if:

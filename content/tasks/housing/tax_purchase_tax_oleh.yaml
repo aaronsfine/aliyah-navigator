@@ -11,6 +11,7 @@ steps:
   - { en: "Attach an extract from the population registry that shows your entry details as an oleh." }
   - { en: "If you buy with your spouse and only one of you is an oleh, the whole purchase counts as bought by the oleh: attach your marriage certificate." }
   - { en: "If you buy with a partner you are not married to and you marry within 12 months, you can ask for a refund." }
+first_action: { en: "File form 2973 when you report the purchase." }
 # Purchase Tax Regulations regs. 12(a), 12A(a): an oleh is someone who entered after 28.2.1963
 # with an oleh visa or certificate, or an A/1 visa (Kol Zchut agrees). Ezrach oleh and katin
 # chozer: not addressed by any source and excluded on the text (tax.md E6): included with a note.

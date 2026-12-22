@@ -12,6 +12,7 @@ steps:
   - en: "You may choose a teudat maavar instead of a passport."
   - en: "Book an appointment with the Population and Immigration Authority (GoVisit). Each person attends in person; pay the fee with an Israeli credit card."
   - en: "An ordinary passport is valid for 10 years; for children under 16 it is valid for 5 years."
+first_action: { en: "Check how long you were in Israel since your aliyah." }
 applies_if: { "==": [{ var: aliyah_basis }, oleh] }
 priority: optional
 timing:

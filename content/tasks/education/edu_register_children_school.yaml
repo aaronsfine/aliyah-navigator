@@ -14,6 +14,7 @@ steps:
   - { en: "Choose the stream (state or state-religious). Placement follows the authority's registration zones, with priority to the nearest school; you can ask the authority to change the placement." }
   - { en: "One parent registering is enough: the other parent is then exempt." }
   - { en: "Your child will normally be placed in the class for their age. Only pupils entering grade 11 or 12 may ask for an exception, together with the school." }
+first_action: { en: "Register your child within 30 days of aliyah." }
 # Ages: Compulsory Education Law s.1 (child 3-13, youth 14-17 at the start of the school year)
 # and s.11 (an age counts if reached before 31 December of the school year); Kol Zchut S1, S2
 # (birth-year cohorts). The school year is taken as starting 1 September: the notes do not state

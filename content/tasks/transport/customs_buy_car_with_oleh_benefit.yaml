@@ -14,6 +14,8 @@ steps:
   - en: "The dealer keeps your original foreign license, so keep a copy."
   - en: "Only you and your spouse may drive the car. A child living at the same address can get permission from customs to drive it, valid for one year and renewable: apply at a customs office with a written request, the child's license and Teudat Zehut, your own written request and the car's license."
   - en: "You may sell the car only after 4 years of use in Israel; if you are abroad for more than 12 months in those 4 years, the missing time must be made up. Selling earlier to someone without the benefit is possible only 1 year after release and after paying the rest of the tax (the Tax Authority's online form or email). Selling to another oleh with the benefit starts a new 4-year period for them; go to a customs office together."
+first_action: { en: "Check that your foreign driving license qualifies you for the benefit." }
+more_details: [5]
 applies_if:
   and:
     - { "==": [{ var: car_plan }, buy_new_in_israel] }

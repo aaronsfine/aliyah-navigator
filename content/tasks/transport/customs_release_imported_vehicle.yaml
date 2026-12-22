@@ -14,6 +14,7 @@ steps:
   - en: "After release, the Ministry of Transport's personal-import division invites you to a standardization check, which compares the car with its documents and with Israeli standards. The invitation should come within 2 weeks, but the check can take up to 2 months. It is done only in Haifa and Holon."
   - en: "Bring to the check: the invitation letter, your Teudat Zehut, your driving license, the temporary vehicle registration, the customs release letter and a bank-stamped receipt for the check fee."
   - en: "Only you and your spouse may drive the car. You may sell it only after 4 years of use in Israel; if you are abroad for more than 12 months in those 4 years, the missing time must be made up. Selling earlier to someone without the benefit is possible only 1 year after release and after paying the rest of the tax. Selling to another oleh with the benefit starts a new 4-year period for them."
+first_action: { en: "Get a service letter from the manufacturer's official importer in Israel." }
 applies_if:
   and:
     - { "==": [{ var: car_plan }, import_car] }

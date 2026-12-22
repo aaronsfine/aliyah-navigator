@@ -8,6 +8,7 @@ steps:
   - { en: "Ask each school or employer you taught for abroad for an official employment certificate, original or a certified copy: on its letterhead, dated, signed by the school principal (or someone else allowed to sign) and stamped, with your name and ID number, your exact start and end dates, your position size or weekly hours, and a description of your job." }
   - { en: "Have the certificates translated into Hebrew: the Ministry of Education accepts them only in Hebrew." }
   - { en: "Send the request through the Ministry of Education's online system. You can send it even before you start teaching. Your district counselor for immigrant teachers can show you how." }
+first_action: { en: "Ask each school abroad for an official employment certificate." }
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }

@@ -11,6 +11,7 @@ steps:
   - { en: "For a license you need 3 years of registration and 36 months of experience (internship). Up to 2 years of experience abroad can count, but at least 1 full year must be in Israel (with one exception, in the next step). (An older NBN page says experience abroad counts only if you apply within a year of aliyah; the registrar's procedure has no such limit.)" }
   - { en: "Since a 2026 change to the regulations, if you worked at least 5 years abroad in structural engineering or architecture before aliyah, the registrar can shorten the time you must stay registered before a license to as little as 6 months. This is for olim who apply for the internship within 10 years of getting their oleh certificate (or certificate of eligibility as an oleh)." }
   - { en: "Structural civil engineering, architecture, landscape architecture and chemical engineering also need a licensing exam." }
+first_action: { en: "Send your registration documents to the Registrar of Engineers and Architects." }
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }

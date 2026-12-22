@@ -14,6 +14,7 @@ steps:
   - { en: "Before a medical committee, you can get free advice and preparation at Bituach Leumi's Yad Mechavenet centers." }
   - { en: "If you have trouble walking, ask about a disabled parking card from the Ministry of Transport. Bituach Leumi sends some benefit recipients a text message with a link to register their vehicle, and the card then follows by mail. Others apply to the Ministry of Transport online through the government's national login, or by mail, with recent medical documents (from the last 3 months, from a specialist, in Hebrew or English) and the numbers of up to two vehicles." }
   - { en: "For an overview in Hebrew, Kol Zchut has pages on the special services allowance and disability pension for olim, on the general disability pension and on the disabled parking card." }
+first_action: { en: "Check which Bituach Leumi disability benefits you can claim." }
 # Disability insurance covers residents aged 18 up to retirement age (law s.195; BTL; Kol
 # Zchut). The olim special allowance is for ages 18 to retirement age (BTL; Kol Zchut). The rule
 # uses 67, the men's retirement age; for women it is 62 to 65 by birth date (BTL; Kol Zchut).

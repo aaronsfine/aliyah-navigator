@@ -13,6 +13,8 @@ steps:
   - { en: "Ask the bank to stamp your Note of Future Bank Account and keep it for your Ministry of Aliyah appointment." }
   - { en: "If you already have an Israeli account, update it with your ID number and your Teudat Oleh or Teudat Zakaut instead of opening a new one." }
   - { en: "Ask about the bank's olim package and its fixed-price fee tracks before you sign." }
+more_details: [7]
+more_if_full: [2, 3, 4, 6]
 # Simple view (docs/simple-view.md): the short version shown first. Only what the text above and the notes say.
 brief:
   title: { en: "Open an Israeli bank account" }

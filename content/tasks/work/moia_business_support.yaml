@@ -12,6 +12,7 @@ steps:
   - { en: "If you already run a business, ask for counseling to strengthen and grow it." }
   - { en: "Ask about courses and workshops on opening, running and financing a business in Israel, and about loans on special terms for olim businesses." }
   - { en: "Registering your business with VAT, income tax and Bituach Leumi is a separate step; see the steps about opening a business file." }
+first_action: { en: "Ask a Maalot business center whether the help is still given." }
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }

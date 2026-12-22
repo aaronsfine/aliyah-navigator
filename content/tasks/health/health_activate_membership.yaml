@@ -11,6 +11,7 @@ steps:
   - en: "Complete joining there. You get a magnetic membership card, one for each family member."
   - en: "While you are there you can also sign up for the fund's supplementary insurance (shaban) and long-term-care insurance, if you want them."
   - en: "Choose a family doctor: online, in the fund's app, by phone or at the clinic."
+first_action: { en: "Go to a branch of your health fund with your form." }
 applies_if: { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
 priority: important
 timing:

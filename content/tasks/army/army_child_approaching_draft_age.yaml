@@ -13,6 +13,7 @@ steps:
   - en: "Anyone who is an Israeli citizen or resident at 18 can be called up for regular service within 24 months of turning 18. NBN says olim who arrived at 17 or younger serve 32 months, whatever their family status."
   - en: "From 17, with the written consent of a parent, a young person can ask to enlist early."
   - en: "When the first IDF notice (tzav rishon) comes, the preparation is the same as for adult olim: the medical questionnaire, the personal area on the IDF recruitment site (mitgaisim.idf.il) and the documents to bring. See the IDF's guide to preparing for the tzav rishon."
+first_action: { en: "Prepare your child for the first IDF notice (tzav rishon)." }
 applies_if:
   and:
     - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }

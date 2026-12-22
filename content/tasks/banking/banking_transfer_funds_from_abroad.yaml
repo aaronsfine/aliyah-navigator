@@ -10,6 +10,7 @@ steps:
   - { en: "Gather papers that show where the money comes from. Banks may ask for tax returns, bank statements, or a letter from a lawyer or accountant confirming the source and that foreign tax was paid. Money from selling property usually needs a lawyer's letter." }
   - { en: "Expect your Israeli bank to ask about your occupation, the source of the money and what the account is for. If you don't give the information, the bank can refuse the transaction or send the money back." }
   - { en: "If you use a currency transfer company instead of a bank, check that it is licensed." }
+first_action: { en: "Make sure your bank abroad lets you send international transfers." }
 # Simple view (docs/simple-view.md): the short version shown first. Only what the text above and the notes say.
 brief:
   title: { en: "Gather papers that show where your money comes from" }

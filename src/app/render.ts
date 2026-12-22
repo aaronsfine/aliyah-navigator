@@ -3,6 +3,7 @@
 
 import { MAX_AGE_YEARS } from "../content/answers";
 import { ARRIVAL_QUESTION_ID } from "../content/constants";
+import { doThis, firstAction } from "../content/first-action";
 import { referencedQuestionIds, ruleVars } from "../content/jsonlogic-check";
 import type { ContentDocument, Question, Task } from "../content/types";
 import { buildChecklist, describeAnswer, type Checklist, type ChecklistItem, type Phase } from "../engine";
@@ -381,7 +382,7 @@ const SOURCES_DIFFER = "Sources differ on the date for this step. Check it with 
 
 /** A step that has no short version yet says so, and hides nothing: its notes, cost and summary stay open. */
 function beforeYouStart(i: ChecklistItem): boolean {
-  return !i.task.brief && (i.notes.some((n) => !n.sourceNote) || Boolean(i.task.cost));
+  return !i.task.brief && (Boolean(i.task.more_details) || i.notes.some((n) => !n.sourceNote) || Boolean(i.task.cost));
 }
 
 /**
@@ -400,7 +401,7 @@ export function warningsOf(p: PlannedItem, where: "home" | "step"): string[] {
     beforeYouStart(i)
       ? where === "home"
         ? "Open this step before you act. It has details that can change what you pay, your dates or your rights."
-        : "Read “Costs, limits and exceptions” below too. It can change what you pay, your dates or your rights."
+        : `Read “Costs, limits and exceptions”${i.task.more_details ? " and “More details”" : ""} below too. ${i.task.more_details ? "They" : "It"} can change what you pay, your dates or your rights.`
       : null,
   ].filter((x): x is string => x !== null);
 }
@@ -477,6 +478,7 @@ function stepDetails(p: PlannedItem, ctx: Ctx): Html {
   const estimate = timingText(i).estimated ? html`<p>${i.dateEstimate!.en}</p>` : null;
   const notes = plainNotes.length ? html`<ul class="notes">${plainNotes.map(noteLine)}</ul>` : null;
   const cost = t.cost ? html`<h3>Cost</h3><p>${t.cost.en}</p>` : null;
+  const { main, more } = doThis(t, b ? noteSteps(i) : []);
   const steps = html`<ol class="steps">${t.steps.map((s) => html`<li>${s.en}</li>`)}</ol>`;
   return html`<article class="item details${isDone(p) ? " done" : ""}" id="item-${t.id}">
     <h1 tabindex="-1">${shortTitle(t)}</h1>
@@ -485,7 +487,8 @@ function stepDetails(p: PlannedItem, ctx: Ctx): Html {
     ${warningBox(warningsOf(p, "step"))}
     ${reviewBox(p, ctx.today)}
     <section class="part part-do"><h2>Do this</h2>
-      ${b ? html`<ol class="steps">${[...b.steps.map((s) => s.en), ...noteSteps(i)].map((s) => html`<li>${s}</li>`)}</ol>` : steps}</section>
+      ${!b && t.first_action ? html`<p class="do-first"><strong>${t.first_action.en}</strong></p>` : null}
+      <ol class="steps">${main.map((s) => html`<li>${s}</li>`)}</ol></section>
     <section class="part part-where"><h2>Where</h2><p>${whereText(t)}</p></section>
     ${bringsAnything(t, ctx)
       ? html`<section class="part part-bring"><h2>Bring</h2>
@@ -500,6 +503,10 @@ function stepDetails(p: PlannedItem, ctx: Ctx): Html {
       ? null
       : html`<section class="part part-before"><h2>Costs, limits and exceptions</h2><p class="summary">${t.summary.en}</p>${notes}${cost}${currentAmounts(t)}</section>`}
     ${stepButtons(p, ctx)}
+    ${more.length
+      ? html`<details class="more"><summary>More details</summary>
+      <div class="more-body"><ul class="steps">${more.map((s) => html`<li>${s}</li>`)}</ul></div></details>`
+      : null}
     <details class="why"><summary>Why?</summary>
       <div class="more-body"><h3>Why this is on your list</h3>${whyLines(i, ctx)}
       ${b
@@ -597,15 +604,6 @@ export const EXAMPLE_BANNER = html`<aside class="example-banner no-print" aria-l
   <p class="buttons"><button type="button" class="primary" data-action="example-take">Take a number</button>
   <button type="button" data-action="example-leave">Back to the start</button></p>
 </aside>`;
-
-/** A step's first action in one line: the first sentence of its first step. "How to do this step" has the rest. */
-export function firstAction(t: Task): string {
-  const s = (t.brief ?? t).steps[0]?.en ?? "";
-  // "Check that you qualify: <a long list of conditions>": the action is what comes before the colon.
-  const lead = /^(?:Check|Know|Work out|Understand)\b[^:.]*(?=:)/.exec(s)?.[0];
-  if (lead) return `${lead}.`;
-  return /^.*?[.!?](?=\s+["“]?[A-Z])/.exec(s)?.[0] ?? s;
-}
 
 /** "Then: Apply for aliyah (by 30 Jan 2027)": the step after this one, in one quiet line. */
 function thenLine(p: PlannedItem | null): Html | null {

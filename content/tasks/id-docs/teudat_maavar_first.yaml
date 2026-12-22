@@ -11,6 +11,7 @@ steps:
   - en: "Bring your Teudat Zehut. Your foreign passport or Teudat Oleh can be shown to set how your name is spelled in Latin letters. For a child under 18, the child and the parents attend; if the parents are not married to each other, both must consent, in person or through a lawyer's confirmation. Bring the parent's Teudat Zehut that lists the child, and the child's own if they are over 16."
   - en: "The document is sent through the HFD delivery company within 6 weeks, with text-message updates. NBN says it goes to a pickup point near your registered address."
   - en: "It is valid for 5 years and cannot be extended; after that you need a new document. Before you travel, get any visa your destination requires."
+first_action: { en: "Book an appointment 3 months after your aliyah." }
 applies_if: { "==": [{ var: aliyah_basis }, oleh] }
 priority: important
 timing:

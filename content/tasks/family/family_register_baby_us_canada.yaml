@@ -17,6 +17,8 @@ steps:
   - { en: "US citizens: bring the Israeli birth certificate (original and three copies), the payment confirmations, a 2 x 2 inch (5 x 5 cm) photo of the baby, your marriage certificate and any earlier divorce or death certificates, the US parent's passport (with three copies), the other parent's passport or photo ID, the baby's Israeli passport if one was issued, a signed statement that the baby has no Social Security number, and your proof of time in the United States. Bring an English translation of any document not in English." }
   - { en: "Canadian citizens: check whether your baby is Canadian. A child born outside Canada is generally a citizen if a parent was a Canadian citizen at the birth. If that parent was also born outside Canada and is Canadian by descent, a child born on or after December 15, 2025 is a citizen only if that parent spent at least 1,095 days in Canada before the birth." }
   - { en: "Canadian citizens: apply to IRCC for a citizenship certificate for the baby, online or on paper. Include documents for every generation your claim rests on (for example your own Canadian birth or citizenship certificate and the baby's birth certificate), issued by the original authority. Then use the certificate to apply for the baby's Canadian passport." }
+first_action: { en: "Get the baby's Israeli birth certificate first." }
+more_details: [3, 7]
 # Owner decision 2026-12-13 (H3 #1): US or Canadian citizens (other_citizenships, or us_person for
 # the US) who are expecting a baby.
 applies_if:

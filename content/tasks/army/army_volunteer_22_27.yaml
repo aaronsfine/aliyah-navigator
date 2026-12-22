@@ -11,6 +11,7 @@ summary:
 steps:
   - en: "Volunteer service is at least 18 months, according to the IDF. NBN says 18 months in a non-combat role and 24 months in a combat role."
   - en: "To volunteer, contact the IDF's overseas recruitment unit (Meitav), phone 1111, or Nefesh B'Nefesh's lone-soldier staff. They can tell you what service is open to you and how long it would be."
+first_action: { en: "Call the IDF's Meitav unit (1111) if you want to volunteer." }
 applies_if:
   and:
     - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }

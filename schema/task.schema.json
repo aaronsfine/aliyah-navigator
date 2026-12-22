@@ -52,6 +52,18 @@
         "$ref": "common.schema.json#/definitions/localized"
       }
     },
+    "first_action": {
+      "$ref": "common.schema.json#/definitions/localized",
+      "description": "The first line the reader sees (Do this: ...): a verb first, at most 12 words, and only what the full text says. Needed when the first step's first sentence isn't that already."
+    },
+    "more_details": {
+      "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "integer", "minimum": 1 },
+      "description": "Lines of Do this (1 = the first; the brief's steps when there is a brief) shown under the closed More details, so that Do this has at most 6. Pick the ones that change what to do, bring or when least."
+    },
+    "more_if_full": {
+      "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "integer", "minimum": 1 },
+      "description": "Lines that move to More details, in this order, only for readers whose own lines (notes_if[].step) would take Do this over 6."
+    },
     "brief": {
       "type": "object",
       "required": ["title", "steps", "where", "bring"],

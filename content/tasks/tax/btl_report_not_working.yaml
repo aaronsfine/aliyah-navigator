@@ -9,6 +9,7 @@ steps:
   - { en: "Report that you are not working on Bituach Leumi form 6101, online or on paper at your nearest branch." }
   - { en: "Bituach Leumi then mails you a payment booklet, usually within about 3 weeks. Payments are quarterly." }
   - { en: "Pay on time: late payment can hurt your right to benefits and adds fines and linkage." }
+first_action: { en: "Report to Bituach Leumi on form 6101 that you aren't working." }
 # Age: 18+ must pay contributions, measured each month (now): Kol Zchut (bituach-leumi S21, S27),
 # NBN S38; see docs/research/questions.md, age thresholds table.
 age_on: today

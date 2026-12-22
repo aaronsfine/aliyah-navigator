@@ -9,6 +9,7 @@ steps:
   - { en: "Log in and check the personal details Bituach Leumi has for you: your address, phone number, email and the bank account your allowances are paid into." }
   - { en: "If the bank account is wrong or changes, update it with Bituach Leumi's online bank-details service. The change takes effect only after Bituach Leumi has checked the account with your bank." }
   - { en: "Your address at Bituach Leumi follows the population registry, so report a move to the Population Authority (see the step about reporting address changes)." }
+first_action: { en: "Order a user code and password on Bituach Leumi's website." }
 # The personal code can be ordered from age 16 (BTL code page). Measured each day (today).
 age_on: today
 applies_if:

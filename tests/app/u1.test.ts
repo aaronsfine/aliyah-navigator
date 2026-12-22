@@ -11,11 +11,12 @@ import type { Answers, ContentDocument, Question, Task } from "../../src/content
 import { buildChecklist } from "../../src/engine";
 import { addDays } from "../../src/engine/dates";
 import { briefProblems } from "../../src/content/brief";
+import { doThis, firstAction, firstActionProblems } from "../../src/content/first-action";
 import { planChecklist } from "../../src/app/plan";
 import { byDeadline, GROUPS, homeView, stepGroups } from "../../src/app/home";
 import { escapeHtml } from "../../src/app/html";
 import { byWhen } from "../../src/app/format";
-import { firstAction, renderChecklist, renderHome, renderStep, shortTitle, warningsOf } from "../../src/app/render";
+import { renderChecklist, renderHome, renderStep, shortTitle, warningsOf } from "../../src/app/render";
 import { emptyState, markDone, parseState, serializeState, skip, unskip } from "../../src/app/state";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -78,14 +79,18 @@ describe("the home screen", () => {
     expect(out).not.toMatch(/class="ring|class="progress|\d+ steps/);
   });
 
-  it("shortens a step's first action without changing its words", () => {
+  it("opens every step with a short action, and validate rejects one that doesn't", () => {
     for (const t of repo.tasks) {
-      const s = (t.brief ?? t).steps[0]!.en;
-      const a = firstAction(t);
-      expect(s.startsWith(a.slice(0, -1)), t.id).toBe(true);
-      expect(a.length, t.id).toBeGreaterThan(10);
-      if (t.brief) expect(a.length, t.id).toBeLessThan(120);
+      const docs = repo.documents.filter((d) => t.documents.includes(d.id));
+      expect(firstActionProblems(t, docs), t.id).toEqual([]);
+      expect(firstAction(t).split(" ").length, t.id).toBeLessThanOrEqual(12);
     }
+    const us = structuredClone(repo.tasks.find((t) => t.id === "tax_us_return_and_fbar")!);
+    expect(firstAction(us)).toBe("File a US tax return by April 15.");
+    expect(firstActionProblems({ ...us, first_action: { en: "File a US tax return by April 16." } }, []).join()).toContain('"16", which is not in the full text');
+    expect(firstActionProblems({ ...us, first_action: { en: "Ask " + "very ".repeat(12) + "nicely." } }, []).join()).toContain("14 words, more than 12");
+    delete us.first_action;
+    expect(firstActionProblems(us, []).join()).toContain('must start with a verb that says what to do, not "Know": write a first_action');
   });
 
   it("names the step after this one in one line, with its date", () => {
@@ -222,12 +227,38 @@ describe("a step's page", () => {
       const top = seen.slice(0, seen.indexOf("<h2>Do this</h2>"));
       for (const w of warningsOf(planned.get(t.id)!, "step")) expect(top, t.id).toContain(escapeHtml(w));
       // The whole text of a step is on its page; without a short version, none of it is hidden.
+      // Only lines the author moved to More details are closed there, and the top of the page says so.
+      if (!t.brief && t.more_details) expect(top, t.id).toContain("and “More details” below too");
+      const details = out.slice(out.indexOf('<details class="more">'), out.indexOf('<details class="why">'));
+      const moved = new Set((t.brief ? [] : (t.more_details ?? [])).map((n) => t.steps[n - 1]!.en));
+      for (const x of moved) expect(details, t.id).toContain(escapeHtml(x));
       const where = t.brief ? out : seen;
       const docs = t.documents.map((d) => repo.documents.find((x) => x.id === d)!);
-      const texts = [t.summary.en, ...t.steps.map((s) => s.en), t.where?.office?.en, t.cost?.en, ...i.notes.filter((n) => !n.sourceNote).map((n) => n.text.en), ...docs.map((d) => d.how_to_obtain.en)];
+      const texts = [t.summary.en, ...t.steps.map((s) => s.en).filter((s) => !moved.has(s)), t.where?.office?.en, t.cost?.en, ...i.notes.filter((n) => !n.sourceNote).map((n) => n.text.en), ...docs.map((d) => d.how_to_obtain.en)];
       for (const x of texts) if (x) expect(where, `${t.id}: ${x.slice(0, 40)}`).toContain(escapeHtml(x));
     }
   }, 60_000);
+
+  it("shows at most 6 lines in Do this, and the rest under More details, above Why?", () => {
+    for (const t of repo.tasks) {
+      const own = (t.notes_if ?? []).flatMap((n) => (n.step ? [n.step.en] : []));
+      // With every subset of the reader-specific lines, nothing is lost and never more than 6 are shown.
+      for (let mask = 0; mask < 1 << own.length; mask++) {
+        const lines = own.filter((_, k) => mask & (1 << k));
+        const { main, more } = doThis(t, lines);
+        expect(main.length, t.id).toBeLessThanOrEqual(6);
+        expect([...main, ...more].sort(), t.id).toEqual([...(t.brief ?? t).steps.map((s) => s.en), ...lines].sort());
+        for (const l of lines) expect(main, t.id).toContain(l);
+      }
+    }
+    const { p } = setup("family");
+    const out = renderStep(repo, stateOf(p.answers), p.today, "apply_for_aliyah").value;
+    const at = ['class="part part-do"', '<details class="more">', '<details class="why">'].map((x) => out.indexOf(x));
+    expect(at[0]! > 0 && at[1]! > at[0]! && at[2]! > at[1]!).toBe(true);
+    const t = structuredClone(repo.tasks.find((x) => x.id === "work_employee_rights_check")!);
+    delete t.more_details;
+    expect(firstActionProblems(t, []).join()).toContain("Do this would show 12 lines, more than 6");
+  });
 
   it("keeps what changes what to do, bring or when in Do this, for the readers it applies to", () => {
     const doThis = (name: string, id: string) => {

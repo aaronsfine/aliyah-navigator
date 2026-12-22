@@ -12,6 +12,7 @@ steps:
   - { en: "Get your municipality's arnona discount request form (some municipalities, such as Tel Aviv-Yafo, let you apply online), fill it in and sign it." }
   - { en: "Send it with your documents to the municipality's arnona department." }
   - { en: "Keep paying the rest of the year's arnona on time: if it is not paid in full by 31 December the discount is canceled. Paying by standing order avoids this." }
+first_action: { en: "Fill in your municipality's arnona discount request form." }
 # Arnona Discount Regulations 1993 reg. 2(6)(a) (oleh under the Law of Return) and 2(6)(b)
 # (ezrach oleh certificate); Kol Zchut; NBN; Tel Aviv-Yafo. Katin chozer is not covered (NBN
 # arnona page and timetable; the regulation lists only the two groups).

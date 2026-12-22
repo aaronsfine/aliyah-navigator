@@ -11,6 +11,7 @@ summary:
 steps:
   - { en: "Once the Ministry of Aliyah starts paying you dmei kiyum, get proof of the payments." }
   - { en: "Send the proof to the collection department of your nearest Bituach Leumi branch, or upload it with Bituach Leumi's online send-documents service." }
+first_action: { en: "Send Bituach Leumi proof that you get dmei kiyum." }
 # Same condition as moia_dmei_kiyum (inventory reconciliation). The exemption covers olim with no
 # income or income under NIS 688/month (BTL Hebrew olim page; Kol Zchut); BTL's English page asks
 # ezrach oleh and katin chozer for their MoIA certificate to apply the oleh exemption.

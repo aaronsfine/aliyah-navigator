@@ -9,6 +9,7 @@ steps:
   - { en: "Ask your absorption counselor about your eligibility, or apply in your personal area on the ministry's website with the documents it lists." }
   - { en: "Choose a course at an institution recognized by the government, or one that commits to helping you find a job." }
   - { en: "The voucher depends on the ministry's budget, and is approved only once in your eligibility period." }
+first_action: { en: "Check that you qualify for the training voucher." }
 # Age: at least 15 when oleh status was received and 17 when applying (MoIA procedure 6.116 s.5.1,
 # work S7); Kol Zchut (aliyah-ministry S9) states the 15+ rule for katin chozer and children of olim.
 # Status date approximated by arrival; the 17+ rule is in the text.

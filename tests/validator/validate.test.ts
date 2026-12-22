@@ -45,7 +45,7 @@ const task = (id: string, over: Record<string, unknown> = {}) => ({
   title: { en: "T" },
   category: "id-docs",
   summary: { en: "S" },
-  steps: [{ en: "step" }],
+  steps: [{ en: "Check the synthetic step." }],
   applies_if: true,
   priority: "important",
   timing: { anchor: "arrival", offset_days: { from: 0, to: 30 }, hard_deadline: false },
@@ -764,13 +764,33 @@ describe("birth years and computed ages", () => {
   });
 });
 
+describe("first action and More details (owner rules, simple view round 3)", () => {
+  const errs = (over: Record<string, unknown>) => validateContent(bundle([task("t1", over)])).errors.filter((e) => e.id === "t1").map((e) => e.message).join("\n");
+  const steps = (n: number) => Array.from({ length: n }, (_, k) => ({ en: `Check synthetic line ${"abcdefgh"[k]}.` }));
+
+  it("rejects a step whose first line isn't a short action, unless it has a first_action", () => {
+    expect(errs({ steps: [{ en: "The office is closed." }] })).toContain('must start with a verb that says what to do, not "The"');
+    expect(errs({ steps: [{ en: "The office is closed." }], first_action: { en: "Call the synthetic office." } })).toBe("");
+    expect(errs({ first_action: { en: "TODO: write it" } })).toContain("first_action.en contains a TODO");
+  });
+
+  it("rejects more than 6 lines in Do this, and line numbers that don't exist", () => {
+    expect(errs({ steps: steps(6) })).toBe("");
+    expect(errs({ steps: steps(8) })).toContain("Do this would show 8 lines, more than 6");
+    expect(errs({ steps: steps(8), more_details: [2, 7] })).toBe("");
+    expect(errs({ steps: steps(3), more_details: [4] })).toContain("name line 4, but Do this has 3");
+    expect(errs({ steps: steps(8), more_details: [1, 7] })).toContain("own first action (line 1)");
+    expect(errs({ steps: steps(8), more_details: [2, 7], more_if_full: [2] })).toContain("name the same line twice");
+  });
+});
+
 describe("TODO placeholders in text readers see (B1.1)", () => {
   it("are errors in a task's title, steps, where, cost and notes", () => {
     const r = validateContent(
       bundle([
         task("t1", {
           title: { en: "TODO: title" },
-          steps: [{ en: "ok" }, { en: "TODO: the form" }],
+          steps: [{ en: "Check the synthetic step." }, { en: "TODO: the form" }],
           where: { office: { en: "TODO: office" }, online_url: "TODO: url" },
           cost: { en: "TODO: fee" },
           notes_if: [{ when: true, text: { en: "TODO: note" } }],

@@ -10,6 +10,7 @@ steps:
   - en: "If you start higher education as a regular student within 18 months of entering Israel, and study continuously for up to 5 years (longer for medicine and law), the benefit lasts until one year after your studies end. Leaving Israel after your studies does not freeze it. NBN says to send customs a confirmation that you are a regular student, with the dates."
   - en: "If you are abroad for 6 months or more in a row, that time is not counted. Ask for this with the Tax Authority's online form; no visit or documents are needed. This can extend the period up to 6 years from aliyah, and longer in some cases."
   - en: "For special cases (for example goods that arrived before you received your status, or special circumstances after the 3 years), you can write to the customs exceptions committee by email."
+first_action: { en: "Send customs proof of your army service or studies." }
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }

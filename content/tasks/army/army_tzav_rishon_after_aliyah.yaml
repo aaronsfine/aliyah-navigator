@@ -17,6 +17,8 @@ steps:
   - en: "At the recruitment office you go through a data check and an interview (your Hebrew is assessed), psychotechnical tests (offered in English, Spanish, French and Russian), and a medical exam that sets your medical profile. NBN says a Hebrew score of 7 or more means you skip the Michve Alon Hebrew course, and that you can appeal your medical profile within 30 days with medical documents."
   - en: "If you want to enlist before the usual one-year settling-in period, contact the IDF's overseas recruitment (Meitav) or Nefesh B'Nefesh's lone-soldier staff."
   - en: "If your parents do not live in Israel, say at your first interview that you are a lone soldier (see the lone-soldier task)."
+first_action: { en: "Keep your address up to date so the IDF notice reaches you." }
+more_details: [4, 7]
 applies_if:
   and:
     - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
