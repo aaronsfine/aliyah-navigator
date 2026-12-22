@@ -1,19 +1,20 @@
 # First actions written in simple view round 3
 
-86 of 116 steps didn't open with a short, real action, so each has a `first_action` now. It says only what
+86 of 116 steps didn't open with a short, real action. 85 have a `first_action` now; for the other one,
+`housing_arnona_oleh_discount`, line 1 itself is now "Register as the arnona payer for your home." It says only what
 the step's own full text says. The rule is in `src/content/first-action.ts`; `npm run validate` enforces it.
 
-## Didn't start with something to do (46)
+## Didn't start with something to do (45)
 
 | Step | First line before | First action now |
 | --- | --- | --- |
 | `army_child_approaching_draft_age` | From 16 and a half, an Israeli citizen or resident is designated for security service: your ... | Prepare your child for the first IDF notice (tzav rishon). |
 | `army_lone_soldier_recognition` | Before you enlist, tell the recruitment office at your first interview that you are a lone ... | Tell the recruitment office at your first interview you're a lone soldier. |
 | `army_older_olim_info` | If you want to ask about serving, contact the IDF's Meitav unit (phone 1111). | Call the IDF's Meitav unit (1111) if you want to serve. |
-| `army_religious_exemption_women` | The conditions in the law: you declare in writing, before a judge or a dayan of ... | Go to a Rabbanut office if you want the religious exemption. |
+| `army_religious_exemption_women` | The conditions in the law: you declare in writing, before a judge or a dayan of ... | Declare before a judge or dayan if you want the religious exemption. |
 | `army_volunteer_22_27` | Volunteer service is at least 18 months, according to the IDF. | Call the IDF's Meitav unit (1111) if you want to volunteer. |
 | `banking_transfer_funds_from_abroad` | Before you leave, make sure your bank abroad lets you send international transfers and use online ... | Make sure your bank abroad lets you send international transfers. |
-| `btl_child_allowance_check` | About 2 months after aliyah, check your bank account (or your Bituach Leumi personal area) for ... | Check your bank account for child allowance 2 months after aliyah. |
+| `btl_child_allowance_check` | About 2 months after aliyah, check your bank account (or your Bituach Leumi personal area) for ... | Check your bank account for child allowance about 2 months after aliyah. |
 | `btl_disability_olim` | If you need a lot of help from another person with daily activities (such as dressing, ... | Check which Bituach Leumi disability benefits you can claim. |
 | `btl_health_exemption_extension` | Once the Ministry of Aliyah starts paying you dmei kiyum, get proof of the payments. | Send Bituach Leumi proof that you get dmei kiyum. |
 | `btl_online_account` | On Bituach Leumi's personal service website, order a user code and password. | Order a user code and password on Bituach Leumi's website. |
@@ -31,7 +32,6 @@ the step's own full text says. The rule is in `src/content/first-action.ts`; `np
 | `family_new_baby_israel` | If you work, check whether you qualify for maternity pay before you stop working. | Check whether you qualify for maternity pay before you stop working. |
 | `health_oleh_copay_ceiling` | Know what the ceiling covers: co-payments for specialist visits (including psychiatrists, dietitians and podiatrists), hospital outpatient ... | Show your health fund each family member's Teudat Oleh. |
 | `health_school_vaccinations` | The routine vaccines from birth to age 6 are given at Tipat Chalav (family health) stations, ... | Give the school nurse your child's vaccination record from abroad. |
-| `housing_arnona_oleh_discount` | First make sure you are registered as the arnona payer (holder) for your home. | Fill in your municipality's arnona discount request form. |
 | `housing_rent_assistance_olim` | You don't apply: it is paid automatically into the bank account your absorption basket was paid ... | Check that the rent allowance arrives around your seventh month. |
 | `housing_rental_lease_check` | Don't sign a lease you don't fully understand. | Check the lease against your rights before you sign. |
 | `israeli_passport_after_first_year` | Between 1 and 5 years after aliyah: if you were in Israel for at least 60% ... | Check how long you were in Israel since your aliyah. |
@@ -60,7 +60,7 @@ the step's own full text says. The rule is in `src/content/first-action.ts`; `np
 | --- | --- | --- |
 | `army_tzav_rishon_after_aliyah` | Keep the address on your Teudat Zehut up to date with the Population Authority: the notice ... | Keep your address up to date so the IDF notice reaches you. |
 | `biometric_teudat_zehut` | Book an appointment at any Population and Immigration Authority bureau, online through GoVisit or by phone ... | Book an appointment at a Population and Immigration Authority bureau. |
-| `btl_disabled_child_allowance` | Gather recent medical documents from the last year about your child's medical condition and daily functioning, ... | File the disabled child allowance claim right after aliyah. |
+| `btl_disabled_child_allowance` | Gather recent medical documents from the last year about your child's medical condition and daily functioning, ... | Gather your child's medical documents from the last year. |
 | `btl_report_not_working` | Report that you are not working on Bituach Leumi form 6101, online or on paper at ... | Report to Bituach Leumi on form 6101 that you aren't working. |
 | `btl_us_social_security_exemption` | Check that you pay social security in the United States on the work or self-employment income ... | Apply for the exemption at the Bituach Leumi branch in your area. |
 | `child_teudat_zehut_at_16` | Book an appointment at any Population and Immigration Authority bureau, online through GoVisit or by phone ... | Book your child's appointment at a Population and Immigration Authority bureau. |

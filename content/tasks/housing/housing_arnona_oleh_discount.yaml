@@ -8,11 +8,10 @@ category: housing
 summary:
   en: "Municipalities may give olim a discount on arnona for 12 months, chosen within the first 24 months after you were registered as an oleh. It is not automatic: once you are the registered arnona payer, send the municipality its discount form with your documents. Each municipality sets its own rate, up to 90% on the first 100 square meters of your home."
 steps:
-  - { en: "First make sure you are registered as the arnona payer (holder) for your home." }
+  - { en: "Register as the arnona payer for your home. If you are already the registered payer (holder), go to the next line." }
   - { en: "Get your municipality's arnona discount request form (some municipalities, such as Tel Aviv-Yafo, let you apply online), fill it in and sign it." }
   - { en: "Send it with your documents to the municipality's arnona department." }
   - { en: "Keep paying the rest of the year's arnona on time: if it is not paid in full by 31 December the discount is canceled. Paying by standing order avoids this." }
-first_action: { en: "Fill in your municipality's arnona discount request form." }
 # Arnona Discount Regulations 1993 reg. 2(6)(a) (oleh under the Law of Return) and 2(6)(b)
 # (ezrach oleh certificate); Kol Zchut; NBN; Tel Aviv-Yafo. Katin chozer is not covered (NBN
 # arnona page and timetable; the regulation lists only the two groups).

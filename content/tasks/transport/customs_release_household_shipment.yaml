@@ -8,9 +8,8 @@ category: transport
 summary:
   en: "Household goods you import from the day you receive oleh status until 3 years after aliyah, in at most 3 shipments by sea, air or post, are free of customs, purchase tax and VAT (or taxed at a reduced rate). Some items are limited, and port fees, storage and inspection are not covered."
 steps:
-  - en: "Use the exemption within the period, in at most 3 shipments. Sea, air and postal imports all count as shipments; a postal package with household items counts as one of the 3."
+  - en: "Use the exemption within the period, in at most 3 shipments. Sea, air and postal imports all count as shipments; a postal package with household items counts as one of the 3. Luggage you bring on the flight you arrive on with an aliyah visa does not count as a shipment and is exempt. Items worth over USD 200 each, or above the green-channel amounts, must go through the red channel with a declaration."
   - en: "A postal package holding only clothes and shoes does not count as a shipment and is tax-free if it arrives from 30 days before to 3 months after the day you receive your status."
-  - en: "Luggage you bring on the flight you arrive on with an aliyah visa does not count as a shipment and is exempt. Items worth over USD 200 each, or above the green-channel amounts, must go through the red channel with a declaration."
   - en: "What is exempt: household goods for your own use, such as books, clothes, linens, kitchenware, pictures, decorations and personal items, and household furniture. Up to 3 televisions and 3 personal computers per family. One item of each other type of electrical or electronic appliance, and of each main furniture item. 5 cell phones per family; carpets for up to a quarter of the home's floor area; air conditioners, fans and heaters in proportion to the number of rooms."
   - en: "Your customs approval also lets you buy Israeli-made air conditioners without VAT: up to 2 per family, or one mini-central unit."
   - en: "Not covered: equipment for permanent installation, such as plumbing, building materials, flooring and wall coverings."
@@ -21,7 +20,7 @@ steps:
   - en: "Postal package: when the post office tells you it has arrived, email the customs exemption request form with copies of your Teudat Oleh and your Teudat Zehut with its sefach to the customs address NBN gives. Collect the package after customs confirms, about a week later. This works only once your customs file is open."
   - en: "Courier (UPS, FedEx, DHL): before sending, ask the courier whether you can clear the package yourself with your oleh benefit; you may need to go to Ben Gurion Airport. If the courier pays the tax for you, you usually can't get it back."
 first_action: { en: "Check what counts as a shipment: you get at most 3." }
-more_details: [2, 3, 5, 6, 7, 11]
+more_details: [2, 4, 5, 6, 10]
 applies_if:
   and:
     - { "==": [{ var: shipping }, household_goods] }
