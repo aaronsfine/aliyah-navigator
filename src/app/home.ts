@@ -1,21 +1,17 @@
-// The "Next up" home screen's choices (U1): which open step is the hero, what comes up next, and
-// the counts in the header. Pure: built from the same plan as the full list, so a step is never
-// placed differently on the two screens.
+// What the simple view shows (docs/simple-view.md): the one next step, the steps the reader said
+// "Not now" to, and the groups of the All my steps page. Pure: built from the plan (plan.ts), so a
+// step is never treated differently on the two screens.
 
 import { byStartThenPriority, type ChecklistItem, type Phase } from "../engine";
 import { daysBetween } from "../engine/dates";
 import { PRIORITY_RANK, UNKNOWN_PRIORITY_RANK } from "../engine/schedule";
-import type { Plan, PlannedItem } from "./plan";
+import { URGENT_DAYS, type Plan, type PlannedItem } from "./plan";
 
-/** Phases whose steps can be the hero or "Coming up": dated, and not open for a year or more. */
+/** Phases whose steps come first as the next step: dated, and not open for a year or more. */
 const NEAR: readonly Phase[] = ["before_arrival", "first_week", "first_month", "first_months", "later"];
-/** How many steps "Coming up" lists after the hero. */
-export const COMING_UP = 3;
-/** Phases whose steps have no date to count progress against: never done, or not dated yet. */
-const UNCOUNTED: readonly Phase[] = ["whenever", "unplaced"];
 
 /**
- * The order of "Next up" and "Coming up" (owner, U2): the earliest deadline (the window's last day)
+ * The order of the next steps (owner, U2): the earliest deadline (the window's last day)
  * first; Essential, then Important, then Optional on the same day; then by start date. A step with
  * no last day goes after every step that has one. Dates are compared with dates and arrival-day
  * offsets with offsets; the two never mix in one sort, because a step timed from arrival has a
@@ -33,46 +29,96 @@ export function byDeadline(a: ChecklistItem, b: ChecklistItem): number {
   return c || rank(a) - rank(b) || byStartThenPriority(a, b);
 }
 
-export interface HomeView {
-  /** The open step with the earliest deadline (byDeadline), from "To do now" and the dated phases. */
-  hero: PlannedItem | null;
-  /** The next open steps after the hero, in the same order. */
-  comingUp: PlannedItem[];
-  /** Open steps in "Open for a year or more". */
-  noRush: number;
-  /** Steps in "Whenever it applies" (never done, so not in the progress count). */
-  whenever: number;
-  /** Steps that can't be dated yet. */
-  unplaced: number;
-  /** Progress: dated steps done or handled, out of every dated step (not "whenever", not "unplaced"). */
-  done: number;
-  total: number;
-  /** Every step on the list (the full list's count). */
-  all: number;
+/** Checklist item id -> the day the reader pressed "Not now". */
+export type Skipped = Readonly<Record<string, string>>;
+
+/**
+ * "Not now" sets a step aside until the reader brings it back, except when waiting could cost
+ * something: a deadline or Essential step that ends within URGENT_DAYS is set aside for today only.
+ */
+export function isSkipped(p: PlannedItem, skipped: Skipped, today: string): boolean {
+  const on = skipped[p.item.task.id];
+  if (!on) return false;
+  return p.urgent ? on === today : true;
 }
 
-export function homeView(plan: Plan): HomeView {
+export interface HomeView {
+  /** The next step: the first open one, by byDeadline, that isn't set aside. */
+  hero: PlannedItem | null;
+  /** Steps set aside with "Not now", in the same order. */
+  skipped: PlannedItem[];
+  /** Steps whose time has passed and that need an answer, or were answered "no". */
+  passed: boolean;
+}
+
+export function homeView(plan: Plan, skipped: Skipped, today: string): HomeView {
   const groups = new Map(plan.groups.map((g) => [g.phase, g.items]));
-  const open = [...plan.now, ...NEAR.flatMap((ph) => groups.get(ph) ?? [])].sort((a, b) => byDeadline(a.item, b.item));
-  const whenever = groups.get("whenever")?.length ?? 0;
-  const every = [...plan.review, ...plan.missed, ...plan.now, ...plan.done, ...plan.groups.flatMap((g) => g.items)];
-  const counted = (p: PlannedItem) => !UNCOUNTED.includes(p.item.phase);
+  const near = [...plan.now, ...NEAR.flatMap((ph) => groups.get(ph) ?? [])].sort((a, b) => byDeadline(a.item, b.item));
+  // Then the steps open for a year or more that surely apply and are open (or open soon), so that
+  // "nothing is due" is never said while, say, a driving license still has to be converted.
+  const long = (groups.get("long_running") ?? [])
+    .filter((p) => p.item.status === "applies" && (!p.item.window?.fromDate || daysBetween(today, p.item.window.fromDate) <= URGENT_DAYS))
+    .sort((a, b) => byDeadline(a.item, b.item));
+  const queue = [...near, ...long];
+  const rest = [...plan.groups.filter((g) => g.phase !== "whenever").flatMap((g) => g.items)].filter((p) => !queue.includes(p));
   return {
-    hero: open[0] ?? null,
-    comingUp: open.slice(1, 1 + COMING_UP),
-    noRush: groups.get("long_running")?.length ?? 0,
-    whenever,
-    unplaced: groups.get("unplaced")?.length ?? 0,
-    done: plan.done.filter(counted).length,
-    total: every.filter(counted).length,
-    all: every.length,
+    hero: queue.find((p) => !isSkipped(p, skipped, today)) ?? null,
+    skipped: [...queue, ...rest].filter((p) => isSkipped(p, skipped, today)),
+    passed: plan.review.length + plan.missed.length > 0,
   };
 }
 
-/** "Day 6 in Israel" (arrival day is day 1), "Arriving tomorrow", "Arriving in 34 days", or null. */
-export function dayCount(today: string, arrival: string | null): string | null {
-  if (!arrival) return null;
-  const n = daysBetween(arrival, today);
-  if (n >= 0) return `Day ${n + 1} in Israel`;
-  return n === -1 ? "Arriving tomorrow" : `Arriving in ${-n} days`;
+/** The groups of the All my steps page, in order. */
+export const GROUPS = {
+  review: "Did you already do these?",
+  missed: "You may have missed these",
+  skipped: "Not now: steps you set aside",
+  before: "Before you fly",
+  undated: "No date yet",
+  week: "First week",
+  month: "First month",
+  later: "Later",
+  conditional: "Only if it applies to you",
+  done: "Done",
+} as const;
+export type GroupId = keyof typeof GROUPS;
+
+/** The time group of an open step. */
+export function groupOf(p: PlannedItem, arrival: string | null): GroupId {
+  const { phase, status, window: w } = p.item;
+  if (phase === "whenever") return "conditional";
+  // Steps that only might apply stay with their dates when they are near; the long and undated
+  // ones (39 professional licenses, say) wait under "Only if it applies to you".
+  if (status === "maybe" && (phase === "long_running" || phase === "unplaced")) return "conditional";
+  if (phase === "unplaced") return "undated";
+  if (phase === "before_arrival") return "before";
+  // Opens before arrival and ends by arrival day ("Pack your medicine"): it can't wait for the first week.
+  const opensBefore = arrival && w?.fromDate ? w.fromDate < arrival : (w?.fromDay ?? 0) < 0;
+  const endsByArrival = arrival && w?.toDate ? w.toDate <= arrival : (w?.toDay ?? 1) <= 0;
+  if (opensBefore && endsByArrival) return "before";
+  if (phase === "first_week") return "week";
+  if (phase === "first_month") return "month";
+  return "later";
+}
+
+export interface StepGroup {
+  id: GroupId;
+  items: PlannedItem[];
+  /** The group the reader is in now: the next step's. Only this one starts open. */
+  current: boolean;
+}
+
+/** Every step in exactly one group; empty groups are left out. */
+export function stepGroups(plan: Plan, home: HomeView, arrival: string | null): StepGroup[] {
+  const by = new Map<GroupId, PlannedItem[]>();
+  const add = (id: GroupId, p: PlannedItem) => by.set(id, [...(by.get(id) ?? []), p]);
+  for (const p of plan.review) add("review", p);
+  for (const p of plan.missed) add("missed", p);
+  for (const p of home.skipped) add("skipped", p);
+  const open = [...plan.now, ...plan.groups.flatMap((g) => g.items)].filter((p) => !home.skipped.includes(p));
+  for (const p of open.sort((a, b) => byDeadline(a.item, b.item))) add(groupOf(p, arrival), p);
+  for (const p of plan.done) add("done", p);
+  const ids = (Object.keys(GROUPS) as GroupId[]).filter((id) => by.has(id));
+  const current = home.hero ? groupOf(home.hero, arrival) : ids[0];
+  return ids.map((id) => ({ id, items: by.get(id)!, current: id === current }));
 }

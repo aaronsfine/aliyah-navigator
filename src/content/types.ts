@@ -162,12 +162,25 @@ export interface ArrivalRelativeDate {
   years_ahead?: number;
 }
 
+/** The short version of a step (simple view): nothing the full text doesn't say. */
+export interface Brief {
+  title: Localized;
+  /** What could cost a deadline, money or a right; shown near the top. */
+  warning?: Localized;
+  steps: Localized[];
+  where: Localized;
+  /** What to bring, in plain words. Empty: the step lists nothing to bring. */
+  bring: Localized[];
+}
+
 export interface Task extends Verification {
   id: string;
   title: Localized;
   category: string;
   summary: Localized;
   steps: Localized[];
+  /** Shown first when present; the full text then moves into the closed Why? section. */
+  brief?: Brief;
   applies_if: JsonLogicRule;
   /** Date that ages in applies_if / notes_if are computed on. Default "arrival". */
   age_on?: AgeOn;
@@ -183,7 +196,7 @@ export interface Task extends Verification {
   };
   cost?: Localized;
   /** source_note: about the sources (a disagreement, a gap); shown under "Source notes". */
-  notes_if?: { when: JsonLogicRule; text: Localized; source_note?: boolean }[];
+  notes_if?: { when: JsonLogicRule; text: Localized; source_note?: boolean; warning?: Localized }[];
   /** The first rule that certainly holds sets the priority (e.g. optional when not drafted). */
   priority_if?: { when: JsonLogicRule; priority: "critical" | "important" | "optional" }[];
   /** Dates in the text that are meant to be in the past (see common.schema.json). */

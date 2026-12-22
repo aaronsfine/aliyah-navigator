@@ -16,10 +16,8 @@
   --due: #b45309;
   --essential: #9f1239;
   --done: #15803d;
-  /* The dark "Next up" card */
-  --hero: #1a1a1a;
-  --hero-text: #ffffff;
-  --hero-badge: #fbbf24;
+  /* The "Important" box: text on it is --text (16:1) */
+  --warn-bg: #fdf3dc;
   /* The start screen (N1, docs/specs/n1-take-a-number.html): paper, ink, the ticket red and the
      queue board. Text pairs: --ink, --ink-2 and --ink-3 on --paper or --card (7:1 or more);
      --ticket-red on --paper (5.9:1); white on --ticket-red (6.5:1); --board-text and

@@ -14,7 +14,7 @@ import { findInternalText, internalNames, schemaFieldNames } from "../../scripts
 import type { AnswerValue, Answers, ContentDocument, Question, Task } from "../../src/content/types";
 import { addDays, buildChecklist, type Checklist } from "../../src/engine";
 import { planChecklist, type Plan } from "../../src/app/plan";
-import { renderBuiltChecklist } from "../../src/app/render";
+import { renderBuiltChecklist, renderStep } from "../../src/app/render";
 import { emptyState } from "../../src/app/state";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -237,7 +237,11 @@ export function caseProblems({ answers, today }: { answers: Answers; today: stri
   }
 
   if (render) {
-    const markup = renderBuiltChecklist(content, c, { ...emptyState(), answers, finished: true }, today).value;
+    const state = { ...emptyState(), answers, finished: true };
+    // The list, and five of the steps' own pages (a different part of the list for each day).
+    const from = Number(today.replace(/-/g, "")) % Math.max(1, c.items.length);
+    const steps = [0, 1, 2, 3, 4].map((k) => c.items[(from + k) % c.items.length]).filter((i) => i !== undefined);
+    const markup = [renderBuiltChecklist(content, c, state, today).value, ...steps.map((i) => renderStep(content, state, today, i.task.id, undefined, c).value)].join(" ");
     const text = markup.replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
     for (const f of findInternalText(text, NAMES)) bad.push(`rendered page: ${f}`);
     const leaked = ISSUES.exec(text);

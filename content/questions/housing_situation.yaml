@@ -1,7 +1,7 @@
 id: housing_situation
 order: 17
 text: { en: "Where will you live at first?" }
-help: { en: "Optional." }
+help: { en: "Optional. Used to show the steps for your home, such as rent, arnona (the city's property tax), electricity and water." }
 type: single
 required: false
 sensitive: false

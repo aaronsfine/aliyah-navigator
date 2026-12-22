@@ -38,6 +38,8 @@ export interface ChecklistNote {
   status: "applies" | "maybe";
   /** About the sources (a disagreement, a gap): shown under "Source notes". */
   sourceNote?: true;
+  /** The note in one plain sentence, for the top of a shortened step (Task.brief). */
+  warning?: Localized;
 }
 
 /** Which date a task's ages were computed on, and whether a fallback was needed. */
@@ -293,7 +295,7 @@ export function buildChecklist(content: EngineContent, input: ChecklistInput): C
     const notes: ChecklistNote[] = [];
     for (const n of task.notes_if ?? []) {
       const nr = evaluateRule(n.when, contextOn(ageRefs.get(id)!.ageReferenceDate));
-      if (nr.result !== "no") notes.push({ text: n.text, status: toStatus(nr), ...(n.source_note ? { sourceNote: true as const } : {}) });
+      if (nr.result !== "no") notes.push({ text: n.text, status: toStatus(nr), ...(n.source_note ? { sourceNote: true as const } : {}), ...(n.warning ? { warning: n.warning } : {}) });
     }
     return {
       task,

@@ -1,7 +1,7 @@
 id: has_foreign_degree
 order: 16
 text: { en: "Do you have an academic degree from outside Israel?" }
-help: { en: "Optional." }
+help: { en: "Optional. Used to show how to have your degree evaluated in Israel." }
 type: single
 required: false
 sensitive: false

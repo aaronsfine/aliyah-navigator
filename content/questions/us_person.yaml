@@ -1,7 +1,7 @@
 id: us_person
 order: 20
 text: { en: "Are you a US citizen or US tax resident?" }
-help: { en: "Optional." }
+help: { en: "Optional. Used to show US tax steps and what Israeli banks ask US citizens for." }
 type: single
 required: false
 sensitive: true

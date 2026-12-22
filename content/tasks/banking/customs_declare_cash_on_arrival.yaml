@@ -10,6 +10,19 @@ steps:
   - { en: "Traveling with family does not remove your own duty. If family members each carry part of money you own together, the parts count together." }
   - { en: "When you land, collect your bags and go through the red channel. Give the customs officer form 84, filled in completely. Don't use the green channel: going through it with this money counts as not declaring." }
   - { en: "You can get form 84 at the border crossing, and it is available in English. If you are not sure whether you need to declare, ask the customs staff there." }
+# Simple view (docs/simple-view.md): the short version shown first. Only what the text above and the notes say.
+brief:
+  title: { en: "Declare cash and checks if you bring NIS 50,000 or more" }
+  warning: { en: "Not declaring is a crime. You can be fined or sent to prison, and the money above the limit can be taken." }
+  steps:
+    - en: "Before you travel, add up all the money you will carry: cash in any currency, bank checks, travelers' checks, bearer securities and other papers that can be cashed, and prepaid cards that hold money."
+    - en: "Count together any money your family owns together, even if each person carries part of it."
+    - en: "If the total is NIS 50,000 or more, you must declare it. If you enter by land, the limit can be lower: NIS 12,000 at some crossings."
+    - en: "At the airport, collect your bags and go through the red channel. Don't use the green channel: that counts as not declaring."
+    - en: "Fill in all of form 84 and give it to the customs officer. You can get the form there, in English."
+    - en: "Do the same when you leave Israel with this much money, or send it in or out by mail or courier."
+  where: { en: "Customs at the airport: the red channel in the arrivals hall, after you collect your bags" }
+  bring: []
 # Everyone entering Israel has this duty; it matters only to someone carrying that much money.
 # Shown to every covered status as an optional step rather than adding a question about cash
 # (see the research note, "Questions needed"). not_covered selects nothing.
@@ -32,6 +45,7 @@ notes_if:
     text: { en: "The same duty applies when you leave Israel with this much money, and to money you send into or out of Israel by mail or courier." }
   - when: true
     text: { en: "If you enter Israel by land, the limit is lower: NIS 12,000 at the Taba, Yitzhak Rabin, Jordan River, Nitzana and Rafah crossings, and when coming from Gaza. If you cross at Allenby, ask customs there which limit applies." }
+    warning: { en: "By land, the limit is NIS 12,000 at the Taba, Yitzhak Rabin, Jordan River, Nitzana and Rafah crossings, and when coming from Gaza. At Allenby, ask customs which limit applies." }
   - when: true
     source_note: true
     text: { en: "Kol Zchut gives a separate limit for the Allenby crossing (2,000 Jordanian dinars, about NIS 10,000). The law's list of land crossings does not name Allenby." }

@@ -6,7 +6,7 @@
 id: regulated_profession
 order: 15
 text: { en: "Do you work in a profession that needs an Israeli license? Select all that apply." }
-help: { en: "Optional. Grouped by the body that licenses it in Israel; type to search." }
+help: { en: "Optional. Used to show how to get your Israeli license. Grouped by the body that licenses it in Israel; type to search." }
 type: multi
 required: false
 sensitive: false

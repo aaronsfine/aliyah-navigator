@@ -15,6 +15,19 @@ steps:
   - en: "By sea, more than one full container counts as two shipments, unless both parts come on the same ship and are cleared together."
   - en: "If you load a container yourself, make a packing list by piece that matches the number of pieces loaded."
   - en: "Time your arrival: for a full container, be in Israel at least 3-4 days before its earliest possible arrival date; for a consolidated shipment, no later than 2 weeks after its earliest arrival date. Expect it at the end of the shipper's window."
+# Simple view (docs/simple-view.md): the short version shown first. Only what the text above and the notes say.
+brief:
+  title: { en: "Plan your lift (your shipment of household goods)" }
+  warning: { en: "You can bring at most 3 shipments free of tax (or at reduced tax), until 3 years after aliyah. The goods must be for your own use, and you may not pass them to others for 6 years." }
+  steps:
+    - en: "Ask several shipping companies for a price, about 2-3 months before you move. If you move in June-August, start before Passover."
+    - en: "Ask for a door-to-door price that includes all the Israeli port fees."
+    - en: "Make sure the goods are sent in your own name. You can use a shared (consolidated) container, but sharing one lift with another person is illegal."
+    - en: "Count your shipments. By sea, more than one full container counts as two, unless both parts come on the same ship and are cleared together."
+    - en: "Plan the day you land. Full container: be in Israel at least 3-4 days before it could first arrive. Shared container: no later than 2 weeks after it could first arrive."
+    - en: "If you load the container yourself, write a packing list. The number of pieces on it must match what you load."
+  where: { en: "Shipping companies, before you move" }
+  bring: []
 applies_if:
   and:
     - { "==": [{ var: shipping }, household_goods] }

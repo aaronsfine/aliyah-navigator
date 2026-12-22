@@ -5,8 +5,8 @@
 // script checks first that parseState keeps every answer). For each persona and size it fails on:
 // horizontal overflow (with every <details> opened), a page error, a request to another origin,
 // TODO or an internal id or schema field name in the page text, or an empty checklist. U1: on the
-// "Next up" home it also checks the hero step and the progress count against the engine, and on
-// the full list (#list) that every step has exactly one row.
+// "Next up" home it also checks the step shown against the engine, on All my steps (#list) that every
+// step has exactly one row, and the page of every step (#step/<id>). Personas run a few at a time.
 // Prints one ok/FAIL line per persona and size; exits non-zero on any failure.
 // Internal names are searched for only when they contain an underscore: one-word ids such as
 // `children` or `sex` are ordinary words in reader text. A persona file with no "today" uses the
@@ -24,7 +24,7 @@ import { parseState, STATE_VERSION, STORAGE_KEY } from "../src/app/state";
 import { buildChecklist } from "../src/engine";
 import { planChecklist } from "../src/app/plan";
 import { homeView } from "../src/app/home";
-import { progressLabel } from "../src/app/render";
+import { shortTitle } from "../src/app/render";
 import type { Answers, ContentDocument, Question, Task } from "../src/content/types";
 
 const root = join(import.meta.dirname, "..");
@@ -82,6 +82,7 @@ const url = server.resolvedUrls!.local[0]!;
 const origin = new URL(url).origin;
 const browser = await chromium.launch();
 
+const jobs: (() => Promise<[boolean, string, string[]]>)[] = [];
 try {
   for (const vp of VIEWPORTS) line(...(await startAndExample(vp)));
   for (const p of personas) {
@@ -104,11 +105,15 @@ try {
         continue;
       }
       const built = buildChecklist(content, { answers: kept.answers, today: p.today, completed: kept.completed });
-      const home = homeView(planChecklist(built, kept, p.today));
-      const expected = { hero: home.hero?.item.task.title.en ?? null, ring: progressLabel(home.done, home.total), rows: built.items.length };
-      line(...(await check(p, stored, vp, expected)));
+      const home = homeView(planChecklist(built, kept, p.today), {}, p.today);
+      const expected = { hero: home.hero ? shortTitle(home.hero.item.task) : null, steps: built.items.map((i) => i.task.id) };
+      jobs.push(() => check(p, stored, vp, expected));
     }
   }
+  // Three pages at a time: enough to finish sooner, few enough not to time out on a laptop.
+  await Promise.all([0, 1, 2].map(async () => {
+    for (let job = jobs.shift(); job; job = jobs.shift()) line(...(await job()));
+  }));
 } finally {
   await browser.close();
   await new Promise<void>((resolve) => server.httpServer.close(() => resolve()));
@@ -151,9 +156,8 @@ async function startAndExample(vp: { width: number; height: number }): Promise<[
 interface Expected {
   /** The hero step's title, or null when nothing is open. */
   hero: string | null;
-  ring: string;
-  /** Rows on the full list: one per step. */
-  rows: number;
+  /** Every step's id: one row each on All my steps, and a page of its own. */
+  steps: string[];
 }
 
 async function check(p: Persona, stored: string, vp: { width: number; height: number }, expected: Expected): Promise<[boolean, string, string[]]> {
@@ -178,7 +182,6 @@ async function check(p: Persona, stored: string, vp: { width: number; height: nu
     await page.evaluate(() => {
       document.querySelectorAll("details").forEach((d) => (d.open = true));
       document.querySelectorAll("[hidden]").forEach((e) => e.removeAttribute("hidden"));
-      document.querySelectorAll(".extra").forEach((e) => e.classList.remove("extra"));
     });
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     if (overflow > 1) why.push(`${where}: horizontal overflow of ${overflow}px`);
@@ -199,8 +202,6 @@ async function check(p: Persona, stored: string, vp: { width: number; height: nu
   const hero = (await page.locator("#sec-hero").textContent())?.trim() ?? "";
   if (expected.hero !== null && hero !== expected.hero) why.push(`home: hero is "${hero}", expected "${expected.hero}"`);
   if (expected.hero === null && hero !== "Nothing is due soon") why.push(`home: hero is "${hero}" with nothing open`);
-  const ring = (await page.locator(".ring").getAttribute("aria-label")) ?? "";
-  if (ring !== expected.ring) why.push(`home: progress says "${ring}", expected "${expected.ring}"`);
   await pageText("home");
   // The full list.
   await page.evaluate(() => (location.hash = "#list"));
@@ -211,8 +212,17 @@ async function check(p: Persona, stored: string, vp: { width: number; height: nu
   }
   const items = await page.locator(".checklist li.item.row").count();
   if (items === 0) why.push("empty checklist");
-  if (items !== expected.rows) why.push(`full list has ${items} rows, expected ${expected.rows} (one per step)`);
-  const text = await pageText("full list");
+  if (items !== expected.steps.length) why.push(`full list has ${items} rows, expected ${expected.steps.length} (one per step)`);
+  let text = await pageText("full list");
+  for (const id of expected.steps) {
+    await page.evaluate((x) => (location.hash = `#step/${encodeURIComponent(x)}`), id);
+    try {
+      await page.waitForSelector(`[id="item-${id}"].details`, { timeout: 5000 });
+      text += await pageText(`step ${id}`);
+    } catch {
+      why.push(`step ${id}: its page did not open`);
+    }
+  }
   for (const t of p.expectText) if (!text.includes(t)) why.push(`expected text not shown: "${t}"`);
   // L-app: the letter screen and every letter type's explanation, with this persona's data stored
   // (with the flag that shows them).

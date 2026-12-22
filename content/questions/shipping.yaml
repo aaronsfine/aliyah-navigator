@@ -1,7 +1,7 @@
 id: shipping
 order: 23
 text: { en: "Are you shipping household goods (a lift) to Israel?" }
-help: { en: "Optional. Bringing a car is asked separately." }
+help: { en: "Optional. Used to show the customs steps for your shipment. Bringing a car is asked separately." }
 type: single
 required: false
 sensitive: false

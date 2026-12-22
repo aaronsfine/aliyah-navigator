@@ -7,9 +7,9 @@ import { referencedQuestionIds, ruleVars } from "../content/jsonlogic-check";
 import type { ContentDocument, Question, Task } from "../content/types";
 import { buildChecklist, describeAnswer, type Checklist, type ChecklistItem, type Phase } from "../engine";
 import { extLink, html, type Html } from "./html";
-import { endsText, formatDate, relativeDays, timingText } from "./format";
+import { byWhen, formatDate, relativeDays, timingText } from "./format";
 import { asksHandled, planChecklist, type Plan, type PlannedItem } from "./plan";
-import { dayCount, homeView, type HomeView } from "./home";
+import { GROUPS, homeView, isSkipped, stepGroups, type GroupId, type StepGroup } from "./home";
 import { canSkip, visibleQuestions } from "./questions";
 import type { AppState } from "./state";
 import type { LandingStats } from "./landing";
@@ -28,17 +28,13 @@ export interface AppContent {
   letters?: LetterType[];
 }
 
-/** The privacy card; with data saved, it ends with "Clear my data" (U2: not in the top action row). */
-const privacy = (withClear: boolean) => html`
-  <section class="privacy" aria-labelledby="privacy-title">
-    <h2 id="privacy-title">Your privacy</h2>
+/** The full privacy text, behind the short "Your privacy" link on every checklist screen. */
+const PRIVACY_TEXT = html`
     <p>Your answers stay on this device. They are saved in this browser so you can come back later,
     and they are never sent anywhere: this site has no accounts, no analytics and no cookies, and
     it doesn't load anything from other sites.</p>
     <p>Personal questions are optional; you can skip any question that isn't required.
-    <strong>Clear my data</strong> removes everything this site saved in this browser.</p>
-    ${withClear ? html`<p class="no-print"><button type="button" class="danger" data-action="clear">Clear my data</button></p>` : null}
-  </section>`;
+    <strong>Clear my data</strong> removes everything this site saved in this browser.</p>`;
 
 const DISCLAIMER = html`<p class="disclaimer">A planning aid, not official advice. Rules change: check each step with
   the office that handles it. Each step lists its sources and when they were last checked.</p>`;
@@ -49,7 +45,7 @@ const DISCLAIMER = html`<p class="disclaimer">A planning aid, not official advic
 function siteFooter(site: SiteInfo, onAbout = false): Html {
   return html`<footer class="site-footer no-print">
     ${onAbout ? html`<a href="#">Back</a>` : html`<a href="#about">About this site</a>`}
-    ${site.repo ? html` · ${extLink(issuesUrl(site.repo), "Report a problem or suggest a change")}` : null}
+    ${site.repo ? html` ${extLink(issuesUrl(site.repo), "Report a problem or suggest a change")}` : null}
   </footer>`;
 }
 
@@ -65,13 +61,13 @@ const WINDOWS: [string, string][] = [
 
 /**
  * The start screen (N1, "Take a number"; docs/specs/n1-take-a-number.html). First-time visitors
- * see it on arrival; returning visitors reach it from "Start over" on Next up. Every number on it is
+ * see it on arrival; returning visitors reach it from "Start screen" on All my steps. Every number on it is
  * counted from the content (landingStats); the ticket's date is today's.
  */
 export function renderStart(state: AppState, site: SiteInfo, stats: LandingStats, today: string): Html {
   const started = Object.keys(state.answers).length > 0;
   const buttons = state.finished
-    ? html`<button type="button" class="take" data-action="show-checklist">See my checklist</button>
+    ? html`<button type="button" class="take" data-action="show-checklist">See my next step</button>
            <button type="button" class="example" data-action="edit-answers">Change my answers</button>`
     : html`<button type="button" class="take" data-action="start">${started ? "Continue your answers" : "Take a number"}</button>
            <button type="button" class="example" data-action="example">See an example checklist</button>`;
@@ -215,11 +211,11 @@ export function renderQuestion(content: AppContent, state: AppState, today: stri
         </fieldset>
         ${view.error ? html`<p class="error" role="alert">${view.error}</p>` : null}
         <div class="buttons">
+          <button type="submit" class="primary">${isLast ? "See my next step" : "Next"}</button>
+          ${canSkip(q) ? html`<button type="button" data-action="skip">Skip this question</button>` : null}
           ${index > 0 ? html`<button type="button" data-action="back">Back</button>` : null}
-          ${canSkip(q) ? html`<button type="button" data-action="skip">Skip</button>` : null}
-          <button type="submit" class="primary">${isLast ? "See my checklist" : "Next"}</button>
         </div>
-        ${state.finished ? html`<p><button type="button" class="link" data-action="show-checklist">Back to my checklist</button></p>` : null}
+        ${state.finished ? html`<p><button type="button" class="link" data-action="show-checklist">Back to my next step</button></p>` : null}
       </form>
     </section>`;
 }
@@ -237,11 +233,6 @@ export const PHASE_TITLES: Record<Phase, string> = {
   unplaced: "Not yet scheduled",
 };
 
-/** Introductions for phase sections that need one. */
-const PHASE_INTROS: Partial<Record<Phase, string>> = {
-  whenever: "These have no date. Each one applies every time its situation comes up, so they stay here.",
-};
-
 interface Ctx {
   content: AppContent;
   state: AppState;
@@ -250,7 +241,6 @@ interface Ctx {
   titleOf: (itemId: string) => string;
   docs: Map<string, ContentDocument>;
   site: SiteInfo;
-  view: ListView;
 }
 
 /**
@@ -271,10 +261,10 @@ function reportLink(ctx: Ctx, kind: "step" | "document", item: { id: string; tit
  * review notes as plain sentences ("The law says X. NBN says Y. We follow the law."), then a count
  * of details still being researched. Never the reviewers' working text.
  */
-function sourceNotesBox(v: Verification, notes: Html[]): Html | null {
+function sourceNotesBox(v: Verification, notes: Html[], open = false): Html | null {
   const plain = plainSourceNotes(v);
   if (!notes.length && !plain.lines.length && !plain.gaps) return null;
-  return html`<details class="source-notes">
+  return html`<details class="source-notes" ${open ? html`open` : null}>
     <summary>Source notes</summary>
     ${notes.length || plain.lines.length
       ? html`<ul class="notes">${notes}${plain.lines.map((l) => html`<li><strong>${l.fact}:</strong> ${l.text}</li>`)}</ul>`
@@ -356,32 +346,14 @@ function reviewBox(p: PlannedItem, today: string): Html | null {
 
 const PRIORITY_TAG: Record<string, string> = { critical: "Essential", optional: "Optional" };
 
-/** Short labels for the full list's section chips. */
-const CHIP_LABELS: Record<string, string> = {
-  "sec-review": "To answer",
-  "sec-missed": "Missed",
-  "sec-now": "Now",
-  "sec-before_arrival": "Before arrival",
-  "sec-first_week": "Week 1",
-  "sec-first_month": "Month 1",
-  "sec-first_months": "Months 2–6",
-  "sec-later": "Later",
-  "sec-long_running": "Open for a year or more",
-  "sec-whenever": "Whenever it applies",
-  "sec-unplaced": "Not yet scheduled",
-};
-
-/** The full list shows this many rows per section, then "Show N more" (U1). */
-export const ROWS_SHOWN = 3;
-
-/** What the reader opened on the full list; kept by web/main.ts across re-renders, never stored. */
-export interface ListView {
-  /** Rows expanded in place (item ids). */
-  expanded: ReadonlySet<string>;
-  /** Sections showing all their rows (section ids such as "sec-now"). */
-  showAll: ReadonlySet<string>;
+/** What just happened on the screen, so it can be undone; kept by web/main.ts for this visit, never stored. */
+export interface LastAction {
+  kind: "done" | "skipped";
+  id: string;
 }
-export const NO_VIEW: ListView = { expanded: new Set(), showAll: new Set() };
+export interface HomeOptions {
+  last?: LastAction | null;
+}
 
 const stepHref = (id: string) => `#step/${encodeURIComponent(id)}`;
 
@@ -390,129 +362,151 @@ function docsOf(t: Task, ctx: Ctx): ContentDocument[] {
 }
 
 const isFinished = (p: PlannedItem) => p.review === "handled" || p.review === "not_needed";
+const isDone = (p: PlannedItem) => Boolean(p.item.completedOn) || isFinished(p);
 
-/** The date line: when, how long is left, done or handled, and the step's tags. */
-function whenLine(p: PlannedItem, ctx: Ctx): Html {
-  const i = p.item;
-  const timing = timingText(i);
-  const tags = [
-    i.status === "maybe" ? "Might apply" : null,
-    PRIORITY_TAG[i.task.priority] ?? null,
-    p.urgent ? "Due soon" : null,
-  ].filter((x): x is string => Boolean(x));
-  return html`<p class="when"><strong>${timing.kind}:</strong> ${timing.when}${timing.estimated ? " (estimated)" : ""}
-    ${isFinished(p) ? html`<span class="meta">· ${p.review === "handled" ? "handled" : "didn't need it"}</span>` : null}
-    ${i.window?.toDate && !i.completedOn && !p.passed ? html`<span class="meta">· ends ${endsText(ctx.today, i.window.toDate)}</span>` : null}
-    ${i.completedOn ? html`<span class="meta">· done ${formatDate(i.completedOn)}</span>` : null}
-    ${tags.map((x) => html` <span class="tag tag-${x.toLowerCase().replace(/ /g, "-")}">${x}</span>`)}</p>`;
-}
+/** A step's title in the simple view: the short one when it has one. */
+export const shortTitle = (t: Task): string => t.brief?.title.en ?? t.title.en;
 
-function checkbox(p: PlannedItem): Html | null {
-  const i = p.item;
-  // A "whenever" step is never checked off (it comes up again); a passed step is answered instead.
-  if (i.phase === "whenever" || (p.passed && p.review === null)) return null;
-  const done = Boolean(i.completedOn) || isFinished(p);
-  // The label around the box is its 44px touch target.
-  return html`<label class="check"><input type="checkbox" id="done-${i.task.id}" data-action="toggle-done" data-id="${i.task.id}" ${done ? html`checked` : null}
-    aria-label="Done: ${i.task.title.en}"></label>`;
-}
+const tagsOf = (p: PlannedItem): string[] =>
+  [PRIORITY_TAG[p.item.task.priority] ?? null, p.urgent ? "Due soon" : null].filter((x): x is string => Boolean(x));
+const tagLine = (p: PlannedItem): Html | null => {
+  const tags = tagsOf(p);
+  return tags.length ? html`<p class="tags">${tags.map((x) => html`<span class="tag tag-${x.toLowerCase().replace(/ /g, "-")}">${x}</span>`)}</p>` : null;
+};
 
 const noteLine = (n: ChecklistItem["notes"][number]) =>
   html`<li>${n.status === "maybe" ? html`<em>If this applies to you:</em> ` : null}${n.text.en}</li>`;
 
-/**
- * One compact row of the full list (U1): checkbox, title, date line. The title expands the row in
- * place to the summary, the notes, what to bring and links to the full details. The notes are
- * inside the expanding part, never below a closed one (the U1 disclosure fix).
- */
-function itemRow(p: PlannedItem, ctx: Ctx, extra = false): Html {
-  const i = p.item;
-  const t = i.task;
-  const v = verificationView(t);
-  const docs = docsOf(t, ctx);
-  const done = Boolean(i.completedOn) || isFinished(p);
-  const open = ctx.view.expanded.has(t.id);
-  const plainNotes = i.notes.filter((n) => !n.sourceNote);
-  const moreId = `more-${t.id}`;
-  return html`<li class="item row${p.urgent ? " urgent" : ""}${done ? " done" : ""}${extra ? " extra" : ""}" id="item-${t.id}">
-    <div class="item-head">
-      ${checkbox(p)}
-      <h3 tabindex="-1"><button type="button" class="row-toggle" data-action="toggle-row" data-id="${t.id}"
-        aria-expanded="${open ? "true" : "false"}" aria-controls="${moreId}">${t.title.en}</button></h3>
-    </div>
-    ${whenLine(p, ctx)}
-    ${v.timingDiffers && !i.completedOn ? html`<p class="calm-note">Sources differ on this date; see Source notes.</p>` : null}
-    ${reviewBox(p, ctx.today)}
-    <div class="row-more" id="${moreId}" ${open ? null : html`hidden`}>
-      ${timingText(i).estimated ? html`<p class="calm-note">Estimated dates: ${i.dateEstimate!.en}</p>` : null}
-      <p class="summary">${t.summary.en}</p>
-      ${maybeNote(i, ctx)}
-      ${plainNotes.length ? html`<ul class="notes">${plainNotes.map(noteLine)}</ul>` : null}
-      ${currentAmounts(t)}
-      ${docs.length ? html`<h4>Bring</h4><ul class="bring">${docs.map((d) => html`<li><a href="#doc-${d.id}">${d.title.en}</a></li>`)}</ul>` : null}
-      <p class="row-links no-print"><a href="${stepHref(t.id)}">Full details</a>
-        <a href="${stepHref(t.id)}">${v.pageCount} ${v.pageCount === 1 ? "source" : "sources"}</a></p>
-      ${reportLink(ctx, "step", ctx.content.tasks.find((c) => c.id === t.id.split("@")[0]) ?? t)}
-    </div>
-    <div class="print-only">
-      <ol class="steps">${t.steps.map((s) => html`<li>${s.en}</li>`)}</ol>
-      ${t.where?.office ? html`<p><strong>Where:</strong> ${t.where.office.en}</p>` : null}
-      ${t.cost ? html`<p><strong>Cost:</strong> ${t.cost.en}</p>` : null}
-    </div>
-  </li>`;
+const SOURCES_DIFFER = "Sources differ on the date for this step. Check it with the office before you rely on it.";
+
+/** A step that has no short version yet says so, and hides nothing: its notes, cost and summary stay open. */
+function beforeYouStart(i: ChecklistItem): boolean {
+  return !i.task.brief && (i.notes.some((n) => !n.sourceNote) || Boolean(i.task.cost));
 }
 
-/** The details view of one step (U1): everything a step has, nothing left out. */
+/**
+ * What must never be hidden, one plain sentence each: sources that disagree on the date, the short
+ * version's own warning, and the notes for this reader that could cost a deadline, money or a right.
+ * `where` changes only how a step with no short version points at its full text.
+ */
+export function warningsOf(p: PlannedItem, where: "home" | "step"): string[] {
+  const i = p.item;
+  if (isDone(p)) return [];
+  const notes = (i.task.brief ? i.notes : []).flatMap((n) => (n.warning ? [`${n.status === "maybe" ? "If this applies to you: " : ""}${n.warning.en}`] : []));
+  return [
+    verificationView(i.task).timingDiffers ? SOURCES_DIFFER : null,
+    i.task.brief?.warning?.en ?? null,
+    ...notes,
+    beforeYouStart(i)
+      ? where === "home"
+        ? "Open this step before you act. It has details that can change what you pay, your dates or your rights."
+        : "Read “Costs, limits and exceptions” below too. It can change what you pay, your dates or your rights."
+      : null,
+  ].filter((x): x is string => x !== null);
+}
+
+const warningBox = (lines: string[]): Html | null =>
+  lines.length ? html`<div class="warn"><p class="warn-label">Important</p>${lines.map((x) => html`<p>${x}</p>`)}</div>` : null;
+
+/** The site a link opens, named so nobody takes one office's site for another's. */
+const hostOf = (url: string): string => {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return "the website";
+  }
+};
+
+function whereText(t: Task): Html {
+  const link = t.where?.online_url ? extLink(t.where.online_url, `Open ${hostOf(t.where.online_url)}`) : null;
+  if (t.brief) return html`${t.brief.where.en}${link ? html` ${link}` : null}`;
+  if (t.where?.office || link) return html`${t.where?.office?.en ?? ""}${link ? html` ${link}` : null}`;
+  return html`We don't list an office for this step. The instructions say what to do.`;
+}
+
+const NOTHING_TO_BRING = "We don't list anything to bring.";
+/** What to bring as a list of names: the short version's, or the documents' titles. */
+function bringList(t: Task, ctx: Ctx): Html {
+  const names = t.brief ? t.brief.bring.map((b) => b.en) : docsOf(t, ctx).map((d) => d.title.en);
+  return names.length ? html`<ul class="bring">${names.map((n) => html`<li>${n}</li>`)}</ul>` : html`<p>${NOTHING_TO_BRING}</p>`;
+}
+
+function whenText(p: PlannedItem, ctx: Ctx): Html {
+  const w = byWhen(p.item, ctx.today);
+  const date = isFinished(p) ? (p.review === "handled" ? "Handled" : "You didn't need this") : w.date;
+  return html`<p class="when"><strong>${date}</strong></p>${w.notes.length && !isDone(p) ? html`<p class="when-notes">${w.notes.join(" ")}</p>` : null}`;
+}
+
+/** The short name of what can be done with a step now: done, not now, or the way back. */
+function stepButtons(p: PlannedItem, ctx: Ctx): Html | null {
+  const { task, phase } = p.item;
+  // A "whenever" step comes up again, so it is never done; a passed step is answered instead (reviewBox).
+  if (phase === "whenever") return null;
+  if (isDone(p)) return html`<div class="buttons no-print"><button type="button" data-action="undo-done" data-id="${task.id}">Not done after all</button></div>`;
+  if (p.passed && p.review === null) return null;
+  const aside = isSkipped(p, ctx.state.skipped ?? {}, ctx.today);
+  return html`<div class="buttons main-buttons no-print">
+    <button type="button" class="primary" data-action="mark-done" data-id="${task.id}">Done</button>
+    ${aside
+      ? html`<button type="button" data-action="unskip" data-id="${task.id}">Bring this step back</button>`
+      : html`<button type="button" data-action="skip-step" data-id="${task.id}">Not now</button>`}</div>`;
+}
+
+/** One document in full: flags, how to get it, and when a translation is needed. */
+const documentText = (d: ContentDocument): Html => html`
+  ${docFlags(d).length ? html`<p class="tags">${docFlags(d).map((f) => html`<span class="tag">${f}</span>`)}</p>` : null}
+  <p>${d.how_to_obtain.en}</p>
+  ${d.translation_needed === "depends" && d.translation_condition ? html`<p><strong>Translation:</strong> ${d.translation_condition.en}</p>` : null}`;
+
+/**
+ * One step (simple view), always in the same order: what must not be missed, Do this, Where, Bring,
+ * By when. With a short version, the full text is in the closed "Why?"; without one, everything
+ * stays open under "Costs, limits and exceptions". The sources are in the closed "Sources".
+ */
 function stepDetails(p: PlannedItem, ctx: Ctx): Html {
   const i = p.item;
   const t = i.task;
-  const v = verificationView(t);
+  const b = t.brief;
   const docs = docsOf(t, ctx);
-  const done = Boolean(i.completedOn) || isFinished(p);
   const plainNotes = i.notes.filter((n) => !n.sourceNote);
-  const sourceNotes = i.notes.filter((n) => n.sourceNote);
-  const box = checkbox(p);
-  return html`<article class="item details${p.urgent ? " urgent" : ""}${done ? " done" : ""}" id="item-${t.id}">
-    <h1 tabindex="-1">${t.title.en}</h1>
-    ${whenLine(p, ctx)}
-    ${v.timingDiffers && !i.completedOn ? html`<p class="calm-note">Sources differ on this date; see Source notes.</p>` : null}
-    ${timingText(i).estimated ? html`<p class="calm-note">Estimated dates: ${i.dateEstimate!.en}</p>` : null}
-    <p class="summary">${t.summary.en}</p>
-    ${reviewBox(p, ctx.today)}
+  const estimate = timingText(i).estimated ? html`<p>${i.dateEstimate!.en}</p>` : null;
+  const notes = plainNotes.length ? html`<ul class="notes">${plainNotes.map(noteLine)}</ul>` : null;
+  const cost = t.cost ? html`<h3>Cost</h3><p>${t.cost.en}</p>` : null;
+  const steps = html`<ol class="steps">${t.steps.map((s) => html`<li>${s.en}</li>`)}</ol>`;
+  return html`<article class="item details${isDone(p) ? " done" : ""}" id="item-${t.id}">
+    <h1 tabindex="-1">${shortTitle(t)}</h1>
+    ${tagLine(p)}
     ${maybeNote(i, ctx)}
-    ${box ? html`<p class="done-toggle">${box}<span aria-hidden="true">Done</span></p>` : null}
-    <h2>What to do</h2>
-    <ol class="steps">${t.steps.map((s) => html`<li>${s.en}</li>`)}</ol>
-    ${plainNotes.length ? html`<ul class="notes">${plainNotes.map(noteLine)}</ul>` : null}
-    ${docs.length
-      ? html`<h2>What to bring</h2><ul class="bring-docs">${docs.map((d) => html`<li id="doc-${d.id}"><strong>${d.title.en}</strong>
-          ${docFlags(d).length ? html`<p class="tags">${docFlags(d).map((f) => html`<span class="tag">${f}</span>`)}</p>` : null}
-          <p>${d.how_to_obtain.en}</p>
-          ${d.translation_needed === "depends" && d.translation_condition ? html`<p><strong>Translation:</strong> ${d.translation_condition.en}</p>` : null}</li>`)}</ul>`
-      : null}
-    ${t.where && (t.where.office || t.where.online_url)
-      ? html`<h2>Where</h2><p>${t.where.office?.en ?? ""}${t.where.online_url ? html` ${extLink(t.where.online_url, "Online")}` : null}</p>`
-      : null}
-    ${t.cost ? html`<h2>Cost</h2><p>${t.cost.en}</p>` : null}
-    ${currentAmounts(t)}
-    ${i.after.length ? html`<h2>Do this after</h2><ul>${i.after.map((id) => html`<li><a href="${stepHref(id)}">${ctx.titleOf(id)}</a></li>`)}</ul>` : null}
-    <h2>Why this is on your list</h2>${whyLines(i, ctx)}
-    ${sourceNotesBox(t, sourceNotes.map(noteLine))}
-    ${verificationDetails(t)}
-    ${reportLink(ctx, "step", ctx.content.tasks.find((c) => c.id === t.id.split("@")[0]) ?? t)}
+    ${warningBox(warningsOf(p, "step"))}
+    ${reviewBox(p, ctx.today)}
+    <section class="part part-do"><h2>Do this</h2>
+      ${b ? html`<ol class="steps">${b.steps.map((s) => html`<li>${s.en}</li>`)}</ol>` : steps}</section>
+    <section class="part part-where"><h2>Where</h2><p>${whereText(t)}</p></section>
+    <section class="part part-bring"><h2>Bring</h2>
+      ${b || !docs.length
+        ? bringList(t, ctx)
+        : html`<ul class="bring-docs">${docs.map((d) => html`<li><strong>${d.title.en}</strong>${documentText(d)}</li>`)}</ul>`}</section>
+    <section class="part part-when"><h2>By when</h2>${whenText(p, ctx)}
+      ${b ? null : estimate}
+      ${i.after.length ? html`<p>Do this first:</p><ul>${i.after.map((id) => html`<li><a href="${stepHref(id)}">${ctx.titleOf(id)}</a></li>`)}</ul>` : null}</section>
+    ${b
+      ? null
+      : html`<section class="part part-before"><h2>Costs, limits and exceptions</h2><p class="summary">${t.summary.en}</p>${notes}${cost}${currentAmounts(t)}</section>`}
+    ${stepButtons(p, ctx)}
+    <details class="why"><summary>Why?</summary>
+      <div class="more-body"><h3>Why this is on your list</h3>${whyLines(i, ctx)}
+      ${b
+        ? html`<h3>The full version</h3><p class="summary">${t.summary.en}</p>${steps}
+          ${t.where?.office ? html`<p><strong>Where:</strong> ${t.where.office.en}</p>` : null}${estimate}
+          ${notes ? html`<h3>Exceptions and extra details</h3>${notes}` : null}${cost}${currentAmounts(t)}
+          ${docs.length ? html`<h3>About the papers</h3><ul class="bring-docs">${docs.map((d) => html`<li><strong>${d.title.en}</strong>${documentText(d)}</li>`)}</ul>` : null}`
+        : null}</div></details>
+    <details class="step-sources"><summary>Sources</summary>
+      <div class="more-body">${sourceNotesBox(t, i.notes.filter((n) => n.sourceNote).map(noteLine), true)}
+      ${verificationDetails(t, { open: true })}
+      ${docs.length ? html`<h3>Sources for the papers</h3><ul class="bring-docs">${docs.map((d) => html`<li><strong>${d.title.en}</strong>${sourceNotesBox(d, [])}${verificationDetails(d)}</li>`)}</ul>` : null}
+      ${reportLink(ctx, "step", ctx.content.tasks.find((c) => c.id === t.id.split("@")[0]) ?? t)}</div></details>
   </article>`;
-}
-
-function section(id: string, title: string, intro: string | null, items: PlannedItem[], ctx: Ctx, actions: Html | null = null, limit = false): Html | null {
-  if (!items.length) return null;
-  const all = !limit || items.length <= ROWS_SHOWN || ctx.view.showAll.has(id);
-  const hidden = all ? 0 : items.length - ROWS_SHOWN;
-  return html`<section class="phase" aria-labelledby="${id}">
-    <h2 id="${id}" tabindex="-1">${title} <span class="count">(${items.length})</span></h2>
-    ${intro ? html`<p class="intro">${intro}</p>` : null}
-    ${actions}
-    <ul class="items">${items.map((p, k) => itemRow(p, ctx, k >= ROWS_SHOWN && !all))}</ul>
-    ${hidden ? html`<p class="no-print"><button type="button" class="link show-more" data-action="show-more" data-section="${id}">Show ${hidden} more</button></p>` : null}</section>`;
 }
 
 function docFlags(d: ContentDocument): string[] {
@@ -524,30 +518,28 @@ function docFlags(d: ContentDocument): string[] {
   ].filter((x): x is string => Boolean(x));
 }
 
+/** Every paper the reader's steps ask for, in one closed list at the end of All my steps. */
 function documentsSection(ctx: Ctx): Html | null {
   const list = ctx.checklist.documents.map((d) => ({ ...d, doc: ctx.docs.get(d.id) })).filter((d) => d.doc);
   if (!list.length) return null;
-  return html`<section class="documents" aria-labelledby="documents-title">
-    <h2 id="documents-title" tabindex="-1">Documents <span class="count">(${list.length})</span></h2>
+  return html`<section class="documents" aria-labelledby="documents-title"><details class="group g-documents">
+    <summary><h2 id="documents-title">All the papers you need</h2></summary>
     <ul class="items">${list.map(({ doc, taskIds }) => {
       const d = doc!;
-      const flags = docFlags(d);
       return html`<li class="item doc" id="doc-${d.id}">
         <h3>${d.title.en}</h3>
-        ${flags.length ? html`<p class="tags">${flags.map((f) => html`<span class="tag">${f}</span>`)}</p>` : null}
-        <p>${d.how_to_obtain.en}</p>
-        ${d.translation_needed === "depends" && d.translation_condition ? html`<p><strong>Translation:</strong> ${d.translation_condition.en}</p>` : null}
+        ${documentText(d)}
         <p class="meta">Needed for: ${taskIds.map((id, k) => html`${k ? ", " : ""}<a href="${stepHref(id)}">${ctx.titleOf(id)}</a>`)}</p>
         ${sourceNotesBox(d, [])}
         ${verificationDetails(d)}
         ${reportLink(ctx, "document", d)}</li>`;
-    })}</ul></section>`;
+    })}</ul></details></section>`;
 }
 
 /** Everything one checklist screen needs: the checklist, its plan and the shared rendering context. */
-function prepare(content: AppContent, state: AppState, today: string, site: SiteInfo, view: ListView, built?: Checklist) {
+function prepare(content: AppContent, state: AppState, today: string, site: SiteInfo, built?: Checklist) {
   const checklist = built ?? buildChecklist(content, { answers: state.answers, today, completed: state.completed });
-  const titles = new Map(checklist.items.map((i) => [i.task.id, i.task.title.en]));
+  const titles = new Map(checklist.items.map((i) => [i.task.id, shortTitle(i.task)]));
   const ctx: Ctx = {
     content,
     state,
@@ -556,14 +548,14 @@ function prepare(content: AppContent, state: AppState, today: string, site: Site
     titleOf: (id) => titles.get(id) ?? id,
     docs: new Map(content.documents.map((d) => [d.id, d])),
     site,
-    view,
   };
-  return { checklist, ctx, plan: planChecklist(checklist, state, today) };
+  const plan = planChecklist(checklist, state, today);
+  const arrival = state.answers[ARRIVAL_QUESTION_ID];
+  return { checklist, ctx, plan, home: homeView(plan, state.skipped ?? {}, today), arrival: typeof arrival === "string" ? arrival : null };
 }
 
-function arrivalLine(state: AppState, today: string): Html {
-  const arrival = state.answers[ARRIVAL_QUESTION_ID];
-  return html`<p class="meta">Today: ${formatDate(today)}. Arrival: ${typeof arrival === "string" ? `${formatDate(arrival)} (${relativeDays(today, arrival)})` : "not decided yet"}.</p>`;
+function arrivalLine(arrival: string | null, today: string): Html {
+  return html`<p class="meta">Today: ${formatDate(today)}. Arrival: ${arrival ? `${formatDate(arrival)} (${relativeDays(today, arrival)})` : "not decided yet"}.</p>`;
 }
 
 const upperFirst = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -574,11 +566,16 @@ function currentAmounts(t: Task): Html | null {
   return s ? html`<p class="current-amounts">These amounts change. For the current ${t.current_amounts!.what?.en ?? "ones"}, see ${extLink(s.url, upperFirst(sourceName(s)))}${s.language === "he" ? " (in Hebrew)" : ""}.</p>` : null;
 }
 
-const TOOLBAR = html`<div class="buttons toolbar no-print">
-  <button type="button" data-action="edit-answers">Change my answers</button>
-  <button type="button" data-action="print">Print</button>
-  <a class="button" href="#start">Start screen</a>
-</div>`;
+/** The quiet end of every checklist screen: settings, the full privacy text one tap away, and the site links. */
+function quietFoot(site: SiteInfo, withPrint = false): Html {
+  return html`<div class="quiet">
+    <p class="quiet-actions no-print"><button type="button" class="link" data-action="edit-answers">Change my answers</button>
+      <button type="button" class="link" data-action="clear">Clear my data</button>
+      ${withPrint ? html`<button type="button" class="link" data-action="print">Print</button> <a href="#start">Start screen</a>` : null}</p>
+    <details class="privacy no-print"><summary>Your privacy</summary>${PRIVACY_TEXT}</details>
+    ${DISCLAIMER}
+    ${siteFooter(site)}</div>`;
+}
 
 /**
  * Above every screen of the example checklist (N1): what it is, that nothing is saved, and the way
@@ -591,231 +588,137 @@ export const EXAMPLE_BANNER = html`<aside class="example-banner no-print" aria-l
   <button type="button" data-action="example-leave">Back to the start</button></p>
 </aside>`;
 
-function reviewSections(plan: Plan, ctx: Ctx, limit = false): Html {
-  return html`${section(
-    "sec-review",
-    "Did you already do these?",
-    "The usual time for these has passed. Tell us whether you did them, so your list shows only what still matters.",
-    plan.review,
-    ctx,
-    plan.review.length > 1
-      ? html`<div class="buttons no-print"><button type="button" data-action="review-all-yes">I've dealt with all of these: mark all ${plan.review.length} as done</button></div>
-          <p class="meta no-print">Optional steps are marked "handled", which says nothing about what you did. Or answer each step below; you can uncheck any of them later.</p>`
-      : null,
-    limit,
-  )}
-  ${section("sec-missed", "You may have missed these", "Each one says what to do now.", plan.missed, ctx)}`;
-}
-
-/**
- * The progress ring on the home screen: "5/38", labeled with what it counts (dated steps: steps
- * with no date and steps not yet scheduled have nothing to be on time for), and the same in words
- * for screen readers.
- */
-function ring(done: number, total: number): Html {
-  const r = 22;
-  const c = 2 * Math.PI * r;
-  const filled = total ? (done / total) * c : 0;
-  return html`<div class="ring-box"><div class="ring" role="img" aria-label="${progressLabel(done, total)}">
-    <svg viewBox="0 0 52 52" aria-hidden="true" focusable="false"><circle class="ring-track" cx="26" cy="26" r="${r}"></circle>
-      <circle class="ring-fill" cx="26" cy="26" r="${r}" stroke-dasharray="${filled.toFixed(2)} ${c.toFixed(2)}" transform="rotate(-90 26 26)"></circle></svg>
-    <span class="ring-text" aria-hidden="true">${done}/${total}</span></div>
-    <p class="ring-label" aria-hidden="true">steps with a date done</p></div>`;
-}
-
-/** What the progress ring and the full list's bar say, in words. */
-export const progressLabel = (done: number, total: number) => `${done} of ${total} steps with a date done`;
-
-/** "57 steps: 52 with a date, 2 whenever they apply, 3 not yet scheduled." Only the parts there are. */
-function stepCounts(home: HomeView): string {
-  const parts = [
-    `${home.total} with a date`,
-    home.whenever ? `${home.whenever} whenever ${home.whenever === 1 ? "it applies" : "they apply"}` : null,
-    home.unplaced ? `${home.unplaced} not yet scheduled` : null,
-  ].filter((x): x is string => Boolean(x));
-  const rest = home.all - home.total - home.whenever - home.unplaced;
-  if (rest > 0) parts.push(`${rest} done without a date`);
-  return parts.length > 1 ? `${home.all} ${home.all === 1 ? "step" : "steps"}: ${parts.join(", ")}.` : `${home.all} ${home.all === 1 ? "step" : "steps"}, all with a date.`;
-}
-
-/** The hero's badge: when the step is due, or when it opens. */
-function dueBadge(i: ChecklistItem, today: string): string {
-  const w = i.window;
-  if (w?.fromDate && w.fromDate > today) return `Opens ${endsText(today, w.fromDate)}`;
-  if (w?.toDate) {
-    const when = endsText(today, w.toDate);
-    // A suggested time is not a deadline: say so (U2 review), as the Coming up rows do.
-    if (!i.hardDeadline) return `Suggested ${/^in /.test(when) ? `within ${when.slice(3)}` : `by ${when}`}`;
-    return `Deadline ${/^(in |today|tomorrow)/.test(when) ? when : `by ${when}`}`;
-  }
-  const t = timingText(i);
-  return `${t.kind}: ${t.when}`;
-}
-
+/** The one next step: what, where, what to bring and by when, and two buttons. */
 function heroCard(p: PlannedItem, ctx: Ctx): Html {
-  const i = p.item;
-  const t = i.task;
-  const docs = docsOf(t, ctx);
+  const t = p.item.task;
   return html`<section class="hero" aria-labelledby="sec-hero">
-    <p class="hero-label">Next up</p>
-    <p class="hero-badges"><span class="badge">${dueBadge(i, ctx.today)}</span>${t.priority === "critical" ? html` <span class="pill essential">Essential</span>` : null}${i.status === "maybe" ? html` <span class="pill">Might apply</span>` : null}</p>
-    <h2 id="sec-hero" tabindex="-1">${t.title.en}</h2>
-    <p class="hero-summary">${t.summary.en}</p>
-    ${docs.length ? html`<h3>Bring</h3><ul class="bring">${docs.map((d) => html`<li>${d.title.en}</li>`)}</ul>` : null}
-    <div class="buttons no-print">
-      <button type="button" class="hero-done" data-action="mark-done" data-id="${t.id}">Mark done</button>
-      <a class="button" href="${stepHref(t.id)}">Details</a>
-    </div>
+    <h2 id="sec-hero" tabindex="-1">${shortTitle(t)}</h2>
+    ${tagLine(p)}
+    ${p.item.status === "maybe" ? html`<p>This might not apply to you. Open the step to check.</p>` : null}
+    ${warningBox(warningsOf(p, "home"))}
+    <h3>Where</h3><p>${whereText(t)}</p>
+    <h3>Bring</h3>${bringList(t, ctx)}
+    <h3>By when</h3>${whenText(p, ctx)}
+    <p class="how no-print"><a href="${stepHref(t.id)}">How to do this step</a></p>
+    ${stepButtons(p, ctx)}
   </section>`;
 }
 
-/** A "Coming up" row: a date block (month and day of the due date), the title and its timing. */
-function upRow(p: PlannedItem): Html {
-  const i = p.item;
-  const t = timingText(i);
-  const due = i.window?.toDate;
-  const [, m, d] = due ? due.split("-").map(Number) : [];
-  const line = i.hardDeadline && due ? `Deadline: ${formatDate(due)}` : `${t.kind}: ${t.when}`;
-  return html`<li class="up">
-    <span class="date-block" aria-hidden="true">${due ? html`<span class="mon">${MONTH_NAMES[m! - 1]}</span><span class="day">${d}</span>` : null}</span>
-    <div><a href="${stepHref(i.task.id)}">${i.task.title.en}</a>
-      <p class="meta">${line}${i.task.priority === "critical" ? html` <span class="tag tag-essential">Essential</span>` : null}</p></div></li>`;
+/** "Done: Plan your lift. Undo" after a button on this screen: a slip is one tap to fix. */
+function lastLine(last: LastAction | null | undefined, ctx: Ctx): Html | null {
+  if (!last) return null;
+  const title = ctx.titleOf(last.id);
+  return html`<p class="last-action no-print" role="status">${last.kind === "done" ? "Done" : "Set aside, not done"}: ${title}.
+    <button type="button" class="link" data-action="${last.kind === "done" ? "undo-done" : "unskip"}" data-id="${last.id}">Undo</button></p>`;
 }
 
-const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
-/** "2 steps have no date: they apply each time … (before you sign any lease; before each long stay abroad)." */
-function wheneverText(plan: Plan): string {
-  const items = plan.groups.find((g) => g.phase === "whenever")?.items ?? [];
-  const triggers = items.map((p) => p.item.trigger?.en).filter((x): x is string => Boolean(x)).map((x) => x.charAt(0).toLowerCase() + x.slice(1));
-  const lead = items.length === 1 ? "1 step has no date: it applies each time its situation comes up" : `${items.length} steps have no date: they apply each time their situation comes up`;
-  return triggers.length ? `${lead} (${triggers.join("; ")}).` : `${lead}.`;
-}
-
-/** One line on the home screen that leads to a section of the full list. */
-function homeLine(id: string, title: string, text: string, target: string, link: string): Html {
-  return html`<section class="home-line" aria-labelledby="${id}">
-    <h2 id="${id}" tabindex="-1">${title}</h2>
-    <p>${text} <button type="button" class="link" data-action="open-list" data-target="${target}">${link}</button></p></section>`;
-}
-
-/** The home screen (U1): "Next up". Passed steps to answer, the hero, what comes next, and lines to the rest. */
-export function renderHome(content: AppContent, state: AppState, today: string, site: SiteInfo = NO_SITE, view: ListView = NO_VIEW): Html {
-  const { ctx, plan } = prepare(content, state, today, site, view);
-  const home = homeView(plan);
-  const arrival = state.answers[ARRIVAL_QUESTION_ID];
-  const day = dayCount(today, typeof arrival === "string" ? arrival : null);
-  const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
-  // The right-hand column at 1100px and wider (U2); below that, it follows "Coming up".
-  const side = [
-    home.noRush ? homeLine("sec-norush", "No rush", `${count(home.noRush, "step is", "steps are")} open for a year or more.`, "sec-long_running", "See them") : null,
-    home.whenever ? homeLine("sec-whenever-line", "Whenever it applies", wheneverText(plan), "sec-whenever", "See them") : null,
-    home.unplaced ? homeLine("sec-unplaced-line", "Not yet scheduled", `${count(home.unplaced, "step needs", "steps need")} more answers or research before it can be dated.`, "sec-unplaced", "See them") : null,
-    savedLettersSection(content.letters ?? [], state, today),
-  ];
+/** The home screen (simple view): one step, and one link to the rest. */
+export function renderHome(content: AppContent, state: AppState, today: string, site: SiteInfo = NO_SITE, opts: HomeOptions = {}): Html {
+  const { ctx, plan, home } = prepare(content, state, today, site);
   return html`
     <section class="checklist home">
-      <header class="home-head">
-        <div>
-          <h1 tabindex="-1">Next up</h1>
-          <p class="day">${day ?? "Add your arrival date to count the days"}</p>
-          ${arrivalLine(state, today)}
-          <p class="meta step-counts">${stepCounts(home)}</p>
-        </div>
-        ${ring(home.done, home.total)}
-      </header>
-      ${TOOLBAR}
-      ${reviewSections(plan, ctx, true)}
-      <div class="home-cols">
-        <div class="home-main">
+      <h1 tabindex="-1">Your next step</h1>
+      ${lastLine(opts.last, ctx)}
+      ${home.passed
+        ? html`<p class="passed-line">Some dates have already passed. <button type="button" class="link" data-action="open-list"
+            data-target="${plan.review.length ? "sec-review" : "sec-missed"}">Check those steps</button></p>`
+        : null}
       ${home.hero
         ? heroCard(home.hero, ctx)
-        : html`<section class="hero quiet" aria-labelledby="sec-hero"><p class="hero-label">Next up</p>
-            <h2 id="sec-hero" tabindex="-1">Nothing is due soon</h2><p>Nothing on your list is open now or coming up soon. The full list has what comes later.</p></section>`}
-      ${home.comingUp.length
-        ? html`<section class="coming-up" aria-labelledby="sec-coming"><h2 id="sec-coming" tabindex="-1">Coming up</h2>
-            <ul class="up-list">${home.comingUp.map(upRow)}</ul></section>`
-        : null}
-        </div>
-        ${side.some(Boolean) ? html`<div class="home-side">${side}</div>` : null}
-      </div>
-      <p class="all-steps no-print"><button type="button" class="primary" data-action="open-list">All ${home.all} steps</button>
-        ${content.letters?.length ? html`<button type="button" data-action="open-letter">Explain a letter</button>` : null}</p>
-      ${privacy(true)}
-      ${DISCLAIMER}
-      ${siteFooter(site)}
+        : html`<section class="hero" aria-labelledby="sec-hero"><h2 id="sec-hero" tabindex="-1">${home.skipped.length ? "You set the open steps aside" : "Nothing is due soon"}</h2>
+            <p>${home.skipped.length ? "Open them again when you are ready." : "Your other steps come later, or only if they apply to you."}</p></section>`}
+      <p class="all-steps no-print"><button type="button" class="link" data-action="open-list">See all my steps</button></p>
+      ${home.skipped.length ? html`<p class="all-steps no-print"><button type="button" class="link" data-action="open-list" data-target="sec-skipped">Steps I set aside</button></p>` : null}
+      ${savedLettersSection(content.letters ?? [], state, today)}
+      ${content.letters?.length ? html`<p class="all-steps no-print"><button type="button" class="link" data-action="open-letter">Explain a letter</button></p>` : null}
+      ${quietFoot(site)}
     </section>`;
 }
 
-/** The full list (U1): every step in its section, as compact rows, with a sticky bar of section chips. */
-export function renderChecklist(content: AppContent, state: AppState, today: string, site: SiteInfo = NO_SITE, view: ListView = NO_VIEW): Html {
-  return renderBuiltChecklist(content, buildChecklist(content, { answers: state.answers, today, completed: state.completed }), state, today, site, view);
+/** One row of All my steps: title and date, and the way in. The printout also has the full text. */
+function itemRow(p: PlannedItem, ctx: Ctx, group: GroupId): Html {
+  const i = p.item;
+  const t = i.task;
+  const docs = docsOf(t, ctx);
+  const plainNotes = i.notes.filter((n) => !n.sourceNote);
+  const when = byWhen(i, ctx.today).short;
+  const date = isFinished(p) ? (p.review === "handled" ? "Handled" : "Didn't need it") : when;
+  return html`<li class="item row${p.urgent ? " urgent" : ""}${isDone(p) ? " done" : ""}" id="item-${t.id}">
+    <a class="row-link" href="${stepHref(t.id)}"><span class="row-title">${shortTitle(t)}</span>
+      <span class="row-date">${date}${i.status === "maybe" && group !== "conditional" ? " · only if it applies to you" : ""}</span></a>
+    ${isDone(p) ? null : reviewBox(p, ctx.today)}
+    <div class="print-only">
+      ${warningsOf(p, "home").length && t.brief ? html`<p>${warningsOf(p, "home").join(" ")}</p>` : null}
+      <p class="summary">${t.summary.en}</p>
+      <ol class="steps">${t.steps.map((s) => html`<li>${s.en}</li>`)}</ol>
+      ${plainNotes.length ? html`<ul class="notes">${plainNotes.map(noteLine)}</ul>` : null}
+      ${docs.length ? html`<p><strong>Bring:</strong> ${docs.map((d) => d.title.en).join("; ")}</p>` : null}
+      ${t.where?.office ? html`<p><strong>Where:</strong> ${t.where.office.en}</p>` : null}
+      ${t.cost ? html`<p><strong>Cost:</strong> ${t.cost.en}</p>` : null}
+      ${verificationView(t).timingDiffers && !isDone(p) ? html`<p>${SOURCES_DIFFER}</p>` : null}
+    </div>
+  </li>`;
+}
+
+const GROUP_INTROS: Partial<Record<GroupId, string>> = {
+  review: "The usual time for these has passed. Tell us whether you did them.",
+  missed: "Each one says what to do now.",
+  undated: "These have no date yet, so don't wait for one. Open each to see when it matters.",
+  conditional: "Skip the ones that aren't about you.",
+};
+
+function groupSection(g: StepGroup, plan: Plan, ctx: Ctx): Html {
+  const markAll =
+    g.id === "review" && plan.review.length > 1
+      ? html`<div class="buttons no-print"><button type="button" data-action="review-all-yes">I've dealt with all of these: mark all ${plan.review.length} as done</button></div>
+          <p class="meta no-print">Optional steps are marked "handled", which says nothing about what you did. You can undo any of them later.</p>`
+      : null;
+  return html`<section class="phase" aria-labelledby="sec-${g.id}"><details class="group g-${g.id}" ${g.current ? html`open` : null}>
+    <summary><h2 id="sec-${g.id}">${GROUPS[g.id]}</h2></summary>
+    ${GROUP_INTROS[g.id] ? html`<p class="intro">${GROUP_INTROS[g.id]!}</p>` : null}
+    ${markAll}
+    <ul class="items">${g.items.map((p) => itemRow(p, ctx, g.id))}</ul></details></section>`;
+}
+
+/** All my steps (simple view): a few groups, titles and dates only; the current group starts open. */
+export function renderChecklist(content: AppContent, state: AppState, today: string, site: SiteInfo = NO_SITE): Html {
+  return renderBuiltChecklist(content, buildChecklist(content, { answers: state.answers, today, completed: state.completed }), state, today, site);
 }
 
 /** renderChecklist for a checklist already built from the same state and today (tests reuse it). */
-export function renderBuiltChecklist(content: AppContent, built: Checklist, state: AppState, today: string, site: SiteInfo = NO_SITE, view: ListView = NO_VIEW): Html {
-  const { checklist, ctx, plan } = prepare(content, state, today, site, view, built);
-  const home = homeView(plan);
-  const total = checklist.items.length;
-  const maybe = checklist.items.filter((i) => i.status === "maybe").length;
-  const taskTitle = new Map(content.tasks.map((t) => [t.id, t.title.en]));
-  const chips: [string, number][] = [
-    ["sec-review", plan.review.length],
-    ["sec-missed", plan.missed.length],
-    ["sec-now", plan.now.length],
-    ...plan.groups.map((g) => [`sec-${g.phase}`, g.items.length] as [string, number]),
-  ];
+export function renderBuiltChecklist(content: AppContent, built: Checklist, state: AppState, today: string, site: SiteInfo = NO_SITE): Html {
+  const { checklist, ctx, plan, home, arrival } = prepare(content, state, today, site, built);
+  const taskTitle = new Map(content.tasks.map((t) => [t.id, shortTitle(t)]));
   return html`
     <section class="checklist list">
-      <header class="checklist-head">
-        <p class="no-print"><a href="#" class="back-link">Next up</a></p>
-        <h1 tabindex="-1">All steps</h1>
-        ${arrivalLine(state, today)}
-        <p>${total} steps: ${total - maybe} apply to you and ${maybe} might apply. ${plan.done.length} done.</p>
-        ${TOOLBAR}
-      </header>
-      <div class="sticky-bar no-print">
-        <progress max="${home.total}" value="${home.done}" aria-label="${progressLabel(home.done, home.total)}"></progress>
-        <nav aria-label="Sections"><ul class="chips">${chips
-          .filter(([, n]) => n > 0)
-          .map(([id, n]) => html`<li><button type="button" class="chip" data-action="jump" data-target="${id}">${CHIP_LABELS[id] ?? id} <span class="count">${n}</span></button></li>`)}</ul></nav>
-      </div>
-      ${reviewSections(plan, ctx)}
+      <p class="no-print"><a href="#" class="back-link">Back to my next step</a></p>
+      <h1 tabindex="-1">All my steps</h1>
+      ${arrivalLine(arrival, today)}
       ${savedLettersSection(content.letters ?? [], state, today)}
-      ${section("sec-now", "To do now", "Open now, or opening in the next two weeks. Anything with a deadline in the next two weeks comes first.", plan.now, ctx, null, true)}
-      ${plan.groups.map((g) => section(`sec-${g.phase}`, PHASE_TITLES[g.phase], PHASE_INTROS[g.phase] ?? null, g.items, ctx, null, true))}
+      ${stepGroups(plan, home, arrival).map((g) => groupSection(g, plan, ctx))}
       ${documentsSection(ctx)}
-      ${plan.done.length
-        ? html`<section class="done-list" aria-labelledby="done-title"><details>
-            <summary><h2 id="done-title">Done or handled <span class="count">(${plan.done.length})</span></h2></summary>
-            <ul class="items">${plan.done.map((p) => itemRow(p, ctx))}</ul></details></section>`
-        : null}
       ${checklist.notApplicable.length
-        ? html`<section class="not-applicable no-print"><details>
-            <summary><h2>Not on your list <span class="count">(${checklist.notApplicable.length})</span></h2></summary>
-            <p>Based on your answers, these don't apply to you.</p>
+        ? html`<section class="not-applicable no-print" aria-labelledby="na-title"><details class="group g-na">
+            <summary><h2 id="na-title">Not on your list</h2></summary>
+            <p class="intro">Based on your answers, these don't apply to you.</p>
             <ul>${checklist.notApplicable.map((id) => html`<li>${taskTitle.get(id) ?? id}</li>`)}</ul></details></section>`
         : null}
-      ${privacy(true)}
-      ${DISCLAIMER}
-      ${siteFooter(site)}
+      ${quietFoot(site, true)}
     </section>`;
 }
 
-/** The details view of one step (U1), or a short note when the step is not on the list. */
-export function renderStep(content: AppContent, state: AppState, today: string, itemId: string, site: SiteInfo = NO_SITE): Html {
-  const { ctx, plan } = prepare(content, state, today, site, NO_VIEW);
+/** One step's page, or a short note when the step is not on the list. */
+export function renderStep(content: AppContent, state: AppState, today: string, itemId: string, site: SiteInfo = NO_SITE, built?: Checklist): Html {
+  const { ctx, plan } = prepare(content, state, today, site, built);
   const all = [...plan.review, ...plan.missed, ...plan.now, ...plan.groups.flatMap((g) => g.items), ...plan.done];
   const p = all.find((x) => x.item.task.id === itemId);
   return html`
     <section class="checklist step-view">
-      <p class="no-print"><a href="#list" class="back-link">All steps</a> · <a href="#" class="back-link">Next up</a></p>
+      <p class="no-print"><a href="#" class="back-link">My next step</a> · <a href="#list" class="back-link">All my steps</a></p>
       ${p
         ? stepDetails(p, ctx)
         : html`<h1 tabindex="-1">This step isn't on your list</h1><p>It may not apply to you any more. <a href="#list">See all your steps</a>.</p>`}
-      ${TOOLBAR}
-      ${DISCLAIMER}
-      ${siteFooter(site)}
+      ${quietFoot(site)}
     </section>`;
 }
 
@@ -860,8 +763,8 @@ export function renderAbout(content: AppContent, site: SiteInfo = NO_SITE): Html
       <h2>Your privacy</h2>
       <p>Your answers are saved only in this browser and are never sent anywhere. The site has no accounts,
       no analytics and no cookies, and loads nothing from other sites. Like any website, the hosting
-      service may keep ordinary access logs of visits. <strong>Clear my data</strong> (in "Your privacy" on
-      Next up) or <strong>Clear and start over</strong> on the start screen removes everything the site saved. The example checklist on
+      service may keep ordinary access logs of visits. <strong>Clear my data</strong> (at the bottom of
+      Your next step) or <strong>Clear and start over</strong> on the start screen removes everything the site saved. The example checklist on
       the start screen is never saved.</p>
 
       ${content.letters?.length

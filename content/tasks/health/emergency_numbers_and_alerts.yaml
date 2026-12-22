@@ -16,6 +16,18 @@ steps:
   - en: "If someone in your household is deaf or hard of hearing: Magen David Adom takes emergency requests by text message or WhatsApp at 052-7000-101. Give your full name, exact address (street, house number, floor, apartment, city) and what happened."
   - en: "For questions about your rights as an oleh, call the Ministry of Aliyah's information center at *2994 (or 03-9733333). It answers in English and several other languages."
   - en: "For emotional support, the Ministry of Aliyah runs a hotline for olim with Eran at *3201, Sunday to Thursday, 4 to 9 pm, in English and other languages."
+# Simple view (docs/simple-view.md): the short version shown first. Only what the text above and the notes say.
+brief:
+  title: { en: "Save Israel's emergency numbers in your phone" }
+  steps:
+    - en: "Save these numbers: police 100, ambulance 101, fire and rescue 102."
+    - en: "Save 104 for the Home Front Command, which guides the public in emergencies such as rocket fire and earthquakes. Save 106 for your city or regional council."
+    - en: "Install the Home Front Command's official app. It sends alerts for where you are, and it works in English."
+    - en: "On an iPhone, turn off \"Offload Unused Apps\" in the App Store settings, so the alerts app isn't removed."
+    - en: "If someone at home is deaf or hard of hearing, save 052-7000-101. The ambulance service (Magen David Adom) takes texts and WhatsApp there."
+    - en: "Save *2994 for questions about your rights as an oleh (new immigrant). Save *3201 for emotional support, Sunday to Thursday, 4 to 9 pm. Both answer in English."
+  where: { en: "On your phone" }
+  bring: []
 applies_if: { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
 priority: important
 timing:

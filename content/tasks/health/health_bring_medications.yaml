@@ -10,6 +10,17 @@ steps:
   - en: "Bring a three-month supply of any medication you take regularly, or as much as your current health plan lets you get."
   - en: "Ask your doctor for a medical summary to give to your new family doctor in Israel."
   - en: "Don't pack cannabis or cannabis-based products or medication: they can't be brought into Israel, whatever the reason."
+# Simple view (docs/simple-view.md): the short version shown first. Only what the text above and the notes say.
+brief:
+  title: { en: "Pack your medicine and a medical summary" }
+  warning: { en: "Don't pack cannabis or any cannabis-based product or medicine. You can't bring it into Israel, whatever the reason." }
+  steps:
+    - en: "Pack enough for three months of any medicine you take regularly, or as much as your health plan lets you get."
+    - en: "Ask your doctor for a medical summary. You will give it to your new family doctor in Israel."
+  where: { en: "Your doctor, before your flight" }
+  bring:
+    - en: "Your medicine"
+    - en: "Your medical summary"
 applies_if: { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
 priority: optional
 timing:

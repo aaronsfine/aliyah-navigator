@@ -123,7 +123,7 @@ function deadlineBlock(l: LetterType, today: string, session: LetterSession | nu
   const added =
     saved && session?.added === saved.key && saved.letter === l.id
       ? html`<p class="added" role="status" tabindex="-1">Added to your checklist${savedDue(l, saved) ? html`: ${dueLabel(l)} <strong>${formatDate(savedDue(l, saved)!)}</strong>` : null}.
-          <a href="#">See it on Next up</a></p>`
+          <a href="#">See it on your list</a></p>`
       : null;
   const notYet = html`<p class="meta">To add this letter to a checklist, first answer the questions on the start screen.</p>`;
   return html`<h3>Deadline</h3><p>${text}</p>${added ?? (finished ? form : notYet)}`;
@@ -263,7 +263,7 @@ export function renderLetter(letters: readonly LetterType[], state: AppState, to
   }
   return html`
     <section class="checklist letter-view">
-      <p class="no-print"><a href="#" class="back-link">${state.finished ? "Next up" : "Back"}</a></p>
+      <p class="no-print"><a href="#" class="back-link">${state.finished ? "My next step" : "Back"}</a></p>
       <h1 tabindex="-1">Explain a letter</h1>
       <p>Got an official letter in Hebrew? Take a photo or paste its text, and we'll tell you who sent
       it, what it means, what to do and by when, if it's a letter we know.</p>
@@ -289,7 +289,7 @@ export function renderLetterType(letters: readonly LetterType[], state: AppState
   const saved = session.added ? (state.letters ?? []).find((s) => s.key === session.added) : undefined;
   return html`
     <section class="checklist letter-view">
-      <p class="no-print"><a href="#" class="back-link">${state.finished ? "Next up" : "Back"}</a> · <a href="#letter" class="back-link">Explain a letter</a></p>
+      <p class="no-print"><a href="#" class="back-link">${state.finished ? "My next step" : "Back"}</a> · <a href="#letter" class="back-link">Explain a letter</a></p>
       ${l
         ? html`<h1 tabindex="-1" class="visually-hidden">${l.title.en}</h1>${letterCard(l, today, { session, saved, finished: state.finished })}`
         : html`<h1 tabindex="-1">We don't know this letter type</h1><p><a href="#letter">Explain a letter</a></p>`}

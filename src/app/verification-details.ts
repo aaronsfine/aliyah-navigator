@@ -5,9 +5,9 @@ import { formatDate } from "./format";
 import { extLink, html, type Html } from "./html";
 import { languageName, siteOf, verificationView } from "./verification";
 
-export function verificationDetails(v: Verification, opts: { levelText?: string } = {}): Html {
+export function verificationDetails(v: Verification, opts: { levelText?: string; open?: boolean } = {}): Html {
   const view = verificationView(v);
-  return html`<details class="verification">
+  return html`<details class="verification" ${opts.open ? html`open` : null}>
     <summary>${view.label}</summary>
     <div class="verification-body">
       <p>${opts.levelText && v.verification === "unverified" ? opts.levelText : view.levelText}</p>

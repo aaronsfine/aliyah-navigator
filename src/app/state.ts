@@ -35,6 +35,11 @@ export interface AppState {
    * letter's text or photo. Optional so states saved before L-app still load.
    */
   letters?: SavedLetter[];
+  /**
+   * Checklist item id -> the day the reader pressed "Not now" (simple view). Never counts as done.
+   * Optional so states saved before the simple view still load.
+   */
+  skipped?: Record<string, string>;
 }
 
 /** A letter on the checklist: its catalog type and the dates the reader gave. */
@@ -62,6 +67,7 @@ export const emptyState = (): AppState => ({
   currentQuestion: null,
   finished: false,
   letters: [],
+  skipped: {},
 });
 
 const isObj = (x: unknown): x is Record<string, unknown> => typeof x === "object" && x !== null && !Array.isArray(x);
@@ -91,6 +97,11 @@ export function parseState(json: string | null, content: { questions: Question[]
   }
   if (isObj(data.review)) {
     for (const [id, r] of Object.entries(data.review)) if (typeof r === "string" && REVIEW_ANSWERS.includes(r)) state.review[id] = r as ReviewAnswer;
+  }
+  if (isObj(data.skipped)) {
+    const tasks = new Set(content.tasks.map((t) => t.id));
+    // Item ids are a task id, or a task id and a year ("<task>@2032").
+    for (const [id, d] of Object.entries(data.skipped)) if (tasks.has(id.split("@")[0]!) && isIsoDate(d) && d <= today) state.skipped![id] = d;
   }
   if (typeof data.currentQuestion === "string" && qids.has(data.currentQuestion)) state.currentQuestion = data.currentQuestion;
   state.finished = data.finished === true;
@@ -156,7 +167,7 @@ export function setAnswer(s: AppState, questionId: string, value: Answers[string
 /** Checked off today, or (for "Yes, I did this") on the date given. */
 export function markDone(s: AppState, itemId: string, date: string): AppState {
   const { [itemId]: _, ...review } = s.review;
-  return { ...s, completed: { ...s.completed, [itemId]: date }, review };
+  return { ...unskip(s, itemId), completed: { ...s.completed, [itemId]: date }, review };
 }
 
 /**
@@ -173,6 +184,17 @@ export function markNotDone(s: AppState, itemId: string): AppState {
   const { [itemId]: _, ...completed } = s.completed;
   const { [itemId]: __, ...review } = s.review;
   return { ...s, completed, review };
+}
+
+/** "Not now": sets the step aside. It stays open, and is never counted as done. */
+export function skip(s: AppState, itemId: string, today: string): AppState {
+  return { ...s, skipped: { ...s.skipped, [itemId]: today } };
+}
+
+/** Brings a step set aside back into the order. */
+export function unskip(s: AppState, itemId: string): AppState {
+  const { [itemId]: _, ...skipped } = s.skipped ?? {};
+  return { ...s, skipped };
 }
 
 export function setReview(s: AppState, itemId: string, answer: ReviewAnswer): AppState {

@@ -9,7 +9,7 @@ import { loadContent } from "../../scripts/lib/load-content";
 import type { Answers, ContentDocument, Question, Task } from "../../src/content/types";
 import { buildChecklist } from "../../src/engine";
 import { planChecklist } from "../../src/app/plan";
-import { renderChecklist } from "../../src/app/render";
+import { renderChecklist, renderStep } from "../../src/app/render";
 import { timingText } from "../../src/app/format";
 import { emptyState } from "../../src/app/state";
 
@@ -56,17 +56,20 @@ describe("whenever steps in the app", () => {
     expect(plan.done.map((x) => x.item.task.id)).not.toContain("housing_rental_lease_check");
     const out = renderChecklist(repo, { ...emptyState(), answers: p.answers, completed, finished: true }, p.today).value;
     const card = out.slice(out.indexOf('id="item-housing_rental_lease_check"'));
-    expect(card.slice(0, card.indexOf("</li>"))).not.toMatch(/item done|· done /);
+    expect(card.slice(0, card.indexOf("</li>"))).not.toMatch(/ done"|Done on /);
   });
 
-  it("render as a section with the trigger and no checkbox", () => {
+  it("render in Only if it applies to you with the trigger, and can't be marked done", () => {
     const p = persona("family");
     const out = renderChecklist(repo, { ...emptyState(), answers: p.answers, finished: true }, p.today).value;
-    expect(out).toContain('id="sec-whenever"');
-    expect(out).toContain("Whenever it applies");
-    expect(out).toContain("<strong>When:</strong> Before you sign any lease");
-    expect(out).not.toContain('id="done-housing_rental_lease_check"');
-    expect(out).not.toContain('id="done-btl_report_stay_abroad"');
+    const group = out.slice(out.indexOf('id="sec-conditional"'), out.indexOf("</section>", out.indexOf('id="sec-conditional"')));
+    expect(group).toContain("Only if it applies to you");
+    expect(group).toContain('<span class="row-date">Before you sign any lease</span>');
+    for (const id of WHENEVER) {
+      expect(group).toContain(`id="item-${id}"`);
+      const step = renderStep(repo, { ...emptyState(), answers: p.answers, finished: true }, p.today, id).value;
+      expect(step).not.toMatch(/data-action="(mark-done|undo-done|skip-step)"/);
+    }
     const c = buildChecklist(repo, { answers: p.answers, today: p.today });
     expect(timingText(c.items.find((i) => i.task.id === "btl_report_stay_abroad")!)).toEqual({ when: "Before each long stay abroad", kind: "When", estimated: false });
   });

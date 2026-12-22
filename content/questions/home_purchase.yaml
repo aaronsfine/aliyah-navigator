@@ -1,7 +1,7 @@
 id: home_purchase
 order: 18
 text: { en: "Have you bought, or do you plan to buy, a home in Israel?" }
-help: { en: "Optional." }
+help: { en: "Optional. Used to show the lower purchase tax and the mortgage certificate for olim (new immigrants)." }
 type: single
 required: false
 sensitive: false

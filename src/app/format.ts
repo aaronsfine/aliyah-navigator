@@ -100,3 +100,34 @@ export function timingText(i: ChecklistItem): TimingText {
   const kind = i.hardDeadline === true ? "Deadline" : i.hardDeadline === false ? "Suggested time" : "Timing not confirmed";
   return { when, kind, estimated: Boolean(i.dateEstimate && w?.fromDate) };
 }
+
+/** "By when" in plain words (simple view): the date, then at most two short sentences about it. */
+export interface ByWhen {
+  date: string;
+  notes: string[];
+}
+
+/** `short` is for one line of the All my steps page. */
+export function byWhen(i: ChecklistItem, today: string): ByWhen & { short: string } {
+  const t = timingText(i);
+  if (i.completedOn) return { date: `Done on ${formatDate(i.completedOn)}`, notes: [], short: `Done on ${formatDate(i.completedOn)}` };
+  const w = i.window;
+  const hard = i.hardDeadline === true;
+  const kindNote = hard ? null : i.hardDeadline === false ? "This is a suggested time." : "We haven't confirmed this timing.";
+  if (i.phase === "whenever") return { date: t.when, notes: [], short: t.when };
+  if (!w?.toDate) {
+    const placed = Boolean(w);
+    const when = t.when.charAt(0).toUpperCase() + t.when.slice(1);
+    return { date: placed && hard ? `Deadline: ${t.when}` : when, notes: placed && kindNote ? [kindNote] : [], short: placed && hard ? `Deadline: ${t.when}` : when };
+  }
+  const end = formatDate(w.toDate);
+  const days = daysBetween(today, w.toDate);
+  if (days < 0) return { date: `The ${hard ? "deadline was" : "usual time ended on"} ${end}`, notes: [], short: `${hard ? "Deadline was" : "Usual time ended"} ${end}` };
+  const near = days <= EXACT_DAYS_UP_TO ? ` (${relativeDays(today, w.toDate)})` : "";
+  const word = hard ? "Deadline:" : w.fromDate === w.toDate ? "On" : "By";
+  const notes = [
+    w.fromDate && w.fromDate > today && w.fromDate !== w.toDate ? `Start from ${formatDate(w.fromDate)}.` : null,
+    t.estimated ? "The dates are an estimate, not this year's real dates." : kindNote,
+  ].filter((x): x is string => x !== null);
+  return { date: `${word} ${end}${near}`, notes, short: `${word} ${end}${t.estimated ? " (estimate)" : ""}` };
+}

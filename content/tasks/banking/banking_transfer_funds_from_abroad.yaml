@@ -10,6 +10,19 @@ steps:
   - { en: "Gather papers that show where the money comes from. Banks may ask for tax returns, bank statements, or a letter from a lawyer or accountant confirming the source and that foreign tax was paid. Money from selling property usually needs a lawyer's letter." }
   - { en: "Expect your Israeli bank to ask about your occupation, the source of the money and what the account is for. If you don't give the information, the bank can refuse the transaction or send the money back." }
   - { en: "If you use a currency transfer company instead of a bank, check that it is licensed." }
+# Simple view (docs/simple-view.md): the short version shown first. Only what the text above and the notes say.
+brief:
+  title: { en: "Gather papers that show where your money comes from" }
+  warning: { en: "If you don't give an Israeli bank the information it asks for, it can refuse your transfer or send the money back." }
+  steps:
+    - en: "Before you leave, make sure your bank abroad lets you send international transfers and use online banking. Some banks need you to come in person unless you arrange it ahead."
+    - en: "Gather tax returns, bank statements, or a letter from a lawyer or accountant that confirms where the money came from and that foreign tax was paid."
+    - en: "If the money is from selling a home or other property, get a lawyer's letter. Banks usually need one."
+    - en: "If you use a currency transfer company instead of a bank, check that it is licensed."
+    - en: "Think about keeping your account abroad open. Moving money out of Israel later can require a declaration that no tax is owed."
+  where: { en: "Your bank abroad before you leave, then your Israeli bank or a licensed currency transfer company" }
+  bring:
+    - en: "Papers that show where your money comes from, such as tax returns, bank statements, or a letter from a lawyer or accountant"
 # The bank's KYC duty applies to every customer; olim bringing money from abroad are the ones
 # this task is for. not_covered selects nothing.
 applies_if:
@@ -34,6 +47,7 @@ notes_if:
     text: { en: "Moving money out of Israel later can require a declaration that no tax is owed, so consider keeping your foreign account open." }
   - when: { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
     text: { en: "If you put money you held abroad before aliyah into a foreign-currency fixed deposit within 90 days of bringing it to Israel, the interest may be tax-free: see the task on form 2402." }
+    warning: { en: "If you put money you held abroad before aliyah into a foreign-currency fixed deposit within 90 days of bringing it to Israel, the interest may be tax-free (form 2402)." }
 verification: unverified
 verified_by: null
 last_verified: null

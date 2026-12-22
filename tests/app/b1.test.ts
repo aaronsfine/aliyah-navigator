@@ -74,10 +74,7 @@ describe("grouping by when a step is due", () => {
     expect(late.now.map((p) => p.item.task.id)).toContain("moia_ulpan");
   });
 
-  it("shows the long section with Essential steps first", () => {
-    const state = { ...emptyState(), answers: persona("family").answers, finished: true };
-    const out = renderChecklist(repo, state, TODAY).value;
-    expect(out).toContain('<h2 id="sec-long_running" tabindex="-1">Open for a year or more');
+  it("orders the long phase with Essential steps first", () => {
     const c = buildChecklist(repo, { answers: persona("family").answers, today: TODAY });
     const long = c.groups.find((g) => g.phase === "long_running")!.items.map((i) => i.task.priority);
     expect(long.indexOf("critical")).toBe(0);
@@ -146,9 +143,8 @@ describe("army steps are optional when the age of arrival means you are not draf
   });
   it("shows the Optional tag", () => {
     const answers: Answers = { arrival_date: "2027-03-01", aliyah_basis: "oleh", birth_year: 2003, sex: "male", parents_in_israel: "no" };
-    const out = renderChecklist(repo, { ...emptyState(), answers, finished: true }, TODAY).value;
-    const card = out.slice(out.indexOf('id="item-army_tzav_rishon_after_aliyah"'));
-    expect(card.slice(0, card.indexOf("</li>"))).toContain('<span class="tag tag-optional">Optional</span>');
+    const out = renderStep(repo, { ...emptyState(), answers, finished: true }, TODAY, "army_tzav_rishon_after_aliyah").value;
+    expect(out.slice(0, out.indexOf("<h2>Do this</h2>"))).toContain('<span class="tag tag-optional">Optional</span>');
   });
 });
 
@@ -157,25 +153,24 @@ describe("instructions first, source notes collapsed", () => {
   // U1: a step's details view has everything its card had.
   const card = (id: string) => renderStep(repo, { ...emptyState(), answers, finished: true }, TODAY, id).value;
 
-  it("puts What to do before the notes, and source disagreements in a closed Source notes", () => {
+  it("puts Do this before the notes, and source disagreements in the closed Sources", () => {
     const c = card("travel_first_three_months");
-    expect(c.indexOf("<h2>What to do</h2>")).toBeGreaterThan(0);
-    expect(c.indexOf("<h2>What to do</h2>")).toBeLessThan(c.indexOf('<details class="source-notes">'));
-    const notes = c.slice(c.indexOf('<details class="source-notes">'));
+    expect(c.indexOf("<h2>Do this</h2>")).toBeGreaterThan(0);
+    expect(c.indexOf("<h2>Do this</h2>")).toBeLessThan(c.indexOf('<details class="step-sources">'));
+    const notes = c.slice(c.indexOf('<details class="step-sources">'));
     expect(notes).toContain("<summary>Source notes</summary>");
     expect(notes).toContain("We follow the law.");
     expect(notes).toContain("temporary relief");
-    // Outside Source notes, only a short pointer about the date (a deadline conflict stays visible).
+    // Outside Sources, only one plain sentence about the date, at the top (a deadline conflict stays visible).
     // The step's own text, before the documents (a document may mention the same rule).
-    const before = c.slice(0, c.indexOf("<h2>What to bring</h2>") > 0 ? c.indexOf("<h2>What to bring</h2>") : c.indexOf('<details class="source-notes">'));
-    expect(before).toContain("Sources differ on this date; see Source notes.");
+    const before = c.slice(0, c.indexOf("<h2>Bring</h2>"));
     expect(before).not.toContain("temporary relief");
-    expect(before.indexOf('<p class="summary">')).toBeLessThan(before.indexOf("<h2>What to do</h2>"));
+    expect(before.slice(0, before.indexOf("<h2>Do this</h2>"))).toContain("Sources differ on the date for this step.");
   });
 
   it("keeps notes that are not about the sources visible", () => {
     const c = card("moia_ulpan");
-    const visible = c.slice(0, c.indexOf('<details class="source-notes">') >= 0 ? c.indexOf('<details class="source-notes">') : undefined);
+    const visible = c.slice(0, c.indexOf('<details class="why">'));
     expect(visible).toContain("Start as early as you can.");
   });
 });
@@ -204,7 +199,7 @@ describe("past dates in the content", () => {
     expect(later.errors).toEqual([]);
     // After 31 December 2026 the relief's later end date has passed too, and is flagged.
     expect(later.warnings.map((w) => w.message).join("\n")).toMatch(/past date: .*31 December 2026/);
-  });
+  }, 30_000);
 
   it("the exit-approval relief text no longer reads as current", () => {
     const doc = repo.documents.find((d) => d.id === "doc_exit_approval")!;
@@ -248,7 +243,13 @@ describe("B1.1: plain text for readers", () => {
     persona("retiree").answers,
     { arrival_date: "2027-03-01", aliyah_basis: "ezrach_oleh", birth_year: 2006, sex: "male", parents_in_israel: "no", has_foreign_license: true },
     { arrival_date: null, aliyah_basis: "unsure" },
-  ].map((answers) => renderChecklist(repo, { ...emptyState(), answers: answers as Answers, finished: true }, TODAY).value);
+  ].map((a) => {
+    // The list, and every step's own page (its Sources are only there).
+    const answers = a as Answers;
+    const state = { ...emptyState(), answers, finished: true };
+    const c = buildChecklist(repo, { answers, today: TODAY });
+    return [renderChecklist(repo, state, TODAY).value, ...c.items.map((i) => renderStep(repo, state, TODAY, i.task.id, undefined, c).value)].join("\n");
+  });
 
   it("shows no TODO anywhere", () => {
     for (const out of states) expect(out).not.toMatch(/TODO/);
@@ -258,7 +259,7 @@ describe("B1.1: plain text for readers", () => {
     const INTERNAL = /\b[A-Z]{2,9}-\d+\b|\(?(law|newer) wins\)?|law_wins|newer_wins|owner_decision|\bC\d\b|\bC1\.\d|gov-il pass|single source:|\bMoIA\b|\bEO\b|\bKC\b/;
     let boxes = 0;
     for (const out of states) {
-      for (const m of out.matchAll(/<details class="source-notes">([\s\S]*?)<\/details>/g)) {
+      for (const m of out.matchAll(/<details class="source-notes"[^>]*>([\s\S]*?)<\/details>/g)) {
         boxes++;
         expect(m[1]).not.toMatch(INTERNAL);
       }

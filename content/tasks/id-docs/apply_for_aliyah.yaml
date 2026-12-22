@@ -11,6 +11,24 @@ steps:
   - en: "Upload copies of your documents for each family member making aliyah, and keep the originals: a passport (NBN says valid for at least a year after your aliyah date); a long-form birth certificate showing both parents' names; your marriage, divorce or a late spouse's death certificate if relevant; proof that you are Jewish or eligible under the Law of Return (usually a recent letter from a rabbi, or conversion documents); and a criminal background check. Birth, marital status and name-change certificates and the background check need an apostille."
   - en: "NBN's application also has its own forms, including a personal status affidavit from each adult 18 or older (not needed if you already have an Israeli ID number, a Teudat Zehut number). The background check and the affidavit are only accepted for 6 months, so don't get them too early."
   - en: "The main stages after that: an interview with a Jewish Agency representative, where you show the originals; an approval email from the Jewish Agency; then, unless you have an Israeli passport, an aliyah visa from the Israeli consulate, and your flight. The Jewish Agency says the whole process usually takes 3 to 6 months, depending on how quickly you supply the documents."
+# Simple view (docs/simple-view.md): the short version shown first. Only what the text above and the notes say.
+brief:
+  title: { en: "Apply for aliyah" }
+  warning: { en: "Don't get your police background check too early. It is only accepted for 6 months, and so is NBN's personal status affidavit (a signed form about your family status)." }
+  steps:
+    - en: "Open your aliyah file. From the US or Canada, apply online with Nefesh B'Nefesh (NBN). From the UK or another country, contact the Jewish Agency. In former Soviet Union countries, Nativ handles eligibility and the visa."
+    - en: "Get the papers below for each family member who is moving. Birth, marital status and name-change certificates and the background check need an apostille (a certificate that a public document is genuine). NBN says a certificate not in English, French, Russian or Hebrew needs a notarized translation."
+    - en: "Upload copies, and keep the originals."
+    - en: "With NBN, also fill in its own forms. Each adult 18 or older needs a personal status affidavit, unless they already have an Israeli ID number."
+    - en: "Meet a Jewish Agency representative and show the originals."
+    - en: "Wait for the Jewish Agency's approval email. Then get an aliyah visa from the Israeli consulate, unless you have an Israeli passport. The whole process usually takes 3 to 6 months, says the Jewish Agency."
+  where: { en: "Online: Nefesh B'Nefesh (from the US and Canada, nbn.org.il) or the Jewish Agency (from the UK and other countries). In former Soviet Union countries: Nativ." }
+  bring:
+    - en: "Passport. NBN says valid for at least a year after your aliyah date."
+    - en: "Birth certificate, the long one with both parents' names"
+    - en: "Marriage or divorce certificate, or a late spouse's death certificate, if you have one"
+    - en: "Proof that you are Jewish or eligible under the Law of Return, usually a recent rabbi's letter or conversion papers"
+    - en: "Police background check"
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
@@ -32,6 +50,7 @@ notes_if:
   - when: { in: [{ var: aliyah_basis }, [ezrach_oleh, katin_chozer]] }
     text:
       en: "As an Israeli citizen you don't need an aliyah visa, and you enter and leave Israel on an Israeli passport. NBN says you should still apply before you move: the Jewish Agency and the Ministry of Aliyah review your documents and decide your status for benefits. NBN says citizens don't make aliyah under the Law of Return, so some documents in the list may not apply to you: ask your NBN advisor or the Jewish Agency which ones you need."
+    warning: { en: "As an Israeli citizen you don't need an aliyah visa, but NBN says you should still apply before you move. Ask your NBN advisor or the Jewish Agency which papers you need." }
   - when: { in: [{ var: aliyah_basis }, [ezrach_oleh, katin_chozer]] }
     text:
       en: "The Ministry of Aliyah's guide likewise advises an ezrach oleh or katin chozer to contact the Jewish Agency in their country (or its Global Center where it has no office) and supply the documents, as an oleh does."

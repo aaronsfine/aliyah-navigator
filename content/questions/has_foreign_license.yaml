@@ -1,7 +1,7 @@
 id: has_foreign_license
 order: 25
 text: { en: "Do you have a valid driving license from another country?" }
-help: { en: "Optional." }
+help: { en: "Optional. Used to show how to convert it to an Israeli license." }
 type: boolean
 required: false
 sensitive: false

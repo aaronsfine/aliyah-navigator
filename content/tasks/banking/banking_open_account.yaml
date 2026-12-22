@@ -13,6 +13,22 @@ steps:
   - { en: "Ask the bank to stamp your Note of Future Bank Account and keep it for your Ministry of Aliyah appointment." }
   - { en: "If you already have an Israeli account, update it with your ID number and your Teudat Oleh or Teudat Zakaut instead of opening a new one." }
   - { en: "Ask about the bank's olim package and its fixed-price fee tracks before you sign." }
+# Simple view (docs/simple-view.md): the short version shown first. Only what the text above and the notes say.
+brief:
+  title: { en: "Open an Israeli bank account" }
+  warning: { en: "The Ministry of Aliyah pays your absorption basket (sal klita, סל קליטה: money for new immigrants) only into an Israeli bank account. The bank accepts your Teudat Oleh as ID for only 30 days from the day it was issued (an older 2023 guide says 90)." }
+  steps:
+    - en: "Book an appointment at a bank branch. Many banks ask for one."
+    - en: "Before you sign, ask about the bank's package for olim (new immigrants) and its fixed-price fee tracks."
+    - en: "Sign the bank's tax and money-laundering forms. The bank will ask about your work, where your money comes from and how you will use the account."
+    - en: "Put some money in. The Ministry of Aliyah can't pay into an account that isn't active."
+    - en: "Ask the bank to stamp your Note of Future Bank Account, the bank form you got at the airport. Keep it for your Ministry of Aliyah appointment."
+    - en: "If a bank says no, ask for its reasons. It must give them in writing within 10 business days."
+  where: { en: "A bank branch of your choice. Some banks also let adults open an account online." }
+  bring:
+    - en: "Your Teudat Zehut (תעודת זהות, Israeli ID card) or your Teudat Oleh (תעודת עולה, the booklet that shows your oleh benefits)"
+    - en: "Your Note of Future Bank Account, the bank form from the airport"
+    - en: "Some money to put in, in cash or a check"
 # All three v1 statuses: the basket (paid only into an Israeli account) covers oleh, EO and KC
 # (Ministry of Aliyah guide, Kol Zchut "sal klita", NBN). not_covered selects nothing.
 applies_if: { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
@@ -32,12 +48,16 @@ cost:
 notes_if:
   - when: { "==": [{ "var": "marital_status" }, "married"] }
     text: { en: "Married couples open a joint account so that the basket is paid to the family, and both spouses come to the bank (the Ministry of Aliyah booklet also allows one spouse to bring a notarized power of attorney from the other). You can also sign a survivorship form so the account is not frozen if one of you dies." }
+    warning: { en: "Married couples open a joint account so that the basket is paid to the family, and both of you come to the bank." }
   - when: { "in": [{ "var": "aliyah_basis" }, ["ezrach_oleh", "katin_chozer"]] }
     text: { en: "The 30-day rule is for the Teudat Oleh. If you hold a Teudat Zakaut, expect the bank to ask for an Israeli Teudat Zehut." }
+    warning: { en: "If you hold a Teudat Zakaut instead of a Teudat Oleh, expect the bank to ask for an Israeli Teudat Zehut." }
   - when: { "==": [{ "var": "status_in_israel" }, true] }
     text: { en: "If you received your status in Israel rather than at the airport, you were not given the Note of Future Bank Account at the airport." }
+    warning: { en: "If you received your status in Israel, you were not given the Note of Future Bank Account at the airport." }
   - when: { or: [{ "==": [{ "var": "us_person" }, "yes"] }, { and: [{ in: [us, { var: other_citizenships }] }, { "!=": [{ var: us_person }, "no"] }] }] }
     text: { en: "US citizens: the bank will ask for your Social Security number and a W-9 form, because Israeli banks report US account holders. Israeli accounts may also mean you have to file an FBAR in the US; this is US tax law, so ask a US tax adviser." }
+    warning: { en: "US citizens: the bank will ask for your Social Security number and a W-9 form. You may also have to file an FBAR in the US, so ask a US tax adviser." }
   - when: true
     text: { en: "A bank must let any resident open a current account that stays in credit unless it has a reasonable reason to refuse. It must give you a written decision with reasons within 10 business days and may ask only for documents relevant to that decision. Complaints go to the bank's public-inquiries unit." }
   - when: true

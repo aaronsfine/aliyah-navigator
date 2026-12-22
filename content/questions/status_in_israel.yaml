@@ -1,7 +1,7 @@
 id: status_in_israel
 order: 3
 text: { en: "Are you receiving (or did you receive) oleh status while already in Israel, instead of on arrival at the airport?" }
-help: { en: "For example after a stay as a tourist or on a temporary visa. Optional." }
+help: { en: "Optional. For example after a stay as a tourist or on a temporary visa. Some steps and papers are different if you didn't arrive at the airport as an oleh (new immigrant)." }
 type: boolean
 required: false
 sensitive: false

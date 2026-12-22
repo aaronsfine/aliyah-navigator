@@ -9,6 +9,19 @@ steps:
   - en: "Collect your temporary Teudat Zehut with its address appendix (sefach). It is valid for 3 months (the Population Authority; the Ministry of Aliyah's older 2023 guide says 9 months); you must apply for your biometric Teudat Zehut before it runs out."
   - en: "Collect the health-fund (kupat cholim) registration form, the form for your future Israeli bank account, and your first absorption basket (sal klita) payment if you are eligible for it."
   - en: "If you arrived with a group and did not get a temporary Teudat Zehut at the airport, book an appointment at a Population and Immigration Authority bureau to get it and to register for your biometric card."
+# Simple view (docs/simple-view.md): the short version shown first. Only what the text above and the notes say.
+brief:
+  title: { en: "Collect your oleh (new immigrant) papers at the airport" }
+  warning: { en: "Your temporary ID card is valid for 3 months (an older 2023 guide says 9). Apply for your permanent card, the biometric Teudat Zehut, before it runs out." }
+  steps:
+    - en: "Go to the Ministry of Aliyah and Integration desk at the airport."
+    - en: "Collect your Teudat Oleh (תעודת עולה), the booklet that shows your oleh benefits."
+    - en: "Collect your temporary Teudat Zehut (תעודת זהות, Israeli ID card) and its sefach (address page). If you came with a group and didn't get one, book an appointment at a Population and Immigration Authority bureau."
+    - en: "Collect two forms: the one to join a health fund (kupat cholim, קופת חולים) and the one for your future Israeli bank account."
+    - en: "Collect the first payment of your absorption basket (sal klita, סל קליטה: money for new immigrants), if you are eligible."
+    - en: "Before you leave the airport, check that you have everything."
+  where: { en: "The Ministry of Aliyah and Integration desk at the airport" }
+  bring: []
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
@@ -28,6 +41,7 @@ notes_if:
   - when: { in: [{ var: aliyah_basis }, [ezrach_oleh, katin_chozer]] }
     text:
       en: "As an ezrach oleh or katin chozer you get a Teudat Zakaut instead of a Teudat Oleh, either at the airport or at a Ministry of Aliyah office. According to NBN you usually do not get a temporary Teudat Zehut at the airport; NBN's katin chozer guide says katin chozer on NBN group or charter flights do get one."
+    warning: { en: "As an ezrach oleh or katin chozer you get a Teudat Zakaut instead of a Teudat Oleh. NBN says you usually don't get a temporary Teudat Zehut at the airport." }
 verification: unverified
 verified_by: null
 last_verified: null

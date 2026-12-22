@@ -2,13 +2,15 @@
 // Builds the web app, serves dist/ locally and drives it in headless Chromium: questionnaire
 // (Skip, an exclusive option, children), "already here" review (yes / no / not sure), progress
 // kept across a reload, "Report a problem" links, the About page, print view, and "Clear my data".
-// B1: grouping by due date, rough spans, Source notes collapsed, "mark all as done", question 1.
-// The whole flow runs twice: at a desktop size and at a phone size (390x844). Fails if the page requests anything
+// Simple view: the one next step, Done / Not now / Undo, All my steps, a step's page.
+// The whole flow runs at a desktop size and at a phone size (390x844), side by side, each in its own
+// browser. Fails if the page requests anything
 // from another origin or logs an error. The browser clock is fixed, so results don't depend on
 // the real date. Answers are synthetic.
 
 import { build, preview } from "vite";
-import { chromium, type Page } from "playwright";
+import { AsyncLocalStorage } from "node:async_hooks";
+import { chromium, type Browser, type Page } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
 import { join } from "node:path";
 import { loadContent } from "./lib/load-content";
@@ -26,8 +28,9 @@ const STATS = landingStats({
 const ARRIVAL = "2026-09-01"; // three months before TODAY: early windows have passed
 
 const failures: string[] = [];
-let size = "";
+const running = new AsyncLocalStorage<{ size: string; browser: Browser }>();
 const check = (ok: boolean, what: string) => {
+  const size = running.getStore()?.size ?? "";
   console.log(`${ok ? "ok  " : "FAIL"} [${size}] ${what}`);
   if (!ok) failures.push(`[${size}] ${what}`);
 };
@@ -45,15 +48,18 @@ const server = await preview({ preview: { port: 4179, strictPort: false }, logLe
 const url = server.resolvedUrls!.local[0]!;
 const origin = new URL(url).origin;
 
-const browser = await chromium.launch();
-try {
-  for (const vp of VIEWPORTS) {
-    size = `${vp.name} ${vp.width}x${vp.height}`;
-    await flow(vp);
-    await keyboardFlow(vp);
+// Each flow has its own browser, so focus, storage and the clock can't mix.
+const run = async (vp: (typeof VIEWPORTS)[number], f: (vp: (typeof VIEWPORTS)[number]) => Promise<void>) => {
+  const browser = await chromium.launch();
+  try {
+    await running.run({ size: `${vp.name} ${vp.width}x${vp.height}`, browser }, () => f(vp));
+  } finally {
+    await browser.close();
   }
+};
+try {
+  await Promise.all(VIEWPORTS.flatMap((vp) => [run(vp, flow), run(vp, keyboardFlow)]));
 } finally {
-  await browser.close();
   await new Promise<void>((resolve) => server.httpServer.close(() => resolve()));
 }
 
@@ -87,13 +93,13 @@ async function startScreen(page: Page, vp: { width: number }): Promise<void> {
 
   await page.click("[data-action=example]");
   check(await page.locator(".example-banner").isVisible(), "example: the banner says it is an example");
-  check(await page.locator("h1", { hasText: "Next up" }).isVisible(), "example: opens on Next up");
-  const changing = "input[data-action=toggle-done]:enabled, button[data-action=mark-done]:enabled, button[data-action=clear]:enabled, button[data-action=edit-answers]:enabled, button[data-action=goto-question]:enabled, button[data-action^=review-]:enabled";
+  check(await page.locator("h1", { hasText: "Your next step" }).isVisible(), "example: opens on the next step");
+  const changing = "button[data-action=mark-done]:enabled, button[data-action=skip-step]:enabled, button[data-action=undo-done]:enabled, button[data-action=unskip]:enabled, button[data-action=clear]:enabled, button[data-action=edit-answers]:enabled, button[data-action=goto-question]:enabled, button[data-action^=review-]:enabled";
   const enabled = await page.locator(changing).count();
   check(enabled === 0, `example: controls that change anything are disabled (${enabled} enabled)`);
   await axe(page, "the example checklist");
   await page.click("[data-action=open-list]");
-  check(await page.locator(".example-banner").isVisible() && (await page.locator("input[data-action=toggle-done]").count()) > 0, "example: the full list opens");
+  check(await page.locator(".example-banner").isVisible() && (await page.locator("li.item.row").count()) > 0, "example: the full list opens");
   check((await page.locator(changing).count()) === 0, "example: the full list is read-only (Answer this included)");
   const exampleText = (await page.textContent("body"))!;
   check(!/TODO|notes_for_review|applies_if/.test(exampleText), "example: no TODO or internal field names");
@@ -130,7 +136,7 @@ async function contrastOf(page: Page, selector: string): Promise<number> {
 async function smallTargets(page: Page): Promise<string[]> {
   return page.evaluate(() =>
     [...document.querySelectorAll<HTMLElement>(
-      ".checklist button, .checklist summary, .checklist label.check, .checklist a.button, .row-links a, .back-link, .report a, .up a, .site-footer a",
+      ".checklist button, .checklist summary, .checklist label.check, .checklist a.button, .row-link, .how a, .row-links a, .back-link, .report a, .quiet-actions a, .site-footer a",
     )]
       .filter((el) => el.getClientRects().length > 0)
       .map((el) => ({ el, r: el.getBoundingClientRect() }))
@@ -142,7 +148,7 @@ async function smallTargets(page: Page): Promise<string[]> {
 
 async function flow(vp: { width: number; height: number }): Promise<void> {
   // A new page is a new browser context: nothing stored from the other run.
-  const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
+  const context = await running.getStore()!.browser.newContext({ viewport: { width: vp.width, height: vp.height } });
   const page = await context.newPage();
   const fitsWidth = () => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
   await page.addInitScript("window.__name = (f) => f;"); // tsx's helper, for page.evaluate
@@ -223,111 +229,106 @@ async function flow(vp: { width: number; height: number }): Promise<void> {
   const body = () => page.textContent("body").then((t) => t ?? "");
   const shown = (selector: string, state: "visible" | "detached" = "visible") =>
     page.waitForSelector(selector, { state, timeout: 5000 }).then(() => true, () => false);
-  // U1: the "Next up" home. Day count, progress ring, passed steps above the hero, then the hero.
-  check(/Day \d+ in Israel/.test(await body()), "home: the day count is shown");
-  const ringBefore = (await page.locator(".ring").getAttribute("aria-label")) ?? "";
-  check(/^\d+ of \d+ steps with a date done$/.test(ringBefore), `home: the progress ring says how many steps with a date are done (${ringBefore})`);
-  check((await page.locator(".ring-label").textContent())?.trim() === "steps with a date done", "home: the progress ring's label says what it counts");
-  // U2: Clear my data is in the privacy card, not the top action row.
-  check((await page.locator(".toolbar [data-action=clear]").count()) === 0 && (await page.locator(".privacy [data-action=clear]").count()) === 1, "home: Clear my data is in Your privacy, not the top row");
-  // U2: two columns at 1100px and wider (Next up and Coming up left, the other cards right); one below.
-  const cols = await page.evaluate(() => {
-    const m = document.querySelector(".home-main")?.getBoundingClientRect();
-    const s = document.querySelector(".home-side")?.getBoundingClientRect();
-    return m && s ? { side: s.left >= m.right - 1, below: s.top >= m.bottom - 1 } : null;
-  });
-  check(!!cols && (vp.width >= 1100 ? cols.side : cols.below), `home: ${vp.width >= 1100 ? "two columns, the cards on the right" : "one column, the cards below Coming up"}`);
-  // U2: on a phone the hero's description is at most 3 lines (the rest is in Details).
-  if (vp.width < 640) {
-    const lines = await page.evaluate(() => {
-      const p = document.querySelector(".hero-summary") as HTMLElement | null;
-      return p ? Math.round(p.getBoundingClientRect().height / parseFloat(getComputedStyle(p).lineHeight)) : 0;
-    });
-    check(lines >= 1 && lines <= 3, `home: the hero's description shows at most 3 lines on a phone (${lines})`);
-  }
+  // The simple view's home: passed dates in one line, then one step, two buttons and one link.
+  check((await page.locator(".hero").count()) === 1 && (await page.locator(".hero button").count()) === 2, "home: one step with two buttons");
+  for (const h of ["Where", "Bring", "By when"]) check(await page.locator(".hero h3", { hasText: h }).isVisible(), `home: the step says ${h}`);
+  check(!/\d+ steps|Coming up|No rush/.test(await page.locator(".checklist.home").innerText()), "home: no step counts and no side boxes");
   check(
     await page.evaluate(() => {
-      const r = document.querySelector("#sec-review");
+      const r = document.querySelector(".passed-line");
       const h = document.querySelector("#sec-hero");
       return !!r && !!h && !!(r.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING);
     }),
-    "home: Did you already do these? comes before the hero",
+    "home: dates that have passed are mentioned above the step",
   );
-  check((await page.locator(".hero [data-action=mark-done]").count()) === 1 && (await page.locator(".hero a.button").count()) === 1, "home: the hero has Mark done and Details");
-  check((await page.locator(".coming-up li.up").count()) <= 3 && (await page.locator(".coming-up li.up").count()) > 0, "home: Coming up lists up to 3 steps");
-  check((await page.locator("[data-target=sec-whenever]").count()) === 1, "home: Whenever it applies is one line with a link");
+  check((await page.locator("[data-action=edit-answers]").isVisible()) && (await page.locator("[data-action=clear]").isVisible()), "home: Change my answers and Clear my data are reachable");
+  check(!(await page.locator(".privacy p").first().isVisible()), "home: the privacy text starts closed");
+  await page.click(".privacy summary");
+  check(/never sent anywhere/.test(await page.locator(".privacy").innerText()), "home: Your privacy opens the full text");
   check(await fitsWidth(), "home fits the screen width");
   const smallHome = await smallTargets(page);
   check(smallHome.length === 0, `home: every control is at least 44px tall${smallHome.length ? `: ${smallHome.join("; ")}` : ""}`);
   await axe(page, "the home screen");
-  const heroTitle = await page.locator("#sec-hero").textContent();
+  const heroTitle = () => page.locator("#sec-hero").textContent();
+  const stored = () => page.evaluate(() => JSON.parse(Object.values(localStorage)[0] as string) as { completed: Record<string, string>; skipped: Record<string, string> });
+  const first = await heroTitle();
+  // Not now: the next step, nothing marked done, and the step is easy to find again.
+  await page.click(".hero [data-action=skip-step]");
+  const second = await heroTitle();
+  check(second !== first && Object.keys((await stored()).completed).length === 0, "home: Not now shows another step and marks nothing done");
+  check(await page.evaluate(() => document.activeElement?.id === "sec-hero"), "home: after Not now, focus is on the new step");
+  await page.click("[data-target=sec-skipped]");
+  await page.waitForSelector(".checklist.list");
+  check(await page.locator("details.g-skipped li.item", { hasText: first! }).isVisible(), "a step set aside is in its own open group on All my steps");
+  await page.locator("details.g-skipped .row-link").first().click();
+  await page.click("[data-action=unskip]");
+  check((await page.locator("[data-action=skip-step]").count()) === 1 && Object.keys((await stored()).skipped).length === 0, "a step set aside can be brought back");
+  await page.click(".back-link >> text=My next step");
+  await page.waitForSelector(".checklist.home");
+  check((await heroTitle()) === first, "home: the step brought back is next again");
+  // Done, and Undo.
   await page.click(".hero [data-action=mark-done]");
-  const n = (label: string) => Number(label.split(" ")[0]);
-  check(
-    n((await page.locator(".ring").getAttribute("aria-label")) ?? "") === n(ringBefore) + 1 && (await page.locator("#sec-hero").textContent()) !== heroTitle,
-    "home: Mark done counts the step and shows the next one",
-  );
-  check(await page.evaluate(() => document.activeElement?.id === "sec-hero"), "home: after Mark done, focus is on the new hero");
-  // The full list, from "All N steps".
+  check((await heroTitle()) !== first && Object.keys((await stored()).completed).length === 1, "home: Done marks the step done and shows the next one");
+  check(await page.evaluate(() => document.activeElement?.id === "sec-hero"), "home: after Done, focus is on the new step");
+  await page.click(".last-action [data-action=undo-done]");
+  check((await heroTitle()) === first && Object.keys((await stored()).completed).length === 0, "home: Undo takes Done back");
+  await page.click(".hero [data-action=mark-done]");
+  // All my steps.
   await page.click(".all-steps [data-action=open-list]");
   await page.waitForSelector(".checklist.list");
-  check(new URL(page.url()).hash === "#list", "the full list has its own address");
+  check(new URL(page.url()).hash === "#list", "All my steps has its own address");
+  check((await page.locator("details.group[open]").count()) === 1, "All my steps: only the current group starts open");
   check(!/overdue/i.test(await body()), "no OVERDUE anywhere");
-  check(/Based on \d+ sources? · last checked/.test(await body()), "verification shown as a neutral label");
   check(await fitsWidth(), "the checklist fits the screen width");
   check((await body()).includes("Arrival: 1 Sep 2026 (about 3 months ago)"), "times over 60 days are shown as a rough span");
-  // Grouped by when steps are due: the 10-year ulpan window is in its own section, not "To do now".
-  check((await page.locator("section[aria-labelledby=sec-long_running] #item-moia_ulpan").count()) === 1, "a 10-year window is under Open for a year or more");
-  const ulpanWhen = (await page.locator("#item-moia_ulpan p.when").textContent()) ?? "";
-  check(/ends [A-Z][a-z]{2} \d{4}/.test(ulpanWhen) && !/\d{3,} days/.test(ulpanWhen), "a far end date is shown as a month");
-  // A row expands in place, with its notes inside (the U1 disclosure fix).
-  const travel = page.locator("#item-travel_first_three_months");
-  check(!(await travel.locator(".row-more").isVisible()), "a row starts closed");
-  await travel.locator("[data-action=toggle-row]").click();
-  check(
-    (await travel.locator(".row-more").isVisible()) && (await travel.locator("[data-action=toggle-row]").getAttribute("aria-expanded")) === "true",
-    "tapping a row expands it in place",
-  );
+  // Grouped by when steps are due: the 10-year ulpan window is under Later.
+  check((await page.locator("details.g-later #item-moia_ulpan").count()) === 1, "a 10-year window is under Later");
+  check(/^Deadline: \d+ [A-Z][a-z]{2} 2036$/.test((await page.locator("#item-moia_ulpan .row-date").textContent()) ?? ""), "a row shows its date");
+  const rowText = await page.locator("details.group[open] li.item.row").first().innerText();
+  check(rowText.trim().split("\n").length <= 3 && rowText.length < 200, "a row is a title and a date");
   const smallList = await smallTargets(page);
-  check(smallList.length === 0, `full list: every control is at least 44px tall${smallList.length ? `: ${smallList.join("; ")}` : ""}`);
-  // Chips jump to their section.
-  await page.click(".chips [data-target=sec-long_running]");
-  check(await page.evaluate(() => document.activeElement?.id === "sec-long_running"), "a chip jumps to its section");
-  // Show N more.
-  const more = page.locator("[data-action=show-more]").first();
-  if (await more.count()) {
-    const sec = (await more.getAttribute("data-section"))!;
-    const visible = () => page.locator(`section[aria-labelledby="${sec}"] li.item:visible`).count();
-    const before = await visible();
-    await more.click();
-    check((await visible()) > before, `Show N more shows the rest of the section (${before} -> ${await visible()})`);
-  }
-  // The details view: everything about the step, source notes collapsed.
-  await travel.locator(".row-links a").first().click();
+  check(smallList.length === 0, `All my steps: every control is at least 44px tall${smallList.length ? `: ${smallList.join("; ")}` : ""}`);
+  await axe(page, "All my steps");
+  // A step's page, from a group the reader opened.
+  const travel = page.locator("#item-travel_first_three_months");
+  const travelGroup = page.locator("details.group", { has: travel });
+  if (!(await travelGroup.evaluate((d) => (d as HTMLDetailsElement).open))) await travelGroup.locator("> summary").click();
+  await travel.locator(".row-link").click();
   await page.waitForSelector(".step-view");
-  check(new URL(page.url()).hash === "#step/travel_first_three_months", "Full details opens the step's own page");
-  // Source notes start closed; the instructions come before them.
-  const notes = page.locator("details.source-notes");
-  check((await notes.count()) > 0 && (await page.locator("details.source-notes[open]").count()) === 0, "Source notes are collapsed");
-  check(!(await notes.first().locator("ul.notes, p.calm-note").first().isVisible()), "source disagreements are hidden until opened");
-  // Source notes are plain sentences: no reviewers' ids or rule tags (B1.1).
-  const notesText = (await notes.evaluateAll((ds) => ds.map((d) => d.textContent ?? "").join("\n")));
+  check(new URL(page.url()).hash === "#step/travel_first_three_months", "a row opens the step's own page");
+  const heads = await page.locator(".details h2, .details > details > summary").allTextContents();
+  check(/^Do this,Where,Bring,By when,(Costs, limits and exceptions,)?Why\?,Sources$/.test(heads.join(",")), `a step's page is in the fixed order (${heads.join(", ")})`);
+  check(/Sources differ on the date/.test(await page.locator(".warn").innerText()), "a disagreement about the date is said at the top");
+  const sources = page.locator("details.step-sources");
+  check((await page.locator("details.why[open], details.step-sources[open]").count()) === 0, "Why? and Sources start closed");
+  check(!(await sources.locator("ul.notes").first().isVisible()), "source disagreements are hidden until opened");
+  const notesText = (await sources.textContent()) ?? "";
+  check(/Based on \d+ sources? · last checked/.test(notesText), "verification shown as a neutral label");
   check(/We follow the law\./.test(notesText) && !/\b[A-Z]{2,9}-\d+\b|(law|newer) wins|TODO/.test(notesText), "Source notes are in plain words");
   check(!/TODO/.test(await body()), "no TODO anywhere on the page");
-  await axe(page, "the checklist");
+  await axe(page, "a step's page");
+  await sources.locator("> summary").click();
+  await page.locator("details.why > summary").click();
+  check(await sources.locator("ul.notes").first().isVisible(), "Sources opens the source notes in one tap");
   // The verification label and the Source notes summary are small muted text: check them directly.
   for (const sel of ["details.verification > summary", "details.source-notes > summary"]) {
     const ratio = await contrastOf(page, sel);
     check(ratio >= 4.5, `${sel} has text contrast of at least 4.5:1 (${ratio.toFixed(2)})`);
   }
-  await notes.first().locator("summary").click();
-  await axe(page, "the details view with Source notes open");
-  await notes.first().locator("summary").click();
-  check(await fitsWidth(), "the details view fits the screen width");
+  await axe(page, "a step's page with Why? and Sources open");
+  check(await fitsWidth(), "a step's page fits the screen width");
   const smallStep = await smallTargets(page);
-  check(smallStep.length === 0, `details view: every control is at least 44px tall${smallStep.length ? `: ${smallStep.join("; ")}` : ""}`);
+  check(smallStep.length === 0, `a step's page: every control is at least 44px tall${smallStep.length ? `: ${smallStep.join("; ")}` : ""}`);
+  const reportHref = (await page.locator("p.report a").getAttribute("href")) ?? "";
+  check(reportHref.startsWith(`https://github.com/${process.env.SITE_REPO}/issues/new?title=`) && !decodeURIComponent(reportHref).includes(ARRIVAL), "a step's page has a Report a problem link with no answers in it");
   await page.goBack();
-  check(await shown(".checklist.list"), "Back from a step returns to the full list");
+  check(await shown(".checklist.list"), "Back from a step returns to All my steps");
+  check(
+    (await travelGroup.evaluate((d) => (d as HTMLDetailsElement).open)) && (await page.evaluate(() => document.activeElement?.closest("li.item")?.id === "item-travel_first_three_months")),
+    "Back keeps the reader's place: the same group open, on the same step",
+  );
+  const reviewGroup = page.locator("section[aria-labelledby=sec-review] > details");
+  if (!(await reviewGroup.evaluate((d) => (d as HTMLDetailsElement).open))) await reviewGroup.locator("> summary").click();
 
   const review = page.locator("section[aria-labelledby=sec-review] li.item");
   // Optional and information-only steps ask "Handled, or didn't need it?" instead (B1.1).
@@ -335,7 +336,7 @@ async function flow(vp: { width: number; height: number }): Promise<void> {
   check((await light.count()) > 0, "optional passed steps ask Handled, or didn't need it?");
   const lightId = (await light.first().getAttribute("id"))!;
   await page.click(`[id="${lightId}"] [data-action=review-handled]`);
-  check(((await page.locator(`section.done-list [id="${lightId}"]`).textContent()) ?? "").includes("handled"), "Handled moves it to Done, marked handled");
+  check(((await page.locator(`section[aria-labelledby=sec-done] [id="${lightId}"]`).textContent()) ?? "").includes("Handled"), "Handled moves it to Done, marked handled");
   const asked = page.locator("section[aria-labelledby=sec-review] li.item:has([data-action=review-yes])");
   const ids: string[] = [];
   for (let k = 0; k < Math.min(3, await asked.count()); k++) ids.push((await asked.nth(k).getAttribute("id"))!);
@@ -348,24 +349,24 @@ async function flow(vp: { width: number; height: number }): Promise<void> {
   check(Math.abs(yMoved) < vp.height / 2, `clicking Yes keeps the page in place (moved ${yMoved}px)`);
   await page.click(`[id="${ids[1]}"] [data-action=review-no]`);
   await page.click(`[id="${ids[2]}"] [data-action=review-not-sure]`);
-  check((await page.locator(`section.done-list [id="${ids[0]}"]`).count()) === 1, "yes moves it to Done");
+  check((await page.locator(`section[aria-labelledby=sec-done] [id="${ids[0]}"]`).count()) === 1, "yes moves it to Done");
   check((await page.locator(`section[aria-labelledby=sec-missed] [id="${ids[1]}"]`).count()) === 1, "no moves it to You may have missed these");
   check((await page.locator(`[id="${ids[1]}"]`).textContent())!.includes("What to do now"), "a missed item says what to do now");
   check((await page.locator(`[id="${ids[2]}"] .review-box.unsure`).count()) === 1, "not sure keeps it open with a note");
 
   // Mark all the remaining passed steps as done at once (confirm is accepted by the dialog handler).
   const left = await review.count();
-  const doneBefore = await page.locator("section.done-list li.item").count();
+  const doneBefore = await page.locator("section[aria-labelledby=sec-done] li.item").count();
   check(left > 1 && (await page.locator("[data-action=review-all-yes]").isVisible()), `one button marks all passed steps done (${left} left)`);
   await page.click("[data-action=review-all-yes]");
   check((await page.locator("section[aria-labelledby=sec-review]").count()) === 0, "after Mark all, nothing is left to ask about");
-  check((await page.locator("section.done-list li.item").count()) === doneBefore + left, "every one of them is in Done");
+  check((await page.locator("section[aria-labelledby=sec-done] li.item").count()) === doneBefore + left, "every one of them is in Done");
   check((await page.locator(`section[aria-labelledby=sec-missed] [id="${ids[1]}"]`).count()) === 1, "answers given one by one are kept");
 
   // Report links are plain links to GitHub, never followed here (that would leave the site).
   const reports = await page.locator("p.report a").evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
   const prefix = `https://github.com/${process.env.SITE_REPO}/issues/new?title=`;
-  check(reports.length > 10 && reports.every((h) => h.startsWith(prefix)), `each step has a Report a problem link (${reports.length})`);
+  check(reports.length > 5 && reports.every((h) => h.startsWith(prefix)), `each paper has a Report a problem link (${reports.length})`);
   check(reports.every((h) => !decodeURIComponent(h).includes(ARRIVAL)), "report links contain no answers");
   // The link only changes the hash; the About view is drawn by the hashchange handler, which runs
   // after the click returns. Wait for the view itself, never read the page straight after a click.
@@ -384,31 +385,38 @@ async function flow(vp: { width: number; height: number }): Promise<void> {
 
   await letterFlow(page, vp);
 
+  await page.evaluate(() => { location.hash = "#list"; });
+  await page.waitForSelector(".checklist.list");
   await page.reload();
+  await page.waitForSelector(".checklist.list");
   check((await page.locator(`section[aria-labelledby=sec-missed] [id="${ids[1]}"]`).count()) === 1, "progress is kept after a reload");
+  await page.evaluate(() => { location.hash = ""; });
+  await page.waitForSelector(".checklist.home");
 
   await page.emulateMedia({ media: "print" });
   check(!(await page.locator("[data-action=clear]").isVisible()), "print view hides the buttons");
   await page.emulateMedia({ media: "screen" });
 
-  // N1: a returning visitor opens the example from the address, then Back: their own Next up again.
+  // N1: a returning visitor opens the example from the address, then Back: their own next step again.
   await page.goto(`${url}#example`);
   await page.waitForSelector(".example-banner", { timeout: 5000 }).catch(() => undefined);
   check(await page.locator(".example-banner").isVisible(), "a returning visitor can open #example");
   await page.goBack();
   await page.waitForFunction(() => !document.querySelector(".example-banner"), undefined, { timeout: 5000 }).catch(() => undefined);
-  check((await page.locator(".example-banner").count()) === 0 && (await page.locator("input[data-action=toggle-done]:enabled").count()) > 0, "Back from the example shows the reader's own checklist again");
+  check((await page.locator(".example-banner").count()) === 0 && (await page.locator("button[data-action=mark-done]:enabled").count()) > 0, "Back from the example shows the reader's own checklist again");
   check((await page.evaluate(() => Object.keys(localStorage))).length === 1, "the example left the reader's stored state alone");
 
-  // N1: "Start screen" on Next up opens the start screen without clearing anything.
+  // N1: "Start screen" on All my steps opens the start screen without clearing anything.
+  await page.evaluate(() => { location.hash = "#list"; });
+  await page.waitForSelector(".checklist.list");
   await page.click('a[href="#start"]');
   await page.waitForSelector("[data-action=show-checklist]", { timeout: 5000 }).catch(() => undefined);
   check((await page.locator("[data-action=show-checklist]").count()) === 1, "Start screen opens the start screen, with See my checklist");
   check((await page.evaluate(() => Object.keys(localStorage))).length === 1, "Start screen alone clears nothing");
   await axe(page, "the start screen for a returning visitor");
   await page.goBack();
-  await page.waitForSelector("h1:has-text('Next up')", { timeout: 5000 }).catch(() => undefined);
-  check(await page.locator("h1", { hasText: "Next up" }).isVisible(), "Back from the start screen returns to Next up");
+  await page.waitForSelector(".checklist.list", { timeout: 5000 }).catch(() => undefined);
+  check((await page.locator("h1", { hasText: "Your next step" }).isVisible()) || (await page.locator("h1", { hasText: "All my steps" }).isVisible()), "Back from the start screen returns to the checklist");
 
   await page.click("[data-action=clear]");
   check((await page.evaluate(() => Object.keys(localStorage))).length === 0, "Clear my data leaves nothing stored");
@@ -440,7 +448,7 @@ async function letterFlow(page: Page, vp: { width: number; height: number }): Pr
   await page.locator(".checklist.home").waitFor();
   await page.click("[data-action=open-letter]");
   await page.locator(".letter-view h1").waitFor();
-  check(new URL(page.url()).hash === "#letter", "Explain a letter opens from Next up (#letter)");
+  check(new URL(page.url()).hash === "#letter", "Explain a letter opens from the home screen (#letter)");
   check(/stays on this device/.test(await page.locator(".letter-privacy").textContent() ?? ""), "the letter screen says the letter stays on the device");
   await axe(page, "the letter screen");
   const secret = "פלונית בדיקה";
@@ -477,14 +485,14 @@ async function letterFlow(page: Page, vp: { width: number; height: number }): Pr
   await page.click(".letter-view .back-link");
   await page.locator(".checklist.home").waitFor();
   const row = page.locator(".saved-letters .letter-row");
-  check((await row.count()) === 1 && /arnona/i.test((await row.textContent()) ?? ""), "the added letter is on Next up");
+  check((await row.count()) === 1 && /arnona/i.test((await row.textContent()) ?? ""), "the added letter is on the home screen");
   await page.goto(url);
   await page.locator(".checklist.home").waitFor();
   check((await page.locator(".saved-letters").count()) === 0, "without the flag, saved letters are not shown");
   await page.goto(`${url}?letters=1`);
   await page.locator(".checklist.home").waitFor();
   check((await row.count()) === 1, "a saved letter is kept when the site is opened without the flag");
-  await axe(page, "Next up with a saved letter");
+  await axe(page, "the home screen with a saved letter");
   await row.locator("[data-action=letter-remove]").click();
   check((await page.locator(".saved-letters").count()) === 0, "Remove takes the letter off the checklist");
 
@@ -522,7 +530,7 @@ async function letterFlow(page: Page, vp: { width: number; height: number }): Pr
  * after each screen change focus must be on the new screen's heading.
  */
 async function keyboardFlow(vp: { width: number; height: number }): Promise<void> {
-  const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
+  const context = await running.getStore()!.browser.newContext({ viewport: { width: vp.width, height: vp.height } });
   const page = await context.newPage();
   // tsx names functions with a __name helper; functions sent to page.evaluate need it in the page.
   await page.addInitScript("window.__name = (f) => f;");
@@ -649,7 +657,13 @@ async function keyboardFlow(vp: { width: number; height: number }): Promise<void
   await page.waitForSelector(".checklist.home");
   await onHeading("the home screen");
 
-  // Answer "Did you do this?" with the keyboard: the page must not jump, and focus stays in the list.
+  // From the line about passed dates to their group, which opens; then answer with the keyboard:
+  // the page must not jump, and focus stays in the group.
+  await tabTo(".passed-line [data-action=open-list]");
+  await press("Enter");
+  await page.waitForSelector(".checklist.list");
+  check(await page.evaluate(() => document.activeElement?.tagName === "SUMMARY" && !!document.activeElement.closest("section[aria-labelledby=sec-review]")), "keyboard: Check those steps opens their group, with focus on it");
+  await page.evaluate(() => ((window as unknown as { __lastFocus?: Element }).__lastFocus = document.activeElement ?? undefined));
   await tabTo("section[aria-labelledby=sec-review] [data-action=review-yes]");
   const yesItem = await page.evaluate(() => document.activeElement?.closest("li.item")?.id ?? "");
   const before = await page.evaluate(() => window.scrollY);
@@ -661,59 +675,30 @@ async function keyboardFlow(vp: { width: number; height: number }): Promise<void
   check(Math.abs(after.y - before) < vp.height / 2, `keyboard: answering Yes keeps the page in place (moved ${after.y - before}px)`);
   check(after.inReview && (await page.locator(`section[aria-labelledby=sec-review] [id="${yesItem}"]`).count()) === 0, "keyboard: after Yes, focus is on the next step to answer");
 
-  // The full list, from the home screen's "All N steps".
-  await tabTo(".all-steps [data-action=open-list]");
+  check((await page.locator(`section[aria-labelledby=sec-done] [id="${yesItem}"]`).count()) === 1, "keyboard: the step answered Yes is in Done");
+
+  // Open a group and a step, mark it done, and undo it.
+  await tabTo("details.g-later > summary");
+  if (!(await page.locator("details.g-later").evaluate((d) => (d as HTMLDetailsElement).open))) await press("Enter");
+  check(await page.locator("details.g-later").evaluate((d) => (d as HTMLDetailsElement).open), "keyboard: a group opens with Enter");
+  await tabTo("details.g-later .row-link");
+  await press("Enter");
+  await page.waitForSelector(".step-view");
+  await onHeading("a step's page");
+  const taskId = (await page.locator(".details").getAttribute("id"))!.slice("item-".length);
+  await tabTo("[data-action=mark-done]");
+  await press("Enter");
+  await page.waitForSelector(".checklist.home");
+  check(await page.evaluate(() => document.activeElement?.id === "sec-hero"), "keyboard: Done on a step's page goes to the next step");
+  await tabTo("[data-action=undo-done]", "Shift+Tab");
+  await press("Enter");
+  check(!(await page.evaluate((id) => Object.values(localStorage).some((v) => id in JSON.parse(v as string).completed), taskId)), "keyboard: Undo takes it back");
+  await tabTo("[data-action=skip-step]");
+  await press("Enter");
+  check(await page.evaluate(() => document.activeElement?.id === "sec-hero"), "keyboard: Not now moves focus to the next step");
+  await tabTo(".passed-line [data-action=open-list]", "Shift+Tab");
   await press("Enter");
   await page.waitForSelector(".checklist.list");
-  await onHeading("the full list");
-  check((await page.locator(`section.done-list [id="${yesItem}"]`).count()) === 1, "keyboard: the step answered Yes is in Done on the full list");
-
-  // Expand a row, go back to its checkbox and mark it done.
-  const item = page.locator("section.phase:not([aria-labelledby=sec-review]) li.item:has(input[data-action=toggle-done])").first();
-  const itemId = (await item.getAttribute("id"))!;
-  const taskId = itemId.slice("item-".length);
-  await tabTo(`[id="${itemId}"] [data-action=toggle-row]`);
-  await press("Enter");
-  check((await page.locator(`[id="${itemId}"] [data-action=toggle-row]`).getAttribute("aria-expanded")) === "true", "keyboard: Enter expands a row");
-  await tabTo(`[id="done-${taskId}"]`, "Shift+Tab");
-  const beforeDone = await page.evaluate(() => window.scrollY);
-  await press("Space");
-  const afterDone = await page.evaluate(() => window.scrollY);
-  check(Math.abs(afterDone - beforeDone) < vp.height / 2, `keyboard: marking a step done keeps the page in place (moved ${afterDone - beforeDone}px)`);
-  check(await page.locator(`[id="done-${taskId}"]`).isChecked(), "keyboard: Space marks a step done");
-  check(
-    await page.evaluate(() => {
-      const a = document.activeElement;
-      return !!a && a !== document.body && !a.closest("details:not([open])") && !!a.closest(".checklist");
-    }),
-    "keyboard: after marking a step done, focus stays on a visible step",
-  );
-
-  // With the Done list open: marking a step done, and unchecking one in the Done list, move the
-  // step far away. Focus must stay in the section it was in, and the page must not move.
-  const sectionOf = () => page.evaluate(() => {
-    const sec = document.activeElement?.closest("section");
-    return sec ? sec.getAttribute("aria-labelledby") || sec.className : "";
-  });
-  await tabTo("section.done-list > details > summary");
-  await press("Enter");
-  check(await page.locator("section.done-list > details").evaluate((d) => (d as HTMLDetailsElement).open), "keyboard: Enter opens the Done list");
-  await tabTo("section:not(.done-list) input[data-action=toggle-done]:not(:checked)", "Shift+Tab");
-  for (const [what, key] of [["marking a step done", "Space"], ["unchecking a step in the Done list", "Space"]] as const) {
-    if (what.startsWith("unchecking")) await tabTo("section.done-list input[data-action=toggle-done]:checked");
-    const sec = await sectionOf();
-    const y = await page.evaluate(() => window.scrollY);
-    await press(key);
-    const moved = (await page.evaluate(() => window.scrollY)) - y;
-    const nowSec = await sectionOf();
-    check(Math.abs(moved) < vp.height / 2 && nowSec === sec, `keyboard, Done list open: ${what} keeps focus in its section and the page in place (${sec} -> ${nowSec}, moved ${moved}px)`);
-    const next = await press("Tab");
-    const tabSec = await sectionOf();
-    check(tabSec === sec, `keyboard, Done list open: the next Tab after ${what} goes on in the same section (${tabSec}, ${next?.label ?? "nothing"})`);
-    await press("Shift+Tab");
-  }
-  await tabTo("section.done-list > details > summary", "Shift+Tab"); // close it again
-  await press("Enter");
 
   // A change that empties a whole section: focus goes to the heading of the next section that is
   // still there (or the previous one), the page does not move, and the next Tab goes on from there.
@@ -762,31 +747,18 @@ async function keyboardFlow(vp: { width: number; height: number }): Promise<void
   await page.evaluate(() => ((window as unknown as { __lastFocus?: Element }).__lastFocus = document.activeElement ?? undefined));
   if (reviewCount > 1 && (await tabTo("[data-action=review-all-yes]"))) await emptiesSection('"Mark all"', "Enter");
 
-  // The only step left in a section: mark the others done with the mouse, then the last by keyboard.
-  const smallest = await page.evaluate(() => {
-    const secs = [...document.querySelectorAll("section.phase")].filter((x) => x.getAttribute("aria-labelledby") !== "sec-review");
-    const counts = secs.map((x) => [x.getAttribute("aria-labelledby") ?? "", x.querySelectorAll("input[data-action=toggle-done]:not(:checked)").length] as const).filter(([, n]) => n > 0);
-    counts.sort((a, b) => a[1] - b[1]);
-    return counts[0]?.[0] ?? "";
-  });
-  const boxes = (sel: string) => page.locator(sel);
-  const inSmallest = `section[aria-labelledby="${smallest}"] input[data-action=toggle-done]:not(:checked)`;
-  while ((await boxes(inSmallest).count()) > 1) await boxes(inSmallest).first().click();
-  await boxes(inSmallest).first().focus();
-  await emptiesSection("marking done the only step in a section", "Space");
+  // The last step in "You may have missed these": answer "I've done it now".
+  await page.locator("section[aria-labelledby=sec-done] > details > summary").click();
+  await page.evaluate(() => ((window as unknown as { __lastFocus?: Element }).__lastFocus = undefined));
 
-  // The last step in an open Done list: uncheck the others with the mouse, then the last by keyboard.
-  const doneOpen = () => page.locator("section.done-list > details").evaluate((d) => (d as HTMLDetailsElement).open);
-  if (!(await doneOpen())) await page.locator("section.done-list > details > summary").click();
-  const inDone = "section.done-list input[data-action=toggle-done]:checked";
-  while ((await boxes(inDone).count()) > 1) await boxes(inDone).first().click();
-  await boxes(inDone).first().focus();
-  await emptiesSection("unchecking the last step in an open Done list", "Space");
-
-  // Source notes open with Enter.
-  await tabTo("details.source-notes > summary");
+  // Sources open with Enter, on a step's page.
+  await tabTo("section[aria-labelledby=sec-done] .row-link");
   await press("Enter");
-  check((await page.locator("details.source-notes[open]").count()) === 1, "keyboard: Enter opens Source notes");
+  await page.waitForSelector(".step-view");
+  await onHeading("a step's page");
+  await tabTo("details.step-sources > summary");
+  await press("Enter");
+  check((await page.locator("details.step-sources[open]").count()) === 1, "keyboard: Enter opens Sources");
 
   // Clear my data. The native confirm box is accepted by the dialog handler (it has no page keys).
   if (await tabTo("[data-action=clear]", "Shift+Tab")) {

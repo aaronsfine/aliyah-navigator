@@ -14,6 +14,21 @@ steps:
   - { en: "Choose the stream (state or state-religious). Placement follows the authority's registration zones, with priority to the nearest kindergarten or school." }
   - { en: "You are told the placement before the summer vacation. If you disagree, you can ask the authority to change it." }
   - { en: "If you miss the season, the authority sends you a written notice to register within 7 days; if you still don't, it places your child in the nearest kindergarten." }
+# Simple view (docs/simple-view.md): the short version shown first. Only what the text above and the notes say.
+brief:
+  title: { en: "Register your child for the next school year" }
+  warning: { en: "The dates here are last year's. Check this year's dates with your local authority (your city or local council), so you don't miss them." }
+  steps:
+    - en: "Check your local authority's registration days for this winter."
+    - en: "Register each child who will be 3 to 6 in the next school year. A child counts as that age if they reach it by 31 December of that school year. For kindergarten, register again every year."
+    - en: "Register online if the local authority already has your family on record. If not, go to its education department."
+    - en: "Choose a stream: state or state-religious."
+    - en: "If you miss the season, register within 7 days of the notice you get. If you don't, your child is placed in the nearest kindergarten. If you arrive after the season, register directly with the education department."
+    - en: "If your child is going into grade 7 or 10, ask your local authority for its dates. That registration is separate, and Kol Zchut (a rights website) says it starts about a week before Passover in the year before."
+  where: { en: "The education department of your local authority (your city or local council)" }
+  bring:
+    - en: "Your Teudat Zehut (תעודת זהות, Israeli ID card) with its sefach (the page that shows your address and children)"
+    - en: "Your signed lease or purchase contract, to prove your address"
 # Ages: Compulsory Education Law s.1 and s.11 (age reached before 31 December of the school
 # year); Kol Zchut S1, S2 and the MoE registration circular S13 (birth-year cohorts). Kindergarten
 # from 3, grade 1 at 6 (Kol Zchut cohorts). years_ahead: 1 = 31 December of the school year after
@@ -54,6 +69,7 @@ notes_if:
     text: { en: "If you arrive after this year's season has ended, register your child directly with the local authority's education department (see the task on registering within 30 days of aliyah)." }
   - when: true
     text: { en: "To keep a child aged 3 to 5 at home or in an unrecognized private kindergarten, you need an exemption from the Compulsory Education Law." }
+    warning: { en: "To keep a child aged 3 to 5 at home, or in an unrecognized private kindergarten, you need an exemption from the Compulsory Education Law." }
   - when: true
     text: { en: "Middle school (grade 7) and high school (grade 10) registration is separate: according to Kol Zchut it starts about a week before Passover in the year before, on days set by each local authority." }
   - when: true

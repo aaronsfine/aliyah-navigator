@@ -1,5 +1,6 @@
-// U1 (docs/specs/u1-ui.md): the "Next up" home, the compact full list, the details view, and the
-// disclosure fix (a step's notes are inside the part that expands, never below a closed one).
+// The simple view (docs/simple-view.md, which replaced the U1/U2 layout): one next step with "Done"
+// and "Not now", a step page in a fixed order that never hides a warning, and All my steps in a few
+// groups. Uses the repository content and personas/; synthetic items say so.
 
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
@@ -8,11 +9,14 @@ import { dirname, join } from "node:path";
 import { loadContent } from "../../scripts/lib/load-content";
 import type { Answers, ContentDocument, Question, Task } from "../../src/content/types";
 import { buildChecklist } from "../../src/engine";
+import { addDays } from "../../src/engine/dates";
+import { briefProblems } from "../../src/content/brief";
 import { planChecklist } from "../../src/app/plan";
-import { byDeadline, dayCount, homeView } from "../../src/app/home";
-import { renderChecklist, renderHome, renderStep, ROWS_SHOWN } from "../../src/app/render";
-import { emptyState } from "../../src/app/state";
+import { byDeadline, GROUPS, homeView, stepGroups } from "../../src/app/home";
 import { escapeHtml } from "../../src/app/html";
+import { byWhen } from "../../src/app/format";
+import { renderChecklist, renderHome, renderStep, shortTitle, warningsOf } from "../../src/app/render";
+import { emptyState, markDone, parseState, serializeState, skip, unskip } from "../../src/app/state";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const { bundle } = loadContent(join(root, "content"));
@@ -21,99 +25,182 @@ const repo = {
   tasks: bundle.tasks.map((f) => f.data as Task),
   documents: bundle.documents.map((f) => f.data as ContentDocument),
 };
-const persona = (name: string) => JSON.parse(readFileSync(join(root, "personas", `${name}.json`), "utf8")) as { answers: Answers; today: string };
-const stateOf = (answers: Answers) => ({ ...emptyState(), answers, finished: true });
-/** The markup of one list row (from its <li> to its end). */
-const rowOf = (out: string, id: string) => {
-  const from = out.indexOf(`<li class="item row`, out.lastIndexOf(`id="item-${id}"`) - 80);
-  return out.slice(from, out.indexOf("\n  </li>", from));
+const persona = (name: string) => {
+  const d = JSON.parse(readFileSync(join(root, "personas", `${name}.json`), "utf8")) as { answers: Answers; today?: string };
+  return { answers: d.answers, today: d.today ?? "2026-12-09" };
 };
-
-describe("the disclosure fix", () => {
-  const p = persona("family");
-  const out = renderChecklist(repo, stateOf(p.answers), p.today).value;
+const PERSONAS = ["family", "single_adult", "couple_2023", "minimal", "retiree"];
+const stateOf = (answers: Answers) => ({ ...emptyState(), answers, finished: true });
+const setup = (name: string, skipped: Record<string, string> = {}) => {
+  const p = persona(name);
   const c = buildChecklist(repo, { answers: p.answers, today: p.today });
-  const withNotes = c.items.filter((i) => i.notes.some((n) => !n.sourceNote));
+  const plan = planChecklist(c, { review: {} }, p.today);
+  const home = homeView(plan, skipped, p.today);
+  const arrival = typeof p.answers.arrival_date === "string" ? p.answers.arrival_date : null;
+  return { p, c, plan, home, arrival, groups: stepGroups(plan, home, arrival) };
+};
+/** Markup without its closed <details>: what the reader sees before opening anything. */
+function visible(out: string): string {
+  let s = out;
+  for (;;) {
+    const at = [...s.matchAll(/<details\b[^>]*>/g)].filter((m) => !/\bopen\b/.test(m[0])).pop();
+    if (!at) return s;
+    s = s.slice(0, at.index) + s.slice(s.indexOf("</details>", at.index) + "</details>".length);
+  }
+}
+const BRIEF = repo.tasks.filter((t) => t.brief);
 
-  it("has steps with notes to check", () => {
-    expect(withNotes.length).toBeGreaterThan(3);
+describe("the home screen", () => {
+  it.each(PERSONAS)("shows the open step with the earliest deadline: %s", (name) => {
+    const { p, plan, home } = setup(name);
+    const out = renderHome(repo, stateOf(p.answers), p.today).value;
+    expect(home.hero).not.toBeNull();
+    // No open step in "To do now" or a dated phase ends before it.
+    const open = [...plan.now, ...plan.groups.filter((g) => !["long_running", "whenever", "unplaced"].includes(g.phase)).flatMap((g) => g.items)];
+    for (const o of open) expect(byDeadline(home.hero!.item, o.item), o.item.task.id).toBeLessThanOrEqual(0);
+    expect(out).toContain(`<h2 id="sec-hero" tabindex="-1">${escapeHtml(shortTitle(home.hero!.item.task))}</h2>`);
   });
 
-  it("puts every note inside the row's expanding part, which starts closed", () => {
-    for (const i of withNotes) {
-      const row = rowOf(out, i.task.id);
-      const more = row.indexOf('class="row-more"');
-      expect(more, i.task.id).toBeGreaterThan(0);
-      expect(row.slice(more, more + 120), i.task.id).toContain("hidden");
-      expect(row.indexOf('<ul class="notes">'), i.task.id).toBeGreaterThan(more);
-      expect(row, i.task.id).toContain('aria-expanded="false"');
-    }
+  it.each(PERSONAS)("has one step, where, what to bring, by when, two buttons and one link: %s", (name) => {
+    const { p, home } = setup(name);
+    const out = renderHome(repo, stateOf(p.answers), p.today).value;
+    const card = out.slice(out.indexOf('class="hero"'), out.indexOf("</section>", out.indexOf('class="hero"')));
+    for (const h of ["<h3>Where</h3>", "<h3>Bring</h3>", "<h3>By when</h3>"]) expect(card).toContain(h);
+    expect(card).toContain(byWhen(home.hero!.item, p.today).date);
+    expect(card.match(/<button/g)).toHaveLength(2);
+    for (const w of warningsOf(home.hero!, "home")) expect(card).toContain(escapeHtml(w));
+    expect(out).toContain("See all my steps");
+    expect(out).not.toMatch(/class="ring|class="progress|\d+ steps/);
   });
 
-  it("opens the row when it is expanded", () => {
-    const id = withNotes[0]!.task.id;
-    const open = renderChecklist(repo, stateOf(p.answers), p.today, undefined, { expanded: new Set([id]), showAll: new Set() }).value;
-    const row = rowOf(open, id);
-    expect(row).toContain('aria-expanded="true"');
-    expect(row.slice(row.indexOf('class="row-more"'), row.indexOf('class="row-more"') + 120)).not.toContain("hidden");
+  it("keeps settings and the full privacy text reachable but quiet", () => {
+    const { p } = setup("family");
+    const out = renderHome(repo, stateOf(p.answers), p.today).value;
+    expect(out.indexOf('data-action="edit-answers"')).toBeGreaterThan(out.indexOf("See all my steps"));
+    expect(out.split('data-action="clear"')).toHaveLength(2);
+    expect(out).toMatch(/<details class="privacy[^>]*><summary>Your privacy<\/summary>[\s\S]*never sent anywhere/);
+  });
+
+  it("says when dates have passed, above the step", () => {
+    const { p } = setup("couple_2023");
+    const out = renderHome(repo, stateOf(p.answers), p.today).value;
+    expect(out.indexOf("Some dates have already passed.")).toBeGreaterThan(0);
+    expect(out.indexOf("Some dates have already passed.")).toBeLessThan(out.indexOf('id="sec-hero"'));
+    const f = persona("family");
+    expect(renderHome(repo, stateOf(f.answers), f.today).value).not.toContain("Some dates have already passed.");
   });
 });
 
-describe("rows on the home screen and in print", () => {
-  it("expands a passed step's row on the home screen", () => {
-    const p = persona("couple_2023");
-    const plan = planChecklist(buildChecklist(repo, { answers: p.answers, today: p.today }), { review: {} }, p.today);
-    const id = plan.review[0]!.item.task.id;
-    const out = renderHome(repo, stateOf(p.answers), p.today, undefined, { expanded: new Set([id]), showAll: new Set() }).value;
-    const row = rowOf(out, id);
-    expect(row).toContain('aria-expanded="true"');
-    expect(row.slice(row.indexOf('class="row-more"'), row.indexOf('class="row-more"') + 120)).not.toContain("hidden");
+describe("Not now", () => {
+  it("moves on without marking the step done, keeps it easy to find, and can be undone", () => {
+    const { p, home } = setup("family");
+    const id = home.hero!.item.task.id;
+    const s = skip(stateOf(p.answers), id, p.today);
+    expect(s.completed).toEqual({});
+    const after = setup("family", s.skipped);
+    expect(after.home.hero!.item.task.id).not.toBe(id);
+    expect(after.home.skipped.map((x) => x.item.task.id)).toEqual([id]);
+    expect(after.groups.find((g) => g.id === "skipped")!.items.map((x) => x.item.task.id)).toEqual([id]);
+    expect(renderHome(repo, s, p.today).value).toContain('data-target="sec-skipped"');
+    expect(setup("family", unskip(s, id).skipped).home.hero!.item.task.id).toBe(id);
+    expect(markDone(s, id, p.today).skipped).toEqual({});
   });
 
-  it("gives every row a print block with its steps, where and cost", () => {
+  it("sets a deadline that ends within 14 days aside for one day only", () => {
     const p = persona("family");
-    const c = buildChecklist(repo, { answers: p.answers, today: p.today });
+    const today = "2027-03-20"; // the 30-day deadlines of 31 March are 11 days away
+    const plan = planChecklist(buildChecklist(repo, { answers: p.answers, today }), { review: {} }, today);
+    const urgent = plan.now.filter((x) => x.urgent).map((x) => x.item.task.id);
+    expect(urgent).toContain("report_registry_details_and_address");
+    const ids = (on: string) => homeView(plan, Object.fromEntries(urgent.map((id) => [id, on])), today).skipped.map((x) => x.item.task.id);
+    expect(ids(today).sort()).toEqual([...urgent].sort());
+    expect(ids(addDays(today, -1))).toEqual([]);
+  });
+
+  it("is stored, and dropped when it no longer fits the content", () => {
+    const { p } = setup("family");
+    const s = skip(stateOf(p.answers), "apply_for_aliyah", p.today);
+    expect(parseState(serializeState(s), repo, p.today).skipped).toEqual({ apply_for_aliyah: p.today });
+    const bad = serializeState({ ...s, skipped: { no_such_step: p.today, apply_for_aliyah: "soon", moia_ulpan: "2099-01-01" } });
+    expect(parseState(bad, repo, p.today).skipped).toEqual({});
+  });
+});
+
+describe("All my steps", () => {
+  it.each(PERSONAS)("has every step in exactly one group, and one row: %s", (name) => {
+    const { p, c, groups } = setup(name);
+    expect(groups.flatMap((g) => g.items.map((x) => x.item.task.id)).sort()).toEqual(c.items.map((i) => i.task.id).sort());
+    const out = renderChecklist(repo, stateOf(p.answers), p.today).value;
+    for (const i of c.items) expect(out.split(`id="item-${i.task.id}"`), i.task.id).toHaveLength(2);
+  });
+
+  it.each(PERSONAS)("opens only the group of the next step: %s", (name) => {
+    const { p, home, groups } = setup(name);
+    const current = groups.filter((g) => g.current);
+    expect(current).toHaveLength(1);
+    expect(current[0]!.items).toContain(home.hero);
+    const out = renderChecklist(repo, stateOf(p.answers), p.today).value;
+    expect([...out.matchAll(/<details class="group g-(\w+)" open>/g)].map((m) => m[1])).toEqual([current[0]!.id]);
+  });
+
+  it("shows a title and a date per row, and the full text only in print", () => {
+    const { p, c } = setup("family");
     const out = renderChecklist(repo, stateOf(p.answers), p.today).value;
     const withCost = c.items.find((i) => i.task.cost && i.task.where?.office)!;
-    const row = rowOf(out, withCost.task.id);
-    const print = row.slice(row.indexOf('class="print-only"'));
-    expect(print).toContain('<ol class="steps">');
-    expect(print).toContain("<strong>Where:</strong>");
-    expect(print).toContain("<strong>Cost:</strong>");
+    const from = out.indexOf(`id="item-${withCost.task.id}"`);
+    const row = out.slice(from, out.indexOf("\n  </li>", from));
+    const print = row.indexOf('class="print-only"');
+    expect(row.slice(0, print)).toContain(byWhen(withCost, p.today).short);
+    expect(row.slice(0, print)).not.toContain(escapeHtml(withCost.task.summary.en));
+    for (const x of ['<ol class="steps">', "<strong>Where:</strong>", "<strong>Cost:</strong>", escapeHtml(withCost.task.summary.en)]) expect(row.slice(print)).toContain(x);
+  });
+
+  it("keeps the note on a passed step answered Not sure, whatever its group", () => {
+    const p = persona("couple_2023");
+    const plain = setup("couple_2023");
+    const asked = plain.plan.review.find((x) => x.item.window && !renderStep(repo, stateOf(p.answers), p.today, x.item.task.id).value.includes('data-action="review-handled"'))!;
+    const out = renderChecklist(repo, { ...stateOf(p.answers), review: { [asked.item.task.id]: "not_sure" as const } }, p.today).value;
+    const from = out.indexOf(`id="item-${asked.item.task.id}"`);
+    expect(out.slice(from, out.indexOf("\n  </li>", from))).toContain("You weren't sure whether you did this.");
+  });
+
+  it("puts steps that end on arrival day before the flight, and undated ones in their own group", () => {
+    const { groups } = setup("family");
+    const ids = (g: string) => groups.find((x) => x.id === g)!.items.map((x) => x.item.task.id);
+    expect(ids("before")).toEqual(expect.arrayContaining(["health_bring_medications", "banking_transfer_funds_from_abroad", "apply_for_aliyah"]));
+    expect(ids("week")).toEqual(expect.arrayContaining(["receive_arrival_documents", "banking_open_account"]));
+    expect(ids("undated")).toEqual(["customs_prepare_vehicle_import"]);
+    expect(Object.values(GROUPS)).toEqual(expect.arrayContaining(["Before you fly", "First week", "First month", "Later", "Only if it applies to you"]));
   });
 });
 
-describe("the full list", () => {
-  const p = persona("family");
-  const c = buildChecklist(repo, { answers: p.answers, today: p.today });
-  const out = renderChecklist(repo, stateOf(p.answers), p.today).value;
+describe("a step's page", () => {
+  const order = ["<h2>Do this</h2>", "<h2>Where</h2>", "<h2>Bring</h2>", "<h2>By when</h2>", "<summary>Why?</summary>", "<summary>Sources</summary>"];
 
-  it("has every step exactly once", () => {
-    for (const i of c.items) expect(out.split(`id="item-${i.task.id}"`).length - 1, i.task.id).toBe(1);
-  });
+  it.each(PERSONAS)("is always in the same order, and never hides a warning, a note or a cost: %s", (name) => {
+    const { p, c, plan } = setup(name);
+    const planned = new Map([...plan.review, ...plan.missed, ...plan.now, ...plan.groups.flatMap((g) => g.items), ...plan.done].map((x) => [x.item.task.id, x]));
+    for (const i of c.items) {
+      const t = i.task;
+      const out = renderStep(repo, stateOf(p.answers), p.today, t.id, undefined, c).value;
+      const at = order.map((h) => out.indexOf(h));
+      expect(at.every((x, k) => x > (k ? at[k - 1]! : 0)), t.id).toBe(true);
+      const seen = visible(out);
+      const top = seen.slice(0, seen.indexOf("<h2>Do this</h2>"));
+      for (const w of warningsOf(planned.get(t.id)!, "step")) expect(top, t.id).toContain(escapeHtml(w));
+      // The whole text of a step is on its page; without a short version, none of it is hidden.
+      const where = t.brief ? out : seen;
+      const docs = t.documents.map((d) => repo.documents.find((x) => x.id === d)!);
+      const texts = [t.summary.en, ...t.steps.map((s) => s.en), t.where?.office?.en, t.cost?.en, ...i.notes.filter((n) => !n.sourceNote).map((n) => n.text.en), ...docs.map((d) => d.how_to_obtain.en)];
+      for (const x of texts) if (x) expect(where, `${t.id}: ${x.slice(0, 40)}`).toContain(escapeHtml(x));
+    }
+  }, 60_000);
 
-  it(`shows ${ROWS_SHOWN} rows per section, then Show N more`, () => {
-    const plan = planChecklist(c, { review: {} }, p.today);
-    const big = plan.groups.find((g) => g.items.length > ROWS_SHOWN)!;
-    expect(out).toContain(`data-section="sec-${big.phase}">Show ${big.items.length - ROWS_SHOWN} more</button>`);
-    const all = renderChecklist(repo, stateOf(p.answers), p.today, undefined, { expanded: new Set(), showAll: new Set([`sec-${big.phase}`]) }).value;
-    expect(all).not.toContain(`data-section="sec-${big.phase}">Show`);
-  });
-
-  it("has a chip for each section, with its count", () => {
-    expect(out).toMatch(/data-target="sec-now">Now <span class="count">\d+<\/span>/);
-    expect(out).toContain('data-target="sec-whenever">Whenever it applies');
-  });
-});
-
-describe("the details view", () => {
-  it("has everything: steps, bring, where, why, source notes, sources and the report link", () => {
-    const p = persona("family");
+  it("has the sources, the source notes and the report link", () => {
+    const { p } = setup("family");
     const site = { repo: "example-owner/aliyah-navigator", version: "abc1234", contact: null };
     const out = renderStep(repo, stateOf(p.answers), p.today, "travel_first_three_months", site).value;
-    for (const part of ["<h2>What to do</h2>", "<h2>Why this is on your list</h2>", 'class="source-notes"', 'class="verification"', "Report a problem with this step"]) {
-      expect(out).toContain(part);
-    }
+    for (const part of ['class="source-notes"', 'class="verification"', "Report a problem with this step", "Why this is on your list"]) expect(out).toContain(part);
   });
 
   it("says so for a step that isn't on the list", () => {
@@ -121,65 +208,37 @@ describe("the details view", () => {
   });
 });
 
-describe("the home screen", () => {
-  it.each(["family", "couple_2023", "minimal", "retiree"])("shows the open step with the earliest deadline as the hero, and counts: %s", (name) => {
-    const p = persona(name);
-    const c = buildChecklist(repo, { answers: p.answers, today: p.today });
-    const plan = planChecklist(c, { review: {} }, p.today);
-    const home = homeView(plan);
-    const out = renderHome(repo, stateOf(p.answers), p.today).value;
-    if (home.hero) {
-      // No open step in "To do now" or a dated phase ends before the hero.
-      const open = [...plan.now, ...plan.groups.filter((g) => !["long_running", "whenever", "unplaced"].includes(g.phase)).flatMap((g) => g.items)];
-      for (const o of open) expect(byDeadline(home.hero.item, o.item), o.item.task.id).toBeLessThanOrEqual(0);
-      const order = [home.hero, ...home.comingUp];
-      for (let k = 1; k < order.length; k++) expect(byDeadline(order[k - 1]!.item, order[k]!.item)).toBeLessThanOrEqual(0);
-      expect(out).toContain(`<h2 id="sec-hero" tabindex="-1">${escapeHtml(home.hero.item.task.title.en)}</h2>`);
+describe("short versions", () => {
+  it("cover the first 10 steps the family persona sees", () => {
+    const { p, c } = setup("family");
+    let skipped: Record<string, string> = {};
+    const seen: Task[] = [];
+    for (let k = 0; k < 10; k++) {
+      const hero = homeView(planChecklist(c, { review: {} }, p.today), skipped, p.today).hero!;
+      seen.push(hero.item.task);
+      skipped = { ...skipped, [hero.item.task.id]: p.today };
     }
-    // Progress counts dated steps only; the button counts every step, and the line under the day
-    // count adds them up (U2).
-    expect(home.total).toBe(c.items.filter((i) => i.phase !== "whenever" && i.phase !== "unplaced").length);
-    expect(home.all).toBe(c.items.length);
-    expect(home.total + home.whenever + home.unplaced).toBe(c.items.length);
-    expect(out).toContain(`aria-label="${home.done} of ${home.total} steps with a date done"`);
-    expect(out).toContain("steps with a date done</p>");
-    expect(out).toContain(`All ${c.items.length} steps`);
-    expect(out).toMatch(new RegExp(`${c.items.length} steps(:|, all with a date)`));
-    expect(home.comingUp.length).toBeLessThanOrEqual(3);
-    if (home.whenever) expect(out).toContain('data-target="sec-whenever"');
+    expect(seen.filter((t) => !t.brief).map((t) => t.id)).toEqual([]);
+    expect(BRIEF).toHaveLength(10);
   });
 
-  it("counts the days", () => {
-    expect(dayCount("2026-12-09", "2026-12-04")).toBe("Day 6 in Israel");
-    expect(dayCount("2026-12-09", "2026-12-09")).toBe("Day 1 in Israel");
-    expect(dayCount("2026-12-09", "2026-12-10")).toBe("Arriving tomorrow");
-    expect(dayCount("2026-12-09", "2027-01-12")).toBe("Arriving in 34 days");
-    expect(dayCount("2026-12-09", null)).toBeNull();
+  it("have no number the full text doesn't have", () => {
+    for (const t of BRIEF) expect(briefProblems(t, repo.documents.filter((d) => t.documents.includes(d.id))), t.id).toEqual([]);
+    const t = structuredClone(BRIEF.find((x) => x.id === "customs_declare_cash_on_arrival")!);
+    t.brief!.steps[0] = { en: "Declare NIS 60,000 or more." };
+    expect(briefProblems(t, [])[0]).toContain('brief says "60000"');
   });
+});
 
-  it("shows 3 passed steps, then Show N more, and keeps Mark all", () => {
-    const p = persona("couple_2023");
-    const plan = planChecklist(buildChecklist(repo, { answers: p.answers, today: p.today }), { review: {} }, p.today);
-    const out = renderHome(repo, stateOf(p.answers), p.today).value;
-    expect(plan.review.length).toBeGreaterThan(3);
-    expect(out).toContain(`data-section="sec-review">Show ${plan.review.length - 3} more</button>`);
-    expect(out).toContain(`mark all ${plan.review.length} as done`);
-  });
-
-  it("names the whenever steps' situations, only those on the list", () => {
-    const p = persona("retiree");
-    const c = buildChecklist(repo, { answers: p.answers, today: p.today });
-    const ids = c.items.filter((i) => i.phase === "whenever").map((i) => i.task.id);
-    const out = renderHome(repo, stateOf(p.answers), p.today).value;
-    expect(out.includes("before you sign any lease")).toBe(ids.includes("housing_rental_lease_check"));
-    if (ids.length === 1) expect(out).toContain("1 step has no date: it applies each time its situation comes up");
-  });
-
-  it("asks about passed steps above the hero", () => {
-    const p = persona("couple_2023");
-    const out = renderHome(repo, stateOf(p.answers), p.today).value;
-    expect(out.indexOf("Did you already do these?")).toBeGreaterThan(0);
-    expect(out.indexOf("Did you already do these?")).toBeLessThan(out.indexOf('id="sec-hero"'));
+describe("By when", () => {
+  // Synthetic item: only the fields byWhen reads.
+  const item = (hardDeadline: boolean | null, fromDate: string, toDate: string) =>
+    ({ phase: "first_month", hardDeadline, window: { fromDate, toDate, fromDay: 0, toDay: 30 } }) as unknown as Parameters<typeof byWhen>[0];
+  it("tells a deadline from a suggestion, and an unconfirmed date from both", () => {
+    expect(byWhen(item(true, "2026-12-01", "2026-12-31"), "2026-12-09")).toEqual({ date: "Deadline: 31 Dec 2026 (in 22 days)", notes: [], short: "Deadline: 31 Dec 2026" });
+    expect(byWhen(item(false, "2027-03-01", "2027-03-31"), "2026-12-09")).toEqual({ date: "By 31 Mar 2027", notes: ["Start from 1 Mar 2027.", "This is a suggested time."], short: "By 31 Mar 2027" });
+    expect(byWhen(item(null, "2026-12-01", "2026-12-31"), "2026-12-09").notes).toEqual(["We haven't confirmed this timing."]);
+    expect(byWhen(item(true, "2026-10-01", "2026-11-30"), "2026-12-09").date).toBe("The deadline was 30 Nov 2026");
   });
 });
 
@@ -201,37 +260,5 @@ describe("byDeadline (U2: Next up is the earliest deadline, Essential breaking t
   });
   it("puts a step with no last day after every dated one", () => {
     expect(sort([item("fake_none", "critical", null), item("fake_dated", "optional", "2030-01-01")])).toEqual(["fake_dated", "fake_none"]);
-  });
-});
-
-describe("the home screen's layout (U2)", () => {
-  const p = persona("family");
-  const out = renderHome(repo, stateOf(p.answers), p.today).value;
-  it("has Clear my data in the privacy card, not in the top action row", () => {
-    const toolbar = out.slice(out.indexOf('class="buttons toolbar'), out.indexOf("</div>", out.indexOf('class="buttons toolbar')));
-    expect(toolbar).not.toContain('data-action="clear"');
-    const privacy = out.slice(out.indexOf('class="privacy"'), out.indexOf("</section>", out.indexOf('class="privacy"')));
-    expect(privacy).toContain('data-action="clear"');
-    expect(out.split('data-action="clear"').length - 1).toBe(1);
-  });
-  it("puts Next up and Coming up in the main column and the other cards in the side column", () => {
-    const main = out.indexOf('class="home-main"');
-    const side = out.indexOf('class="home-side"');
-    expect(main).toBeGreaterThan(-1);
-    expect(out.indexOf('id="sec-hero"')).toBeGreaterThan(main);
-    expect(out.indexOf('id="sec-hero"')).toBeLessThan(side);
-    for (const id of ["sec-norush", "sec-whenever-line", "sec-unplaced-line"]) if (out.includes(`id="${id}"`)) expect(out.indexOf(`id="${id}"`), id).toBeGreaterThan(side);
-  });
-  it("marks the hero's description for the 3-line clamp and keeps the Bring list and Details", () => {
-    const hero = out.slice(out.indexOf('class="hero"'), out.indexOf("</section>", out.indexOf('class="hero"')));
-    expect(hero).toContain('class="hero-summary"');
-    expect(hero).toContain(">Details</a>");
-  });
-  it("keeps the Bring list on a hero that has documents", () => {
-    const q = persona("single_adult"); // its hero, the aliyah application, has documents
-    const o = renderHome(repo, stateOf(q.answers), q.today).value;
-    const hero = o.slice(o.indexOf('class="hero"'), o.indexOf("</section>", o.indexOf('class="hero"')));
-    expect(hero).toContain('class="hero-summary"');
-    expect(hero).toContain('<ul class="bring">');
   });
 });

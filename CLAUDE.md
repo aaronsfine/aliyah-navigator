@@ -136,6 +136,7 @@ and "Pushing" above. Every other rule in this file still applies.
   or didn't need it?" for passed Optional and `information_only` steps, Source notes in plain
   words (`plainSourceNotes`; the reviewers' issue text is never shown), steps sorted by start date
   then priority within each section.
+- Simple view (one next step, short step pages, grouped list; branch `simple-view`): done, awaiting review.
 - M1-MCP: MCP server (`mcp/`, stdio, 4 read-only tools over the content); guided build with
   `docs/learning/mcp.md` (design choices, Claude Desktop setup, quiz). Done, awaiting review.
 5. M5: content tooling. Authoring guide, staleness report, optional spreadsheet → YAML import.
@@ -159,7 +160,7 @@ npm run staleness        # sources oldest first, flags (fetched 6+ months ago, n
 npm run fetch-rendered -- <url>   # render a JavaScript page headless into .fetch-cache/
 npm run dev              # the web app (Vite dev server); npm run build -> dist/, npm run preview
 npm run ui-smoke         # build, then drive the app in headless Chromium (fixed clock)
-npm run ui-screenshots   # build, save home / full list / expanded row PNGs for 3 personas to docs/ui/ (gitignored)
+npm run ui-screenshots   # build, save home / step / All my steps PNGs for 4 personas to docs/ui/ (gitignored)
 npm run ui-personas      # build, open each personas/*.json checklist at 390x844 and 1280x900:
                          # fails on overflow, page errors, other-origin requests, TODO or
                          # internal ids/field names in the text, or an empty checklist
@@ -211,13 +212,19 @@ npm run ui-personas      # build, open each personas/*.json checklist at 390x844
 - "Clear my data" must not save again afterwards. Stored state is re-checked against the content
   on every load (`parseState`); never trust it.
 - A passed window is never shown as overdue (see `src/app/plan.ts`); every item is in one section.
-- U1 screens: `checklist` is the "Next up" home (`renderHome`, `src/app/home.ts`), `#list` the full
-  list (`renderChecklist`, compact rows that expand in place), `#step/<id>` the details view
-  (`renderStep`: everything a step has). Styles use only the tokens in `web/tokens.css`; controls
-  are 44px touch targets (ui-smoke measures them). Inter is bundled (`@fontsource-variable/inter`),
-  never loaded from another site.
-- "Whenever it applies" steps always stay in their own section: never passed, overdue, urgent or
-  done, and no checkbox (`src/app/plan.ts`, `itemCard`).
+- Simple view (`docs/simple-view.md`; it replaced the U1/U2 screens): `checklist` is the home with
+  one next step (`renderHome`, `homeView` in `src/app/home.ts`), `#list` is All my steps
+  (`renderChecklist`, titles and dates in `stepGroups`, only the next step's group open), `#step/<id>`
+  a step's page (`renderStep`: Do this, Where, Bring, By when, then closed Why? and Sources). Styles
+  use only the tokens in `web/tokens.css`; controls are 44px touch targets (ui-smoke measures
+  them). Inter is bundled (`@fontsource-variable/inter`), never loaded from another site.
+- Short versions: a task's optional `brief` and `notes_if[].warning` only shorten that task's own text;
+  the full text stays, under "Why?". Never hide what could cost the reader a deadline, money or a
+  right: warnings and date conflicts go at the top (`warningsOf`), and a step without a `brief` hides
+  nothing. Changing a task's facts means checking its `brief` too (the validator compares only numbers).
+- "Not now" (`state.skipped`) is never "done"; an urgent step is set aside for that day only.
+- "Whenever it applies" steps are always under "Only if it applies to you": never passed, overdue,
+  urgent or done, and no Done button (`src/app/plan.ts`, `src/app/render.ts`).
 - Passed Optional and `information_only` steps ask "Handled, or didn't need it?"; "mark all" marks
   them `handled`, never done with a date, so nothing implies what the reader did.
 - Readers never see `notes_for_review[].issue` (reviewers' text with internal ids): Source notes are
@@ -227,7 +234,7 @@ npm run ui-personas      # build, open each personas/*.json checklist at 390x844
 - The site is deployed only by the workflow after all checks pass; never deploy by hand (see Pushing).
 - N1 start screen ("Take a number", `renderStart`, `src/app/landing.ts`; design
   `docs/specs/n1-take-a-number.html`): shown to visitors with no finished checklist; returning
-  visitors open on Next up and reach it with "Start screen" (`#start`, which clears nothing; its
+  visitors open on their next step and reach it from All my steps with "Start screen" (`#start`, which clears nothing; its
   "Clear and start over" button clears). Every number on it comes from `landingStats` (steps, distinct cited
   source pages, life areas, questions): never type a figure into it. "See an example checklist"
   (`#example`) shows `personas/family.json` moved to today (`exampleState`): never saved (`save()`

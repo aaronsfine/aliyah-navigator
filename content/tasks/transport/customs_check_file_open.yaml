@@ -9,6 +9,17 @@ steps:
   - en: "Customs should open your oleh file on its own after aliyah, from the details the Ministry of Aliyah sends."
   - en: "Before you clear a shipment or a postal package, or import or buy a car, make sure the file is open."
   - en: "If it was not opened (for example because of an error, or because you received your status in Israel after a long stay and have only a printed confirmation), open it with a customs officer or by email. Show your Ministry of Aliyah certificate (Teudat Oleh, or the certificate an ezrach oleh or katin chozer receives) and a foreign passport with the aliyah visa, or an Israeli passport."
+# Simple view (docs/simple-view.md): the short version shown first. Only what the text above and the notes say.
+brief:
+  title: { en: "Check that customs opened your oleh (new immigrant) file" }
+  warning: { en: "Your customs benefits work only once this file is open. Check it before you clear a shipment or package, or import or buy a car." }
+  steps:
+    - en: "Make sure the file is open. Customs should open it on its own after your aliyah, from details the Ministry of Aliyah sends."
+    - en: "If it isn't open, open it with a customs officer or by email, and show the papers below."
+  where: { en: "A customs office that serves olim (new immigrants), or customs by email. Nefesh B'Nefesh lists offices in Jerusalem, Rishon LeZion, Haifa, Ashdod, Be'er Sheva, Ben Gurion Airport (Lod) and Eilat port." }
+  bring:
+    - en: "Your Teudat Oleh (תעודת עולה, the booklet that shows your oleh benefits), or the certificate you got instead"
+    - en: "A foreign passport with your aliyah visa, or an Israeli passport"
 applies_if:
   and:
     # Olim under the Law of Return, ezrach oleh and katin chozer with a Ministry of Aliyah

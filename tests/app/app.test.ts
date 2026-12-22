@@ -8,7 +8,7 @@ import { loadContent } from "../../scripts/lib/load-content";
 import type { ContentDocument, Question, Task, Verification } from "../../src/content/types";
 import { buildChecklist } from "../../src/engine";
 import { escapeHtml, extLink, html, safeUrl } from "../../src/app/html";
-import { endsText, formatDate, formatRange, localToday, relativeDays, roughSpan, timingText } from "../../src/app/format";
+import { byWhen, endsText, formatDate, formatRange, localToday, relativeDays, roughSpan, timingText } from "../../src/app/format";
 import { verificationView } from "../../src/app/verification";
 import { emptyState, markDone, markNotDone, parseState, serializeState, setReview, STATE_VERSION } from "../../src/app/state";
 import { planChecklist } from "../../src/app/plan";
@@ -89,10 +89,11 @@ describe("format", () => {
     const state = { ...emptyState(), answers: { arrival_date: "2026-11-25", aliyah_basis: "oleh" as const, birth_year: 1990 }, finished: true };
     const out = renderChecklist(repo, state, TODAY).value;
     expect(out).toContain("Arrival: 25 Nov 2026 (14 days ago)");
-    expect(out).toMatch(/· ends (Nov|Dec) 2036/); // the ulpan's 10-year window
+    expect(out).toMatch(/Deadline: \d+ (Nov|Dec) 2036/); // the ulpan's 10-year window
     // Times the app computes (not facts quoted in the content, like "within 90 days of aliyah").
-    const computed = [...out.matchAll(/<p class="when">([\s\S]*?)<\/p>/g)].map((m) => m[1]!).join("\n");
-    expect(computed).toContain("· ends");
+    const computed = [...out.matchAll(/<span class="row-date">([\s\S]*?)<\/span>/g)].map((m) => m[1]!).join("\n")
+      + buildChecklist(repo, { answers: state.answers, today: TODAY }).items.map((i) => byWhen(i, TODAY).date).join("\n");
+    expect(computed).toMatch(/\(in \d+ days\)/);
     expect(computed).not.toMatch(/\b(6[1-9]|[7-9]\d|\d{3,}) days\b/);
     const old = renderChecklist(repo, { ...state, answers: { ...state.answers, arrival_date: "2023-07-01" } }, TODAY).value;
     expect(old).toContain("Arrival: 1 Jul 2023 (about 3 years ago)");
@@ -249,8 +250,8 @@ describe("publishing: report links and the About page", () => {
   it("puts a report link on every step and document, with no answers in it", () => {
     const answers = { arrival_date: "2026-09-01", aliyah_basis: "oleh" as const, birth_year: 1983, children: [2016], has_foreign_license: true };
     const state = { ...emptyState(), answers, finished: true };
-    const out = renderChecklist(repo, state, TODAY, site).value;
     const c = buildChecklist(repo, { answers, today: TODAY });
+    const out = [renderChecklist(repo, state, TODAY, site).value, ...c.items.map((i) => renderStep(repo, state, TODAY, i.task.id, site, c).value)].join("\n");
     const links = [...out.matchAll(/href="(https:\/\/github\.com\/example-owner\/aliyah-navigator\/issues\/new\?[^"]+)"/g)].map((m) => m[1]!);
     expect(out.match(/Report a problem with this step/g)?.length).toBe(c.items.length);
     expect(out.match(/Report a problem with this document/g)?.length).toBe(c.documents.length);
