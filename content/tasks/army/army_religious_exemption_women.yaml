@@ -11,7 +11,7 @@ summary:
 steps:
   - en: "The conditions in the law: you declare in writing, before a judge or a dayan of a rabbinical court, that your religious conviction prevents you from serving, that you keep kosher at home and outside, and that you do not travel on Shabbat. If any of these stops being true within 24 months, you must tell the IDF at once."
   - en: "You can start once you have a Teudat Zehut (the temporary one from the airport is enough). If you already hold an Israeli passport, NBN says you may apply before aliyah."
-  - en: "Go to a Rabbanut office (religious council or rabbinical court). Say that you do not wish to serve for religious reasons; there may be a short talk with a rabbi. You receive a signed declaration (hatzharah)."
+  - en: "Make the declaration before a judge, or a dayan of a rabbinical court. Say that you do not wish to serve for religious reasons; NBN says there may be a short talk with a rabbi. You receive a signed declaration (hatzharah)."
   - en: "Hand the declaration in at an IDF recruitment office. The IDF may invite you to an interview, and may refuse the declaration if it doubts that you live a religious life."
   - en: "The exemption letter (ptor) comes by mail. NBN says processing takes 2 to 3 months. Aim to have it at least 90 days before your enlistment date, or you may be drafted. If it hasn't arrived by the date of your first IDF notice (tzav rishon), you must still attend."
   - en: "If you later choose sherut leumi (national service), you will need the exemption letter to start it."
@@ -40,7 +40,7 @@ requires: []
 documents: [doc_religious_exemption_declaration, doc_temporary_teudat_zehut]
 where:
   office:
-    en: "A Rabbanut office (open 08:30-13:30, according to NBN) for the declaration, then an IDF recruitment office to hand it in. Check the status of your request on the IDF approvals portal (ishurim.prat.idf.il) or with Meitav, 1111."
+    en: "A judge, or a dayan of a rabbinical court, for the declaration, then an IDF recruitment office to hand it in. Check the status of your request on the IDF approvals portal (ishurim.prat.idf.il) or with Meitav, 1111."
 cost:
   en: "A Rabbanut processing fee of 65 NIS (NBN, July 2026; an older NBN page says 45 NIS), paid only by Israeli credit or debit card, or online in advance."
 # Dates in the text that are meant to be in the past (a rule's start, a page's update date, a
@@ -59,13 +59,23 @@ notes_for_review:
       - { value: "65 NIS", source: nbn_religious_exemption }
       - { value: "45 NIS", source: nbn_sherut_leumi }
   - fact: steps
-    issue: "single publisher: the Rabbanut steps, the interview / refusal, the processing time and the passport-holder route are NBN only. The law says the declaration is made before a judge or a rabbinical-court dayan; NBN says 'Rabbanut'. The 1978 exemption regulations were not fetched."
+    resolved: true
+    rule: owner_decision
+    shown_in: steps
+    follow: "the law"
+    reason: "which is the binding text"
+    issue: "sources disagree (ARMY-10): before whom the declaration is made. Owner decision (2026-12-22): follow the law; NBN's wording stays as a source note. The 1978 exemption regulations were not fetched"
+    values:
+      - { value: "the declaration is made before a judge, or a dayan of a rabbinical court", source: law_defence_service }
+      - { value: "go to a Rabbanut office (a religious council or rabbinical court), open 08:30-13:30", source: nbn_religious_exemption }
+  - fact: steps
+    issue: "single publisher: the talk with a rabbi, the interview / refusal, the processing time and the passport-holder route are NBN only"
   - fact: timing
     issue: "our reading: NBN only (2-3 months' processing; at least 90 days before enlistment). The 0-182 day window is ours."
   - fact: documents
     issue: "single source: the temporary Teudat Zehut is needed to start (NBN)"
   - fact: where
-    issue: "single source: Rabbanut hours, the approvals portal and Meitav (NBN); gov.il branch list unfetchable"
+    issue: "single source: the approvals portal and Meitav (NBN)"
   - fact: applies_if
     issue: "observance is not asked, so the task is shown as optional to all unmarried women in the age range; ages from birth year on the aliyah date"
 sources:
@@ -126,5 +136,5 @@ fact_sources:
   # F1, F2 (law), F3, F4, F5, F8 (NBN).
   steps: [law_defence_service, nbn_religious_exemption, nbn_sherut_leumi]
   documents: [law_defence_service, nbn_religious_exemption, nbn_sherut_leumi]
-  where: [nbn_religious_exemption]
+  where: [law_defence_service, nbn_religious_exemption]
   cost: [nbn_religious_exemption, nbn_sherut_leumi]

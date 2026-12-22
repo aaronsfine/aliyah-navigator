@@ -39,7 +39,7 @@ the reader, a short sentence was added naming it.
   `doc_religious_exemption_declaration`).
 - Owner decision (C1.5): MOIA-10 (`moia_ulpan`), ARMY-3 (`army_older_olim_info`), ARMY-9
   (`army_check_service_obligation`), TRANSPORT-3, and the per-fund supplementary-insurance rules
-  (`health_supplementary_insurance`). Owner decision (T2, 2026-12-10): WORK-1 for the teacher items; WORK-24 (D1, 2026-12-10; dietitians 2026-12-11); WORK-30 (2026-12-11).
+  (`health_supplementary_insurance`). Owner decision (T2, 2026-12-10): WORK-1 for the teacher items; WORK-24 (D1, 2026-12-10; dietitians 2026-12-11); WORK-30 (2026-12-11); ARMY-10 (2026-12-22).
   For ARMY-3 and ARMY-9 the C1.2 decision was to show the IDF's
   line only, so the other value is not on screen; the note says so.
 - Still open (C1.4 list; MOIA-10, ARMY-3, ARMY-9 and TRANSPORT-3 have since been settled by owner
@@ -688,6 +688,13 @@ years. The old Jewish Agency page is dead, so it is not a source.
 ### ARMY-8. Rabbanut fee for the religious declaration [army C6]
 - Values: NIS 65 (NBN, 2026-07-02) vs NIS 45 (NBN, 2025-12-02). One publisher.
 - Shown: NIS 65 (more recent). Confirm on the gov.il Rabbanut payment page.
+- Affects: `army_religious_exemption_women`, `doc_religious_exemption_declaration`.
+
+### ARMY-10. Before whom the religious declaration is made [army, Problems]
+- Values: a judge, or a dayan of a rabbinical court (Defence Service Law s.40) vs a Rabbanut office,
+  religious council or rabbinical court (NBN, 2026-07-02).
+- Shown (owner decision, 2026-12-22): the law, in the steps and Where; NBN's wording is a source note.
+  The 1978 exemption regulations were not fetched.
 - Affects: `army_religious_exemption_women`, `doc_religious_exemption_declaration`.
 
 ### ARMY-9. Law vs IDF policy on who is called up [army C7]

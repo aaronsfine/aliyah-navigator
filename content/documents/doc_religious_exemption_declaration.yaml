@@ -47,7 +47,12 @@ notes_for_review:
       - { value: "65 NIS", source: nbn_religious_ptor }
       - { value: "45 NIS", source: nbn_sherut_leumi }
   - fact: how_to_obtain
-    issue: "wording to check: the law says the declaration is made before a judge or a rabbinical-court dayan; NBN says to go to the Rabbanut (the 1978 regulations were not fetched)"
+    resolved: true
+    rule: owner_decision
+    shown_in: how_to_obtain
+    follow: "the law"
+    reason: "which is the binding text"
+    issue: "sources disagree (ARMY-10): before whom the declaration is made. Owner decision (2026-12-22): follow the law; NBN's wording stays as a source note. The 1978 exemption regulations were not fetched"
     values:
-      - { value: "before a judge or a rabbinical-court dayan", source: law_security_service }
-      - { value: "at a Rabbanut office", source: nbn_religious_ptor }
+      - { value: "the declaration is made before a judge, or a dayan of a rabbinical court", source: law_security_service }
+      - { value: "go to a Rabbanut office (a religious council or rabbinical court), open 08:30-13:30", source: nbn_religious_ptor }
