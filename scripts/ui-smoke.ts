@@ -846,6 +846,16 @@ async function storedDataFlow(): Promise<void> {
   await b.click("[data-action=example]");
   check((await stored()) === null, "two tabs: nothing is saved again after clearing");
 
+  // A step that a legal deadline is counted from asks when it was done.
+  await put(good.replace('["employee"]', '["self_employed"]'));
+  await a.evaluate(() => (location.hash = "#step/tax_open_business_file"));
+  await a.waitForSelector(".step-view");
+  await a.click("[data-action=mark-done]");
+  check((await a.locator(".done-on .error").isVisible()) && !(await done()).includes("tax_open_business_file"), "done date: Done without the date explains what is missing");
+  await a.fill("input[name=done-on]", "2026-12-01");
+  await a.click("[data-action=mark-done]");
+  check(JSON.parse((await stored())!).completed.tax_open_business_file === "2026-12-01", "done date: the date given is the one kept");
+
   // A new day in an open tab.
   await put(good);
   await a.evaluate(() => (location.hash = "#list"));
