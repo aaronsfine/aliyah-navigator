@@ -1,6 +1,6 @@
 # Source notes: docs/research/army.md, army_tzav_rishon_after_aliyah (F1-F13); conflict C5.
-# Applies to olim drafted under the IDF policy (age of arrival 18-21, not married women, no
-# children) and to volunteers aged 22-27 (docs/content-inventory.md). Ages from birth_year only,
+# Applies to olim drafted under the IDF policy (age of arrival 18-21, not married women, not
+# married with children, not mothers) and to volunteers aged 22-27 (docs/content-inventory.md). Ages from birth_year only,
 # measured on arrival (questions.md age table); borderline years show "might apply".
 id: army_tzav_rishon_after_aliyah
 title:
@@ -29,7 +29,10 @@ applies_if:
             - { ">=": [{ "var": "age" }, 18] }
             - { "<=": [{ "var": "age" }, 21] }
             - { "!": { "and": [{ "==": [{ "var": "sex" }, "female"] }, { "==": [{ "var": "marital_status" }, "married"] }] } }
-            - { "!": { "some": [{ "var": "children" }, true] } }
+            - "!":
+                and:
+                  - { "some": [{ "var": "children" }, true] }
+                  - or: [{ "==": [{ "var": "marital_status" }, "married"] }, { "==": [{ "var": "sex" }, "female"] }]
         # Volunteers: age of arrival 22-27 (IDF S2, S3, S4).
         - and:
             - { ">=": [{ "var": "age" }, 22] }
