@@ -4,7 +4,8 @@
 
 import { validateAnswers } from "../content/answers";
 import type { Answers, Question, Task } from "../content/types";
-import { buildChecklist, InvalidAnswersError } from "../engine";
+import { ARRIVAL_QUESTION_ID } from "../content/constants";
+import { buildChecklist, firstYearly, InvalidAnswersError } from "../engine";
 import { isIsoDate } from "../letters/deadline";
 
 export const STORAGE_KEY = "aliyah-navigator";
@@ -131,7 +132,30 @@ function stateFrom(data: Record<string, unknown>, content: StateContent, today: 
       else delete state.answers[p.questionId];
     }
   }
-  return state;
+  return settleYearly(state, content.tasks);
+}
+
+/**
+ * A yearly step is one undated item (its plain id) until the arrival date is known, then one item per
+ * year ("<task>@<year>"). What the reader said about the plain item moves to its first year, so that it
+ * shows there and can be undone there. Call after an answer changes.
+ */
+export function settleYearly(s: AppState, tasks: Task[]): AppState {
+  const arrival = s.answers[ARRIVAL_QUESTION_ID];
+  if (typeof arrival !== "string") return s;
+  const move = <T>(from: Record<string, T>): Record<string, T> => {
+    const out = { ...from };
+    for (const t of tasks) {
+      if (!(t.id in out)) continue;
+      const first = firstYearly(t, arrival);
+      if (!first) continue;
+      const id = `${t.id}@${first.slice(0, 4)}`;
+      if (!(id in out)) out[id] = out[t.id]!;
+      delete out[t.id];
+    }
+    return out;
+  };
+  return { ...s, completed: move(s.completed), review: move(s.review), skipped: move(s.skipped ?? {}) };
 }
 
 /** Saved letters that still fit the catalog: known type, real dates, unique keys. */

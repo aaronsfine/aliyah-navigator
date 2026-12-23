@@ -63,7 +63,13 @@ export function homeView(plan: Plan, skipped: Skipped, today: string): HomeView 
     .sort((a, b) => byDeadline(a.item, b.item));
   const queue = [...near, ...long];
   const rest = [...plan.groups.filter((g) => g.phase !== "whenever").flatMap((g) => g.items)].filter((p) => !queue.includes(p));
-  const next = queue.filter((p) => !isSkipped(p, skipped, today));
+  const open = queue.filter((p) => !isSkipped(p, skipped, today));
+  // A passed step answered "Not sure" stays open, but its old date must not put it ahead of a step
+  // that can still be done in time: it comes after the last step that is open now.
+  const unsure = open.filter((p) => p.passed);
+  const dated = open.filter((p) => !p.passed);
+  const lastNow = dated.reduce((n, p, i) => (plan.now.includes(p) ? i + 1 : n), 0);
+  const next = [...dated.slice(0, lastNow), ...unsure, ...dated.slice(lastNow)];
   return {
     hero: next[0] ?? null,
     then: next[1] ?? null,

@@ -7,6 +7,7 @@ import "@fontsource/space-grotesk/latin-700.css";
 import "@fontsource/share-tech-mono/latin-400.css";
 import familyPersona from "../personas/family.json";
 import content from "virtual:content";
+import { dateYearRange } from "../src/content/answers";
 import type { AnswerValue } from "../src/content/types";
 import { localToday } from "../src/app/format";
 import { nextQuestion, previousQuestion, readAnswer, type FormValues } from "../src/app/questions";
@@ -26,6 +27,7 @@ import {
   setAnswer,
   setLetterDone,
   setReview,
+  settleYearly,
   skip,
   unskip,
   type AppState,
@@ -385,13 +387,28 @@ function formValues(form: HTMLFormElement): FormValues {
 }
 
 function afterAnswer(currentId: string, value: AnswerValue): void {
-  state = setAnswer(state, currentId, value);
+  state = settleYearly(setAnswer(state, currentId, value), content.tasks);
   const next = nextQuestion(content.questions, state.answers, today, currentId);
   if (next) showQuestion(next.id);
   else {
     state = { ...state, finished: true, currentQuestion: null };
     go({ name: "checklist" });
   }
+}
+
+/**
+ * The day a step was done: `usual`, or for a step that a legal deadline is counted from, the date in
+ * its own field. Null when that date is missing or in the future (the field then says so).
+ */
+function doneOn(btn: HTMLElement, usual: string): string | null {
+  const box = btn.closest(".buttons")?.previousElementSibling;
+  const input = box?.classList.contains("done-on") ? box.querySelector<HTMLInputElement>('input[name="done-on"]') : null;
+  if (!input) return usual;
+  const { min } = dateYearRange(today);
+  if (isIsoDate(input.value) && input.value <= today && Number(input.value.slice(0, 4)) >= min) return input.value;
+  box!.querySelector<HTMLElement>(".error")!.hidden = false;
+  input.focus();
+  return null;
 }
 
 function submitQuestion(form: HTMLFormElement): void {
@@ -620,8 +637,10 @@ app.addEventListener("click", (e) => {
     case "skip-step":
     case "undo-done":
     case "unskip": {
+      const day = action === "mark-done" ? doneOn(btn, today) : today;
+      if (!day) return;
       state =
-        action === "mark-done" ? markDone(state, id!, today) : action === "skip-step" ? skip(state, id!, today) : action === "undo-done" ? markNotDone(state, id!) : unskip(state, id!);
+        action === "mark-done" ? markDone(state, id!, day) : action === "skip-step" ? skip(state, id!, today) : action === "undo-done" ? markNotDone(state, id!) : unskip(state, id!);
       save();
       const next: LastAction | null = action === "mark-done" ? { kind: "done", id: id! } : action === "skip-step" ? { kind: "skipped", id: id! } : null;
       // "Done" or "Not now" on a step's page goes on to the next step, like on the home screen.
@@ -655,7 +674,7 @@ app.addEventListener("click", (e) => {
       const form = currentForm()!;
       const q = questionById(form.dataset.q!);
       const r = readAnswer(q, formValues(form), today);
-      if (r.ok) state = setAnswer(state, q.id, r.value); // keep what was typed, if it is valid
+      if (r.ok) state = settleYearly(setAnswer(state, q.id, r.value), content.tasks); // keep what was typed, if it is valid
       const prev = previousQuestion(content.questions, state.answers, today, q.id);
       if (prev) showQuestion(prev.id);
       return;
@@ -676,9 +695,12 @@ app.addEventListener("click", (e) => {
       if (action === "add-entry") [...app.querySelectorAll<HTMLInputElement>('input[name="y"]')].pop()?.focus();
       return;
     }
-    case "review-yes":
-      state = markDone(state, id!, btn.dataset.date!);
+    case "review-yes": {
+      const day = doneOn(btn, btn.dataset.date!);
+      if (!day) return;
+      state = markDone(state, id!, day);
       break;
+    }
     case "review-all-yes": {
       // Every unanswered "Did you do this?" step, each dated like its own "Yes" button.
       // Optional and information-only steps have "Handled" instead of "Yes": they become handled.
