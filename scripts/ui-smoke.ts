@@ -58,7 +58,7 @@ const run = async (vp: (typeof VIEWPORTS)[number], f: (vp: (typeof VIEWPORTS)[nu
   }
 };
 try {
-  await Promise.all(VIEWPORTS.flatMap((vp) => [run(vp, flow), run(vp, keyboardFlow)]));
+  await Promise.all([...VIEWPORTS.flatMap((vp) => [run(vp, flow), run(vp, keyboardFlow)]), run(VIEWPORTS[0]!, storedDataFlow)]);
 } finally {
   await new Promise<void>((resolve) => server.httpServer.close(() => resolve()));
 }
@@ -780,5 +780,79 @@ async function keyboardFlow(vp: { width: number; height: number }): Promise<void
 
   check(problems.size === 0, `keyboard: focus is always visible and in reading order${problems.size ? `: ${[...problems].join("; ")}` : ""}`);
   check(errors.length === 0, `keyboard: no errors in the page${errors.length ? `: ${errors.join("; ")}` : ""}`);
+  await context.close();
+}
+
+/**
+ * Audit 2026-12-23: a mistyped year is refused, saved data that can't be read is kept until the reader
+ * replaces it, two tabs don't undo each other, "Clear my data" in one tab clears the other, and a tab
+ * left open moves to the new day.
+ */
+async function storedDataFlow(): Promise<void> {
+  const context = await running.getStore()!.browser.newContext();
+  const KEY = "aliyah-navigator";
+  const good = JSON.stringify({
+    version: 1,
+    answers: { arrival_date: "2026-11-20", aliyah_basis: "oleh", birth_year: 1985, work_situation: ["employee"] },
+    completed: { banking_open_account: "2026-12-01" },
+    review: {},
+    currentQuestion: null,
+    finished: true,
+  });
+  const errors: string[] = [];
+  const open = async () => {
+    const p = await context.newPage();
+    await p.clock.setFixedTime(TODAY);
+    p.on("pageerror", (e) => errors.push(String(e)));
+    p.on("dialog", (d) => void d.accept());
+    await p.goto(url);
+    return p;
+  };
+  const a = await open();
+  const stored = () => a.evaluate((k) => localStorage.getItem(k), KEY);
+  const done = async () => Object.keys(JSON.parse((await stored())!).completed);
+  const put = async (raw: string) => {
+    await a.evaluate(([k, v]) => localStorage.setItem(k!, v!), [KEY, raw]);
+    await a.reload();
+  };
+
+  // A mistyped year.
+  await put(good);
+  await a.click("[data-action=edit-answers]");
+  await a.fill("input[type=date]", "0206-11-20");
+  await a.click("#question-form button[type=submit]");
+  check(/year between \d{4} and \d{4}/.test((await a.locator(".error").textContent()) ?? ""), "stored data: a mistyped year is refused, with the range");
+  await put(good.replace("2026-11-20", "0206-11-20"));
+  check((await a.locator(".checklist.home").count()) === 1 && (await done()).length === 1, "stored data: a bad stored date doesn't lose the rest");
+
+  // Data that can't be read.
+  await put("{broken");
+  check(await a.locator("[data-action=replace-unreadable]").isVisible(), "stored data: the reader is told when saved data can't be read");
+  await a.click("[data-action=start]");
+  check((await stored()) === "{broken", "stored data: unreadable data is not overwritten by starting the questions");
+  await a.click("[data-action=replace-unreadable]");
+  check((await stored())!.startsWith('{"version":1') && (await a.locator("[data-action=replace-unreadable]").count()) === 0, "stored data: it is replaced when the reader chooses to");
+
+  // Two tabs.
+  await put(good);
+  const b = await open();
+  await a.click(".hero [data-action=mark-done]");
+  await b.click(".hero [data-action=skip-step]");
+  check((await done()).length === 2, "two tabs: a step done in one tab stays done after a click in the other");
+  await a.click("[data-action=privacy]");
+  await a.click("[data-action=clear]");
+  await b.locator("h1", { hasText: "Skip the line." }).waitFor({ timeout: 5000 }).catch(() => undefined);
+  check(await b.locator("h1", { hasText: "Skip the line." }).isVisible(), "two tabs: Clear my data in one tab clears the other");
+  await b.click("[data-action=example]");
+  check((await stored()) === null, "two tabs: nothing is saved again after clearing");
+
+  // A new day in an open tab.
+  await put(good);
+  await a.evaluate(() => (location.hash = "#list"));
+  await a.waitForSelector(".checklist.list");
+  await a.clock.setFixedTime(new Date("2026-12-12T09:00:00"));
+  await a.evaluate(() => window.dispatchEvent(new Event("focus")));
+  check(/Today: 12 Dec 2026/.test((await a.textContent("body")) ?? ""), "a tab left open moves to the new day");
+  check(errors.length === 0, `stored data: no page errors${errors.length ? `: ${errors.join("; ")}` : ""}`);
   await context.close();
 }

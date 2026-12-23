@@ -10,7 +10,7 @@ import content from "virtual:content";
 import type { AnswerValue } from "../src/content/types";
 import { localToday } from "../src/app/format";
 import { nextQuestion, previousQuestion, readAnswer, type FormValues } from "../src/app/questions";
-import { EXAMPLE_BANNER, renderAbout, renderChecklist, renderHome, renderQuestion, renderStart, renderStep, type LastAction, type QuestionView } from "../src/app/render";
+import { EXAMPLE_BANNER, UNREADABLE_BANNER, renderAbout, renderChecklist, renderHome, renderQuestion, renderStart, renderStep, type LastAction, type QuestionView } from "../src/app/render";
 import { exampleState, landingStats } from "../src/app/landing";
 import { cleanSite } from "../src/app/site";
 import { NEW_SESSION, renderLetter, renderLetterType, type LetterSession } from "../src/app/letter";
@@ -22,19 +22,18 @@ import {
   markDone,
   markNotDone,
   newLetterKey,
-  parseState,
   removeLetter,
-  serializeState,
   setAnswer,
   setLetterDone,
   setReview,
   skip,
-  STORAGE_KEY,
   unskip,
   type AppState,
 } from "../src/app/state";
+import { createStore, type StorageLike } from "../src/app/store";
 
-const today = localToday();
+/** Today, kept current by refresh(): a tab can stay open for days. */
+let today = localToday();
 const site = cleanSite(__SITE__); // set at build time by vite.config.ts
 const app = document.getElementById("app")!;
 
@@ -74,24 +73,21 @@ function forgetPlace(): void {
 /** A section to scroll to after the next render of the full list. */
 let jumpTo: string | null = null;
 
-function load(): AppState {
-  try {
-    return parseState(localStorage.getItem(STORAGE_KEY), content, today);
-  } catch {
-    return emptyState(); // storage blocked or unreadable: start fresh, nothing is lost elsewhere
-  }
-}
+/** localStorage, looked up on each use: with storage blocked, even naming it throws (the store catches that). */
+const browserStorage: StorageLike = {
+  getItem: (k) => localStorage.getItem(k),
+  setItem: (k, v) => localStorage.setItem(k, v),
+  removeItem: (k) => localStorage.removeItem(k),
+};
+/** Reads and writes the saved state; never saves over data it couldn't read (src/app/store.ts). */
+const store = createStore(browserStorage, content);
 
 function save(): void {
   if (example) return; // the example checklist is never saved
-  try {
-    localStorage.setItem(STORAGE_KEY, serializeState(state));
-  } catch {
-    // Storage blocked (e.g. private mode): the app still works for this visit.
-  }
+  store.save(state);
 }
 
-let state = load();
+let state = store.load(today);
 let screen: Screen = state.finished ? { name: "checklist" } : { name: "start" };
 
 // N1: the start screen's numbers, counted once from the content bundled at build time.
@@ -120,10 +116,66 @@ function enterExample(): void {
 function leaveExample(): void {
   if (!example) return;
   example = false;
-  state = saved ?? load();
+  state = saved ?? store.load(today);
   saved = null;
   forgetPlace();
 }
+
+/**
+ * Brings this tab up to date before it acts: the date (a tab can stay open for days), and what
+ * another tab saved or cleared. Without this, a save here would undo the other tab's change, or
+ * bring back data the reader cleared there. Returns what changed.
+ */
+function refresh(): "nothing" | "updated" | "cleared" {
+  const now = localToday();
+  const newDay = now !== today;
+  today = now;
+  const cleared = store.cleared();
+  const changed = store.changed();
+  if (changed) {
+    const fresh = store.load(today);
+    if (example) saved = fresh;
+    else state = fresh;
+  }
+  if (example && newDay) state = exampleState(familyPersona, content, today);
+  if (cleared) {
+    letterSession = NEW_SESSION();
+    if (!example) return "cleared";
+  }
+  return changed || newDay ? "updated" : "nothing";
+}
+
+/** The start screen, with nothing of the reader's left on the page or in the address. */
+function showCleared(): void {
+  forgetPlace();
+  history.replaceState(null, "", location.pathname + location.search);
+  screen = { name: "start" };
+  render();
+}
+
+/** Before a button or form acts. False when another tab cleared the data: the start screen shows instead. */
+function upToDate(): boolean {
+  if (refresh() !== "cleared") return true;
+  showCleared();
+  return false;
+}
+
+/** When the tab comes back to the front, another tab saves, or the day changes: redraw if something changed. */
+function catchUp(): void {
+  const r = refresh();
+  if (r === "cleared") return showCleared();
+  // Never redraw over something being typed; the next button press works on the fresh state.
+  if (r === "nothing" || screen.name === "question" || screen.name === "letter" || screen.name === "letter-type") return;
+  if (!state.finished && (screen.name === "checklist" || screen.name === "list" || screen.name === "step")) screen = { name: "start" };
+  render({ newScreen: false });
+}
+window.addEventListener("storage", catchUp);
+window.addEventListener("pageshow", catchUp);
+window.addEventListener("focus", catchUp);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") catchUp();
+});
+window.setInterval(catchUp, 60_000);
 
 // ------------------------------------------------------------------ rendering
 
@@ -152,7 +204,7 @@ function render(opts: { newScreen: boolean; focus?: string } = { newScreen: true
                 : screen.name === "letter-type"
                   ? renderLetterType(letters, state, today, screen.id, letterSession)
                   : renderHome(view, state, today, site, { last });
-  app.innerHTML = (example ? EXAMPLE_BANNER.value : "") + markup.value;
+  app.innerHTML = (example ? EXAMPLE_BANNER.value : store.unreadable() ? UNREADABLE_BANNER.value : "") + markup.value;
   document.body.classList.toggle("on-landing", screen.name === "start");
   if (example) {
     for (const el of app.querySelectorAll<HTMLButtonElement | HTMLInputElement>("button[data-action], input[data-action]")) {
@@ -358,6 +410,7 @@ function submitQuestion(form: HTMLFormElement): void {
 
 app.addEventListener("submit", (e) => {
   e.preventDefault();
+  if (!upToDate()) return;
   const form = e.target as HTMLFormElement;
   if (form.id === "question-form") submitQuestion(form);
   else if (form.id === "letter-form") explainLetter(form);
@@ -480,6 +533,7 @@ app.addEventListener("change", (e) => {
   }
   if (example && EXAMPLE_ACTIONS.has(el.dataset.action ?? "")) return;
   if (el.dataset.action === "letter-done") {
+    if (!upToDate()) return;
     const key = el.dataset.key!;
     state = setLetterDone(state, key, el.checked ? today : null);
     save();
@@ -494,7 +548,14 @@ app.addEventListener("click", (e) => {
   const { action, id } = btn.dataset;
   if (example && EXAMPLE_ACTIONS.has(action!)) return; // read-only (the buttons are disabled too)
   const place = stepPlace(btn);
+  if (!upToDate()) return;
   switch (action) {
+    case "replace-unreadable":
+      if (window.confirm("Replace the saved answers we couldn't read? This can't be undone.")) {
+        store.replace(state);
+        render();
+      }
+      return;
     case "start": {
       const first = state.currentQuestion ?? nextQuestion(content.questions, state.answers, today, null)?.id;
       if (first) showQuestion(first);
@@ -583,18 +644,11 @@ app.addEventListener("click", (e) => {
       return;
     case "clear":
       if (window.confirm("Clear all your answers and progress from this browser? This can't be undone.")) {
-        try {
-          localStorage.removeItem(STORAGE_KEY);
-        } catch {
-          // nothing stored
-        }
+        store.clear();
         // Not go(): that would save the empty state again; nothing may stay stored.
         state = emptyState();
         letterSession = NEW_SESSION();
-        forgetPlace();
-        history.replaceState(null, "", location.pathname + location.search);
-        screen = { name: "start" };
-        render();
+        showCleared();
       }
       return;
     case "back": {
