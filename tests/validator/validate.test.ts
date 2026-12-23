@@ -913,3 +913,19 @@ describe("current_amounts (owner decision 2026-12-13)", () => {
     expect(messages(validateContent(bundle([{ ...t, current_amounts: { source: "nope" } }]))).join("\n")).toMatch(/current_amounts.source "nope" is not one of this task's sources/);
   });
 });
+
+describe("audit 2026-12-23 (#15)", () => {
+  const fixed = (over: Record<string, unknown>, timing: Record<string, unknown> = {}) =>
+    task("t1", { timing: { anchor: "fixed_date", fixed_date: { month_day: "04-15" }, offset_days: { from: -30, to: 0 }, hard_deadline: true, ...timing }, ...over });
+  const yearlyWarnings = (t: object) => validateContent(bundle([t])).warnings.filter((w) => w.message.includes("timing.repeat"));
+  it.each(["Pay it each tax year.", "Register again every year.", "This is a yearly report."])("warns about a dated step that says it comes back but doesn't repeat: %s", (text) => {
+    expect(yearlyWarnings(fixed({ summary: { en: text } }))).toHaveLength(1);
+    expect(yearlyWarnings(fixed({ steps: [{ en: text }] }))).toHaveLength(1);
+    expect(yearlyWarnings(fixed({ summary: { en: text } }, { repeat: "yearly" }))).toHaveLength(0);
+    expect(yearlyWarnings(task("t1", { summary: { en: text } }))).toHaveLength(0);
+  });
+  it("rejects requiring a step that is timed per birthday: the order would be silently dropped", () => {
+    const b = task("b1", { timing: { anchor: "birthday", birthday: { question: "kid_years", age: 16 }, offset_days: { from: 0, to: 364 }, hard_deadline: false } });
+    expect(messages(validateContent(bundle([b, task("t1", { requires: ["b1"] })]))).some((m) => m.includes('requires "b1", which is timed per birthday'))).toBe(true);
+  });
+});

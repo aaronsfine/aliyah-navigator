@@ -74,6 +74,9 @@ export function countTodos(value: unknown): number {
   return 0;
 }
 
+/** Text saying a step comes back each year. */
+const COMES_BACK = /\b(?:each|every) (?:tax |calendar |school )?year\b|\byearly\b|\bannually\b/i;
+
 function basenameNoExt(file: string): string {
   const base = file.split(/[\\/]/).pop() ?? file;
   return base.replace(/\.(ya?ml|json)$/i, "");
@@ -242,6 +245,7 @@ export function validateContent(bundle: ContentBundle, opts: VerificationOptions
       if (r === t.id) err("task", file, t.id, `requires itself`);
       else if (!taskIds.has(r)) err("task", file, t.id, `requires unknown task "${r}"`);
       else if (yearlyTasks.has(r)) err("task", file, t.id, `requires "${r}", which repeats every year (one item per year); not supported`);
+      else if (birthdayTasks.has(r)) err("task", file, t.id, `requires "${r}", which is timed per birthday (one item per person); not supported`);
       prereqs.push(r);
     }
     if (t.timing.anchor.startsWith("task:")) {
@@ -259,6 +263,10 @@ export function validateContent(bundle: ContentBundle, opts: VerificationOptions
     }
     if (t.current_amounts && !t.sources.some((x) => x.id === t.current_amounts!.source)) {
       err("task", file, t.id, `current_amounts.source "${t.current_amounts.source}" is not one of this task's sources`);
+    }
+    if (t.timing.anchor === "fixed_date" && !t.timing.repeat) {
+      const says = [t.summary.en, ...t.steps.map((s) => s.en)].find((s) => COMES_BACK.test(s));
+      if (says) warn("task", file, t.id, `the text says this comes back every year ("${COMES_BACK.exec(says)![0]}"), but timing.repeat isn't set, so only one year is shown`);
     }
     if (t.timing.repeat === "yearly") {
       const fd = t.timing.fixed_date;
