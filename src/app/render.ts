@@ -1,7 +1,7 @@
 // The app's screens as HTML (escaped by html``). Pure: state and content in, markup out.
 // Buttons carry data-action attributes; web/main.ts handles them.
 
-import { MAX_AGE_YEARS } from "../content/answers";
+import { dateYearRange, MAX_AGE_YEARS } from "../content/answers";
 import { ARRIVAL_QUESTION_ID } from "../content/constants";
 import { doThis, firstAction } from "../content/first-action";
 import { referencedQuestionIds, ruleVars } from "../content/jsonlogic-check";
@@ -171,7 +171,7 @@ function questionInputs(q: Question, state: AppState, today: string, view: Quest
         <label class="option"><input type="radio" name="v" value="false" ${a === false ? html`checked` : null}> No</label></div>`;
     case "date":
       return html`<div class="options">
-        <label class="field">Date <input type="date" name="v" value="${typeof a === "string" ? a : ""}"></label>
+        <label class="field">Date <input type="date" name="v" min="${dateYearRange(today).min}-01-01" max="${dateYearRange(today).max}-12-31" value="${typeof a === "string" ? a : ""}"></label>
         ${q.allow_unknown
           ? html`<label class="option"><input type="checkbox" name="unknown" value="1" ${answered && a === null ? html`checked` : null}>
               ${q.unknown_label?.en ?? "Not decided yet"}</label>`
@@ -603,6 +603,16 @@ export const EXAMPLE_BANNER = html`<aside class="example-banner no-print" aria-l
   children, arriving in a few months. It's read-only, and nothing here is saved.</p>
   <p class="buttons"><button type="button" class="primary" data-action="example-take">Take a number</button>
   <button type="button" data-action="example-leave">Back to the start</button></p>
+</aside>`;
+
+/**
+ * Above every screen while the saved data can't be read (src/app/store.ts): nothing is saved over it
+ * until the reader chooses to.
+ */
+export const UNREADABLE_BANNER = html`<aside class="example-banner no-print" aria-labelledby="unreadable-title">
+  <p id="unreadable-title"><strong>We couldn't read the answers saved in this browser.</strong> We haven't changed
+  or deleted them. Until you choose to replace them, nothing you do here is saved.</p>
+  <p class="buttons"><button type="button" data-action="replace-unreadable">Replace them and start saving again</button></p>
 </aside>`;
 
 /** "Then: Apply for aliyah (by 30 Jan 2027)": the step after this one, in one quiet line. */

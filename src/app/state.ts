@@ -72,16 +72,30 @@ export const emptyState = (): AppState => ({
 
 const isObj = (x: unknown): x is Record<string, unknown> => typeof x === "object" && x !== null && !Array.isArray(x);
 
+type StateContent = { questions: Question[]; tasks: Task[]; letters?: { id: string }[] };
+
 /** Reads stored JSON into a valid state for the current content. Bad or foreign data gives an empty state. */
-export function parseState(json: string | null, content: { questions: Question[]; tasks: Task[]; letters?: { id: string }[] }, today: string): AppState {
-  if (!json) return emptyState();
-  let data: unknown;
+export function parseState(json: string | null, content: StateContent, today: string): AppState {
+  return readState(json, content, today).state;
+}
+
+/**
+ * parseState, and whether the stored data could be read at all. When it couldn't (not JSON, another
+ * version, or an unexpected error), the state is empty and the app must not save over the stored data
+ * until the reader says so (src/app/store.ts).
+ */
+export function readState(json: string | null, content: StateContent, today: string): { state: AppState; readable: boolean } {
+  if (!json) return { state: emptyState(), readable: true };
   try {
-    data = JSON.parse(json);
+    const data: unknown = JSON.parse(json);
+    if (isObj(data) && data.version === STATE_VERSION) return { state: stateFrom(data, content, today), readable: true };
   } catch {
-    return emptyState();
+    // fall through: unreadable
   }
-  if (!isObj(data) || data.version !== STATE_VERSION) return emptyState();
+  return { state: emptyState(), readable: false };
+}
+
+function stateFrom(data: Record<string, unknown>, content: StateContent, today: string): AppState {
   const state = emptyState();
   const qids = new Set(content.questions.map((q) => q.id));
 
