@@ -42,7 +42,7 @@ describe("npm run demo", () => {
 
   it("marks estimated dates (last year's school registration season) as estimated", () => {
     const { out } = runDemo(["family"], TODAY);
-    expect(out).toMatch(/edu_register_next_year — .*\n\s+priority: important · day -?\d+ to -?\d+, ESTIMATED \d{4}-01-19 → \d{4}-02-08/);
+    expect(out).toMatch(/edu_register_next_year@\d{4} — .*\n\s+priority: important · day -?\d+ to -?\d+, ESTIMATED \d{4}-01-19 → \d{4}-02-08/);
     expect(out).toMatch(/\n\s+dates: Last year's dates, verify for this year\./);
   }, 20_000);
 

@@ -32,7 +32,7 @@ brief:
 # Ages: Compulsory Education Law s.1 and s.11 (age reached before 31 December of the school
 # year); Kol Zchut S1, S2 and the MoE registration circular S13 (birth-year cohorts). Kindergarten
 # from 3, grade 1 at 6 (Kol Zchut cohorts). years_ahead: 1 = 31 December of the school year after
-# the one that contains arrival. School year taken as starting 1 September (closest sourced
+# the one that contains arrival; it moves on with each year's season. School year taken as starting 1 September (closest sourced
 # reference: MoE olim circular arrival periods 1.9-31.8; see notes_for_review).
 applies_if:
   and:
@@ -46,10 +46,13 @@ age_on: { month_day: "12-31", year_starts: "09-01", years_ahead: 1 }
 priority: important
 # 2026/27 season: 19.01.2026-08.02.2026 (Kol Zchut S1, S2; MoE circular S13). The first 19 January
 # after the 1 September that starts the school year containing arrival = the next season.
+# It comes back every winter, and kindergarten registration has to be repeated every year (the same
+# sources), so there is one item per season for children who are 3 to 6 in the school year after it.
 # Not a legal deadline with loss of rights (late registration leads to a notice and placement).
 timing:
   anchor: fixed_date
   fixed_date: { month_day: "01-19", year_starts: "09-01" }
+  repeat: yearly
   offset_days: { from: 0, to: 20 }
   hard_deadline: false
   estimate:
@@ -187,7 +190,7 @@ fact_sources:
   notes_if: [moe_parents_registration, moe_booklet_gan_2027, kz_register_gan, kz_register_secondary, ta_kindergartens_en, ta_elementary_en]
 notes_for_review:
   - fact: timing
-    issue: "the window repeats the 2026/27 season (19.1-8.2.2026). The 2027/28 booklet is published but its Hebrew text could not be extracted (dates around the 9th and 29th of a month in 2027 are visible); needs a human read. Arrivals between the end of a season and 31 August get the season that already passed (the note points them to the 30-day registration task)"
+    issue: "the window repeats the 2026/27 season (19.1-8.2.2026). The 2027/28 booklet is published but its Hebrew text could not be extracted (dates around the 9th and 29th of a month in 2027 are visible); needs a human read. Arrivals between the end of a season and 31 August get the season that already passed, and the next one. The note points them to the 30-day registration task, which is not on their list when their child only reaches 3 in the coming school year: needs a source for how and by when such a child is registered"
     values:
       - { value: "19.01.2026 to 08.02.2026", source: moe_registration_circular_2026 }
       - { value: "19.01.2026 to 08.02.2026", source: kz_register_gan }

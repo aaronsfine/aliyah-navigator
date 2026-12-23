@@ -91,7 +91,7 @@ exports[`repository personas > family: checklist snapshot 1`] = `
 [
   "now | apply_for_aliyah | applies | before_arrival",
   "now | customs_plan_household_shipment | applies | before_arrival",
-  "before_arrival | edu_register_next_year | applies | before_arrival",
+  "before_arrival | edu_register_next_year@2027 | applies | before_arrival",
   "first_week | banking_transfer_funds_from_abroad | applies | first_week",
   "first_week | health_bring_medications | applies | first_week",
   "first_week | banking_open_account | applies | first_week",
@@ -124,6 +124,7 @@ exports[`repository personas > family: checklist snapshot 1`] = `
   "later | btl_child_allowance_check | applies | later",
   "later | teudat_maavar_first | applies | later",
   "later | housing_rent_assistance_olim | applies | later",
+  "later | edu_register_next_year@2028 | applies | later",
   "later | child_teudat_zehut_turns_16@2022 | applies | later",
   "long_running | tax_purchase_tax_oleh | applies | long_running",
   "long_running | housing_mortgage_eligibility_certificate | applies | long_running",
