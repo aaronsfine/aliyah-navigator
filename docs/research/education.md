@@ -97,6 +97,10 @@ MA/retraining before 30.
   - F2 [timing] The 2027/28 (Tashpach) booklets are published (S16, S17), and the kindergarten
     booklet shows dates around 9 and 29 of a month in 2027, but its Hebrew text could not be
     extracted, so the 2027 window is a gap. | sources: S17 (partly unreadable)
+    2026-12-24: the Registration Regulations 1959, reg. 5, set the season at 20 days from 1 Shevat of
+    the year before. 2026/27 fits (1 Shevat 5786 = 19.01.2026; the circular ends it on 21 Shevat). By
+    our own calendar calculation 1 Shevat 5787 = 9 January 2027 and 21 Shevat = 29 January 2027, the
+    days visible in the booklet. Not applied yet: open question in docs/blockers.md.
   - F3 [timing] Secondary (grade 7 / grade 10) registration starts a week before Passover in
     the year before; exact days are set by each authority. | sources: S3 (single source)
   - F4 [applies_if] Parents of 3 to 5 year olds who want to keep the child at home or in an
@@ -107,6 +111,22 @@ MA/retraining before 30.
 - Problems: 2027 dates not readable (stale for anyone using this checklist now); Tel Aviv's two
   English pages disagree on whether the season runs into March (per-municipality page wording,
   not dated).
+
+### edu_ask_register_turning_3: Ask how to register a child who turns 3 only in the coming school year
+- Added 2026-12-24 (owner decision on the audit of 2026-12-23).
+- Who it applies to: olim with a child who reaches 3 only by 31 December of the coming school year (F2
+  above), arriving after the winter season (F1 of edu_register_next_year) and before that year starts.
+  Not covered by edu_register_children_school (the 30-day clause, F3, is for a child already of
+  compulsory age) nor by a season still to come.
+- Facts used: F1, F2, F4, F7, F8 of edu_register_children_school (S1, S5); the season from S1 and S13.
+- F1 [steps] After the season too, one registration office of each local authority must be open at least
+  once a week all year for kindergarten registration. | sources: Registration Regulations 1959, reg.
+  6(c) (https://he.wikisource.org/wiki/תקנות_לימוד_חובה_וחינוך_ממלכתי_(רישום), law, page
+  revision 2025-11-30, fetched 2026-12-24); S1
+- **Open question:** by when is such a child registered, and does anything differ from a normal late
+  registration? No fetched source says. The step gives no date and tells the reader to ask. Would settle it: the Ministry of
+  Education's registration circular (S13) or booklet (S16) read in full by a person, or a
+  municipality's page on late or mid-year registration.
 
 ### edu_hebrew_support_school: Check that your child gets oleh Hebrew hours at school
 - Category: education

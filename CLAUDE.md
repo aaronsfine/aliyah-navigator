@@ -193,6 +193,9 @@ npm run ui-personas      # build, open each personas/*.json checklist at 390x844
   (`<task>@<year of the due date>`), from the first after arrival up to the next one still to come
   (at most `YEARLY_ITEMS`; without a legal deadline only the last one and the next). A calendar `age_on`
   counted from arrival moves with the year, so each year is decided on its own ages; nothing may be timed from it or require it (the validator rejects it).
+- `timing.first_due` (yearly tasks): the first year is one in which another task was done by a given day;
+  while that task isn't done, arrival stands in for its day. Never drop a deadline on any other guess.
+- `arrives_between` limits a step to arrivals in part of any year. It only picks readers: never show it as a date.
 - A `birthday` task becomes several items (`<task>@<year>`, `<task>@unknown`) after selection;
   item ids are not always content task ids (completion is keyed by item id).
 
@@ -213,7 +216,7 @@ npm run ui-personas      # build, open each personas/*.json checklist at 390x844
 - Read and write the saved state only through `src/app/store.ts`: it never saves over data it couldn't
   read until the reader chooses to, and notices when another tab saved or cleared. In `web/main.ts`
   every handler that changes state calls `upToDate()` first, and `today` can change while a tab is open.
-- A step that a legal deadline is timed from (`task:<id>` anchor) asks for the date it was done
+- A step that a legal deadline is timed from (`task:<id>` anchor) or starts from (`timing.first_due`) asks for the date it was done
   (`doneOnField`); never stamp today on it.
 - "Clear my data" must not save again afterwards. Stored state is re-checked against the content
   on every load (`parseState`); never trust it.

@@ -57,6 +57,8 @@ fetched sources (see CLAUDE.md); the evidence is in `docs/research/`, the task l
   calendar date relative to one of those, e.g. `{ month_day: "12-31", year_starts: "09-01" }` =
   31 December of the September-to-August year containing arrival (`base`, `years_ahead` optional).
   The dates come from the task's sources. `age_on` is only allowed on tasks whose rules use an age.
+- **Part of the year**: `arrives_between` limits a step to people arriving between two days of any year;
+  it leaves the list after the second one unless it was done. An unknown arrival date "might apply".
 - **Bounded**: only the questions a rule uses are expanded, candidate counts are computed before
   anything is built, and a rule with more than 20,000 combinations is split at and / or / not and
   its parts evaluated alone (a part still over the limit "might apply"). Worst case is about 50 ms

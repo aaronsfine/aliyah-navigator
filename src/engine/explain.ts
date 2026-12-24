@@ -2,7 +2,7 @@
 // CLI, and meant for the UI's "why is this here?" later. English only for now.
 
 import { referencedQuestionIds, ruleVars, usesAge } from "../content/jsonlogic-check";
-import type { AnswerValue, Answers, JsonLogicRule, Question } from "../content/types";
+import type { AnswerValue, Answers, JsonLogicRule, Question, Task } from "../content/types";
 import type { AgeReference, Checklist, ChecklistItem } from "./checklist";
 import { possibleAges, type RuleResult } from "./rules";
 
@@ -144,11 +144,17 @@ function answerLines(rule: JsonLogicRule, ref: AgeReference, input: ExplainInput
   return ids.map((id) => `${id}: ${describeAnswer(qs.get(id)!, input.answers[id], ref.ageReferenceDate, hidden.has(id))}`);
 }
 
+/** The part of the year a task is for (Task.arrives_between), if it has one. */
+function arrivalLine(task: Task, input: ExplainInput): string[] {
+  const p = task.arrives_between;
+  return p ? [`only for arrivals from ${p.from} to ${p.to}, until ${p.to} of that year (arrival: ${input.checklist.arrivalDate ?? "not decided"})`] : [];
+}
+
 /** Why a task is on the checklist (or marked might apply), as lines of text. */
 export function explainItem(item: ChecklistItem, input: ExplainInput): string[] {
   const rule = item.task.applies_if;
-  if (rule === true) return ["applies to everyone"];
-  const lines = [`rule: ${describeRule(rule)}`];
+  if (rule === true && !item.task.arrives_between) return ["applies to everyone"];
+  const lines = [`rule: ${describeRule(rule)}`, ...arrivalLine(item.task, input)];
   const vars = ruleVars(input.questions);
   if (item.status === "applies") {
     const used = answerLines(rule, item, input);
@@ -165,7 +171,7 @@ export function explainItem(item: ChecklistItem, input: ExplainInput): string[] 
 export function explainExcluded(entry: Checklist["excluded"][number], input: ExplainInput): string[] {
   const rule = entry.task.applies_if;
   if (rule === false) return ["never applies (rule is false)"];
-  const lines = [`rule: ${describeRule(rule)}`];
+  const lines = [`rule: ${describeRule(rule)}`, ...arrivalLine(entry.task, input)];
   const used = answerLines(rule, entry, input);
   if (used.length) lines.push(`your answers: ${used.join("; ")}`);
   if (usesAge(rule, ruleVars(input.questions))) lines.push(describeAgeReference(entry));

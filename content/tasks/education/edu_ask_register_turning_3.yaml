@@ -1,0 +1,85 @@
+# Written from docs/research/education.md (edu_ask_register_turning_3; facts F1, F2, F4, F7, F8 of
+# edu_register_children_school and F1 of edu_register_next_year). Owner decision 2026-12-24: a step with
+# no deadline, only for a child who turns 3 in the coming school year whose family arrives after the
+# winter season. No fetched source gives a date for such a child: none is shown.
+id: edu_ask_register_turning_3
+title: { en: "Ask your city's education department how to register your child for next year" }
+category: education
+summary:
+  en: "In Israel, compulsory education starts in the school year in which a child turns 3 (by 31 December of that school year). If your child turns 3 only in the next school year and you arrive after the winter registration season, neither that season nor the 30-day registration after aliyah fits your case. You can still register: every local authority keeps an office open for kindergarten registration all year round. We found no date by which to do it in this case, so ask the education department where you live."
+steps:
+  - { en: "Ask your city's education department how to register your child for next year, and by when. We don't have a date for your case, so ask soon after you arrive." }
+  - { en: "If you live outside a city, ask your local council. After the winter season too, every local authority must keep at least one registration office open at least once a week." }
+  - { en: "Bring your ID with its appendix (sefach) listing the child, and proof of address (an arnona bill in your name, or your rental contract). A child who has no Israeli ID yet can be registered with a passport or birth certificate." }
+first_action: { en: "Ask your city's education department how to register your child." }
+# Ages: Compulsory Education Law s.1 and s.11 (age reached before 31 December of the school year).
+# 2 on 31 December of the school year that contains arrival = turns 3 in the next one. Children who
+# are already 3 by then have edu_register_children_school. School year from 1 September: see the note.
+applies_if:
+  and:
+    - { "in": [{ "var": "aliyah_basis" }, ["oleh", "ezrach_oleh", "katin_chozer"]] }
+    - some:
+        - { "var": "children_ages" }
+        - { "==": [{ "var": "" }, 2] }
+age_on: { month_day: "12-31", year_starts: "09-01" }
+# From the day after the 2026/27 season's last day (8 February 2026; edu_register_next_year repeats the
+# same season) to the day before the next school year starts. Used only to pick the readers; never shown.
+arrives_between: { from: "02-09", to: "08-31" }
+priority: important
+timing:
+  anchor: arrival
+  offset_days: { from: "TODO: when such a child is registered (no fetched source gives a date)", to: "TODO: by when such a child is registered (no fetched source gives a date)" }
+  hard_deadline: false
+requires: []
+documents: [doc_teudat_zehut_sefach, doc_lease_or_purchase_contract]
+where:
+  office: { en: "The education department of your local authority (municipality or local council)." }
+cost:
+  en: "Registration for a public kindergarten is free."
+verification: unverified
+verified_by: null
+last_verified: null
+sources:
+  - id: kz_register_gan
+    url: "https://www.kolzchut.org.il/he/%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%9C%D7%92%D7%9F_%D7%99%D7%9C%D7%93%D7%99%D7%9D"
+    title: "רישום לגן ילדים"
+    publisher: kol_zchut
+    kind: kol_zchut
+    language: he
+    last_updated: 2026-01-01
+    fetched: 2026-12-09
+  - id: law_compulsory_education
+    url: "https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%9C%D7%99%D7%9E%D7%95%D7%93_%D7%97%D7%95%D7%91%D7%94"
+    title: "חוק לימוד חובה, תש\"ט-1949"
+    publisher: knesset
+    kind: law
+    language: he
+    last_updated: 2026-06-18
+    fetched: 2026-12-09
+  - id: education_registration_regs
+    url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%9C%D7%99%D7%9E%D7%95%D7%93_%D7%97%D7%95%D7%91%D7%94_%D7%95%D7%97%D7%99%D7%A0%D7%95%D7%9A_%D7%9E%D7%9E%D7%9C%D7%9B%D7%AA%D7%99_(%D7%A8%D7%99%D7%A9%D7%95%D7%9D)"
+    title: "תקנות לימוד חובה וחינוך ממלכתי (רישום), תשי״ט-1959"
+    publisher: gov_education
+    kind: law
+    language: he
+    last_updated: 2025-11-30
+    fetched: 2026-12-24
+  - id: moe_registration_circular_2026
+    url: "https://apps.education.gov.il/Mankal/Hodaa.aspx?siduri=361"
+    title: "חוזר מנכ\"ל: רישום לגני ילדים ולבתי ספר יסודיים לשנת הלימודים תשפ\"ז"
+    publisher: gov_education
+    kind: law
+    language: he
+    last_updated: 2026-01-01
+    fetched: 2026-12-09
+fact_sources:
+  applies_if: [law_compulsory_education, kz_register_gan, moe_registration_circular_2026]
+  steps: [education_registration_regs, kz_register_gan]
+  documents: [kz_register_gan]
+  where: [education_registration_regs, kz_register_gan]
+  cost: [law_compulsory_education, kz_register_gan]
+notes_for_review:
+  - fact: timing
+    issue: "gap: no fetched source says by when a child who reaches 3 only in the coming school year is registered when the family arrives after the winter season. Registration outside the season is possible (regs. 6(c): an office open weekly all year), without a date. The law's 30-day clause covers children already of compulsory age. Owner decision 2026-12-24: no date is shown; the reader is told to ask"
+  - fact: applies_if
+    issue: "arrives_between starts the day after the 2026/27 season (19 January to 8 February 2026); the season follows the Hebrew calendar (regs. 5: 20 days from 1 Shevat), so another year moves the edge by up to about 3 weeks. It ends with the school year, taken as starting 1 September (no fetched source states the start directly; see edu_register_next_year)"

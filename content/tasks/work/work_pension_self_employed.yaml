@@ -22,11 +22,13 @@ applies_if:
 priority: critical
 timing:
   anchor: fixed_date
-  # 31 December of the tax year (Economic Efficiency Law s.3(c),(d); Kol Zchut). The first possible
-  # deadline is 31 December of the arrival year; the note explains when it is a year later. The duty
-  # is for each tax year (same sources), so the step comes back every year.
+  # 31 December of the tax year (Economic Efficiency Law s.3(c),(d); Kol Zchut). The duty is for each
+  # tax year (same sources), so the step comes back every year. A business opened from July has no duty
+  # that year (law s.4; Kol Zchut; the note below), so its first deadline is the next year's (owner
+  # decision 2026-12-24). Until the business step is marked done, arrival stands in for the opening day.
   fixed_date: { month_day: "12-31" }
   repeat: yearly
+  first_due: { task: tax_open_business_file, by: "06-30" }
   offset_days: { from: -183, to: 0 }
   hard_deadline: true
 requires: [tax_open_business_file]

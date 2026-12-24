@@ -147,7 +147,7 @@ export function settleYearly(s: AppState, tasks: Task[]): AppState {
     const out = { ...from };
     for (const t of tasks) {
       if (!(t.id in out)) continue;
-      const first = firstYearly(t, arrival);
+      const first = firstYearly(t, arrival, s.completed);
       if (!first) continue;
       const id = `${t.id}@${first.slice(0, 4)}`;
       if (!(id in out)) out[id] = out[t.id]!;

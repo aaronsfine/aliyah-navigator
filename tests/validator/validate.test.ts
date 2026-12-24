@@ -886,6 +886,24 @@ describe("whenever steps (timing.anchor whenever)", () => {
 });
 
 
+describe("timing.first_due and arrives_between", () => {
+  const fixed = { anchor: "fixed_date", fixed_date: { month_day: "12-31" }, offset_days: { from: -30, to: 0 }, hard_deadline: true };
+  const errors = (...t: object[]) => validateContent(bundle(t)).errors.map((e) => e.message).join("\n");
+  const first = (ref: string, more: object = { repeat: "yearly" }) => task("p1", { timing: { ...fixed, ...more, first_due: { task: ref, by: "06-30" } } });
+  it("first_due needs a yearly step and another, single task", () => {
+    expect(errors(first("t2"), task("t2"))).toBe("");
+    expect(errors(first("t2", {}), task("t2"))).toMatch(/first_due needs timing.repeat/);
+    expect(errors(first("nope"))).toMatch(/first_due.task must be another task/);
+    expect(errors(first("p1"))).toMatch(/first_due.task must be another task/);
+    expect(errors(first("t2"), task("t2", { timing: { ...fixed, repeat: "yearly" } }))).toMatch(/no single done date/);
+  });
+  it("arrives_between runs forward within one year, and not on a yearly step", () => {
+    expect(errors(task("t2", { arrives_between: { from: "02-09", to: "08-31" } }))).toBe("");
+    expect(errors(task("t2", { arrives_between: { from: "09-01", to: "02-09" } }))).toMatch(/from is after to/);
+    expect(errors(task("t2", { arrives_between: { from: "02-09", to: "08-31" }, timing: { ...fixed, repeat: "yearly" } }))).toMatch(/not supported on a yearly/);
+  });
+});
+
 describe("yearly steps (timing.repeat yearly)", () => {
   const yearly = (id: string, timing: Record<string, unknown> = { anchor: "fixed_date", fixed_date: { month_day: "04-15" }, offset_days: { from: -30, to: 0 }, hard_deadline: true, repeat: "yearly" }) => task(id, { timing });
   it("accepts a fixed month_day date", () => {

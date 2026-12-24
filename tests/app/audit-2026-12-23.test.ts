@@ -72,6 +72,15 @@ describe("a step that a legal deadline is counted from asks for its date (#8)", 
     const late = stateOf({ ...me, arrival_date: "2026-06-01" });
     expect(renderStep(repo, late, TODAY, "tax_open_business_file").value).toMatch(/review-box[\s\S]*name="done-on"[\s\S]*data-action="review-yes"/);
   });
+  it("also when only the pension's first deadline still depends on it (2026-12-24)", () => {
+    const s = stateOf({ ...me, arrival_date: "2026-03-01" }, { completed: { btl_open_self_employed_file: "2026-08-10" } });
+    const out = textOf(renderStep(repo, s, TODAY, "tax_open_business_file"));
+    expect(out).toContain("depends on it");
+    expect(find(s, "work_pension_self_employed@2026")).toBeDefined();
+    const opened = markDone(s, "tax_open_business_file", "2026-08-10");
+    expect(find(opened, "work_pension_self_employed@2026")).toBeUndefined();
+    expect(find(opened, "work_pension_self_employed@2027")).toBeDefined();
+  });
   it("other steps don't ask", () => {
     expect(renderStep(repo, open, TODAY, "health_register_fund").value).not.toContain('name="done-on"');
     expect(renderStep(repo, open, TODAY, "banking_open_account").value).not.toContain('name="done-on"');

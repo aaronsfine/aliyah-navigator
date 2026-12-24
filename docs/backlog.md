@@ -297,6 +297,13 @@ and `npm run ui-smoke` pass; the reviewer reports no high-severity problem; the 
    `law_wins`, the same-sex marriage line, TC-1 source note, the vaccination-record wording, the
    age-5 line, the rabbinical courts' link. Revacha (H3 #10) is a later item.
 
+33. [ ] **Own domain, before any public launch** (owner, 2026-12-24): the site moves from the shared
+   `github.io` address to a domain of its own before it is shared widely. On the shared address every
+   Pages site of the same owner can read this site's saved answers (they are in the same localStorage).
+   - Before the move: decide what happens to answers saved at the old address (localStorage doesn't
+     move with the site), and what the old address shows.
+   - Needs from the owner: the domain. Don't launch publicly until this is done.
+
 32. [blocked] **Revacha (H3 #10, owner 2026-12-13):** a separate step on recognizing a disability before
    aliyah (Revacha, Ministry of Welfare), once the Hebrew Ministry of Welfare page on gov.il has been
    read (it needs a browser read: gov.il returns 403 to automated fetches). Not started.

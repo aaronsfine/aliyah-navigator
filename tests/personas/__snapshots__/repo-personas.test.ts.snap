@@ -152,6 +152,7 @@ exports[`repository personas > family: checklist snapshot 1`] = `
   "unplaced | army_child_approaching_draft_age | maybe | unplaced",
   "unplaced | child_teudat_zehut_turns_16@unknown | maybe | unplaced",
   "unplaced | customs_prepare_vehicle_import | applies | unplaced",
+  "unplaced | edu_ask_register_turning_3 | maybe | unplaced",
 ]
 `;
 
@@ -333,6 +334,7 @@ exports[`repository personas > minimal: checklist snapshot 1`] = `
   "unplaced | change_status_in_israel | maybe | unplaced",
   "unplaced | child_teudat_zehut_turns_16@unknown | maybe | unplaced",
   "unplaced | customs_prepare_vehicle_import | maybe | unplaced",
+  "unplaced | edu_ask_register_turning_3 | maybe | unplaced",
   "unplaced | edu_register_next_year | maybe | unplaced",
   "unplaced | tax_us_return_and_fbar | maybe | unplaced",
 ]

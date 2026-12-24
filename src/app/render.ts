@@ -320,16 +320,18 @@ function handledBox(p: PlannedItem, end: string): Html | null {
 }
 
 /**
- * A step that a legal deadline is counted from ("task:<id>" anchor): Done needs the day it was really
- * done, or the deadline would move to the day the button was pressed. No date is filled in.
+ * A step that a legal deadline is counted from ("task:<id>" anchor) or starts from (timing.first_due):
+ * Done needs the day it was really done, or the deadline would move to the day the button was pressed.
+ * No date is filled in.
  */
 function doneOnField(p: PlannedItem, ctx: Ctx): Html | null {
   const id = p.item.task.id;
-  const next = ctx.checklist.items.find((i) => i.hardDeadline === true && !i.completedOn && i.task.timing.anchor === `task:${id}`);
+  const open = ctx.checklist.items.filter((i) => i.hardDeadline === true && !i.completedOn);
+  const next = open.find((i) => i.task.timing.anchor === `task:${id}`) ?? open.find((i) => i.task.timing.first_due?.task === id);
   if (!next) return null;
   return html`<div class="done-on no-print"><label class="field">If you've done this, on what date?
       <input type="date" name="done-on" min="${dateYearRange(ctx.today).min}-01-01" max="${ctx.today}"></label>
-    <p class="hint">The deadline for “${ctx.titleOf(next.task.id)}” is counted from it.</p>
+    <p class="hint">The deadline for “${ctx.titleOf(next.task.id)}” ${next.task.timing.first_due ? "depends on" : "is counted from"} it.</p>
     <p class="error" role="alert" hidden>Enter the date you did this. It can't be later than today.</p></div>`;
 }
 

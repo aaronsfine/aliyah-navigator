@@ -5,7 +5,7 @@ import { isIsoDate, validateAnswers, type AnswerProblem } from "../content/answe
 import { ARRIVAL_QUESTION_ID } from "../content/constants";
 import type { AgeBase, AgeOn, Answers, Localized, Question, Task } from "../content/types";
 import { addDays, dateInPeriod, daysBetween, yearOf } from "./dates";
-import { evaluateRule, hiddenQuestions, makeContext, type EvalContext, type MaybeReason, type RuleResult } from "./rules";
+import { evaluateRule, hiddenQuestions, makeContext, type EvalContext, type MaybeReason, type RuleResult, type Tri } from "./rules";
 import {
   DependencyCycleError,
   orderTasks,
@@ -109,11 +109,39 @@ export const YEARLY_ITEMS = 4;
 /** The same for a step without a legal deadline: the last season and the next one (older ones can't be acted on). */
 export const YEARLY_ITEMS_SUGGESTED = 2;
 
-/** The due date a yearly task starts from: its first one for this arrival date. Null for other tasks. */
-export function firstYearly(task: Task, arrivalDate: string): string | null {
+/** A yearly task's first due date by the calendar alone, before timing.first_due. Null for other tasks. */
+function calendarFirst(task: Task, arrivalDate: string): string | null {
   const fd = task.timing.fixed_date;
   if (task.timing.repeat !== "yearly" || typeof fd !== "object" || fd === null) return null;
   return dateInPeriod(arrivalDate, fd.month_day, fd.year_starts, fd.years_ahead);
+}
+
+/**
+ * The due date a yearly task starts from: its first one for this arrival date. With timing.first_due,
+ * the first one of a year in which that task was done by the given day; while it isn't done, arrival
+ * stands in for it (the earliest it could be), so a deadline is never dropped on a guess. Null for other tasks.
+ */
+export function firstYearly(task: Task, arrivalDate: string, completed: Record<string, string> = {}): string | null {
+  const first = calendarFirst(task, arrivalDate);
+  const rule = task.timing.first_due;
+  if (!first || !rule) return first;
+  const done = completed[rule.task] ?? arrivalDate;
+  let year = Math.max(yearOf(first), yearOf(done));
+  if (year === yearOf(done) && done.slice(5) > rule.by) year++;
+  return `${year}${first.slice(4)}`;
+}
+
+/**
+ * Task.arrives_between: whether this arrival falls in that part of the year. Also "no" once the period
+ * has ended (after `to` of the arrival year), unless the step was done. "maybe" while arrival is unknown.
+ */
+function arrivalFits(task: Task, arrivalDate: string | null, today: string, done: boolean): Tri {
+  const p = task.arrives_between;
+  if (!p) return "yes";
+  if (!arrivalDate) return "maybe";
+  const md = arrivalDate.slice(5);
+  if (md < p.from || md > p.to) return "no";
+  return done || today <= `${arrivalDate.slice(0, 4)}-${p.to}` ? "yes" : "no";
 }
 
 export class InvalidAnswersError extends Error {
@@ -186,7 +214,12 @@ export function buildChecklist(content: EngineContent, input: ChecklistInput): C
 
   for (const task of anchorsFirst(content.tasks)) {
     const ref = ageReferenceFor(task);
-    const r = evaluateRule(task.applies_if, contextOn(ref.ageReferenceDate));
+    let r = evaluateRule(task.applies_if, contextOn(ref.ageReferenceDate));
+    const fits = arrivalFits(task, arrivalDate, today, task.id in completed);
+    if (fits === "no") r = { result: "no", uncertain: [] };
+    else if (fits === "maybe" && r.result !== "no") {
+      r = { ...r, result: "maybe", reason: r.reason ?? "unknown_answers", uncertain: [...new Set([...r.uncertain, ARRIVAL_QUESTION_ID])].sort() };
+    }
     ageRefs.set(task.id, ref);
     if (r.result !== "no") {
       selected.set(task.id, task);
@@ -241,12 +274,12 @@ export function buildChecklist(content: EngineContent, input: ChecklistInput): C
   //      ended by today (or by arrival, if that is later); at most YEARLY_ITEMS, the latest
   //      (YEARLY_ITEMS_SUGGESTED without a legal deadline). A calendar age_on counted from arrival
   //      moves with the year, so each year is decided on that year's ages; years the rule excludes are
-  //      left out. With arrival unknown the task stays one undated item. A date stored under the plain id (before yearly steps) counts for the first
+  //      left out. timing.first_due can move the first year on (firstYearly). With arrival unknown the task stays one undated item. A date stored under the plain id (before yearly steps) counts for the first
   //      year shown only if that is the first year after arrival.
   const doneFirst = new Map<string, string>();
   for (const task of content.tasks) {
     const id = task.id;
-    const first = arrivalDate ? firstYearly(task, arrivalDate) : null;
+    const first = arrivalDate ? firstYearly(task, arrivalDate, completed) : null;
     if (!first || !arrivalDate) continue;
     selected.delete(id);
     onList.delete(id);
@@ -268,6 +301,7 @@ export function buildChecklist(content: EngineContent, input: ChecklistInput): C
       return typeof to === "number" ? addDays(d, to) : d;
     };
     const firstYear = yearOf(first);
+    const ageYear = yearOf(calendarFirst(task, arrivalDate)!); // the year firstRef's ages belong to
     const dates: string[] = [];
     for (let y = firstYear; y <= firstYear + 200; y++) {
       const d = `${y}${first.slice(4)}`;
@@ -279,7 +313,7 @@ export function buildChecklist(content: EngineContent, input: ChecklistInput): C
       const iid = `${id}@${d.slice(0, 4)}`;
       const y = yearOf(d);
       const ref = firstRef.ageReferenceDate;
-      const ageRef = moves ? { ...firstRef, ageReferenceDate: `${yearOf(ref) + y - firstYear}${ref.slice(4)}` } : firstRef;
+      const ageRef = moves ? { ...firstRef, ageReferenceDate: `${yearOf(ref) + y - ageYear}${ref.slice(4)}` } : firstRef;
       const r = evaluateRule(task.applies_if, contextOn(ageRef.ageReferenceDate));
       if (r.result === "no") continue;
       onList.add(id);

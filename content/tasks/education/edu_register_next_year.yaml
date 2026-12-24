@@ -69,7 +69,7 @@ notes_if:
   - when: true
     text: { en: "The registration period changes every year. The dates shown are last year's (the 2026/27 season, 19 January to 8 February 2026), not this year's: check the Ministry of Education's registration booklet and your local authority for this year's dates." }
   - when: true
-    text: { en: "If you arrive after this year's season has ended, register your child directly with the local authority's education department (see the task on registering within 30 days of aliyah)." }
+    text: { en: "If you arrive after this year's season has ended, register your child directly with the local authority's education department (see the task on registering within 30 days of aliyah). If your child turns 3 only in the coming school year, that task isn't for them: ask the education department how to register them." }
   - when: true
     text: { en: "To keep a child aged 3 to 5 at home or in an unrecognized private kindergarten, you need an exemption from the Compulsory Education Law." }
     warning: { en: "To keep a child aged 3 to 5 at home, or in an unrecognized private kindergarten, you need an exemption from the Compulsory Education Law." }
@@ -190,7 +190,7 @@ fact_sources:
   notes_if: [moe_parents_registration, moe_booklet_gan_2027, kz_register_gan, kz_register_secondary, ta_kindergartens_en, ta_elementary_en]
 notes_for_review:
   - fact: timing
-    issue: "the window repeats the 2026/27 season (19.1-8.2.2026). The 2027/28 booklet is published but its Hebrew text could not be extracted (dates around the 9th and 29th of a month in 2027 are visible); needs a human read. Arrivals between the end of a season and 31 August get the season that already passed, and the next one. The note points them to the 30-day registration task, which is not on their list when their child only reaches 3 in the coming school year: needs a source for how and by when such a child is registered"
+    issue: "the window repeats the 2026/27 season (19.1-8.2.2026). The 2027/28 booklet is published but its Hebrew text could not be extracted (dates around the 9th and 29th of a month in 2027 are visible); needs a human read. Arrivals between the end of a season and 31 August get the season that already passed, and the next one. The note points them to the 30-day registration task, or, when their child only reaches 3 in the coming school year, to the education department (edu_ask_register_turning_3, owner decision 2026-12-24)"
     values:
       - { value: "19.01.2026 to 08.02.2026", source: moe_registration_circular_2026 }
       - { value: "19.01.2026 to 08.02.2026", source: kz_register_gan }

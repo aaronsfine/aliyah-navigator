@@ -274,6 +274,14 @@ export function validateContent(bundle: ContentBundle, opts: VerificationOptions
         err("task", file, t.id, `timing.repeat "yearly" needs anchor fixed_date with a month_day date`);
       } else if (fd.month_day === "02-29") err("task", file, t.id, `timing.repeat "yearly" can't be on 29 February`);
     }
+    if (t.timing.first_due) {
+      const { task: ref } = t.timing.first_due;
+      if (t.timing.repeat !== "yearly") err("task", file, t.id, `timing.first_due needs timing.repeat "yearly"`);
+      if (ref === t.id || !taskIds.has(ref)) err("task", file, t.id, `timing.first_due.task must be another task, not "${ref}"`);
+      else if (yearlyTasks.has(ref) || birthdayTasks.has(ref) || wheneverTasks.has(ref)) err("task", file, t.id, `timing.first_due.task "${ref}" has no single done date; not supported`);
+    }
+    if (t.arrives_between && t.arrives_between.from > t.arrives_between.to) err("task", file, t.id, "arrives_between.from is after to");
+    if (t.arrives_between && t.timing.repeat) err("task", file, t.id, "arrives_between is not supported on a yearly step");
     const docs = documents.map((d) => d.data).filter((d) => t.documents.includes(d.id));
     for (const m of [...briefProblems(t, docs), ...firstActionProblems(t, docs)]) err("task", file, t.id, m);
     if (t.timing.birthday) {

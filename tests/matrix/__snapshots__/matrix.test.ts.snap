@@ -451,6 +451,7 @@ exports[`pairwise persona matrix > set 08: checklist snapshot 1`] = `
   "unplaced | army_child_approaching_draft_age | maybe | unplaced",
   "unplaced | change_status_in_israel | applies | unplaced",
   "unplaced | child_teudat_zehut_turns_16@unknown | maybe | unplaced",
+  "unplaced | edu_ask_register_turning_3 | maybe | unplaced",
   "unplaced | edu_register_next_year | maybe | unplaced",
 ]
 `;
@@ -472,7 +473,6 @@ exports[`pairwise persona matrix > set 09: checklist snapshot 1`] = `
   "review | tax_open_business_file | maybe | first_month",
   "review | btl_open_self_employed_file | maybe | first_month",
   "review | moia_sal_klita | maybe | first_months",
-  "review | work_pension_self_employed@2023 | maybe | later",
   "review | transport_convert_license | maybe | long_running",
   "review | housing_arnona_oleh_discount | maybe | long_running",
   "review | customs_release_household_shipment | maybe | long_running",
@@ -674,6 +674,7 @@ exports[`pairwise persona matrix > set 13: checklist snapshot 1`] = `
   "unplaced | child_teudat_zehut_turns_16@2012 | applies | unplaced",
   "unplaced | army_child_approaching_draft_age | maybe | unplaced",
   "unplaced | child_teudat_zehut_turns_16@unknown | maybe | unplaced",
+  "unplaced | edu_ask_register_turning_3 | maybe | unplaced",
   "unplaced | edu_register_next_year | maybe | unplaced",
   "unplaced | tax_us_return_and_fbar | applies | unplaced",
 ]
@@ -703,7 +704,6 @@ exports[`pairwise persona matrix > set 14: checklist snapshot 1`] = `
   "review | tax_acclimatization_year | applies | first_months",
   "review | customs_check_file_open | applies | first_month",
   "review | health_activate_membership | applies | first_months",
-  "now | work_pension_self_employed@2026 | maybe | first_months",
   "now | moia_sal_klita | applies | first_months",
   "now | army_volunteer_22_27 | applies | first_months",
   "later | tax_annual_return_self_employed@2027 | maybe | later",
@@ -711,6 +711,7 @@ exports[`pairwise persona matrix > set 14: checklist snapshot 1`] = `
   "later | btl_health_exemption_extension | maybe | later",
   "later | btl_report_not_working | maybe | later",
   "later | army_tzav_rishon_after_aliyah | applies | later",
+  "later | work_pension_self_employed@2027 | maybe | later",
   "later | btl_income_support_after_first_year | maybe | later",
   "long_running | work_license_physician | applies | long_running",
   "long_running | moia_student_authority | maybe | long_running",
@@ -866,6 +867,7 @@ exports[`pairwise persona matrix > set 16: checklist snapshot 1`] = `
   "whenever | btl_report_stay_abroad | applies | whenever",
   "unplaced | army_child_approaching_draft_age | maybe | unplaced",
   "unplaced | child_teudat_zehut_turns_16@unknown | maybe | unplaced",
+  "unplaced | edu_ask_register_turning_3 | maybe | unplaced",
 ]
 `;
 
@@ -1132,6 +1134,7 @@ exports[`pairwise persona matrix > set 22: checklist snapshot 1`] = `
   "unplaced | army_child_approaching_draft_age | maybe | unplaced",
   "unplaced | child_teudat_zehut_turns_16@unknown | maybe | unplaced",
   "unplaced | customs_prepare_vehicle_import | maybe | unplaced",
+  "unplaced | edu_ask_register_turning_3 | maybe | unplaced",
 ]
 `;
 
@@ -1511,6 +1514,7 @@ exports[`pairwise persona matrix > set 28: checklist snapshot 1`] = `
   "unplaced | army_child_approaching_draft_age | maybe | unplaced",
   "unplaced | child_teudat_zehut_turns_16@unknown | maybe | unplaced",
   "unplaced | customs_prepare_vehicle_import | maybe | unplaced",
+  "unplaced | edu_ask_register_turning_3 | maybe | unplaced",
   "unplaced | edu_register_next_year | maybe | unplaced",
   "unplaced | tax_us_return_and_fbar | applies | unplaced",
 ]
@@ -1589,6 +1593,7 @@ exports[`pairwise persona matrix > set 29: checklist snapshot 1`] = `
   "unplaced | army_child_approaching_draft_age | maybe | unplaced",
   "unplaced | child_teudat_zehut_turns_16@unknown | maybe | unplaced",
   "unplaced | customs_prepare_vehicle_import | maybe | unplaced",
+  "unplaced | edu_ask_register_turning_3 | maybe | unplaced",
   "unplaced | edu_register_next_year | maybe | unplaced",
 ]
 `;
@@ -1764,6 +1769,7 @@ exports[`pairwise persona matrix > set 35: checklist snapshot 1`] = `
   "unplaced | army_child_approaching_draft_age | maybe | unplaced",
   "unplaced | child_teudat_zehut_turns_16@unknown | maybe | unplaced",
   "unplaced | customs_prepare_vehicle_import | maybe | unplaced",
+  "unplaced | edu_ask_register_turning_3 | maybe | unplaced",
 ]
 `;
 
@@ -1784,7 +1790,6 @@ exports[`pairwise persona matrix > set 36: checklist snapshot 1`] = `
   "review | tax_open_business_file | maybe | first_month",
   "review | btl_open_self_employed_file | maybe | first_month",
   "review | moia_sal_klita | maybe | first_months",
-  "review | work_pension_self_employed@2023 | maybe | later",
   "review | transport_convert_license | maybe | long_running",
   "review | customs_release_household_shipment | maybe | long_running",
   "review | customs_release_imported_vehicle | maybe | long_running",
@@ -1981,7 +1986,6 @@ exports[`pairwise persona matrix > set 38: checklist snapshot 1`] = `
   "first_month | housing_water_account | applies | first_month",
   "first_month | moia_open_file | applies | first_month",
   "first_month | tax_foreign_income_reporting | maybe | first_month",
-  "first_months | work_pension_self_employed@2027 | applies | first_months",
   "first_months | moia_sal_klita | applies | first_months",
   "first_months | edu_hebrew_support_school | applies | first_months",
   "first_months | health_school_vaccinations | applies | first_months",
@@ -1997,6 +2001,7 @@ exports[`pairwise persona matrix > set 38: checklist snapshot 1`] = `
   "later | housing_rent_assistance_olim | applies | later",
   "later | army_notify_marriage_or_parenthood | maybe | later",
   "later | army_tzav_rishon_after_aliyah | maybe | later",
+  "later | work_pension_self_employed@2028 | applies | later",
   "long_running | tax_purchase_tax_oleh | maybe | long_running",
   "long_running | housing_mortgage_eligibility_certificate | maybe | long_running",
   "long_running | transport_convert_license | applies | long_running",
@@ -2019,6 +2024,7 @@ exports[`pairwise persona matrix > set 38: checklist snapshot 1`] = `
   "whenever | family_register_baby_us_canada | maybe | whenever",
   "unplaced | army_child_approaching_draft_age | maybe | unplaced",
   "unplaced | child_teudat_zehut_turns_16@unknown | maybe | unplaced",
+  "unplaced | edu_ask_register_turning_3 | maybe | unplaced",
 ]
 `;
 
@@ -2082,6 +2088,7 @@ exports[`pairwise persona matrix > set 39: checklist snapshot 1`] = `
   "unplaced | change_status_in_israel | maybe | unplaced",
   "unplaced | child_teudat_zehut_turns_16@unknown | maybe | unplaced",
   "unplaced | customs_prepare_vehicle_import | maybe | unplaced",
+  "unplaced | edu_ask_register_turning_3 | maybe | unplaced",
   "unplaced | edu_register_next_year | maybe | unplaced",
   "unplaced | tax_us_return_and_fbar | maybe | unplaced",
 ]
@@ -2247,7 +2254,6 @@ exports[`pairwise persona matrix > set 43: checklist snapshot 1`] = `
   "first_month | health_tipat_chalav_register | maybe | first_month",
   "first_month | moia_open_file | applies | first_month",
   "first_month | customs_check_file_open | applies | first_month",
-  "first_months | work_pension_self_employed@2027 | maybe | first_months",
   "first_months | moia_sal_klita | applies | first_months",
   "first_months | edu_hebrew_support_school | maybe | first_months",
   "first_months | health_school_vaccinations | maybe | first_months",
@@ -2264,6 +2270,7 @@ exports[`pairwise persona matrix > set 43: checklist snapshot 1`] = `
   "later | moia_dmei_kiyum | maybe | later",
   "later | btl_health_exemption_extension | maybe | later",
   "later | btl_report_not_working | maybe | later",
+  "later | work_pension_self_employed@2028 | maybe | later",
   "later | btl_income_support_after_first_year | maybe | later",
   "long_running | tax_purchase_tax_oleh | maybe | long_running",
   "long_running | work_license_allied_health | maybe | long_running",
@@ -2310,6 +2317,7 @@ exports[`pairwise persona matrix > set 43: checklist snapshot 1`] = `
   "whenever | family_register_baby_us_canada | maybe | whenever",
   "unplaced | army_child_approaching_draft_age | maybe | unplaced",
   "unplaced | child_teudat_zehut_turns_16@unknown | maybe | unplaced",
+  "unplaced | edu_ask_register_turning_3 | maybe | unplaced",
 ]
 `;
 
@@ -2593,7 +2601,6 @@ exports[`pairwise persona matrix > set 48: checklist snapshot 1`] = `
   "review | tax_acclimatization_year | applies | first_months",
   "review | customs_check_file_open | maybe | first_month",
   "review | health_activate_membership | applies | first_months",
-  "now | work_pension_self_employed@2026 | applies | first_months",
   "now | moia_sal_klita | applies | first_months",
   "now | army_volunteer_22_27 | applies | first_months",
   "now | btl_child_allowance_check | maybe | later",
@@ -2602,6 +2609,7 @@ exports[`pairwise persona matrix > set 48: checklist snapshot 1`] = `
   "later | tax_us_return_and_fbar@2027 | applies | later",
   "later | housing_rent_assistance_olim | applies | later",
   "later | army_tzav_rishon_after_aliyah | applies | later",
+  "later | work_pension_self_employed@2027 | applies | later",
   "long_running | tax_purchase_tax_oleh | maybe | long_running",
   "long_running | work_license_physician | applies | long_running",
   "long_running | housing_mortgage_eligibility_certificate | maybe | long_running",
@@ -2693,6 +2701,7 @@ exports[`pairwise persona matrix > set 49: checklist snapshot 1`] = `
   "unplaced | army_child_approaching_draft_age | maybe | unplaced",
   "unplaced | child_teudat_zehut_turns_16@unknown | maybe | unplaced",
   "unplaced | customs_prepare_vehicle_import | maybe | unplaced",
+  "unplaced | edu_ask_register_turning_3 | maybe | unplaced",
 ]
 `;
 
@@ -3002,6 +3011,7 @@ exports[`pairwise persona matrix > set 54: checklist snapshot 1`] = `
   "unplaced | army_child_approaching_draft_age | maybe | unplaced",
   "unplaced | child_teudat_zehut_turns_16@unknown | maybe | unplaced",
   "unplaced | customs_prepare_vehicle_import | maybe | unplaced",
+  "unplaced | edu_ask_register_turning_3 | maybe | unplaced",
   "unplaced | edu_register_next_year | maybe | unplaced",
   "unplaced | tax_us_return_and_fbar | applies | unplaced",
 ]
@@ -3059,6 +3069,7 @@ exports[`pairwise persona matrix > set 56: checklist snapshot 1`] = `
   "unplaced | child_teudat_zehut_turns_16@2012 | applies | unplaced",
   "unplaced | army_child_approaching_draft_age | maybe | unplaced",
   "unplaced | child_teudat_zehut_turns_16@unknown | maybe | unplaced",
+  "unplaced | edu_ask_register_turning_3 | maybe | unplaced",
   "unplaced | edu_register_next_year | maybe | unplaced",
   "unplaced | tax_us_return_and_fbar | maybe | unplaced",
 ]
@@ -3191,6 +3202,7 @@ exports[`pairwise persona matrix > set 58: checklist snapshot 1`] = `
   "unplaced | army_child_approaching_draft_age | maybe | unplaced",
   "unplaced | child_teudat_zehut_turns_16@unknown | maybe | unplaced",
   "unplaced | customs_prepare_vehicle_import | maybe | unplaced",
+  "unplaced | edu_ask_register_turning_3 | maybe | unplaced",
   "unplaced | edu_register_next_year | maybe | unplaced",
   "unplaced | tax_us_return_and_fbar | maybe | unplaced",
 ]
@@ -3331,7 +3343,6 @@ exports[`pairwise persona matrix > set 63: checklist snapshot 1`] = `
   "review | tax_open_business_file | maybe | first_month",
   "review | btl_open_self_employed_file | maybe | first_month",
   "review | moia_sal_klita | applies | first_months",
-  "review | work_pension_self_employed@2023 | maybe | later",
   "review | transport_convert_license | maybe | long_running",
   "review | customs_release_imported_vehicle | maybe | long_running",
   "review | banking_open_account | applies | first_week",

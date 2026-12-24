@@ -294,7 +294,7 @@ under several section titles in the YAML; the first title is shown here.
 - **רישום לגן ילדים**  
   <https://www.kolzchut.org.il/he/%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%9C%D7%92%D7%9F_%D7%99%D7%9C%D7%93%D7%99%D7%9D>  
   kol_zchut, he; last updated: 2026-01-01; fetched: 2026-12-09  
-  Used by: `doc_lease_or_purchase_contract`, `doc_teudat_zehut_sefach`, `edu_register_children_school`, `edu_register_next_year`
+  Used by: `doc_lease_or_purchase_contract`, `doc_teudat_zehut_sefach`, `edu_ask_register_turning_3`, `edu_register_children_school`, `edu_register_next_year`
 - **רישום למעון יום מוכר**  
   <https://www.kolzchut.org.il/he/%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%9C%D7%9E%D7%A2%D7%95%D7%9F_%D7%99%D7%95%D7%9D_%D7%9E%D7%95%D7%9B%D7%A8>  
   kol_zchut, he; last updated: 2026-12-09; fetched: 2026-12-09  
@@ -674,7 +674,7 @@ under several section titles in the YAML; the first title is shown here.
 - **חוק לימוד חובה, תש"ט-1949**  
   <https://he.wikisource.org/wiki/%D7%97%D7%95%D7%A7_%D7%9C%D7%99%D7%9E%D7%95%D7%93_%D7%97%D7%95%D7%91%D7%94>  
   law, he; last updated: 2026-06-18; fetched: 2026-12-09  
-  Used by: `edu_hebrew_support_school`, `edu_register_children_school`, `edu_register_next_year`
+  Used by: `edu_ask_register_turning_3`, `edu_hebrew_support_school`, `edu_register_children_school`, `edu_register_next_year`
 - **חוק לתיקון פקודת מס הכנסה (מס' 272), התשפ"ד-2024**  
   <https://fs.knesset.gov.il/25/law/25_lsr_4303082.pdf>  
   law, he; last updated: 2024-04-07; fetched: 2026-12-09  
@@ -825,7 +825,7 @@ under several section titles in the YAML; the first title is shown here.
 - **חוזר מנכ"ל: רישום לגני ילדים ולבתי ספר יסודיים לשנת הלימודים תשפ"ז**  
   <https://apps.education.gov.il/Mankal/Hodaa.aspx?siduri=361>  
   law, he; last updated: 2026-01-01; fetched: 2026-12-09  
-  Used by: `edu_register_next_year`
+  Used by: `edu_ask_register_turning_3`, `edu_register_next_year`
 - **נוהל ערעור על החלטות הגף להערכת תארים**  
   <https://meyda.education.gov.il/files/PortalTalmidim/appeal-proc-div-evaluation-deg.pdf>  
   law, he; last updated: 2025-03-19; fetched: 2026-12-09  
@@ -3076,7 +3076,7 @@ page gave only its menu text by plain fetch (not used).
   Used by: arnona_garnishment_order
 - **תקנות לימוד חובה וחינוך ממלכתי (רישום)** (`gov_education`, law, he, last updated: page revision 2025-11-30)  
   <https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%9C%D7%99%D7%9E%D7%95%D7%93_%D7%97%D7%95%D7%91%D7%94_%D7%95%D7%97%D7%99%D7%A0%D7%95%D7%9A_%D7%9E%D7%9E%D7%9C%D7%9B%D7%AA%D7%99_(%D7%A8%D7%99%D7%A9%D7%95%D7%9D)>  
-  Used by: none (regs. 19-24 read for the held-back AR-08 and AR-09)
+  Used by: `edu_ask_register_turning_3` (regs. 5, 6; fetched 2026-12-24); regs. 19-24 read for the held-back AR-08 and AR-09
 - **רישום לגן ילדים** (`kol_zchut`, kol_zchut, he, last updated: 2026-01-01) (refetched)  
   <https://www.kolzchut.org.il/he/%D7%A8%D7%99%D7%A9%D7%95%D7%9D_%D7%9C%D7%92%D7%9F_%D7%99%D7%9C%D7%93%D7%99%D7%9D>  
   Used by: none (held-back AR-08 and AR-09)

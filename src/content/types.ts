@@ -128,6 +128,11 @@ export interface Timing {
    * arrival up to the next one still to come (at most YEARLY_ITEMS, the latest ones).
    */
   repeat?: "yearly";
+  /**
+   * repeat "yearly" only: the first year counted is one in which `task` was done by `by` ("MM-DD").
+   * Until it is marked done, the arrival date stands in for the day it was done.
+   */
+  first_due?: { task: string; by: string };
   /** Signed day offsets from the anchor; negative = before it. Absent only for "whenever". */
   offset_days?: { from: number | Todo; to: number | Todo };
   /** Absent only for "whenever". */
@@ -190,6 +195,11 @@ export interface Task extends Verification {
   applies_if: JsonLogicRule;
   /** Date that ages in applies_if / notes_if are computed on. Default "arrival". */
   age_on?: AgeOn;
+  /**
+   * Only for people who arrive in this part of any year ("MM-DD", both days included). The step leaves
+   * the list after `to` of the arrival year unless it was done. Picks readers; never shown as a date.
+   */
+  arrives_between?: { from: string; to: string };
   priority: "critical" | "important" | "optional" | Todo;
   timing: Timing;
   /** Ordering-only prerequisites; no timing implied. */

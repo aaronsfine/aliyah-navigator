@@ -5,19 +5,17 @@ decision. Each entry: the item, what blocks it, what was tried, what is needed.
 
 ## Open questions (not blocking)
 
-### Audit of 2026-12-23 (branch `fix/audit-2026-12-23`)
+### The 2027 kindergarten and grade 1 registration season (found 2026-12-24; time-sensitive)
 
-- **School registration for a child who reaches 3 only in the coming school year, when the family
-  arrives after the winter season:** `edu_register_next_year` points to "the task on registering within
-  30 days of aliyah", but that task is not on their list (its rule uses the school year of arrival).
-  Needed: a source for how, and by when, such a child is registered.
-- **Self-employed pension in the arrival year:** the step's own note says a business opened from July
-  has its first deadline a year later, but the arrival year's deadline is still shown to someone who
-  arrives from July (the earliest date, as before). Owner: keep it, or start from the next year?
-- **US answers that contradict each other:** the rule stays as decided on 2026-12-13 (H3 #1); the app now
-  points out the contradiction. Owner: is that enough?
-- **Shared address:** on `<owner>.github.io/<repo>`, every Pages site of the same owner can read this
-  site's saved answers. Only a domain of its own fixes that.
+- **What:** `edu_register_next_year` shows 19 January to 8 February 2027, a repeat of last year's dates
+  (marked as an estimate). The Registration Regulations 1959, reg. 5, start the season on 1 Shevat for
+  20 days, so it moves every year. 1 Shevat is 9 January 2027, and the unreadable 2027/28 booklet shows
+  the days 9 and 29: the season is probably **9 to 29 January 2027**. A reader who plans by the shown
+  dates could miss it.
+- **Needed from the owner:** confirm the dates in the booklet
+  (`https://meyda.education.gov.il/files/MinhalPedagogy/amchi/rishumganeytaspah.pdf`), or say to show
+  9 to 29 January from the regulations. Later years need the Hebrew date too (the engine repeats a fixed
+  month and day), and `arrives_between` of `edu_ask_register_turning_3` moves with it.
 
 ### L1: procedure 1.001 snapshot over 12 months old
 
@@ -255,6 +253,19 @@ disabilities.
 ## Blocked items
 
 ## Resolved
+
+### Owner decisions, 2026-12-24 (audit of 2026-12-23; branch `round-2/audit-answers`)
+
+- **A child who turns 3 only in the coming school year, arriving after the winter season:** a step with
+  no deadline, `edu_ask_register_turning_3`, for that case only. How and by when such a child is
+  registered is still an open question in `docs/research/education.md`; no date is given.
+- **Self-employed pension in the arrival year:** follow the step's own note. A business opened from July
+  has its first deadline the next year (`timing.first_due`). The opening day is the date given when the
+  business step is marked done; until then the arrival date stands in, so someone who arrived before July
+  still sees that year's deadline.
+- **US answers that contradict each other:** pointing out the contradiction is enough. Closed.
+- **Shared address:** stays on `github.io` for now. The site moves to its own domain before it is shared
+  widely (backlog item 33). Closed here.
 
 ### Owner decisions, 2026-12-13, H2/H3/N1 (run 8; backlog D2 and N1)
 

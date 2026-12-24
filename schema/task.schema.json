@@ -124,6 +124,16 @@
       ],
       "description": "Which date ages in applies_if / notes_if are computed on. arrival (default) = the arrival date; today = the day the checklist is built; window_start = the day this task's window opens. Or a fixed calendar date relative to one of those: {base, month_day: \"MM-DD\", year_starts: \"MM-DD\" (default 01-01), years_ahead} = the first month_day on or after the start of the yearly period that contains the base date, plus years_ahead years. Only allowed when a rule uses an age variable."
     },
+    "arrives_between": {
+      "type": "object",
+      "required": ["from", "to"],
+      "additionalProperties": false,
+      "properties": {
+        "from": { "type": "string", "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$" },
+        "to": { "type": "string", "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$" }
+      },
+      "description": "Besides applies_if: only for people who arrive in this part of any year (MM-DD, both days included, from before to). The step leaves the list after `to` of the arrival year unless it was done. Never shown to the reader as a date."
+    },
     "priority": {
       "anyOf": [
         {
@@ -237,6 +247,16 @@
         "repeat": {
           "enum": ["yearly"],
           "description": "yearly = the step comes back every year by the same date (anchor fixed_date with month_day only): one item per year, from the first after arrival up to the next one still to come."
+        },
+        "first_due": {
+          "type": "object",
+          "required": ["task", "by"],
+          "additionalProperties": false,
+          "properties": {
+            "task": { "$ref": "common.schema.json#/definitions/id" },
+            "by": { "type": "string", "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$" }
+          },
+          "description": "repeat yearly only: the first year counted is one in which that task was done by this day (MM-DD); done later in the year, the first due date is the next year's. Until it is marked done, the arrival date stands in for the day it was done."
         },
         "hard_deadline": {
           "anyOf": [
