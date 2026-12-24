@@ -4,7 +4,8 @@
 
 import { validateAnswers } from "../content/answers";
 import type { Answers, Question, Task } from "../content/types";
-import { buildChecklist, InvalidAnswersError } from "../engine";
+import { ARRIVAL_QUESTION_ID } from "../content/constants";
+import { buildChecklist, firstYearly, InvalidAnswersError } from "../engine";
 import { isIsoDate } from "../letters/deadline";
 
 export const STORAGE_KEY = "aliyah-navigator";
@@ -72,16 +73,30 @@ export const emptyState = (): AppState => ({
 
 const isObj = (x: unknown): x is Record<string, unknown> => typeof x === "object" && x !== null && !Array.isArray(x);
 
+type StateContent = { questions: Question[]; tasks: Task[]; letters?: { id: string }[] };
+
 /** Reads stored JSON into a valid state for the current content. Bad or foreign data gives an empty state. */
-export function parseState(json: string | null, content: { questions: Question[]; tasks: Task[]; letters?: { id: string }[] }, today: string): AppState {
-  if (!json) return emptyState();
-  let data: unknown;
+export function parseState(json: string | null, content: StateContent, today: string): AppState {
+  return readState(json, content, today).state;
+}
+
+/**
+ * parseState, and whether the stored data could be read at all. When it couldn't (not JSON, another
+ * version, or an unexpected error), the state is empty and the app must not save over the stored data
+ * until the reader says so (src/app/store.ts).
+ */
+export function readState(json: string | null, content: StateContent, today: string): { state: AppState; readable: boolean } {
+  if (!json) return { state: emptyState(), readable: true };
   try {
-    data = JSON.parse(json);
+    const data: unknown = JSON.parse(json);
+    if (isObj(data) && data.version === STATE_VERSION) return { state: stateFrom(data, content, today), readable: true };
   } catch {
-    return emptyState();
+    // fall through: unreadable
   }
-  if (!isObj(data) || data.version !== STATE_VERSION) return emptyState();
+  return { state: emptyState(), readable: false };
+}
+
+function stateFrom(data: Record<string, unknown>, content: StateContent, today: string): AppState {
   const state = emptyState();
   const qids = new Set(content.questions.map((q) => q.id));
 
@@ -117,7 +132,30 @@ export function parseState(json: string | null, content: { questions: Question[]
       else delete state.answers[p.questionId];
     }
   }
-  return state;
+  return settleYearly(state, content.tasks);
+}
+
+/**
+ * A yearly step is one undated item (its plain id) until the arrival date is known, then one item per
+ * year ("<task>@<year>"). What the reader said about the plain item moves to its first year, so that it
+ * shows there and can be undone there. Call after an answer changes.
+ */
+export function settleYearly(s: AppState, tasks: Task[]): AppState {
+  const arrival = s.answers[ARRIVAL_QUESTION_ID];
+  if (typeof arrival !== "string") return s;
+  const move = <T>(from: Record<string, T>): Record<string, T> => {
+    const out = { ...from };
+    for (const t of tasks) {
+      if (!(t.id in out)) continue;
+      const first = firstYearly(t, arrival);
+      if (!first) continue;
+      const id = `${t.id}@${first.slice(0, 4)}`;
+      if (!(id in out)) out[id] = out[t.id]!;
+      delete out[t.id];
+    }
+    return out;
+  };
+  return { ...s, completed: move(s.completed), review: move(s.review), skipped: move(s.skipped ?? {}) };
 }
 
 /** Saved letters that still fit the catalog: known type, real dates, unique keys. */

@@ -11,6 +11,7 @@ import { isIsoDate, validateAnswers } from "../../src/content/answers";
 import type { Answers, ContentDocument, Question, Source, Task } from "../../src/content/types";
 import { buildChecklist, describeRule, type ChecklistItem } from "../../src/engine";
 import { dayText, formatDate, timingText } from "../../src/app/format";
+import { answerConflicts, isNotCovered, NOT_COVERED_TEXT, NOT_COVERED_TITLE } from "../../src/app/coverage";
 import { PHASE_TITLES } from "../../src/app/render";
 import { plainSourceNotes, sourceName, verificationView } from "../../src/app/verification";
 
@@ -244,6 +245,8 @@ export function buildChecklistTool(content: NavigatorContent, answers: Answers, 
   const text = [
     `Checklist as of ${formatDate(today)} (today unless a date was given)${c.arrivalDate ? `, arrival ${formatDate(c.arrivalDate)}` : ", arrival date not given (dates are counted from arrival)"}: ${data.step_count} steps.`,
     "Call get_step with an id for what to do, where, cost, documents and all sources.",
+    ...(isNotCovered(answers) ? [`${NOT_COVERED_TITLE}. ${NOT_COVERED_TEXT}`] : []),
+    ...answerConflicts(answers).map((x) => `Check these answers: ${x.text} (${x.questionIds.join(", ")})`),
     ...sections.flatMap((s) => ["", `## ${s.section}`, ...s.steps.map(stepLine)]),
     "",
     DISCLAIMER,

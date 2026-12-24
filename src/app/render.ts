@@ -1,7 +1,8 @@
 // The app's screens as HTML (escaped by html``). Pure: state and content in, markup out.
 // Buttons carry data-action attributes; web/main.ts handles them.
 
-import { MAX_AGE_YEARS } from "../content/answers";
+import { answerConflicts, isNotCovered, NOT_COVERED_TEXT, NOT_COVERED_TITLE, STATUS_QUESTION_ID } from "./coverage";
+import { dateYearRange, MAX_AGE_YEARS } from "../content/answers";
 import { ARRIVAL_QUESTION_ID } from "../content/constants";
 import { doThis, firstAction } from "../content/first-action";
 import { referencedQuestionIds, ruleVars } from "../content/jsonlogic-check";
@@ -171,7 +172,7 @@ function questionInputs(q: Question, state: AppState, today: string, view: Quest
         <label class="option"><input type="radio" name="v" value="false" ${a === false ? html`checked` : null}> No</label></div>`;
     case "date":
       return html`<div class="options">
-        <label class="field">Date <input type="date" name="v" value="${typeof a === "string" ? a : ""}"></label>
+        <label class="field">Date <input type="date" name="v" min="${dateYearRange(today).min}-01-01" max="${dateYearRange(today).max}-12-31" value="${typeof a === "string" ? a : ""}"></label>
         ${q.allow_unknown
           ? html`<label class="option"><input type="checkbox" name="unknown" value="1" ${answered && a === null ? html`checked` : null}>
               ${q.unknown_label?.en ?? "Not decided yet"}</label>`
@@ -213,7 +214,7 @@ export function renderQuestion(content: AppContent, state: AppState, today: stri
         ${view.error ? html`<p class="error" role="alert">${view.error}</p>` : null}
         <div class="buttons">
           <button type="submit" class="primary">${isLast ? "See my next step" : "Next"}</button>
-          ${canSkip(q) ? html`<button type="button" data-action="skip">Skip this question</button>` : null}
+          ${canSkip(q) ? html`<button type="button" data-action="skip">${state.answers[q.id] == null ? "Skip this question" : "Remove my answer"}</button>` : null}
           ${index > 0 ? html`<button type="button" data-action="back">Back</button>` : null}
         </div>
         ${state.finished ? html`<p><button type="button" class="link" data-action="show-checklist">Back to my next step</button></p>` : null}
@@ -318,13 +319,28 @@ function handledBox(p: PlannedItem, end: string): Html | null {
     : html`<div class="review-box"><p>The usual time for this ended on ${formatDate(end)}. <strong>Handled, or didn't need it?</strong></p>${buttons}</div>`;
 }
 
-function reviewBox(p: PlannedItem, today: string): Html | null {
+/**
+ * A step that a legal deadline is counted from ("task:<id>" anchor): Done needs the day it was really
+ * done, or the deadline would move to the day the button was pressed. No date is filled in.
+ */
+function doneOnField(p: PlannedItem, ctx: Ctx): Html | null {
+  const id = p.item.task.id;
+  const next = ctx.checklist.items.find((i) => i.hardDeadline === true && !i.completedOn && i.task.timing.anchor === `task:${id}`);
+  if (!next) return null;
+  return html`<div class="done-on no-print"><label class="field">If you've done this, on what date?
+      <input type="date" name="done-on" min="${dateYearRange(ctx.today).min}-01-01" max="${ctx.today}"></label>
+    <p class="hint">The deadline for “${ctx.titleOf(next.task.id)}” is counted from it.</p>
+    <p class="error" role="alert" hidden>Enter the date you did this. It can't be later than today.</p></div>`;
+}
+
+function reviewBox(p: PlannedItem, ctx: Ctx): Html | null {
+  const today = ctx.today;
   const id = p.item.task.id;
   const end = p.item.window?.toDate;
   if (!p.passed || !end) return null;
   if (asksHandled(p.item)) return handledBox(p, end);
   // "Yes" counts it done on the window's last day; "I've done it now" (after "no") on today.
-  const buttons = (yes: string, doneOn: string) => html`<div class="buttons no-print">
+  const buttons = (yes: string, doneOn: string) => html`${doneOnField(p, ctx)}<div class="buttons no-print">
     <button type="button" data-action="review-yes" data-id="${id}" data-date="${doneOn}">${yes}</button>
     ${p.review !== "no" ? html`<button type="button" data-action="review-no" data-id="${id}">No</button>` : null}
     ${p.review !== "not_sure" ? html`<button type="button" data-action="review-not-sure" data-id="${id}">Not sure</button>` : null}</div>`;
@@ -451,7 +467,7 @@ function stepButtons(p: PlannedItem, ctx: Ctx): Html | null {
   if (isDone(p)) return html`<div class="buttons no-print"><button type="button" data-action="undo-done" data-id="${task.id}">Not done after all</button></div>`;
   if (p.passed && p.review === null) return null;
   const aside = isSkipped(p, ctx.state.skipped ?? {}, ctx.today);
-  return html`<div class="buttons main-buttons no-print">
+  return html`${p.passed ? null : doneOnField(p, ctx)}<div class="buttons main-buttons no-print">
     <button type="button" class="primary" data-action="mark-done" data-id="${task.id}">Done</button>
     ${aside
       ? html`<button type="button" data-action="unskip" data-id="${task.id}">Bring this step back</button>`
@@ -485,7 +501,7 @@ function stepDetails(p: PlannedItem, ctx: Ctx): Html {
     ${tagLine(p)}
     ${maybeNote(i, ctx)}
     ${warningBox(warningsOf(p, "step"))}
-    ${reviewBox(p, ctx.today)}
+    ${reviewBox(p, ctx)}
     <section class="part part-do"><h2>Do this</h2>
       ${!b && t.first_action ? html`<p class="do-first"><strong>${t.first_action.en}</strong></p>` : null}
       <ol class="steps">${main.map((s) => html`<li>${s}</li>`)}</ol></section>
@@ -605,6 +621,16 @@ export const EXAMPLE_BANNER = html`<aside class="example-banner no-print" aria-l
   <button type="button" data-action="example-leave">Back to the start</button></p>
 </aside>`;
 
+/**
+ * Above every screen while the saved data can't be read (src/app/store.ts): nothing is saved over it
+ * until the reader chooses to.
+ */
+export const UNREADABLE_BANNER = html`<aside class="example-banner no-print" aria-labelledby="unreadable-title">
+  <p id="unreadable-title"><strong>We couldn't read the answers saved in this browser.</strong> We haven't changed
+  or deleted them. Until you choose to replace them, nothing you do here is saved.</p>
+  <p class="buttons"><button type="button" data-action="replace-unreadable">Replace them and start saving again</button></p>
+</aside>`;
+
 /** "Then: Apply for aliyah (by 30 Jan 2027)": the step after this one, in one quiet line. */
 function thenLine(p: PlannedItem | null): Html | null {
   if (!p) return null;
@@ -630,6 +656,25 @@ function heroCard(p: PlannedItem, ctx: Ctx): Html {
   </section>`;
 }
 
+const questionButton = (id: string, label: string): Html =>
+  html`<button type="button" class="link" data-action="goto-question" data-q="${id}">${label}</button>`;
+
+/** The guide has no steps for this status: said plainly, so that an empty list doesn't look like good news. */
+const notCoveredCard = html`<section class="hero" aria-labelledby="sec-hero"><h2 id="sec-hero" tabindex="-1">${NOT_COVERED_TITLE}</h2>
+  <p>${NOT_COVERED_TEXT}</p>
+  <p class="no-print">${questionButton(STATUS_QUESTION_ID, "Change this answer")}</p></section>`;
+
+/** Answers that contradict each other, with a way to each question. */
+function conflictBox(ctx: Ctx): Html | null {
+  const questions = new Map(ctx.content.questions.map((q) => [q.id, q]));
+  const list = answerConflicts(ctx.state.answers);
+  return list.length
+    ? html`<div class="warn answer-conflict"><p class="warn-label">Two of your answers don't fit together</p>${list.map(
+        (c) => html`<p>${c.text}</p><ul class="no-print">${c.questionIds.filter((id) => questions.has(id)).map((id) => html`<li>${questionButton(id, questions.get(id)!.text.en)}</li>`)}</ul>`,
+      )}</div>`
+    : null;
+}
+
 /** "Done: Plan your lift. Undo" after a button on this screen: a slip is one tap to fix. */
 function lastLine(last: LastAction | null | undefined, ctx: Ctx): Html | null {
   if (!last) return null;
@@ -645,11 +690,12 @@ export function renderHome(content: AppContent, state: AppState, today: string, 
     <section class="checklist home">
       <h1 tabindex="-1">Your next step</h1>
       ${lastLine(opts.last, ctx)}
+      ${conflictBox(ctx)}
       ${home.passed
         ? html`<p class="passed-line">Some dates have already passed. <button type="button" class="link" data-action="open-list"
             data-target="sec-check">Check those steps</button></p>`
         : null}
-      ${home.hero
+      ${isNotCovered(state.answers) ? notCoveredCard : home.hero
         ? heroCard(home.hero, ctx)
         : html`<section class="hero" aria-labelledby="sec-hero"><h2 id="sec-hero" tabindex="-1">${home.skipped.length ? "You set the open steps aside" : "Nothing is due soon"}</h2>
             <p>${home.skipped.length ? "Open them again when you are ready." : "Your other steps come later, or only if they apply to you."}</p></section>`}
@@ -673,7 +719,7 @@ function itemRow(p: PlannedItem, ctx: Ctx, group: GroupId): Html {
   return html`<li class="item row${p.urgent ? " urgent" : ""}${isDone(p) ? " done" : ""}" id="item-${t.id}">
     <a class="row-link" href="${stepHref(t.id)}"><span class="row-title">${shortTitle(t)}</span>
       <span class="row-date">${date}${i.status === "maybe" && group !== "conditional" ? " · only if it applies to you" : ""}</span></a>
-    ${isDone(p) ? null : reviewBox(p, ctx.today)}
+    ${isDone(p) ? null : reviewBox(p, ctx)}
     <div class="print-only">
       ${warningsOf(p, "home").length && t.brief ? html`<p>${warningsOf(p, "home").join(" ")}</p>` : null}
       <p class="summary">${t.summary.en}</p>
@@ -719,13 +765,15 @@ export function renderBuiltChecklist(content: AppContent, built: Checklist, stat
       <p class="no-print"><a href="#" class="back-link">Back to my next step</a></p>
       <h1 tabindex="-1">All my steps</h1>
       ${arrivalLine(arrival, today)}
+      ${conflictBox(ctx)}
+      ${isNotCovered(state.answers) ? notCoveredCard : null}
       ${savedLettersSection(content.letters ?? [], state, today)}
       ${stepGroups(plan, home, arrival).map((g) => groupSection(g, plan, ctx))}
       ${documentsSection(ctx)}
       ${checklist.notApplicable.length
         ? html`<section class="not-applicable no-print" aria-labelledby="na-title"><details class="group g-na">
             <summary><h2 id="na-title">Not on your list</h2></summary>
-            <p class="intro">Based on your answers, these don't apply to you.</p>
+            <p class="intro">${isNotCovered(state.answers) ? "This guide's steps are for a different status. We haven't checked which of them matter to you." : "Based on your answers, these don't apply to you."}</p>
             <ul>${checklist.notApplicable.map((id) => html`<li>${taskTitle.get(id) ?? id}</li>`)}</ul></details></section>`
         : null}
       <p class="list-tools no-print"><button type="button" class="link" data-action="print">Print my steps</button> · <a href="#start">Start screen</a></p>

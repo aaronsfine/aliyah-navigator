@@ -11,7 +11,8 @@ export function briefProblems(t: Task, documents: ContentDocument[]): string[] {
   const out: string[] = [];
   const notes = t.notes_if ?? [];
   if (!t.brief) return notes.some((n) => n.warning || n.step) ? ["notes_if.warning and notes_if.step are only shown with a brief: add one, or remove them"] : out;
-  if (t.timing.anchor === "birthday" || t.timing.repeat) out.push("brief is not supported on a birthday or yearly step (the year in its title would be lost)");
+  // A yearly step's short title gets the year too (src/engine/checklist.ts, 1b2).
+  if (t.timing.anchor === "birthday") out.push("brief is not supported on a birthday step (the year in its title would be lost)");
   const full = [t.title.en, t.summary.en, ...t.steps.map((s) => s.en), t.where?.office?.en, t.cost?.en, ...notes.map((n) => n.text.en), ...documents.map((d) => d.how_to_obtain.en)];
   const known = new Set(full.flatMap((s) => numbersIn(s ?? "")));
   const b = t.brief;

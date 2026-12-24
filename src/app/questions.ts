@@ -1,7 +1,7 @@
 // Questionnaire flow and reading answers from the form. Pure: the browser code passes in
 // the form's values; nothing here touches the DOM.
 
-import { MAX_AGE_YEARS, isIsoDate, validateAnswers } from "../content/answers";
+import { dateYearRange, MAX_AGE_YEARS, isIsoDate, validateAnswers } from "../content/answers";
 import { ARRIVAL_QUESTION_ID } from "../content/constants";
 import type { AnswerValue, Answers, Question } from "../content/types";
 import { hiddenQuestions } from "../engine";
@@ -97,6 +97,8 @@ export function readAnswer(q: Question, form: FormValues, today: string): ReadRe
   const problems = validateAnswers([q], { [q.id]: value }, { today });
   if (problems.length) {
     const m = problems[0]!.message;
+    const { min, max } = dateYearRange(today);
+    if (q.type === "date") return { ok: false, message: `Check the year: enter a date with a year between ${min} and ${max}.` };
     return { ok: false, message: /birth year/.test(m) ? yearMessage : `This answer can't be used: ${m}.` };
   }
   return { ok: true, value };

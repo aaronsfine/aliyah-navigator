@@ -191,7 +191,8 @@ npm run ui-personas      # build, open each personas/*.json checklist at 390x844
   goes in the `whenever` phase; nothing may be timed from it (the validator rejects it).
 - A yearly task (`timing.repeat: yearly`, a fixed `month_day` date) becomes one item per year
   (`<task>@<year of the due date>`), from the first after arrival up to the next one still to come
-  (at most `YEARLY_ITEMS`); nothing may be timed from it or require it (the validator rejects it).
+  (at most `YEARLY_ITEMS`; without a legal deadline only the last one and the next). A calendar `age_on`
+  counted from arrival moves with the year, so each year is decided on its own ages; nothing may be timed from it or require it (the validator rejects it).
 - A `birthday` task becomes several items (`<task>@<year>`, `<task>@unknown`) after selection;
   item ids are not always content task ids (completion is keyed by item id).
 
@@ -209,6 +210,11 @@ npm run ui-personas      # build, open each personas/*.json checklist at 390x844
   only for constants.
 - Nothing may leave the browser: no fetch, no outside fonts or scripts (the page's CSP blocks them;
   `npm run ui-smoke` fails on any request to another origin). Answers live only in localStorage.
+- Read and write the saved state only through `src/app/store.ts`: it never saves over data it couldn't
+  read until the reader chooses to, and notices when another tab saved or cleared. In `web/main.ts`
+  every handler that changes state calls `upToDate()` first, and `today` can change while a tab is open.
+- A step that a legal deadline is timed from (`task:<id>` anchor) asks for the date it was done
+  (`doneOnField`); never stamp today on it.
 - "Clear my data" must not save again afterwards. Stored state is re-checked against the content
   on every load (`parseState`); never trust it.
 - A passed window is never shown as overdue (see `src/app/plan.ts`); every item is in one section.

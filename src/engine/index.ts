@@ -1,4 +1,4 @@
-export { buildChecklist, InvalidAnswersError, YEARLY_ITEMS } from "./checklist";
+export { buildChecklist, firstYearly, InvalidAnswersError, YEARLY_ITEMS } from "./checklist";
 export type { Checklist, ChecklistInput, ChecklistItem, ChecklistNote, EngineContent } from "./checklist";
 export { evaluateRule, hiddenQuestions, makeContext, possibleAges } from "./rules";
 export type { MaybeReason, RuleResult, Tri } from "./rules";

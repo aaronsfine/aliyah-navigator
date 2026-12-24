@@ -106,6 +106,15 @@ const LEAP_DAY_OF_YEAR = 59;
 const isLeapYear = (y: number) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
 /** A yearly step (timing.repeat) shows at most this many years: the latest ones. */
 export const YEARLY_ITEMS = 4;
+/** The same for a step without a legal deadline: the last season and the next one (older ones can't be acted on). */
+export const YEARLY_ITEMS_SUGGESTED = 2;
+
+/** The due date a yearly task starts from: its first one for this arrival date. Null for other tasks. */
+export function firstYearly(task: Task, arrivalDate: string): string | null {
+  const fd = task.timing.fixed_date;
+  if (task.timing.repeat !== "yearly" || typeof fd !== "object" || fd === null) return null;
+  return dateInPeriod(arrivalDate, fd.month_day, fd.year_starts, fd.years_ahead);
+}
 
 export class InvalidAnswersError extends Error {
   constructor(public readonly problems: AnswerProblem[]) {
@@ -185,7 +194,8 @@ export function buildChecklist(content: EngineContent, input: ChecklistInput): C
     }
   }
 
-  const notApplicable = content.tasks.filter((t) => !selected.has(t.id)).map((t) => t.id);
+  /** Tasks that apply or might (yearly ones are decided again, year by year, in 1b2). */
+  const onList = new Set(selected.keys());
 
   // 1b. Birthday tasks become one item per birth year (id `<task>@<year>`), each a fixed-date
   //     task from 1 January of the year that person reaches the age. People who reach it before
@@ -228,16 +238,20 @@ export function buildChecklist(content: EngineContent, input: ChecklistInput): C
   // 1b2. Yearly tasks (timing.repeat "yearly", owner decision 2026-12-13) become one item per year
   //      (id `<task>@<year of the due date>`), each a fixed-date task: from the first date after
   //      arrival (as fixed_date gives it) up to and including the first one whose window has not
-  //      ended by today; at most YEARLY_ITEMS, the latest. With arrival unknown the task stays one
-  //      undated item. A date stored under the plain id (before yearly steps) counts for the first
+  //      ended by today (or by arrival, if that is later); at most YEARLY_ITEMS, the latest
+  //      (YEARLY_ITEMS_SUGGESTED without a legal deadline). A calendar age_on counted from arrival
+  //      moves with the year, so each year is decided on that year's ages; years the rule excludes are
+  //      left out. With arrival unknown the task stays one undated item. A date stored under the plain id (before yearly steps) counts for the first
   //      year shown only if that is the first year after arrival.
   const doneFirst = new Map<string, string>();
-  for (const [id, task] of [...selected]) {
-    const fd = task.timing.fixed_date;
-    if (task.timing.repeat !== "yearly" || !arrivalDate || typeof fd !== "object" || fd === null) continue;
+  for (const task of content.tasks) {
+    const id = task.id;
+    const first = arrivalDate ? firstYearly(task, arrivalDate) : null;
+    if (!first || !arrivalDate) continue;
     selected.delete(id);
-    const base = results.get(id)!;
-    const first = dateInPeriod(arrivalDate, fd.month_day, fd.year_starts, fd.years_ahead);
+    onList.delete(id);
+    const firstRef = ageRefs.get(id)!;
+    const moves = typeof task.age_on === "object" && (task.age_on.base ?? "arrival") === "arrival";
     // Offsets are written for a common year; they are kept as calendar days, so a window that opens
     // on 1 January in a common year opens on 1 January in a leap year too.
     const md = first.slice(4);
@@ -258,19 +272,33 @@ export function buildChecklist(content: EngineContent, input: ChecklistInput): C
     for (let y = firstYear; y <= firstYear + 200; y++) {
       const d = `${y}${first.slice(4)}`;
       dates.push(d);
-      if (end(d) >= today) break;
+      if (end(d) >= today && end(d) >= arrivalDate) break;
     }
-    const shown = dates.slice(-YEARLY_ITEMS);
+    const shown = dates.slice(task.timing.hard_deadline === false ? -YEARLY_ITEMS_SUGGESTED : -YEARLY_ITEMS);
     for (const d of shown) {
       const iid = `${id}@${d.slice(0, 4)}`;
       const y = yearOf(d);
+      const ref = firstRef.ageReferenceDate;
+      const ageRef = moves ? { ...firstRef, ageReferenceDate: `${yearOf(ref) + y - firstYear}${ref.slice(4)}` } : firstRef;
+      const r = evaluateRule(task.applies_if, contextOn(ageRef.ageReferenceDate));
+      if (r.result === "no") continue;
+      onList.add(id);
+      const due = `(due ${y})`;
       const offset_days = { from: fromOf(y), to: toOf(y) } as Task["timing"]["offset_days"];
-      selected.set(iid, { ...task, id: iid, title: { ...task.title, en: `${task.title.en} (due ${d.slice(0, 4)})` }, timing: { ...task.timing, fixed_date: d, offset_days } });
-      results.set(iid, base);
-      ageRefs.set(iid, ageRefs.get(id)!);
+      selected.set(iid, {
+        ...task,
+        id: iid,
+        title: { ...task.title, en: `${task.title.en} ${due}` },
+        ...(task.brief ? { brief: { ...task.brief, title: { ...task.brief.title, en: `${task.brief.title.en} ${due}` } } } : {}),
+        timing: { ...task.timing, fixed_date: d, offset_days },
+      });
+      results.set(iid, r);
+      ageRefs.set(iid, ageRef);
     }
     if (completed[id] && shown[0] === first) doneFirst.set(`${id}@${first.slice(0, 4)}`, completed[id]!);
   }
+
+  const notApplicable = content.tasks.filter((t) => !onList.has(t.id)).map((t) => t.id);
 
   // 1c. Priority: the first priority_if rule that certainly holds replaces the task's priority
   //     (e.g. "optional" for ages that are not drafted). A rule that only might hold leaves it.

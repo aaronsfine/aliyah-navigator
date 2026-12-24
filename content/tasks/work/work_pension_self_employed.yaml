@@ -12,8 +12,8 @@ steps:
   - { en: "Pay by 31 December of the tax year. Late payments don't count back toward your pension rights for that year." }
 first_action: { en: "Pay into a pension fund by 31 December." }
 # Age: 21+ at the end of the tax year (Economic Efficiency Law 2017-2018 ch. B ss.2-4, banking S6;
-# Kol Zchut S7). The upper limit (early-retirement age) and the 55+ rule are in the text only.
-age_on: { base: today, month_day: "12-31" }
+# Kol Zchut S7), so each year's item uses the age on its own 31 December. The upper limit (early-retirement age) and the 55+ rule are in the text only.
+age_on: { month_day: "12-31" }
 applies_if:
   and:
     - { in: [{ var: aliyah_basis }, [oleh, ezrach_oleh, katin_chozer]] }
@@ -23,8 +23,10 @@ priority: critical
 timing:
   anchor: fixed_date
   # 31 December of the tax year (Economic Efficiency Law s.3(c),(d); Kol Zchut). The first possible
-  # deadline is 31 December of the arrival year; the note explains when it is a year later.
+  # deadline is 31 December of the arrival year; the note explains when it is a year later. The duty
+  # is for each tax year (same sources), so the step comes back every year.
   fixed_date: { month_day: "12-31" }
+  repeat: yearly
   offset_days: { from: -183, to: 0 }
   hard_deadline: true
 requires: [tax_open_business_file]

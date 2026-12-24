@@ -52,5 +52,5 @@ export function dateInPeriod(base: string, monthDay: string, yearStarts = "01-01
   const year = yearOf(base);
   const periodStartYear = base.slice(5) >= yearStarts ? year : year - 1;
   const targetYear = (monthDay >= yearStarts ? periodStartYear : periodStartYear + 1) + yearsAhead;
-  return `${targetYear}-${monthDay}`;
+  return `${String(targetYear).padStart(4, "0")}-${monthDay}`;
 }

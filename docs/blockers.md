@@ -5,6 +5,20 @@ decision. Each entry: the item, what blocks it, what was tried, what is needed.
 
 ## Open questions (not blocking)
 
+### Audit of 2026-12-23 (branch `fix/audit-2026-12-23`)
+
+- **School registration for a child who reaches 3 only in the coming school year, when the family
+  arrives after the winter season:** `edu_register_next_year` points to "the task on registering within
+  30 days of aliyah", but that task is not on their list (its rule uses the school year of arrival).
+  Needed: a source for how, and by when, such a child is registered.
+- **Self-employed pension in the arrival year:** the step's own note says a business opened from July
+  has its first deadline a year later, but the arrival year's deadline is still shown to someone who
+  arrives from July (the earliest date, as before). Owner: keep it, or start from the next year?
+- **US answers that contradict each other:** the rule stays as decided on 2026-12-13 (H3 #1); the app now
+  points out the contradiction. Owner: is that enough?
+- **Shared address:** on `<owner>.github.io/<repo>`, every Pages site of the same owner can read this
+  site's saved answers. Only a domain of its own fixes that.
+
 ### L1: procedure 1.001 snapshot over 12 months old
 
 - **Owner (2026-12-10):** leave it for now; the owner is having the live PDF read separately.

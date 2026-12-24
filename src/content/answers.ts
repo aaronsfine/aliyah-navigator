@@ -6,6 +6,8 @@ import type { AnswerValue, Answers, Question } from "./types";
 
 /** Oldest age accepted for a birth year. A sanity bound on input, not a rule about people. */
 export const MAX_AGE_YEARS = 120;
+/** Furthest ahead a date answer (a planned arrival) may be. A sanity bound on input, not a rule. */
+export const MAX_YEARS_AHEAD = 20;
 /** Most entries accepted in a year_list answer (sanity bound on input). */
 export const MAX_LIST_ENTRIES = 20;
 
@@ -40,12 +42,25 @@ function checkBirthYear(y: unknown, today: string): string | undefined {
   return undefined;
 }
 
+/** The years a date answer may be in: a mistyped year (0206, 2206) must not reach the engine. */
+export function dateYearRange(today: string): { min: number; max: number } {
+  const thisYear = Number(today.slice(0, 4));
+  return { min: thisYear - MAX_AGE_YEARS, max: thisYear + MAX_YEARS_AHEAD };
+}
+
+function checkDate(a: unknown, today: string): string | undefined {
+  if (!isIsoDate(a)) return `expected a date (YYYY-MM-DD), got ${JSON.stringify(a)}`;
+  const { min, max } = dateYearRange(today);
+  const year = Number(a.slice(0, 4));
+  return year >= min && year <= max ? undefined : `expected a date with a year between ${min} and ${max}, got ${JSON.stringify(a)}`;
+}
+
 function checkOne(q: Question, a: AnswerValue, today: string): string | undefined {
   switch (q.type) {
     case "boolean":
       return typeof a === "boolean" ? undefined : `expected true/false, got ${JSON.stringify(a)}`;
     case "date":
-      return isIsoDate(a) ? undefined : `expected a date (YYYY-MM-DD), got ${JSON.stringify(a)}`;
+      return checkDate(a, today);
     case "single": {
       const values = (q.options ?? []).map((o) => o.value);
       return typeof a === "string" && values.includes(a) ? undefined : `${JSON.stringify(a)} is not an option`;
